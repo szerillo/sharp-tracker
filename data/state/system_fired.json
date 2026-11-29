@@ -11272,7 +11272,11 @@
 "price": -110,
 "fair": 0.5,
 "edge_pts": -2.38,
-"why": "home MEM covers 75% of spreads this season (20 games), 2 days rest: home spread (mined angle)"
+"why": "home MEM covers 75% of spreads this season (20 games), 2 days rest: home spread (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_ats_hot_home vs xch_homedog_fade)",
+"void_at": "2026-11-29T20:55:05Z",
+"untracked": "nba_ats_hot_home vs xch_homedog_fade"
 },
 "401892819:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
@@ -11454,5 +11458,22 @@
 "void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_home_dog_7510)",
 "void_at": "2026-11-29T20:05:43Z",
 "untracked": "xch_homedog_fade vs nfl_home_dog_7510"
+},
+"401910051:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "cdc2864f710d",
+"ts": "2026-11-29T20:52:09Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -190,
+"fair": 0.65017,
+"edge_pts": -0.48,
+"why": "Novig home side mid 0.350 inside T-0.1h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nba_ats_hot_home)",
+"void_at": "2026-11-29T20:55:05Z",
+"untracked": "xch_homedog_fade vs nba_ats_hot_home"
 }
 }
