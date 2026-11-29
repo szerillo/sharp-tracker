@@ -256,3 +256,16 @@ The deviation above, closed: the same script run once more on Part 1's games (cl
 Same answer on both game sets: independent. The largest is NFL kickoffs within an hour, +0.039, with an interval that reaches +0.080,
 still half the 0.15 bar.
 
+## Addendum 11/29/2026 4:00 AM ET: two-bet variance for the Part 1 control (not pre-registered; descriptive)
+
+Part 1 reported the control's phi but not its variance; the rule sheet had it derived from phi. Measured on the Part 1 games, both legs
+at even money (variance of the 2-bet P/L over the independent case):
+
+| Sport | Fav team total + game total, same direction (n) | Dog team total + game total, same direction (n) | Fav team Over + game Under |
+|---|---|---|---|
+| CFB | 1.556 (4,596) | 1.493 (4,585) | 0.444 |
+| NFL | 1.556 (1,307) | 1.541 (1,316) | 0.444 |
+| NBA | 1.618 (7,175) | 1.605 (7,169) | 0.382 |
+| NHL | 1.531 (6,788) | 1.497 (6,875) | 0.469 |
+| CBB | 1.630 (25,211) | 1.631 (25,196) | 0.370 |
+

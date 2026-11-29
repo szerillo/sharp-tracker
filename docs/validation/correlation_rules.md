@@ -9,7 +9,7 @@ position. Paper research only; nothing here changes a rule or a size. Pre-regist
 
 | Pair (same game) | phi by sport | Two-bet variance vs independent |
 |---|---|---|
-| Team total + game total, same direction (team Under + game Under) | +0.49 to +0.63 | up to 1 + phi = 1.49 to 1.63x at even money (derived from phi; not run directly) |
+| Team total + game total, same direction (team Under + game Under) | +0.49 to +0.63 | 1.49 to 1.63x (measured 11/29) |
 | Team total + the side that wins with it (team Over + that team's spread or ML; team Under + the other team's spread or ML, e.g. JXST TT Under + DEL -2.5) | +0.23 to +0.61 (spread +0.36 to +0.61) | 1.25 to 1.61x |
 
 ## Count as SEPARATE bets
@@ -24,6 +24,7 @@ position. Paper research only; nothing here changes a rule or a size. Pre-regist
 | Pair (same game) | phi | Two-bet variance vs independent |
 |---|---|---|
 | Team total + the side that wins against it (team Over + the other team's side; team Under + that team's side) | -0.33 to -0.61 | 0.39 to 0.62x |
+| Team total + game total, opposite directions (team Over + game Under) | -0.49 to -0.63 | 0.37 to 0.47x (measured 11/29) |
 
 ## Not measured yet
 
