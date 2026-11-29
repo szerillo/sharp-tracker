@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T11:55:12Z",
+ "built": "2026-11-29T12:05:08Z",
  "rows": [
   {
    "cond": "0xfe36835352ebff24d6bb28a3c412c2f1315a49b21d43fec10d8f591bf71715e5",
@@ -17,7 +17,7 @@
    "best_rank": 170,
    "usd": 417,
    "paid": 0.59,
-   "ask": 0.64,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/epl-eve-liv-2026-11-29-more-markets",
    "other": null,
@@ -305,7 +305,12 @@
    "home_name": "Cleveland Cavaliers",
    "game_start": "2026-11-29T20:30Z",
    "side_std": "under",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -773,14 +778,14 @@
    "bet": "Will Liverpool FC win on 2026-11-29: Yes",
    "side": "Yes",
    "flagged": "2026-11-23T20:44:38Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 31,
-   "usd": 511,
-   "paid": 0.51,
-   "ask": 0.57,
+   "usd": 889,
+   "paid": 0.536,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/epl-eve-liv-2026-11-29",
    "other": {
@@ -789,7 +794,7 @@
     "usd": 471,
     "first": "2026-11-28T14:45:45Z"
    },
-   "exit_bid": 0.56,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401879229",
@@ -803,9 +808,9 @@
    "side_std": "away",
    "cancel": null,
    "money_with": false,
-   "grade": "B",
+   "grade": "A",
    "fair_board": 0.5579,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1175,13 +1180,6 @@
     "n": 1,
     "best_rank": 116,
     "usd": 358
-   }
-  },
-  "401879229|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 170,
-    "usd": 417
    }
   }
  },
