@@ -1,12 +1,97 @@
 {
- "since": "2026-11-28T04:09Z",
- "until": "now",
+ "since": "2026-11-28T04:10Z",
+ "until": "2026-11-29T04:10Z",
  "files": [
   {
+   "file": "data/cbb/ticks5/2026-11-28.jsonl.gz",
+   "commits": 164,
+   "rows_start": 0,
+   "rows_end": 266666,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "fast": 164
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/state/sharp_paper.jsonl",
+   "commits": 51,
+   "rows_start": 520,
+   "rows_end": 565,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "fast": 51
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/kalshi/flow_paper.jsonl",
+   "commits": 20,
+   "rows_start": 415,
+   "rows_end": 443,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "fast": 20
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/state/sys_sharp_tags.jsonl",
+   "commits": 9,
+   "rows_start": 202,
+   "rows_end": 212,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "fast": 9
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/state/stale_paper.jsonl",
+   "commits": 28,
+   "rows_start": 340,
+   "rows_end": 365,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "signals": 28
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/state/fills.jsonl",
+   "commits": 31,
+   "rows_start": 888,
+   "rows_end": 924,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "signals": 16,
+    "tracker": 15
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
+   "file": "data/polymarket/sharp_fills.jsonl",
+   "commits": 132,
+   "rows_start": 26457,
+   "rows_end": 27508,
+   "pushes_that_dropped_rows": [],
+   "rows_lost": 0,
+   "writers": {
+    "fast": 132
+   },
+   "added_rows_missing_on_main_now": {}
+  },
+  {
    "file": "data/state/parlays_paper.jsonl",
-   "commits": 6,
+   "commits": 79,
    "rows_start": 33174,
-   "rows_end": 33345,
+   "rows_end": 36262,
    "pushes_that_dropped_rows": [
     {
      "commit": "c0f0277daf",
@@ -20,53 +105,21 @@
    ],
    "rows_lost": 373,
    "writers": {
-    "signals": 6
+    "signals": 79
    },
-   "added_rows_missing_on_main_now": {
-    "signals": 0
-   }
+   "added_rows_missing_on_main_now": {}
   },
   {
    "file": "data/kalshi/steam_rev_paper.jsonl",
-   "commits": 2,
+   "commits": 31,
    "rows_start": 871,
-   "rows_end": 875,
+   "rows_end": 913,
    "pushes_that_dropped_rows": [],
    "rows_lost": 0,
    "writers": {
-    "signals": 2
+    "signals": 31
    },
-   "added_rows_missing_on_main_now": {
-    "signals": 0
-   }
-  },
-  {
-   "file": "data/state/sharp_paper.jsonl",
-   "commits": 4,
-   "rows_start": 520,
-   "rows_end": 520,
-   "pushes_that_dropped_rows": [],
-   "rows_lost": 0,
-   "writers": {
-    "fast": 4
-   },
-   "added_rows_missing_on_main_now": {
-    "fast": 0
-   }
-  },
-  {
-   "file": "data/state/stale_paper.jsonl",
-   "commits": 3,
-   "rows_start": 340,
-   "rows_end": 340,
-   "pushes_that_dropped_rows": [],
-   "rows_lost": 0,
-   "writers": {
-    "signals": 3
-   },
-   "added_rows_missing_on_main_now": {
-    "signals": 0
-   }
+   "added_rows_missing_on_main_now": {}
   }
  ]
 }

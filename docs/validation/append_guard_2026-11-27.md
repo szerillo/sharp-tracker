@@ -125,3 +125,28 @@ parlay ticker logged by two signals runs between 04:11Z and 04:43Z, before queue
 own trade total (for example 04:11Z at 0.113 for $18.82 and 04:25Z at 0.294 for $33.22). None since. sharp/parlay_grade.py grades the
 first row per ticker, so the record is unaffected. Left as logged (removing rows is a records change).
 
+
+## Next-day verification, 11/28 04:10Z to 11/29 04:10Z (run 11/28 11:20 PM ET)
+
+`sharp/research/row_audit.py` over main's history for the first full day after the fix (`docs/validation/row_audit_2026-11-28.json`):
+
+| Log | Pushes | Rows start to end | Pushes that dropped rows | Rows missing on main now |
+|---|---|---|---|---|
+| cbb ticks5 2026-11-28 | 164 | 0 to 266,666 | 0 | 0 |
+| polymarket sharp_fills | 132 | 26,457 to 27,508 | 0 | 0 |
+| parlays_paper | 79 | 33,174 to 36,262 | 1 (373 rows at 04:15Z) | 0 |
+| sharp_paper | 51 | 520 to 565 | 0 | 0 |
+| steam_rev_paper | 31 | 871 to 913 | 0 | 0 |
+| fills | 31 | 888 to 924 | 0 | 0 |
+| stale_paper | 28 | 340 to 365 | 0 | 0 |
+| flow_paper | 20 | 415 to 443 | 0 | 0 |
+| sys_sharp_tags | 9 | 202 to 212 | 0 | 0 |
+
+The one drop is the 04:15Z signals push already noted above: a run triggered before the fix, on the old workflow; its rows were
+re-logged and none are missing. Against 11/27 (8 CBB tape pushes dropping 14,634 rows; paper logs losing rows on 4 to 33 pushes each),
+every log only grew and every row a push wrote is still on main.
+
+The merge driver is doing real work: signals run logs show `[append_merge]` lines on overlapping pushes, every one keeping at least as
+many rows as either side (for example fills `current 906, other 907 -> 907`, sharp_paper `current 554, other 553 -> 554`). None in 12
+prices_fast runs checked (no overlapping edits there since prices_fast checks out current main). prices_fast since the fix: 60
+successful runs, 39 cancelled (queued runs superseded, as designed), no failures.
