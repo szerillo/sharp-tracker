@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T01:00:26Z",
+ "built": "2026-11-29T01:08:16Z",
  "rows": [
   {
    "cond": "0xa4ecaf696c583955b8db52f216c0852c38936297c756f067843ec194eda5448e",
@@ -323,9 +323,6 @@
    "home_name": "Alabama Crimson Tide",
    "game_start": "2026-11-29T00:30Z",
    "side_std": "over",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -364,9 +361,6 @@
    "home_name": "California Golden Bears",
    "game_start": "2026-11-29T00:30Z",
    "side_std": "over",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -792,8 +786,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4859,
    "inside_fair": false,
+   "fair_board": 0.4859,
    "books": {
     "at": "2026-11-29T00:04:55Z",
     "fair": 0.4859,
@@ -1037,6 +1031,54 @@
    }
   },
   {
+   "cond": "0x7a030bee953e55b46fde2219839be1343d677bfaf854e75170607d1247a161a7",
+   "slug": "nba-nop-por-2026-11-29",
+   "title": "Pelicans vs. Trail Blazers",
+   "mtype": "ml",
+   "start": "2026-11-29T23:00:00Z",
+   "bet": "Pelicans ML",
+   "side": "Pelicans",
+   "flagged": "2026-11-29T01:00:32Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 877,
+   "paid": 0.225,
+   "ask": 0.24,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nop-por-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910058",
+   "sport": "nba",
+   "league": null,
+   "away": "NO",
+   "home": "POR",
+   "away_name": "New Orleans Pelicans",
+   "home_name": "Portland Trail Blazers",
+   "game_start": "2026-11-29T23:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-11-29T00:04:55Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.195,
+     "Kalshi": 0.21
+    }
+   }
+  },
+  {
    "cond": "0x5a671d1d5b8d1f1373241483a07dfa59fea96f7f78ff4d7940363bd0a93f481c",
    "slug": "nba-min-sac-2026-11-29",
    "title": "Timberwolves vs. Kings",
@@ -1045,14 +1087,14 @@
    "bet": "Kings ML",
    "side": "Kings",
    "flagged": "2026-11-28T17:43:56Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 43,
-   "usd": 117,
-   "paid": 0.2,
-   "ask": 0.21,
+   "usd": 370,
+   "paid": 0.221,
+   "ask": 0.26,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-sac-2026-11-29",
    "other": null,
@@ -1069,7 +1111,7 @@
    "side_std": "home",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "fair_board": null,
    "inside_fair": null,
    "books": {
@@ -1481,6 +1523,13 @@
     "usd": 406
    }
   },
+  "401910058|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 877
+   }
+  },
   "401910059|ml": {
    "away": {
     "n": 1,
@@ -1490,9 +1539,9 @@
   },
   "401910060|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 43,
-    "usd": 117
+    "usd": 370
    }
   },
   "401892820|ml": {
@@ -1514,6 +1563,13 @@
     "n": 1,
     "best_rank": 170,
     "usd": 212
+   }
+  },
+  "401921288|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 113
    }
   }
  },
