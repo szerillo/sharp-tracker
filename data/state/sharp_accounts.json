@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T07:37:08Z",
+ "built": "2026-11-29T07:47:22Z",
  "rows": [
   {
    "cond": "0x366f6a89a00a04cb65cb37aec0d0ef2162b50a1efd7a409e4db7905137215c86",
@@ -243,7 +243,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.54,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-cle-2026-11-29",
    "other": null,
@@ -328,7 +328,7 @@
    "best_rank": 197,
    "usd": 840,
    "paid": 0.72,
-   "ask": 0.72,
+   "ask": 0.73,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-van-bos-2026-11-29",
    "other": null,
@@ -597,53 +597,6 @@
    "books": null
   },
   {
-   "cond": "0x5a671d1d5b8d1f1373241483a07dfa59fea96f7f78ff4d7940363bd0a93f481c",
-   "slug": "nba-min-sac-2026-11-29",
-   "title": "Timberwolves vs. Kings",
-   "mtype": "ml",
-   "start": "2026-11-30T02:00:00Z",
-   "bet": "Kings ML",
-   "side": "Kings",
-   "flagged": "2026-11-28T17:43:56Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 370,
-   "paid": 0.221,
-   "ask": 0.27,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-sac-2026-11-29",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910060",
-   "sport": "nba",
-   "league": null,
-   "away": "MIN",
-   "home": "SAC",
-   "away_name": "Minnesota Timberwolves",
-   "home_name": "Sacramento Kings",
-   "game_start": "2026-11-30T02:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.2591,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-11-29T06:08:25Z",
-    "fair": 0.2591,
-    "q": {
-     "Novig": 0.265,
-     "DK": 0.2849,
-     "Caesars": 0.2857,
-     "FD": 0.2857
-    }
-   }
-  },
-  {
    "cond": "0xec3b02fe35bb08085008e73d1fe8cd380b2f1a55a720d6ec286629b06f113921",
    "slug": "cbb-oral-creigh-2026-12-01",
    "title": "Oral Roberts Golden Eagles vs. Creighton Bluejays",
@@ -857,6 +810,50 @@
    "fair_board": 0.6091,
    "inside_fair": false,
    "books": null
+  },
+  {
+   "cond": "0x5a671d1d5b8d1f1373241483a07dfa59fea96f7f78ff4d7940363bd0a93f481c",
+   "slug": "nba-min-sac-2026-11-29",
+   "title": "Timberwolves vs. Kings",
+   "mtype": "ml",
+   "start": "2026-11-30T02:00:00Z",
+   "bet": "Kings ML",
+   "side": "Kings",
+   "flagged": "2026-11-28T17:43:56Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 370,
+   "paid": 0.221,
+   "ask": 0.26,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-min-sac-2026-11-29",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 274,
+    "first": "2026-11-29T07:45:47Z"
+   },
+   "exit_bid": 0.25,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910060",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "SAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "Sacramento Kings",
+   "game_start": "2026-11-30T02:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.2591,
+   "inside_fair": false,
+   "books": null
   }
  ],
  "record": {
@@ -1032,6 +1029,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 370
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 274
    }
   },
   "401892824|ml": {
