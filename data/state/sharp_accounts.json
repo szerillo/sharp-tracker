@@ -1,33 +1,6 @@
 {
- "built": "2026-11-29T00:36:12Z",
+ "built": "2026-11-29T01:00:26Z",
  "rows": [
-  {
-   "cond": "0x64fc28a52de28cba0a477b379b400b1680fa3a68c3640213aa1aaf533779ec0f",
-   "slug": "cfb-illst-ausp-2026-11-28",
-   "title": "Illinois State vs. Austin Peay",
-   "mtype": "ml",
-   "start": "2026-11-28T21:00:00Z",
-   "bet": "Austin Peay ML",
-   "side": "Austin Peay",
-   "flagged": "2026-11-28T00:56:08Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 49,
-   "usd": 128,
-   "paid": 0.58,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/cfb-illst-ausp-2026-11-28",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0xa4ecaf696c583955b8db52f216c0852c38936297c756f067843ec194eda5448e",
    "slug": "nba-orl-was-2026-11-28",
@@ -426,7 +399,7 @@
    "best_rank": 197,
    "usd": 1008,
    "paid": 0.42,
-   "ask": 0.43,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-utah-dal-2026-11-28",
    "other": null,
@@ -473,7 +446,7 @@
    "best_rank": 49,
    "usd": 5514,
    "paid": 0.498,
-   "ask": 0.52,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-mil-2026-11-28",
    "other": null,
@@ -520,7 +493,7 @@
    "best_rank": 104,
    "usd": 162,
    "paid": 0.35,
-   "ask": 0.45,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-mil-2026-11-28",
    "other": null,
@@ -786,6 +759,53 @@
    }
   },
   {
+   "cond": "0x541c0e5c70219b1628c1df77c522b12919de13d81349087f26139cba011d7839",
+   "slug": "nfl-atl-min-2026-11-29",
+   "title": "Falcons vs. Vikings",
+   "mtype": "spread",
+   "start": "2026-11-29T18:00:00Z",
+   "bet": "Falcons +6.5",
+   "side": "Falcons",
+   "flagged": "2026-11-29T00:54:02Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 1243,
+   "paid": 0.49,
+   "ask": 0.5,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-atl-min-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873084",
+   "sport": "nfl",
+   "league": null,
+   "away": "ATL",
+   "home": "MIN",
+   "away_name": "Atlanta Falcons",
+   "home_name": "Minnesota Vikings",
+   "game_start": "2026-11-29T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4859,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-11-29T00:04:55Z",
+    "fair": 0.4859,
+    "q": {
+     "Novig": 0.49,
+     "Kalshi": 0.51,
+     "Caesars": 0.5122,
+     "DK": 0.5122
+    }
+   }
+  },
+  {
    "cond": "0x6912af035c67301312e532ffe601465bd5e51a297a436f38682cf714f109bd5b",
    "slug": "nba-mia-cle-2026-11-29",
    "title": "Heat vs. Cavaliers",
@@ -801,7 +821,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.54,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-cle-2026-11-29",
    "other": null,
@@ -939,7 +959,7 @@
    "best_rank": 49,
    "usd": 406,
    "paid": 0.61,
-   "ask": 0.62,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-tor-2026-11-29",
    "other": null,
@@ -984,7 +1004,7 @@
    "best_rank": 49,
    "usd": 271,
    "paid": 0.335,
-   "ask": 0.35,
+   "ask": 0.36,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-det-2026-11-29",
    "other": null,
@@ -1148,7 +1168,7 @@
    "best_rank": 31,
    "usd": 347,
    "paid": 0.18,
-   "ask": 0.16,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-okc-mil-2026-11-28",
    "other": {
@@ -1157,7 +1177,7 @@
     "usd": 1728,
     "first": "2026-11-28T19:30:17Z"
    },
-   "exit_bid": 0.15,
+   "exit_bid": null,
    "kalshi_against": {
     "move": 6.0,
     "now": 84.5,
@@ -1182,7 +1202,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.1495,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1339,26 +1359,26 @@
     "clv": -0.29
    },
    "outside": {
-    "n": 155,
-    "won": 80,
+    "n": 156,
+    "won": 81,
     "units": 0.86,
     "clv": -0.15
    }
   },
-  "n": 526,
-  "won": 259,
-  "units": -11.59,
+  "n": 529,
+  "won": 262,
+  "units": -11.34,
   "by_grade": {
    "A": {
-    "n": 362,
-    "won": 174,
+    "n": 364,
+    "won": 176,
     "units": -11.67,
     "clv": -0.04
    },
    "B": {
-    "n": 111,
-    "won": 65,
-    "units": 2.17,
+    "n": 112,
+    "won": 66,
+    "units": 2.42,
     "clv": -1.01
    },
    "watch": {
@@ -1368,15 +1388,31 @@
     "clv": -0.39
    }
   },
-  "units_1u": -9.69,
-  "clv": -0.27,
-  "n_venue": 285,
+  "units_1u": -7.75,
+  "clv": -0.28,
+  "n_venue": 286,
   "units_venue": -3.67,
-  "clv_venue": 0.95,
+  "clv_venue": 0.98,
   "clv_poly_same": -0.51
  },
- "sys_tags": {},
+ "sys_tags": {
+  "401873084:bounce15_1h": {
+   "with": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 1243
+   },
+   "against": null
+  }
+ },
  "by_event": {
+  "401873084|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 1243
+   }
+  },
   "401873090|spread": {
    "away": {
     "n": 1,
@@ -1389,44 +1425,6 @@
     "n": 2,
     "best_rank": 12,
     "usd": 553
-   }
-  },
-  "401910048|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 331
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 42,
-    "usd": 1410
-   }
-  },
-  "401910049|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 31,
-    "usd": 347
-   },
-   "away": {
-    "n": 2,
-    "best_rank": 31,
-    "usd": 1625
-   }
-  },
-  "401910049|total": {
-   "under": {
-    "n": 2,
-    "best_rank": 76,
-    "usd": 1162
-   }
-  },
-  "401910049|spread": {
-   "away": {
-    "n": 2,
-    "best_rank": 49,
-    "usd": 5514
    }
   },
   "401910050|ml": {
@@ -1497,13 +1495,6 @@
     "usd": 117
    }
   },
-  "401892819|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 197,
-    "usd": 1008
-   }
-  },
   "401892820|ml": {
    "away": {
     "n": 1,
@@ -1523,20 +1514,6 @@
     "n": 1,
     "best_rank": 170,
     "usd": 212
-   }
-  },
-  "401919851|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 1957
-   }
-  },
-  "401916308|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 768
    }
   }
  },
