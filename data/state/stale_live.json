@@ -1,11 +1,11 @@
 {
- "built": "2026-11-29T05:56:52Z",
+ "built": "2026-11-29T06:14:30Z",
  "record": {
-  "n": 351,
+  "n": 352,
   "won": 151,
-  "lost": 200,
-  "units": -4.37,
-  "roi": -5.0
+  "lost": 201,
+  "units": -4.62,
+  "roi": -5.3
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 77,
+  "n": 78,
   "all_checkable": {
-   "n": 77,
+   "n": 78,
    "won": 28,
-   "lost": 49,
-   "units": -3.7,
-   "roi": -19.2
+   "lost": 50,
+   "units": -3.95,
+   "roi": -20.3
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 27,
+   "n": 28,
    "won": 10,
-   "lost": 17,
-   "units": -1.07,
-   "roi": -15.8
+   "lost": 18,
+   "units": -1.32,
+   "roi": -18.8
   },
-  "verdict": "pending: 77 of 100"
+  "verdict": "pending: 78 of 100"
  },
  "rows": [
   {
@@ -65,56 +65,6 @@
    "qty_best": null,
    "wide": false,
    "team": "BAY",
-   "checkable": true
-  },
-  {
-   "key": "401920536|spread|home",
-   "sport": "cbb",
-   "event_id": "401920536",
-   "game": "CREI @ LOU",
-   "start": "2026-11-29T03:30Z",
-   "market": "spread",
-   "side": "home",
-   "line": -4.5,
-   "venue": "Novig",
-   "price": 0.505,
-   "fair": 0.5198,
-   "fair_power": 0.5211,
-   "venue_fair": 0.4927,
-   "fair_gap": 2.7,
-   "ev": 2.9,
-   "move": 4.1,
-   "flagged": "2026-11-28T14:29:54Z",
-   "venue_ts": "2026-11-28T14:04:08Z",
-   "pin_ts": "2026-11-28T14:04:08Z",
-   "qty_best": 11250,
-   "wide": false,
-   "team": "LOU",
-   "checkable": true
-  },
-  {
-   "key": "401856873|spread|home",
-   "sport": "cfb",
-   "event_id": "401856873",
-   "game": "ASU @ ARIZ",
-   "start": "2026-11-29T02:00Z",
-   "market": "spread",
-   "side": "home",
-   "line": -9.5,
-   "venue": "Novig",
-   "price": 0.5,
-   "fair": 0.5115,
-   "fair_power": 0.5119,
-   "venue_fair": 0.4975,
-   "fair_gap": 1.4,
-   "ev": 2.3,
-   "move": 2.1,
-   "flagged": "2026-11-28T21:05:26Z",
-   "venue_ts": "2026-11-28T20:45:59Z",
-   "pin_ts": "2026-11-28T20:45:59Z",
-   "qty_best": 435103,
-   "wide": false,
-   "team": "ARIZ",
    "checkable": true
   },
   {
