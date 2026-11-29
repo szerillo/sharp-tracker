@@ -1,11 +1,11 @@
 {
- "built": "2026-11-29T06:14:30Z",
+ "built": "2026-11-29T06:33:00Z",
  "record": {
-  "n": 352,
-  "won": 151,
+  "n": 353,
+  "won": 152,
   "lost": 201,
-  "units": -4.62,
-  "roi": -5.3
+  "units": -4.37,
+  "roi": -5.0
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 78,
+  "n": 79,
   "all_checkable": {
-   "n": 78,
-   "won": 28,
+   "n": 79,
+   "won": 29,
    "lost": 50,
-   "units": -3.95,
-   "roi": -20.3
+   "units": -3.7,
+   "roi": -18.7
   },
   "half1": {
    "n": 50,
@@ -33,40 +33,15 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 28,
-   "won": 10,
+   "n": 29,
+   "won": 11,
    "lost": 18,
-   "units": -1.32,
-   "roi": -18.8
+   "units": -1.07,
+   "roi": -14.7
   },
-  "verdict": "pending: 78 of 100"
+  "verdict": "pending: 79 of 100"
  },
  "rows": [
-  {
-   "key": "401856874|ml|away",
-   "sport": "cfb",
-   "event_id": "401856874",
-   "game": "BAY @ HOU",
-   "start": "2026-11-29T02:30Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "DK",
-   "price": 0.4082,
-   "fair": 0.4166,
-   "fair_power": 0.4134,
-   "venue_fair": 0.3908,
-   "fair_gap": 2.6,
-   "ev": 2.1,
-   "move": 1.8,
-   "flagged": "2026-11-28T14:29:54Z",
-   "venue_ts": "2026-11-28T14:04:06Z",
-   "pin_ts": "2026-11-28T14:04:06Z",
-   "qty_best": null,
-   "wide": false,
-   "team": "BAY",
-   "checkable": true
-  },
   {
    "key": "401910054|ml|away",
    "sport": "nba",
