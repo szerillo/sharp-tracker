@@ -184,3 +184,23 @@ covering) is a partial hedge: 0.39 to 0.62.
 
 Limit, as pre-registered: team totals here are implied from the closing spread and total, not the posted team-total line and price.
 
+
+## Part 3: same-night totals across games. Pre-registration (written and committed before looking, 11/29/2026)
+
+Question: when the board holds several totals in different games on the same night (a card of CBB unders, two NHL unders), are they
+one position? Picked over first half vs full game, which needs first-half closing lines (the Odds API derivative pulls hold
+snapshots, not closes, and the local copy is damaged) and halftime scores matched from the box scores: a data build, not one run.
+
+Same data, games, filters and decision rule as Part 1 (Pinnacle closes, CFB/NFL/NBA/NHL/CBB, 2020 to 11/28/2026 regular season, total
+pushes dropped, |phi| >= 0.15 = one position).
+
+- Pairs: every pair of two different games in the same sport whose starts fall on the same US Eastern date. Result per game: Over
+  (1) or Under (0) against its closing total.
+- phi over all such pairs, per sport. Because pairs from one night share games, the 95% interval is from a bootstrap over nights
+  (1,000 resamples of whole nights, seed 1128), not from the pair count.
+- Also per sport: the same for pairs whose starts are within 60 minutes of each other (same window), and for pairs in the same
+  conference (CFB and CBB, from the `conf` result field; skipped where it is blank).
+- Card risk: for each night with 5+ games, the count of Overs; its variance across nights against the binomial variance from each
+  night's own Over rate (dispersion ratio; 1.00 = independent). Plus the implied average pairwise phi from that ratio.
+- Control (should be about 0): pairs of games in the same sport on dates exactly 7 days apart.
+- Script: `sharp/research/corr_same_night.py`. Run once.
