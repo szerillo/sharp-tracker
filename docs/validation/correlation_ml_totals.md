@@ -204,3 +204,9 @@ pushes dropped, |phi| >= 0.15 = one position).
   night's own Over rate (dispersion ratio; 1.00 = independent). Plus the implied average pairwise phi from that ratio.
 - Control (should be about 0): pairs of games in the same sport on dates exactly 7 days apart.
 - Script: `sharp/research/corr_same_night.py`. Run once.
+
+Correction to the Part 3 pre-registration, committed before running (11/29/2026 2:12 AM ET):
+- Card risk: the binomial variance uses the sport's pooled Over rate over the whole sample, not each night's own rate (a night's own
+  rate is computed from the same count, which makes the ratio close to 1 by construction).
+- Same-conference pairs are dropped: the `conf` result field is a conference-game flag (0 or 1), not the conference name, so it
+  cannot pair games by conference. No substitute is used.
