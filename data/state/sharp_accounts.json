@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T22:08:49Z",
+ "built": "2026-11-29T22:16:57Z",
  "rows": [
   {
    "cond": "0x6912af035c67301312e532ffe601465bd5e51a297a436f38682cf714f109bd5b",
@@ -199,14 +199,14 @@
    "bet": "Magic ML",
    "side": "Magic",
    "flagged": "2026-11-28T21:45:53Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 49,
-   "usd": 271,
-   "paid": 0.335,
-   "ask": 0.39,
+   "usd": 1052,
+   "paid": 0.376,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-det-2026-11-29",
    "other": null,
@@ -606,7 +606,7 @@
    "best_rank": 43,
    "usd": 922,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/epl-tot-ful-2026-12-03",
    "other": null,
@@ -743,6 +743,9 @@
    "home_name": "Boston Bruins",
    "game_start": "2026-11-29T22:00Z",
    "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -980,9 +983,9 @@
   },
   "401910055|ml": {
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 49,
-    "usd": 271
+    "usd": 1052
    }
   },
   "401910055|total": {
@@ -1042,6 +1045,13 @@
     "n": 3,
     "best_rank": 49,
     "usd": 1847
+   }
+  },
+  "401910058|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 5521
    }
   },
   "401910059|ml": {
