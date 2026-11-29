@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T21:20:19Z",
+ "built": "2026-11-29T21:27:59Z",
  "rows": [
   {
    "cond": "0xc1126a8c50585602254035936e985b579fd7ebc9e3b13d28c12288e821367a5d",
@@ -269,8 +269,8 @@
    "game_start": "2026-11-29T21:00Z",
    "side_std": "under",
    "cancel": null,
-   "money_with": true,
-   "grade": "A",
+   "money_with": false,
+   "grade": "B",
    "fair_board": 0.4834,
    "inside_fair": null,
    "books": {
@@ -299,7 +299,7 @@
    "best_rank": 12,
    "usd": 553,
    "paid": 0.485,
-   "ask": 0.51,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-sea-sf-2026-11-29",
    "other": null,
@@ -447,7 +447,7 @@
    "best_rank": 49,
    "usd": 1717,
    "paid": 0.53,
-   "ask": 0.55,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nop-por-2026-11-29",
    "other": null,
@@ -895,9 +895,6 @@
    "home_name": "Memphis Grizzlies",
    "game_start": "2026-11-29T21:00Z",
    "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -1009,16 +1006,16 @@
    "best_rank": 49,
    "usd": 877,
    "paid": 0.225,
-   "ask": 0.2,
+   "ask": 0.19,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-nop-por-2026-11-29",
    "other": {
-    "n_accounts": 1,
+    "n_accounts": 2,
     "best_rank": 40,
-    "usd": 1514,
+    "usd": 2978,
     "first": "2026-11-29T21:00:05Z"
    },
-   "exit_bid": 0.19,
+   "exit_bid": 0.18,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910058",
@@ -1094,21 +1091,21 @@
     "clv": -0.29
    },
    "outside": {
-    "n": 170,
+    "n": 172,
     "won": 83,
     "units": -0.36,
-    "clv": -0.2
+    "clv": -0.16
    }
   },
-  "n": 551,
-  "won": 268,
+  "n": 554,
+  "won": 269,
   "units": -12.85,
   "by_grade": {
    "A": {
-    "n": 379,
-    "won": 179,
+    "n": 382,
+    "won": 180,
     "units": -12.64,
-    "clv": -0.08
+    "clv": -0.05
    },
    "B": {
     "n": 116,
@@ -1123,12 +1120,12 @@
     "clv": -0.01
    }
   },
-  "units_1u": -14.8,
-  "clv": -0.24,
-  "n_venue": 302,
+  "units_1u": -15.84,
+  "clv": -0.22,
+  "n_venue": 304,
   "units_venue": -4.83,
-  "clv_venue": 0.96,
-  "clv_poly_same": -0.52
+  "clv_venue": 0.98,
+  "clv_poly_same": -0.49
  },
  "sys_tags": {
   "401873086:wind1014": {
@@ -1157,13 +1154,6 @@
   }
  },
  "by_event": {
-  "401873091|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 12,
-    "usd": 553
-   }
-  },
   "401873086|total": {
    "over": {
     "n": 1,
@@ -1251,9 +1241,9 @@
     "usd": 877
    },
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 40,
-    "usd": 1514
+    "usd": 2978
    }
   },
   "401910058|spread": {
