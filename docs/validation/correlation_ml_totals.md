@@ -241,3 +241,18 @@ night it is the 15% shown. The pooled rate also folds in season drift in the Ove
 
 Rule: totals in different games on the same night count as separate bets, in every sport.
 
+### Part 3 on the pre-registered games (11/29/2026 2:50 AM ET; `--part1-filter`, `data/research/corr_same_night_part1.json`)
+
+The deviation above, closed: the same script run once more on Part 1's games (closing ML and spread required too, pick'ems dropped).
+
+| Sport | Games | Same-night phi (95% night bootstrap) | Pairs | Within 60 min phi | Control, 7 days apart | Dispersion ratio (implied pairwise phi) |
+|---|---|---|---|---|---|---|
+| CFB | 4,631 | +0.003 (-0.006, +0.012) | 77,091 | +0.007 | -0.003 | 1.15 (+0.004) |
+| NFL | 1,325 | +0.006 (-0.019, +0.033) | 6,233 | +0.039 (-0.005, +0.080) | -0.009 | 1.05 (+0.005) |
+| NBA | 7,233 | +0.005 (-0.008, +0.017) | 26,897 | +0.009 | -0.001 | 1.05 (+0.006) |
+| NHL | 7,311 | -0.007 (-0.017, +0.003) | 28,872 | -0.012 | -0.008 | 0.93 (-0.008) |
+| CBB | 25,460 | +0.004 (+0.001, +0.006) | 655,624 | +0.004 | +0.000 | 1.20 (+0.004) |
+
+Same answer on both game sets: independent. The largest is NFL kickoffs within an hour, +0.039, with an interval that reaches +0.080,
+still half the 0.15 bar.
+

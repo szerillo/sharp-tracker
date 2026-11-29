@@ -15,6 +15,9 @@ from sharp import rule_replay as RR
 from sharp.research.corr_ml_totals import SPORTS, LO, HI
 
 ET = __import__('zoneinfo').ZoneInfo('America/New_York')
+# 11/29: Part 3 was pre-registered on Part 1's games (closing ML and spread required too); the first run (default) kept every game with a
+# closing total. --part1-filter is the pre-registered set; its output goes to corr_same_night_part1.json.
+PART1_FILTER = '--part1-filter' in sys.argv
 
 
 def nights(sport):
@@ -23,6 +26,7 @@ def nights(sport):
         if not (LO <= g['start'] < HI) or not g.get('regular', True): continue
         t = g['tot_close']
         if None in (t, g['hs'], g['as_']) or g['hs'] + g['as_'] == t: continue
+        if PART1_FILTER and (g['p_close'] is None or g['sp_close'] is None or g['p_close'] == 0.5): continue   # 11/29: the pre-registered filter
         N[g['start'].astimezone(ET).date()].append((g['start'], int(g['hs'] + g['as_'] > t)))
     return N
 
@@ -73,8 +77,9 @@ def summarize(per_night):
 
 
 def main():
-    if len(sys.argv) > 1:
-        RR.ROOT = os.path.abspath(sys.argv[1]); RR.DB = os.path.join(RR.ROOT, 'data', 'oddsapi', 'odds.sqlite')
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    if args:
+        RR.ROOT = os.path.abspath(args[0]); RR.DB = os.path.join(RR.ROOT, 'data', 'oddsapi', 'odds.sqlite')
     out = dict(built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), prereg='9516c1b75b', correction='af8f545705', sports={})
     for sp in SPORTS:
         N = nights(sp)
@@ -95,7 +100,8 @@ def main():
                                  card=dict(nights_5plus=len(big), avg_games=round(sum(n for n, _ in big) / len(big), 1) if big else None,
                                            dispersion_ratio=round(num / den, 4) if den else None, implied_pair_phi=round(rho_num / rho_den, 4) if rho_den else None))
         print(sp, json.dumps(out['sports'][sp]))
-    json.dump(out, open(os.path.join(HERE, 'data', 'research', 'corr_same_night.json'), 'w'), indent=1)
+    out['filter'] = 'part1' if PART1_FILTER else 'total only'
+    json.dump(out, open(os.path.join(HERE, 'data', 'research', 'corr_same_night_part1.json' if PART1_FILTER else 'corr_same_night.json'), 'w'), indent=1)
 
 
 if __name__ == '__main__':
