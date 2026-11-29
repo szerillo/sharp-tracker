@@ -1,42 +1,42 @@
 {
- "built": "2026-11-29T02:04:50Z",
+ "built": "2026-11-29T02:16:09Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 18 min ago (allowed 20)"
+   "detail": "last built 6 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 11 min ago (allowed 60)"
+   "detail": "last built 22 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 11 min ago (allowed 60)"
+   "detail": "last built 22 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 2 min ago (allowed 60)"
+   "detail": "last built 13 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 69 min ago (allowed 300)"
+   "detail": "last built 16 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.6 h ago"
+   "detail": "newest sharp fill 0.8 h ago"
   },
   {
    "name": "open system bets all on the board",
@@ -58,15 +58,15 @@
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": true,
+   "ok": false,
    "level": "warn",
-   "detail": "1127 in the records, 0 missing from the tracker"
+   "detail": "1129 in the records, 3 missing from the tracker"
   },
   {
    "name": "Bet Labs list games on the board",
    "ok": false,
    "level": "warn",
-   "detail": "2 of today's list-bet listings not on the board: cfb_wind14 UCF @ Colorado (not on the board: no tool game matched (names, or the game is missing from the schedule)); cfb_wind14 UAB @ North Texas (matched a tool game, but the rule did not trigger)"
+   "detail": "2 of today's list-bet listings not on the board: cfb_wind14 UCF @ Colorado (not on the board: no tool game matched (names, or the game is missing from the schedule)); cfb_wind14 UAB @ North Texas (not on the board: no tool game matched (names, or the game is missing from the schedule))"
   },
   {
    "name": "paper ledgers kept every row",

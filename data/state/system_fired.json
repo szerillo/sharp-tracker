@@ -11186,7 +11186,10 @@
 "price": -113,
 "fair": null,
 "edge_pts": null,
-"why": "home favourite UGA -7.5, total 44.5: under (mined angle)"
+"why": "home favourite UGA -7.5, total 44.5: under (mined angle)",
+"void": true,
+"void_why": "rule no longer holds on the current line: home spread 2.5, total 44.5 (2026-11-29T01:59:48Z)",
+"void_at": "2026-11-29T01:59:48Z"
 },
 "401910046:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -11305,5 +11308,31 @@
 "edge_pts": -0.48,
 "why": "Novig home side mid 0.285 inside T-1.4h; audit band 20-35c",
 "restored": true
+},
+"401910058:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "0fdbcb626275",
+"ts": "2026-11-29T01:59:48Z",
+"market": "spread",
+"side": "home",
+"line": -9.5,
+"venue": "Caesars",
+"price": -115,
+"fair": 0.5116,
+"edge_pts": -2.33,
+"why": "home POR covers 68% of spreads this season (19 games), 2 days rest: home spread (mined angle)"
+},
+"401910055:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "58d280ffdea5",
+"ts": "2026-11-29T01:59:48Z",
+"market": "spread",
+"side": "home",
+"line": -4.5,
+"venue": "FD",
+"price": -112,
+"fair": 0.51208,
+"edge_pts": -1.62,
+"why": "home DET covers 61% of spreads this season (18 games), 2 days rest: home spread (mined angle)"
 }
 }
