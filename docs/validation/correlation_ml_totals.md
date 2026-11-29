@@ -131,7 +131,7 @@ them as 100% more.
 - Regular season only. Pushes and ties are dropped from each pair.
 - Measured on results, not P/L at actual prices; the variance ratios use fair closing prices.
 
-## Part 2: team total vs side. Pre-registration (written and committed before looking, 11/29/2026 1:10 AM ET)
+## Part 2: team total vs side. Pre-registration (written and committed before looking, 11/29/2026 12:50 AM ET, b89d972471)
 
 The 11/28 test left team total vs side unmeasured. Same data, filters, definitions and decision rule as above (Pinnacle closes,
 CFB/NFL/NBA/NHL/CBB, 2020 to 11/28/2026 regular season, |phi| >= 0.15 = one position; 300-game floor per band; pushes dropped).
@@ -147,3 +147,40 @@ CFB/NFL/NBA/NHL/CBB, 2020 to 11/28/2026 regular season, |phi| >= 0.15 = one posi
 - Reported per sport and by the favorite's price band, with n, 95% interval, joint rates against the product, and the 2-bet variance
   ratio (both legs at even money for spread and team total, ML at the fair close).
 - Script: `sharp/research/corr_tt_side.py`. Run once.
+
+## Part 2 results (run once, 11/29/2026 1:00 AM ET; `data/research/corr_tt_side.json`)
+
+Answer: a team total and a side in the same game are strongly correlated in every sport, every direction and every price band. They
+are one position. Every phi below is far past 0.15, and every 95% interval is tight.
+
+| Sport | Games | Fav team over + fav covers | Dog team over + dog covers | Fav team over + fav ML | Dog team over + dog ML |
+|---|---|---|---|---|---|
+| CFB | 4,687 | +0.518 (n 4,548) | +0.486 (4,537) | +0.371 (4,652) | +0.378 (4,641) |
+| NFL | 1,346 | +0.443 (1,290) | +0.524 (1,299) | +0.424 (1,323) | +0.425 (1,332) |
+| NBA | 7,317 | +0.402 (7,135) | +0.420 (7,129) | +0.392 (7,258) | +0.361 (7,252) |
+| NHL | 7,698 | +0.609 (7,175) | +0.546 (7,262) | +0.566 (7,175) | +0.580 (7,262) |
+| CBB | 25,770 | +0.376 (25,052) | +0.413 (25,037) | +0.325 (25,519) | +0.350 (25,504) |
+
+Lowest in any band with 300+ games: CBB -400+ dog team over + dog ML, +0.234 (6,442). Spread pairs run +0.36 to +0.61 in every band.
+
+The JXST case: JXST team total Under + DEL -2.5 is "JXST under" with "DEL covers". It equals the dog-team-over-vs-dog-covers phi
+with both sides flipped: +0.41 to +0.52 by sport. Strongly one position. A team Under + the other side's spread, or a team Over + its
+own spread, both stack.
+
+Joint rates (fav team over + fav covers vs the product): CFB 37.9% vs 24.9%, NFL 35.2% vs 24.1%, NBA 35.4% vs 25.3%, NHL 31.8% vs
+17.0%, CBB 34.5% vs 25.1%.
+
+Two-bet risk (variance of the 2-bet P/L over the independent case): team over + own cover 1.38 to 1.61 (NHL 1.61, CFB 1.52, NFL 1.44 to
+1.52, NBA 1.40 to 1.42, CBB 1.38 to 1.41); team over + own ML 1.25 to 1.55. The opposite pairing (team over + the other side
+covering) is a partial hedge: 0.39 to 0.62.
+
+### Updated rule for Kirk (both parts)
+
+- Side + same-game total: independent (part 1).
+- Team total + same-game total, same direction: one position (part 1 control, +0.49 to +0.63).
+- Team total + side that wins with it (team Over + that team's side; team Under + the other team's side): one position (+0.23 to +0.61).
+- Team total + side that wins against it (team Over + the other team's side; team Under + that team's side): a partial hedge, not
+  extra exposure.
+
+Limit, as pre-registered: team totals here are implied from the closing spread and total, not the posted team-total line and price.
+
