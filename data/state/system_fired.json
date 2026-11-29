@@ -11076,7 +11076,11 @@
 "price": -122,
 "fair": 0.52871,
 "edge_pts": -2.08,
-"why": "CHI opened +195 on the moneyline: +1.5 on a big dog"
+"why": "CHI opened +195 on the moneyline: +1.5 on a big dog",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_pl_dog_bigml vs xch_homedog_fade)",
+"void_at": "2026-11-29T17:30:18Z",
+"untracked": "nhl_pl_dog_bigml vs xch_homedog_fade"
 },
 "401892824:nhl_pl_dog_bigml": {
 "tag": "nhl_pl_dog_bigml",
@@ -11386,5 +11390,22 @@
 "fair": 0.71734,
 "edge_pts": -0.27,
 "why": "Novig home side mid 0.283 inside T-1.0h; audit band 20-35c"
+},
+"401892823:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "a9098e21872a",
+"ts": "2026-11-29T17:30:18Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -217,
+"fair": 0.68689,
+"edge_pts": 0.19,
+"why": "Novig home side mid 0.318 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_pl_dog_bigml)",
+"void_at": "2026-11-29T17:30:18Z",
+"untracked": "xch_homedog_fade vs nhl_pl_dog_bigml"
 }
 }
