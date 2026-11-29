@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T22:24:54Z",
+ "built": "2026-11-29T22:32:45Z",
  "rows": [
   {
    "cond": "0x6912af035c67301312e532ffe601465bd5e51a297a436f38682cf714f109bd5b",
@@ -191,7 +191,7 @@
    "best_rank": 49,
    "usd": 1052,
    "paid": 0.376,
-   "ask": 0.4,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-det-2026-11-29",
    "other": null,
@@ -320,6 +320,44 @@
    }
   },
   {
+   "cond": "0xac9d6ea003fbeb2d888b8fb205597637cb6c25bedfc87f9184b712d3011ad35e",
+   "slug": "nba-orl-det-2026-11-29",
+   "title": "Magic vs. Pistons",
+   "mtype": "spread",
+   "start": "2026-11-29T23:00:00Z",
+   "bet": "Magic +3.5",
+   "side": "Magic",
+   "flagged": "2026-11-29T22:26:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 3156,
+   "paid": 0.524,
+   "ask": 0.51,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-det-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910055",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "DET",
+   "away_name": "Orlando Magic",
+   "home_name": "Detroit Pistons",
+   "game_start": "2026-11-29T23:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0xbd2c1a4dcd0f99537e1191e4e70c6e6ee799270486f1f0ca9c5df594420fd9cc",
    "slug": "nfl-lv-cle-2026-11-29",
    "title": "Raiders vs. Browns",
@@ -335,7 +373,7 @@
    "best_rank": 143,
    "usd": 13204,
    "paid": 0.57,
-   "ask": 0.56,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-lv-cle-2026-11-29",
    "other": null,
@@ -728,9 +766,6 @@
    "home_name": "Boston Bruins",
    "game_start": "2026-11-29T22:00Z",
    "side_std": "home",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -811,7 +846,11 @@
     "first": "2026-11-29T21:00:05Z"
    },
    "exit_bid": 0.16,
-   "kalshi_against": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 83.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910058",
    "sport": "nba",
@@ -823,9 +862,12 @@
    "game_start": "2026-11-29T23:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.1771,
@@ -949,6 +991,14 @@
     "usd": 1847
    },
    "against": null
+  },
+  "401910055:nba_ats_hot_home": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 3156
+   }
   }
  },
  "by_event": {
@@ -978,6 +1028,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 204
+   }
+  },
+  "401910055|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 3156
    }
   },
   "401910056|ml": {
