@@ -10178,7 +10178,11 @@
 "price": -108,
 "fair": 0.51151,
 "edge_pts": -0.85,
-"why": "ARI +7.5 at home"
+"why": "ARI +7.5 at home",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_home_dog_7510 vs xch_homedog_fade)",
+"void_at": "2026-11-29T20:05:43Z",
+"untracked": "nfl_home_dog_7510 vs xch_homedog_fade"
 },
 "401873091:wind1014_1h": {
 "tag": "wind1014_1h",
@@ -11433,5 +11437,22 @@
 "fair": null,
 "edge_pts": null,
 "why": "DET (favourite) off 10 days: dog ATL"
+},
+"401873092:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "3e2d515e69db",
+"ts": "2026-11-29T20:03:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -270,
+"fair": 0.73138,
+"edge_pts": 0.14,
+"why": "Novig home side mid 0.273 inside T-1.4h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_home_dog_7510)",
+"void_at": "2026-11-29T20:05:43Z",
+"untracked": "xch_homedog_fade vs nfl_home_dog_7510"
 }
 }
