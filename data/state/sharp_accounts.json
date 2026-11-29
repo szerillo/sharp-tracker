@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T17:38:15Z",
+ "built": "2026-11-29T17:45:58Z",
  "rows": [
   {
    "cond": "0x366f6a89a00a04cb65cb37aec0d0ef2162b50a1efd7a409e4db7905137215c86",
@@ -316,7 +316,7 @@
    "game_start": "2026-11-29T18:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.4859,
@@ -486,7 +486,12 @@
    "home_name": "Cleveland Cavaliers",
    "game_start": "2026-11-29T20:30Z",
    "side_std": "under",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.5074,
@@ -978,7 +983,7 @@
    "best_rank": 43,
    "usd": 338,
    "paid": 0.48,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/epl-liv-sun-2026-12-02-more-markets",
    "other": null,
@@ -1258,7 +1263,7 @@
    "best_rank": 43,
    "usd": 370,
    "paid": 0.221,
-   "ask": 0.24,
+   "ask": 0.25,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-min-sac-2026-11-29",
    "other": {
@@ -1267,7 +1272,7 @@
     "usd": 274,
     "first": "2026-11-29T07:45:47Z"
    },
-   "exit_bid": 0.23,
+   "exit_bid": 0.24,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910060",
