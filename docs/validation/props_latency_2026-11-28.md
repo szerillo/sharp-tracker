@@ -1,5 +1,7 @@
 # Why props rows reach the board 10 to 50 minutes before the start (11/28/2026)
 
+Pre-registration: none here. The timing numbers are a descriptive audit of main's history; the backtest rows in section 2 are quoted from docs/nfl_props_2026-11-08.md, not re-run. First committed 7f7e6cc51b, 11/28 2:14 AM ET.
+
 Asked by Kirk for Sean (td_props_earlier). Research only: no live props logic changed. A draft change is in
 `docs/drafts/props_window_2026-11-28.patch` (applies cleanly, not applied; Kirk 11/28: leave it as a draft, Sean decides).
 

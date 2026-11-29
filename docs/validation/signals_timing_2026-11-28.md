@@ -1,5 +1,7 @@
 # signals.yml: where the time goes (11/28/2026)
 
+Pre-registration: none (descriptive timing audit). First committed e9703b5090, 11/28 3:01 AM ET.
+
 Research only, no change. Last 8 successful runs (11/28 early morning ET), from the GitHub run and step timestamps.
 
 - From dispatch to finish: queued 0.8 to 9.3 minutes (median about 5) behind the previous run, then 13.3 to 20.7 minutes running

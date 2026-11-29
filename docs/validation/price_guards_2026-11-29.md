@@ -1,5 +1,7 @@
 # What the two system price guards blocked (11/29/2026)
 
+Pre-registration: none. A descriptive count of recorded skip reasons; no hypothesis is tested and no rule rests on it. Committed 4b4174231d, 11/29 1:52 AM ET.
+
 Background: the 11/28 rules review listed two guards I added on 11/7 without Sean asking, both in `sharp/systems.py` paper_fill: a main
 spread or total is not filled past -150/+150 (puck and run lines exempt), and not filled more than 8 points worse than fair. Both
 decide whether a real-money system bet fills, so they were marked ASK SEAN. This measures what they did. Read only; nothing changed.

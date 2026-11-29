@@ -1,5 +1,7 @@
 # Append guard: no job drops rows on a rebase (11/27/2026)
 
+Pre-registration: none (a bug fix with its tests, and descriptive row audits of main's history). First committed 1d87a6b6b6, 11/27 11:08 PM ET.
+
 Approved by Sean 11/27 (td_append_guard). Tool and workflow change only; no rule, tier or record change.
 
 ## The bug
@@ -126,7 +128,7 @@ own trade total (for example 04:11Z at 0.113 for $18.82 and 04:25Z at 0.294 for 
 first row per ticker, so the record is unaffected. Left as logged (removing rows is a records change).
 
 
-## Next-day verification, 11/28 04:10Z to 11/29 04:10Z (run 11/28 11:20 PM ET)
+## Next-day verification, 11/28 04:10Z to 11/29 04:10Z (scheduled run fired 11/28 11:20 PM ET; committed 4485c0693a 11:28 PM)
 
 `sharp/research/row_audit.py` over main's history for the first full day after the fix (`docs/validation/row_audit_2026-11-28.json`):
 

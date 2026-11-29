@@ -3,7 +3,7 @@
 Asked by Sean 11/28/2026. Paper research only; no rule, sizing or board change. Results go below the pre-registration, which was
 committed before any outcome was computed.
 
-## Pre-registration (written and committed before looking, 11/28/2026)
+## Pre-registration (written and committed before looking: f1a56cf9de, 11/28/2026 6:47 PM ET)
 
 **Data.** `data/oddsapi/odds.sqlite` (games + results), Pinnacle closing lines only (`pin_close_home/away` are Pinnacle's de-vigged
 closing win probabilities; `pin_close_sp` the home spread; `pin_close_tot` the total). Sports: CFB, NFL, NBA, NHL, CBB. Games starting
@@ -45,7 +45,7 @@ estimate decides.
 **Script.** `sharp/research/corr_ml_totals.py` (committed with the results). Run once; any re-run with changed definitions gets a
 dated note here.
 
-## Results (run once, 11/28/2026 7:00 PM ET, `sharp/research/corr_ml_totals.py`; numbers in `data/research/corr_ml_totals.json`)
+## Results (pre-registration f1a56cf9de; run once at 6:47 PM ET 11/28/2026, 23:47:41Z, 36 seconds after it; committed 9223734e3f 6:50 PM; `sharp/research/corr_ml_totals.py`, numbers in `data/research/corr_ml_totals.json`)
 
 Answer: at the closing line, the side result and the total result are close to independent in all five sports. No pair reaches the
 pre-registered |phi| >= 0.15 in any sport or any band with 300+ games. The control (team total vs game total) comes out at
@@ -148,7 +148,7 @@ CFB/NFL/NBA/NHL/CBB, 2020 to 11/28/2026 regular season, |phi| >= 0.15 = one posi
   ratio (both legs at even money for spread and team total, ML at the fair close).
 - Script: `sharp/research/corr_tt_side.py`. Run once.
 
-## Part 2 results (run once, 11/29/2026 1:00 AM ET; `data/research/corr_tt_side.json`)
+## Part 2 results (pre-registration b89d972471; run once at 12:51 AM ET 11/29/2026, 05:51:01Z; committed b14806d2c7 12:53 AM; `sharp/research/corr_tt_side.py`, numbers in `data/research/corr_tt_side.json`)
 
 Answer: a team total and a side in the same game are strongly correlated in every sport, every direction and every price band. They
 are one position. Every phi below is far past 0.15, and every 95% interval is tight.

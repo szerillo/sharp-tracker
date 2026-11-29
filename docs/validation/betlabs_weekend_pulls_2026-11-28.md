@@ -1,5 +1,7 @@
 # First weekend Bet Labs pulls, Sat 11/28/2026
 
+Pre-registration: none (descriptive check of the scheduled pulls). Committed 97ea9985c6, 11/28 3:16 PM ET.
+
 Checked 3:10 PM ET from the scheduled-task run records, main's commit history and the signals board audit. Read only on Bet Labs.
 
 ## The pulls
