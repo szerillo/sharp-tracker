@@ -176,3 +176,26 @@ is still in git history.
 After the fix (Kalshi trades, 2026-11-28 file): 171 pushes; 32 dropped trades, the last at 04:14Z (the fix went live at 04:08Z;
 188,100 trades lost before it); none in the 139 pushes after.
 
+## All 10 tapes, 2026-11-28 files (run 11/29 2:30 AM ET; data in `docs/validation/tape_audit_2026-11-28.jsonl`)
+
+Every version of each 11/28 file on main streamed from GitHub; the fix is counted live from 04:10Z (deploy 04:08Z). "Missing now" =
+rows on main at any push that are not on main now. Kalshi trades matched on the trade (ticker, time, price, count, taker side).
+
+| Tape | Pushes (after the fix) | Rows on main now | Rows dropped by pushes after the fix | Missing now | Of those written after the fix |
+|---|---|---|---|---|---|
+| cbb ticks5 | 170 (169) | 273,080 | 0 | 0 | 0 |
+| cfb ticks5 | 170 (169) | 309,122 | 0 | 0 | 0 |
+| nba ticks5 | 170 (169) | 83,062 | 0 | 0 | 0 |
+| nhl ticks5 | 170 (169) | 122,141 | 0 | 0 | 0 |
+| nfl ticks5 | 170 (169) | 176,906 | 0 | 0 | 0 |
+| soccer ticks5 | 170 (169) | 330,406 | 0 | 0 | 0 |
+| mma ticks5 | 170 (169) | 15,524 | 0 | 0 | 0 |
+| tennis ticks5 | 170 (169) | 80,754 | 0 | 0 | 0 |
+| novig trades5 | 171 (139) | 186,907 | 9,087 (one push, 04:14Z) | 9,074 | 0 |
+| kalshi trades5 | 171 (139) | 1,370,917 trades | 188,100 (one push, 04:14Z) | 188,100 | 0 |
+
+The ticks5 files are dated by US Eastern time, so their 11/28 file started at 05:00Z, after the fix: clean. The two trade tapes are
+dated by UTC, so their 11/28 file began four hours before the fix. Their only post-fix drop is the 04:14Z push from a prices_fast run
+triggered before the deploy (it ran the old workflow), which cost 9,074 Novig and 188,100 Kalshi trades. Every row written after the
+fix is on main.
+
