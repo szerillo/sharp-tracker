@@ -1,82 +1,6 @@
 {
- "built": "2026-11-29T01:46:21Z",
+ "built": "2026-11-29T02:02:23Z",
  "rows": [
-  {
-   "cond": "0xa4ecaf696c583955b8db52f216c0852c38936297c756f067843ec194eda5448e",
-   "slug": "nba-orl-was-2026-11-28",
-   "title": "Magic vs. Wizards",
-   "mtype": "spread",
-   "start": "2026-11-28T22:00:00Z",
-   "bet": "Magic -4.5",
-   "side": "Magic",
-   "flagged": "2026-11-28T21:01:20Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 49,
-   "usd": 8437,
-   "paid": 0.545,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-was-2026-11-28",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910046",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "WSH",
-   "away_name": "Orlando Magic",
-   "home_name": "Washington Wizards",
-   "game_start": "2026-11-28T22:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
-  {
-   "cond": "0xbfb31c39f482507f83568848499cd989bf60f8c8f606b6d5eef3f51f7585ee6a",
-   "slug": "nba-orl-was-2026-11-28",
-   "title": "Magic vs. Wizards",
-   "mtype": "ml",
-   "start": "2026-11-28T22:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-11-28T20:15:12Z",
-   "why": "3 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 3,
-   "best_rank": 42,
-   "usd": 7324,
-   "paid": 0.622,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-was-2026-11-28",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910046",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "WSH",
-   "away_name": "Orlando Magic",
-   "home_name": "Washington Wizards",
-   "game_start": "2026-11-28T22:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.5966,
-   "books": null
-  },
   {
    "cond": "0xe54d70ac827be18541c1314dace543d78773235eff0ac5662210dfcff1ea3076",
    "slug": "cfb-boise-colst-2026-11-28",
@@ -547,7 +471,7 @@
    "best_rank": 79,
    "usd": 6651,
    "paid": 0.32,
-   "ask": 0.34,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-sj-col-2026-11-28",
    "other": null,
@@ -1019,7 +943,7 @@
    "best_rank": 49,
    "usd": 877,
    "paid": 0.225,
-   "ask": 0.23,
+   "ask": 0.22,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nop-por-2026-11-29",
    "other": null,
@@ -1165,6 +1089,51 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x6ab9743b318739e38ff6d702fcd661a95a234ba7faeacb2c690f1824d09a6b3e",
+   "slug": "nfl-kc-la-2026-12-04",
+   "title": "Chiefs vs. Rams",
+   "mtype": "ml",
+   "start": "2026-12-04T01:15:00Z",
+   "bet": "Chiefs ML",
+   "side": "Chiefs",
+   "flagged": "2026-11-29T01:58:54Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 188,
+   "paid": 0.52,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-kc-la-2026-12-04",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873096",
+   "sport": "nfl",
+   "league": null,
+   "away": "KC",
+   "home": "LAR",
+   "away_name": "Kansas City Chiefs",
+   "home_name": "Los Angeles Rams",
+   "game_start": "2026-12-04T01:15Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-11-29T01:02:13Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.525,
+     "Kalshi": 0.55
+    }
+   }
   },
   {
    "cond": "0x2c8967d77c0c1a2866d88d441a41d215ea4fe8895e9c070d590b4e944f6ab052",
@@ -1499,6 +1468,13 @@
     "usd": 13204
    }
   },
+  "401873096|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 188
+   }
+  },
   "401910054|total": {
    "under": {
     "n": 1,
@@ -1565,13 +1541,6 @@
     "n": 2,
     "best_rank": 43,
     "usd": 370
-   }
-  },
-  "401892820|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 6651
    }
   },
   "401892824|ml": {
