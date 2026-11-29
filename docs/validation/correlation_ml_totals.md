@@ -185,7 +185,7 @@ covering) is a partial hedge: 0.39 to 0.62.
 Limit, as pre-registered: team totals here are implied from the closing spread and total, not the posted team-total line and price.
 
 
-## Part 3: same-night totals across games. Pre-registration (written and committed before looking, 11/29/2026)
+## Part 3: same-night totals across games. Pre-registration (written and committed before looking: 9516c1b75b, 11/29/2026 2:09 AM ET)
 
 Question: when the board holds several totals in different games on the same night (a card of CBB unders, two NHL unders), are they
 one position? Picked over first half vs full game, which needs first-half closing lines (the Odds API derivative pulls hold
@@ -205,8 +205,39 @@ pushes dropped, |phi| >= 0.15 = one position).
 - Control (should be about 0): pairs of games in the same sport on dates exactly 7 days apart.
 - Script: `sharp/research/corr_same_night.py`. Run once.
 
-Correction to the Part 3 pre-registration, committed before running (11/29/2026 2:12 AM ET):
+Correction to the Part 3 pre-registration, committed before running (af8f545705, 11/29/2026 2:09 AM ET):
 - Card risk: the binomial variance uses the sport's pooled Over rate over the whole sample, not each night's own rate (a night's own
   rate is computed from the same count, which makes the ratio close to 1 by construction).
 - Same-conference pairs are dropped: the `conf` result field is a conference-game flag (0 or 1), not the conference name, so it
   cannot pair games by conference. No substitute is used.
+
+## Part 3 results (pre-registration 9516c1b75b, corrected af8f545705; run once 11/29/2026; `sharp/research/corr_same_night.py`, numbers in `data/research/corr_same_night.json`)
+
+Deviation, found after the run: Part 3 kept every game with a closing total and a final score; Part 1 also required the ML and spread
+closes. So Part 3 has more games (CFB 5,040 vs 4,687; NFL 1,733 vs 1,346; CBB 28,546 vs 25,770). Not re-run with Part 1's filter.
+
+Answer: totals in different games on the same night are independent. No sport comes close to 0.15.
+
+| Sport | Games | Nights | Same-night phi (95% night bootstrap) | Pairs | Within 60 min phi | Control, 7 days apart |
+|---|---|---|---|---|---|---|
+| CFB | 5,040 | 337 | +0.004 (-0.005, +0.012) | 94,877 | +0.009 (-0.006, +0.026) | -0.001 |
+| NFL | 1,733 | 155 | +0.004 (-0.017, +0.025) | 8,288 | +0.028 (-0.005, +0.065) | -0.006 |
+| NBA | 7,253 | 980 | +0.004 (-0.009, +0.017) | 27,037 | +0.009 (-0.008, +0.025) | -0.001 |
+| NHL | 7,355 | 1,014 | -0.007 (-0.018, +0.003) | 29,214 | -0.013 (-0.028, +0.002) | -0.007 |
+| CBB | 28,546 | 852 | +0.002 (0.000, +0.005) | 827,187 | +0.003 (-0.001, +0.007) | +0.000 |
+
+Card risk (nights with 5+ games; variance of the night's Over count over the binomial variance at the sport's pooled Over rate):
+
+| Sport | Nights | Games per night | Dispersion ratio | Implied pairwise phi |
+|---|---|---|---|---|
+| CFB | 135 | 32.5 | 1.17 | +0.004 |
+| NFL | 118 | 12.2 | 1.03 | +0.003 |
+| NBA | 827 | 8.2 | 1.04 | +0.005 |
+| NHL | 714 | 8.9 | 0.93 | -0.008 |
+| CBB | 790 | 35.9 | 1.15 | +0.003 |
+
+A pairwise phi of +0.003 is nothing for 2 to 5 bets (variance up about 1%), and it only adds up across a whole slate: on a 36-game CBB
+night it is the 15% shown. The pooled rate also folds in season drift in the Over rate, so these ratios are an upper bound.
+
+Rule: totals in different games on the same night count as separate bets, in every sport.
+

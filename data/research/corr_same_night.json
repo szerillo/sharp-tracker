@@ -1,0 +1,162 @@
+{
+ "built": "2026-11-29T07:10:28Z",
+ "prereg": "9516c1b75b",
+ "correction": "af8f545705",
+ "sports": {
+  "cfb": {
+   "games": 5040,
+   "over_rate": 0.5026,
+   "same_night": {
+    "nights": 337,
+    "pairs": 94877,
+    "phi": 0.0036,
+    "lo": -0.0046,
+    "hi": 0.0121
+   },
+   "within_60_min": {
+    "nights": 337,
+    "pairs": 24322,
+    "phi": 0.0091,
+    "lo": -0.0056,
+    "hi": 0.026
+   },
+   "control_7_days_apart": {
+    "nights": 364,
+    "pairs": 179000,
+    "phi": -0.001,
+    "lo": -0.0053,
+    "hi": 0.0029
+   },
+   "card": {
+    "nights_5plus": 135,
+    "avg_games": 32.5,
+    "dispersion_ratio": 1.1738,
+    "implied_pair_phi": 0.004
+   }
+  },
+  "nfl": {
+   "games": 1733,
+   "over_rate": 0.4968,
+   "same_night": {
+    "nights": 155,
+    "pairs": 8288,
+    "phi": 0.0039,
+    "lo": -0.0166,
+    "hi": 0.0253
+   },
+   "within_60_min": {
+    "nights": 155,
+    "pairs": 3637,
+    "phi": 0.0283,
+    "lo": -0.0053,
+    "hi": 0.0648
+   },
+   "control_7_days_apart": {
+    "nights": 315,
+    "pairs": 16603,
+    "phi": -0.0062,
+    "lo": -0.0231,
+    "hi": 0.0086
+   },
+   "card": {
+    "nights_5plus": 118,
+    "avg_games": 12.2,
+    "dispersion_ratio": 1.0349,
+    "implied_pair_phi": 0.0031
+   }
+  },
+  "nba": {
+   "games": 7253,
+   "over_rate": 0.5065,
+   "same_night": {
+    "nights": 980,
+    "pairs": 27037,
+    "phi": 0.0043,
+    "lo": -0.0086,
+    "hi": 0.0173
+   },
+   "within_60_min": {
+    "nights": 980,
+    "pairs": 14343,
+    "phi": 0.0086,
+    "lo": -0.0079,
+    "hi": 0.0252
+   },
+   "control_7_days_apart": {
+    "nights": 891,
+    "pairs": 50470,
+    "phi": -0.001,
+    "lo": -0.0098,
+    "hi": 0.0088
+   },
+   "card": {
+    "nights_5plus": 827,
+    "avg_games": 8.2,
+    "dispersion_ratio": 1.0406,
+    "implied_pair_phi": 0.0052
+   }
+  },
+  "nhl": {
+   "games": 7355,
+   "over_rate": 0.5027,
+   "same_night": {
+    "nights": 1014,
+    "pairs": 29214,
+    "phi": -0.0073,
+    "lo": -0.0181,
+    "hi": 0.003
+   },
+   "within_60_min": {
+    "nights": 1014,
+    "pairs": 13455,
+    "phi": -0.0126,
+    "lo": -0.0284,
+    "hi": 0.0023
+   },
+   "control_7_days_apart": {
+    "nights": 960,
+    "pairs": 53886,
+    "phi": -0.0074,
+    "lo": -0.0153,
+    "hi": 0.0001
+   },
+   "card": {
+    "nights_5plus": 714,
+    "avg_games": 8.9,
+    "dispersion_ratio": 0.9276,
+    "implied_pair_phi": -0.0082
+   }
+  },
+  "cbb": {
+   "games": 28546,
+   "over_rate": 0.5055,
+   "same_night": {
+    "nights": 852,
+    "pairs": 827187,
+    "phi": 0.0024,
+    "lo": 0.0,
+    "hi": 0.0048
+   },
+   "within_60_min": {
+    "nights": 852,
+    "pairs": 297644,
+    "phi": 0.003,
+    "lo": -0.0006,
+    "hi": 0.0071
+   },
+   "control_7_days_apart": {
+    "nights": 804,
+    "pairs": 1485699,
+    "phi": 0.0002,
+    "lo": -0.0017,
+    "hi": 0.0019
+   },
+   "card": {
+    "nights_5plus": 790,
+    "avg_games": 35.9,
+    "dispersion_ratio": 1.15,
+    "implied_pair_phi": 0.0026
+   }
+  }
+ }
+}
