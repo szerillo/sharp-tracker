@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T14:35:39Z",
+ "built": "2026-11-29T14:55:50Z",
  "rows": [
   {
    "cond": "0xfe36835352ebff24d6bb28a3c412c2f1315a49b21d43fec10d8f591bf71715e5",
@@ -485,7 +485,7 @@
    "game_start": "2026-11-29T18:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -706,6 +706,9 @@
    "home_name": "Toronto Raptors",
    "game_start": "2026-11-29T23:00Z",
    "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -1475,6 +1478,13 @@
     "usd": 278
    }
   },
+  "401923263|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 1470
+   }
+  },
   "401921288|total": {
    "under": {
     "n": 1,
@@ -1482,11 +1492,25 @@
     "usd": 113
    }
   },
+  "401926145|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 736
+   }
+  },
   "401921192|total": {
    "under": {
     "n": 1,
     "best_rank": 132,
     "usd": 121
+   }
+  },
+  "401917552|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 720
    }
   },
   "401909496|ml": {
