@@ -150,3 +150,27 @@ The merge driver is doing real work: signals run logs show `[append_merge]` line
 many rows as either side (for example fills `current 906, other 907 -> 907`, sharp_paper `current 554, other 553 -> 554`). None in 12
 prices_fast runs checked (no overlapping edits there since prices_fast checks out current main). prices_fast since the fix: 60
 successful runs, 39 cancelled (queued runs superseded, as designed), no failures.
+
+## All 11/27 tapes (11/29 01:30 ET; each version streamed from GitHub, distinct rows ever on main that day vs on main now)
+
+| Tape (2026-11-27) | Pushes | Distinct rows ever | Rows lost | Lost |
+|---|---|---|---|---|
+| kalshi trades5 | 132 | 1,560,315 trades | 704,336 | 45.1% |
+| soccer ticks5 | 163 | 388,466 | 33,678 | 8.7% |
+| cfb ticks5 | 163 | 513,052 | 42,969 | 8.4% |
+| mma ticks5 | 162 | 14,424 | 1,240 | 8.6% |
+| nhl ticks5 | | 170,745 | 13,253 | 7.8% |
+| nba ticks5 | | 143,450 | 10,444 | 7.3% |
+| nfl ticks5 | 163 | 165,566 | 11,700 | 7.1% |
+| novig trades5 | 132 | 158,029 trades | 17,880 | 11.3% |
+| cbb ticks5 | 163 | 276,149 | 12,226 | 4.4% |
+| tennis ticks5 | 163 | 109,246 | 3,862 | 3.5% |
+
+Kalshi trades are matched on the trade itself (ticker, time, price, count, taker side), not on the logging fields (`seen`, `block`), so
+a re-fetched trade is not counted twice. Kalshi was the worst because two copies of the day file alternated: 87 of 132 pushes replaced
+the whole file with the other copy (no trade in common), so each push dropped everything the other had just added. Every lost row
+is still in git history.
+
+After the fix (Kalshi trades, 2026-11-28 file): 171 pushes; 32 dropped trades, the last at 04:14Z (the fix went live at 04:08Z;
+188,100 trades lost before it); none in the 139 pushes after.
+
