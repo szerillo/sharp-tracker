@@ -1,11 +1,11 @@
 {
- "built": "2026-11-29T01:25:20Z",
+ "built": "2026-11-29T01:41:55Z",
  "record": {
-  "n": 342,
+  "n": 343,
   "won": 149,
-  "lost": 193,
-  "units": -3.33,
-  "roi": -3.9
+  "lost": 194,
+  "units": -3.58,
+  "roi": -4.2
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 68,
+  "n": 69,
   "all_checkable": {
-   "n": 68,
+   "n": 69,
    "won": 26,
-   "lost": 42,
-   "units": -2.66,
-   "roi": -15.7
+   "lost": 43,
+   "units": -2.91,
+   "roi": -16.9
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 18,
+   "n": 19,
    "won": 8,
-   "lost": 10,
-   "units": -0.03,
-   "roi": -0.6
+   "lost": 11,
+   "units": -0.28,
+   "roi": -5.9
   },
-  "verdict": "pending: 68 of 100"
+  "verdict": "pending: 69 of 100"
  },
  "rows": [
   {
@@ -240,31 +240,6 @@
    "qty_best": 432084,
    "wide": false,
    "team": null,
-   "checkable": true
-  },
-  {
-   "key": "401927367|ml|home",
-   "sport": "cbb",
-   "event_id": "401927367",
-   "game": "DRKE @ NDSU",
-   "start": "2026-11-28T23:00Z",
-   "market": "ml",
-   "side": "home",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.35,
-   "fair": 0.366,
-   "fair_power": 0.3581,
-   "venue_fair": 0.3483,
-   "fair_gap": 1.8,
-   "ev": 4.6,
-   "move": 1.9,
-   "flagged": "2026-11-28T22:17:40Z",
-   "venue_ts": "2026-11-28T21:47:13Z",
-   "pin_ts": "2026-11-28T21:47:13Z",
-   "qty_best": 158142,
-   "wide": false,
-   "team": "NDSU",
    "checkable": true
   },
   {
