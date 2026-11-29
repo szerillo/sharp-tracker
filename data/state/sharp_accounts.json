@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T12:25:36Z",
+ "built": "2026-11-29T12:34:31Z",
  "rows": [
   {
    "cond": "0xfe36835352ebff24d6bb28a3c412c2f1315a49b21d43fec10d8f591bf71715e5",
@@ -215,8 +215,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4161,
    "inside_fair": false,
+   "fair_board": 0.4161,
    "books": {
     "at": "2026-11-29T06:08:25Z",
     "fair": 0.4161,
@@ -320,6 +320,91 @@
      "DK": 0.5122
     }
    }
+  },
+  {
+   "cond": "0x44af95c871127be21c2a6879c7887001f43b8d6789a6a884ab91f0b4c172493a",
+   "slug": "nfl-nyg-ind-2026-11-29",
+   "title": "Giants vs. Colts",
+   "mtype": "ml",
+   "start": "2026-11-29T18:00:00Z",
+   "bet": "Colts ML",
+   "side": "Colts",
+   "flagged": "2026-11-29T12:32:23Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 13612,
+   "paid": 0.31,
+   "ask": 0.32,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-nyg-ind-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873088",
+   "sport": "nfl",
+   "league": null,
+   "away": "NYG",
+   "home": "IND",
+   "away_name": "New York Giants",
+   "home_name": "Indianapolis Colts",
+   "game_start": "2026-11-29T18:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": 0.3018,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-11-29T06:08:25Z",
+    "fair": 0.3018,
+    "q": {
+     "Novig": 0.305,
+     "Caesars": 0.3226,
+     "DK": 0.3268,
+     "FD": 0.3279
+    }
+   }
+  },
+  {
+   "cond": "0xa62eb4d60244dce5f14d85d38f73a799e985265f73cdaffb5a4293c43b0b00c2",
+   "slug": "nfl-nyg-ind-2026-11-29",
+   "title": "Giants vs. Colts",
+   "mtype": "spread",
+   "start": "2026-11-29T18:00:00Z",
+   "bet": "Colts +4.5",
+   "side": "Colts",
+   "flagged": "2026-11-29T12:34:02Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 15371,
+   "paid": 0.5,
+   "ask": 0.51,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-nyg-ind-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873088",
+   "sport": "nfl",
+   "league": null,
+   "away": "NYG",
+   "home": "IND",
+   "away_name": "New York Giants",
+   "home_name": "Indianapolis Colts",
+   "game_start": "2026-11-29T18:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x6912af035c67301312e532ffe601465bd5e51a297a436f38682cf714f109bd5b",
@@ -1065,6 +1150,20 @@
   }
  },
  "by_event": {
+  "401873088|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 13612
+   }
+  },
+  "401873088|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 15371
+   }
+  },
   "401873084|spread": {
    "away": {
     "n": 1,
