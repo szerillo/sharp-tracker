@@ -130,3 +130,20 @@ them as 100% more.
 - NFL is the thinnest sample (1,346 games; Pinnacle ML closes for about half of 2024-2026), and its intervals are about +/-0.055.
 - Regular season only. Pushes and ties are dropped from each pair.
 - Measured on results, not P/L at actual prices; the variance ratios use fair closing prices.
+
+## Part 2: team total vs side. Pre-registration (written and committed before looking, 11/29/2026 1:10 AM ET)
+
+The 11/28 test left team total vs side unmeasured. Same data, filters, definitions and decision rule as above (Pinnacle closes,
+CFB/NFL/NBA/NHL/CBB, 2020 to 11/28/2026 regular season, |phi| >= 0.15 = one position; 300-game floor per band; pushes dropped).
+
+- Team total line: the database holds no team-total market, so each team's implied total from the closing lines is used, as in the
+  control above: favorite (total + margin) / 2, dog (total - margin) / 2. Result: the team scored over it (exact hit dropped).
+  Limit, stated now: a posted team-total line can differ from this by a half point or more, and its price is not known.
+- Pairs, for the favorite and for the dog separately:
+  1. team over its total vs the same team covering the closing spread;
+  2. team over its total vs the same team winning the ML;
+  3. team over its total vs the OTHER team covering (the JXST team total Under + DEL -2.5 case: phi(JXST over, DEL covers) is the same
+     number with the sign flipped, as a JXST cover is a DEL non-cover).
+- Reported per sport and by the favorite's price band, with n, 95% interval, joint rates against the product, and the 2-bet variance
+  ratio (both legs at even money for spread and team total, ML at the fair close).
+- Script: `sharp/research/corr_tt_side.py`. Run once.
