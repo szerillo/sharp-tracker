@@ -1,11 +1,11 @@
 {
- "built": "2026-11-29T21:28:24Z",
+ "built": "2026-11-29T21:45:09Z",
  "record": {
-  "n": 354,
-  "won": 152,
-  "lost": 202,
-  "units": -4.62,
-  "roi": -5.2
+  "n": 357,
+  "won": 153,
+  "lost": 204,
+  "units": -4.85,
+  "roi": -5.4
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 80,
+  "n": 83,
   "all_checkable": {
-   "n": 80,
-   "won": 29,
-   "lost": 51,
-   "units": -3.95,
-   "roi": -19.8
+   "n": 83,
+   "won": 30,
+   "lost": 53,
+   "units": -4.17,
+   "roi": -20.1
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 30,
-   "won": 11,
-   "lost": 19,
-   "units": -1.32,
-   "roi": -17.5
+   "n": 33,
+   "won": 12,
+   "lost": 21,
+   "units": -1.54,
+   "roi": -18.7
   },
-  "verdict": "pending: 80 of 100"
+  "verdict": "pending: 83 of 100"
  },
  "rows": [
   {
@@ -65,31 +65,6 @@
    "qty_best": null,
    "wide": false,
    "team": "MIA",
-   "checkable": true
-  },
-  {
-   "key": "401924898|ml|home",
-   "sport": "cbb",
-   "event_id": "401924898",
-   "game": "USU @ UNM",
-   "start": "2026-11-29T19:00Z",
-   "market": "ml",
-   "side": "home",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.475,
-   "fair": 0.4866,
-   "fair_power": 0.4859,
-   "venue_fair": 0.4726,
-   "fair_gap": 1.4,
-   "ev": 2.4,
-   "move": 1.9,
-   "flagged": "2026-11-29T14:26:34Z",
-   "venue_ts": "2026-11-29T14:04:43Z",
-   "pin_ts": "2026-11-29T14:04:43Z",
-   "qty_best": 13451,
-   "wide": false,
-   "team": "UNM",
    "checkable": true
   },
   {
@@ -165,56 +140,6 @@
    "qty_best": 1444600,
    "wide": false,
    "team": "TXSO",
-   "checkable": true
-  },
-  {
-   "key": "401873088|ml|home",
-   "sport": "nfl",
-   "event_id": "401873088",
-   "game": "NYG @ IND",
-   "start": "2026-11-29T18:00Z",
-   "market": "ml",
-   "side": "home",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.34,
-   "fair": 0.3477,
-   "fair_power": 0.3416,
-   "venue_fair": 0.3383,
-   "fair_gap": 0.9,
-   "ev": 2.3,
-   "move": 3.1,
-   "flagged": "2026-11-29T17:46:29Z",
-   "venue_ts": "2026-11-29T17:28:01Z",
-   "pin_ts": "2026-11-29T17:28:01Z",
-   "qty_best": 38253779,
-   "wide": false,
-   "team": "IND",
-   "checkable": true
-  },
-  {
-   "key": "401924898|ml|away",
-   "sport": "cbb",
-   "event_id": "401924898",
-   "game": "USU @ UNM",
-   "start": "2026-11-29T19:00Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.46,
-   "fair": 0.4693,
-   "fair_power": 0.4675,
-   "venue_fair": 0.4577,
-   "fair_gap": 1.2,
-   "ev": 2.0,
-   "move": 1.1,
-   "flagged": "2026-11-29T18:19:13Z",
-   "venue_ts": "2026-11-29T18:01:31Z",
-   "pin_ts": "2026-11-29T18:01:31Z",
-   "qty_best": 30100,
-   "wide": false,
-   "team": "USU",
    "checkable": true
   },
   {
