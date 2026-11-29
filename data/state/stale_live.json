@@ -1,11 +1,11 @@
 {
- "built": "2026-11-29T02:29:38Z",
+ "built": "2026-11-29T02:48:42Z",
  "record": {
-  "n": 343,
-  "won": 149,
-  "lost": 194,
-  "units": -3.58,
-  "roi": -4.2
+  "n": 346,
+  "won": 151,
+  "lost": 195,
+  "units": -3.12,
+  "roi": -3.6
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 69,
+  "n": 72,
   "all_checkable": {
-   "n": 69,
-   "won": 26,
-   "lost": 43,
-   "units": -2.91,
-   "roi": -16.9
+   "n": 72,
+   "won": 28,
+   "lost": 44,
+   "units": -2.45,
+   "roi": -13.6
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 19,
-   "won": 8,
-   "lost": 11,
-   "units": -0.28,
-   "roi": -5.9
+   "n": 22,
+   "won": 10,
+   "lost": 12,
+   "units": 0.18,
+   "roi": 3.3
   },
-  "verdict": "pending: 69 of 100"
+  "verdict": "pending: 72 of 100"
  },
  "rows": [
   {
@@ -90,31 +90,6 @@
    "qty_best": 11250,
    "wide": false,
    "team": "LOU",
-   "checkable": true
-  },
-  {
-   "key": "401892813|ml|away",
-   "sport": "nhl",
-   "event_id": "401892813",
-   "game": "WPG @ NJ",
-   "start": "2026-11-29T00:00Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "Caesars",
-   "price": 0.3731,
-   "fair": 0.3809,
-   "fair_power": 0.3763,
-   "venue_fair": 0.3589,
-   "fair_gap": 2.2,
-   "ev": 2.1,
-   "move": 3.2,
-   "flagged": "2026-11-28T16:45:51Z",
-   "venue_ts": "2026-11-28T16:25:53Z",
-   "pin_ts": "2026-11-28T16:25:53Z",
-   "qty_best": null,
-   "wide": false,
-   "team": "WPG",
    "checkable": true
   },
   {
@@ -240,56 +215,6 @@
    "qty_best": 432084,
    "wide": false,
    "team": null,
-   "checkable": true
-  },
-  {
-   "key": "401892817|ml|away",
-   "sport": "nhl",
-   "event_id": "401892817",
-   "game": "WSH @ STL",
-   "start": "2026-11-29T00:00Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "DK",
-   "price": 0.5349,
-   "fair": 0.55,
-   "fair_power": 0.5518,
-   "venue_fair": 0.5108,
-   "fair_gap": 3.9,
-   "ev": 2.8,
-   "move": 1.9,
-   "flagged": "2026-11-28T22:50:48Z",
-   "venue_ts": "2026-11-28T22:27:22Z",
-   "pin_ts": "2026-11-28T22:27:22Z",
-   "qty_best": null,
-   "wide": false,
-   "team": "WSH",
-   "checkable": true
-  },
-  {
-   "key": "401892817|spread|away",
-   "sport": "nhl",
-   "event_id": "401892817",
-   "game": "WSH @ STL",
-   "start": "2026-11-29T00:00Z",
-   "market": "spread",
-   "side": "away",
-   "line": -1.5,
-   "venue": "FD",
-   "price": 0.3356,
-   "fair": 0.344,
-   "fair_power": 0.3367,
-   "venue_fair": 0.3209,
-   "fair_gap": 2.3,
-   "ev": 2.5,
-   "move": 1.2,
-   "flagged": "2026-11-28T22:50:48Z",
-   "venue_ts": "2026-11-28T22:27:22Z",
-   "pin_ts": "2026-11-28T22:27:22Z",
-   "qty_best": null,
-   "wide": false,
-   "team": "WSH",
    "checkable": true
   },
   {

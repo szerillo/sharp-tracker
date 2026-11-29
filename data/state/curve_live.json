@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T02:37:21Z",
+ "built": "2026-11-29T02:53:57Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -19,17 +19,17 @@
    }
   },
   "cfb_q1_under_curve": {
-   "n": 50,
+   "n": 51,
    "won": 21,
-   "lost": 29,
-   "units": -3.77,
+   "lost": 30,
+   "units": -4.02,
    "clv": {
-    "n": 31,
-    "avg": -2.35,
+    "n": 32,
+    "avg": -2.38,
     "beat": 3
    },
    "line_value": {
-    "n": 31,
+    "n": 32,
     "avg": 0.0,
     "better": 0,
     "worse": 0
@@ -53,10 +53,10 @@
    }
   },
   "nhl_p3_under_curve": {
-   "n": 50,
-   "won": 11,
+   "n": 51,
+   "won": 12,
    "lost": 27,
-   "units": -5.36,
+   "units": -5.17,
    "clv": {
     "n": 32,
     "avg": -2.19,
@@ -75,12 +75,12 @@
    "lost": 24,
    "units": -1.42,
    "clv": {
-    "n": 22,
-    "avg": -3.0,
+    "n": 24,
+    "avg": -3.05,
     "beat": 1
    },
    "line_value": {
-    "n": 22,
+    "n": 24,
     "avg": 0.0,
     "better": 0,
     "worse": 0
@@ -88,41 +88,6 @@
   }
  },
  "rows": [
-  {
-   "key": "cfb_q1_under_curve|fc256824e407a09580ec73661749dc2e||under",
-   "rule": "cfb_q1_under_curve",
-   "tier": "A",
-   "stake": 0.25,
-   "sport": "cfb",
-   "odds_id": "fc256824e407a09580ec73661749dc2e",
-   "espn": "401860926",
-   "game": "Boise State Broncos @ Colorado State Rams",
-   "start": "2026-11-28T23:00:00Z",
-   "market": "totals_q1",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 17.5,
-   "curve": 0.602,
-   "pin_fair": 0.492,
-   "gap": 11.0,
-   "full_total": 77.0,
-   "full_spread": 21.0,
-   "pin_price": 1.94,
-   "book": "FD",
-   "price": 1.85,
-   "pin_fair_power": 0.4916,
-   "book_fair": 0.5144,
-   "fair_gap": -2.2,
-   "ev_curve": 11.5,
-   "flagged": "2026-11-28T20:15:15Z",
-   "close_ts": "2026-11-28T22:56:33Z",
-   "close_line": 17.5,
-   "line_value": 0.0,
-   "close_fair": 0.4948,
-   "clv": -4.57,
-   "beat_fair": 0.28
-  },
   {
    "key": "cfb_q1_under_curve|2e180a350fe1c67db1b12cf36a1c1324||under",
    "rule": "cfb_q1_under_curve",
@@ -318,35 +283,6 @@
    "flagged": "2026-11-28T21:11:21Z"
   },
   {
-   "key": "nhl_p3_under_curve|13c3edd2c9dc19cce0a916e9db43cc44||under",
-   "rule": "nhl_p3_under_curve",
-   "tier": "P",
-   "stake": 0.25,
-   "sport": "nhl",
-   "odds_id": "13c3edd2c9dc19cce0a916e9db43cc44",
-   "espn": "401892817",
-   "game": "Washington Capitals @ St Louis Blues",
-   "start": "2026-11-29T00:10:00Z",
-   "market": "totals_p3",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 2.5,
-   "curve": 0.643,
-   "pin_fair": 0.546,
-   "gap": 9.7,
-   "full_total": 7.0,
-   "full_spread": 1.5,
-   "pin_price": 1.76,
-   "book": "DK",
-   "price": 1.74,
-   "pin_fair_power": 0.5492,
-   "book_fair": 0.5409,
-   "fair_gap": 0.5,
-   "ev_curve": 11.9,
-   "flagged": "2026-11-28T21:11:21Z"
-  },
-  {
    "key": "cfb_tt_under_curve|a2ecd43208cb856c8d882906463fdbec|away|under",
    "rule": "cfb_tt_under_curve",
    "tier": "P",
@@ -458,7 +394,13 @@
    "book_fair": 0.4895,
    "fair_gap": 0.4,
    "ev_curve": 10.7,
-   "flagged": "2026-11-29T00:13:47Z"
+   "flagged": "2026-11-29T00:13:47Z",
+   "close_ts": "2026-11-29T02:53:57Z",
+   "close_line": 13.5,
+   "line_value": 0.0,
+   "close_fair": 0.483,
+   "clv": -3.25,
+   "beat_fair": -1.0
   },
   {
    "key": "cfb_tt_under_curve|59c0c40d83de9865c9f8da6344349353|home|under",
@@ -483,7 +425,13 @@
    "pin_price": 2.01,
    "book": null,
    "price": null,
-   "flagged": "2026-11-29T00:13:47Z"
+   "flagged": "2026-11-29T00:13:47Z",
+   "close_ts": "2026-11-29T02:53:57Z",
+   "close_line": 29.5,
+   "line_value": 0.0,
+   "close_fair": 0.4576,
+   "clv": -3.99,
+   "beat_fair": -2.14
   },
   {
    "key": "nhl_p3_under_curve|94344b740781b59e4e387c487269635a||under",
@@ -533,7 +481,13 @@
    "pin_price": 2.14,
    "book": null,
    "price": null,
-   "flagged": "2026-11-29T00:54:23Z"
+   "flagged": "2026-11-29T00:54:23Z",
+   "close_ts": "2026-11-29T02:53:57Z",
+   "close_line": 27.5,
+   "line_value": 0.0,
+   "close_fair": 0.4337,
+   "clv": -3.36,
+   "beat_fair": -1.63
   }
  ]
 }
