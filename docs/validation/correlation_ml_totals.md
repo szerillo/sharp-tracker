@@ -164,7 +164,7 @@ are one position. Every phi below is far past 0.15, and every 95% interval is ti
 Lowest in any band with 300+ games: CBB -400+ dog team over + dog ML, +0.234 (6,442). Spread pairs run +0.36 to +0.61 in every band.
 
 The JXST case: JXST team total Under + DEL -2.5 is "JXST under" with "DEL covers". It equals the dog-team-over-vs-dog-covers phi
-with both sides flipped: +0.41 to +0.52 by sport. Strongly one position. A team Under + the other side's spread, or a team Over + its
+with both sides flipped: +0.41 to +0.55 by sport (CBB +0.413 to NHL +0.546). Strongly one position. A team Under + the other side's spread, or a team Over + its
 own spread, both stack.
 
 Joint rates (fav team over + fav covers vs the product): CFB 37.9% vs 24.9%, NFL 35.2% vs 24.1%, NBA 35.4% vs 25.3%, NHL 31.8% vs
