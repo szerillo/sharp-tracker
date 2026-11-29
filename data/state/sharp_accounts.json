@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T01:16:01Z",
+ "built": "2026-11-29T01:31:27Z",
  "rows": [
   {
    "cond": "0xa4ecaf696c583955b8db52f216c0852c38936297c756f067843ec194eda5448e",
@@ -500,7 +500,7 @@
    "best_rank": 104,
    "usd": 279,
    "paid": 0.772,
-   "ask": 0.83,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-hou-2026-11-28",
    "other": null,
@@ -522,7 +522,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.8332,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": {
     "at": "2026-11-29T01:02:13Z",
     "fair": 0.8332,
@@ -1055,6 +1055,49 @@
    }
   },
   {
+   "cond": "0xbd2c1a4dcd0f99537e1191e4e70c6e6ee799270486f1f0ca9c5df594420fd9cc",
+   "slug": "nfl-lv-cle-2026-11-29",
+   "title": "Raiders vs. Browns",
+   "mtype": "total",
+   "start": "2026-11-30T01:20:00Z",
+   "bet": "Over 36.5",
+   "side": "Over",
+   "flagged": "2026-11-29T01:29:21Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 13204,
+   "paid": 0.57,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-lv-cle-2026-11-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873086",
+   "sport": "nfl",
+   "league": null,
+   "away": "LV",
+   "home": "CLE",
+   "away_name": "Las Vegas Raiders",
+   "home_name": "Cleveland Browns",
+   "game_start": "2026-11-30T01:20Z",
+   "side_std": "over",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x5a671d1d5b8d1f1373241483a07dfa59fea96f7f78ff4d7940363bd0a93f481c",
    "slug": "nba-min-sac-2026-11-29",
    "title": "Timberwolves vs. Kings",
@@ -1412,6 +1455,22 @@
     "usd": 1243
    },
    "against": null
+  },
+  "401873086:wind1014": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 13204
+   }
+  },
+  "401873086:wind1014_1h": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 13204
+   }
   }
  },
  "by_event": {
@@ -1436,11 +1495,11 @@
     "usd": 553
    }
   },
-  "401910050|ml": {
-   "home": {
+  "401873086|total": {
+   "over": {
     "n": 1,
-    "best_rank": 104,
-    "usd": 279
+    "best_rank": 143,
+    "usd": 13204
    }
   },
   "401910054|total": {
