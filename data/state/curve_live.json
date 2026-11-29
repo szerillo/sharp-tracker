@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T21:50:39Z",
+ "built": "2026-11-29T22:09:34Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -36,10 +36,10 @@
    }
   },
   "nhl_p1_spread_curve": {
-   "n": 12,
-   "won": 8,
+   "n": 13,
+   "won": 9,
    "lost": 4,
-   "units": 0.16,
+   "units": 0.31,
    "clv": {
     "n": 4,
     "avg": -3.96,
@@ -87,41 +87,5 @@
    }
   }
  },
- "rows": [
-  {
-   "key": "nhl_p1_spread_curve|2e9a7d84e410bdc748e3ae873274abe8||home",
-   "rule": "nhl_p1_spread_curve",
-   "tier": "C",
-   "stake": 0.25,
-   "sport": "nhl",
-   "odds_id": "2e9a7d84e410bdc748e3ae873274abe8",
-   "espn": "401892823",
-   "game": "Minnesota Wild @ Chicago Blackhawks",
-   "start": "2026-11-29T19:10:00Z",
-   "market": "spreads_p1",
-   "team": null,
-   "team_name": "Chicago Blackhawks",
-   "side": "home",
-   "line": 0.5,
-   "curve": 0.66,
-   "pin_fair": 0.574,
-   "gap": 8.6,
-   "full_total": 5.5,
-   "full_spread": 1.5,
-   "pin_price": 1.68,
-   "book": "DK",
-   "price": 1.62,
-   "pin_fair_power": 0.5778,
-   "book_fair": 0.5803,
-   "fair_gap": -0.7,
-   "ev_curve": 6.9,
-   "flagged": "2026-11-29T19:00:57Z",
-   "close_ts": "2026-11-29T19:00:57Z",
-   "close_line": 0.5,
-   "line_value": 0.0,
-   "close_fair": 0.5736,
-   "clv": -4.37,
-   "beat_fair": -0.04
-  }
- ]
+ "rows": []
 }
