@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30T22:30:07Z",
+ "built": "2026-11-30T22:37:59Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 105,
    "paid": 0.38,
-   "ask": 0.38,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": null,
@@ -33,9 +33,12 @@
    "game_start": "2026-12-01T00:00Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -270,7 +273,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.47,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -734,16 +737,16 @@
    "best_rank": 43,
    "usd": 13200,
    "paid": 0.449,
-   "ask": 0.47,
+   "ask": 0.46,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": {
-    "n_accounts": 5,
+    "n_accounts": 6,
     "best_rank": 40,
-    "usd": 23773,
+    "usd": 26862,
     "first": "2026-11-29T23:38:12Z"
    },
-   "exit_bid": 0.46,
+   "exit_bid": 0.45,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910062",
@@ -762,7 +765,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.462,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -1180,9 +1183,9 @@
     "usd": 13200
    },
    "home": {
-    "n": 5,
+    "n": 6,
     "best_rank": 40,
-    "usd": 18258
+    "usd": 21348
    }
   },
   "401910062|spread": {
