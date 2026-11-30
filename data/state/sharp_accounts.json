@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30T04:12:46Z",
+ "built": "2026-11-30T04:20:37Z",
  "rows": [
   {
    "cond": "0xbd2c1a4dcd0f99537e1191e4e70c6e6ee799270486f1f0ca9c5df594420fd9cc",
@@ -73,14 +73,16 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.6815,
+   "inside_fair": false,
    "books": {
-    "at": "2026-11-30T02:24:09Z",
-    "fair": null,
+    "at": "2026-11-30T04:03:46Z",
+    "fair": 0.6815,
     "q": {
-     "Novig": 0.67,
-     "Kalshi": 0.69
+     "Novig": 0.68,
+     "Kalshi": 0.7,
+     "DK": 0.7126,
+     "Caesars": 0.7222
     }
    }
   },
@@ -156,13 +158,13 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5092,
+   "fair_board": 0.5014,
    "inside_fair": false,
    "books": {
-    "at": "2026-11-30T03:09:17Z",
-    "fair": 0.5092,
+    "at": "2026-11-30T04:03:46Z",
+    "fair": 0.5014,
     "q": {
-     "Novig": 0.525,
+     "Novig": 0.505,
      "Kalshi": 0.53,
      "DK": 0.5455,
      "FD": 0.5495
@@ -268,14 +270,59 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.5352,
-   "inside_fair": false,
+   "fair_board": 0.5403,
+   "inside_fair": true,
    "books": {
-    "at": "2026-11-30T03:09:17Z",
-    "fair": 0.5352,
+    "at": "2026-11-30T04:03:46Z",
+    "fair": 0.5403,
     "q": {
-     "Novig": 0.54,
+     "Novig": 0.545,
      "Kalshi": 0.56
+    }
+   }
+  },
+  {
+   "cond": "0x3e6ef7c401d08acc6eaee786f2f93a4db48023bce0bf16c5e8cf334c20a67333",
+   "slug": "nfl-cin-cle-2026-12-06",
+   "title": "Bengals vs. Browns",
+   "mtype": "ml",
+   "start": "2026-12-06T18:00:00Z",
+   "bet": "Bengals ML",
+   "side": "Bengals",
+   "flagged": "2026-11-30T04:20:16Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 24,
+   "usd": 151,
+   "paid": 0.74,
+   "ask": 0.75,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-cin-cle-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873097",
+   "sport": "nfl",
+   "league": null,
+   "away": "CIN",
+   "home": "CLE",
+   "away_name": "Cincinnati Bengals",
+   "home_name": "Cleveland Browns",
+   "game_start": "2026-12-06T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-11-30T04:03:46Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.69,
+     "Kalshi": 0.72
     }
    }
   },
@@ -420,6 +467,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 188
+   }
+  },
+  "401873097|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 24,
+    "usd": 151
    }
   },
   "401910062|ml": {
