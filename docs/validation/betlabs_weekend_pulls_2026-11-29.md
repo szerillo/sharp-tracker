@@ -34,9 +34,47 @@ Saturday for comparison: 70 to 73 picks per pull. Sunday's 44 to 49 fits a Sunda
 Ran on schedule (fired 11/28 11:20 PM ET, committed 4485c0693a 11:28 PM): 0 rows lost in all 9 audited logs over 11/28 04:10Z to
 11/29 04:10Z (`docs/validation/append_guard_2026-11-27.md`, next-day verification).
 
-## Not changed (for Kirk)
+## Update 11/29 9:55 PM ET: the second run is Kirk's backup click
 
-- Who starts the second run at a slot (the 6:55 AM task fired at 2:55 PM, the doubled 5:25 PM runs)? If it is an on-demand refresh
-  fired at each slot as a backup, it should wait until after the slot's own run finishes, so the two never share Chrome.
-- The 11:15 miss was alerted but not retried. A catch-up (fire the pull once when the watch flags a slot) would close it. That needs
-  a new or changed scheduled task, so it is not done here.
+Kirk (11/29 9:47 PM): four OpenClaw automations each click "Run now" on one claude.ai task, "Bet Labs pull 6:55 AM daily"
+(trig_012HeaPQM3HBQMW9tobGCgFb), at 6:55 AM daily (a153a4a0), 11:15 AM Sat/Sun (840c2654), 2:55 PM Sat/Sun (d7790e54) and 5:25 PM
+daily (5dfa2be1). Sunday's 11:15 miss: Chrome was down on Sean's side most of Sunday; the 5:25 PM click timed out (Chrome down, 300 s).
+
+**Every double matches one of those four times, and nothing else doubles.** Checked against every pull commit on main from 11/22 to
+11/29 (the Claude-Session trailer on each commit names the run that made it; each slot task's own last run is in its run record):
+
+| Slot | Days with two pull commits 1 to 2 minutes apart | Days with one, or none |
+|---|---|---|
+| 5:25 PM daily (5dfa2be1) | Mon 11/23, Wed 11/25, Fri 11/27, Sat 11/28 | Tue 11/24 one; Thu 11/26 none (the missed slot the watch alerted on); Sun 11/29 one (the slot task, 929e5de338; the click timed out) |
+| 11:15 AM Sat/Sun (840c2654) | Sat 11/28 (slot task 11:18, d4485bc9a1; click 11:19, 32880d3c3c) | Sun 11/29 none |
+| 2:55 PM Sat/Sun (d7790e54) | Sat 11/28 (15:01:08 and 15:01:31; the slot task is 4f8e6810ec) | Sun 11/29 one (the slot task, 5c09ad48fe; the click run made no commit) |
+| 6:55 AM daily (a153a4a0) | none | the click and the schedule start the same task, so it never doubles |
+
+Pulls outside all slots (single, not doubles): Sun 11/22 12:16 PM and Mon 11/23 4:40 PM (this session, on-demand), Sun 11/22 2:38 PM,
+Thu 11/26 8:36 and 10:42 PM (catch-ups after the missed 5:25), Fri 11/27 10:37 PM, Sat 11/28 2:53 AM, Sun 11/29 12:25 AM. None
+collides with a slot run.
+
+In 7 days the backup click never saved a slot: when the slot task failed (Thu 11/26 5:25 PM, Sun 11/29 11:15 AM), the click failed
+too, because both need the same Chrome at the same minute. When the slot task worked, the click only added a second pull of the same
+list and a second run in Chrome at the same time.
+
+## Options for Sean (no scheduler change made)
+
+**(a) Drop the backup clicks at slots that have their own task; keep them only as a catch-up.** At 6:55, 11:15, 2:55 and 5:25 the
+slot's own task runs alone. Kirk's automation fires the pull only when a slot did not land: either when the missed-pull watch flags it
+(`data/state/betlabs_watch.json` turns `ok: false`, 35 minutes after the slot) or, faster, on its own check at slot + 15 minutes
+(fire if `data/state/betlabs_picks.json` "pulled" is older than slot - 5 minutes). One run in Chrome at a time; a miss gets one retry
+15 to 35 minutes later, when Chrome may be back.
+
+**(b) Keep the clicks, but have run_task.sh skip if the slot's pull already committed in the last 10 minutes.** At slot + 0 the slot
+task is still running (a pull takes 2.5 to 7.5 minutes), so a 10-minute check at click time finds nothing yet and still fires: the two
+runs still share Chrome. It works only if the click also moves later (slot + 10 or more), and then it is option (a) with a fixed delay.
+
+**Recommendation: (a)**, with the slot + 15 minute check: one run per slot, so the two never fight over Chrome, and a retry that comes
+after the slot run has had time to finish. The watch's phone alert then means "the slot and its retry both failed". The 6:55 AM click
+(a153a4a0) starts the same task the schedule does, so under (a) it simply goes away.
+
+## Still open
+
+- Chrome on Sean's side: both of Sunday's misses (11:15 AM pull, 5:25 PM click) were Chrome down. A retry helps only if Chrome comes
+  back within the retry window.
