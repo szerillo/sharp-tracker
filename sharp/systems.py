@@ -126,6 +126,10 @@ for _k in DEMOTE_1124_MINED: EVIDENCE[_k]['tier'] = 'P'; EVIDENCE[_k]['paper_why
 WATCH_1124 = {'nhl_skid_fade_road': 'WATCH: 8-1 live as tier C vs -7.1% on the Bet Labs 2003-19 holdout; re-read at 25 graded paper bets on the profit lines',
               'nhl_bounce_home_ml': 'WATCH: in the signal study\'s presentable set, then failed the Bet Labs 2003-19 holdout; re-read at 25 graded paper bets on the profit lines'}
 for _k, _n in WATCH_1124.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '') + '. ' + _n; EVIDENCE[_k]['watch'] = _n
+# 11/30 checkpoint (docs/checkpoint_2026-11-30.md), review line of the 11/24 profit rules (15+ graded, a 10% or smaller chance of a result
+# this bad at break-even): flagged on the page, no status change. Retire needs 25+ graded at 1% or less, or 50+ at 5% with both halves negative.
+REVIEW_1130 = {'nhl_loss_streak_over': 'REVIEW (checkpoint 11/30): 6-11 on paper, -2.97u, ROI -40.9% on 17; a 5% chance of a result this bad at break-even. No change'}
+for _k, _n in REVIEW_1130.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '') + '. ' + _n; EVIDENCE[_k]['review'] = _n
 for _k in DEMOTE_1124_GROUP1:
     if EVIDENCE[_k]['tier'] != 'P': EVIDENCE[_k]['tier'] = 'P'; EVIDENCE[_k]['paper_why'] = 'Sean 11/24 (rule group 1): paper. Failed our own multi-season profit replay before the 11/18 blanket move'
 # 11/25 (Sean via Kirk): TIER_RULES.md version 2, unchanged, applied to every saved Tested:/Tracked: Bet Labs screen (sharp/validate_all_screens.py,
