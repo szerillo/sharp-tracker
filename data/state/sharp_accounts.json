@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30T20:58:24Z",
+ "built": "2026-11-30T21:06:19Z",
  "rows": [
   {
    "cond": "0xcef889f60e2b7987774047ae73643e46dd86202a863024e1b399335141638812",
@@ -55,7 +55,7 @@
    "best_rank": 104,
    "usd": 105,
    "paid": 0.38,
-   "ask": 0.38,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": null,
@@ -99,7 +99,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.63,
+   "ask": 0.64,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -230,7 +230,7 @@
    "best_rank": 42,
    "usd": 394,
    "paid": 0.34,
-   "ask": 0.41,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-cle-2026-12-01",
    "other": null,
@@ -358,7 +358,7 @@
    "best_rank": 31,
    "usd": 340,
    "paid": 0.71,
-   "ask": 0.75,
+   "ask": 0.72,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -821,7 +821,7 @@
    "best_rank": 24,
    "usd": 151,
    "paid": 0.74,
-   "ask": 0.77,
+   "ask": 0.76,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-cin-cle-2026-12-06",
    "other": null,
@@ -866,16 +866,16 @@
    "best_rank": 43,
    "usd": 13200,
    "paid": 0.449,
-   "ask": 0.48,
+   "ask": 0.47,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": {
-    "n_accounts": 4,
+    "n_accounts": 5,
     "best_rank": 40,
-    "usd": 19436,
+    "usd": 23773,
     "first": "2026-11-29T23:38:12Z"
    },
-   "exit_bid": 0.47,
+   "exit_bid": 0.46,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910062",
@@ -1013,7 +1013,7 @@
     "usd": 107,
     "first": "2026-11-30T19:27:57Z"
    },
-   "exit_bid": 0.6,
+   "exit_bid": 0.61,
    "kalshi_against": null,
    "logged": false,
    "ladder": true,
@@ -1089,14 +1089,14 @@
    "bet": "Pelicans ML",
    "side": "Pelicans",
    "flagged": "2026-11-30T19:26:59Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 188,
-   "paid": 0.58,
-   "ask": 0.53,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 2028,
+   "paid": 0.544,
+   "ask": 0.55,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-nop-sac-2026-11-30",
    "other": {
@@ -1105,7 +1105,7 @@
     "usd": 8083,
     "first": "2026-11-30T20:15:05Z"
    },
-   "exit_bid": 0.52,
+   "exit_bid": 0.54,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910067",
@@ -1122,9 +1122,9 @@
    ],
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "inside_fair": false,
-   "fair_board": 0.5743,
+   "fair_board": 0.5706,
    "books": null
   }
  ],
@@ -1137,13 +1137,13 @@
     "clv": -0.29
    },
    "outside": {
-    "n": 176,
+    "n": 177,
     "won": 84,
     "units": -0.65,
     "clv": -0.15
    }
   },
-  "n": 568,
+  "n": 569,
   "won": 274,
   "units": -12.89,
   "by_grade": {
@@ -1154,7 +1154,7 @@
     "clv": -0.06
    },
    "B": {
-    "n": 119,
+    "n": 120,
     "won": 68,
     "units": 1.84,
     "clv": -0.87
@@ -1166,9 +1166,9 @@
     "clv": -0.32
    }
   },
-  "units_1u": -18.79,
+  "units_1u": -19.79,
   "clv": -0.25,
-  "n_venue": 314,
+  "n_venue": 315,
   "units_venue": -4.73,
   "clv_venue": 1.0,
   "clv_poly_same": -0.49
@@ -1213,9 +1213,9 @@
     "usd": 13200
    },
    "home": {
-    "n": 4,
+    "n": 5,
     "best_rank": 40,
-    "usd": 13921
+    "usd": 18258
    }
   },
   "401910062|spread": {
@@ -1324,9 +1324,9 @@
   },
   "401910067|ml": {
    "away": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 188
+    "n": 2,
+    "best_rank": 42,
+    "usd": 2028
    },
    "home": {
     "n": 1,
