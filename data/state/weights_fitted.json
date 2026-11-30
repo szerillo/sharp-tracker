@@ -2,21 +2,21 @@
  "mlb:game": {
   "status": "fitted",
   "value": {
-   "BetRivers": 0.004,
-   "Caesars": 0.0217,
-   "DK": 0.0731,
-   "FD": 0.0783,
-   "Fanatics": 0.0026,
-   "Kalshi": 0.0905,
-   "Novig": 0.5737,
-   "Pinnacle": 0.0765,
-   "Polymarket": 0.0765,
-   "theScore": 0.0032
+   "BetRivers": 0.0018,
+   "Caesars": 0.022,
+   "DK": 0.0745,
+   "FD": 0.0774,
+   "Fanatics": 0.0,
+   "Kalshi": 0.0908,
+   "Novig": 0.576,
+   "Pinnacle": 0.078,
+   "Polymarket": 0.0768,
+   "theScore": 0.0026
   },
   "fit_date": "2026-11-30",
-  "sample": 2195,
-  "heldout_brier": 0.20893,
-  "train_brier": 0.20883,
+  "sample": 2196,
+  "heldout_brier": 0.20793,
+  "train_brier": 0.20987,
   "zeroed": [],
   "ridge": 0.05,
   "cap": 0.6,
@@ -36,9 +36,9 @@
    "Kalshi": 0.0
   },
   "fit_date": "2026-11-30",
-  "sample": 21560,
-  "heldout_brier": 0.22374,
-  "train_brier": 0.22639,
+  "sample": 21618,
+  "heldout_brier": 0.22547,
+  "train_brier": 0.22376,
   "zeroed": [
    "Kalshi",
    "Pinnacle"
