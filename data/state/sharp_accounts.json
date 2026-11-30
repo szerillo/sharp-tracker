@@ -1,5 +1,5 @@
 {
- "built": "2026-11-30T22:30:07Z",
+ "built": "2026-11-30T22:45:51Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 105,
    "paid": 0.38,
-   "ask": 0.37,
+   "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": null,
@@ -46,6 +46,51 @@
    "books": null
   },
   {
+   "cond": "0x98860b74ee1283b71e8ae8e3908313009506dc1ab190efac116839d14e0f750e",
+   "slug": "nba-den-det-2026-11-30",
+   "title": "Nuggets vs. Pistons",
+   "mtype": "total",
+   "start": "2026-12-01T00:00:00Z",
+   "bet": "Under 219.5",
+   "side": "Under",
+   "flagged": "2026-11-30T22:43:14Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 110,
+   "usd": 1178,
+   "paid": 0.528,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401910062",
+   "sport": "nba",
+   "league": null,
+   "away": "DEN",
+   "home": "DET",
+   "away_name": "Denver Nuggets",
+   "home_name": "Detroit Pistons",
+   "game_start": "2026-12-01T00:00Z",
+   "side_std": "under",
+   "conflict": [
+    "Kalshi bet back",
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x86d8d36cea1d1bf063a05320fcff7313d35e967e0a94b9593d6a625cd9384ab2",
    "slug": "nba-sas-mil-2026-11-30",
    "title": "Spurs vs. Bucks",
@@ -61,7 +106,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.64,
+   "ask": 0.66,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -273,7 +318,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.47,
-   "ask": 0.48,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -413,6 +458,51 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x1136dfc0b8977f50c4be50a461f822be20ca2b671d15f7a9edc03967ce0ec802",
+   "slug": "nba-uta-gsw-2026-12-01",
+   "title": "Jazz vs. Warriors",
+   "mtype": "ml",
+   "start": "2026-12-02T03:00:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-11-30T22:43:59Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 125,
+   "paid": 0.36,
+   "ask": 0.36,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-uta-gsw-2026-12-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910075",
+   "sport": "nba",
+   "league": null,
+   "away": "UTAH",
+   "home": "GS",
+   "away_name": "Utah Jazz",
+   "home_name": "Golden State Warriors",
+   "game_start": "2026-12-02T03:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-11-30T22:02:04Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.36,
+     "Kalshi": 0.38
+    }
+   }
   },
   {
    "cond": "0xf4132b0b5ee6124b305a5d1d6851527642cd3a017f34c6eeeee3926de5bf4b03",
@@ -737,16 +827,16 @@
    "best_rank": 43,
    "usd": 13200,
    "paid": 0.449,
-   "ask": 0.46,
+   "ask": 0.4,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-det-2026-11-30",
    "other": {
-    "n_accounts": 6,
+    "n_accounts": 9,
     "best_rank": 40,
-    "usd": 26862,
+    "usd": 81530,
     "first": "2026-11-29T23:38:12Z"
    },
-   "exit_bid": 0.45,
+   "exit_bid": 0.39,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910062",
@@ -1059,7 +1149,7 @@
    "best_rank": 31,
    "usd": 340,
    "paid": 0.71,
-   "ask": 0.72,
+   "ask": 0.74,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -1183,9 +1273,9 @@
     "usd": 13200
    },
    "home": {
-    "n": 6,
+    "n": 9,
     "best_rank": 40,
-    "usd": 21348
+    "usd": 44555
    }
   },
   "401910062|spread": {
@@ -1193,13 +1283,23 @@
     "n": 1,
     "best_rank": 132,
     "usd": 161
+   },
+   "home": {
+    "n": 2,
+    "best_rank": 112,
+    "usd": 853
    }
   },
   "401910062|total": {
    "under": {
-    "n": 1,
+    "n": 3,
     "best_rank": 104,
-    "usd": 105
+    "usd": 1283
+   },
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 215
    }
   },
   "401910063|total": {
@@ -1375,6 +1475,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 310
+   }
+  },
+  "401910075|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 125
    }
   },
   "401910077|ml": {
