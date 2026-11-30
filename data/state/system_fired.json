@@ -11623,19 +11623,16 @@
 },
 "401910064:nba_under_good_home_over": {
 "tag": "nba_under_good_home_over",
-"fill_id": "df93e5966d82",
-"ts": "2026-11-30T12:35:39Z",
+"fill_id": "d8dbb2915435",
+"ts": "2026-11-30T16:04:10Z",
 "market": "total",
 "side": "under",
 "line": 221.5,
 "venue": "Novig",
-"price": -100,
-"fair": 0.4963,
-"edge_pts": -0.37,
-"why": "home HOU over rate 60%, days since last game: home 2, visitor 1; total 223.5 -> 221.5",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-11-30T15:34:14Z)",
-"void_at": "2026-11-30T15:34:14Z"
+"price": -104,
+"fair": 0.50277,
+"edge_pts": -0.72,
+"why": "home HOU over rate 60%, days since last game: home 2, visitor 1; total 223.5 -> 221.5"
 },
 "401869535:cfb_day_over": {
 "tag": "cfb_day_over",
@@ -11677,6 +11674,9 @@
 "price": 102,
 "fair": 0.49643,
 "edge_pts": 0.14,
-"why": "home HOU over rate 60%, days since last game: home 2, visitor 1; total 223.5 -> 222.5"
+"why": "home HOU over rate 60%, days since last game: home 2, visitor 1; total 223.5 -> 222.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-11-30T16:04:10Z)",
+"void_at": "2026-11-30T16:04:10Z"
 }
 }
