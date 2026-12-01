@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T15:25:21Z",
+ "built": "2026-12-01T15:51:28Z",
  "rows": [
   {
    "cond": "0x0a2a1ff30a024012d6a11d4cab06fecc9b87b5f50b877eda5f741bedfb8fe51d",
@@ -17,7 +17,7 @@
    "best_rank": 116,
    "usd": 177,
    "paid": 0.47,
-   "ask": 0.44,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-merc-gast-2026-12-01",
    "other": null,
@@ -43,6 +43,51 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x6130f9d7a52e856b4e6f612a4f7b624781e8d49a6b66ade8fe824efa6a196afd",
+   "slug": "nhl-fla-nyi-2026-12-01",
+   "title": "Panthers vs. Islanders",
+   "mtype": "spread",
+   "start": "2026-12-02T00:00:00Z",
+   "bet": "Islanders -1.5",
+   "side": "Islanders",
+   "flagged": "2026-12-01T15:45:25Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 3,
+   "usd": 250,
+   "paid": 0.25,
+   "ask": 0.27,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-fla-nyi-2026-12-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892833",
+   "sport": "nhl",
+   "league": null,
+   "away": "FLA",
+   "home": "NYI",
+   "away_name": "Florida Panthers",
+   "home_name": "New York Islanders",
+   "game_start": "2026-12-02T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-01T15:02:25Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.25,
+     "Kalshi": 0.27
+    }
+   }
   },
   {
    "cond": "0xb669f4f4b98d8f25ce4b3a5cb91cc5ace465a92eaa89eaab6881b0473f949b1c",
@@ -1140,6 +1185,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 104
+   }
+  },
+  "401892833|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 3,
+    "usd": 250
    }
   },
   "401892837|ml": {
