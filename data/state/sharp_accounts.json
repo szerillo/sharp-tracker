@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T16:52:33Z",
+ "built": "2026-12-01T17:02:10Z",
  "rows": [
   {
    "cond": "0x4b38b79cf693b65805601d35838fa3d0ff83123da49724f32e0cd8a735c37d84",
@@ -241,7 +241,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.47,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -257,16 +257,13 @@
    "game_start": "2026-12-02T01:00Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
+    "Kalshi bet back"
    ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.5016,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": {
     "at": "2026-12-01T15:58:22Z",
     "fair": 0.5016,
@@ -275,6 +272,53 @@
      "DK": 0.5192,
      "Caesars": 0.5238,
      "FD": 0.5283
+    }
+   }
+  },
+  {
+   "cond": "0x7b8504ef0a4f69d35ccbebd127403869e2a571def4d0c43d548a16fcf6b50e89",
+   "slug": "nhl-buf-edm-2026-12-01",
+   "title": "Sabres vs. Oilers",
+   "mtype": "ml",
+   "start": "2026-12-02T01:00:00Z",
+   "bet": "Oilers ML",
+   "side": "Oilers",
+   "flagged": "2026-12-01T16:54:44Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 79,
+   "usd": 5963,
+   "paid": 0.56,
+   "ask": 0.57,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-buf-edm-2026-12-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892836",
+   "sport": "nhl",
+   "league": null,
+   "away": "BUF",
+   "home": "EDM",
+   "away_name": "Buffalo Sabres",
+   "home_name": "Edmonton Oilers",
+   "game_start": "2026-12-02T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5644,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-01T15:58:22Z",
+    "fair": 0.5644,
+    "q": {
+     "Novig": 0.565,
+     "Kalshi": 0.59,
+     "FD": 0.5902,
+     "Caesars": 0.5968
     }
    }
   },
@@ -1244,6 +1288,13 @@
     "n": 1,
     "best_rank": 3,
     "usd": 250
+   }
+  },
+  "401892836|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 79,
+    "usd": 5963
    }
   },
   "401892837|ml": {
