@@ -1,349 +1,287 @@
-# Sharp tracker weekly - Mon Nov 23 8:14 PM ET
+# Sharp tracker weekly - Mon Nov 30 11:14 PM ET
 
 ## Systems forward record (paper fills at best price; gate = 100 graded with positive CLV)
 
 | tag | fills | graded | W-L-P | units | P&L | ROI | CLV avg (n) | status |
 |---|---|---|---|---|---|---|---|---|
 | awfuldog | 4 | 4 | 0-4-0 | 2.0 | -2.00 | -100.0 | -1.29 (3) | gated |
-| bounce15_1h | 9 | 8 | 2-6-0 | 4.2 | -2.17 | -50.9 | -0.86 (7) | gated |
-| cbb_under_good_over_drop | 8 | 6 | 3-3-0 | 3.5 | -0.20 | -5.8 | -0.82 (5) | gated |
-| cfb_day_over | 63 | 27 | 11-16-0 | 28.2 | -3.04 | -10.8 | -2.29 (27) | gated |
-| cfb_homefav_7510_under | 41 | 10 | 4-6-0 | 18.8 | -1.10 | -5.9 | -3.26 (10) | gated |
-| cfb_road_dog_low_total | 57 | 30 | 14-16-0 | 26.0 | -0.81 | -3.1 | -3.57 (27) | gated |
-| cfb_road_streak_dog | 53 | 9 | 5-4-0 | 22.5 | -0.01 | -0.1 | -5.46 (6) | gated |
-| cfb_wind14 | 24 | 23 | 14-9-0 | 18.0 | +8.62 | 47.9 | -0.84 (23) | gated |
+| bounce15_1h | 12 | 10 | 3-7-0 | 5.0 | -2.20 | -44.0 | -1.09 (9) | gated |
+| cbb_under_good_over_drop | 15 | 14 | 10-4-0 | 5.2 | +1.20 | 22.9 | -0.11 (13) | gated |
+| cfb_day_over | 67 | 37 | 17-20-0 | 29.2 | -2.63 | -9.0 | -3.21 (37) | gated |
+| cfb_homefav_7510_under | 49 | 13 | 5-8-0 | 20.8 | -1.38 | -6.7 | -2.16 (13) | gated |
+| cfb_road_dog_low_total | 59 | 36 | 14-22-0 | 26.5 | -2.31 | -8.7 | -3.58 (31) | gated |
+| cfb_road_streak_dog | 60 | 9 | 5-4-0 | 24.2 | -0.01 | -0.1 | -5.46 (6) | gated |
+| cfb_wind14 | 28 | 25 | 16-9-0 | 19.0 | +9.12 | 48.0 | -0.69 (25) | gated |
 | nba_1h_under_hot_over | 6 | 6 | 5-1-0 | 2.8 | +1.53 | 55.6 | 0.35 (6) | gated |
-| nba_ats_hot_home | 20 | 19 | 10-9-0 | 8.8 | +0.48 | 5.5 | -1.06 (19) | gated |
-| nba_badteams_under | 6 | 6 | 4-2-0 | 2.5 | +0.73 | 29.4 | 0.97 (6) | gated |
-| nba_bigfav_over | 19 | 11 | 6-5-0 | 8.2 | +0.36 | 4.3 | -0.49 (11) | gated |
+| nba_ats_hot_home | 30 | 27 | 15-12-0 | 11.2 | +0.89 | 7.9 | -1.59 (26) | gated |
+| nba_badteams_under | 9 | 8 | 6-2-0 | 3.2 | +1.19 | 36.6 | 1.69 (8) | gated |
+| nba_bigfav_over | 22 | 12 | 6-6-0 | 9.0 | +0.11 | 1.2 | -1.26 (12) | gated |
 | nba_momentum | 63 | 58 | 18-40-0 | 31.5 | -11.79 | -37.4 | -1.49 (58) | gated |
-| nba_roadtrip_over | 18 | 9 | 5-4-0 | 6.2 | -0.14 | -2.2 | -3.38 (9) | gated |
-| nba_under_good_home_over | 21 | 14 | 9-5-0 | 10.2 | +1.75 | 17.1 | 0.82 (12) | gated |
-| nba_under_good_home_over_small | 10 | 2 | 1-1-0 | 4.0 | -0.27 | -6.7 | -3.87 (2) | gated |
-| nfl_fade_fav_bye | 9 | 5 | 2-3-0 | 3.8 | -0.57 | -15.1 | -7.71 (4) | gated |
-| nfl_home_dog_7510 | 4 | 4 | 0-4-0 | 2.0 | -2.00 | -100.0 | -5.21 (4) | gated |
-| nfl_road_dog_7510 | 6 | 4 | 1-3-0 | 2.5 | -1.03 | -41.2 | -2.7 (4) | gated |
-| nhl_bounce_home_ml | 17 | 6 | 2-4-0 | 7.8 | -1.32 | -17.0 | -3.23 (6) | gated |
-| nhl_early_home_fav_qual | 53 | 25 | 13-12-0 | 25.0 | -1.87 | -7.5 | -1.25 (25) | gated |
-| nhl_loss_streak_over | 17 | 13 | 4-9-0 | 8.0 | -2.87 | -35.9 | -8.78 (13) | gated |
-| nhl_pl_dog_bigml | 7 | 7 | 3-4-0 | 3.5 | -0.65 | -18.5 | -1.2 (7) | gated |
+| nba_roadtrip_over | 25 | 17 | 7-10-0 | 8.0 | -1.19 | -14.8 | -7.03 (16) | gated |
+| nba_under_good_home_over | 27 | 15 | 10-5-0 | 11.8 | +1.99 | 16.9 | 0.67 (13) | gated |
+| nba_under_good_home_over_small | 16 | 3 | 1-2-0 | 5.5 | -0.52 | -9.4 | -2.45 (3) | gated |
+| nfl_fade_fav_bye | 20 | 9 | 5-4-0 | 6.5 | +0.10 | 1.5 | -3.67 (8) | gated |
+| nfl_home_dog_7510 | 6 | 4 | 0-4-0 | 2.5 | -2.00 | -80.0 | -5.21 (4) | gated |
+| nfl_road_dog_7510 | 7 | 6 | 2-4-0 | 2.8 | -1.04 | -37.8 | -1.92 (6) | gated |
+| nhl_bounce_home_ml | 22 | 6 | 2-4-0 | 9.0 | -1.32 | -14.7 | -3.23 (6) | gated |
+| nhl_early_home_fav_qual | 55 | 26 | 13-13-0 | 25.5 | -2.12 | -8.3 | -1.24 (26) | gated |
+| nhl_loss_streak_over | 20 | 17 | 6-11-0 | 8.8 | -2.97 | -33.9 | -7.43 (17) | gated |
+| nhl_pl_dog_bigml | 12 | 9 | 4-5-0 | 4.8 | -0.64 | -13.5 | -1.91 (9) | gated |
 | nhl_pl_fav_gap | 8 | 1 | 0-1-0 | 4.0 | -0.50 | -12.5 | -1.64 (1) | gated |
 | nhl_pl_fav_strong_opp | 17 | 8 | 3-5-0 | 7.5 | -0.07 | -0.9 | -1.6 (8) | gated |
-| nhl_skid_fade_road | 15 | 9 | 8-1-0 | 6.8 | +3.78 | 56.0 | -1.33 (9) | gated |
-| vrest8_1h | 10 | 8 | 3-5-0 | 4.8 | -1.03 | -21.7 | -1.76 (8) | gated |
-| wind1014 | 14 | 13 | 9-4-0 | 12.5 | +3.83 | 30.7 | 0.24 (11) | gated |
-| wind1014_1h | 12 | 10 | 8-2-0 | 5.8 | +2.58 | 44.9 | -1.07 (10) | gated |
-| xch_homedog_fade | 182 | 109 | 82-27-0 | 73.0 | +2.62 | 3.6 | -0.41 (109) | gated |
+| nhl_skid_fade_road | 20 | 11 | 9-2-0 | 8.0 | +3.61 | 45.1 | -2.17 (11) | gated |
+| vrest8_1h | 13 | 11 | 5-6-0 | 5.5 | -0.56 | -10.1 | -1.03 (11) | gated |
+| wind1014 | 18 | 18 | 14-4-0 | 13.5 | +5.05 | 37.4 | 1.14 (16) | gated |
+| wind1014_1h | 15 | 13 | 10-3-0 | 6.5 | +2.79 | 42.9 | -0.55 (13) | gated |
+| xch_homedog_fade | 249 | 145 | 106-39-0 | 89.8 | +2.03 | 2.3 | -0.36 (145) | gated |
 
 ## Paper fills, last 7 days
 
 | when (UTC) | game | bet | venue | price | stake | tag | result | P&L | CLV |
 |---|---|---|---|---|---|---|---|---|---|
-| 2026-11-17T02:52 | ECU@ARMY (CFB) | spread away 5.5 | Novig | -106 | 0.5 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-17T02:52 | CHA@LAL (NBA) | spread home -8.5 | DK | -110 | 0.5 | nba_ats_hot_home | L | -0.5 | -8.33 |
-| 2026-11-17T02:52 | CIN@WSH (NFL) | spread home 6.5 | Novig | -108 | 0.5 | nfl_fade_fav_bye | void | 0.0 | - |
-| 2026-11-17T02:52 | COL@UTA (NHL) | spread away -1.5 | Kalshi | +194 | 0.5 | nhl_skid_fade_road | void | 0.0 | - |
-| 2026-11-17T02:52 | FIU@KENN (CFB) | spread away 3.5 | Novig | -106 | 0.5 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-17T02:52 | ARST@LT (CFB) | spread away 13.5 | Novig | -104 | 0.5 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-17T02:52 | USU@ORST (CFB) | spread away 9.5 | DK | -108 | 0.5 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-17T15:52 | MTL@CAR (NHL) | ml home  | Kalshi | -285 | 0.5 | nhl_early_home_fav_qual | L | -0.5 | 1.25 |
-| 2026-11-17T15:52 | COL@UTA (NHL) | total over 6.5 | Novig | -113 | 0.5 | nhl_loss_streak_over | L | -0.5 | -5.24 |
-| 2026-11-17T15:52 | VAN@SEA (NHL) | spread away 1.5 | Kalshi | -178 | 0.5 | nhl_skid_fade_road | void | 0.0 | - |
-| 2026-11-17T15:52 | ANA@COL (NHL) | ml home  | Kalshi | -150 | 0.5 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-17T15:52 | EDM@TB (NHL) | ml home  | Kalshi | -156 | 0.5 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-17T15:52 | DAL@VGK (NHL) | ml home  | Kalshi | -138 | 0.5 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-17T15:52 | EDM@TB (NHL) | spread home -1.5 | Kalshi | +150 | 0.5 | nhl_pl_fav_strong_opp | void | 0.0 | - |
-| 2026-11-17T15:52 | CIN@WSH (NFL) | 1h_total under 26.5 | Caesars | +101 | 0.5 | vrest8_1h | open | - | - |
-| 2026-11-17T15:52 | BALL@OHIO (CFB) | total under 49.5 | Novig | +102 | 0.5 | cfb_homefav_7510_under | L | -0.5 | -0.4 |
-| 2026-11-17T15:52 | VAN@SEA (NHL) | ml home  | Kalshi | -186 | 0.5 | nhl_bounce_home_ml | void | 0.0 | - |
-| 2026-11-17T15:52 | TEN@DAL (NFL) | spread away 8.0 | Caesars | -109 | 0.5 | nfl_road_dog_7510 | L | -0.5 | 0.79 |
-| 2026-11-17T17:54 | COL@UTA (NHL) | ml home  | Kalshi | -104 | 0.5 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-17T19:55 | ISU@UCF (CFB) | total over 49.5 | Novig | -106 | 0.5 | cfb_day_over | void | 0.0 | - |
-| 2026-11-17T22:31 | CBJ@NYI (NHL) | spread away 1.5 | Novig | -212 | 0.5 | xch_homedog_fade | L | -0.5 | 1.3 |
-| 2026-11-17T22:31 | EDM@FLA (NHL) | spread away 1.5 | Novig | -223 | 0.5 | xch_homedog_fade | W | 0.2246 | -1.15 |
-| 2026-11-17T23:40 | ANA@STL (NHL) | spread away 1.5 | Novig | -212 | 0.5 | xch_homedog_fade | L | -0.5 | -1.38 |
-| 2026-11-17T23:52 | ANA@STL (NHL) | spread away 1.5 | Novig | -212 | 0.5 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-18T00:54 | MIL@MIA (NBA) | total over 236.5 | DK | -106 | 0.5 | nba_bigfav_over | void | 0.0 | - |
-| 2026-11-18T00:54 | BUF@WSH (NHL) | ml home  | Kalshi | -144 | 0.5 | nhl_bounce_home_ml | void | 0.0 | - |
-| 2026-11-18T01:31 | CGY@SJ (NHL) | spread away 1.5 | Novig | -212 | 0.5 | xch_homedog_fade | W | 0.2353 | -0.46 |
-| 2026-11-18T01:31 | DAL@VGK (NHL) | spread away 1.5 | Novig | -223 | 0.5 | xch_homedog_fade | W | 0.2246 | -0.85 |
-| 2026-11-18T02:49 | LA@TOR (NHL) | spread away 1.5 | Kalshi | -270 | 0.5 | nhl_skid_fade_road | W | 0.1849 | -3.34 |
-| 2026-11-18T14:54 | DAL@VGK (NHL) | spread away 1.5 | Kalshi | -285 | 0.5 | nhl_skid_fade_road | void | 0.0 | - |
-| 2026-11-18T14:54 | DET@NO (NBA) | total under 227.5 | Novig | -108 | 0.5 | nba_under_good_home_over_small | void | 0.0 | - |
-| 2026-11-18T14:54 | WSH@TOR (NBA) | total over 227.5 | Novig | -104 | 0.5 | nba_roadtrip_over | L | -0.5 | -8.8 |
-| 2026-11-18T14:54 | UTAH@LAL (NBA) | total under 228.5 | Novig | -104 | 0.5 | nba_under_good_home_over | void | 0.0 | - |
-| 2026-11-18T17:54 | LA@TOR (NHL) | total over 6.5 | DK | +102 | 0.5 | nhl_loss_streak_over | W | 0.51 | -4.98 |
-| 2026-11-18T18:52 | BOS@DET (NHL) | ml home  | Novig | -104 | 0.5 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-18T18:52 | BOS@DET (NHL) | spread home -1.5 | Novig | +239 | 0.5 | nhl_pl_fav_gap | void | 0.0 | - |
-| 2026-11-18T19:53 | DET@NO (NBA) | total under 226.5 | Novig | -104 | 0.5 | nba_under_good_home_over | L | -0.5 | -0.3 |
-| 2026-11-18T22:42 | HOU@IND (NBA) | ml away  | Novig | -292 | 0.25 | xch_homedog_fade | W | 0.0856 | 0.13 |
-| 2026-11-18T22:53 | HOU@IND (NBA) | ml away  | Novig | -292 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-18T23:09 | BOS@DET (NHL) | spread away 1.5 | Novig | -245 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-18T23:17 | BOS@DET (NHL) | spread away 1.5 | Novig | -245 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-18T23:17 | HOU@IND (NBA) | ml away  | Novig | -292 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T01:44 | COL@UTA (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T01:44 | PHX@SAC (NBA) | ml away  | Novig | -251 | 0.25 | xch_homedog_fade | W | 0.0997 | 0.04 |
-| 2026-11-19T01:51 | GB@LAR (NFL) | spread away 3.5 | Novig | -104 | 0.25 | nfl_fade_fav_bye | open | - | - |
-| 2026-11-19T01:51 | PHX@SAC (NBA) | ml away  | Novig | -251 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T01:51 | COL@UTA (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T02:52 | LAC@SA (NBA) | total over 225.5 | Novig | -108 | 0.25 | nba_roadtrip_over | W | 0.2308 | -4.8 |
-| 2026-11-19T02:52 | LAC@SA (NBA) | total over 225.5 | Novig | -108 | 0.25 | nba_bigfav_over | W | 0.2308 | -4.8 |
-| 2026-11-19T14:53 | EDM@CAR (NHL) | spread home -1.5 | Kalshi | +113 | 0.25 | nhl_pl_fav_strong_opp | W | 0.2819 | -3.71 |
-| 2026-11-19T14:53 | TOR@DET (NBA) | total over 227.5 | DK | -110 | 0.25 | nba_roadtrip_over | L | -0.25 | -27.58 |
-| 2026-11-19T14:53 | ANA@COL (NHL) | ml home  | Novig | -122 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
-| 2026-11-19T14:53 | WSH@BOS (NHL) | ml home  | Kalshi | -122 | 0.25 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-19T14:53 | FIU@KENN (CFB) | spread away 3.5 | DK | -112 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-19T14:53 | EDM@CAR (NHL) | ml home  | Kalshi | -194 | 0.25 | nhl_early_home_fav_qual | W | 0.1288 | 1.64 |
-| 2026-11-19T14:53 | NY@MIN (NBA) | spread home 1.5 | Novig | -108 | 0.25 | nba_ats_hot_home | L | -0.25 | -0.11 |
-| 2026-11-19T14:53 | TOR@DET (NBA) | spread home -1.5 | DK | -110 | 0.25 | nba_ats_hot_home | L | -0.25 | 15.12 |
-| 2026-11-19T17:53 | ISU@UCF (CFB) | total under 48.5 | Novig | -102 | 0.25 | cfb_wind14 | void | 0.0 | - |
-| 2026-11-19T19:54 | GS@MEM (NBA) | total under 224.5 | FD | -108 | 0.25 | nba_under_good_home_over_small | W | 0.2315 | -2.96 |
-| 2026-11-19T20:55 | UNM@WYO (CFB) | total under 37.5 | Novig | -104 | 0.25 | cfb_wind14 | L | -0.25 | -1.59 |
-| 2026-11-19T22:40 | LA@TOR (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | W | 0.1046 | -0.84 |
-| 2026-11-19T22:40 | STL@PIT (NHL) | spread away 1.5 | Novig | -257 | 0.25 | xch_homedog_fade | W | 0.0972 | -0.16 |
-| 2026-11-19T22:40 | NYI@WPG (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | W | 0.1097 | -0.21 |
-| 2026-11-19T22:40 | BUF@WSH (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T22:50 | LA@TOR (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T22:50 | STL@PIT (NHL) | spread away 1.5 | Novig | -257 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T22:50 | NYI@WPG (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T22:50 | BUF@WSH (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T23:10 | LA@TOR (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T23:10 | STL@PIT (NHL) | spread away 1.5 | Novig | -257 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T23:10 | BUF@WSH (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T23:10 | NYI@WPG (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-19T23:40 | MIN@CGY (NHL) | ml away  | Novig | -223 | 0.25 | xch_homedog_fade | W | 0.1123 | -0.75 |
-| 2026-11-19T23:53 | MIN@CGY (NHL) | ml away  | Novig | -223 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T00:11 | EDM@TB (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T00:37 | POR@MIL (NBA) | ml away  | Novig | -355 | 0.25 | xch_homedog_fade | W | 0.0705 | -0.32 |
-| 2026-11-20T00:37 | ANA@COL (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T00:52 | ORL@BKN (NBA) | total under 222.5 | DK | -106 | 0.25 | nba_badteams_under | L | -0.25 | -2.96 |
-| 2026-11-20T00:52 | ANA@COL (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T00:52 | PIT@NSH (NHL) | ml home  | Kalshi | -127 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
-| 2026-11-20T00:52 | BUF@FLA (NHL) | ml home  | Kalshi | -163 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
-| 2026-11-20T00:52 | POR@MIL (NBA) | ml away  | Novig | -355 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T01:38 | DAL@VGK (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T01:54 | DAL@VGK (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-20T01:54 | SAC@LAL (NBA) | spread home -14.5 | Novig | -113 | 0.25 | nba_ats_hot_home | L | -0.25 | -4.47 |
-| 2026-11-20T01:54 | WSH@CHI (NBA) | total under 240.5 | Novig | +102 | 0.25 | nba_badteams_under | W | 0.2551 | 6.85 |
-| 2026-11-20T01:54 | SAC@LAL (NBA) | total over 230.5 | Novig | -111 | 0.25 | nba_bigfav_over | void | 0.0 | - |
-| 2026-11-20T01:54 | CBJ@TOR (NHL) | total over 6.5 | Kalshi | -108 | 0.25 | nhl_loss_streak_over | W | 0.2308 | -6.11 |
-| 2026-11-20T01:54 | SAC@LAL (NBA) | total over 230.5 | Novig | -111 | 0.25 | nba_roadtrip_over | void | 0.0 | - |
-| 2026-11-20T02:58 | NO@OKC (NBA) | total over 227.5 | Caesars | -115 | 0.25 | nba_roadtrip_over | W | 0.2174 | 1.01 |
-| 2026-11-20T14:56 | TA&M@OU (CFB) | total under 38.5 | FD | -110 | 0.25 | cfb_wind14 | W | 0.2273 | 4.87 |
-| 2026-11-20T14:56 | WAKE@GT (CFB) | total under 56.5 | Novig | -111 | 0.25 | cfb_wind14 | L | -0.25 | -1.86 |
-| 2026-11-20T14:56 | SAC@LAL (NBA) | total under 228.5 | Novig | -100 | 0.25 | nba_under_good_home_over | void | 0.0 | - |
-| 2026-11-20T14:56 | CLT@TLSA (CFB) | total under 51.5 | Novig | +102 | 0.25 | cfb_wind14 | L | -0.25 | 0.76 |
-| 2026-11-20T14:56 | CBJ@TOR (NHL) | spread away 1.5 | Kalshi | -300 | 0.25 | nhl_skid_fade_road | W | 0.0833 | -5.82 |
-| 2026-11-20T14:56 | BGSU@TOL (CFB) | spread away 16.5 | Novig | +104 | 0.25 | cfb_road_dog_low_total | L | -0.25 | -1.63 |
-| 2026-11-20T14:56 | DEL@NMSU (CFB) | total under 53.5 | Novig | -100 | 0.25 | cfb_wind14 | L | -0.25 | -0.47 |
-| 2026-11-20T14:56 | BYU@KU (CFB) | total under 47.0 | Caesars | -113 | 0.25 | cfb_wind14 | L | -0.25 | -2.21 |
-| 2026-11-20T16:56 | SAC@LAL (NBA) | total under 229.5 | Novig | -106 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
-| 2026-11-20T17:57 | FIU@KENN (CFB) | total under 44.5 | Novig | +102 | 0.25 | cfb_wind14 | L | -0.25 | 0.33 |
-| 2026-11-20T22:34 | ECU@ARMY (CFB) | spread away 6.5 | Novig | -102 | 0.25 | cfb_road_streak_dog | W | 0.245 | 3.0 |
-| 2026-11-20T22:34 | USU@ORST (CFB) | spread away 8.5 | Novig | -102 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:34 | FIU@KENN (CFB) | spread away 2.5 | Novig | -100 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:34 | ARST@LT (CFB) | spread away 14.5 | Novig | -100 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:34 | NEB@IOWA (CFB) | spread away 6.5 | Kalshi | -122 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:59 | NEB@IOWA (CFB) | spread away 6.5 | Kalshi | -122 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:59 | ECU@ARMY (CFB) | spread away 6.5 | Novig | -102 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:59 | ARST@LT (CFB) | spread away 14.5 | Novig | -100 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:59 | FIU@KENN (CFB) | spread away 2.5 | Novig | -100 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T22:59 | USU@ORST (CFB) | spread away 8.5 | Novig | -104 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-20T23:05 | ORL@BKN (NBA) | ml away  | Novig | -233 | 0.25 | xch_homedog_fade | W | 0.1071 | -0.48 |
-| 2026-11-21T00:31 | UNM@WYO (CFB) | ml away  | Novig | -344 | 0.25 | xch_homedog_fade | W | 0.0726 | 0.04 |
-| 2026-11-21T00:52 | UNM@WYO (CFB) | ml away  | Novig | -344 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T00:52 | MEM@MIN (NBA) | spread home -5.5 | Novig | -122 | 0.25 | nba_ats_hot_home | W | 0.2045 | -3.45 |
-| 2026-11-21T01:55 | NO@SA (NBA) | total over 225.5 | FD | -114 | 0.25 | nba_bigfav_over | L | -0.25 | -0.77 |
-| 2026-11-21T01:55 | NO@SA (NBA) | total over 225.5 | FD | -114 | 0.25 | nba_roadtrip_over | void | 0.0 | - |
-| 2026-11-21T14:58 | LAC@DAL (NBA) | 1h_total under 112.5 | Novig | -111 | 0.25 | nba_1h_under_hot_over | W | 0.2262 | -2.37 |
-| 2026-11-21T14:58 | PIT@PHI (NFL) | 1h_total under 18.5 | DK | -102 | 0.25 | wind1014_1h | W | 0.2451 | -3.02 |
-| 2026-11-21T14:58 | BOS@SAC (NBA) | total over 216.5 | Novig | +102 | 0.25 | nba_bigfav_over | void | 0.0 | - |
-| 2026-11-21T14:58 | PIT@PHI (NFL) | total under 37.5 | Novig | -104 | 0.25 | wind1014 | W | 0.2402 | -1.53 |
-| 2026-11-21T15:32 | UNT@TULN (CFB) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | L | -0.25 | 0.12 |
-| 2026-11-21T15:32 | BYU@KU (CFB) | ml away  | Novig | -199 | 0.25 | xch_homedog_fade | W | 0.1259 | -1.08 |
-| 2026-11-21T15:32 | WIS@PUR (CFB) | ml away  | Novig | -194 | 0.25 | xch_homedog_fade | W | 0.1288 | -1.52 |
-| 2026-11-21T16:32 | HOU@WVU (CFB) | ml away  | Novig | -245 | 0.25 | xch_homedog_fade | W | 0.1021 | -2.13 |
-| 2026-11-21T16:55 | HOU@WVU (CFB) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T16:55 | NIU@NDSU (CFB) | total over 45.5 | Novig | +102 | 0.25 | cfb_day_over | W | 0.2551 | 3.5 |
-| 2026-11-21T18:15 | IOWA@ILL (CFB) | ml away  | Novig | -317 | 0.25 | xch_homedog_fade | W | 0.0789 | -2.05 |
-| 2026-11-21T19:12 | TTU@BAY (CFB) | ml away  | Novig | -194 | 0.25 | xch_homedog_fade | W | 0.1288 | -0.54 |
-| 2026-11-21T19:39 | GASO@TROY (CFB) | ml away  | Novig | -317 | 0.25 | xch_homedog_fade | W | 0.0789 | -1.59 |
-| 2026-11-21T19:57 | GASO@TROY (CFB) | ml away  | Novig | -317 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T20:59 | HAW@NEV (CFB) | spread away 7.0 | Caesars | -110 | 0.25 | cfb_road_dog_low_total | L | -0.25 | -2.07 |
-| 2026-11-21T21:30 | BUF@FLA (NHL) | spread away 1.5 | Novig | -194 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T21:30 | PIT@NSH (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T21:31 | PIT@NSH (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T21:31 | BUF@FLA (NHL) | spread away 1.5 | Novig | -194 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T21:31 | HAW@NEV (CFB) | spread away 7.0 | Caesars | -110 | 0.25 | cfb_road_dog_low_total | void | 0.0 | - |
-| 2026-11-21T22:45 | ARIZ@KSU (CFB) | ml away  | Novig | -335 | 0.25 | xch_homedog_fade | W | 0.0747 | -0.05 |
-| 2026-11-21T22:45 | WSH@BOS (NHL) | spread away 1.5 | Novig | -194 | 0.25 | xch_homedog_fade | L | -0.25 | -0.01 |
-| 2026-11-21T22:45 | UNLV@SJSU (CFB) | ml away  | Novig | -212 | 0.25 | xch_homedog_fade | W | 0.1176 | -0.53 |
-| 2026-11-21T22:45 | CBJ@TOR (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | W | 0.1071 | -0.82 |
-| 2026-11-21T22:59 | WSH@BOS (NHL) | spread away 1.5 | Novig | -194 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T22:59 | CBJ@TOR (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T22:59 | UNLV@SJSU (CFB) | ml away  | Novig | -212 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-21T22:59 | ARIZ@KSU (CFB) | ml away  | Novig | -335 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T00:38 | UTAH@TCU (CFB) | ml away  | Novig | -300 | 0.25 | xch_homedog_fade | W | 0.0833 | -0.09 |
-| 2026-11-22T00:55 | USC@UCLA (CFB) | total over 51.5 | Novig | -100 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T00:55 | UTAH@TCU (CFB) | ml away  | Novig | -300 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T00:55 | DEN@CHI (NBA) | total over 237.5 | DK | -110 | 0.25 | nba_roadtrip_over | W | 0.2273 | -1.63 |
-| 2026-11-22T01:35 | SEA@SJ (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | W | 0.1097 | 0.07 |
-| 2026-11-22T01:35 | MIN@VAN (NHL) | ml away  | Novig | -277 | 0.25 | xch_homedog_fade | L | -0.25 | 0.11 |
-| 2026-11-22T01:54 | MIN@VAN (NHL) | ml away  | Novig | -285 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T01:54 | SEA@SJ (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T14:57 | NCSU@UNC (CFB) | spread away 5.5 | FD | -110 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-22T14:57 | PSU@MD (CFB) | total over 50.5 | FD | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T14:57 | MICH@OSU (CFB) | spread away 9.5 | Novig | +111 | 0.25 | cfb_road_dog_low_total | open | - | - |
-| 2026-11-22T14:57 | ASU@ARIZ (CFB) | total under 54.5 | Novig | +111 | 0.25 | cfb_homefav_7510_under | open | - | - |
-| 2026-11-22T14:57 | M-OH@WMU (CFB) | total under 46.5 | FD | -106 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
-| 2026-11-22T14:57 | MSU@RUTG (CFB) | total over 47.5 | FD | -105 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T14:57 | MICH@OSU (CFB) | total under 38.5 | DK | -110 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
-| 2026-11-22T14:57 | UCF@COLO (CFB) | total over 51.5 | FD | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T14:57 | M-OH@WMU (CFB) | spread away 7.5 | DK | -105 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-22T14:57 | M-OH@WMU (CFB) | spread away 7.5 | DK | -105 | 0.25 | cfb_road_dog_low_total | void | 0.0 | - |
-| 2026-11-22T15:55 | EDM@STL (NHL) | spread home -1.5 | Novig | +223 | 0.25 | nhl_pl_fav_strong_opp | void | 0.0 | - |
-| 2026-11-22T15:55 | EDM@STL (NHL) | ml home  | Novig | -117 | 0.25 | nhl_early_home_fav_qual | void | 0.0 | - |
-| 2026-11-22T15:55 | TCU@TTU (CFB) | spread away 12.5 | FD | -110 | 0.25 | cfb_road_dog_low_total | open | - | - |
-| 2026-11-22T15:55 | UAB@UNT (CFB) | total over 46.5 | FD | -114 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T16:34 | PIT@PHI (NFL) | ml away  | Novig | -190 | 0.25 | xch_homedog_fade | L | -0.25 | -0.75 |
-| 2026-11-22T16:55 | ARMY@RICE (CFB) | total over 50.5 | DK | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T16:55 | SHSU@FIU (CFB) | spread away 10.5 | DK | -110 | 0.25 | cfb_road_dog_low_total | open | - | - |
-| 2026-11-22T17:33 | LIB@MOST (CFB) | total over 51.5 | DK | -110 | 0.25 | cfb_day_over | void | 0.0 | - |
-| 2026-11-22T17:33 | UTEP@NIU (CFB) | total over 49.5 | DK | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T17:33 | TULN@USF (CFB) | total over 45.5 | DK | -110 | 0.25 | cfb_day_over | void | 0.0 | - |
-| 2026-11-22T17:33 | TROY@ARST (CFB) | total over 46.5 | DK | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T17:33 | TULN@USF (CFB) | spread away 7.5 | DK | -110 | 0.25 | cfb_road_dog_low_total | void | 0.0 | - |
-| 2026-11-22T17:33 | TULN@USF (CFB) | total under 45.5 | DK | -110 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
-| 2026-11-22T18:56 | BAL@HOU (NFL) | spread away 5.5 | Novig | +120 | 0.25 | nfl_fade_fav_bye | open | - | - |
-| 2026-11-22T18:56 | NO@CIN (NFL) | spread away 9.5 | Novig | -106 | 0.25 | nfl_road_dog_7510 | open | - | - |
-| 2026-11-22T19:52 | CIN@WSH (NFL) | total under 54.5 | DK | -103 | 0.25 | wind1014 | open | - | - |
-| 2026-11-22T19:52 | SDSU@WSU (CFB) | total over 46.5 | DK | -110 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-22T19:58 | JAX@NYG (NFL) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | L | -0.25 | 0.04 |
-| 2026-11-22T20:58 | MINN@WIS (CFB) | spread away 7.0 | Caesars | -106 | 0.25 | cfb_road_dog_low_total | open | - | - |
-| 2026-11-22T21:33 | VGK@EDM (NHL) | spread away -1.5 | Kalshi | +170 | 0.25 | nhl_pl_fav_strong_opp | void | 0.0 | - |
-| 2026-11-22T21:33 | MINN@WIS (CFB) | spread away 7.0 | Caesars | -106 | 0.25 | cfb_road_dog_low_total | void | 0.0 | - |
-| 2026-11-22T22:10 | VGK@EDM (NHL) | spread away -1.5 | Kalshi | +170 | 0.25 | nhl_pl_fav_strong_opp | void | 0.0 | - |
-| 2026-11-22T22:41 | EDM@STL (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T22:41 | DEN@CHI (NBA) | ml away  | Novig | -355 | 0.25 | xch_homedog_fade | W | 0.0705 | 0.06 |
-| 2026-11-22T22:58 | DEN@CHI (NBA) | ml away  | Novig | -355 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T22:58 | EDM@STL (NHL) | spread away 1.5 | Novig | -233 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-22T22:58 | MINN@WIS (CFB) | total under 37.5 | FD | -114 | 0.25 | cfb_homefav_7510_under | open | - | - |
-| 2026-11-22T22:58 | PHI@DAL (NFL) | spread away 8.5 | Novig | -104 | 0.25 | nfl_road_dog_7510 | open | - | - |
-| 2026-11-22T23:56 | GB@LAR (NFL) | 1h_spread away 1.5 | Novig | -115 | 0.25 | bounce15_1h | open | - | - |
-| 2026-11-23T00:11 | BOS@GS (NBA) | ml away  | Novig | -300 | 0.25 | xch_homedog_fade | L | -0.25 | 0.29 |
-| 2026-11-23T00:50 | M-OH@WMU (CFB) | total under 45.5 | DK | -108 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
-| 2026-11-23T01:54 | LV@CLE (NFL) | spread away 2.5 | Novig | +150 | 0.25 | nfl_fade_fav_bye | open | - | - |
-| 2026-11-23T01:54 | BKN@MIN (NBA) | spread home -12.5 | Caesars | -110 | 0.25 | nba_ats_hot_home | open | - | -9.18 |
-| 2026-11-23T01:54 | BKN@MIN (NBA) | total over 226.5 | Caesars | -110 | 0.25 | nba_roadtrip_over | open | - | -11.03 |
-| 2026-11-23T02:51 | CLE@CHI (NBA) | total over 241.5 | FD | -114 | 0.25 | nba_roadtrip_over | open | - | - |
-| 2026-11-23T02:51 | MICH@OSU (CFB) | total under 38.5 | Novig | -108 | 0.25 | cfb_homefav_7510_under | open | - | - |
-| 2026-11-23T02:51 | SA@SAC (NBA) | total over 224.5 | DK | -110 | 0.25 | nba_roadtrip_over | open | - | - |
-| 2026-11-23T03:22 | VGK@EDM (NHL) | spread away 1.5 | Kalshi | -335 | 0.25 | nhl_skid_fade_road | open | - | - |
-| 2026-11-23T03:22 | UTAH@LAL (NBA) | total over 229.5 | Novig | -100 | 0.25 | nba_bigfav_over | open | - | - |
-| 2026-11-23T13:01 | PHX@NO (NBA) | total under 232.5 | Novig | -100 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
-| 2026-11-23T14:39 | GASO@NKU (CBB) | total under 165.5 | Novig | -111 | 0.25 | cbb_under_good_over_drop | open | - | -1.41 |
-| 2026-11-23T14:58 | STL@NYI (NHL) | ml home  | Kalshi | -122 | 0.25 | nhl_early_home_fav_qual | open | - | - |
-| 2026-11-23T14:58 | MIA@PHI (NBA) | total over 239.5 | DK | -110 | 0.25 | nba_roadtrip_over | open | - | - |
-| 2026-11-23T14:58 | PHI@WSH (NHL) | spread away 1.5 | Kalshi | -245 | 0.25 | nhl_skid_fade_road | open | - | - |
-| 2026-11-23T14:58 | NSH@DAL (NHL) | ml home  | Kalshi | -163 | 0.25 | nhl_early_home_fav_qual | open | - | - |
-| 2026-11-23T14:58 | MTL@COL (NHL) | ml home  | Kalshi | -144 | 0.25 | nhl_early_home_fav_qual | open | - | - |
-| 2026-11-23T14:58 | VGK@EDM (NHL) | total over 6.5 | Kalshi | -113 | 0.25 | nhl_loss_streak_over | open | - | - |
-| 2026-11-23T14:58 | GASO@NKU (CBB) | total under 165.5 | Novig | -111 | 0.25 | cbb_under_good_over_drop | void | 0.0 | - |
-| 2026-11-23T14:58 | MIN@OKC (NBA) | total over 234.5 | DK | -105 | 0.25 | nba_roadtrip_over | open | - | - |
-| 2026-11-23T15:54 | UVA@VT (CFB) | total over 51.5 | Novig | -113 | 0.25 | cfb_day_over | open | - | - |
-| 2026-11-23T17:54 | SEA@SF (NFL) | 1h_total under 23.5 | Novig | -115 | 0.25 | vrest8_1h | open | - | - |
-| 2026-11-23T20:00 | PHX@NO (NBA) | total under 232.5 | Novig | -102 | 0.25 | nba_under_good_home_over_small | open | - | - |
-| 2026-11-23T20:57 | M-OH@WMU (CFB) | spread away 6.5 | Caesars | -102 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-23T20:57 | NCSU@UNC (CFB) | spread away 5.5 | Caesars | -106 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-23T20:57 | UTEP@NIU (CFB) | spread away 4.5 | Caesars | -110 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
-| 2026-11-23T23:09 | OKC@IND (NBA) | ml away  | Novig | -208 | 0.25 | xch_homedog_fade | open | - | -4.7 |
-| 2026-11-23T23:39 | CLE@CHI (NBA) | ml away  | Novig | -308 | 0.25 | xch_homedog_fade | open | - | - |
-| 2026-11-23T23:54 | CIN@WSH (NFL) | ml away  | Novig | -285 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-23T23:55 | CLE@CHI (NBA) | ml away  | Novig | -308 | 0.25 | xch_homedog_fade | void | 0.0 | - |
-| 2026-11-23T23:55 | CIN@WSH (NFL) | ml away  | Novig | -285 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-24T14:57 | SJ@ANA (NHL) | total over 6.5 | Kalshi | -138 | 0.25 | nhl_loss_streak_over | W | 0.181 | -3.73 |
+| 2026-11-24T14:57 | VAN@DET (NHL) | spread away 1.5 | Kalshi | -156 | 0.25 | nhl_pl_dog_bigml | L | -0.25 | -6.43 |
+| 2026-11-24T14:57 | PHX@HOU (NBA) | total under 223.5 | FD | -105 | 0.25 | nba_under_good_home_over | void | 0.0 | - |
+| 2026-11-24T14:57 | PHX@HOU (NBA) | spread home -10.5 | Novig | -102 | 0.25 | nba_ats_hot_home | W | 0.245 | -6.7 |
+| 2026-11-24T14:57 | ATL@MIN (NFL) | 1h_spread away 3.5 | Caesars | -100 | 0.25 | bounce15_1h | L | -0.25 | -3.05 |
+| 2026-11-24T14:57 | NE@LAC (NFL) | 1h_spread away 0.5 | DK | -125 | 0.25 | bounce15_1h | void | 0.0 | - |
+| 2026-11-24T14:57 | WSH@ARI (NFL) | spread home 7.5 | Novig | -108 | 0.25 | nfl_home_dog_7510 | void | 0.0 | - |
+| 2026-11-24T15:01 | QUC@WOF (CBB) | total under 172.5 | Kalshi | -100 | 0.25 | cbb_under_good_over_drop | W | 0.25 | -2.35 |
+| 2026-11-24T20:07 | M-OH@WMU (CFB) | spread away 5.5 | FD | -105 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-24T20:52 | NCSU@UNC (CFB) | spread away 5.5 | Caesars | -106 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-24T20:52 | UTEP@NIU (CFB) | spread away 4.0 | Caesars | -114 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-24T20:52 | PHX@HOU (NBA) | total under 224.5 | DK | -112 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
+| 2026-11-24T21:55 | NMSU@MTSU (CFB) | total over 51.5 | Novig | -104 | 0.25 | cfb_day_over | W | 0.2402 | -2.01 |
+| 2026-11-24T23:34 | BOS@WSH (NBA) | ml away  | Novig | -376 | 0.25 | xch_homedog_fade | W | 0.0665 | 0.18 |
+| 2026-11-24T23:59 | BOS@WSH (NBA) | ml away  | Novig | -376 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-25T00:54 | LAC@MEM (NBA) | spread home -6.0 | Caesars | -110 | 0.25 | nba_ats_hot_home | W | 0.2273 | - |
+| 2026-11-25T02:52 | CHI@CHA (NBA) | total over 222.0 | Caesars | -110 | 0.25 | nba_roadtrip_over | L | -0.25 | - |
+| 2026-11-25T13:46 | PHX@HOU (NBA) | total under 223.5 | Novig | -108 | 0.25 | nba_under_good_home_over | W | 0.2308 | -1.1 |
+| 2026-11-25T14:54 | LAL@SA (NBA) | total over 232.5 | DK | -110 | 0.25 | nba_roadtrip_over | L | -0.25 | -14.53 |
+| 2026-11-25T14:54 | FLA@WSH (NHL) | ml home  | Kalshi | -122 | 0.25 | nhl_early_home_fav_qual | void | 0.0 | - |
+| 2026-11-25T14:54 | MIA@NY (NBA) | total over 232.5 | DK | -115 | 0.25 | nba_roadtrip_over | void | 0.0 | - |
+| 2026-11-25T14:54 | OTT@TB (NHL) | ml home  | Kalshi | -163 | 0.25 | nhl_early_home_fav_qual | void | 0.0 | - |
+| 2026-11-25T15:10 | NIU@SIUE (CBB) | total under 137.5 | Novig | +111 | 0.25 | cbb_under_good_over_drop | W | 0.2763 | 3.57 |
+| 2026-11-25T19:56 | ALA@KSU (CBB) | total under 169.5 | DK | -110 | 0.25 | cbb_under_good_over_drop | L | -0.25 | -3.75 |
+| 2026-11-25T20:56 | UTEP@NIU (CFB) | spread away 4.0 | DK | -110 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-25T22:44 | OTT@FLA (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | L | -0.25 | -0.67 |
+| 2026-11-25T22:44 | STL@NYI (NHL) | spread away 1.5 | Novig | -212 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-25T22:44 | NYR@BUF (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | L | -0.25 | -0.2 |
+| 2026-11-25T22:57 | OTT@FLA (NHL) | spread away 1.5 | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-25T22:57 | STL@NYI (NHL) | spread away 1.5 | Novig | -212 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-25T22:57 | NE@LAC (NFL) | spread home 1.5 | Novig | -104 | 0.25 | nfl_fade_fav_bye | void | 0.0 | - |
+| 2026-11-25T22:57 | NYR@BUF (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-26T00:28 | UTA@MIN (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | W | 0.1317 | -0.73 |
+| 2026-11-26T00:30 | UTA@MIN (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-26T00:56 | FLA@WSH (NHL) | spread away 1.5 | Kalshi | -317 | 0.25 | nhl_skid_fade_road | void | 0.0 | - |
+| 2026-11-26T00:56 | NE@LAC (NFL) | 1h_total under 17.5 | DK | -123 | 0.25 | vrest8_1h | L | -0.25 | -3.82 |
+| 2026-11-26T01:02 | MTL@COL (NHL) | spread away 1.5 | Novig | -208 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-26T01:34 | SJ@ANA (NHL) | spread away 1.5 | Novig | -199 | 0.25 | xch_homedog_fade | L | -0.25 | -0.19 |
+| 2026-11-26T01:57 | SJ@ANA (NHL) | spread away 1.5 | Novig | -199 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-26T02:50 | SEA@EDM (NHL) | spread away 1.5 | Kalshi | -163 | 0.25 | nhl_skid_fade_road | void | 0.0 | - |
+| 2026-11-26T02:50 | SEA@EDM (NHL) | total over 6.5 | Kalshi | -113 | 0.25 | nhl_loss_streak_over | L | -0.25 | -5.41 |
+| 2026-11-26T14:58 | DEN@PIT (NFL) | 1h_total under 18.5 | Novig | -108 | 0.25 | wind1014_1h | L | -0.25 | -0.72 |
+| 2026-11-26T14:58 | DEN@PIT (NFL) | total under 36.5 | Novig | +111 | 0.25 | wind1014 | W | 0.2763 | 0.85 |
+| 2026-11-26T14:58 | PHI@IND (NBA) | total over 234.5 | Novig | +108 | 0.25 | nba_roadtrip_over | L | -0.25 | -9.35 |
+| 2026-11-26T16:34 | UCD@JXST (CBB) | total under 139.5 | Novig | -127 | 0.25 | cbb_under_good_over_drop | W | 0.1964 | 1.0 |
+| 2026-11-26T18:56 | MEM@MIN (NBA) | spread home -2.5 | Caesars | -110 | 0.25 | nba_ats_hot_home | L | -0.25 | -1.38 |
+| 2026-11-26T18:56 | GS@POR (NBA) | spread home -8.5 | Caesars | -110 | 0.25 | nba_ats_hot_home | W | 0.2273 | -3.33 |
+| 2026-11-26T20:59 | UTEP@NIU (CFB) | spread away 4.0 | DK | -110 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-26T23:53 | MICH@OSU (CFB) | total under 37.5 | Novig | -106 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
+| 2026-11-27T01:57 | MICH@OSU (CFB) | total under 37.5 | Novig | -106 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
+| 2026-11-27T01:57 | KC@LAR (NFL) | spread away 1.5 | Novig | -2028 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-27T11:18 | BGSU@IU (CBB) | total under 152.5 | FD | -105 | 0.25 | cbb_under_good_over_drop | W | 0.2381 | -0.76 |
+| 2026-11-27T11:18 | ODU@VT (CBB) | total under 145.5 | Novig | -111 | 0.25 | cbb_under_good_over_drop | W | 0.2262 | 6.0 |
+| 2026-11-27T11:49 | FRES@USA (CBB) | total under 144.5 | Novig | -102 | 0.25 | cbb_under_good_over_drop | W | 0.245 | 0.4 |
+| 2026-11-27T14:58 | CONN@WYO (CFB) | total under 44.5 | Kalshi | +104 | 0.25 | cfb_wind14 | W | 0.2602 | 1.5 |
+| 2026-11-27T14:58 | JXST@DEL (CFB) | total under 58.5 | Novig | -106 | 0.25 | cfb_wind14 | W | 0.2354 | 0.59 |
+| 2026-11-27T15:27 | AFA@UNM (CFB) | spread away 7.0 | DK | -115 | 0.25 | cfb_road_dog_low_total | L | -0.25 | -3.77 |
+| 2026-11-27T15:44 | BUFF@AKR (CFB) | ml away  | Novig | -264 | 0.25 | xch_homedog_fade | W | 0.0948 | 0.3 |
+| 2026-11-27T15:55 | BUFF@AKR (CFB) | ml away  | Novig | -264 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T15:55 | UAB@UNT (CFB) | total under 45.5 | Caesars | -113 | 0.25 | cfb_wind14 | void | 0.0 | - |
+| 2026-11-27T15:55 | MICH@OSU (CFB) | total under 37.5 | Caesars | -107 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
+| 2026-11-27T18:30 | DEN@PIT (NFL) | ml away  | Novig | -223 | 0.25 | xch_homedog_fade | L | -0.25 | -0.14 |
+| 2026-11-27T18:30 | OTT@TB (NHL) | spread away 1.5 | Novig | -194 | 0.25 | xch_homedog_fade | W | 0.1288 | 2.59 |
+| 2026-11-27T18:30 | DET@CBJ (NHL) | spread away 1.5 | Novig | -208 | 0.25 | xch_homedog_fade | W | 0.1204 | -1.05 |
+| 2026-11-27T18:59 | DEN@PIT (NFL) | ml away  | Novig | -223 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T18:59 | DET@CBJ (NHL) | spread away 1.5 | Novig | -208 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T18:59 | OTT@TB (NHL) | spread away 1.5 | Novig | -199 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T19:02 | NDSU@SJSU (CFB) | ml away  | Novig | -308 | 0.25 | xch_homedog_fade | W | 0.0811 | 2.27 |
+| 2026-11-27T19:02 | FLA@FSU (CFB) | ml away  | Novig | -223 | 0.25 | xch_homedog_fade | W | 0.1123 | 0.39 |
+| 2026-11-27T19:37 | VGK@SJ (NHL) | ml away  | Novig | -199 | 0.25 | xch_homedog_fade | L | -0.25 | -0.23 |
+| 2026-11-27T19:37 | COL@MIN (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | W | 0.1097 | -0.36 |
+| 2026-11-27T19:54 | VGK@SJ (NHL) | ml away  | Novig | -199 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T19:54 | COL@MIN (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T20:58 | NCSU@UNC (CFB) | spread away 5.5 | FD | -104 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-27T20:58 | UTEP@NIU (CFB) | spread away 4.5 | Novig | -100 | 0.25 | cfb_road_streak_dog | void | 0.0 | - |
+| 2026-11-27T23:02 | CGY@NYR (NHL) | ml home  | Novig | -186 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
+| 2026-11-27T23:02 | WPG@NYI (NHL) | spread away 1.5 | Novig | -223 | 0.25 | xch_homedog_fade | W | 0.1123 | -0.17 |
+| 2026-11-27T23:02 | UCF@COLO (CFB) | total under 48.5 | Caesars | -109 | 0.25 | cfb_wind14 | void | 0.0 | - |
+| 2026-11-27T23:16 | WPG@NYI (NHL) | spread away 1.5 | Novig | -223 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-27T23:56 | SEA@SF (NFL) | spread home 1.5 | Novig | -104 | 0.25 | nfl_fade_fav_bye | W | 0.2402 | 0.48 |
+| 2026-11-27T23:56 | MTL@VGK (NHL) | ml home  | Novig | -120 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
+| 2026-11-28T00:14 | TEX@TA&M (CFB) | ml away  | Novig | -400 | 0.25 | xch_homedog_fade | W | 0.0625 | -1.73 |
+| 2026-11-28T00:28 | SEA@SF (NFL) | spread home 1.5 | Novig | -104 | 0.25 | nfl_fade_fav_bye | void | 0.0 | - |
+| 2026-11-28T01:00 | ORL@WSH (NBA) | total under 218.5 | Caesars | -110 | 0.25 | nba_badteams_under | W | 0.2273 | -2.89 |
+| 2026-11-28T01:00 | IND@CHI (NBA) | total under 236.5 | FD | -110 | 0.25 | nba_badteams_under | W | 0.2273 | 10.57 |
+| 2026-11-28T01:00 | TOR@PIT (NHL) | spread away 1.5 | Novig | -228 | 0.25 | nhl_skid_fade_road | void | 0.0 | - |
+| 2026-11-28T01:00 | DEN@UTAH (NBA) | ml away  | Novig | -365 | 0.25 | xch_homedog_fade | W | 0.0685 | 0.02 |
+| 2026-11-28T01:15 | DEN@UTAH (NBA) | ml away  | Novig | -365 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T01:58 | CGY@NYR (NHL) | total over 5.5 | Novig | -122 | 0.25 | nhl_loss_streak_over | L | -0.25 | -2.59 |
+| 2026-11-28T08:40 | TULN@USF (CFB) | spread away 7.0 | DK | -112 | 0.25 | cfb_road_dog_low_total | L | -0.25 | -2.73 |
+| 2026-11-28T13:35 | PHI@HOU (NBA) | total over 219.5 | Novig | -104 | 0.25 | nba_roadtrip_over | void | 0.0 | - |
+| 2026-11-28T14:45 | MICH@OSU (CFB) | total under 36.5 | Novig | +102 | 0.25 | cfb_homefav_7510_under | L | -0.25 | -2.78 |
+| 2026-11-28T14:55 | MICH@OSU (CFB) | total under 36.5 | Novig | +102 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
+| 2026-11-28T14:55 | NO@CIN (NFL) | total under 48.5 | Novig | -106 | 0.25 | wind1014 | W | 0.2354 | 3.0 |
+| 2026-11-28T14:55 | NO@CIN (NFL) | 1h_total under 24.5 | Novig | -113 | 0.25 | wind1014_1h | W | 0.2217 | 1.72 |
+| 2026-11-28T15:58 | SEA@SF (NFL) | total under 42.5 | Caesars | -108 | 0.25 | wind1014 | W | 0.2315 | 5.08 |
+| 2026-11-28T16:42 | KSU@ISU (CFB) | total over 51.5 | Novig | -104 | 0.25 | cfb_day_over | W | 0.2402 | -1.55 |
+| 2026-11-28T16:42 | MRSH@ULM (CFB) | ml away  | Novig | -239 | 0.25 | xch_homedog_fade | W | 0.1046 | 0.44 |
+| 2026-11-28T16:53 | KSU@ISU (CFB) | total over 51.5 | Novig | -104 | 0.25 | cfb_day_over | void | 0.0 | - |
+| 2026-11-28T16:53 | MRSH@ULM (CFB) | ml away  | Novig | -239 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T16:53 | MIN@CHI (NHL) | spread home 1.5 | DK | -122 | 0.25 | nhl_pl_dog_bigml | void | 0.0 | - |
+| 2026-11-28T16:53 | VAN@BOS (NHL) | spread away 1.5 | DK | +102 | 0.25 | nhl_pl_dog_bigml | W | 0.255 | -2.36 |
+| 2026-11-28T18:30 | SC@CLEM (CFB) | ml away  | Novig | -245 | 0.25 | xch_homedog_fade | L | -0.25 | 0.37 |
+| 2026-11-28T19:08 | PSU@MD (CFB) | ml away  | Novig | -292 | 0.25 | xch_homedog_fade | W | 0.0856 | 0.88 |
+| 2026-11-28T19:08 | SMU@STAN (CFB) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | L | -0.25 | -0.3 |
+| 2026-11-28T19:56 | LV@CLE (NFL) | 1h_total under 19.5 | Novig | -106 | 0.25 | wind1014_1h | W | 0.2354 | 2.5 |
+| 2026-11-28T19:56 | LV@CLE (NFL) | total under 39.5 | Novig | -111 | 0.25 | wind1014 | W | 0.2262 | 6.15 |
+| 2026-11-28T20:04 | MTL@VGK (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T21:00 | TEX@UGA (CFB) | total under 44.5 | Novig | -113 | 0.25 | cfb_homefav_7510_under | void | 0.0 | - |
+| 2026-11-28T21:20 | ORL@WSH (NBA) | ml away  | Novig | -203 | 0.25 | xch_homedog_fade | W | 0.1231 | -0.33 |
+| 2026-11-28T21:57 | TB@FLA (NHL) | spread away 1.5 | Novig | -245 | 0.25 | xch_homedog_fade | W | 0.1021 | -0.06 |
+| 2026-11-28T22:32 | TOR@PIT (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | W | 0.1231 | 0.07 |
+| 2026-11-28T22:32 | NSH@DET (NHL) | spread away 1.5 | Novig | -245 | 0.25 | xch_homedog_fade | W | 0.1021 | -0.17 |
+| 2026-11-28T22:38 | TOR@PIT (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T22:38 | NSH@DET (NHL) | spread away 1.5 | Novig | -245 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T23:04 | PITT@CAL (CFB) | ml away  | Novig | -317 | 0.25 | xch_homedog_fade | L | -0.25 | 1.35 |
+| 2026-11-28T23:10 | PITT@CAL (CFB) | ml away  | Novig | -317 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T23:41 | UTA@DAL (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | L | -0.25 | -0.56 |
+| 2026-11-28T23:58 | UTA@DAL (NHL) | spread away 1.5 | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-28T23:58 | LAL@MEM (NBA) | spread home 4.5 | FD | -110 | 0.25 | nba_ats_hot_home | void | 0.0 | - |
+| 2026-11-29T00:56 | CAR@NYR (NHL) | spread away -1.5 | Kalshi | +108 | 0.25 | nhl_skid_fade_road | void | 0.0 | - |
+| 2026-11-29T01:03 | TXST@USU (CFB) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | L | -0.25 | -0.87 |
+| 2026-11-29T01:59 | NO@POR (NBA) | spread home -9.5 | Caesars | -115 | 0.25 | nba_ats_hot_home | L | -0.25 | 6.01 |
+| 2026-11-29T01:59 | ORL@DET (NBA) | spread home -4.5 | FD | -112 | 0.25 | nba_ats_hot_home | L | -0.25 | -6.63 |
+| 2026-11-29T03:34 | UNT@UTSA (CFB) | total under 53.5 | Novig | -108 | 0.25 | cfb_homefav_7510_under | open | - | - |
+| 2026-11-29T05:59 | MTL@UTA (NHL) | ml home  | Novig | -125 | 0.25 | nhl_bounce_home_ml | open | - | -9.25 |
+| 2026-11-29T15:00 | TEX@UGA (CFB) | total under 44.5 | DK | -105 | 0.25 | cfb_homefav_7510_under | open | - | - |
+| 2026-11-29T16:37 | NYJ@MIA (NFL) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | W | 0.0972 | 0.6 |
+| 2026-11-29T16:37 | NYG@IND (NFL) | ml away  | Novig | -217 | 0.25 | xch_homedog_fade | W | 0.115 | -2.91 |
+| 2026-11-29T16:58 | NYJ@MIA (NFL) | ml away  | Novig | -257 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T16:58 | NYG@IND (NFL) | ml away  | Novig | -217 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T17:30 | MIN@CHI (NHL) | ml away  | Novig | -217 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T18:58 | JAX@CHI (NFL) | spread away 1.5 | Novig | -160 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-29T18:58 | DET@ATL (NFL) | spread home 1.5 | Novig | -300 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-29T20:00 | WSH@ARI (NFL) | ml away  | Novig | -270 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T20:03 | WSH@ARI (NFL) | ml away  | Novig | -270 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T20:52 | LAL@MEM (NBA) | ml away  | Novig | -190 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-29T22:34 | MIA@DEN (NFL) | spread away 7.5 | Novig | -122 | 0.25 | nfl_road_dog_7510 | open | - | - |
+| 2026-11-30T00:01 | BUF@NE (NFL) | spread home 6.5 | Kalshi | +138 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-30T00:38 | MIN@SAC (NBA) | ml away  | Novig | -344 | 0.25 | xch_homedog_fade | W | 0.0726 | 0.11 |
+| 2026-11-30T00:56 | MIN@SAC (NBA) | ml away  | Novig | -344 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-30T00:56 | VAN@WSH (NHL) | spread away 1.5 | Kalshi | -104 | 0.25 | nhl_pl_dog_bigml | open | - | - |
+| 2026-11-30T00:56 | SJ@NJ (NHL) | spread away 1.5 | Kalshi | -122 | 0.25 | nhl_pl_dog_bigml | open | - | - |
+| 2026-11-30T01:53 | PHI@ARI (NFL) | spread home 3.5 | Novig | -108 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-30T01:53 | GB@NO (NFL) | spread home 6.5 | Novig | -100 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-11-30T03:57 | WSH@CHA (NBA) | total under 214.5 | Novig | +106 | 0.25 | nba_badteams_under | void | 0.0 | - |
+| 2026-11-30T03:57 | LAL@HOU (NBA) | spread home -6.5 | Novig | -113 | 0.25 | nba_ats_hot_home | open | - | -7.15 |
+| 2026-11-30T03:57 | WSH@CHA (NBA) | total over 214.5 | DK | -110 | 0.25 | nba_roadtrip_over | void | 0.0 | - |
+| 2026-11-30T12:35 | LAL@HOU (NBA) | total under 221.5 | Novig | -100 | 0.25 | nba_under_good_home_over | void | 0.0 | - |
+| 2026-11-30T14:49 | SA@MIL (NBA) | total over 224.5 | Novig | -108 | 0.25 | nba_bigfav_over | void | 0.0 | - |
+| 2026-11-30T14:57 | SA@MIL (NBA) | total over 224.5 | Novig | -108 | 0.25 | nba_bigfav_over | void | 0.0 | - |
+| 2026-11-30T14:57 | JXST@LIB (CFB) | total over 51.5 | Novig | -106 | 0.25 | cfb_day_over | open | - | - |
+| 2026-11-30T15:34 | LAL@HOU (NBA) | total under 222.5 | Novig | +102 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
+| 2026-11-30T15:57 | LAL@HOU (NBA) | total under 222.5 | Novig | +102 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
+| 2026-11-30T15:57 | SA@MIL (NBA) | total over 226.5 | Novig | -106 | 0.25 | nba_bigfav_over | void | 0.0 | - |
+| 2026-11-30T16:04 | LAL@HOU (NBA) | total under 221.5 | Novig | -104 | 0.25 | nba_under_good_home_over | void | 0.0 | - |
+| 2026-11-30T19:44 | LAL@HOU (NBA) | total under 222.5 | Novig | +102 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
+| 2026-11-30T20:01 | LAL@HOU (NBA) | total under 222.5 | Novig | +102 | 0.25 | nba_under_good_home_over_small | void | 0.0 | - |
+| 2026-11-30T20:01 | LAC@TB (NFL) | 1h_spread away 4.5 | Novig | -122 | 0.25 | bounce15_1h | open | - | - |
+| 2026-11-30T20:30 | LAL@HOU (NBA) | total under 221.5 | Novig | +104 | 0.25 | nba_under_good_home_over | open | - | 2.07 |
+| 2026-11-30T20:55 | LAL@HOU (NBA) | total under 221.5 | Novig | +104 | 0.25 | nba_under_good_home_over | void | 0.0 | - |
+| 2026-11-30T20:55 | CIN@CLE (NFL) | spread home 7.5 | Novig | -117 | 0.25 | nfl_home_dog_7510 | open | - | - |
+| 2026-11-30T22:37 | CBJ@PIT (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | W | 0.1097 | 0.06 |
+| 2026-11-30T22:55 | CBJ@PIT (NHL) | spread away 1.5 | Novig | -228 | 0.25 | xch_homedog_fade | void | 0.0 | - |
+| 2026-11-30T23:12 | PHI@TOR (NHL) | spread away 1.5 | Novig | -203 | 0.25 | xch_homedog_fade | open | - | -0.3 |
+| 2026-11-30T23:12 | OKC@BKN (NBA) | ml away  | Novig | -300 | 0.25 | xch_homedog_fade | W | 0.0833 | -0.14 |
+| 2026-11-30T23:30 | SA@MIL (NBA) | ml away  | Novig | -335 | 0.25 | xch_homedog_fade | open | - | -1.1 |
+| 2026-12-01T00:00 | PIT@STL (NHL) | ml home  | Kalshi | -122 | 0.25 | nhl_bounce_home_ml | open | - | - |
+| 2026-12-01T01:50 | DAL@SEA (NFL) | spread away 6.5 | Novig | -108 | 0.25 | nfl_fade_fav_bye | open | - | - |
+| 2026-12-01T01:50 | NY@CHI (NBA) | total over 220.5 | Caesars | -110 | 0.25 | nba_roadtrip_over | open | - | - |
+| 2026-12-01T01:50 | DAL@SEA (NFL) | 1h_total under 26.5 | Novig | -113 | 0.25 | vrest8_1h | open | - | - |
+| 2026-12-01T02:55 | IND@CLE (NBA) | total under 236.5 | Novig | -102 | 0.25 | nba_under_good_home_over_small | open | - | - |
+| 2026-12-01T02:55 | TB@MTL (NHL) | spread away -1.5 | Kalshi | +170 | 0.25 | nhl_skid_fade_road | void | 0.0 | - |
+| 2026-12-01T02:55 | MIN@POR (NBA) | spread home -3.5 | Novig | -102 | 0.25 | nba_ats_hot_home | open | - | - |
+| 2026-12-01T02:55 | TB@MTL (NHL) | ml home  | Novig | +102 | 0.25 | nhl_bounce_home_ml | void | 0.0 | - |
 
 ## Real fills (0 on file): 0-0-0, +0.00u, CLV avg None
 
 
 ## Triggers in the fire window now
 
-- CIN@WSH T-0.4h: vrest8_1h: CIN off 8 days; mnf_1h: Monday night; nfl_fade_fav_bye: CIN (favourite) off 8 days: dog WSH
-- GB@LAR T-48.1h: nfl_fade_fav_bye: LAR (favourite) off 10 days: dog GB; bounce15_1h: GB previous game ATS margin -22.5
-- PHI@DAL T-68.6h: nfl_road_dog_7510: PHI +8.5 on the road
-- NO@CIN T-137.1h: 
-- ATL@MIN T-137.1h: bounce15_1h: ATL previous game ATS margin -19.0
-- BAL@HOU T-137.1h: nfl_fade_fav_bye: HOU (favourite) off 10 days: dog BAL
-- NE@LAC T-140.2h: bounce15_1h: NE previous game ATS margin -22.5
-- SEA@SF T-140.5h: vrest8_1h: SEA off 14 days
-- LV@CLE T-144.5h: nfl_fade_fav_bye: CLE (favourite) off 14 days: dog LV
-- CAR@TB T-168.4h: vrest8_1h: CAR off 8 days; mnf_1h: Monday night; nfl_fade_fav_bye: TB (favourite) off 8 days: dog CAR
-- TCU@TTU T-72.1h: cfb_road_dog_low_total: conference game, TCU +12.5 on the road, total 47.5
-- BUFF@AKR T-88.1h: cfb_wind14: MySportsWeather 17 mph, gusts 33 (Open-Meteo 16.2 at T-89h), gust 37.6, 33.9F
-- TOL@OHIO T-88.1h: cfb_wind14: MySportsWeather 16 mph, gusts 29 (Open-Meteo 14.8 at T-89h), gust 33.6, 40.3F
-- MINN@WIS T-95.6h: cfb_homefav_7510_under: home favourite WIS -7.5, total 37.5: under (mined angle); cfb_road_dog_low_total: conference game, MINN +7.0 on the road, total 36.5
-- CONN@WYO T-112.1h: cfb_wind14: MySportsWeather 35 mph, gusts 45 (Open-Meteo 30.0 at T-113h), gust 50.6, 44.2F
-- MICH@OSU T-112.1h: cfb_homefav_7510_under: home favourite OSU -10.0, total 38.5: under (mined angle); cfb_road_dog_low_total: conference game, MICH +9.5 on the road, total 38.5
-- UCF@COLO T-114.1h: cfb_day_over: 2:00 PM ET kickoff, total 51.5: over (mined angle)
-- SHSU@FIU T-114.1h: cfb_road_dog_low_total: conference game, SHSU +10.5 on the road, total 39.5
-- ARMY@RICE T-114.1h: cfb_day_over: 2:00 PM ET kickoff, total 50.5: over (mined angle)
-- NMSU@MTSU T-114.1h: cfb_wind14: MySportsWeather 15 mph, gusts 21 (Open-Meteo 13.4 at T-115h), gust 17.4, 59.1F
-- UVA@VT T-115.1h: cfb_day_over: 3:00 PM ET kickoff, total 51.5: over (mined angle)
-- TROY@ARST T-115.1h: cfb_day_over: 3:00 PM ET kickoff, total 46.5: over (mined angle)
-- USC@UCLA T-115.6h: cfb_day_over: 3:30 PM ET kickoff, total 51.5: over (mined angle)
-- UTEP@NIU T-115.6h: cfb_day_over: 3:30 PM ET kickoff, total 49.5: over (mined angle)
-- PSU@MD T-115.6h: cfb_day_over: 3:30 PM ET kickoff, total 50.5: over (mined angle)
-- UAB@UNT T-116.1h: cfb_day_over: 4:00 PM ET kickoff, total 46.5: over (mined angle)
-- MSU@RUTG T-116.4h: cfb_day_over: 4:15 PM ET kickoff, total 47.5: over (mined angle)
-- SDSU@WSU T-118.6h: cfb_day_over: 6:30 PM ET kickoff, total 46.5: over (mined angle)
-- ASU@ARIZ T-121.1h: cfb_homefav_7510_under: home favourite ARIZ -7.5, total 54.5: under (mined angle)
-- SAC@HAW T-123.1h: cfb_wind14: MySportsWeather 15 mph, gusts 28 (Open-Meteo 8.3 at T-124h), gust 24.8, 72.7F
-- PHX@NO T-0.1h: nba_under_good_home_over_small: home NO over rate 61%, days since last game: home 2, visitor 3; total 233.5 -> 232.5
-- CLE@CHI T-0.1h: nba_roadtrip_over: CLE off 4 straight home games, first road game: over (Bet Labs filter); xch_homedog_fade: Novig home side mid 0.247 inside T-1.3h; audit band 20-35c
-- LAC@HOU T-0.6h: nba_bigfav_over: HOU is 86% on the moneyline: over (mined angle)
-- UTAH@LAL T-2.1h: nba_bigfav_over: LAL is 87% on the moneyline: over (mined angle)
-- SA@SAC T-2.1h: nba_roadtrip_over: SA off 3 straight home games, first road game: over (Bet Labs filter)
-- VGK@EDM T-24.1h: nhl_loss_streak_over: home EDM has lost 3 straight, season over rate 54%: over (mined angle); nhl_skid_fade_road: VGK off a win, home EDM has lost 3 straight: road puck line (mined angle)
-- MIA@PHI T-45.1h: nba_roadtrip_over: MIA off 5 straight home games, first road game: over (Bet Labs filter)
-- STL@NYI T-47.1h: nhl_early_home_fav_qual: home favorite, game 23 of the season, opponent STL wins 54% (13-11)
-- PHI@WSH T-47.1h: nhl_skid_fade_road: PHI off a win, home WSH has lost 5 straight: road puck line (mined angle)
-- CLE@NY T-47.6h: nba_roadtrip_over: CLE off 4 straight home games, first road game: over (Bet Labs filter)
-- MIN@OKC T-47.6h: nba_roadtrip_over: MIN off 7 straight home games, first road game: over (Bet Labs filter)
-- BKN@MIL T-48.1h: nba_roadtrip_over: BKN off 3 straight home games, first road game: over (Bet Labs filter)
-- NSH@DAL T-48.1h: nhl_early_home_fav_qual: home favorite, game 24 of the season, opponent NSH wins 52% (12-11)
-- MTL@COL T-49.6h: nhl_early_home_fav_qual: home favorite, game 24 of the season, opponent MTL wins 58% (14-10)
-- SA@POR T-50.1h: nba_roadtrip_over: SA off 3 straight home games, first road game: over (Bet Labs filter)
-- BKN@MIN T--0.4h: nba_ats_hot_home: home MIN covers 76% of spreads this season (17 games), 2 days rest: home spread (mined angle); nba_roadtrip_over: BKN off 3 straight home games, first road game: over (Bet Labs filter)
-- GASO@NKU T--0.9h: cbb_under_good_over_drop: home NKU over 80% (6 games), visitor GASO over 67% (6); total 166.5 -> 165.5
-- OKC@IND T--0.4h: xch_homedog_fade: Novig home side mid 0.330 inside T-1.3h; audit band 20-35c
-- TULN@USF T-115.6h: 
+- KC@LAR T-70.3h: 
+- CIN@CLE T-135.1h: wind1014: Bet Labs wind 10 mph (pull Mon 5:29 PM ET); cross-check: no MySportsWeather or Open-Meteo reading; wind1014_1h: Bet Labs wind 10 mph (pull Mon 5:29 PM ET); cross-check: no MySportsWeather or Open-Meteo reading; nfl_home_dog_7510: CLE +7.5 at home
+- DET@ATL T-135.1h: nfl_fade_fav_bye: DET (favourite) off 10 days: dog ATL
+- JAX@CHI T-135.1h: nfl_fade_fav_bye: CHI (favourite) off 10 days: dog JAX
+- GB@NO T-135.1h: nfl_fade_fav_bye: GB (favourite) off 11 days: dog NO
+- LAC@TB T-135.1h: bounce15_1h: LAC previous game ATS margin -22.0
+- MIA@DEN T-138.2h: nfl_fade_fav_bye: DEN (favourite) off 9 days: dog MIA
+- PHI@ARI T-138.2h: nfl_fade_fav_bye: PHI (favourite) off 10 days: dog ARI
+- BUF@NE T-138.5h: vrest8_1h: BUF off 10 days; nfl_fade_fav_bye: BUF (favourite) off 10 days: dog NE
+- DAL@SEA T-166.3h: vrest8_1h: DAL off 11 days; mnf_1h: Monday night; nfl_fade_fav_bye: SEA (favourite) off 8 days: dog DAL
+- JXST@LIB T-92.1h: cfb_day_over: 6:00 PM ET kickoff, total 51.5: over (mined angle)
+- TEX@UGA T-114.1h: cfb_homefav_7510_under: home favourite UGA -9.5, total 44.5: under (mined angle)
+- UNT@UTSA T-118.1h: cfb_homefav_7510_under: home favourite UTSA -7.5, total 54.5: under (mined angle)
+- IND@CLE T-21.1h: nba_under_good_home_over_small: home CLE over rate 60%, days since last game: home 2, visitor 3; total 237.5 -> 236.5
+- VAN@WSH T-21.1h: nhl_pl_dog_bigml: VAN opened +195 on the moneyline: +1.5 on a big dog
+- SJ@NJ T-21.6h: nhl_pl_dog_bigml: SJ opened +195 on the moneyline: +1.5 on a big dog
+- NY@CHI T-22.1h: nba_roadtrip_over: NY off 5 straight home games, first road game: over (Bet Labs filter)
+- TOR@HOU T-22.6h: nba_roadtrip_over: TOR off 3 straight home games, first road game: over (Bet Labs filter)
+- MIN@POR T-25.1h: nba_ats_hot_home: home POR covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle)
+- MEM@DET T-45.1h: nba_ats_hot_home: home DET covers 60% of spreads this season (20 games), 2 days rest: home spread (mined angle)
+- CHA@BOS T-45.6h: nba_roadtrip_over: CHA off 4 straight home games, first road game: over (Bet Labs filter)
+- TB@MTL T-45.6h: nhl_loss_streak_over: home MTL has lost 4 straight, season over rate 52%: over (mined angle); nhl_bounce_home_ml: home MTL lost its last game by 4, record 14-13 (52%): home moneyline (mined angle); nhl_skid_fade_road: TB off a win, home MTL has lost 4 straight: road puck line (mined angle)
+- TOR@SA T-46.1h: nba_roadtrip_over: TOR off 3 straight home games, first road game: over (Bet Labs filter)
+- NY@MIL T-46.1h: nba_roadtrip_over: NY off 5 straight home games, first road game: over (Bet Labs filter)
+- PIT@STL T-46.1h: nhl_bounce_home_ml: home STL lost its last game by 3, record 14-13 (52%): home moneyline (mined angle)
+- SC@NCSU T-21.1h: cbb_under_good_over_drop: on the Bet Labs list (pull Mon 5:29 PM ET): O/U Change Open to Close -0.5, Day Of Week Tuesday, Home Over Win % 50, Visitor Over Win % 60, Home OU Streak 3; ours: home NCSU over 50% (8 games), visitor SC over 43% (7); total 148.5 -> 148.5
+- CAR@TB T--1.7h: vrest8_1h: CAR off 8 days; nfl_fade_fav_bye: TB (favourite) off 8 days: dog CAR
+- LAL@HOU T--2.4h: nba_ats_hot_home: home HOU covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle); nba_under_good_home_over: home HOU over rate 60%, days since last game: home 2, visitor 1; total 223.5 -> 221.5
+- CBJ@PIT T--2.9h: xch_homedog_fade: Novig home side mid 0.307 inside T-1.4h; audit band 20-35c
+- OKC@BKN T--2.4h: xch_homedog_fade: Novig home side mid 0.253 inside T-1.3h; audit band 20-35c
+- PHI@TOR T--2.4h: xch_homedog_fade: Novig home side mid 0.333 inside T-1.3h; audit band 20-35c
+- SA@MIL T--1.9h: xch_homedog_fade: Novig home side mid 0.235 inside T-1.5h; audit band 20-35c
+- WSH@CHA T--2.9h: 
+- MTL@UTA T--0.9h: nhl_bounce_home_ml: home UTA lost its last game by 3, record 14-14 (50%): home moneyline (mined angle)
 
 ## Top edges now (fair from >= 3 venues; prior weights until a sport is fitted)
 
 | sport | game | kickoff ET | bet | best | fair | edge |
 |---|---|---|---|---|---|---|
-| CFB | Louisville Cardinals @ Kentucky Wildcats | Sat Nov 28 12:00 PM | 1h_total over 27.5 | Novig +115 | 50.2% (4) | +3.69 |
-| CBB | Vanderbilt Commodores @ Ohio State Buckeyes | Tue Nov 24 7:00 PM | total over 156.5 | Novig +117 | 49.3% (3) | +3.31 |
-| CFB | Cincinnati Bearcats @ BYU Cougars | Sat Nov 28 3:30 PM | tt_away over 20.5 | Novig +113 | 49.7% (4) | +2.71 |
-| CFB | Purdue Boilermakers @ Indiana Hoosiers | Sat Nov 28 7:00 PM | 1h_total over 28.5 | Novig +115 | 48.7% (3) | +2.24 |
-| CFB | Louisville Cardinals @ Kentucky Wildcats | Sat Nov 28 12:00 PM | tt_home over 26.5 | Novig +104 | 50.9% (4) | +1.94 |
-| CFB | Michigan State Spartans @ Rutgers Scarlet Knights | Sat Nov 28 4:15 PM | tt_home under 21.5 | Novig +106 | 50.4% (5) | +1.94 |
-| CFB | Army Black Knights @ Rice Owls | Sat Nov 28 2:00 PM | tt_away under 27.5 | Novig +102 | 50.8% (5) | +1.35 |
-| NBA | BOS@WSH | Tue Nov 24 8:00 PM | ml away | Novig -365 | 79.8% (3) | +1.30 |
-| CFB | Tulane Green Wave @ South Florida Bulls | Sat Nov 28 3:30 PM | spread away 6.5 | Novig +104 | 50.3% (5) | +1.30 |
-| CFB | South Carolina Gamecocks @ Clemson Tigers | Sat Nov 28 3:00 PM | 1h_total over 20.5 | Novig +106 | 49.7% (4) | +1.24 |
-| CBB | Tennessee Volunteers @ Maryland Terrapins | Tue Nov 24 3:00 PM | ml home | DK +215 | 32.8% (6) | +1.03 |
-| CFB | Tulsa Golden Hurricane @ UTSA Roadrunners | Fri Nov 27 12:00 PM | total over 58.5 | Novig +108 | 48.9% (6) | +0.92 |
-| CFB | Purdue Boilermakers @ Indiana Hoosiers | Sat Nov 28 7:00 PM | tt_home under 37.5 | Novig +117 | 46.8% (4) | +0.84 |
-| NBA | LAC@HOU | Mon Nov 23 8:30 PM | total under 223.5 | Novig +102 | 50.3% (4) | +0.78 |
-| CFB | Army Black Knights @ Rice Owls | Sat Nov 28 2:00 PM | spread home 6.5 | Caesars -110 | 53.1% (3) | +0.70 |
+| CFB | Texas Longhorns @ Georgia Bulldogs | Sat Dec 5 4:00 PM | 1h_spread away 5.5 | Novig +106 | 49.8% (4) | +1.26 |
+| CFB | Louisiana Tech Bulldogs @ Georgia Southern Eagles | Fri Dec 4 7:00 PM | 1h_total over 26.5 | Novig -100 | 50.7% (5) | +0.70 |
+| CBB | Texas Longhorns @ Louisville Cardinals | Tue Dec 1 9:00 PM | total over 161.5 | Novig +102 | 50.1% (4) | +0.57 |
+| NBA | LAC@PHX | Tue Dec 1 9:00 PM | spread home -5.5 | Caesars -110 | 52.7% (3) | +0.36 |
+| CFB | Texas Longhorns @ Georgia Bulldogs | Sat Dec 5 4:00 PM | ml home | Novig -317 | 76.3% (7) | +0.30 |
+| NHL | COL@BOS | Tue Dec 1 8:00 PM | ml home | Novig +117 | 46.3% (7) | +0.28 |
+| NBA | MEM@PHI | Tue Dec 1 7:00 PM | ml home | Novig -190 | 65.8% (6) | +0.25 |
+| NBA | IND@CLE | Tue Dec 1 7:00 PM | ml home | Novig -138 | 58.2% (6) | +0.24 |
+| CFB | Texas Longhorns @ Georgia Bulldogs | Sat Dec 5 4:00 PM | 1h_ml home | DK -250 | 71.7% (4) | +0.24 |
+| CBB | Rutgers Scarlet Knights @ Indiana Hoosiers | Tue Dec 1 8:00 PM | ml home | Novig -590 | 85.7% (4) | +0.20 |
+| CFB | North Dakota State Bison @ New Mexico Lobos | Fri Dec 4 9:00 PM | spread away 6.5 | Novig +125 | 44.6% (3) | +0.15 |
+| CBB | Iowa Hawkeyes @ Purdue Boilermakers | Tue Dec 1 7:00 PM | ml away | Novig +117 | 46.1% (3) | +0.14 |
+| CBB | Ole Miss Rebels @ Virginia Tech Hokies | Tue Dec 1 9:00 PM | ml away | Novig +111 | 47.6% (4) | +0.14 |
+| SOCCER | Ipswich Town @ Coventry City | Tue Dec 1 3:00 PM | spread away 1.5 | Novig -426 | 81.1% (3) | +0.13 |
+| NBA | MIN@POR | Tue Dec 1 11:00 PM | ml home | Novig -122 | 55.1% (5) | +0.11 |
 
 ## Log health
 
-- NFL: 17 games on the board, 3,721,438 ticks, 11 settled; built 0.2h ago
-- NBA: 13 games on the board, 2,734,452 ticks, 22 settled; built 0.2h ago
-- NHL: 8 games on the board, 1,237,502 ticks, 19 settled; built 0.2h ago
-- CFB: 69 games on the board, 5,178,040 ticks, 64 settled; built 0.2h ago
-- CBB: 92 games on the board, 1,402,390 ticks, 153 settled; built 0.2h ago
-- SOCCER: 36 games on the board, 1,581,404 ticks, 63 settled; built 0.2h ago
-- MMA: 0 games on the board, 62,988 ticks, 12 settled; built 0.2h ago
-- MLB: 0 games on the board, 72,522 ticks, 17 settled; built 0.2h ago
+- NFL: 14 games on the board, 3,519,960 ticks, 11 settled; built 1.2h ago
+- NBA: 9 games on the board, 2,826,492 ticks, 29 settled; built 1.2h ago
+- NHL: 10 games on the board, 1,525,925 ticks, 32 settled; built 1.2h ago
+- CFB: 10 games on the board, 3,478,146 ticks, 66 settled; built 1.2h ago
+- CBB: 56 games on the board, 1,536,508 ticks, 161 settled; built 1.2h ago
+- SOCCER: 17 games on the board, 1,775,924 ticks, 60 settled; built 1.2h ago
+- MMA: 14 games on the board, 29,660 ticks, 0 settled; built 1.2h ago
+- MLB: 0 games on the board, 72,522 ticks, 17 settled; built 1.2h ago
