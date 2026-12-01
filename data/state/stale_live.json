@@ -1,11 +1,11 @@
 {
- "built": "2026-12-01T03:23:49Z",
+ "built": "2026-12-01T03:37:58Z",
  "record": {
-  "n": 368,
+  "n": 369,
   "won": 157,
-  "lost": 211,
-  "units": -5.3,
-  "roi": -5.8
+  "lost": 212,
+  "units": -5.55,
+  "roi": -6.0
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 94,
+  "n": 95,
   "all_checkable": {
-   "n": 94,
+   "n": 95,
    "won": 34,
-   "lost": 60,
-   "units": -4.63,
-   "roi": -19.7
+   "lost": 61,
+   "units": -4.88,
+   "roi": -20.6
   },
   "half1": {
    "n": 50,
@@ -33,40 +33,15 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 44,
+   "n": 45,
    "won": 16,
-   "lost": 28,
-   "units": -2.0,
-   "roi": -18.2
+   "lost": 29,
+   "units": -2.25,
+   "roi": -20.0
   },
-  "verdict": "pending: 94 of 100"
+  "verdict": "pending: 95 of 100"
  },
  "rows": [
-  {
-   "key": "401910066|total|under",
-   "sport": "nba",
-   "event_id": "401910066",
-   "game": "SA @ MIL",
-   "start": "2026-12-01T01:00Z",
-   "market": "total",
-   "side": "under",
-   "line": 224.5,
-   "venue": "Novig",
-   "price": 0.49,
-   "fair": 0.5,
-   "fair_power": 0.5,
-   "venue_fair": 0.4876,
-   "fair_gap": 1.2,
-   "ev": 2.0,
-   "move": 1.1,
-   "flagged": "2026-11-30T14:34:13Z",
-   "venue_ts": "2026-11-30T14:06:39Z",
-   "pin_ts": "2026-11-30T14:06:39Z",
-   "qty_best": 91164,
-   "wide": false,
-   "team": null,
-   "checkable": true
-  },
   {
    "key": "401910067|ml|away",
    "sport": "nba",
@@ -140,6 +115,31 @@
    "qty_best": 238118,
    "wide": false,
    "team": "MIZ",
+   "checkable": true
+  },
+  {
+   "key": "401921874|total|under",
+   "sport": "cbb",
+   "event_id": "401921874",
+   "game": "IOWA @ PUR",
+   "start": "2026-12-02T00:00Z",
+   "market": "total",
+   "side": "under",
+   "line": 133.5,
+   "venue": "Novig",
+   "price": 0.48,
+   "fair": 0.5,
+   "fair_power": 0.5,
+   "venue_fair": 0.4706,
+   "fair_gap": 2.9,
+   "ev": 4.2,
+   "move": 1.8,
+   "flagged": "2026-12-01T03:37:58Z",
+   "venue_ts": "2026-12-01T03:27:02Z",
+   "pin_ts": "2026-12-01T03:27:02Z",
+   "qty_best": 108791,
+   "wide": false,
+   "team": null,
    "checkable": true
   }
  ]
