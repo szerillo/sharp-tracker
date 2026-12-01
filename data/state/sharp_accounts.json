@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T00:10:43Z",
+ "built": "2026-12-01T00:18:32Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -33,9 +33,12 @@
    "game_start": "2026-12-01T00:00Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -75,9 +78,12 @@
    "game_start": "2026-12-01T00:00Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5026,
@@ -109,7 +115,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.68,
+   "ask": 0.69,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -444,14 +450,14 @@
    "bet": "Timberwolves ML",
    "side": "Timberwolves",
    "flagged": "2026-11-30T17:34:27Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 1,
+   "n_accounts": 2,
    "best_rank": 31,
-   "usd": 601,
-   "paid": 0.45,
-   "ask": 0.46,
+   "usd": 1101,
+   "paid": 0.464,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-por-2026-12-01",
    "other": null,
@@ -894,7 +900,11 @@
     "first": "2026-11-30T19:00:03Z"
    },
    "exit_bid": 0.64,
-   "kalshi_against": null,
+   "kalshi_against": {
+    "move": 4.0,
+    "now": 35.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910064",
    "sport": "nba",
@@ -906,9 +916,12 @@
    "game_start": "2026-12-01T00:30Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.6551,
@@ -1020,7 +1033,7 @@
    "best_rank": 110,
    "usd": 9890,
    "paid": 0.516,
-   "ask": 0.5,
+   "ask": 0.49,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-dal-2026-11-30",
    "other": {
@@ -1029,7 +1042,7 @@
     "usd": 1918,
     "first": "2026-11-30T19:18:59Z"
    },
-   "exit_bid": 0.49,
+   "exit_bid": 0.48,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910065",
