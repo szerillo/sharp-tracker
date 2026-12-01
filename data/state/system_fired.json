@@ -11857,7 +11857,11 @@
 "price": 102,
 "fair": 0.475,
 "edge_pts": -2.0,
-"why": "home MTL lost its last game by 4, record 14-13 (52%): home moneyline (mined angle)"
+"why": "home MTL lost its last game by 4, record 14-13 (52%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs nhl_skid_fade_road)",
+"void_at": "2026-12-01T03:23:09Z",
+"untracked": "nhl_bounce_home_ml vs nhl_skid_fade_road"
 },
 "401892840:nhl_skid_fade_road": {
 "tag": "nhl_skid_fade_road",
@@ -11870,6 +11874,10 @@
 "price": 170,
 "fair": null,
 "edge_pts": null,
-"why": "TB off a win, home MTL has lost 4 straight: road puck line (mined angle)"
+"why": "TB off a win, home MTL has lost 4 straight: road puck line (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_bounce_home_ml)",
+"void_at": "2026-12-01T03:23:09Z",
+"untracked": "nhl_skid_fade_road vs nhl_bounce_home_ml"
 }
 }
