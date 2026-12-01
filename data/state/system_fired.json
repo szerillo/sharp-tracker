@@ -11895,5 +11895,38 @@
 "fair": 0.49722,
 "edge_pts": 0.22,
 "why": "TOR off 3 straight home games, first road game: over (Bet Labs filter)"
+},
+"401873105:vrest8_1h": {
+"tag": "vrest8_1h",
+"fill_id": "8e7c37986c63",
+"ts": "2026-12-01T14:56:25Z",
+"market": "1h_total",
+"side": "under",
+"line": 22.5,
+"venue": "DK",
+"price": -107,
+"fair": 0.49767,
+"edge_pts": -1.92,
+"why": "BUF off 10 days"
+},
+"401873105:nfl_home_dog_7510": {
+"tag": "nfl_home_dog_7510",
+"stacked": true,
+"market": "spread",
+"side": "home",
+"why": "NE +9.5 at home (same bet already taken by a higher-priority rule)"
+},
+"401892840:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "3d9f9e368bbd",
+"ts": "2026-12-01T14:56:25Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Kalshi",
+"price": 104,
+"fair": 0.45,
+"edge_pts": -4.0,
+"why": "home MTL has lost 5 straight, season over rate 50%: over (mined angle)"
 }
 }
