@@ -1,24 +1,24 @@
 {
- "built": "2026-12-01T04:56:18Z",
- "ok": false,
+ "built": "2026-12-01T05:11:21Z",
+ "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "last built 29 min ago (allowed 20)"
+   "detail": "last built 19 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 8 min ago (allowed 60)"
+   "detail": "last built 9 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 8 min ago (allowed 60)"
+   "detail": "last built 9 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 121 min ago (allowed 300)"
+   "detail": "last built 136 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -64,9 +64,9 @@
   },
   {
    "name": "Bet Labs list games on the board",
-   "ok": true,
+   "ok": false,
    "level": "warn",
-   "detail": "0 of today's list-bet listings not on the board"
+   "detail": "1 of today's list-bet listings not on the board: cbb_under_good_over_drop Tennessee Tech @ Middle Tenn St (not on the board: no tool game matched (names, or the game is missing from the schedule))"
   },
   {
    "name": "paper ledgers kept every row",
