@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T22:40:11Z",
+ "built": "2026-12-01T22:57:34Z",
  "rows": [
   {
    "cond": "0x4b38b79cf693b65805601d35838fa3d0ff83123da49724f32e0cd8a735c37d84",
@@ -237,7 +237,7 @@
    "best_rank": 110,
    "usd": 6403,
    "paid": 0.495,
-   "ask": 0.56,
+   "ask": 0.5,
    "status": "live",
    "link": "https://polymarket.us/event/nba-atl-mia-2026-12-01",
    "other": null,
@@ -275,7 +275,7 @@
    "best_rank": 104,
    "usd": 252,
    "paid": 0.44,
-   "ask": 0.47,
+   "ask": 0.49,
    "status": "live",
    "link": "https://polymarket.us/event/nba-atl-mia-2026-12-01",
    "other": null,
@@ -1218,14 +1218,14 @@
    "bet": "Hawks ML",
    "side": "Hawks",
    "flagged": "2026-11-30T13:19:12Z",
-   "why": "3 top-200 accounts",
+   "why": "4 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 3,
+   "n_accounts": 4,
    "best_rank": 40,
-   "usd": 1932,
-   "paid": 0.417,
-   "ask": 0.4,
+   "usd": 5352,
+   "paid": 0.406,
+   "ask": 0.44,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-atl-mia-2026-12-01",
    "other": {
@@ -1234,7 +1234,7 @@
     "usd": 31446,
     "first": "2026-12-01T18:00:05Z"
    },
-   "exit_bid": 0.39,
+   "exit_bid": 0.43,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910070",
@@ -1520,9 +1520,9 @@
   },
   "401910070|ml": {
    "away": {
-    "n": 3,
+    "n": 4,
     "best_rank": 40,
-    "usd": 1932
+    "usd": 5352
    },
    "home": {
     "n": 3,
@@ -1535,6 +1535,11 @@
     "n": 3,
     "best_rank": 110,
     "usd": 6403
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 110,
+    "usd": 517
    }
   },
   "401910070|total": {
