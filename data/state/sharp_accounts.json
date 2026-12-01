@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T00:26:56Z",
+ "built": "2026-12-01T00:35:25Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -32,13 +32,7 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-01T00:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -77,13 +71,7 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-01T00:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "B",
    "fair_board": null,
@@ -106,7 +94,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.68,
+   "ask": 0.69,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -303,6 +291,51 @@
    "books": null
   },
   {
+   "cond": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
+   "slug": "nba-nyk-chi-2026-12-01",
+   "title": "Knicks vs. Bulls",
+   "mtype": "ml",
+   "start": "2026-12-02T01:00:00Z",
+   "bet": "Knicks ML",
+   "side": "Knicks",
+   "flagged": "2026-11-30T08:04:03Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 31,
+   "usd": 340,
+   "paid": 0.71,
+   "ask": 0.74,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910071",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "CHI",
+   "away_name": "New York Knicks",
+   "home_name": "Chicago Bulls",
+   "game_start": "2026-12-02T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-01T00:08:05Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.73,
+     "Kalshi": 0.75
+    }
+   }
+  },
+  {
    "cond": "0x4eab7d00f1ed0814b28e6eccbc8340500b19664987307290f881000fc1c3c5a2",
    "slug": "nba-nyk-chi-2026-12-01",
    "title": "Knicks vs. Bulls",
@@ -431,33 +464,6 @@
      "Caesars": 0.6337
     }
    }
-  },
-  {
-   "cond": "0xa79f36b92bc8b6ff4d1119e650c3078abdb11875d9bda291670d4aa70a5ef6eb",
-   "slug": "nba-min-por-2026-12-01",
-   "title": "Timberwolves vs. Trail Blazers",
-   "mtype": "ml",
-   "start": "2026-12-02T03:00:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-11-30T17:34:27Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 31,
-   "usd": 1101,
-   "paid": 0.464,
-   "ask": 0.51,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-por-2026-12-01",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
   },
   {
    "cond": "0x1136dfc0b8977f50c4be50a461f822be20ca2b671d15f7a9edc03967ce0ec802",
@@ -753,7 +759,7 @@
    "game_start": "2026-12-04T01:15Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": 0.5503,
    "inside_fair": false,
@@ -837,11 +843,7 @@
     "first": "2026-11-29T23:38:12Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 8.5,
-    "now": 63.5,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910062",
    "sport": "nba",
@@ -852,13 +854,7 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-01T00:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi move",
-    "big money"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "A",
    "fair_board": 0.3658,
@@ -881,7 +877,7 @@
    "best_rank": 43,
    "usd": 207,
    "paid": 0.66,
-   "ask": 0.65,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-hou-2026-11-30",
    "other": {
@@ -890,7 +886,7 @@
     "usd": 3576,
     "first": "2026-11-30T19:00:03Z"
    },
-   "exit_bid": 0.64,
+   "exit_bid": null,
    "kalshi_against": {
     "move": 4.0,
     "now": 35.5,
@@ -916,7 +912,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.6507,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1144,58 +1140,37 @@
    "books": null
   },
   {
-   "cond": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
-   "slug": "nba-nyk-chi-2026-12-01",
-   "title": "Knicks vs. Bulls",
+   "cond": "0xa79f36b92bc8b6ff4d1119e650c3078abdb11875d9bda291670d4aa70a5ef6eb",
+   "slug": "nba-min-por-2026-12-01",
+   "title": "Timberwolves vs. Trail Blazers",
    "mtype": "ml",
-   "start": "2026-12-02T01:00:00Z",
-   "bet": "Knicks ML",
-   "side": "Knicks",
-   "flagged": "2026-11-30T08:04:03Z",
+   "start": "2026-12-02T03:00:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-11-30T17:34:27Z",
    "why": "2 top-200 accounts",
    "proven": true,
    "trigger": "proven",
    "n_accounts": 2,
    "best_rank": 31,
-   "usd": 340,
-   "paid": 0.71,
-   "ask": 0.74,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.0,
-    "now": 27.5,
-    "state": "reversed"
+   "usd": 1101,
+   "paid": 0.464,
+   "ask": 0.51,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-min-por-2026-12-01",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 55,
+    "usd": 236,
+    "first": "2026-12-01T00:29:54Z"
    },
+   "exit_bid": 0.5,
+   "kalshi_against": null,
    "logged": true,
-   "event_id": "401910071",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "CHI",
-   "away_name": "New York Knicks",
-   "home_name": "Chicago Bulls",
-   "game_start": "2026-12-02T01:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
-   "books": {
-    "at": "2026-12-01T00:08:05Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.73,
-     "Kalshi": 0.75
-    }
-   }
+   "books": null
   }
  ],
  "record": {
@@ -1244,22 +1219,6 @@
   "clv_poly_same": -0.49
  },
  "sys_tags": {
-  "401910064:nba_ats_hot_home": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 537
-   }
-  },
-  "401910064:nba_under_good_home_over": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 155
-   }
-  },
   "401910066:xch_homedog_fade:ml": {
    "with": {
     "n": 1,
@@ -1286,46 +1245,6 @@
     "n": 1,
     "best_rank": 24,
     "usd": 151
-   }
-  },
-  "401910063|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 1415
-   }
-  },
-  "401910063|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 4912
-   }
-  },
-  "401910064|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 207
-   },
-   "away": {
-    "n": 3,
-    "best_rank": 42,
-    "usd": 3576
-   }
-  },
-  "401910064|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 537
-   }
-  },
-  "401910064|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 155
    }
   },
   "401910065|spread": {
@@ -1475,20 +1394,6 @@
     "n": 1,
     "best_rank": 31,
     "usd": 278
-   }
-  },
-  "401892828|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 2582
-   }
-  },
-  "401892829|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 374
    }
   },
   "401892837|ml": {
