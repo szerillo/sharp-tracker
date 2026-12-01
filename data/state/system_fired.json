@@ -11831,7 +11831,10 @@
 "price": -102,
 "fair": 0.50041,
 "edge_pts": -0.46,
-"why": "home CLE over rate 60%, days since last game: home 2, visitor 3; total 237.5 -> 236.5"
+"why": "home CLE over rate 60%, days since last game: home 2, visitor 3; total 237.5 -> 236.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-01T06:21:00Z)",
+"void_at": "2026-12-01T06:21:00Z"
 },
 "401910074:nba_ats_hot_home": {
 "tag": "nba_ats_hot_home",
@@ -11879,5 +11882,18 @@
 "void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_bounce_home_ml)",
 "void_at": "2026-12-01T03:23:09Z",
 "untracked": "nhl_skid_fade_road vs nhl_bounce_home_ml"
+},
+"401910072:nba_roadtrip_over": {
+"tag": "nba_roadtrip_over",
+"fill_id": "8d3fbdb3eda2",
+"ts": "2026-12-01T06:21:00Z",
+"market": "total",
+"side": "over",
+"line": 217.5,
+"venue": "Novig",
+"price": 102,
+"fair": 0.49722,
+"edge_pts": 0.22,
+"why": "TOR off 3 straight home games, first road game: over (Bet Labs filter)"
 }
 }
