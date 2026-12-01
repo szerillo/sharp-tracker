@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T22:57:34Z",
+ "built": "2026-12-01T23:05:56Z",
  "rows": [
   {
    "cond": "0x4b38b79cf693b65805601d35838fa3d0ff83123da49724f32e0cd8a735c37d84",
@@ -159,8 +159,8 @@
    "game_start": "2026-12-02T00:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
-   "grade": "A",
+   "money_with": false,
+   "grade": "B",
    "inside_fair": false,
    "fair_board": 0.4325,
    "books": {
@@ -237,7 +237,7 @@
    "best_rank": 110,
    "usd": 6403,
    "paid": 0.495,
-   "ask": 0.5,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-atl-mia-2026-12-01",
    "other": null,
@@ -313,7 +313,7 @@
    "best_rank": 116,
    "usd": 358,
    "paid": 0.464,
-   "ask": 0.495,
+   "ask": 0.493,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-oral-creigh-2026-12-01",
    "other": null,
@@ -1181,16 +1181,16 @@
    "best_rank": 42,
    "usd": 7615,
    "paid": 0.436,
-   "ask": 0.46,
+   "ask": 0.48,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-ind-cle-2026-12-01",
    "other": {
-    "n_accounts": 2,
+    "n_accounts": 3,
     "best_rank": 31,
-    "usd": 672,
+    "usd": 856,
     "first": "2026-12-01T01:50:59Z"
    },
-   "exit_bid": 0.45,
+   "exit_bid": 0.47,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910068",
@@ -1203,8 +1203,8 @@
    "game_start": "2026-12-02T00:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": false,
-   "grade": "B",
+   "money_with": true,
+   "grade": "A",
    "fair_board": 0.4124,
    "inside_fair": false,
    "books": null
@@ -1388,21 +1388,21 @@
     "clv": -0.29
    },
    "outside": {
-    "n": 179,
+    "n": 180,
     "won": 86,
-    "units": -0.15,
-    "clv": -0.07
+    "units": -0.4,
+    "clv": -0.08
    }
   },
-  "n": 574,
+  "n": 575,
   "won": 278,
-  "units": -12.39,
+  "units": -12.64,
   "by_grade": {
    "A": {
-    "n": 389,
+    "n": 390,
     "won": 183,
-    "units": -12.64,
-    "clv": -0.06
+    "units": -12.89,
+    "clv": -0.07
    },
    "B": {
     "n": 122,
@@ -1417,11 +1417,11 @@
     "clv": -0.38
    }
   },
-  "units_1u": -17.18,
+  "units_1u": -18.18,
   "clv": -0.23,
-  "n_venue": 318,
-  "units_venue": -4.23,
-  "clv_venue": 1.07,
+  "n_venue": 319,
+  "units_venue": -4.48,
+  "clv_venue": 1.06,
   "clv_poly_same": -0.44
  },
  "sys_tags": {
@@ -1456,6 +1456,14 @@
     "best_rank": 132,
     "usd": 188
    }
+  },
+  "401910068:nba_under_good_home_over": {
+   "with": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 480
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -1487,9 +1495,9 @@
     "usd": 7615
    },
    "home": {
-    "n": 2,
+    "n": 3,
     "best_rank": 31,
-    "usd": 672
+    "usd": 856
    }
   },
   "401910068|total": {
@@ -1501,9 +1509,14 @@
   },
   "401910068|spread": {
    "away": {
+    "n": 3,
+    "best_rank": 112,
+    "usd": 19036
+   },
+   "home": {
     "n": 2,
     "best_rank": 112,
-    "usd": 18624
+    "usd": 14573
    }
   },
   "401910069|ml": {
