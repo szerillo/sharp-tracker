@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T00:43:24Z",
+ "built": "2026-12-01T00:52:20Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -94,7 +94,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.7,
+   "ask": 0.69,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -351,7 +351,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.47,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -887,11 +887,7 @@
     "first": "2026-11-30T19:00:03Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 4.0,
-    "now": 35.5,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910064",
    "sport": "nba",
@@ -902,13 +898,7 @@
    "home_name": "Houston Rockets",
    "game_start": "2026-12-01T00:30Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.6507,
@@ -931,7 +921,7 @@
    "best_rank": 43,
    "usd": 6532,
    "paid": 0.213,
-   "ask": 0.25,
+   "ask": 0.26,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": {
@@ -940,7 +930,7 @@
     "usd": 297,
     "first": "2026-11-30T19:12:42Z"
    },
-   "exit_bid": 0.24,
+   "exit_bid": 0.25,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910066",
@@ -1219,6 +1209,14 @@
   "clv_poly_same": -0.49
  },
  "sys_tags": {
+  "401873094:nfl_fade_fav_bye": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 116,
+    "usd": 172
+   }
+  },
   "401910066:xch_homedog_fade:ml": {
    "with": {
     "n": 1,
@@ -1233,6 +1231,13 @@
   }
  },
  "by_event": {
+  "401873094|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 116,
+    "usd": 172
+   }
+  },
   "401873096|ml": {
    "away": {
     "n": 1,
