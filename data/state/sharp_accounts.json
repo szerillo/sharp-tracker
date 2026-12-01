@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T01:40:10Z",
+ "built": "2026-12-01T01:47:44Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -261,7 +261,7 @@
    "best_rank": 116,
    "usd": 177,
    "paid": 0.47,
-   "ask": 0.5,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-merc-gast-2026-12-01",
    "other": null,
@@ -368,51 +368,6 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
-   "slug": "nba-nyk-chi-2026-12-01",
-   "title": "Knicks vs. Bulls",
-   "mtype": "ml",
-   "start": "2026-12-02T01:00:00Z",
-   "bet": "Knicks ML",
-   "side": "Knicks",
-   "flagged": "2026-11-30T08:04:03Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 31,
-   "usd": 340,
-   "paid": 0.71,
-   "ask": 0.74,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910071",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "CHI",
-   "away_name": "New York Knicks",
-   "home_name": "Chicago Bulls",
-   "game_start": "2026-12-02T01:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-01T01:08:35Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.74,
-     "Kalshi": 0.76
-    }
-   }
   },
   {
    "cond": "0x4eab7d00f1ed0814b28e6eccbc8340500b19664987307290f881000fc1c3c5a2",
@@ -838,7 +793,7 @@
    "game_start": "2026-12-04T01:15Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.5521,
    "inside_fair": false,
@@ -1206,6 +1161,60 @@
    "books": null
   },
   {
+   "cond": "0x2f71da782c02286a1d9d1497b07b5cd912f00cbb1feb3cc9f5ce58b1c8e36e30",
+   "slug": "nba-nyk-chi-2026-12-01",
+   "title": "Knicks vs. Bulls",
+   "mtype": "ml",
+   "start": "2026-12-02T01:00:00Z",
+   "bet": "Knicks ML",
+   "side": "Knicks",
+   "flagged": "2026-11-30T08:04:03Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 31,
+   "usd": 340,
+   "paid": 0.71,
+   "ask": 0.74,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.0,
+    "now": 27.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910071",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "CHI",
+   "away_name": "New York Knicks",
+   "home_name": "Chicago Bulls",
+   "game_start": "2026-12-02T01:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-01T01:08:35Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.74,
+     "Kalshi": 0.76
+    }
+   }
+  },
+  {
    "cond": "0xa79f36b92bc8b6ff4d1119e650c3078abdb11875d9bda291670d4aa70a5ef6eb",
    "slug": "nba-min-por-2026-12-01",
    "title": "Timberwolves vs. Trail Blazers",
@@ -1230,7 +1239,7 @@
     "usd": 404,
     "first": "2026-12-01T00:29:54Z"
    },
-   "exit_bid": 0.47,
+   "exit_bid": 0.46,
    "kalshi_against": null,
    "logged": true,
    "grade": "A",
