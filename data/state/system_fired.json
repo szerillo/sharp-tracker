@@ -11819,5 +11819,57 @@
 "fair": 0.50557,
 "edge_pts": -1.82,
 "why": "NY off 5 straight home games, first road game: over (Bet Labs filter)"
+},
+"401910068:nba_under_good_home_over_small": {
+"tag": "nba_under_good_home_over_small",
+"fill_id": "41b64a2536f0",
+"ts": "2026-12-01T02:55:09Z",
+"market": "total",
+"side": "under",
+"line": 236.5,
+"venue": "Novig",
+"price": -102,
+"fair": 0.50041,
+"edge_pts": -0.46,
+"why": "home CLE over rate 60%, days since last game: home 2, visitor 3; total 237.5 -> 236.5"
+},
+"401910074:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "c69211b3401f",
+"ts": "2026-12-01T02:55:09Z",
+"market": "spread",
+"side": "home",
+"line": -3.5,
+"venue": "Novig",
+"price": -102,
+"fair": 0.49529,
+"edge_pts": -0.97,
+"why": "home POR covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle)"
+},
+"401892840:nhl_bounce_home_ml": {
+"tag": "nhl_bounce_home_ml",
+"fill_id": "e173d07258c5",
+"ts": "2026-12-01T02:55:09Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "Novig",
+"price": 102,
+"fair": 0.475,
+"edge_pts": -2.0,
+"why": "home MTL lost its last game by 4, record 14-13 (52%): home moneyline (mined angle)"
+},
+"401892840:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "bc4461df76f4",
+"ts": "2026-12-01T02:55:09Z",
+"market": "spread",
+"side": "away",
+"line": -1.5,
+"venue": "Kalshi",
+"price": 170,
+"fair": null,
+"edge_pts": null,
+"why": "TB off a win, home MTL has lost 4 straight: road puck line (mined angle)"
 }
 }
