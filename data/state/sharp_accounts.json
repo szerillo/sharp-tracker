@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T00:43:24Z",
+ "built": "2026-12-01T01:00:32Z",
  "rows": [
   {
    "cond": "0xc3f747b849f29b84c8650af46b1db7378ef8db23aa2e3408f81beb99e0e1bb70",
@@ -94,7 +94,7 @@
    "best_rank": 76,
    "usd": 4273,
    "paid": 0.542,
-   "ask": 0.7,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -139,7 +139,7 @@
    "best_rank": 110,
    "usd": 14029,
    "paid": 0.516,
-   "ask": 0.63,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": null,
@@ -216,13 +216,13 @@
    "bet": "Hawks ML",
    "side": "Hawks",
    "flagged": "2026-11-30T13:19:12Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 40,
-   "usd": 1489,
-   "paid": 0.407,
+   "usd": 1932,
+   "paid": 0.417,
    "ask": 0.45,
    "status": "live",
    "link": "https://polymarket.us/event/nba-atl-mia-2026-12-01",
@@ -434,7 +434,7 @@
    "best_rank": 197,
    "usd": 149,
    "paid": 0.59,
-   "ask": 0.6,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-dal-sea-2026-12-01",
    "other": null,
@@ -453,7 +453,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.6033,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": {
     "at": "2026-12-01T00:08:05Z",
     "fair": 0.6033,
@@ -921,7 +921,7 @@
    "best_rank": 43,
    "usd": 6532,
    "paid": 0.213,
-   "ask": 0.26,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": {
@@ -930,7 +930,7 @@
     "usd": 297,
     "first": "2026-11-30T19:12:42Z"
    },
-   "exit_bid": 0.25,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910066",
@@ -946,7 +946,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.2412,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -965,7 +965,7 @@
    "best_rank": 110,
    "usd": 1211,
    "paid": 0.532,
-   "ask": 0.65,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-sas-mil-2026-11-30",
    "other": {
@@ -974,7 +974,7 @@
     "usd": 107,
     "first": "2026-11-30T19:27:57Z"
    },
-   "exit_bid": 0.64,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": false,
    "ladder": true,
@@ -1010,7 +1010,7 @@
    "best_rank": 110,
    "usd": 9890,
    "paid": 0.516,
-   "ask": 0.49,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-dal-2026-11-30",
    "other": {
@@ -1019,7 +1019,7 @@
     "usd": 1918,
     "first": "2026-11-30T19:18:59Z"
    },
-   "exit_bid": 0.48,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910065",
@@ -1038,7 +1038,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.4985,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1145,7 +1145,7 @@
    "best_rank": 31,
    "usd": 1101,
    "paid": 0.464,
-   "ask": 0.51,
+   "ask": 0.5,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-min-por-2026-12-01",
    "other": {
@@ -1154,7 +1154,7 @@
     "usd": 236,
     "first": "2026-12-01T00:29:54Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.48,
    "kalshi_against": null,
    "logged": true,
    "grade": "A",
@@ -1216,18 +1216,6 @@
     "best_rank": 116,
     "usd": 172
    }
-  },
-  "401910066:xch_homedog_fade:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 116,
-    "usd": 297
-   },
-   "against": {
-    "n": 3,
-    "best_rank": 43,
-    "usd": 6532
-   }
   }
  },
  "by_event": {
@@ -1250,63 +1238,6 @@
     "n": 1,
     "best_rank": 24,
     "usd": 151
-   }
-  },
-  "401910065|spread": {
-   "home": {
-    "n": 3,
-    "best_rank": 110,
-    "usd": 10212
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 112,
-    "usd": 467
-   }
-  },
-  "401910065|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 144
-   }
-  },
-  "401910065|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 75,
-    "usd": 310
-   }
-  },
-  "401910066|spread": {
-   "home": {
-    "n": 4,
-    "best_rank": 76,
-    "usd": 10582
-   },
-   "away": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 536
-   }
-  },
-  "401910066|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 2540
-   }
-  },
-  "401910066|ml": {
-   "home": {
-    "n": 3,
-    "best_rank": 43,
-    "usd": 6532
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 116,
-    "usd": 297
    }
   },
   "401910067|ml": {
@@ -1361,9 +1292,9 @@
   },
   "401910070|ml": {
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 40,
-    "usd": 1489
+    "usd": 1932
    }
   },
   "401910071|ml": {
@@ -1406,27 +1337,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 149
-   }
-  },
-  "401927383|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 960
-   }
-  },
-  "401925881|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 528
-   }
-  },
-  "401924954|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 215
    }
   },
   "401921735|total": {
