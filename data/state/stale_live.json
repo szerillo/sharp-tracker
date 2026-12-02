@@ -1,11 +1,11 @@
 {
- "built": "2026-12-02T01:33:42Z",
+ "built": "2026-12-02T01:50:45Z",
  "record": {
-  "n": 371,
+  "n": 372,
   "won": 159,
-  "lost": 212,
-  "units": -5.1,
-  "roi": -5.5
+  "lost": 213,
+  "units": -5.35,
+  "roi": -5.8
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 97,
+  "n": 98,
   "all_checkable": {
-   "n": 97,
+   "n": 98,
    "won": 36,
-   "lost": 61,
-   "units": -4.43,
-   "roi": -18.3
+   "lost": 62,
+   "units": -4.68,
+   "roi": -19.1
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 47,
+   "n": 48,
    "won": 18,
-   "lost": 29,
-   "units": -1.79,
-   "roi": -15.3
+   "lost": 30,
+   "units": -2.04,
+   "roi": -17.0
   },
-  "verdict": "pending: 97 of 100"
+  "verdict": "pending: 98 of 100"
  },
  "rows": [
   {
@@ -540,31 +540,6 @@
    "qty_best": 47255,
    "wide": false,
    "team": null,
-   "checkable": true
-  },
-  {
-   "key": "401911819|ml|away",
-   "sport": "cbb",
-   "event_id": "401911819",
-   "game": "UNCG @ VMI",
-   "start": "2026-12-01T23:00Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.42,
-   "fair": 0.438,
-   "fair_power": 0.4344,
-   "venue_fair": 0.4179,
-   "fair_gap": 2.0,
-   "ev": 4.3,
-   "move": 1.2,
-   "flagged": "2026-12-01T20:31:25Z",
-   "venue_ts": "2026-12-01T20:08:12Z",
-   "pin_ts": "2026-12-01T20:08:12Z",
-   "qty_best": 477503,
-   "wide": false,
-   "team": "UNCG",
    "checkable": true
   },
   {
