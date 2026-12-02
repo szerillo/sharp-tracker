@@ -11775,7 +11775,11 @@
 "price": -122,
 "fair": 0.52,
 "edge_pts": -3.0,
-"why": "home STL lost its last game by 3, record 14-13 (52%): home moneyline (mined angle)"
+"why": "home STL lost its last game by 3, record 14-13 (52%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+"void_at": "2026-12-02T23:34:27Z",
+"untracked": "nhl_bounce_home_ml vs xch_homedog_fade"
 },
 "401873108:vrest8_1h": {
 "tag": "vrest8_1h",
@@ -12155,5 +12159,48 @@
 "fair": 0.71668,
 "edge_pts": 0.17,
 "why": "Novig home side mid 0.287 inside T-1.1h; audit band 20-35c"
+},
+"401910081:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "21be5aac8e9e",
+"ts": "2026-12-02T23:32:38Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -308,
+"fair": 0.75515,
+"edge_pts": 0.01,
+"why": "Novig home side mid 0.247 inside T-1.5h; audit band 20-35c"
+},
+"401910080:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "1ad5d42b47bf",
+"ts": "2026-12-02T23:32:38Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -277,
+"fair": 0.7337,
+"edge_pts": -0.13,
+"why": "Novig home side mid 0.268 inside T-1.5h; audit band 20-35c"
+},
+"401892841:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "34035114dcdf",
+"ts": "2026-12-02T23:32:38Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -199,
+"fair": 0.66328,
+"edge_pts": -0.17,
+"why": "Novig home side mid 0.338 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-02T23:34:27Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 }
 }
