@@ -213,6 +213,34 @@ All of Kirk's numbers match the all-flags view at flat 0.25u gross: every flag w
 5. Kill nba_momentum (RETIRE line), which overrides the 1-2 month tracking note.
 6. stale_book: 119 paper rows, both halves negative. This meets Sean's own 11/24 kill condition if these rows count as verifiable; confirm and kill.
 7. Kill the watch flags "sharp watch nba" and "big money" (both on the RETIRE line).
-8. The Polymarket fee: is it 0.11 x p(1-p) per contract, or 0.11% of notional? It moves soccer sharp A by about 1.3u.
+8. (answered 12/2: 0.11 x p(1-p) per contract) The Polymarket fee: is it 0.11 x p(1-p) per contract, or 0.11% of notional? It moves soccer sharp A by about 1.3u.
 9. Nothing to promote.
 10. tennis_serve_dog and cfb_q1_under_curve stay live under the registered bars. Their form is poor, so flag them for the next re-rank.
+
+## 5. Addendum (12/2, after Sean's decisions): tennis by level
+
+Kirk confirmed the Polymarket fee is 0.11 x p(1-p) per contract (tools/betting/fees.py, the 11/30 test fill), as used above, so the net
+column stands: soccer sharp A "top-200 also top-50" is +4.47u net on 75 flags.
+
+Sean paused tennis because the serve-dog rows were Challenger matches. The bet log has no level field, so each serve-profile row was matched to
+its event in 69 snapshots of `data/tennis/events.json` since 10/30 (all 232 serve events found) and classed by tournament name. Same flat
+0.25u, fee-inclusive method, every flag minus dropped, bet_log built 15:30Z.
+
+| Rule | Level | n | Record | Units | ROI | Live bets | p_bad / p_good |
+|---|---|---|---|---|---|---|---|
+| tennis_serve_dog | tour (named ATP/WTA event, ATP/WTA Finals, BJK Cup) | 11 | 9-2 | +2.18 | +78.4% | 1 | 0.99 / 0.007 |
+| tennis_serve_dog | Challenger / WTA 125 / ITF (named) | 28 | 14-14 | +0.38 | +5.3% | 10 | 0.60 / 0.40 |
+| tennis_serve_dog | no tournament: Pinnacle-only, not on the ESPN tour schedule | 94 | 38-56 | -3.53 | -14.8% | 50 | 0.089 / 0.91 |
+| tennis_serve_fav | tour | 16 | 13-3 | +1.03 | +7.6% | 0 | 0.65 / 0.35 |
+| tennis_serve_fav | Challenger / WTA 125 / ITF | 9 | 5-4 | -1.79 | -23.6% | 0 | |
+| tennis_serve_fav | no tournament | 52 | 41-11 | +1.35 | +3.1% | 0 | 0.65 / 0.35 |
+
+- **Sean's read holds: 60 of the 61 live serve-dog bets were not tour level.** The rule's backtest is slams 2015-23 (+7.4% vs the close),
+  so the live sample never tested it.
+- The "no tournament" rows are inferred, not confirmed, to be below tour level: ESPN lists ATP/WTA tour main draws, these events came only
+  from Pinnacle, and the names seen (Cadenasso, Clarke, Overbeck, Samrej) are Challenger regulars. WTA 125 names (Angers, Lima, Bogota,
+  Quito, Buenos Aires) are classed from the tournament name.
+- **Cause (a bug, not a rule call):** `sharp/tennis_watch.py ta_group()` labels any event with no tournament name as `atp_tour`, so
+  Challenger matches priced only at Pinnacle passed the serve rule's level gate as tour matches. 113 of the 153 logged serve dogs carry
+  `level='atp_tour'`. Fix for when Sean resumes: an event with no tournament name gets level unknown and stays paper. Not changed here.
+- The tour-level slice (11, 9-2) is far too small to judge; it is the slice to collect on paper.

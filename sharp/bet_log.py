@@ -71,6 +71,11 @@ DEMOTED_FROM.update({k: '2026-11-24T19:00:00Z' for k in ['nhl_skid_fade_road', '
 TIER_1125_FROM = '2026-11-26T00:30:00Z'
 TIER_1125_RULES = {'bounce15_1h', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_pl_dog_bigml', 'nba_1h_under_hot_over', 'cfb_road_dog_low_total',
                    'cbb_under_good_over_drop', 'cfb_road_streak_dog', 'nba_under_good_home_over_small', 'wind1014_cold'}
+# 12/2 (Sean via Kirk): rules dropped from the board and the paper list. Their graded rows stay in the log with a `retired` note.
+RETIRED = {'nba_momentum': 'Sean 12/2: dropped from the board and the paper list (18-40, -6.18u flat on 58 paper; out of the rule set since 11/9). History kept.'}
+# 12/2 (Sean via Kirk): all tennis auto-betting paused. The serve-dog rows were mostly Challenger / non-tour matches, so the sample cannot
+# say whether the tour-level angle is profitable. Matches starting from here log as paper until Sean resumes (set to None to resume).
+TENNIS_PAUSED_FROM = '2026-12-02T16:30:00Z'
 # 11/18 (Sean): everything is 0.25u for now, every tier (favourite: to win 0.25u; plus money: risk 0.25u). Bets flagged before this keep
 # the size they were tracked at, so nothing is resized backwards.
 FLAT_QUARTER_FROM = '2026-11-18T20:30:00Z'
@@ -80,6 +85,7 @@ FLAT_QUARTER_FROM = '2026-11-18T20:30:00Z'
 TENNIS_POLICY_FROM = '2026-11-17T04:00:00Z'
 def tennis_cat(rule, start, old):
     if (start or '') < TENNIS_POLICY_FROM: return old
+    if TENNIS_PAUSED_FROM and (start or '') >= TENNIS_PAUSED_FROM: return 'paper P'
     return 'tennis' if rule == 'tennis_serve_dog' else 'paper P'
 def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False):
     if soccer_sharp_live(cat, sport, start, against): return 0.25
@@ -741,6 +747,8 @@ def main():
         tg = set(b.get('tags') or [])
         if 'Kalshi move against' in tg: b['kalshi_warn'] = True
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
+    for b in bets:
+        if b.get('rule') in RETIRED: b['retired'] = RETIRED[b['rule']]
     board_status(bets)
     def rest_summ(L):
         L = [b for b in L if b.get('won') in (0, 1) and b.get('rest') is not None and b.get('rest_filled') is not None and b.get('price')]

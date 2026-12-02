@@ -896,10 +896,12 @@ function renderToday() {
         ['Flagged', lg ? `${DAYT(lg.ts)} at ${VS(lg.venue)} ${(100 * lg.price).toFixed(1)}¢` : ''], ['Now', b ? `${VS(b.venue)} ${(100 * b.cost).toFixed(1)}¢ (${toAm(b.cost)})` : 'no price']])}); };
   const TD = TW ? (TW.rows || []).filter(r => (r.tour_level || r.slam) && (r.hot_dog || r.hot_dog_logged) && tennisVisible(r) && passW(r.start) && passS('tennis', r.league)) : [];
   // serve-profile angles (section 9b): dog is the bigger server; fav 50-60% -> bet the dog (tennis_serve_dog: live tier B, 0.25u since the 11/17 policy), 70-80% -> bet the fav (paper)
+  const TENNIS_PAUSED = true;   // 12/2 (Sean): all tennis auto-betting paused; serve dogs show as paper until he resumes (sharp/bet_log.py TENNIS_PAUSED_FROM)
+  const SDOG_LIVE = rule => rule === 'tennis_serve_dog' && !TENNIS_PAUSED;
   const vRow = r => { const sr = r.serve_rule, lg = r.serve_logged, rule = (sr || lg || {}).rule, pick = (sr || lg || {}).name, b = sr ? sr.best : null, p = lg ? lg.price : (b ? b.cost : null);
     const rec = TW && TW.serve_record && TW.serve_record[rule] && TW.serve_record[rule].n ? `${TW.serve_record[rule].won}-${TW.serve_record[rule].n - TW.serve_record[rule].won}, ${TW.serve_record[rule].units > 0 ? '+' : ''}${TW.serve_record[rule].units}u` : 'no graded picks yet';
-    return sRow({timing: r, id: `tv|${r.event_id}|${r.fav_name}`, flagged: r.flagged || r.ts, tier: rule === 'tennis_serve_dog' ? 'B' : 'C', start: r.start, sportLabel: (r.tour || 'tennis').toUpperCase(), game: `${esc(r.fav_name || '')} vs ${esc(r.opp_name || '')}`,
-      bet: `${esc(pick || '')} to win`, sub: rule === 'tennis_serve_dog' ? 'Match winner · big-serving underdog, tier B · 0.25u' : 'Match winner · tier C · paper, no units', gone: !sr, status: sr ? null : ['gone', 'Price gone or the match price left the band'], size: rule === 'tennis_serve_dog' && sr ? unitText(UNIT * 0.25, b ? b.cost : p) : '<span class="dim">paper</span>',
+    return sRow({timing: r, id: `tv|${r.event_id}|${r.fav_name}`, flagged: r.flagged || r.ts, tier: SDOG_LIVE(rule) ? 'B' : (rule === 'tennis_serve_dog' ? 'P' : 'C'), start: r.start, sportLabel: (r.tour || 'tennis').toUpperCase(), game: `${esc(r.fav_name || '')} vs ${esc(r.opp_name || '')}`,
+      bet: `${esc(pick || '')} to win`, sub: SDOG_LIVE(rule) ? 'Match winner · big-serving underdog, tier B · 0.25u' : rule === 'tennis_serve_dog' ? 'Match winner · big-serving underdog · paper (tennis paused by Sean 12/2)' : 'Match winner · tier C · paper, no units', gone: !sr, status: sr ? null : ['gone', 'Price gone or the match price left the band'], size: SDOG_LIVE(rule) && sr ? unitText(UNIT * 0.25, b ? b.cost : p) : '<span class="dim">paper</span>',
       price: p != null ? `<b>${toAm(p)}</b> <span class="small dim">${VS(lg ? lg.venue : b.venue)}</span>` : '', link: '',
       why: `${rule === 'tennis_serve_dog' ? 'Big-serving dog near a coin flip' : 'Favourite 70-80% against a bigger server'}: match ${(100 * r.match_p).toFixed(1)}% at Pinnacle; ${r.serve ? esc(r.serve) : ''}`,
       rec: lbl('Backtest', rule === 'tennis_serve_dog' ? '+7.4% vs close, slams 2015-23' : '+8.0% vs close, slams 2015-23') + ' ' + lbl('Tracker', rec),
@@ -936,7 +938,7 @@ function renderToday() {
   inSport = everything.filter(x => passS(x.sport, x.league)); inWhen = everything.filter(x => passW(x.start));
   // 11/5 (Sean): settled hot favourites are tier B and sit with the system bets; the unsettled ones stay in Leans as paper
   const THb = [], THc = TH; // Current tennis policy: only serve dogs are B / real money.
-  const TVb = TV.filter(r => ((r.serve_rule || r.serve_logged || {}).rule === 'tennis_serve_dog')), TVc = TV.filter(r => !TVb.includes(r));
+  const TVb = TV.filter(r => SDOG_LIVE((r.serve_rule || r.serve_logged || {}).rule)), TVc = TV.filter(r => !TVb.includes(r));
   const MS = (window._MS && window._MS.rows || []).filter(r => (r.flag || r.logged) && future(r.start) && passW(r.start) && passS('mma', 'ufc'));
   // 11/5 (Sean): broad rules that fire on a big slice of a slate (4+ games in view) are grouped into one collapsed block per rule so the
   // Leans table shows the one-off leans; the grouped leans are still bets at 0.25u and still in the record
@@ -1554,7 +1556,7 @@ const BLW = {all: ['All dates', () => true], live: ['In progress', b => ['live',
 // 11/5 (Sean): the tracker is organised sport first, then group (Systems / Sharp / Paper rules); the rules or grades of a group appear
 // only once the group is picked, and only for the chosen sport. Tennis is a sport, not a category. Records are coloured.
 const BLG = {all: 'All bets', systems: 'Systems', sharp: 'Sharp', paper: 'Paper rules'};
-const blGroup = b => b.sport === 'tennis' ? (b.rule === 'tennis_serve_dog' && b.cat !== 'paper P' ? 'systems' : 'paper')   /* 11/24: serve-dog matches before the 11/17 policy stay paper */ : b.cat === 'paper P' ? 'paper' : /^sharp/.test(b.cat) ? 'sharp' : ['system A', 'system B', 'lean C', 'tennis'].includes(b.cat) ? 'systems' : 'watch';
+const blGroup = b => b.sport === 'tennis' ? (b.rule === 'tennis_serve_dog' && b.cat !== 'paper P' && b.cat !== 'paper' ? 'systems' : 'paper')   /* 11/24: serve-dog matches before the 11/17 policy stay paper */ : b.cat === 'paper P' ? 'paper' : /^sharp/.test(b.cat) ? 'sharp' : ['system A', 'system B', 'lean C', 'tennis'].includes(b.cat) ? 'systems' : 'watch';
 const blRule = b => b.rule ? String(b.rule).split(' | ')[0] : (b.cat === 'tennis' ? 'tennis_hot_fav' : null);
 // 11/14 (Sean): short, consistent rule names: sport first, then the bet in a few words. The long rule text stays on the Systems page.
 const RULE_NAME = {
@@ -1632,7 +1634,7 @@ function blProfitChart(rows, sized, label) {
 function renderBetLog() {
   if (!BL) return '<div class="banner">The bet tracker builds with the next tracker run.</div>';
   BLW.w7 = BLW.w7 || ['Last 7 days', b => { const t = new Date(b.start); return t <= Date.now() && Date.now() - t <= 7 * 864e5; }];
-  const GRP = {bets: ['Bets', b => blGroup(b) === 'systems'], sharp: ['Sharp flags', b => blGroup(b) === 'sharp' && b.cat !== 'sharp watch'], paper: ['Paper rules', b => blGroup(b) === 'paper']};
+  const GRP = {bets: ['Bets', b => blGroup(b) === 'systems'], sharp: ['Sharp flags', b => blGroup(b) === 'sharp' && b.cat !== 'sharp watch'], paper: ['Paper rules', b => blGroup(b) === 'paper' && !b.retired]};
   if (!GRP[_lg]) window._lg = 'bets';
   const MF = {all: 'Any bet type', ml: 'Moneyline', fs: 'First set', spread: 'Spread', over: 'Over', under: 'Under', fh: 'First half / quarter / period', prop: 'Player props'};
   const mOk = b => { const t = b.bet_type || '', m = b.market || ''; return _lm === 'all' || (_lm === 'fs' && /1s_ml|set1_ml/.test(t + m)) || (_lm === 'ml' && /ml$/.test(t)) || (_lm === 'spread' && /spread$/.test(t)) ||

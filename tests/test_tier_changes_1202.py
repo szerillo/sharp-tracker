@@ -1,0 +1,31 @@
+"""12/2 (Sean via Kirk): tier changes from docs/WEEKLY_RERANK_2026-12-02.md. Run: python3 -m unittest tests.test_tier_changes_1202"""
+import os, sys, unittest
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, ROOT)
+from sharp import bet_log as B, curve_live as CV, systems as S
+
+
+class TierChanges1202(unittest.TestCase):
+    def test_cfb_q1_curve_is_paper(self):
+        self.assertEqual(CV.RULES['cfb_q1_under_curve']['tier'], 'P')
+
+    def test_nhl_p3_curve_stays_paper(self):
+        self.assertEqual(CV.RULES['nhl_p3_under_curve']['tier'], 'P')
+
+    def test_nba_momentum_dropped_history_kept(self):
+        self.assertNotIn('nba_momentum', S.RULES)                     # does not fire
+        self.assertEqual(S.EVIDENCE['nba_momentum']['tier'], 'P')     # no stale tier C
+        self.assertIn('nba_momentum', B.RETIRED)                      # rows tagged retired, not deleted
+        html = open(os.path.join(ROOT, 'index.html')).read()
+        self.assertIn("blGroup(b) === 'paper' && !b.retired", html)
+
+    def test_tennis_paused(self):
+        self.assertEqual(B.tennis_cat('tennis_serve_dog', '2026-12-02T18:00Z', 'tennis'), 'paper P')
+        self.assertEqual(B.tennis_cat('tennis_serve_dog', '2026-12-01T18:00Z', 'tennis'), 'tennis')    # before the pause: unchanged
+        self.assertEqual(B.tennis_cat('tennis_serve_dog', '2026-11-10T18:00Z', 'paper P'), 'paper P')  # before the 11/17 policy: as logged
+        self.assertEqual(B.tennis_cat('tennis_fs_fav', '2026-12-03T18:00Z', 'tennis'), 'paper P')
+        html = open(os.path.join(ROOT, 'index.html')).read()
+        self.assertIn('const TENNIS_PAUSED = true;', html)
+
+
+if __name__ == '__main__':
+    unittest.main()

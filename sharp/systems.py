@@ -141,6 +141,9 @@ TIER_1125 = {'bounce15_1h': 'B', 'nhl_pl_fav_gap': 'A', 'nhl_pl_fav_strong_opp':
 for _k, _t in TIER_1125.items():
     EVIDENCE[_k]['tier'] = _t; EVIDENCE[_k].pop('paper_why', None)
     EVIDENCE[_k]['rescore_1125'] = f"Tier {_t} on TIER_RULES v2 (Bet Labs full backtest), real money from 11/25 (docs/validation/PUSHBACK.md section 5)"
+# 12/2 (Sean via Kirk): nba_momentum dropped from the board and the paper list (sharp/bet_log.py RETIRED); it left RULES on 11/9 but its
+# evidence still carried the 11/18 blanket tier C.
+EVIDENCE['nba_momentum']['tier'] = 'P'; EVIDENCE['nba_momentum']['retired'] = 'Sean 12/2: dropped from the board and paper list; history kept in the log'
 # nhl_over_busy_goalie retired 10/30: positive in 2 of 7 seasons and the goalie-saves field thins to a handful of games after 2023.
 DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wind 10-14 Under" (Bet Labs\' own weather, latest pull); MySportsWeather 10-14 mph (Open-Meteo behind it) only when no pull is under 16 hours old: full-game under', 'wind1014_1h': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL 1H Wind 10-13 Under" (latest pull); MySportsWeather 10-13 mph only when no pull is under 16 hours old: first-half under',
         'cfb_wind14': 'CFB outdoor: the game is on Sean\'s Bet Labs screen "CFB Wind 14 Plus Under" (Bet Labs\' own weather, latest pull): full-game under. With no pull under 16 hours old, MySportsWeather 14+ mph is a flag only, never a bet', 'vrest8_1h': 'NFL visitor off 8-30 days: first-half under', 'mnf_1h': 'Monday night: first-half under',
