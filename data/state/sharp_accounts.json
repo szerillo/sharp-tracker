@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T22:48:00Z",
+ "built": "2026-12-02T22:56:50Z",
  "rows": [
   {
    "cond": "0xa22e3096d06d37da21eaca1f991cdc2e9e2f9d3fda9c17d819baf09e226d299d",
@@ -687,7 +687,7 @@
    "best_rank": 104,
    "usd": 147,
    "paid": 0.61,
-   "ask": 0.64,
+   "ask": 0.65,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -982,33 +982,6 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
-  {
-   "cond": "0x00a79cfe94da3e171f78b107523944172031b423c73050a1c3e684eb83aa6456",
-   "slug": "mls-stl-laf-2026-12-02-more-markets",
-   "title": "St. Louis City SC vs. Los Angeles FC - More Markets",
-   "mtype": "total",
-   "start": "2026-12-03T01:30:00Z",
-   "bet": "Under 2.5",
-   "side": "Under",
-   "flagged": "2026-12-02T04:07:02Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 132,
-   "usd": 542,
-   "paid": 0.43,
-   "ask": 0.49,
-   "status": "live",
-   "link": "https://polymarket.us/event/mls-stl-laf-2026-12-02-more-markets",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1913,6 +1886,39 @@
    }
   },
   {
+   "cond": "0x00a79cfe94da3e171f78b107523944172031b423c73050a1c3e684eb83aa6456",
+   "slug": "mls-stl-laf-2026-12-02-more-markets",
+   "title": "St. Louis City SC vs. Los Angeles FC - More Markets",
+   "mtype": "total",
+   "start": "2026-12-03T01:30:00Z",
+   "bet": "Under 2.5",
+   "side": "Under",
+   "flagged": "2026-12-02T04:07:02Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 132,
+   "usd": 542,
+   "paid": 0.43,
+   "ask": 0.48,
+   "status": "other side",
+   "link": "https://polymarket.us/event/mls-stl-laf-2026-12-02-more-markets",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 132,
+    "usd": 138,
+    "first": "2026-12-02T22:55:05Z"
+   },
+   "exit_bid": 0.47,
+   "kalshi_against": null,
+   "logged": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
    "slug": "nba-min-lac-2026-12-02",
    "title": "Timberwolves vs. Clippers",
@@ -1933,8 +1939,8 @@
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
    "kalshi_against": {
-    "move": 5.0,
-    "now": 37.0,
+    "move": 6.0,
+    "now": 38.0,
     "state": "reversed"
    },
    "logged": true,
@@ -2094,6 +2100,14 @@
     "usd": 131
    },
    "against": null
+  },
+  "401910077:xch_homedog_fade:ml": {
+   "with": {
+    "n": 3,
+    "best_rank": 31,
+    "usd": 3028
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -2203,6 +2217,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 122
+   }
+  },
+  "401910080|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 900
    }
   },
   "401910085|ml": {
