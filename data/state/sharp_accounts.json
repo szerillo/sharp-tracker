@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T21:39:49Z",
+ "built": "2026-12-02T21:49:00Z",
  "rows": [
   {
    "cond": "0xa22e3096d06d37da21eaca1f991cdc2e9e2f9d3fda9c17d819baf09e226d299d",
@@ -468,7 +468,7 @@
    "best_rank": 40,
    "usd": 15133,
    "paid": 0.356,
-   "ask": 0.42,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
    "other": null,
@@ -1131,7 +1131,7 @@
    "best_rank": 104,
    "usd": 2558,
    "paid": 0.509,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
@@ -1146,59 +1146,15 @@
    "home_name": "LA Clippers",
    "game_start": "2026-12-03T03:30Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
-   "slug": "nba-min-lac-2026-12-02",
-   "title": "Timberwolves vs. Clippers",
-   "mtype": "ml",
-   "start": "2026-12-03T03:30:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-12-02T12:19:59Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 31,
-   "usd": 102,
-   "paid": 0.66,
-   "ask": 0.64,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910084",
-   "sport": "nba",
-   "league": null,
-   "away": "MIN",
-   "home": "LAC",
-   "away_name": "Minnesota Timberwolves",
-   "home_name": "LA Clippers",
-   "game_start": "2026-12-03T03:30Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.6643,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-02T21:06:52Z",
-    "fair": 0.6643,
-    "q": {
-     "Novig": 0.665,
-     "DK": 0.6845,
-     "FD": 0.6875,
-     "Kalshi": 0.69
-    }
-   }
   },
   {
    "cond": "0x78465bb035e53ec36da23d4db630deb7d2b5e2a5896473f52da0e620e458dd7e",
@@ -1872,7 +1828,7 @@
    "best_rank": 61,
    "usd": 14002,
    "paid": 0.537,
-   "ask": 0.6,
+   "ask": 0.61,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
    "other": {
@@ -1881,7 +1837,7 @@
     "usd": 880,
     "first": "2026-12-02T18:05:22Z"
    },
-   "exit_bid": 0.59,
+   "exit_bid": 0.6,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910076",
@@ -1953,6 +1909,62 @@
      "FD": 0.697,
      "Caesars": 0.7015,
      "DK": 0.7033
+    }
+   }
+  },
+  {
+   "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
+   "slug": "nba-min-lac-2026-12-02",
+   "title": "Timberwolves vs. Clippers",
+   "mtype": "ml",
+   "start": "2026-12-03T03:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-02T12:19:59Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 31,
+   "usd": 102,
+   "paid": 0.66,
+   "ask": 0.63,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 36.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910084",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "LAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-03T03:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.6643,
+   "inside_fair": true,
+   "books": {
+    "at": "2026-12-02T21:06:52Z",
+    "fair": 0.6643,
+    "q": {
+     "Novig": 0.665,
+     "DK": 0.6845,
+     "FD": 0.6875,
+     "Kalshi": 0.69
     }
    }
   },
