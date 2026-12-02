@@ -1,11 +1,11 @@
 {
- "built": "2026-12-02T00:32:24Z",
+ "built": "2026-12-02T00:47:54Z",
  "record": {
-  "n": 370,
-  "won": 158,
+  "n": 371,
+  "won": 159,
   "lost": 212,
-  "units": -5.34,
-  "roi": -5.8
+  "units": -5.1,
+  "roi": -5.5
  },
  "record_sb4": {
   "n": 11,
@@ -17,13 +17,13 @@
  "sb4_killed": true,
  "checkable_test": {
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
-  "n": 96,
+  "n": 97,
   "all_checkable": {
-   "n": 96,
-   "won": 35,
+   "n": 97,
+   "won": 36,
    "lost": 61,
-   "units": -4.67,
-   "roi": -19.4
+   "units": -4.43,
+   "roi": -18.3
   },
   "half1": {
    "n": 50,
@@ -33,13 +33,13 @@
    "roi": -21.1
   },
   "half2": {
-   "n": 46,
-   "won": 17,
+   "n": 47,
+   "won": 18,
    "lost": 29,
-   "units": -2.03,
-   "roi": -17.7
+   "units": -1.79,
+   "roi": -15.3
   },
-  "verdict": "pending: 96 of 100"
+  "verdict": "pending: 97 of 100"
  },
  "rows": [
   {
@@ -315,31 +315,6 @@
    "qty_best": 33704,
    "wide": false,
    "team": "CLEM",
-   "checkable": true
-  },
-  {
-   "key": "401906785|total|under",
-   "sport": "cbb",
-   "event_id": "401906785",
-   "game": "BC @ UGA",
-   "start": "2026-12-01T22:00Z",
-   "market": "total",
-   "side": "under",
-   "line": 149.5,
-   "venue": "Novig",
-   "price": 0.51,
-   "fair": 0.5205,
-   "fair_power": 0.522,
-   "venue_fair": 0.5025,
-   "fair_gap": 1.8,
-   "ev": 2.1,
-   "move": 2.3,
-   "flagged": "2026-12-01T15:40:30Z",
-   "venue_ts": "2026-12-01T15:23:37Z",
-   "pin_ts": "2026-12-01T15:23:37Z",
-   "qty_best": 32093,
-   "wide": false,
-   "team": null,
    "checkable": true
   },
   {
