@@ -165,7 +165,7 @@ Kirk's "tier too high?" question: **yes for NHL**, where the slice is on the ret
 | tennis_hot_fav paper | 51 | -2.37 | -5.9% | 22, +0.09 | 8, -1.75 | -2.18 | -8.8 / -3.1 | 0.23 / 0.77 | none | KEEP ON PAPER |
 | tennis_hot_dog | 49, 16-33 | -2.57 | -20.9% | 17, -0.29 | 6, +1.15 | -0.69 | -44.1 / +1.3 | 0.13 / 0.87 | none | KEEP ON PAPER |
 | sharp A nhl paper | 51 | -2.79 (-2.00) | -18.0% | 36, -1.11 | 20, +0.01 | +0.44 | -34.3 / -2.5 | 0.16 / 0.84 | (all flags: RETIRE) | see section 1 |
-| stale_book | 119, 48-71 | -3.77 (-3.69) | -12.4% | 119, -3.77 | 118, -4.03 | -0.10 | -15.4 / -9.5 | 0.12 / 0.88 | none | KEEP ON PAPER. 118 of the 119 are from the last 7 days. |
+| stale_book | 119, 48-71 | -3.77 (-3.69) | -12.4% | 119, -3.77 | 118, -4.03 | -0.10 | -15.4 / -9.5 | 0.12 / 0.88 | none on the generic lines | KILL if these are the verifiable rows: Sean's 11/24 rule for stale_book was to kill it if the first 100 checkable rows are not positive in both halves. These 119 are negative in both halves. I did not re-check which rows count as verifiable. 118 of the 119 are from the last 7 days. |
 | sharp watch nba paper | 45 | -4.10 (-3.31) | -24.5% | 34, -2.20 | 21, -1.53 | -0.52 | -22.7 / -26.5 | 0.083 / 0.92 | REVIEW (all flags: RETIRE) | KILL, see section 1 |
 | nba_momentum | 58, 18-40 | -6.18 | -32.3% | 0 | 0 | -1.18 | -35.5 / -30.0 | 0.004 / 0.996 | RETIRE | KILL, Sean's call |
 | watch: bet back | 1155, 576-579 | -13.60 | -3.3% | 581, -8.12 | 273, -4.31 | -0.02 | -2.4 / -4.2 | 0.11 / 0.89 | none | KEEP ON PAPER (close to the review line) |
@@ -211,7 +211,8 @@ All of Kirk's numbers match the all-flags view at flat 0.25u gross: every flag w
 3. Sharp A NHL is on the registered RETIRE line. Should the slice drop to paper?
 4. Kill nhl_p3_under_curve (RETIRE line).
 5. Kill nba_momentum (RETIRE line), which overrides the 1-2 month tracking note.
-6. Kill the watch flags "sharp watch nba" and "big money" (both on the RETIRE line).
-7. The Polymarket fee: is it 0.11 x p(1-p) per contract, or 0.11% of notional? It moves soccer sharp A by about 1.3u.
-8. Nothing to promote.
-9. tennis_serve_dog and cfb_q1_under_curve stay live under the registered bars. Their form is poor, so flag them for the next re-rank.
+6. stale_book: 119 paper rows, both halves negative. This meets Sean's own 11/24 kill condition if these rows count as verifiable; confirm and kill.
+7. Kill the watch flags "sharp watch nba" and "big money" (both on the RETIRE line).
+8. The Polymarket fee: is it 0.11 x p(1-p) per contract, or 0.11% of notional? It moves soccer sharp A by about 1.3u.
+9. Nothing to promote.
+10. tennis_serve_dog and cfb_q1_under_curve stay live under the registered bars. Their form is poor, so flag them for the next re-rank.
