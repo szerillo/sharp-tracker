@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T00:54:01Z",
+ "built": "2026-12-02T01:02:14Z",
  "rows": [
   {
    "cond": "0x0a2a1ff30a024012d6a11d4cab06fecc9b87b5f50b877eda5f741bedfb8fe51d",
@@ -270,7 +270,7 @@
    "best_rank": 116,
    "usd": 358,
    "paid": 0.464,
-   "ask": 0.493,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-oral-creigh-2026-12-01",
    "other": null,
@@ -308,7 +308,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.47,
-   "ask": 0.54,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": null,
@@ -349,7 +349,7 @@
    "best_rank": 79,
    "usd": 5963,
    "paid": 0.56,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-buf-edm-2026-12-01",
    "other": null,
@@ -1203,10 +1203,6 @@
    "home_name": "Miami Heat",
    "game_start": "2026-12-02T00:30Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back",
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -1230,7 +1226,7 @@
    "best_rank": 31,
    "usd": 340,
    "paid": 0.71,
-   "ask": 0.74,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-nyk-chi-2026-12-01",
    "other": {
@@ -1239,7 +1235,7 @@
     "usd": 354,
     "first": "2026-12-01T16:49:35Z"
    },
-   "exit_bid": 0.73,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910071",
@@ -1255,7 +1251,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.7457,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1390,32 +1386,12 @@
    },
    "against": null
   },
-  "401910071:nba_roadtrip_over": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 102
-   }
-  },
   "401910072:nba_roadtrip_over": {
    "with": null,
    "against": {
     "n": 1,
     "best_rank": 132,
     "usd": 188
-   }
-  },
-  "401910071:xch_homedog_fade:ml": {
-   "with": {
-    "n": 2,
-    "best_rank": 31,
-    "usd": 340
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 31,
-    "usd": 354
    }
   }
  },
@@ -1439,32 +1415,6 @@
     "n": 1,
     "best_rank": 12,
     "usd": 169
-   }
-  },
-  "401910071|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 31,
-    "usd": 340
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 31,
-    "usd": 354
-   }
-  },
-  "401910071|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 102
-   }
-  },
-  "401910071|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 420
    }
   },
   "401910072|ml": {
@@ -1523,20 +1473,6 @@
     "usd": 267
    }
   },
-  "401892835|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 2664
-   }
-  },
-  "401892836|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 5963
-   }
-  },
   "401892837|ml": {
    "away": {
     "n": 1,
@@ -1589,13 +1525,6 @@
     "n": 1,
     "best_rank": 79,
     "usd": 1535
-   }
-  },
-  "401925689|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 158
    }
   },
   "401909744|spread": {
@@ -1659,13 +1588,6 @@
     "n": 1,
     "best_rank": 65,
     "usd": 1056
-   }
-  },
-  "401909496|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 116,
-    "usd": 358
    }
   },
   "401879219|spread": {
