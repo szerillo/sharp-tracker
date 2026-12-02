@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T18:54:37Z",
+ "built": "2026-12-02T19:08:03Z",
  "rows": [
   {
    "cond": "0xa22e3096d06d37da21eaca1f991cdc2e9e2f9d3fda9c17d819baf09e226d299d",
@@ -217,53 +217,6 @@
    }
   },
   {
-   "cond": "0x25c5b7a7b5f3362ad7a79b21f5a3ffa336fd7af197cd9c3a38fb0340f8a97ff5",
-   "slug": "epl-bou-bri-2026-12-02",
-   "title": "AFC Bournemouth vs. Brighton & Hove Albion FC",
-   "mtype": "ml",
-   "start": "2026-12-02T20:15:00Z",
-   "bet": "Will AFC Bournemouth win on 2026-12-02: Yes",
-   "side": "Yes",
-   "flagged": "2026-11-30T08:15:16Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 71,
-   "usd": 504,
-   "paid": 0.45,
-   "ask": 0.45,
-   "status": "live",
-   "link": "https://polymarket.us/event/epl-bou-bri-2026-12-02",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401879223",
-   "sport": "soccer",
-   "league": "epl",
-   "away": "BHA",
-   "home": "BOU",
-   "away_name": "Brighton & Hove Albion",
-   "home_name": "AFC Bournemouth",
-   "game_start": "2026-12-02T20:15Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.4491,
-   "books": {
-    "at": "2026-12-02T18:00:59Z",
-    "fair": 0.4487,
-    "q": {
-     "Novig": 0.455,
-     "DK": 0.4651,
-     "FD": 0.4762,
-     "Kalshi": 0.48
-    }
-   }
-  },
-  {
    "cond": "0x973a4b30dccd962ea2449f94b5678fc5885b2b2f719f5f2d395a0a5ecbd61b19",
    "slug": "epl-new-mun-2026-12-02-more-markets",
    "title": "Newcastle United FC vs. Manchester United FC - More Markets",
@@ -279,7 +232,7 @@
    "best_rank": 149,
    "usd": 4898,
    "paid": 0.58,
-   "ask": 0.61,
+   "ask": 0.62,
    "status": "live",
    "link": "https://polymarket.us/event/epl-new-mun-2026-12-02-more-markets",
    "other": null,
@@ -300,6 +253,101 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x834b4f5e3491ebb97cc239137369b23b4315617417468e433bb0b04c9ddcac54",
+   "slug": "epl-bre-ars-2026-12-02",
+   "title": "Brentford FC vs. Arsenal FC",
+   "mtype": "ml",
+   "start": "2026-12-02T20:15:00Z",
+   "bet": "Will Brentford FC win on 2026-12-02: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-02T18:58:44Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 157,
+   "usd": 1200,
+   "paid": 0.25,
+   "ask": 0.27,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-bre-ars-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401878750",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "ARS",
+   "home": "BRE",
+   "away_name": "Arsenal",
+   "home_name": "Brentford",
+   "game_start": "2026-12-02T20:15Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.25,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-02T18:00:59Z",
+    "fair": 0.25,
+    "q": {
+     "Novig": 0.255,
+     "FD": 0.2632,
+     "DK": 0.2667,
+     "Kalshi": 0.27
+    }
+   }
+  },
+  {
+   "cond": "0xa1aeaf3d74f80da00733e13ff7a1d299a4c059ae46edf035c8ae7366e342945f",
+   "slug": "epl-bou-bri-2026-12-02",
+   "title": "AFC Bournemouth vs. Brighton & Hove Albion FC",
+   "mtype": "ml",
+   "start": "2026-12-02T20:15:00Z",
+   "bet": "Will Brighton & Hove Albion FC win on 2026-12-02: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-02T19:06:31Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 149,
+   "usd": 8837,
+   "paid": 0.3,
+   "ask": 0.31,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-bou-bri-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401879223",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "BHA",
+   "home": "BOU",
+   "away_name": "Brighton & Hove Albion",
+   "home_name": "AFC Bournemouth",
+   "game_start": "2026-12-02T20:15Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.2844,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-02T18:00:59Z",
+    "fair": 0.2844,
+    "q": {
+     "Novig": 0.29,
+     "FD": 0.2941,
+     "DK": 0.303,
+     "Kalshi": 0.31
+    }
+   }
   },
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -336,7 +384,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": 0.6832,
    "inside_fair": false,
@@ -382,12 +430,7 @@
    "home_name": "Philadelphia 76ers",
    "game_start": "2026-12-03T00:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -426,12 +469,7 @@
    "home_name": "Philadelphia 76ers",
    "game_start": "2026-12-03T00:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -598,7 +636,7 @@
    "best_rank": 104,
    "usd": 221,
    "paid": 0.57,
-   "ask": 0.65,
+   "ask": 0.63,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -636,7 +674,7 @@
    "best_rank": 104,
    "usd": 1210,
    "paid": 0.52,
-   "ask": 0.6,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -675,7 +713,7 @@
    "best_rank": 104,
    "usd": 147,
    "paid": 0.61,
-   "ask": 0.68,
+   "ask": 0.67,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -714,7 +752,7 @@
    "best_rank": 104,
    "usd": 108,
    "paid": 0.43,
-   "ask": 0.51,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -866,7 +904,7 @@
    "game_start": "2026-12-03T01:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "watch",
    "inside_fair": false,
    "fair_board": 0.8523,
@@ -1663,6 +1701,9 @@
    "home_name": "Liverpool",
    "game_start": "2026-12-02T19:30Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -1686,7 +1727,7 @@
    "best_rank": 43,
    "usd": 761,
    "paid": 0.5,
-   "ask": 0.51,
+   "ask": 0.49,
    "status": "other side",
    "link": "https://polymarket.us/event/epl-hul-not-2026-12-02",
    "other": {
@@ -1695,7 +1736,7 @@
     "usd": 2004,
     "first": "2026-12-01T20:29:05Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.48,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401879220",
@@ -1712,6 +1753,50 @@
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x25c5b7a7b5f3362ad7a79b21f5a3ffa336fd7af197cd9c3a38fb0340f8a97ff5",
+   "slug": "epl-bou-bri-2026-12-02",
+   "title": "AFC Bournemouth vs. Brighton & Hove Albion FC",
+   "mtype": "ml",
+   "start": "2026-12-02T20:15:00Z",
+   "bet": "Will AFC Bournemouth win on 2026-12-02: Yes",
+   "side": "Yes",
+   "flagged": "2026-11-30T08:15:16Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 71,
+   "usd": 504,
+   "paid": 0.45,
+   "ask": 0.43,
+   "status": "other side",
+   "link": "https://polymarket.us/event/epl-bou-bri-2026-12-02",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 149,
+    "usd": 8600,
+    "first": "2026-12-02T19:06:11Z"
+   },
+   "exit_bid": 0.42,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401879223",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "BHA",
+   "home": "BOU",
+   "away_name": "Brighton & Hove Albion",
+   "home_name": "AFC Bournemouth",
+   "game_start": "2026-12-02T20:15Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "inside_fair": false,
+   "fair_board": 0.4491,
    "books": null
   },
   {
@@ -1779,8 +1864,8 @@
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
    "kalshi_against": {
-    "move": 7.0,
-    "now": 33.5,
+    "move": 5.0,
+    "now": 31.5,
     "state": "held"
    },
    "logged": true,
@@ -1888,6 +1973,14 @@
     "best_rank": 49,
     "usd": 3162
    }
+  },
+  "401910088:nba_bigfav_over": {
+   "with": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 131
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -2139,11 +2232,25 @@
     "usd": 204
    }
   },
+  "401919810|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 110,
+    "usd": 675
+   }
+  },
   "401919204|total": {
    "over": {
     "n": 1,
     "best_rank": 58,
     "usd": 245
+   }
+  },
+  "401919202|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 658
    }
   },
   "401918997|spread": {
@@ -2172,6 +2279,20 @@
     "n": 1,
     "best_rank": 132,
     "usd": 240
+   }
+  },
+  "401920811|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 192
+   }
+  },
+  "401921066|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 65,
+    "usd": 588
    }
   },
   "401913532|ml": {
