@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T17:52:08Z",
+ "built": "2026-12-02T18:07:36Z",
  "rows": [
   {
    "cond": "0xf4132b0b5ee6124b305a5d1d6851527642cd3a017f34c6eeeee3926de5bf4b03",
@@ -17,7 +17,7 @@
    "best_rank": 43,
    "usd": 338,
    "paid": 0.48,
-   "ask": 0.52,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/epl-liv-sun-2026-12-02-more-markets",
    "other": null,
@@ -36,7 +36,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.512,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-02T16:00:42Z",
     "fair": 0.512,
@@ -187,7 +187,7 @@
    "best_rank": 31,
    "usd": 3028,
    "paid": 0.663,
-   "ask": 0.69,
+   "ask": 0.73,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-phi-2026-12-02",
    "other": null,
@@ -237,7 +237,7 @@
    "best_rank": 104,
    "usd": 399,
    "paid": 0.45,
-   "ask": 0.42,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-phi-2026-12-02",
    "other": null,
@@ -307,6 +307,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x31606bdec05b7a56fa9a62866719244caf4ea1d0865b94bd123fdbe23e0e9177",
+   "slug": "nba-mem-det-2026-12-02",
+   "title": "Grizzlies vs. Pistons",
+   "mtype": "ml",
+   "start": "2026-12-03T00:00:00Z",
+   "bet": "Grizzlies ML",
+   "side": "Grizzlies",
+   "flagged": "2026-12-02T18:00:05Z",
+   "why": "3 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 3,
+   "best_rank": 40,
+   "usd": 15133,
+   "paid": 0.356,
+   "ask": 0.4,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910076",
+   "sport": "nba",
+   "league": null,
+   "away": "MEM",
+   "home": "DET",
+   "away_name": "Memphis Grizzlies",
+   "home_name": "Detroit Pistons",
+   "game_start": "2026-12-03T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.3047,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-02T16:00:42Z",
+    "fair": 0.3047,
+    "q": {
+     "Novig": 0.31,
+     "DK": 0.3165,
+     "Caesars": 0.3226,
+     "FD": 0.3226
+    }
+   }
   },
   {
    "cond": "0x350d8e9336e6663d53f204cec9eb5259179673a369263257063ee398c1d250aa",
@@ -1349,6 +1396,50 @@
    "books": null
   },
   {
+   "cond": "0xf5f259ae429616485cf0ac6d1cd04fc99e17c9421d6cd9802d2b40ef8c4d0e18",
+   "slug": "nba-mem-det-2026-12-02",
+   "title": "Grizzlies vs. Pistons",
+   "mtype": "spread",
+   "start": "2026-12-03T00:00:00Z",
+   "bet": "Grizzlies +6.5",
+   "side": "Grizzlies",
+   "flagged": "2026-12-02T18:00:44Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 61,
+   "usd": 14002,
+   "paid": 0.537,
+   "ask": 0.58,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 61,
+    "usd": 880,
+    "first": "2026-12-02T18:05:22Z"
+   },
+   "exit_bid": 0.57,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401910076",
+   "sport": "nba",
+   "league": null,
+   "away": "MEM",
+   "home": "DET",
+   "away_name": "Memphis Grizzlies",
+   "home_name": "Detroit Pistons",
+   "game_start": "2026-12-03T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x1be8bc61937518cd5b1bcf24db6b9c8f299d2dc84101910d839d049bd418c6aa",
    "slug": "nba-ind-atl-2026-12-02",
    "title": "Pacers vs. Hawks",
@@ -1364,7 +1455,7 @@
    "best_rank": 40,
    "usd": 538,
    "paid": 0.721,
-   "ask": 0.66,
+   "ask": 0.68,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -1466,6 +1557,18 @@
     "best_rank": 143,
     "usd": 2473
    }
+  },
+  "401910076:nba_ats_hot_home": {
+   "with": {
+    "n": 3,
+    "best_rank": 49,
+    "usd": 1401
+   },
+   "against": {
+    "n": 4,
+    "best_rank": 49,
+    "usd": 3162
+   }
   }
  },
  "by_event": {
@@ -1490,6 +1593,25 @@
     "usd": 169
    }
   },
+  "401910076|ml": {
+   "away": {
+    "n": 3,
+    "best_rank": 40,
+    "usd": 15133
+   }
+  },
+  "401910076|spread": {
+   "away": {
+    "n": 4,
+    "best_rank": 49,
+    "usd": 3162
+   },
+   "home": {
+    "n": 3,
+    "best_rank": 49,
+    "usd": 1401
+   }
+  },
   "401910077|ml": {
    "away": {
     "n": 3,
@@ -1502,6 +1624,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 399
+   }
+  },
+  "401910077|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 110,
+    "usd": 3699
    }
   },
   "401910078|ml": {
