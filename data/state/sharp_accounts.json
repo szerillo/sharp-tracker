@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T23:15:18Z",
+ "built": "2026-12-02T23:23:52Z",
  "rows": [
   {
    "cond": "0xa22e3096d06d37da21eaca1f991cdc2e9e2f9d3fda9c17d819baf09e226d299d",
@@ -373,7 +373,7 @@
    "best_rank": 104,
    "usd": 399,
    "paid": 0.45,
-   "ask": 0.43,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-phi-2026-12-02",
    "other": null,
@@ -416,7 +416,7 @@
    "best_rank": 104,
    "usd": 337,
    "paid": 0.47,
-   "ask": 0.47,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-phi-2026-12-02",
    "other": null,
@@ -460,7 +460,7 @@
    "best_rank": 40,
    "usd": 15133,
    "paid": 0.356,
-   "ask": 0.42,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
    "other": null,
@@ -488,6 +488,58 @@
      "DK": 0.4237,
      "Caesars": 0.4255,
      "FD": 0.4274
+    }
+   }
+  },
+  {
+   "cond": "0xa0d38931cdc9513574cedc28d14fcafe82309c99c2b436904216a32a4a2ed745",
+   "slug": "nba-mem-det-2026-12-02",
+   "title": "Grizzlies vs. Pistons",
+   "mtype": "spread",
+   "start": "2026-12-03T00:00:00Z",
+   "bet": "Pistons -3.5",
+   "side": "Pistons",
+   "flagged": "2026-12-02T23:21:35Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 119,
+   "usd": 686,
+   "paid": 0.503,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mem-det-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910076",
+   "sport": "nba",
+   "league": null,
+   "away": "MEM",
+   "home": "DET",
+   "away_name": "Memphis Grizzlies",
+   "home_name": "Detroit Pistons",
+   "game_start": "2026-12-03T00:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.5061,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-02T22:57:43Z",
+    "fair": 0.5061,
+    "q": {
+     "Novig": 0.51,
+     "DK": 0.5305,
+     "Caesars": 0.5349,
+     "Kalshi": 0.54
     }
    }
   },
@@ -1287,7 +1339,7 @@
    "best_rank": 43,
    "usd": 267,
    "paid": 0.76,
-   "ask": 0.79,
+   "ask": 0.8,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-mia-2026-12-03",
    "other": null,
@@ -1940,8 +1992,8 @@
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
    "kalshi_against": {
-    "move": 6.0,
-    "now": 38.0,
+    "move": 5.0,
+    "now": 37.0,
     "state": "reversed"
    },
    "logged": true,
@@ -2084,9 +2136,9 @@
   },
   "401910076:nba_ats_hot_home": {
    "with": {
-    "n": 3,
+    "n": 4,
     "best_rank": 49,
-    "usd": 1401
+    "usd": 1854
    },
    "against": {
     "n": 4,
@@ -2147,9 +2199,9 @@
     "usd": 3162
    },
    "home": {
-    "n": 3,
+    "n": 4,
     "best_rank": 49,
-    "usd": 1401
+    "usd": 1854
    }
   },
   "401910077|ml": {
