@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T02:49:34Z",
+ "built": "2026-12-02T03:06:36Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -36,10 +36,10 @@
    }
   },
   "nhl_p1_spread_curve": {
-   "n": 14,
-   "won": 9,
+   "n": 15,
+   "won": 10,
    "lost": 5,
-   "units": 0.06,
+   "units": 0.27,
    "clv": {
     "n": 5,
     "avg": -3.57,
@@ -58,12 +58,12 @@
    "lost": 27,
    "units": -4.71,
    "clv": {
-    "n": 33,
-    "avg": -2.18,
+    "n": 34,
+    "avg": -2.16,
     "beat": 0
    },
    "line_value": {
-    "n": 35,
+    "n": 36,
     "avg": -0.03,
     "better": 0,
     "worse": 2
@@ -88,41 +88,6 @@
   }
  },
  "rows": [
-  {
-   "key": "nhl_p1_spread_curve|73f5b6d09294aee7eca8a4fa6e6d4edf||away",
-   "rule": "nhl_p1_spread_curve",
-   "tier": "C",
-   "stake": 0.25,
-   "sport": "nhl",
-   "odds_id": "73f5b6d09294aee7eca8a4fa6e6d4edf",
-   "espn": "401892834",
-   "game": "Vancouver Canucks @ Washington Capitals",
-   "start": "2026-12-02T00:10:00Z",
-   "market": "spreads_p1",
-   "team": null,
-   "team_name": "Vancouver Canucks",
-   "side": "away",
-   "line": 0.5,
-   "curve": 0.603,
-   "pin_fair": 0.523,
-   "gap": 8.0,
-   "full_total": 7.0,
-   "full_spread": -2.5,
-   "pin_price": 1.84,
-   "book": "FD",
-   "price": 1.85,
-   "pin_fair_power": 0.5247,
-   "book_fair": 0.5106,
-   "fair_gap": 1.3,
-   "ev_curve": 11.6,
-   "flagged": "2026-12-01T21:11:56Z",
-   "close_ts": "2026-12-02T00:06:11Z",
-   "close_line": 0.5,
-   "line_value": 0.0,
-   "close_fair": 0.5207,
-   "clv": -1.98,
-   "beat_fair": -0.23
-  },
   {
    "key": "nhl_p3_under_curve|24951cb0c4ce9bbd312763a6c8752afe||under",
    "rule": "nhl_p3_under_curve",
@@ -177,7 +142,13 @@
    "pin_price": 2.22,
    "book": null,
    "price": null,
-   "flagged": "2026-12-02T00:22:14Z"
+   "flagged": "2026-12-02T00:22:14Z",
+   "close_ts": "2026-12-02T03:06:36Z",
+   "close_line": 2.0,
+   "line_value": 0.0,
+   "close_fair": 0.4348,
+   "clv": -1.57,
+   "beat_fair": 0.08
   }
  ]
 }
