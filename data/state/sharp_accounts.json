@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T11:53:28Z",
+ "built": "2026-12-02T12:04:21Z",
  "rows": [
   {
    "cond": "0xf4132b0b5ee6124b305a5d1d6851527642cd3a017f34c6eeeee3926de5bf4b03",
@@ -273,7 +273,7 @@
    "best_rank": 43,
    "usd": 925,
    "paid": 0.828,
-   "ask": 0.83,
+   "ask": 0.84,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-bos-2026-12-02",
    "other": null,
@@ -370,7 +370,7 @@
    "best_rank": 104,
    "usd": 221,
    "paid": 0.57,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -731,7 +731,7 @@
    "best_rank": 69,
    "usd": 161,
    "paid": 0.41,
-   "ask": 0.42,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-col-det-2026-12-03",
    "other": null,
@@ -744,6 +744,44 @@
    "home": "DET",
    "away_name": "Colorado Avalanche",
    "home_name": "Detroit Red Wings",
+   "game_start": "2026-12-04T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x1f33bb28b52ccb9d7b11699ac0e8891ac4ad5e0bd82111a12c12b2ad7d755f7c",
+   "slug": "nhl-nj-ott-2026-12-03",
+   "title": "Devils vs. Senators",
+   "mtype": "ml",
+   "start": "2026-12-04T00:00:00Z",
+   "bet": "Senators ML",
+   "side": "Senators",
+   "flagged": "2026-12-02T11:56:58Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 69,
+   "usd": 111,
+   "paid": 0.525,
+   "ask": 0.5,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-nj-ott-2026-12-03",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892844",
+   "sport": "nhl",
+   "league": null,
+   "away": "NJ",
+   "home": "OTT",
+   "away_name": "New Jersey Devils",
+   "home_name": "Ottawa Senators",
    "game_start": "2026-12-04T00:00Z",
    "side_std": "home",
    "cancel": null,
@@ -1281,6 +1319,13 @@
     "n": 1,
     "best_rank": 79,
     "usd": 1535
+   }
+  },
+  "401892844|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 69,
+    "usd": 111
    }
   },
   "401892845|ml": {
