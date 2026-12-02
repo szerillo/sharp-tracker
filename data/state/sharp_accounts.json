@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T12:14:00Z",
+ "built": "2026-12-02T12:23:57Z",
  "rows": [
   {
    "cond": "0xf4132b0b5ee6124b305a5d1d6851527642cd3a017f34c6eeeee3926de5bf4b03",
@@ -273,7 +273,7 @@
    "best_rank": 43,
    "usd": 925,
    "paid": 0.828,
-   "ask": 0.84,
+   "ask": 0.83,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-bos-2026-12-02",
    "other": null,
@@ -525,7 +525,7 @@
    "best_rank": 132,
    "usd": 542,
    "paid": 0.43,
-   "ask": 0.46,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/mls-stl-laf-2026-12-02-more-markets",
    "other": null,
@@ -669,6 +669,51 @@
    "books": null
   },
   {
+   "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
+   "slug": "nba-min-lac-2026-12-02",
+   "title": "Timberwolves vs. Clippers",
+   "mtype": "ml",
+   "start": "2026-12-03T03:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-02T12:19:59Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 31,
+   "usd": 102,
+   "paid": 0.66,
+   "ask": 0.66,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910084",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "LAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-03T03:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-02T03:06:30Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.68,
+     "Kalshi": 0.71
+    }
+   }
+  },
+  {
    "cond": "0x78465bb035e53ec36da23d4db630deb7d2b5e2a5896473f52da0e620e458dd7e",
    "slug": "epl-tot-ful-2026-12-03",
    "title": "Tottenham Hotspur FC vs. Fulham FC",
@@ -762,14 +807,14 @@
    "bet": "Senators ML",
    "side": "Senators",
    "flagged": "2026-12-02T11:56:58Z",
-   "why": "a top-200 account also in this sport's top 50",
+   "why": "2 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 1,
+   "n_accounts": 2,
    "best_rank": 69,
-   "usd": 111,
-   "paid": 0.525,
-   "ask": 0.51,
+   "usd": 279,
+   "paid": 0.522,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-nj-ott-2026-12-03",
    "other": null,
@@ -1281,6 +1326,13 @@
     "usd": 137
    }
   },
+  "401910084|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 31,
+    "usd": 102
+   }
+  },
   "401910086|ml": {
    "home": {
     "n": 1,
@@ -1323,9 +1375,9 @@
   },
   "401892844|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 69,
-    "usd": 111
+    "usd": 279
    }
   },
   "401892845|ml": {
