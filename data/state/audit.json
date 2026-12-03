@@ -1,12 +1,12 @@
 {
- "built": "2026-12-03T13:08:55Z",
+ "built": "2026-12-03T13:26:41Z",
  "ok": true,
  "checks": [
   {
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "16 open, 0 missing"
+   "detail": "18 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -24,7 +24,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1245 in the records, 0 missing from the tracker"
+   "detail": "1247 in the records, 0 missing from the tracker"
   },
   {
    "name": "paper ledgers kept every row",

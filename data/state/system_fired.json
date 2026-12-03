@@ -12216,5 +12216,31 @@
 "edge_pts": -0.12,
 "why": "Novig home side mid 0.323 inside T-1.4h; audit band 20-35c",
 "restored": true
+},
+"401910087:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "4101d5325f05",
+"ts": "2026-12-03T13:14:24Z",
+"market": "spread",
+"side": "home",
+"line": 3.5,
+"venue": "Novig",
+"price": 101,
+"fair": 0.4872,
+"edge_pts": -1.03,
+"why": "home CHI covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle)"
+},
+"401910087:nba_badteams_under": {
+"tag": "nba_badteams_under",
+"fill_id": "577b5aba2638",
+"ts": "2026-12-03T13:14:24Z",
+"market": "total",
+"side": "under",
+"line": 237.5,
+"venue": "Caesars",
+"price": -109,
+"fair": 0.51069,
+"edge_pts": -1.08,
+"why": "home CHI wins 40% (20 games), visitor CLE wins 42%: under"
 }
 }
