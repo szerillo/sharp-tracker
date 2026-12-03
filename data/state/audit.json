@@ -1,42 +1,42 @@
 {
- "built": "2026-12-03T22:18:49Z",
- "ok": true,
+ "built": "2026-12-03T22:19:46Z",
+ "ok": false,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 9 min ago (allowed 20)"
+   "detail": "last built 10 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 27 min ago (allowed 60)"
+   "detail": "last built 4 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 27 min ago (allowed 60)"
+   "detail": "last built 4 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 16 min ago (allowed 60)"
+   "detail": "last built 1 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 17 min ago (allowed 300)"
+   "detail": "last built 87 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.7 h ago"
+   "detail": "newest sharp fill 0.4 h ago"
   },
   {
    "name": "open system bets all on the board",
@@ -70,9 +70,9 @@
   },
   {
    "name": "outside data feeds",
-   "ok": true,
+   "ok": false,
    "level": "error",
-   "detail": "ESPN, Pinnacle and Action Network answered"
+   "detail": "Pinnacle data stale since 2026-12-03 21:47 UTC (4 of 4 requests failed in the prices-nfl job: blocked 4); fair prices and the sharp/stale signals stop"
   }
  ]
 }
