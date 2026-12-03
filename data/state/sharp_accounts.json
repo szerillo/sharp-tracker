@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T02:55:15Z",
+ "built": "2026-12-03T03:03:41Z",
  "rows": [
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -607,7 +607,7 @@
    "game_start": "2026-12-03T02:30Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.4624,
    "inside_fair": null,
@@ -701,9 +701,12 @@
    "game_start": "2026-12-03T03:30Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "fair_board": 0.492,
@@ -1521,8 +1524,8 @@
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
    "kalshi_against": {
-    "move": 7.5,
-    "now": 39.5,
+    "move": 8.5,
+    "now": 40.5,
     "state": "reversed"
    },
    "logged": true,
@@ -1611,38 +1614,38 @@
     "clv": -0.29
    },
    "outside": {
-    "n": 187,
-    "won": 90,
+    "n": 189,
+    "won": 91,
     "units": -0.65,
-    "clv": -0.15
+    "clv": -0.16
    }
   },
-  "n": 601,
-  "won": 291,
+  "n": 605,
+  "won": 293,
   "units": -12.14,
   "by_grade": {
    "A": {
-    "n": 411,
+    "n": 412,
     "won": 194,
     "units": -12.64,
     "clv": -0.09
    },
    "B": {
-    "n": 124,
-    "won": 71,
+    "n": 126,
+    "won": 72,
     "units": 2.59,
     "clv": -0.71
    },
    "watch": {
-    "n": 66,
-    "won": 26,
+    "n": 67,
+    "won": 27,
     "units": -2.09,
-    "clv": -0.15
+    "clv": -0.23
    }
   },
-  "units_1u": -19.57,
+  "units_1u": -19.37,
   "clv": -0.23,
-  "n_venue": 335,
+  "n_venue": 338,
   "units_venue": -4.23,
   "clv_venue": 1.0,
   "clv_poly_same": -0.48
@@ -1727,13 +1730,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 332
-   }
-  },
-  "401921066|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 588
    }
   },
   "401913532|ml": {
