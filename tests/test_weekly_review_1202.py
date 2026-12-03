@@ -49,5 +49,11 @@ class WeeklyReview1202(unittest.TestCase):
         self.assertEqual(self.status(src='sharp', cat='sharp A', sport='nfl', rule="a top-200 account also in this sport's top 50", size=0.0), 'paper')
 
 
+    def test_F_cfb_road_dog_low_total_unchanged(self):
+        self.assertIn('cfb_road_dog_low_total', S.RULES)
+        self.assertEqual(S.EVIDENCE['cfb_road_dog_low_total'].get('tier'), 'B')
+        self.assertEqual(self.status(src='system', cat='system B', rule='cfb_road_dog_low_total', sport='cfb', size=0.25), 'bet')
+
+
 if __name__ == '__main__':
     unittest.main()
