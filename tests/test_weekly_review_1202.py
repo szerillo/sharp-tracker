@@ -38,5 +38,11 @@ class WeeklyReview1202(unittest.TestCase):
         self.assertEqual(self.status(src='watch', cat='watch', rule='big money', sport='nba', size=0.0), 'paper')
 
 
+    def test_D_sharp_a_nhl_paper(self):
+        self.assertEqual(B.size_units('sharp A', sport='nhl', flagged=LATER, start=LATER), 0.0)
+        self.assertEqual(self.status(src='sharp', cat='sharp A', sport='nhl', rule="a top-200 account also in this sport's top 50", size=0.0), 'paper')
+        self.assertNotIn("g.sport === 'nhl'", HTML.split('const SOCCER_SHARP_LIVE_FROM')[1].split('unitText(')[0] if 'const SOCCER_SHARP_LIVE_FROM' in HTML else '')
+
+
 if __name__ == '__main__':
     unittest.main()
