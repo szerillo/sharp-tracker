@@ -49,3 +49,13 @@ break-even (binomial or bootstrap at the price-implied win probability, after an
 
 Re-decided under these lines on 11/24 (docs/decisions_2026-11-24.md): the 11/23 retirements of cfb_road_dog_low_total and steam_rev and
 the 11/23 promotion of Kalshi 4+ movers to sized paper are undone, since none meets the profit retire or promote bar.
+
+## Amended 2026-12-02 (Sean, via Kirk): no KILL; full sample plus backtest decides
+
+- **Outcomes:** the weekly review recommends only KEEP, DEMOTE TO PAPER or PROMOTE. Nothing is killed: a rule or signal that would have
+  been retired is demoted to paper instead, because paper costs nothing and keeps the record growing. The 11/24 RETIRE line now reads as
+  the DEMOTE TO PAPER line (same thresholds).
+- **Evidence:** decisions use the full sample (all-time, fee-inclusive, flat 0.25u) plus the backtest and holdout where one exists. The
+  last 7 or 14 days are context only and never the deciding number. If the full sample is too small to tell, the rule stays as it is
+  and the review says so.
+- **Unchanged:** no rule or status change without Sean.
