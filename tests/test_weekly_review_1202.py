@@ -33,5 +33,10 @@ class WeeklyReview1202(unittest.TestCase):
         self.assertEqual(self.status(src='sharp', cat='sharp watch', sport='nba', size=0.0), 'paper')
 
 
+    def test_C_nba_big_money_watch_paper(self):
+        self.assertEqual(B.size_units('watch', rule='big money', sport='nba', flagged=LATER, start=LATER), 0.0)
+        self.assertEqual(self.status(src='watch', cat='watch', rule='big money', sport='nba', size=0.0), 'paper')
+
+
 if __name__ == '__main__':
     unittest.main()
