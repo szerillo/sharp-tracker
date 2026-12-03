@@ -28,5 +28,10 @@ class WeeklyReview1202(unittest.TestCase):
         self.assertIn("'Paper: stale-book lean, no units until it has a forward record'", HTML)
 
 
+    def test_B_nba_sharp_watch_paper(self):
+        self.assertEqual(B.size_units('sharp watch', sport='nba', flagged=LATER, start=LATER), 0.0)
+        self.assertEqual(self.status(src='sharp', cat='sharp watch', sport='nba', size=0.0), 'paper')
+
+
 if __name__ == '__main__':
     unittest.main()
