@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T02:20:16Z",
+ "built": "2026-12-03T02:30:03Z",
  "rows": [
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -591,7 +591,7 @@
    "best_rank": 69,
    "usd": 1213,
    "paid": 0.451,
-   "ask": 0.48,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-wpg-utah-2026-12-02",
    "other": null,
@@ -610,7 +610,7 @@
    "money_with": true,
    "grade": "A",
    "fair_board": 0.4624,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-03T02:00:26Z",
     "fair": 0.4624,
@@ -638,7 +638,7 @@
    "best_rank": 79,
    "usd": 1535,
    "paid": 0.53,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-wpg-utah-2026-12-02",
    "other": null,
@@ -685,7 +685,7 @@
    "best_rank": 104,
    "usd": 2558,
    "paid": 0.509,
-   "ask": 0.43,
+   "ask": 0.42,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
@@ -716,56 +716,6 @@
      "Caesars": 0.5122,
      "Kalshi": 0.52,
      "FD": 0.5283
-    }
-   }
-  },
-  {
-   "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
-   "slug": "nba-min-lac-2026-12-02",
-   "title": "Timberwolves vs. Clippers",
-   "mtype": "ml",
-   "start": "2026-12-03T03:30:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-12-02T12:19:59Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 31,
-   "usd": 102,
-   "paid": 0.66,
-   "ask": 0.63,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910084",
-   "sport": "nba",
-   "league": null,
-   "away": "MIN",
-   "home": "LAC",
-   "away_name": "Minnesota Timberwolves",
-   "home_name": "LA Clippers",
-   "game_start": "2026-12-03T03:30Z",
-   "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.6419,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.6419,
-    "q": {
-     "FD": 0.6479,
-     "Novig": 0.65,
-     "DK": 0.6564,
-     "Caesars": 0.661
     }
    }
   },
@@ -1113,7 +1063,7 @@
    "best_rank": 71,
    "usd": 428,
    "paid": 0.54,
-   "ask": 0.53,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/bun-fre-hof-2026-12-05",
    "other": null,
@@ -1551,6 +1501,63 @@
    "books": null
   },
   {
+   "cond": "0x7a02d4790313baba58be4d1bd097af462bc5e282c336bfbe4a5457a4003a1ef5",
+   "slug": "nba-min-lac-2026-12-02",
+   "title": "Timberwolves vs. Clippers",
+   "mtype": "ml",
+   "start": "2026-12-03T03:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-02T12:19:59Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 31,
+   "usd": 102,
+   "paid": 0.66,
+   "ask": 0.6,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
+   "other": null,
+   "kalshi_against": {
+    "move": 5.5,
+    "now": 37.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910084",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "LAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-03T03:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move",
+    "big money"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.6419,
+   "inside_fair": true,
+   "books": {
+    "at": "2026-12-03T02:00:26Z",
+    "fair": 0.6419,
+    "q": {
+     "FD": 0.6479,
+     "Novig": 0.65,
+     "DK": 0.6564,
+     "Caesars": 0.661
+    }
+   }
+  },
+  {
    "cond": "0xedff29c719c46865595cbcac58ec2a259c4c1fc14b8cb3b18e426806cb21c140",
    "slug": "bun-lei-mai-2026-12-05",
    "title": "RB Leipzig vs. 1. FSV Mainz 05",
@@ -1699,20 +1706,6 @@
     "n": 1,
     "best_rank": 43,
     "usd": 267
-   }
-  },
-  "401892842|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 69,
-    "usd": 1213
-   }
-  },
-  "401892842|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 1535
    }
   },
   "401892844|ml": {
