@@ -14,6 +14,7 @@ Writes data/state/tennis_watch.json. Usage: python3 sharp/tennis_watch.py"""
 import os, sys, json, gzip, glob, math, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import tennis_timing as timing
+from sharp import constants as C
 TD = os.path.join(ROOT, 'data', 'tennis'); OUT = os.path.join(ROOT, 'data', 'state', 'tennis_watch.json'); PAPER = os.path.join(TD, 'fs_paper.jsonl')
 NOW = dt.datetime.fromisoformat(os.environ['TENNIS_NOW'].replace('Z', '+00:00')) if os.environ.get('TENNIS_NOW') else dt.datetime.now(dt.timezone.utc);   # TENNIS_NOW replays a past run (backfill)
 GAP = 0.033; MIN_FAV = 0.55; MIN_EDGE = 0.01; KFEE = 0.07; STALE_MIN = 45
@@ -255,7 +256,7 @@ def main():
         for v in ('Kalshi', 'Novig'):
             r = L.get((ev, '1s_ml', v, fav))
             if not r or not r.get('ask') or 'oneside' in (r.get('flags') or []) or not sane_quote(r): continue
-            cost = r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else 0)
+            cost = r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else C.exch_fee('Novig', r['ask'], r.get('ts')))   # 12/2: Novig fee
             cands.append(dict(venue=v, ask=r['ask'], cost=round(cost, 4), ticker=(r.get('extra') or {}).get('ticker')))
         for v in ('DK', 'FD', 'Caesars'):                # US books via Action Network (11/2): American odds, cost = implied probability
             r = L.get((ev, '1s_ml', v, fav))

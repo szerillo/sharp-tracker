@@ -14,6 +14,7 @@ not on that tape, so a Polymarket flag's path starts from the books.
 Writes data/state/bet_log.json (rows + summaries by category x sport x bet type). Usage: python3 sharp/bet_log.py"""
 import os, sys, re, json, gzip, glob, math, bisect, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
@@ -111,7 +112,7 @@ def units(p, won, size):
 
 def cost(r):
     if r.get('ask') is not None:
-        a = r['ask']; return a + (math.ceil(KFEE * a * (1 - a) * 100) / 100 if r['venue'] == 'Kalshi' else 0)
+        a = r['ask']; return a + (math.ceil(KFEE * a * (1 - a) * 100) / 100 if r['venue'] == 'Kalshi' else C.exch_fee('Novig', a, r.get('ts')) if r['venue'] == 'Novig' else 0)
     if r.get('american') is not None: return implied(r['american'])
     return None
 

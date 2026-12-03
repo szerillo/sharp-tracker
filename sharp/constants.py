@@ -43,6 +43,20 @@ BETTABLE_VENUES = dict(value=["Novig", "Kalshi", "Polymarket", "FD", "Caesars", 
                               "Pinnacle is the sharp reference, not a place he bets.")
 LOW_LIMIT_VENUES = dict(value=["DK"], status="rule", source="Sean 10/31: DraftKings is bettable but at low limits; shown with a 'low limits' tag")
 KALSHI_TAKER_FEE = dict(value=0.07, status="rule", source="Kalshi fee schedule: taker fee = 0.07 x contracts x p x (1-p), rounded up to the cent; applied to the ask when ranking bettable prices; Novig charges no pregame fee")
+# 12/2 (Kirk): Novig charges a taker fee from about 11/29-12/1 (fills show about $2 a bet). Same shape as Kalshi's, unrounded:
+# 0.03 x contracts x p x (1-p). Applied to Novig prices quoted from NOVIG_FEE_FROM on, when ranking bettable prices.
+NOVIG_TAKER_FEE = dict(value=0.03, status="rule", source="Novig taker fee (Kirk 12/2, tools/betting/fees.py): 0.03 x contracts x p x (1-p); none before 2026-12-01T05:00Z")
+NOVIG_FEE_FROM = '2026-12-01T05:00:00Z'
+
+
+def exch_fee(venue, p, ts=None):
+    """Taker fee per $1 contract at price p, for ranking bettable prices. ts: quote time (ISO string); None = now."""
+    if p is None or not 0 < p < 1: return 0.0
+    if venue == 'Kalshi':
+        import math
+        return math.ceil(KALSHI_TAKER_FEE['value'] * p * (1 - p) * 100) / 100
+    if venue == 'Novig' and (ts is None or str(ts).replace(' ', 'T') >= NOVIG_FEE_FROM): return NOVIG_TAKER_FEE['value'] * p * (1 - p)
+    return 0.0
 
 # ---------------------------------------------------------------- devig ----------
 # Method per sport/market class. Until the calibration harness has MIN_EVENTS_DEVIG_FIT settled events the method is a

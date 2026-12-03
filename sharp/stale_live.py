@@ -6,6 +6,7 @@ Appends to data/state/stale_paper.jsonl, grades on the schedule's finals, writes
 Usage: python3 sharp/stale_live.py"""
 import os, sys, json, gzip, glob, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp import constants as C
 from sharp.devig import devig_pair
 from sharp.gzlines import lines
 VEN = ('Novig', 'Kalshi', 'Polymarket', 'FD', 'Caesars', 'DK')
@@ -38,6 +39,7 @@ def cost(r):
     a = r.get('ask')
     if a is None or not 0.02 < a < 0.98: return None
     if r['venue'] == 'Kalshi': a += math.ceil(0.07 * a * (1 - a) * 100) / 100
+    elif r['venue'] == 'Novig': a += C.exch_fee('Novig', a, r.get('ts'))   # 12/2: Novig taker fee from 12/1
     return a
 
 

@@ -172,7 +172,8 @@ def best_price(eq, market, line, side, ts_iso, participant=None, exclude=()):
         if not r or r[5] is None: continue
         cost = r[5]
         if v == 'Kalshi' and r[7] is not None:
-            import math
-            cost = r[7] + math.ceil(C.KALSHI_TAKER_FEE['value'] * r[7] * (1 - r[7]) * 100) / 100
+            cost = r[7] + C.exch_fee('Kalshi', r[7])
+        elif v == 'Novig':                                          # 12/2: Novig taker fee from 12/1
+            cost = cost + C.exch_fee('Novig', cost, r[0])
         rows.append(dict(venue=v, implied=r[5], cost=cost, american=r[10], cost_american=N.prob_to_american(cost), ts=r[0], limit=r[11], bid=r[6], ask=r[7], flags=r[9], low_limit=v in C.LOW_LIMIT_VENUES['value']))
     return sorted(rows, key=lambda x: x['cost'])

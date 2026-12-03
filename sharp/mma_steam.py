@@ -13,6 +13,7 @@ Paper log data/mma/steam_paper.jsonl, graded from ESPN (data/mma/schedule.json w
 data/mma/steam_graded.json. View: data/state/mma_steam.json (rows, record)."""
 import os, sys, json, glob, gzip, math, re, unicodedata, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp import constants as C   # 12/2: Novig taker fee
 MD = os.path.join(ROOT, 'data', 'mma'); LIVE = os.path.join(MD, 'oddsapi_live.jsonl'); OPEN = os.path.join(MD, 'oddsapi_open.json')
 PAPER = os.path.join(MD, 'steam_paper.jsonl'); GRADED = os.path.join(MD, 'steam_graded.json'); OUT = os.path.join(ROOT, 'data', 'state', 'mma_steam.json')
 KEY = os.environ.get('ODDS_API_KEY'); API = 'https://api.the-odds-api.com/v4'; SPORT = 'mma_mixed_martial_arts'
@@ -182,7 +183,7 @@ def main():
             for v in ('Kalshi', 'Novig'):
                 r = L.get((ev, v, side))
                 if r and r.get('ask') and 'oneside' not in (r.get('flags') or []):
-                    cost = round(r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else 0), 4)
+                    cost = round(r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else C.exch_fee('Novig', r['ask'], r.get('ts'))), 4)   # 12/2: Novig fee
                     if c['best'] is None or cost < c['best']['cost']: c['best'] = dict(venue=v, cost=cost)
             c['espn'] = ev; c['espn_side'] = side
         c['flag'] = bool(c['move'] >= MOVE and c['best'] and c['cur_p'] <= .92)
