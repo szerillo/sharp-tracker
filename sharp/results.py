@@ -6,6 +6,7 @@ import json, os, sys, sqlite3, time, urllib.request, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from sharp import norm as N
 from sharp import results_espn as RE
+from sharp import results_backup as RB   # 12/3: backup finals when ESPN has none
 
 ROOT = os.path.abspath(os.path.join(HERE, '..')); SD = os.path.join(ROOT, 'data', 'state')
 DB = os.path.join(SD, 'sharp.sqlite'); RES = os.path.join(SD, 'results.jsonl')
@@ -65,12 +66,19 @@ def main():
     conn = sqlite3.connect(DB); have = load_existing(); new = 0
     now = dt.datetime.now(dt.timezone.utc)
     for pk, start, sport in conn.execute("SELECT event_id, start_utc, sport FROM events").fetchall():
-        if pk in have and have[pk]['status'] in ('final', 'postponed'): continue
+        if pk in have and have[pk]['status'] in ('final', 'postponed') and not have[pk].get('source'): continue   # a backup final (12/3) is retried on ESPN
         if N.parse_ts(start) > now - dt.timedelta(hours=2) or OFFLINE: continue   # OFFLINE: still reload results.jsonl into the table below
         r = pull(pk) if sport == 'mlb' else RE.pull(sport, pk)
+        if r and pk in have and have[pk].get('source') and r.get('status') != 'final': continue   # keep the backup final until ESPN has its own
         if r:
             have[pk] = r; new += 1
             with open(RES, 'a') as f: f.write(json.dumps(r) + '\n')
+    if not OFFLINE:                    # 12/3: ESPN blocked or late -> final scores from the NHL API / the Odds API (sharp/results_backup.py)
+        try:
+            for r in RB.fill(have, [(pk, start, sport) for pk, start, sport in conn.execute("SELECT event_id, start_utc, sport FROM events").fetchall() if sport != 'mlb']):
+                have[r['event_id']] = r; new += 1
+                with open(RES, 'a') as f: f.write(json.dumps(r) + '\n')
+        except Exception as e: print(f"[results] backup finals failed: {e}")
     conn.execute("DELETE FROM results")
     conn.executemany("INSERT INTO results VALUES (?,?,?,?,?,?,?,?,?)",
                      [(r['event_id'], r['status'], r.get('actual_start'), r.get('home_score'), r.get('away_score'), r.get('f5_home'), r.get('f5_away'),

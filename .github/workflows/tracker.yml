@@ -39,7 +39,9 @@ jobs:
       - name: price database from the last 4 days of ticks (the full 10-day build took 27 min)
         env: {BUILD_DAYS: '4'}
         run: python3 sharp/build_db.py
-      - run: python3 sharp/results.py
+      - name: final scores (ESPN; NHL API / Odds API backup when ESPN has none after 6 hours, 12/3)
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: python3 sharp/results.py
       - run: python3 sharp/grade.py
       - name: season logs (ESPN scores + DK close) for the systems engine
         run: python3 -m sharp.season nfl nhl nba cfb cbb || true
