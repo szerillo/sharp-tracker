@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T03:11:27Z",
+ "built": "2026-12-03T03:19:26Z",
  "rows": [
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -609,16 +609,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4624,
+   "fair_board": 0.4741,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.4624,
+    "at": "2026-12-03T02:26:22Z",
+    "fair": 0.4741,
     "q": {
-     "Novig": 0.465,
-     "Caesars": 0.4762,
-     "Kalshi": 0.48,
-     "FD": 0.4854
+     "Novig": 0.475,
+     "FD": 0.495,
+     "Kalshi": 0.5,
+     "DK": 0.5
     }
    }
   },
@@ -659,13 +659,13 @@
    "inside_fair": false,
    "fair_board": 0.5234,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.531,
+    "at": "2026-12-03T02:26:22Z",
+    "fair": 0.5484,
     "q": {
-     "Novig": 0.53,
-     "FD": 0.5495,
-     "DK": 0.5652,
-     "Kalshi": 0.57
+     "Caesars": 0.5495,
+     "Novig": 0.555,
+     "FD": 0.5614,
+     "DK": 0.5745
     }
    }
   },
@@ -709,16 +709,59 @@
    ],
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.492,
-   "inside_fair": true,
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x35f0b88c6d9b5a3e46c1715391b43aab4373e06977f0c7224bcd9ef3d83c5eb0",
+   "slug": "nba-min-lac-2026-12-02",
+   "title": "Timberwolves vs. Clippers",
+   "mtype": "spread",
+   "start": "2026-12-03T03:30:00Z",
+   "bet": "Timberwolves -5.5",
+   "side": "Timberwolves",
+   "flagged": "2026-12-03T03:14:06Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 61,
+   "usd": 689,
+   "paid": 0.469,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910084",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "LAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-03T03:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move",
+    "big money"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.492,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": null,
     "q": {
-     "Novig": 0.49,
-     "Caesars": 0.5122,
-     "Kalshi": 0.52,
-     "FD": 0.5283
+     "Novig": 0.445,
+     "Kalshi": 0.46,
+     "FD": 0.5098
     }
    }
   },
@@ -756,11 +799,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5459,
+   "fair_board": 0.5437,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.5459,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.5437,
     "q": {
      "Novig": 0.55,
      "DK": 0.5652,
@@ -803,13 +846,13 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.409,
+   "fair_board": 0.412,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.409,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.412,
     "q": {
-     "Novig": 0.41,
+     "Novig": 0.415,
      "Kalshi": 0.43,
      "DK": 0.4348,
      "Caesars": 0.4348
@@ -850,16 +893,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5496,
-   "inside_fair": false,
+   "fair_board": 0.5516,
+   "inside_fair": true,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.5496,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.5516,
     "q": {
-     "Novig": 0.55,
-     "Kalshi": 0.57,
+     "Novig": 0.555,
      "Caesars": 0.5726,
-     "FD": 0.5726
+     "FD": 0.5726,
+     "DK": 0.5745
     }
    }
   },
@@ -897,11 +940,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.805,
+   "fair_board": 0.8125,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.805,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.8125,
     "q": {
      "Novig": 0.805,
      "DK": 0.827,
@@ -944,15 +987,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5859,
-   "inside_fair": false,
+   "fair_board": 0.5919,
+   "inside_fair": true,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.5859,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.5919,
     "q": {
-     "Novig": 0.59,
      "Caesars": 0.5968,
      "DK": 0.5968,
+     "Novig": 0.6,
      "FD": 0.6063
     }
    }
@@ -994,7 +1037,7 @@
    "fair_board": 0.5335,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
+    "at": "2026-12-03T03:06:31Z",
     "fair": 0.5335,
     "q": {
      "Novig": 0.535,
@@ -1041,8 +1084,8 @@
    "inside_fair": false,
    "fair_board": 0.4463,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.4728,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.4677,
     "q": {
      "Novig": 0.48,
      "DK": 0.4878,
@@ -1084,15 +1127,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5253,
+   "fair_board": 0.522,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.5253,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.522,
     "q": {
      "Novig": 0.54,
      "DK": 0.5455,
-     "Kalshi": 0.55,
+     "Kalshi": 0.56,
      "FD": 0.5652
     }
    }
@@ -1185,13 +1228,13 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.7509,
+   "fair_board": 0.752,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.7509,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.752,
     "q": {
-     "Novig": 0.75,
+     "Novig": 0.755,
      "Caesars": 0.7647,
      "Kalshi": 0.77,
      "DK": 0.7706
@@ -1238,11 +1281,11 @@
    "inside_fair": false,
    "fair_board": 0.7471,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.7234,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.7229,
     "q": {
      "Novig": 0.725,
-     "DK": 0.7368,
+     "DK": 0.7354,
      "Caesars": 0.7436,
      "FD": 0.7436
     }
@@ -1519,13 +1562,13 @@
    "best_rank": 31,
    "usd": 102,
    "paid": 0.66,
-   "ask": 0.6,
+   "ask": 0.62,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-lac-2026-12-02",
    "other": null,
    "kalshi_against": {
-    "move": 8.5,
-    "now": 40.5,
+    "move": 7.5,
+    "now": 39.5,
     "state": "reversed"
    },
    "logged": true,
@@ -1547,16 +1590,16 @@
    ],
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.6419,
-   "inside_fair": true,
+   "fair_board": 0.6069,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-03T02:00:26Z",
-    "fair": 0.6419,
+    "at": "2026-12-03T03:06:31Z",
+    "fair": 0.6069,
     "q": {
-     "FD": 0.6479,
-     "Novig": 0.65,
-     "DK": 0.6564,
-     "Caesars": 0.661
+     "Novig": 0.61,
+     "DK": 0.6255,
+     "FD": 0.6269,
+     "Caesars": 0.6296
     }
    }
   },
@@ -1600,8 +1643,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6219,
-   "inside_fair": true,
+   "fair_board": 0.6196,
+   "inside_fair": false,
    "books": null
   }
  ],
@@ -1694,9 +1737,9 @@
   },
   "401910084|spread": {
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 61,
-    "usd": 638
+    "usd": 795
    },
    "home": {
     "n": 1,
