@@ -1,5 +1,5 @@
 {
- "built": "2026-12-02T23:40:41Z",
+ "built": "2026-12-02T23:56:56Z",
  "rows": [
   {
    "cond": "0x973a4b30dccd962ea2449f94b5678fc5885b2b2f719f5f2d395a0a5ecbd61b19",
@@ -132,7 +132,7 @@
    "best_rank": 31,
    "usd": 3028,
    "paid": 0.663,
-   "ask": 0.71,
+   "ask": 0.72,
    "status": "live",
    "link": "https://polymarket.us/event/nba-den-phi-2026-12-02",
    "other": null,
@@ -154,7 +154,7 @@
    "money_with": true,
    "grade": "A",
    "fair_board": 0.7167,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": {
     "at": "2026-12-02T22:57:43Z",
     "fair": 0.7167,
@@ -719,14 +719,14 @@
    "bet": "Spurs -13.5",
    "side": "Spurs",
    "flagged": "2026-12-02T18:08:13Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 61,
-   "usd": 3767,
-   "paid": 0.543,
-   "ask": 0.58,
+   "usd": 3882,
+   "paid": 0.545,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-sas-2026-12-02",
    "other": null,
@@ -759,6 +759,48 @@
    }
   },
   {
+   "cond": "0x0a000d737c4952c551d60b02d2f55b59f7c50acbbee788452b2db4e2e1dae5f5",
+   "slug": "nba-tor-sas-2026-12-02",
+   "title": "Raptors vs. Spurs",
+   "mtype": "spread",
+   "start": "2026-12-03T01:00:00Z",
+   "bet": "Spurs -15.5",
+   "side": "Spurs",
+   "flagged": "2026-12-02T23:51:11Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 112,
+   "usd": 3077,
+   "paid": 0.457,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-tor-sas-2026-12-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401910088",
+   "sport": "nba",
+   "league": null,
+   "away": "TOR",
+   "home": "SA",
+   "away_name": "Toronto Raptors",
+   "home_name": "San Antonio Spurs",
+   "game_start": "2026-12-03T01:00Z",
+   "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0xed698af1cb5f562e526e6d1978aa33a6bdc04b0bf58a6a3160445a6992cb83f0",
    "slug": "nba-tor-sas-2026-12-02",
    "title": "Raptors vs. Spurs",
@@ -774,7 +816,7 @@
    "best_rank": 42,
    "usd": 390,
    "paid": 0.87,
-   "ask": 0.88,
+   "ask": 0.89,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-sas-2026-12-02",
    "other": null,
@@ -814,14 +856,14 @@
    "bet": "Spurs -14.5",
    "side": "Spurs",
    "flagged": "2026-12-02T18:09:23Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 110,
-   "usd": 1037,
-   "paid": 0.511,
-   "ask": 0.54,
+   "usd": 7726,
+   "paid": 0.543,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-sas-2026-12-02",
    "other": null,
@@ -1660,6 +1702,50 @@
    }
   },
   {
+   "cond": "0x7544c9c8d1419e8fbebd7cf7a4f512df36f187df93b118aa9585d425c679575b",
+   "slug": "nba-nyk-mil-2026-12-02",
+   "title": "Knicks vs. Bucks",
+   "mtype": "ml",
+   "start": "2026-12-03T01:00:00Z",
+   "bet": "Bucks ML",
+   "side": "Bucks",
+   "flagged": "2026-12-02T23:48:56Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 2247,
+   "paid": 0.322,
+   "ask": 0.34,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-nyk-mil-2026-12-02",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 116,
+    "usd": 612,
+    "first": "2026-12-02T23:50:02Z"
+   },
+   "exit_bid": 0.33,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401910080",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "MIL",
+   "away_name": "New York Knicks",
+   "home_name": "Milwaukee Bucks",
+   "game_start": "2026-12-03T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.2694,
+   "inside_fair": false,
+   "books": null
+  },
+  {
    "cond": "0x00a79cfe94da3e171f78b107523944172031b423c73050a1c3e684eb83aa6456",
    "slug": "mls-stl-laf-2026-12-02-more-markets",
    "title": "St. Louis City SC vs. Los Angeles FC - More Markets",
@@ -1874,6 +1960,18 @@
     "usd": 3028
    },
    "against": null
+  },
+  "401910080:xch_homedog_fade:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 116,
+    "usd": 612
+   },
+   "against": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 2247
+   }
   }
  },
  "by_event": {
@@ -1990,6 +2088,23 @@
     "n": 1,
     "best_rank": 115,
     "usd": 900
+   },
+   "home": {
+    "n": 2,
+    "best_rank": 110,
+    "usd": 1050
+   }
+  },
+  "401910080|ml": {
+   "home": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 2247
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 116,
+    "usd": 612
    }
   },
   "401910085|ml": {
@@ -2024,7 +2139,7 @@
    "home": {
     "n": 4,
     "best_rank": 61,
-    "usd": 4804
+    "usd": 4050
    }
   },
   "401910088|ml": {
