@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T00:29:51Z",
+ "built": "2026-12-03T00:38:57Z",
  "rows": [
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -235,7 +235,7 @@
    "best_rank": 43,
    "usd": 925,
    "paid": 0.828,
-   "ask": 0.83,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-bos-2026-12-02",
    "other": null,
@@ -257,7 +257,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.8396,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-03T00:01:52Z",
     "fair": 0.8396,
@@ -457,7 +457,7 @@
    "best_rank": 104,
    "usd": 108,
    "paid": 0.43,
-   "ask": 0.45,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
    "other": null,
@@ -1107,7 +1107,7 @@
    "best_rank": 49,
    "usd": 188,
    "paid": 0.52,
-   "ask": 0.55,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-kc-la-2026-12-04",
    "other": null,
@@ -1754,14 +1754,6 @@
   "clv_poly_same": -0.48
  },
  "sys_tags": {
-  "401910078:nba_roadtrip_over": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 2473
-   }
-  },
   "401910088:nba_bigfav_over": {
    "with": {
     "n": 1,
@@ -1803,32 +1795,6 @@
     "n": 1,
     "best_rank": 12,
     "usd": 169
-   }
-  },
-  "401910078|ml": {
-   "home": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 925
-   }
-  },
-  "401910078|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 2473
-   }
-  },
-  "401910078|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 7657
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 3246
    }
   },
   "401910079|ml": {
@@ -1959,18 +1925,6 @@
     "n": 1,
     "best_rank": 43,
     "usd": 267
-   }
-  },
-  "401892840|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 105
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 1504
    }
   },
   "401892841|ml": {
