@@ -17,6 +17,9 @@ concurrency:
 jobs:
   grade:
     runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
     timeout-minutes: 45   # build_db alone takes about 12 min now; the 20-min limit killed every run from 11/3 midday
     steps:
       - uses: actions/checkout@v4
@@ -72,6 +75,8 @@ jobs:
         run: python3 sharp/rolloff.py || true
       - name: read the latest signal files from main (owned by the signals and prices jobs)
         run: git fetch -q origin main && git checkout -q origin/main -- data/state/flow_live.json data/state/tennis_watch.json data/state/bet_log.json data/state/sharp_accounts.json data/state/sharp_paper.jsonl data/tennis/fs_paper.jsonl || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_tracker.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job tracker || true
       - name: board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: python3 sharp/audit.py || true
@@ -90,3 +95,6 @@ jobs:
             sleep $((RANDOM % 15 + 5))
           done
           exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job tracker

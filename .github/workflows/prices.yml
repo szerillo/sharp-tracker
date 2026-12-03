@@ -12,6 +12,9 @@ concurrency:
 jobs:
   snap:
     runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -46,19 +49,27 @@ jobs:
         run: |
           pip install -q cryptography || true
           python3 loggers/tennis_lines.py || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_prices-snap.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job prices-snap || true
       - name: commit
         if: always()
         run: |
           git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git add data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          git add data/state/fetch_health_prices-snap.json data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           for i in 1 2 3 4 5; do
             if git pull --rebase --autostash -X theirs --no-tags origin main && git push; then exit 0; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
             git rebase --abort 2>/dev/null || true
             sleep $((RANDOM % 15 + 5))
           done
           exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job prices-snap
   lines:
     runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
     timeout-minutes: 14
     strategy:
       fail-fast: false
@@ -76,11 +87,13 @@ jobs:
           NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
           NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
         run: pip install -q cryptography && python3 loggers/lines.py --sport ${{ matrix.sport }} || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_prices-${{ matrix.sport }}.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job prices-${{ matrix.sport }} || true
       - name: commit
         if: always()
         run: |
           git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git add data/${{ matrix.sport }} && git commit -m "lines ${{ matrix.sport }} $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          git add data/state/fetch_health_prices-${{ matrix.sport }}.json data/${{ matrix.sport }} && git commit -m "lines ${{ matrix.sport }} $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           # 11/10: pull main only. A plain pull also fetched the backup branch pushed 11/9 with its whole history (11.5 minutes a run),
           # which pushed every sport job past its time limit and made board prices 10 to 20 minutes late. Same change in every workflow.
           for i in 1 2 3 4 5 6; do
@@ -89,3 +102,6 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job prices-${{ matrix.sport }}
