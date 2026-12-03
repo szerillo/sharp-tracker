@@ -12045,7 +12045,11 @@
 "price": 203,
 "fair": null,
 "edge_pts": null,
-"why": "opponent NJ wins 71% (20-8); favorite OTT -1.5 against a strong team"
+"why": "opponent NJ wins 71% (20-8); favorite OTT -1.5 against a strong team",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_pl_fav_strong_opp vs xch_homedog_fade)",
+"void_at": "2026-12-03T22:45:23Z",
+"untracked": "nhl_pl_fav_strong_opp vs xch_homedog_fade"
 },
 "401910088:nba_roadtrip_over": {
 "tag": "nba_roadtrip_over",
@@ -12252,5 +12256,22 @@
 "fair": 0.49533,
 "edge_pts": -0.22,
 "why": "home POR covers 62% of spreads this season (21 games), 2 days rest: home spread (mined angle)"
+},
+"401892844:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "18aae3816cb5",
+"ts": "2026-12-03T22:43:15Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -200,
+"fair": 0.66002,
+"edge_pts": -0.67,
+"why": "Novig home side mid 0.343 inside T-1.3h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_pl_fav_strong_opp)",
+"void_at": "2026-12-03T22:45:23Z",
+"untracked": "xch_homedog_fade vs nhl_pl_fav_strong_opp"
 }
 }
