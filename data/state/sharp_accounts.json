@@ -1,44 +1,6 @@
 {
- "built": "2026-12-03T04:20:26Z",
+ "built": "2026-12-03T04:36:55Z",
  "rows": [
-  {
-   "cond": "0x350d8e9336e6663d53f204cec9eb5259179673a369263257063ee398c1d250aa",
-   "slug": "nba-cha-bos-2026-12-02",
-   "title": "Hornets vs. Celtics",
-   "mtype": "ml",
-   "start": "2026-12-03T00:30:00Z",
-   "bet": "Celtics ML",
-   "side": "Celtics",
-   "flagged": "2026-12-01T11:17:59Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 925,
-   "paid": 0.828,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cha-bos-2026-12-02",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910078",
-   "sport": "nba",
-   "league": null,
-   "away": "CHA",
-   "home": "BOS",
-   "away_name": "Charlotte Hornets",
-   "home_name": "Boston Celtics",
-   "game_start": "2026-12-03T00:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0x111abde8e1d2b2c1653b07e0355333caa42b6ab27d9291334509232a206a950e",
    "slug": "nhl-pit-stl-2026-12-02",
@@ -892,6 +854,44 @@
    }
   },
   {
+   "cond": "0xc981647c38b80d041f5a7c69368a7eb0008b790e9f316c8bc28b96c551d80904",
+   "slug": "nba-uta-por-2026-12-03",
+   "title": "Jazz vs. Trail Blazers",
+   "mtype": "total",
+   "start": "2026-12-04T03:00:00Z",
+   "bet": "Over 226.5",
+   "side": "Over",
+   "flagged": "2026-12-03T04:35:42Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 536,
+   "paid": 0.47,
+   "ask": 0.47,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-uta-por-2026-12-03",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910089",
+   "sport": "nba",
+   "league": null,
+   "away": "UTAH",
+   "home": "POR",
+   "away_name": "Utah Jazz",
+   "home_name": "Portland Trail Blazers",
+   "game_start": "2026-12-04T03:00Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x9f870c911a1af4af0ee4f7413bffd0971a06fb0e566321baa62a406b864b44fc",
    "slug": "epl-che-liv-2026-12-05",
    "title": "Chelsea FC vs. Liverpool FC",
@@ -1406,14 +1406,14 @@
     "clv": -0.14
    }
   },
-  "n": 613,
-  "won": 297,
-  "units": -11.93,
+  "n": 614,
+  "won": 298,
+  "units": -11.65,
   "by_grade": {
    "A": {
-    "n": 414,
-    "won": 195,
-    "units": -12.64,
+    "n": 415,
+    "won": 196,
+    "units": -12.36,
     "clv": -0.11
    },
    "B": {
@@ -1429,7 +1429,7 @@
     "clv": -0.3
    }
   },
-  "units_1u": -20.98,
+  "units_1u": -19.85,
   "clv": -0.24,
   "n_venue": 345,
   "units_venue": -3.99,
@@ -1464,6 +1464,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 267
+   }
+  },
+  "401910089|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 536
    }
   },
   "401892844|ml": {
