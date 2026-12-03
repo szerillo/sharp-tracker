@@ -14,3 +14,10 @@ Only Sean can start this round.
 - The "system against" combos on system rows (all rows -45% to -57% on 25 to 37 positions); first check why rows with an opposing
   rule were not cancelled under the 11/18 conflict rule.
 - Kalshi move against on system rows, re-tested on new rows (round 1 holdout -17.8%, BH 0.078), to confirm the existing cancel.
+
+## Stop using ESPN ids as the primary game key (queued 12/3/2026, after launch)
+
+From Kirk's ESPN risk audit (12/3): every board game, bet and grade is keyed on the ESPN event id, so an ESPN block or an id change
+orphans rows. After launch: our own game key (sport + date + home + away, from the schedule we already build), with ESPN, Odds API,
+Kalshi, Novig and Pinnacle ids as aliases on it. sharp/results_backup.py's team + start-time matcher is the starting point. Not started;
+only Sean can start it.

@@ -586,9 +586,13 @@ def main():
             if r.get('status') == 'final' and r.get('home_score') is not None: RES[r['event_id']] = r
     for b in bets:
         r = RES.get(b['event_id']); m = b['market']
+        if r and r.get('source') and b['won'] is None and m.startswith(('1q_', '1p_', 'tt_', 'prop_')): b['pending_why'] = r.get('backup_note')   # 12/3
+        if r and r.get('source') and m.startswith('1p_'): continue      # 12/3: a backup final is the full game only; never grade a period from it
         if not r or b['sport'] == 'tennis' or not b['side'] or m.startswith(('1q_', 'tt_', 'prop_')): continue      # no quarter / team / player scores in results.jsonl
         h_, a_ = (r.get('f5_home'), r.get('f5_away')) if m.startswith('1h_') else (r['home_score'], r['away_score'])
-        if h_ is None: continue
+        if h_ is None:
+            if r.get('source') and b['won'] is None: b['pending_why'] = r.get('backup_note')    # 12/3: a backup final has no half-time score
+            continue
         base = re.sub(r'^(1h|1q|1p)_', '', m); L = float(b['line'] or 0)
         if base == 'total': b['margin'] = round((L - (h_ + a_)) if b['side'] == 'under' else ((h_ + a_) - L), 1)
         elif base == 'spread': b['margin'] = round(((h_ - a_) if b['side'] == 'home' else (a_ - h_)) + L, 1)

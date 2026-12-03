@@ -10,6 +10,7 @@ banner) and on the phone (ntfy, when NTFY_TOPIC is set) the run it happens, inst
   tennis picks   every open set-1 pick in the paper log is on the tennis watch
   duplicates     one live fill per rule per game x market; one tennis pick per match
   bet tracker    every flagged bet in the three records is in the bet tracker
+  data feeds     ESPN, Pinnacle and Action Network answered this job's requests (12/3; data/state/fetch_health_<job>.json)
 Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails.
 Usage: python3 sharp/audit.py"""
 import os, sys, json, datetime as dt, urllib.request
@@ -103,6 +104,11 @@ def main():
         check('paper ledgers kept every row', not drop, 'no ids lost since the last audit' if not drop else
               'rows dropped by a push: ' + ', '.join(f"{os.path.basename(f)} {n}" for f, n in drop.items()), level='warn')
     except Exception as e: print(f"[audit] ledger watch failed: {e}")
+    try:                                              # 12/3: ESPN / Pinnacle / Action Network blocked or failing (sharp/fetch_health.py)
+        import fetch_health as FH
+        bad = FH.audit_lines(SD)
+        check('outside data feeds', not bad, 'ESPN, Pinnacle and Action Network answered' if not bad else ' | '.join(bad))
+    except Exception as e: print(f"[audit] feed health failed: {e}")
     ok = all(c['ok'] or c['level'] == 'warn' for c in C)
     prev = load('data/state/audit.json') or {}
     prev_bad = {c['name'] for c in prev.get('checks') or [] if not c['ok']}
