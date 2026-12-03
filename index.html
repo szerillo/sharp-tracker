@@ -1634,7 +1634,7 @@ function blProfitChart(rows, sized, label) {
 function renderBetLog() {
   if (!BL) return '<div class="banner">The bet tracker builds with the next tracker run.</div>';
   BLW.w7 = BLW.w7 || ['Last 7 days', b => { const t = new Date(b.start); return t <= Date.now() && Date.now() - t <= 7 * 864e5; }];
-  const GRP = {bets: ['Bets', b => blGroup(b) === 'systems'], sharp: ['Sharp flags', b => blGroup(b) === 'sharp' && b.cat !== 'sharp watch'], paper: ['Paper rules', b => blGroup(b) === 'paper' && !b.retired]};
+  const GRP = {bets: ['Bets', b => blGroup(b) === 'systems'], sharp: ['Sharp flags', b => blGroup(b) === 'sharp' && b.cat !== 'sharp watch'], paper: ['Paper rules', b => blGroup(b) === 'paper']};
   if (!GRP[_lg]) window._lg = 'bets';
   const MF = {all: 'Any bet type', ml: 'Moneyline', fs: 'First set', spread: 'Spread', over: 'Over', under: 'Under', fh: 'First half / quarter / period', prop: 'Player props'};
   const mOk = b => { const t = b.bet_type || '', m = b.market || ''; return _lm === 'all' || (_lm === 'fs' && /1s_ml|set1_ml/.test(t + m)) || (_lm === 'ml' && /ml$/.test(t)) || (_lm === 'spread' && /spread$/.test(t)) ||

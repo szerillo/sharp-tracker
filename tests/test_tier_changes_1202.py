@@ -11,12 +11,14 @@ class TierChanges1202(unittest.TestCase):
     def test_nhl_p3_curve_stays_paper(self):
         self.assertEqual(CV.RULES['nhl_p3_under_curve']['tier'], 'P')
 
-    def test_nba_momentum_dropped_history_kept(self):
-        self.assertNotIn('nba_momentum', S.RULES)                     # does not fire
-        self.assertEqual(S.EVIDENCE['nba_momentum']['tier'], 'P')     # no stale tier C
-        self.assertIn('nba_momentum', B.RETIRED)                      # rows tagged retired, not deleted
+    def test_nba_momentum_on_paper(self):
+        # 12/2 evening (Sean): never kill; nba_momentum fires again, on paper, and stays on the board's paper list
+        self.assertIn('nba_momentum', S.RULES)
+        self.assertEqual(S.EVIDENCE['nba_momentum']['tier'], 'P')
+        self.assertFalse(hasattr(B, 'RETIRED'))
         html = open(os.path.join(ROOT, 'index.html')).read()
-        self.assertIn("blGroup(b) === 'paper' && !b.retired", html)
+        self.assertIn("paper: ['Paper rules', b => blGroup(b) === 'paper']", html)
+        self.assertNotIn('!b.retired', html)
 
     def test_tennis_paused(self):
         self.assertEqual(B.tennis_cat('tennis_serve_dog', '2026-12-02T18:00Z', 'tennis'), 'paper P')
