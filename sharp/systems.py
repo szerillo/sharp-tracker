@@ -34,6 +34,8 @@ RULES = {'wind1014': dict(market='total', side='under', stake=1.0), 'wind1014_1h
          # exchange signals (docs/exchange_signals_audit_2026-10-29.md): fired inside T-1.5h, at the exchange that shows the signal
          'xch_homedog_fade': dict(market='ml|spread', side='away', stake=0.5, sport='nfl,nba,cfb,nhl,mlb', venue='Novig'),
          # nba_momentum retired 11/9 (docs/checkpoint_2026-11-09.md): 18-40 on paper, -11.79u, ROI -40.7%, ROI z -3.27 on 58 graded (rule: 50+ graded and z -2 or worse); CLV -1.49 on 58.
+         # 12/2 evening (Sean via Kirk): nothing is killed; it fires again on PAPER (tier P in EVIDENCE below) so its record keeps growing.
+         'nba_momentum': dict(market='ml|spread|total', side='continuation', stake=0.5, sport='nba', venue='Novig|Kalshi'),
          # Bet Labs round 2 leans (docs/betlabs_segments_audit_2026-10-30.md), paper only
          'nhl_pl_fav_gap': dict(market='spread', side='fav', stake=0.5, sport='nhl'), 'nhl_pl_fav_strong_opp': dict(market='spread', side='fav', stake=0.5, sport='nhl'),
          'nhl_pl_dog_bigml': dict(market='spread', side='dog', stake=0.5, sport='nhl'),
@@ -141,6 +143,9 @@ TIER_1125 = {'bounce15_1h': 'B', 'nhl_pl_fav_gap': 'A', 'nhl_pl_fav_strong_opp':
 for _k, _t in TIER_1125.items():
     EVIDENCE[_k]['tier'] = _t; EVIDENCE[_k].pop('paper_why', None)
     EVIDENCE[_k]['rescore_1125'] = f"Tier {_t} on TIER_RULES v2 (Bet Labs full backtest), real money from 11/25 (docs/validation/PUSHBACK.md section 5)"
+# 12/2 (Sean via Kirk): nba_momentum is paper (tier P), back in RULES and on the paper list (12/2 evening: never kill, demote to paper).
+# Its evidence carried the 11/18 blanket tier C while it sat outside RULES.
+EVIDENCE['nba_momentum']['tier'] = 'P'
 # nhl_over_busy_goalie retired 10/30: positive in 2 of 7 seasons and the goalie-saves field thins to a handful of games after 2023.
 DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wind 10-14 Under" (Bet Labs\' own weather, latest pull); MySportsWeather 10-14 mph (Open-Meteo behind it) only when no pull is under 16 hours old: full-game under', 'wind1014_1h': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL 1H Wind 10-13 Under" (latest pull); MySportsWeather 10-13 mph only when no pull is under 16 hours old: first-half under',
         'cfb_wind14': 'CFB outdoor: the game is on Sean\'s Bet Labs screen "CFB Wind 14 Plus Under" (Bet Labs\' own weather, latest pull): full-game under. With no pull under 16 hours old, MySportsWeather 14+ mph is a flag only, never a bet', 'vrest8_1h': 'NFL visitor off 8-30 days: first-half under', 'mnf_1h': 'Monday night: first-half under',
@@ -1117,7 +1122,7 @@ def late_rules(conn, fired, fires_now, view_games):
                 fire('xch_homedog_fade', market, (-line if line is not None else None), 'away', away, 'Novig', f"Novig home side mid {ph:.3f} inside T-{ttk:.1f}h; audit band 20-35c")
                 break
         # nba_momentum: exchange two-sided mid moved >= 3c since T-6h -> continuation at that exchange
-        if sport == 'nba' and 'nba_momentum' in RULES:   # retired 11/9: out of RULES, so it no longer fires
+        if sport == 'nba' and 'nba_momentum' in RULES:   # 11/9 to 12/2 out of RULES (no fires); back on paper from 12/2 (Sean)
             t6 = N.iso(st - dt.timedelta(hours=6))
             for market in ('ml', 'spread', 'total'):
                 line = None; part_h, part_a = home, away
