@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T01:28:07Z",
+ "built": "2026-12-03T01:12:19Z",
  "rows": [
   {
    "cond": "0x151f341e6f66f4aa7864e6bd8ac9c872c6ac6ded4abda903fe5c03cdbcc910f1",
@@ -283,53 +283,6 @@
      "FD": 0.5798,
      "Kalshi": 0.58,
      "Caesars": 0.5833
-    }
-   }
-  },
-  {
-   "cond": "0x1be8bc61937518cd5b1bcf24db6b9c8f299d2dc84101910d839d049bd418c6aa",
-   "slug": "nba-ind-atl-2026-12-02",
-   "title": "Pacers vs. Hawks",
-   "mtype": "ml",
-   "start": "2026-12-03T01:00:00Z",
-   "bet": "Hawks ML",
-   "side": "Hawks",
-   "flagged": "2026-12-02T03:26:52Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 538,
-   "paid": 0.721,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910085",
-   "sport": "nba",
-   "league": null,
-   "away": "IND",
-   "home": "ATL",
-   "away_name": "Indiana Pacers",
-   "home_name": "Atlanta Hawks",
-   "game_start": "2026-12-03T01:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.6838,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-03T00:26:36Z",
-    "fair": 0.6838,
-    "q": {
-     "Novig": 0.685,
-     "Caesars": 0.7015,
-     "DK": 0.7033,
-     "FD": 0.7059
     }
    }
   },
@@ -1342,6 +1295,62 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x1be8bc61937518cd5b1bcf24db6b9c8f299d2dc84101910d839d049bd418c6aa",
+   "slug": "nba-ind-atl-2026-12-02",
+   "title": "Pacers vs. Hawks",
+   "mtype": "ml",
+   "start": "2026-12-03T01:00:00Z",
+   "bet": "Hawks ML",
+   "side": "Hawks",
+   "flagged": "2026-12-02T03:26:52Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 538,
+   "paid": 0.721,
+   "ask": 0.68,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-ind-atl-2026-12-02",
+   "other": null,
+   "kalshi_against": {
+    "move": 5.0,
+    "now": 31.5,
+    "state": "held"
+   },
+   "logged": true,
+   "event_id": "401910085",
+   "sport": "nba",
+   "league": null,
+   "away": "IND",
+   "home": "ATL",
+   "away_name": "Indiana Pacers",
+   "home_name": "Atlanta Hawks",
+   "game_start": "2026-12-03T01:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": true,
+   "grade": "watch",
+   "fair_board": 0.6838,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-03T00:26:36Z",
+    "fair": 0.6838,
+    "q": {
+     "Novig": 0.685,
+     "Caesars": 0.7015,
+     "DK": 0.7033,
+     "FD": 0.7059
+    }
+   }
   },
   {
    "cond": "0x3b9c92721b7263af31021105f3065a6eb66922613875b8d29409171b7141e5cc",
