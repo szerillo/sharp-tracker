@@ -9,6 +9,24 @@ CHK = open(os.path.join(ROOT, 'docs', 'checkpoint_rules_2026-11-02.md')).read()
 
 
 class WeeklyReview1202(unittest.TestCase):
+    def setUp(self):
+        self._o, self._s = B.OUT, B.SD; B.OUT = '/nonexistent/bet_log.json'; B.SD = '/nonexistent'
+
+    def tearDown(self):
+        B.OUT, B.SD = self._o, self._s
+
+    def status(self, **r):
+        r = dict(dict(id='t', start=LATER, tags=[]), **r); B.board_status([r]); return r['board_status']
     def test_checkpoint_amendment_no_kill(self):
         self.assertIn('## Amended 2026-12-02 (Sean, via Kirk): no KILL; full sample plus backtest decides', CHK)
         self.assertIn('KEEP, DEMOTE TO PAPER or PROMOTE', CHK)
+
+    def test_A_stale_book_paper_only(self):
+        src = open(os.path.join(ROOT, 'sharp', 'bet_log.py')).read()
+        self.assertIn("src='paper', cat='paper P', rule='stale_book_sb4' if p.get('kind') == 'sb4' else 'stale_book'", src)
+        self.assertEqual(self.status(src='paper', cat='paper P', rule='stale_book', sport='cbb', size=0.25), 'paper')
+        self.assertIn("'Paper: stale-book lean, no units until it has a forward record'", HTML)
+
+
+if __name__ == '__main__':
+    unittest.main()
