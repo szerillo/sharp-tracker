@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T18:36:55Z",
+ "built": "2026-12-03T18:55:29Z",
  "rows": [
   {
    "cond": "0x521b2e4f1db4d489d6a42c0d6a726d1476dae7becd0197b1dd58dee73a48ff2e",
@@ -142,53 +142,6 @@
      "Kalshi": 0.82,
      "FD": 0.8214,
      "DK": 0.8236
-    }
-   }
-  },
-  {
-   "cond": "0xe10e6aa605dd6e07629d884072d9653386c85265e0a06c44e1648c14b95a2bb0",
-   "slug": "nhl-buf-cal-2026-12-03",
-   "title": "Sabres vs. Flames",
-   "mtype": "ml",
-   "start": "2026-12-04T01:00:00Z",
-   "bet": "Sabres ML",
-   "side": "Sabres",
-   "flagged": "2026-12-02T12:25:29Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 197,
-   "usd": 332,
-   "paid": 0.57,
-   "ask": 0.59,
-   "status": "live",
-   "link": "https://polymarket.us/event/nhl-buf-cal-2026-12-03",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401892850",
-   "sport": "nhl",
-   "league": null,
-   "away": "BUF",
-   "home": "CGY",
-   "away_name": "Buffalo Sabres",
-   "home_name": "Calgary Flames",
-   "game_start": "2026-12-04T01:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.5889,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-03T18:14:37Z",
-    "fair": 0.5889,
-    "q": {
-     "Novig": 0.5973,
-     "Caesars": 0.6032,
-     "DK": 0.6078,
-     "FD": 0.6154
     }
    }
   },
@@ -389,7 +342,7 @@
    "best_rank": 43,
    "usd": 722,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/epl-new-sun-2026-12-06",
    "other": null,
@@ -408,7 +361,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5504,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-03T18:14:37Z",
     "fair": 0.5504,
@@ -598,16 +551,16 @@
    "best_rank": 43,
    "usd": 1332,
    "paid": 0.543,
-   "ask": 0.55,
+   "ask": 0.52,
    "status": "other side",
    "link": "https://polymarket.us/event/epl-tot-ful-2026-12-03",
    "other": {
-    "n_accounts": 1,
+    "n_accounts": 2,
     "best_rank": 43,
-    "usd": 922,
+    "usd": 96198,
     "first": "2026-12-03T16:29:05Z"
    },
-   "exit_bid": 0.54,
+   "exit_bid": 0.51,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401878749",
@@ -623,6 +576,50 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5512,
+   "inside_fair": true,
+   "books": null
+  },
+  {
+   "cond": "0xe10e6aa605dd6e07629d884072d9653386c85265e0a06c44e1648c14b95a2bb0",
+   "slug": "nhl-buf-cal-2026-12-03",
+   "title": "Sabres vs. Flames",
+   "mtype": "ml",
+   "start": "2026-12-04T01:00:00Z",
+   "bet": "Sabres ML",
+   "side": "Sabres",
+   "flagged": "2026-12-02T12:25:29Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 332,
+   "paid": 0.57,
+   "ask": 0.58,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nhl-buf-cal-2026-12-03",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 115,
+    "usd": 4179,
+    "first": "2026-12-03T18:47:32Z"
+   },
+   "exit_bid": 0.57,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892850",
+   "sport": "nhl",
+   "league": null,
+   "away": "BUF",
+   "home": "CGY",
+   "away_name": "Buffalo Sabres",
+   "home_name": "Calgary Flames",
+   "game_start": "2026-12-04T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5889,
    "inside_fair": true,
    "books": null
   },
@@ -795,6 +792,11 @@
     "n": 1,
     "best_rank": 197,
     "usd": 332
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 4179
    }
   },
   "401892854|ml": {
