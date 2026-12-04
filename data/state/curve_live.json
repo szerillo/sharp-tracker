@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T04:01:38Z",
+ "built": "2026-12-04T04:18:49Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -36,10 +36,10 @@
    }
   },
   "nhl_p1_spread_curve": {
-   "n": 17,
-   "won": 10,
+   "n": 18,
+   "won": 11,
    "lost": 7,
-   "units": -0.23,
+   "units": -0.11,
    "clv": {
     "n": 7,
     "avg": -3.54,
@@ -53,7 +53,7 @@
    }
   },
   "nhl_p3_under_curve": {
-   "n": 57,
+   "n": 58,
    "won": 15,
    "lost": 28,
    "units": -4.67,
@@ -87,68 +87,5 @@
    }
   }
  },
- "rows": [
-  {
-   "key": "nhl_p3_under_curve|b41e3393a8af7e5ec563d7c3022020ad||under",
-   "rule": "nhl_p3_under_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "nhl",
-   "odds_id": "b41e3393a8af7e5ec563d7c3022020ad",
-   "espn": "401892850",
-   "game": "Buffalo Sabres @ Calgary Flames",
-   "start": "2026-12-04T01:10:00Z",
-   "market": "totals_p3",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 2.0,
-   "curve": 0.547,
-   "pin_fair": 0.463,
-   "gap": 8.5,
-   "full_total": 6.5,
-   "full_spread": 1.5,
-   "pin_price": 2.08,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-03T23:24:19Z",
-   "close_ts": "2026-12-04T00:59:18Z",
-   "close_line": 2.0,
-   "line_value": 0.0,
-   "close_fair": 0.4613,
-   "clv": -1.95,
-   "beat_fair": -0.17
-  },
-  {
-   "key": "nhl_p1_spread_curve|dd28115fbbeed2d203efbb2758f54bbe||home",
-   "rule": "nhl_p1_spread_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "nhl",
-   "odds_id": "dd28115fbbeed2d203efbb2758f54bbe",
-   "espn": "401892851",
-   "game": "Washington Capitals @ Edmonton Oilers",
-   "start": "2026-12-04T01:10:00Z",
-   "market": "spreads_p1",
-   "team": null,
-   "team_name": "Edmonton Oilers",
-   "side": "home",
-   "line": 0.5,
-   "curve": 0.748,
-   "pin_fair": 0.652,
-   "gap": 9.6,
-   "full_total": 6.5,
-   "full_spread": -1.5,
-   "pin_price": 1.48,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-04T00:42:56Z",
-   "close_ts": "2026-12-04T00:59:18Z",
-   "close_line": 0.5,
-   "line_value": 0.0,
-   "close_fair": 0.6518,
-   "clv": -2.39,
-   "beat_fair": -0.02
-  }
- ]
+ "rows": []
 }
