@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T22:59:35Z",
+ "built": "2026-12-04T23:13:37Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -141,6 +141,60 @@
    "fair_gap": -0.5,
    "ev_curve": 7.2,
    "flagged": "2026-12-04T22:11:19Z"
+  },
+  {
+   "key": "cfb_tt_under_curve|948338a4774b4264af4f2c4b4d603099|away|under",
+   "rule": "cfb_tt_under_curve",
+   "tier": "C",
+   "stake": 0.25,
+   "sport": "cfb",
+   "odds_id": "948338a4774b4264af4f2c4b4d603099",
+   "espn": "401869546",
+   "game": "Louisiana Tech Bulldogs @ Georgia Southern Eagles",
+   "start": "2026-12-05T00:00:00Z",
+   "market": "team_totals",
+   "team": "away",
+   "team_name": "Louisiana Tech Bulldogs",
+   "side": "under",
+   "line": 23.5,
+   "curve": 0.541,
+   "pin_fair": 0.491,
+   "gap": 5.0,
+   "full_total": 50.5,
+   "full_spread": -3.5,
+   "pin_price": 1.96,
+   "book": "FD",
+   "price": 1.96,
+   "pin_fair_power": 0.4904,
+   "book_fair": 0.4815,
+   "fair_gap": 0.9,
+   "ev_curve": 6.1,
+   "flagged": "2026-12-04T23:13:37Z"
+  },
+  {
+   "key": "nhl_p3_under_curve|5752b61ba32837f68f50dbf83aee464f||under",
+   "rule": "nhl_p3_under_curve",
+   "tier": "P",
+   "stake": 0.0,
+   "sport": "nhl",
+   "odds_id": "5752b61ba32837f68f50dbf83aee464f",
+   "espn": "401892857",
+   "game": "Buffalo Sabres @ Vancouver Canucks",
+   "start": "2026-12-05T02:10:00Z",
+   "market": "totals_p3",
+   "team": null,
+   "team_name": null,
+   "side": "under",
+   "line": 2.0,
+   "curve": 0.547,
+   "pin_fair": 0.426,
+   "gap": 12.1,
+   "full_total": 6.5,
+   "full_spread": 1.5,
+   "pin_price": 2.26,
+   "book": null,
+   "price": null,
+   "flagged": "2026-12-04T23:13:37Z"
   }
  ]
 }
