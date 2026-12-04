@@ -1,6 +1,6 @@
 {
- "built": "2026-12-04T12:42:07Z",
- "ok": false,
+ "built": "2026-12-04T12:58:50Z",
+ "ok": true,
  "checks": [
   {
    "name": "open system bets all on the board",
@@ -40,9 +40,9 @@
   },
   {
    "name": "outside data feeds",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "Pinnacle data stale since 2026-12-04 12:07 UTC (4 of 4 requests failed in the prices-nfl job: blocked 4); fair prices and the sharp/stale signals stop"
+   "detail": "ESPN, Pinnacle and Action Network answered"
   }
  ]
 }
