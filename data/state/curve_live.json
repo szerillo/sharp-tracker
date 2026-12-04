@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T00:42:56Z",
+ "built": "2026-12-04T00:59:18Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -41,13 +41,13 @@
    "lost": 5,
    "units": 0.27,
    "clv": {
-    "n": 6,
-    "avg": -3.73,
+    "n": 7,
+    "avg": -3.54,
     "beat": 0
    },
    "line_value": {
-    "n": 7,
-    "avg": 0.14,
+    "n": 8,
+    "avg": 0.12,
     "better": 1,
     "worse": 0
    }
@@ -58,12 +58,12 @@
    "lost": 28,
    "units": -4.96,
    "clv": {
-    "n": 34,
-    "avg": -2.16,
+    "n": 35,
+    "avg": -2.15,
     "beat": 0
    },
    "line_value": {
-    "n": 36,
+    "n": 37,
     "avg": -0.03,
     "better": 0,
     "worse": 2
@@ -200,7 +200,13 @@
    "pin_price": 2.08,
    "book": null,
    "price": null,
-   "flagged": "2026-12-03T23:24:19Z"
+   "flagged": "2026-12-03T23:24:19Z",
+   "close_ts": "2026-12-04T00:59:18Z",
+   "close_line": 2.0,
+   "line_value": 0.0,
+   "close_fair": 0.4613,
+   "clv": -1.95,
+   "beat_fair": -0.17
   },
   {
    "key": "nhl_p1_spread_curve|dd28115fbbeed2d203efbb2758f54bbe||home",
@@ -225,7 +231,13 @@
    "pin_price": 1.48,
    "book": null,
    "price": null,
-   "flagged": "2026-12-04T00:42:56Z"
+   "flagged": "2026-12-04T00:42:56Z",
+   "close_ts": "2026-12-04T00:59:18Z",
+   "close_line": 0.5,
+   "line_value": 0.0,
+   "close_fair": 0.6518,
+   "clv": -2.39,
+   "beat_fair": -0.02
   }
  ]
 }
