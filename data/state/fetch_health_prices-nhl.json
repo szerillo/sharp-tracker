@@ -1,17 +1,16 @@
 {
  "job": "prices-nhl",
- "built": "2026-12-04T14:26:34Z",
+ "built": "2026-12-04T14:45:37Z",
  "sources": {
   "ESPN": {
-   "requests": 5,
-   "failed": 1,
-   "share": 0.2,
+   "requests": 4,
+   "failed": 0,
+   "share": 0.0,
    "failing": false,
    "outcomes": {
-    "ok": 4,
-    "error": 1
+    "ok": 4
    },
-   "last_ok": "2026-12-04T14:26:34Z",
+   "last_ok": "2026-12-04T14:45:37Z",
    "stale_since": null
   },
   "Pinnacle": {
@@ -22,7 +21,7 @@
    "outcomes": {
     "ok": 2
    },
-   "last_ok": "2026-12-04T14:26:34Z",
+   "last_ok": "2026-12-04T14:45:37Z",
    "stale_since": null
   },
   "Action Network": {
@@ -33,7 +32,7 @@
    "outcomes": {
     "ok": 3
    },
-   "last_ok": "2026-12-04T14:26:34Z",
+   "last_ok": "2026-12-04T14:45:37Z",
    "stale_since": null
   }
  },
