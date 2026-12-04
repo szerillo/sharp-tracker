@@ -100,11 +100,31 @@ def run_props_live():
     return r.returncode == 0
 
 
+def credits_left():
+    """Odds API credits remaining, from the free /v4/sports endpoint (costs 0 credits; Kirk 12/4 for the per-night burn read)."""
+    k = os.environ.get('ODDS_API_KEY')
+    if not k: return None
+    try:
+        import urllib.request
+        with urllib.request.urlopen(urllib.request.Request('https://api.the-odds-api.com/v4/sports/?apiKey=' + k, headers={'User-Agent': 'sharp-tracker'}), timeout=15) as r:
+            v = r.headers.get('x-requests-remaining')
+            return int(float(v)) if v not in (None, '') else None
+    except Exception: return None
+
+
 def main():
     e = os.environ
     push_fn = (lambda m: False) if e.get('PROPS_NO_PUSH') else push
-    loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
-         lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)))
+    c0, t0 = credits_left(), utc()
+    cycles = loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
+                  lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)))
+    if any(not c.get('idle') for c in cycles or []):     # a slate loop ran: log the credits it used (one line per job run)
+        c1 = credits_left()
+        rec = dict(kind='credits', start=iso(t0), end=iso(utc()), every=int(e.get('PROPS_EVERY', 240)), checks=len(cycles),
+                   remaining_before=c0, remaining_after=c1, used=(c0 - c1) if (c0 is not None and c1 is not None) else None)
+        with open(CYCLE, 'a') as f: f.write(json.dumps(rec) + '\n')
+        print(f'[props_loop] {rec}')
+        push_fn(f'props credits {iso(utc())}')
     return 0
 
 
