@@ -12229,7 +12229,11 @@
 "price": 101,
 "fair": 0.4872,
 "edge_pts": -1.03,
-"why": "home CHI covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle)"
+"why": "home CHI covers 65% of spreads this season (20 games), 2 days rest: home spread (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_ats_hot_home vs nba_momentum)",
+"void_at": "2026-12-04T00:37:51Z",
+"untracked": "nba_ats_hot_home vs nba_momentum"
 },
 "401910087:nba_badteams_under": {
 "tag": "nba_badteams_under",
@@ -12286,5 +12290,22 @@
 "fair": 0.69117,
 "edge_pts": -1.02,
 "why": "Novig home side mid 0.310 inside T-1.1h; audit band 20-35c"
+},
+"401910087:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "3ef3418887bb",
+"ts": "2026-12-04T00:36:04Z",
+"market": "spread",
+"side": "away",
+"line": -4.5,
+"venue": "Novig",
+"price": -112,
+"fair": 0.51302,
+"edge_pts": -1.45,
+"why": "Novig spread mid 0.515 at T-6h -> 0.482 now (-3.3c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_ats_hot_home)",
+"void_at": "2026-12-04T00:37:51Z",
+"untracked": "nba_momentum vs nba_ats_hot_home"
 }
 }
