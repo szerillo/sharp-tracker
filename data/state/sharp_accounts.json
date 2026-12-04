@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T02:35:14Z",
+ "built": "2026-12-04T02:43:09Z",
  "rows": [
   {
    "cond": "0x521b2e4f1db4d489d6a42c0d6a726d1476dae7becd0197b1dd58dee73a48ff2e",
@@ -178,7 +178,7 @@
    "best_rank": 104,
    "usd": 536,
    "paid": 0.47,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-uta-por-2026-12-03",
    "other": null,
@@ -206,6 +206,56 @@
      "Caesars": 0.5146,
      "DK": 0.5192,
      "Kalshi": 0.52
+    }
+   }
+  },
+  {
+   "cond": "0x5bd1443996c66b858ace4cd1dab8af8ff89919396dfb61ed0b93f46e530a51eb",
+   "slug": "nba-uta-por-2026-12-03",
+   "title": "Jazz vs. Trail Blazers",
+   "mtype": "spread",
+   "start": "2026-12-04T03:00:00Z",
+   "bet": "Trail Blazers -10.5",
+   "side": "Trail Blazers",
+   "flagged": "2026-12-04T02:35:28Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 115,
+   "usd": 7119,
+   "paid": 0.491,
+   "ask": 0.5,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-uta-por-2026-12-03",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910089",
+   "sport": "nba",
+   "league": null,
+   "away": "UTAH",
+   "home": "POR",
+   "away_name": "Utah Jazz",
+   "home_name": "Portland Trail Blazers",
+   "game_start": "2026-12-04T03:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4978,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-04T01:58:13Z",
+    "fair": 0.4978,
+    "q": {
+     "Novig": 0.5075,
+     "FD": 0.5122,
+     "Kalshi": 0.52,
+     "Caesars": 0.5261
     }
    }
   },
@@ -783,9 +833,9 @@
  "sys_tags": {
   "401910089:nba_ats_hot_home": {
    "with": {
-    "n": 1,
+    "n": 2,
     "best_rank": 115,
-    "usd": 6344
+    "usd": 7119
    },
    "against": null
   }
@@ -821,9 +871,9 @@
   },
   "401910089|spread": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 115,
-    "usd": 6344
+    "usd": 7119
    }
   },
   "401892854|ml": {
