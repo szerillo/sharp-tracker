@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T18:17:59Z",
+ "built": "2026-12-04T18:35:19Z",
  "rows": [
   {
    "cond": "0x9ca22f7af33ec67d48965de02eadfe5d6523f712e973f4b3519139973c4bec29",
@@ -498,6 +498,52 @@
    }
   },
   {
+   "cond": "0xf4b039431a1bff6bbca92cc090e04b08f2b932650c2138efe9fc0e044be8a158",
+   "slug": "nfl-det-atl-2026-12-06",
+   "title": "Lions vs. Falcons",
+   "mtype": "spread",
+   "start": "2026-12-06T18:00:00Z",
+   "bet": "Lions -5.5",
+   "side": "Lions",
+   "flagged": "2026-12-04T18:28:47Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 922,
+   "paid": 0.52,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-det-atl-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873098",
+   "sport": "nfl",
+   "league": null,
+   "away": "DET",
+   "home": "ATL",
+   "away_name": "Detroit Lions",
+   "home_name": "Atlanta Falcons",
+   "game_start": "2026-12-06T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.489,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-04T18:03:24Z",
+    "fair": 0.489,
+    "q": {
+     "Novig": 0.4975,
+     "FD": 0.5146,
+     "Kalshi": 0.52
+    }
+   }
+  },
+  {
    "cond": "0xc8f1e6417c20725c352687c360f76b00bf9cde06dac085e1ee7510d74062d465",
    "slug": "nfl-buf-ne-2026-12-06",
    "title": "Bills vs. Patriots",
@@ -699,8 +745,24 @@
   "clv_venue": 0.98,
   "clv_poly_same": -0.47
  },
- "sys_tags": {},
+ "sys_tags": {
+  "401873098:nfl_fade_fav_bye": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 922
+   }
+  }
+ },
  "by_event": {
+  "401873098|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 922
+   }
+  },
   "401873097|ml": {
    "away": {
     "n": 1,
