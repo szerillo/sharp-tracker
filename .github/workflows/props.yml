@@ -1,0 +1,52 @@
+name: props (fast path, every 2 minutes in the slate window)
+# 12/4 (Sean: capture late prop lines). The props step used to sit ~8 minutes into the 22-minute signals run, and the auto-bettor read the
+# Pages copy (published every 20 minutes): flag to Pages p50 35 min, p95 47 (12/1-12/4). This job runs the unchanged sharp/props_live.py
+# every 2 minutes for up to 55 minutes and pushes props_live.json / props_paper.jsonl to main when the open rows change (10-minute
+# heartbeat otherwise). The auto-bettor reads main directly. pulse.yml dispatches it; it exits in seconds when no NBA / NHL / NFL game
+# starts within 65 minutes, so a dispatch outside the slate spends no Odds API credits.
+on:
+  workflow_dispatch:
+    inputs:
+      every: {description: 'seconds between checks', default: '120'}
+permissions:
+  contents: write
+concurrency:
+  group: props
+  cancel-in-progress: false     # a dispatch while a loop runs waits (one pending at most) and starts when it ends
+jobs:
+  props:
+    runs-on: ubuntu-latest
+    timeout-minutes: 62
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    steps:
+      - uses: actions/checkout@v4     # only what props_live reads and writes: seconds, not the signals job's 4 minutes
+        with:
+          ref: main
+          sparse-checkout: |
+            /.gitattributes
+            /sharp/
+            /tools/fetch_health/
+            /data/state/props_live.json
+            /data/state/props_paper.jsonl
+            /data/state/props_cycle.jsonl
+            /data/nba/schedule.json
+            /data/nhl/schedule.json
+            /data/nfl/schedule.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: props every ${{ inputs.every || '120' }} s while a game starts within 65 minutes
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 120 }}'}
+        run: |
+          git config user.name "props-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          if ! python3 sharp/props_loop.py; then
+            echo "::error::Props loop failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Props loop failed" -d "Props fast path crashed in run $GITHUB_RUN_ID" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+            exit 1
+          fi
+      - name: feed health
+        if: always()
+        run: python3 -m sharp.fetch_health gate --job props || true
