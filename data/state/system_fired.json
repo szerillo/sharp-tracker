@@ -12354,7 +12354,10 @@
 "price": 112,
 "fair": 0.445,
 "edge_pts": -2.75,
-"why": "home NYR lost its last game by 5, record 14-13 (52%): home moneyline (mined angle)"
+"why": "home NYR lost its last game by 5, record 14-13 (52%): home moneyline (mined angle)",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-04T02:55:04Z)",
+"void_at": "2026-12-04T02:55:04Z"
 },
 "401910087:nba_momentum:spread": {
 "tag": "nba_momentum",
@@ -12398,5 +12401,18 @@
 "fair": 0.51225,
 "edge_pts": -1.61,
 "why": "home VAN has lost 5 straight, season over rate 47%: over (mined angle)"
+},
+"401892864:nhl_bounce_home_ml": {
+"tag": "nhl_bounce_home_ml",
+"fill_id": "0b0022774c49",
+"ts": "2026-12-04T02:55:04Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "Novig",
+"price": -126,
+"fair": 0.53,
+"edge_pts": -2.74,
+"why": "home OTT lost its last game by 4, record 18-12 (60%): home moneyline (mined angle)"
 }
 }
