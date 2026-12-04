@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T21:52:46Z",
+ "built": "2026-12-04T22:11:19Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 11,
@@ -87,5 +87,60 @@
    }
   }
  },
- "rows": []
+ "rows": [
+  {
+   "key": "cfb_tt_under_curve|f88bd531ffad85e814601239984360c9|away|under",
+   "rule": "cfb_tt_under_curve",
+   "tier": "P",
+   "stake": 0.0,
+   "sport": "cfb",
+   "odds_id": "f88bd531ffad85e814601239984360c9",
+   "espn": "401869533",
+   "game": "Texas Tech Red Raiders @ Utah Utes",
+   "start": "2026-12-05T01:00:00Z",
+   "market": "team_totals",
+   "team": "away",
+   "team_name": "Texas Tech Red Raiders",
+   "side": "under",
+   "line": 29.5,
+   "curve": 0.514,
+   "pin_fair": 0.45,
+   "gap": 6.4,
+   "full_total": 62.5,
+   "full_spread": -1.0,
+   "pin_price": 2.14,
+   "book": null,
+   "price": null,
+   "flagged": "2026-12-04T22:11:19Z"
+  },
+  {
+   "key": "nhl_p1_spread_curve|cb7bf8f46cd3dc0e96887169dd05f2a4||away",
+   "rule": "nhl_p1_spread_curve",
+   "tier": "C",
+   "stake": 0.25,
+   "sport": "nhl",
+   "odds_id": "cb7bf8f46cd3dc0e96887169dd05f2a4",
+   "espn": "401892856",
+   "game": "Chicago Blackhawks @ St Louis Blues",
+   "start": "2026-12-05T01:10:00Z",
+   "market": "spreads_p1",
+   "team": null,
+   "team_name": "Chicago Blackhawks",
+   "side": "away",
+   "line": 0.5,
+   "curve": 0.635,
+   "pin_fair": 0.554,
+   "gap": 8.1,
+   "full_total": 6.0,
+   "full_spread": -1.5,
+   "pin_price": 1.74,
+   "book": "DK",
+   "price": 1.69,
+   "pin_fair_power": 0.5569,
+   "book_fair": 0.5587,
+   "fair_gap": -0.5,
+   "ev_curve": 7.2,
+   "flagged": "2026-12-04T22:11:19Z"
+  }
+ ]
 }
