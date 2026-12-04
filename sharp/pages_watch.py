@@ -36,7 +36,13 @@ def main():
         try: b = json.load(open(os.path.join(os.path.dirname(__file__), '..', f))).get('built')
         except Exception: b = None
         lag_ = (ts(main_built) - ts(b)).total_seconds() / 60 if b else None
-        bad = lag_ is None or lag_ > LAG_MIN
+        lim = LAG_MIN
+        if f.endswith('props_live.json'):     # 12/4: built by the props job (2-minute loop in the slate, an hourly idle pass otherwise)
+            try:
+                import importlib; PL = importlib.import_module("props_loop") if __package__ in (None, "") else importlib.import_module("sharp.props_loop")
+                if not PL.games_soon(now, 65): lim = 75
+            except Exception: pass
+        bad = lag_ is None or lag_ > lim
         prev = (st.get('files') or {}).get(f) or {}
         rec = dict(built=b, lag_min=round(lag_) if lag_ is not None else None, stale=bad)
         if bad:

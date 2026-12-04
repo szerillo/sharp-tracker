@@ -74,14 +74,7 @@ jobs:
         run: |
           timeout 240 python3 sharp/parlay_live.py 60 || echo "::warning::parlay sample failed"
           timeout 240 python3 sharp/parlay_grade.py || echo "::warning::parlay grade failed"
-      - name: prop price-gap paper leans (NBA threes / NHL saves and shots unders where FD, Caesars or DK beat Pinnacle's no-vig by 2%+; 11/6)
-        if: ${{ inputs.fast != 'true' }}
-        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
-        run: |
-          if ! python3 sharp/props_live.py; then
-            echo "::error::Props feed failed"
-            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Props feed failed" -H "Priority: default" -d "Props feed crashed in run $GITHUB_RUN_ID; its flags did not update" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
-          fi
+      # 12/4: the props step moved to its own 2-minute job (.github/workflows/props.yml, sharp/props_loop.py); same script, same files.
       - name: derivatives off the curve (CBB first-half totals, CFB first-quarter and team-total unders; 11/6)
         if: ${{ inputs.fast != 'true' }}
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
