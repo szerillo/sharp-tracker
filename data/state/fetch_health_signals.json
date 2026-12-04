@@ -1,16 +1,17 @@
 {
  "job": "signals",
- "built": "2026-12-04T23:14:41Z",
+ "built": "2026-12-04T23:31:02Z",
  "sources": {
   "ESPN": {
-   "requests": 9,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 10,
+   "failed": 1,
+   "share": 0.1,
    "failing": false,
    "outcomes": {
-    "ok": 9
+    "ok": 9,
+    "error": 1
    },
-   "last_ok": "2026-12-04T23:14:41Z",
+   "last_ok": "2026-12-04T23:31:02Z",
    "stale_since": null
   }
  },
