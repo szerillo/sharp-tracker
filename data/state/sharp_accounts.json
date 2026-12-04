@@ -1,5 +1,5 @@
 {
- "built": "2026-12-03T23:41:09Z",
+ "built": "2026-12-03T23:57:35Z",
  "rows": [
   {
    "cond": "0x521b2e4f1db4d489d6a42c0d6a726d1476dae7becd0197b1dd58dee73a48ff2e",
@@ -92,53 +92,6 @@
      "Novig": 0.5823,
      "DK": 0.5868,
      "FD": 0.5935
-    }
-   }
-  },
-  {
-   "cond": "0xe1ae15398ca106ac2e444ba2258b108889b532e0990f89b1e7822b4ffb799eaf",
-   "slug": "nba-was-mia-2026-12-03",
-   "title": "Wizards vs. Heat",
-   "mtype": "ml",
-   "start": "2026-12-04T00:30:00Z",
-   "bet": "Heat ML",
-   "side": "Heat",
-   "flagged": "2026-12-01T09:39:36Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 267,
-   "paid": 0.76,
-   "ask": 0.8,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-was-mia-2026-12-03",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910086",
-   "sport": "nba",
-   "league": null,
-   "away": "WSH",
-   "home": "MIA",
-   "away_name": "Washington Wizards",
-   "home_name": "Miami Heat",
-   "game_start": "2026-12-04T00:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.8001,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-03T23:02:46Z",
-    "fair": 0.8001,
-    "q": {
-     "Novig": 0.8048,
-     "DK": 0.8179,
-     "FD": 0.8182,
-     "Kalshi": 0.82
     }
    }
   },
@@ -577,6 +530,50 @@
    "books": null
   },
   {
+   "cond": "0xe1ae15398ca106ac2e444ba2258b108889b532e0990f89b1e7822b4ffb799eaf",
+   "slug": "nba-was-mia-2026-12-03",
+   "title": "Wizards vs. Heat",
+   "mtype": "ml",
+   "start": "2026-12-04T00:30:00Z",
+   "bet": "Heat ML",
+   "side": "Heat",
+   "flagged": "2026-12-01T09:39:36Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 267,
+   "paid": 0.76,
+   "ask": 0.79,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-was-mia-2026-12-03",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 119,
+    "usd": 1119,
+    "first": "2026-12-03T23:52:57Z"
+   },
+   "exit_bid": 0.78,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910086",
+   "sport": "nba",
+   "league": null,
+   "away": "WSH",
+   "home": "MIA",
+   "away_name": "Washington Wizards",
+   "home_name": "Miami Heat",
+   "game_start": "2026-12-04T00:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.8001,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0xe10e6aa605dd6e07629d884072d9653386c85265e0a06c44e1648c14b95a2bb0",
    "slug": "nhl-buf-cal-2026-12-03",
    "title": "Sabres vs. Flames",
@@ -755,6 +752,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 267
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 1119
    }
   },
   "401910086|spread": {
