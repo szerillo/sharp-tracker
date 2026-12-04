@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T21:18:36Z",
+ "built": "2026-12-04T21:34:05Z",
  "rows": [
   {
    "cond": "0x9ca22f7af33ec67d48965de02eadfe5d6523f712e973f4b3519139973c4bec29",
@@ -592,6 +592,53 @@
    }
   },
   {
+   "cond": "0x6add09720e46f7439a377243a4678e2300ce50c16f0bd5e62ada7d61c26695a2",
+   "slug": "nfl-phi-ari-2026-12-06",
+   "title": "Eagles vs. Cardinals",
+   "mtype": "ml",
+   "start": "2026-12-06T21:05:00Z",
+   "bet": "Cardinals ML",
+   "side": "Cardinals",
+   "flagged": "2026-12-04T21:30:47Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3935,
+   "paid": 0.34,
+   "ask": 0.35,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-phi-ari-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873104",
+   "sport": "nfl",
+   "league": null,
+   "away": "PHI",
+   "home": "ARI",
+   "away_name": "Philadelphia Eagles",
+   "home_name": "Arizona Cardinals",
+   "game_start": "2026-12-06T21:05Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.3358,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-04T21:04:19Z",
+    "fair": 0.3358,
+    "q": {
+     "Novig": 0.3467,
+     "FD": 0.3521,
+     "Caesars": 0.3597,
+     "Kalshi": 0.36
+    }
+   }
+  },
+  {
    "cond": "0xc8f1e6417c20725c352687c360f76b00bf9cde06dac085e1ee7510d74062d465",
    "slug": "nfl-buf-ne-2026-12-06",
    "title": "Bills vs. Patriots",
@@ -908,6 +955,13 @@
     "usd": 7647
    }
   },
+  "401873104|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 3935
+   }
+  },
   "401873105|ml": {
    "home": {
     "n": 1,
@@ -1015,9 +1069,9 @@
   },
   "401921099|total": {
    "over": {
-    "n": 1,
+    "n": 2,
     "best_rank": 58,
-    "usd": 240
+    "usd": 532
    }
   },
   "401918951|ml": {
