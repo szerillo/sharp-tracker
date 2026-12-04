@@ -1,5 +1,5 @@
 {
- "built": "2026-12-04T20:46:18Z",
+ "built": "2026-12-04T20:53:55Z",
  "rows": [
   {
    "cond": "0x9ca22f7af33ec67d48965de02eadfe5d6523f712e973f4b3519139973c4bec29",
@@ -514,7 +514,7 @@
    "best_rank": 49,
    "usd": 922,
    "paid": 0.52,
-   "ask": 0.57,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-det-atl-2026-12-06",
    "other": null,
@@ -747,6 +747,50 @@
    "fair_board": 0.6217,
    "inside_fair": true,
    "books": null
+  },
+  {
+   "cond": "0xbd6969fd3470cd7b2556198e7027a67089cd48f98e9b7db1d138a56bf7c526e7",
+   "slug": "nfl-sf-nyg-2026-12-06",
+   "title": "49ers vs. Giants",
+   "mtype": "spread",
+   "start": "2026-12-06T18:00:00Z",
+   "bet": "49ers -6.5",
+   "side": "49ers",
+   "flagged": "2026-12-04T20:49:07Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 817,
+   "paid": 0.54,
+   "ask": 0.54,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-sf-nyg-2026-12-06",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 49,
+    "usd": 7647,
+    "first": "2026-12-04T20:52:05Z"
+   },
+   "exit_bid": 0.53,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401873095",
+   "sport": "nfl",
+   "league": null,
+   "away": "SF",
+   "home": "NYG",
+   "away_name": "San Francisco 49ers",
+   "home_name": "New York Giants",
+   "game_start": "2026-12-06T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5282,
+   "inside_fair": false,
+   "books": null
   }
  ],
  "record": {
@@ -824,6 +868,18 @@
     "n": 1,
     "best_rank": 12,
     "usd": 169
+   }
+  },
+  "401873095|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 817
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 7647
    }
   },
   "401873105|ml": {
