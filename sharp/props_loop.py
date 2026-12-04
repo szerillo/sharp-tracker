@@ -103,7 +103,7 @@ def run_props_live():
 def main():
     e = os.environ
     push_fn = (lambda m: False) if e.get('PROPS_NO_PUSH') else push
-    loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 120)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
+    loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
          lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)))
     return 0
 

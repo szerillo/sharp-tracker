@@ -1,13 +1,13 @@
-name: props (fast path, every 2 minutes in the slate window)
+name: props (fast path, every 4 minutes in the slate window)
 # 12/4 (Sean: capture late prop lines). The props step used to sit ~8 minutes into the 22-minute signals run, and the auto-bettor read the
 # Pages copy (published every 20 minutes): flag to Pages p50 35 min, p95 47 (12/1-12/4). This job runs the unchanged sharp/props_live.py
-# every 2 minutes for up to 55 minutes and pushes props_live.json / props_paper.jsonl to main when the open rows change (10-minute
+# every 4 minutes (Sean 12/4: 240 s, half the Odds API credits of 120 s) for up to 55 minutes and pushes props_live.json / props_paper.jsonl to main when the open rows change (10-minute
 # heartbeat otherwise). The auto-bettor reads main directly. pulse.yml dispatches it; it exits in seconds when no NBA / NHL / NFL game
 # starts within 65 minutes, so a dispatch outside the slate spends no Odds API credits.
 on:
   workflow_dispatch:
     inputs:
-      every: {description: 'seconds between checks', default: '120'}
+      every: {description: 'seconds between checks', default: '240'}
 permissions:
   contents: write
 concurrency:
@@ -38,8 +38,8 @@ jobs:
           filter: blob:none
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: props every ${{ inputs.every || '120' }} s while a game starts within 65 minutes
-        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 120 }}'}
+      - name: props every ${{ inputs.every || '240' }} s while a game starts within 65 minutes
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 240 }}'}
         run: |
           git config user.name "props-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           if ! python3 sharp/props_loop.py; then

@@ -27,25 +27,29 @@ jobs:
           fire() { gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/$1/dispatches" -f ref=main >/dev/null 2>&1 && echo "$(date -u +%H:%M) -> $1" || echo "$(date -u +%H:%M) failed $1"; }
           end=$(( $(date +%s) + 55*60 ))
           while [ $(date +%s) -lt $end ]; do
-            h=$(TZ=America/New_York date +%H); m=$(date -u +%M); m=$((10#$m))
-            if [ $h -ge 10 ] || [ $h -le 1 ]; then
+            h=$(TZ=America/New_York date +%H); m=$(date -u +%M); m=$((10#$m)); hh=$((10#$h))
+            # 12/4 (Sean OK, docs/PERF_2026-12-04.md section 3): off-peak gating. The 5-minute tape every 5 minutes 11 AM-10 PM ET and
+            # every 15 minutes 10 PM-11 AM; signals every 10 minutes 9 AM-10 PM ET and every 30 minutes 10 PM-9 AM (replay: 0 rows missed).
+            if [ $hh -ge 11 ] && [ $hh -le 21 ]; then
               fire prices_fast.yml
-            elif [ $(( m % 10 )) -lt 5 ]; then     # 2-10 AM ET (11/1): the 5-minute tape every 10 minutes, so early soccer kickoffs and overnight
-              fire prices_fast.yml                 # Pinnacle moves on NFL / CFB lines are on the move tape (it was tennis only before)
+            elif [ $(( m % 15 )) -lt 5 ]; then
+              fire prices_fast.yml
             fi
+            sig=1
+            if { [ $hh -ge 22 ] || [ $hh -lt 9 ]; } && [ $(( m % 30 )) -ge 5 ]; then sig=0; fi
             case $(( m % 20 )) in                  # 20-minute price log, tracker and publish around the clock (the repo is public: no minute cap)
-              0|1|2|3|4) fire prices.yml; fire signals.yml; fire moves.yml; fire prophetx.yml ;;   # 11/10: ProphetX quotes with the 20-minute prices (its own cron never fired)   # 11/8 (Sean): signals every 10 minutes (a run still going queues the next)
-              10|11|12|13|14) fire signals.yml; fire moves.yml ;;    # 11/4 (Sean): market / sharp board; systems hourly
+              0|1|2|3|4) fire prices.yml; if [ $sig -eq 1 ]; then fire signals.yml; fi; fire moves.yml; fire prophetx.yml ;;   # 11/10: ProphetX quotes with the 20-minute prices (its own cron never fired)   # 11/8 (Sean): signals every 10 minutes (a run still going queues the next)
+              10|11|12|13|14) if [ $sig -eq 1 ]; then fire signals.yml; fi; fire moves.yml ;;    # 11/4 (Sean): market / sharp board; systems hourly
               15|16|17|18|19) fire pages.yml ;;    # workflow_run does not fire for runs started with GITHUB_TOKEN, so publish from here
             esac
             # full tracker (price database + systems engine): every hour at :40, 9:40 AM to 9:40 PM ET (Sean, 11/7: lines that move into a
             # system's range late in the day were missed with three runs a day; systems now fill 1-30 h before the start)
-            mm=$((10#$(TZ=America/New_York date +%M))); hh=$((10#$h))
+            mm=$((10#$(TZ=America/New_York date +%M)))
             if [ $hh -ge 9 ] && [ $hh -le 21 ] && [ $mm -ge 40 ] && [ $mm -lt 45 ]; then fire tracker.yml; fi
-            if [ $hh -eq 5 ] && [ $mm -ge 20 ] && [ $mm -lt 25 ]; then fire novig_quoter.yml; fi
+            if [ $hh -eq 5 ] && [ $mm -ge 20 ] && [ $mm -lt 25 ]; then fire novig_quoter.yml; fi    # 11/12: daily paper Novig quoter (no orders)
             # 12/4: props fast path. Every tick 11 AM to 1 AM ET; the job exits in seconds unless an NBA / NHL / NFL game starts within
             # 65 minutes, and a dispatch while its 55-minute loop runs just waits (concurrency group 'props').
-            if [ $hh -ge 11 ] || [ $hh -le 0 ] || [ $mm -lt 5 ]; then fire props.yml; fi     # overnight: hourly idle pass (grading, heartbeat)    # 11/12: daily paper Novig quoter (no orders)
+            if [ $hh -ge 11 ] || [ $hh -le 0 ] || [ $mm -lt 5 ]; then fire props.yml; fi     # overnight: hourly idle pass (grading, heartbeat)
             sleep 300
           done
           fire pulse.yml
