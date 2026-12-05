@@ -1,57 +1,57 @@
 {
-"updated": "2026-12-05T00:46:33Z",
-"logged": 51138,
-"settled": 51696,
+"updated": "2026-12-05T01:01:30Z",
+"logged": 51185,
+"settled": 51706,
 "rows": {
 "2 legs": {
-"n": 24261,
-"stake": 2651010,
-"maker_pnl": -68794,
+"n": 24266,
+"stake": 2651484,
+"maker_pnl": -68978,
 "pct_of_stakes": -2.6,
 "expected_from_legs": 4.2,
 "hit": 33.9,
 "days": 23
 },
 "3 legs": {
-"n": 21598,
-"stake": 1790873,
-"maker_pnl": 35397,
+"n": 21603,
+"stake": 1791348,
+"maker_pnl": 35872,
 "pct_of_stakes": 2.0,
 "expected_from_legs": 5.7,
 "hit": 25.9,
 "days": 23
 },
 "all": {
-"n": 45859,
-"stake": 4441882,
-"maker_pnl": -33397,
-"pct_of_stakes": -0.8,
+"n": 45869,
+"stake": 4442832,
+"maker_pnl": -33106,
+"pct_of_stakes": -0.7,
 "expected_from_legs": 4.8,
 "hit": 30.1,
 "days": 23
 },
 "different games": {
-"n": 29477,
-"stake": 3064623,
-"maker_pnl": -60982,
+"n": 29485,
+"stake": 3065342,
+"maker_pnl": -60620,
 "pct_of_stakes": -2.0,
 "expected_from_legs": 2.9,
 "hit": 30.7,
 "days": 23
 },
 "different games | 0-3% over": {
-"n": 13103,
-"stake": 1440991,
-"maker_pnl": -62971,
-"pct_of_stakes": -4.4,
+"n": 13107,
+"stake": 1441351,
+"maker_pnl": -62612,
+"pct_of_stakes": -4.3,
 "expected_from_legs": 1.7,
 "hit": 36.4,
 "days": 23
 },
 "different games | 3-8% over": {
-"n": 8493,
-"stake": 1038184,
-"maker_pnl": -27426,
+"n": 8495,
+"stake": 1038378,
+"maker_pnl": -27451,
 "pct_of_stakes": -2.6,
 "expected_from_legs": 4.3,
 "hit": 24.8,
@@ -67,30 +67,30 @@
 "days": 23
 },
 "different games | under legs": {
-"n": 5316,
-"stake": 345501,
-"maker_pnl": 16904,
+"n": 5318,
+"stake": 345668,
+"maker_pnl": 16932,
 "pct_of_stakes": 4.9,
 "expected_from_legs": -3.9,
 "hit": 31.4,
 "days": 23
 },
 "same game": {
-"n": 16382,
-"stake": 1377260,
-"maker_pnl": 27585,
+"n": 16384,
+"stake": 1377489,
+"maker_pnl": 27513,
 "pct_of_stakes": 2.0,
 "expected_from_legs": 8.9,
 "hit": 29.2,
 "days": 23
 },
 "same game | 0-3% over": {
-"n": 1994,
-"stake": 162790,
-"maker_pnl": 13744,
-"pct_of_stakes": 8.4,
+"n": 1995,
+"stake": 162885,
+"maker_pnl": 13839,
+"pct_of_stakes": 8.5,
 "expected_from_legs": 1.5,
-"hit": 35.4,
+"hit": 35.3,
 "days": 23
 },
 "same game | 3-8% over": {
@@ -112,10 +112,10 @@
 "days": 23
 },
 "same game | under legs": {
-"n": 4215,
-"stake": 259742,
-"maker_pnl": -18763,
-"pct_of_stakes": -7.2,
+"n": 4216,
+"stake": 259876,
+"maker_pnl": -18930,
+"pct_of_stakes": -7.3,
 "expected_from_legs": -21.3,
 "hit": 25.6,
 "days": 23
