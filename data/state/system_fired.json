@@ -12553,10 +12553,36 @@
 "edge_pts": -0.65,
 "why": "Novig home side mid 0.268 inside T-1.5h; audit band 20-35c"
 },
+"401873100:wind1014": {
+"tag": "wind1014",
+"fill_id": "4b1477226524",
+"ts": "2026-12-05T16:59:45Z",
+"market": "total",
+"side": "under",
+"line": 43.5,
+"venue": "FD",
+"price": -110,
+"fair": 0.51264,
+"edge_pts": -1.12,
+"why": "Bet Labs wind 10 mph (pull Sat 11:21 AM ET); cross-check MySportsWeather 15 mph, gusts 15 (Open-Meteo 6.3 at T-37h), 50.5F"
+},
+"401873100:wind1014_1h": {
+"tag": "wind1014_1h",
+"fill_id": "7c16444b6173",
+"ts": "2026-12-05T16:59:45Z",
+"market": "1h_total",
+"side": "under",
+"line": 21.5,
+"venue": "Caesars",
+"price": -108,
+"fair": 0.51457,
+"edge_pts": -0.47,
+"why": "Bet Labs wind 10 mph (pull Sat 11:21 AM ET); cross-check MySportsWeather 15 mph, gusts 15 (Open-Meteo 6.3 at T-37h)"
+},
 "401892860:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
-"fill_id": "489ee6e2d329",
-"ts": "2026-12-05T16:40:54Z",
+"fill_id": "8618a254d866",
+"ts": "2026-12-05T16:59:45Z",
 "market": "spread",
 "side": "away",
 "line": 1.5,
@@ -12564,6 +12590,6 @@
 "price": -246,
 "fair": 0.706,
 "edge_pts": -0.52,
-"why": "Novig home side mid 0.297 inside T-1.3h; audit band 20-35c"
+"why": "Novig home side mid 0.297 inside T-1.0h; audit band 20-35c"
 }
 }
