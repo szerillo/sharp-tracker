@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T05:04:05Z",
+ "built": "2026-12-05T05:19:09Z",
  "rows": [
   {
    "cond": "0xb8245c724fad26e30e00ff761320504ac9a075776e0d75b3384b4bfef226b1f0",
@@ -653,6 +653,17 @@
    "other": null,
    "kalshi_against": null,
    "logged": true,
+   "event_id": "401892877",
+   "sport": "nhl",
+   "league": null,
+   "away": "COL",
+   "home": "NYI",
+   "away_name": "Colorado Avalanche",
+   "home_name": "New York Islanders",
+   "game_start": "2026-12-07T18:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -680,7 +691,18 @@
    "other": null,
    "kalshi_against": null,
    "logged": true,
-   "grade": "A",
+   "event_id": "401937106",
+   "sport": "nba",
+   "league": null,
+   "away": "GS",
+   "home": "NO",
+   "away_name": "Golden State Warriors",
+   "home_name": "New Orleans Pelicans",
+   "game_start": "2026-12-08T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -707,6 +729,17 @@
    "other": null,
    "kalshi_against": null,
    "logged": true,
+   "event_id": "401915285",
+   "sport": "soccer",
+   "league": "ucl",
+   "away": "MNC",
+   "home": "BAR",
+   "away_name": "Manchester City",
+   "home_name": "Barcelona",
+   "game_start": "2026-12-08T20:00Z",
+   "side_std": "not_home",
+   "cancel": null,
+   "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -781,7 +814,7 @@
     "usd": 7647,
     "first": "2026-12-04T20:52:05Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.51,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401873095",
@@ -810,21 +843,21 @@
     "clv": -0.36
    },
    "outside": {
-    "n": 199,
-    "won": 97,
+    "n": 200,
+    "won": 98,
     "units": -0.7,
-    "clv": -0.14
+    "clv": -0.12
    }
   },
-  "n": 633,
-  "won": 307,
+  "n": 634,
+  "won": 308,
   "units": -12.46,
   "by_grade": {
    "A": {
-    "n": 426,
-    "won": 200,
+    "n": 427,
+    "won": 201,
     "units": -12.91,
-    "clv": -0.13
+    "clv": -0.12
    },
    "B": {
     "n": 134,
@@ -839,12 +872,12 @@
     "clv": -0.16
    }
   },
-  "units_1u": -23.34,
-  "clv": -0.24,
-  "n_venue": 355,
+  "units_1u": -22.38,
+  "clv": -0.23,
+  "n_venue": 356,
   "units_venue": -4.25,
-  "clv_venue": 0.98,
-  "clv_poly_same": -0.48
+  "clv_venue": 0.99,
+  "clv_poly_same": -0.47
  },
  "sys_tags": {
   "401873098:nfl_fade_fav_bye": {
@@ -911,6 +944,13 @@
     "usd": 251
    }
   },
+  "401937106|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 129
+   }
+  },
   "401892867|ml": {
    "home": {
     "n": 1,
@@ -923,6 +963,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 469
+   }
+  },
+  "401892877|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 151
    }
   },
   "401921760|ml": {
