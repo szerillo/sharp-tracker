@@ -12487,5 +12487,57 @@
 "fair": 0.45553,
 "edge_pts": -2.07,
 "why": "home VAN has lost 5 straight, season over rate 47%: over (mined angle)"
+},
+"401873102:wind1014": {
+"tag": "wind1014",
+"fill_id": "1d67076d6c38",
+"ts": "2026-12-05T14:57:17Z",
+"market": "total",
+"side": "under",
+"line": 42.5,
+"venue": "Novig",
+"price": 103,
+"fair": 0.4841,
+"edge_pts": -0.84,
+"why": "Bet Labs wind 11 mph (pull Sat 6:57 AM ET); cross-check MySportsWeather 20 mph, gusts 32 (Open-Meteo 11.8 at T-37h), 69.8F"
+},
+"401873102:wind1014_1h": {
+"tag": "wind1014_1h",
+"fill_id": "f64537cdd120",
+"ts": "2026-12-05T14:57:17Z",
+"market": "1h_total",
+"side": "under",
+"line": 21.5,
+"venue": "DK",
+"price": -112,
+"fair": 0.51888,
+"edge_pts": -0.94,
+"why": "Bet Labs wind 11 mph (pull Sat 6:57 AM ET); cross-check MySportsWeather 20 mph, gusts 32 (Open-Meteo 11.8 at T-37h)"
+},
+"401937097:nba_roadtrip_over": {
+"tag": "nba_roadtrip_over",
+"fill_id": "9158b71b1665",
+"ts": "2026-12-05T14:57:17Z",
+"market": "total",
+"side": "over",
+"line": 232.5,
+"venue": "Novig",
+"price": 109,
+"fair": 0.48797,
+"edge_pts": 1.05,
+"why": "MIL off 3 straight home games, first road game: over (Bet Labs filter)"
+},
+"401937102:nba_bigfav_over": {
+"tag": "nba_bigfav_over",
+"fill_id": "97a56db2ecb5",
+"ts": "2026-12-05T14:57:17Z",
+"market": "total",
+"side": "over",
+"line": 228.5,
+"venue": "FD",
+"price": -110,
+"fair": 0.5,
+"edge_pts": -2.38,
+"why": "DEN is 86% on the moneyline: over (mined angle)"
 }
 }
