@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T14:20:18Z",
+ "built": "2026-12-05T14:36:05Z",
  "rows": [
   {
    "cond": "0x9f870c911a1af4af0ee4f7413bffd0971a06fb0e566321baa62a406b864b44fc",
@@ -63,7 +63,7 @@
    "best_rank": 71,
    "usd": 428,
    "paid": 0.54,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/bun-fre-hof-2026-12-05",
    "other": null,
@@ -82,7 +82,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5284,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-05T03:03:00Z",
     "fair": 0.5284,
@@ -110,7 +110,7 @@
    "best_rank": 132,
    "usd": 210,
    "paid": 0.46,
-   "ask": 0.44,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/bun-aug-koe-2026-12-05-more-markets",
    "other": null,
@@ -237,12 +237,7 @@
    "home_name": "Michigan Wolverines",
    "game_start": "2026-12-05T17:00Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "B",
    "inside_fair": false,
@@ -293,8 +288,8 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": true,
-   "grade": "A",
+   "money_with": false,
+   "grade": "B",
    "inside_fair": false,
    "fair_board": 0.5277,
    "books": {
@@ -1024,6 +1019,53 @@
    }
   },
   {
+   "cond": "0x7991085910358cd6d8bae786158661e6962a4beb07da0d377936ae34cd91ac18",
+   "slug": "nfl-lac-tb-2026-12-06",
+   "title": "Chargers vs. Buccaneers",
+   "mtype": "ml",
+   "start": "2026-12-06T18:00:00Z",
+   "bet": "Chargers ML",
+   "side": "Chargers",
+   "flagged": "2026-12-05T14:34:10Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 1815,
+   "paid": 0.28,
+   "ask": 0.28,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-lac-tb-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873101",
+   "sport": "nfl",
+   "league": null,
+   "away": "LAC",
+   "home": "TB",
+   "away_name": "Los Angeles Chargers",
+   "home_name": "Tampa Bay Buccaneers",
+   "game_start": "2026-12-06T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.2743,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-05T03:03:00Z",
+    "fair": 0.2743,
+    "q": {
+     "Novig": 0.286,
+     "FD": 0.2899,
+     "DK": 0.2907,
+     "Caesars": 0.2985
+    }
+   }
+  },
+  {
    "cond": "0x6add09720e46f7439a377243a4678e2300ce50c16f0bd5e62ada7d61c26695a2",
    "slug": "nfl-phi-ari-2026-12-06",
    "title": "Eagles vs. Cardinals",
@@ -1285,7 +1327,7 @@
    "best_rank": 71,
    "usd": 284,
    "paid": 0.64,
-   "ask": 0.56,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/bun-lei-mai-2026-12-05",
    "other": {
@@ -1294,7 +1336,7 @@
     "usd": 3914,
     "first": "2026-12-02T19:15:49Z"
    },
-   "exit_bid": 0.55,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401884717",
@@ -1310,7 +1352,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.6177,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1447,6 +1489,13 @@
     "usd": 7647
    }
   },
+  "401873101|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 1815
+   }
+  },
   "401873104|ml": {
    "home": {
     "n": 1,
@@ -1541,6 +1590,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 228
+   }
+  },
+  "401909538|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 240
    }
   },
   "401906809|ml": {
