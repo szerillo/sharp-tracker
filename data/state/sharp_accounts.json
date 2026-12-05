@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T22:24:26Z",
+ "built": "2026-12-05T22:32:25Z",
  "rows": [
   {
    "cond": "0xf9eaf5159b36cba5fb9c13d3fa23133b99d21d6bcf86454bda6bd5d0c4b445d8",
@@ -176,7 +176,7 @@
    "best_rank": 49,
    "usd": 3566,
    "paid": 0.55,
-   "ask": 0.57,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-smu-depaul-2026-12-05",
    "other": null,
@@ -278,8 +278,8 @@
    "game_start": "2026-12-06T00:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
-   "grade": "A",
+   "money_with": false,
+   "grade": "B",
    "inside_fair": false,
    "fair_board": null,
    "books": {
@@ -322,10 +322,10 @@
    "game_start": "2026-12-06T01:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": false,
-   "grade": "B",
+   "money_with": true,
+   "grade": "A",
    "inside_fair": false,
-   "fair_board": 0.4804,
+   "fair_board": null,
    "books": null
   },
   {
@@ -966,6 +966,53 @@
    }
   },
   {
+   "cond": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
+   "slug": "nba-orl-cle-2026-12-06",
+   "title": "Magic vs. Cavaliers",
+   "mtype": "ml",
+   "start": "2026-12-06T23:00:00Z",
+   "bet": "Magic ML",
+   "side": "Magic",
+   "flagged": "2026-12-05T22:00:04Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 298,
+   "paid": 0.458,
+   "ask": 0.47,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-cle-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937098",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "CLE",
+   "away_name": "Orlando Magic",
+   "home_name": "Cleveland Cavaliers",
+   "game_start": "2026-12-06T23:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "inside_fair": false,
+   "fair_board": 0.4487,
+   "books": {
+    "at": "2026-12-05T21:02:24Z",
+    "fair": 0.4487,
+    "q": {
+     "Novig": 0.4624,
+     "DK": 0.4695,
+     "FD": 0.4762,
+     "Kalshi": 0.48
+    }
+   }
+  },
+  {
    "cond": "0x20e339079c8bf8d7df526a74d72309e50cc400389457cf881ad112d26095d205",
    "slug": "nba-lal-okc-2026-12-06",
    "title": "Lakers vs. Thunder",
@@ -1028,7 +1075,7 @@
    "best_rank": 104,
    "usd": 179,
    "paid": 0.55,
-   "ask": 0.59,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -1046,8 +1093,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.5059,
    "inside_fair": false,
+   "fair_board": 0.5059,
    "books": {
     "at": "2026-12-05T21:02:24Z",
     "fair": 0.5059,
@@ -1075,7 +1122,7 @@
    "best_rank": 104,
    "usd": 151,
    "paid": 0.41,
-   "ask": 0.43,
+   "ask": 0.42,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-col-nyi-2026-12-07",
    "other": null,
@@ -1216,62 +1263,6 @@
    "fair_board": 0.526,
    "inside_fair": false,
    "books": null
-  },
-  {
-   "cond": "0x883f62fe7361a14fd618db2a69e92cabbd52a478a9f8d67975fc68486821ac1e",
-   "slug": "nba-orl-cle-2026-12-06",
-   "title": "Magic vs. Cavaliers",
-   "mtype": "ml",
-   "start": "2026-12-06T23:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-12-05T22:00:04Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 298,
-   "paid": 0.458,
-   "ask": 0.47,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-cle-2026-12-06",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.0,
-    "now": 55.0,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401937098",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "CLE",
-   "away_name": "Orlando Magic",
-   "home_name": "Cleveland Cavaliers",
-   "game_start": "2026-12-06T23:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "inside_fair": false,
-   "fair_board": 0.4487,
-   "books": {
-    "at": "2026-12-05T21:02:24Z",
-    "fair": 0.4487,
-    "q": {
-     "Novig": 0.4624,
-     "DK": 0.4695,
-     "FD": 0.4762,
-     "Kalshi": 0.48
-    }
-   }
   }
  ],
  "record": {
@@ -1471,13 +1462,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 151
-   }
-  },
-  "401909508|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 3566
    }
   },
   "401925051|ml": {
