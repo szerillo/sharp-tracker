@@ -1,5 +1,5 @@
 {
- "built": "2026-12-05T01:16:06Z",
+ "built": "2026-12-05T01:23:33Z",
  "rows": [
   {
    "cond": "0xd031fb86b2b8778671723b23b79e1ebf310c88cb9db731c9160b65cc985f40fb",
@@ -109,7 +109,7 @@
    "game_start": "2026-12-05T01:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.4926,
@@ -159,6 +159,53 @@
    "inside_fair": false,
    "fair_board": 0.5078,
    "books": null
+  },
+  {
+   "cond": "0xb8245c724fad26e30e00ff761320504ac9a075776e0d75b3384b4bfef226b1f0",
+   "slug": "cbb-norfst-flam-2026-12-04",
+   "title": "Norfolk State Spartans vs. Florida A&M Rattlers",
+   "mtype": "ml",
+   "start": "2026-12-05T01:30:00Z",
+   "bet": "Norfolk State Spartans ML",
+   "side": "Norfolk State Spartans",
+   "flagged": "2026-12-05T01:18:53Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 116,
+   "usd": 346,
+   "paid": 0.74,
+   "ask": 0.75,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-norfst-flam-2026-12-04",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401925899",
+   "sport": "cbb",
+   "league": null,
+   "away": "FAMU",
+   "home": "NORF",
+   "away_name": "Florida A&M Rattlers",
+   "home_name": "Norfolk State Spartans",
+   "game_start": "2026-12-05T01:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.7393,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-05T01:05:30Z",
+    "fair": 0.7393,
+    "q": {
+     "Novig": 0.7408,
+     "Kalshi": 0.75,
+     "DK": 0.7647,
+     "Caesars": 0.7701
+    }
+   }
   },
   {
    "cond": "0xeb6a1eb4ac1e68f1a60adfe74ee245b35f98df09ea1ac8ecf8b6924ff1658973",
@@ -807,7 +854,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.38,
-   "ask": 0.39,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
    "other": null,
@@ -914,7 +961,7 @@
     "usd": 7647,
     "first": "2026-12-04T20:52:05Z"
    },
-   "exit_bid": 0.49,
+   "exit_bid": 0.5,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401873095",
@@ -1077,6 +1124,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 164
+   }
+  },
+  "401925899|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 116,
+    "usd": 346
    }
   },
   "401918951|ml": {
