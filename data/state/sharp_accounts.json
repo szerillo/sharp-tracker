@@ -1,44 +1,6 @@
 {
- "built": "2026-12-05T20:59:11Z",
+ "built": "2026-12-05T21:06:44Z",
  "rows": [
-  {
-   "cond": "0x08568221b6005fab0d2ff7741c2503d9c56a6b390ca8ca5dab8006c480054a97",
-   "slug": "cbb-mich-lou-2026-12-05",
-   "title": "Michigan Wolverines vs. Louisville Cardinals",
-   "mtype": "spread",
-   "start": "2026-12-05T17:00:00Z",
-   "bet": "Michigan Wolverines +5.5",
-   "side": "Michigan Wolverines",
-   "flagged": "2026-12-05T13:37:04Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 49,
-   "usd": 144,
-   "paid": 0.54,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/cbb-mich-lou-2026-12-05",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401918951",
-   "sport": "cbb",
-   "league": null,
-   "away": "LOU",
-   "home": "MICH",
-   "away_name": "Louisville Cardinals",
-   "home_name": "Michigan Wolverines",
-   "game_start": "2026-12-05T17:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.5043,
-   "books": null
-  },
   {
    "cond": "0x11bc44107d753fc7d88f9507c73b83a2f6c8a31aa8bf12d474eb1b85c311195a",
    "slug": "cbb-nebr-creigh-2026-12-05",
@@ -216,7 +178,7 @@
    "best_rank": 49,
    "usd": 711,
    "paid": 0.529,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-usc-ore-2026-12-05",
    "other": null,
@@ -906,9 +868,12 @@
    "game_start": "2026-12-06T18:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "fair_board": null,
@@ -1072,7 +1037,7 @@
    "best_rank": 104,
    "usd": 151,
    "paid": 0.41,
-   "ask": 0.42,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-col-nyi-2026-12-07",
    "other": null,
@@ -1391,13 +1356,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 151
-   }
-  },
-  "401921880|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 711
    }
   },
   "401923403|total": {
