@@ -11443,7 +11443,11 @@
 "price": -300,
 "fair": null,
 "edge_pts": null,
-"why": "DET (favourite) off 10 days: dog ATL"
+"why": "DET (favourite) off 10 days: dog ATL",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_fade_fav_bye vs xch_homedog_fade)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "nfl_fade_fav_bye vs xch_homedog_fade"
 },
 "401873092:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -11562,7 +11566,11 @@
 "price": -100,
 "fair": 0.49214,
 "edge_pts": -0.79,
-"why": "GB (favourite) off 11 days: dog NO"
+"why": "GB (favourite) off 11 days: dog NO",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_fade_fav_bye vs xch_homedog_fade)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "nfl_fade_fav_bye vs xch_homedog_fade"
 },
 "401873104:nfl_fade_fav_bye": {
 "tag": "nfl_fade_fav_bye",
@@ -11706,7 +11714,11 @@
 "price": -117,
 "fair": 0.52559,
 "edge_pts": -1.44,
-"why": "CLE +7.5 at home"
+"why": "CLE +7.5 at home",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_home_dog_7510 vs xch_homedog_fade)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "nfl_home_dog_7510 vs xch_homedog_fade"
 },
 "401892827:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
@@ -12686,7 +12698,11 @@
 "price": -109,
 "fair": 0.51197,
 "edge_pts": -1.05,
-"why": "NYG +7.5 at home"
+"why": "NYG +7.5 at home",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_home_dog_7510 vs xch_homedog_fade)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "nfl_home_dog_7510 vs xch_homedog_fade"
 },
 "401909453:nba_momentum:ml": {
 "tag": "nba_momentum",
@@ -12796,5 +12812,90 @@
 "void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_pl_dog_bigml)",
 "void_at": "2026-12-06T04:11:17Z",
 "untracked": "nhl_skid_fade_road vs nhl_pl_dog_bigml"
+},
+"401873097:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "0c004af5189e",
+"ts": "2026-12-06T16:32:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -336,
+"fair": 0.7636,
+"edge_pts": -0.68,
+"why": "Novig home side mid 0.237 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_home_dog_7510)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "xch_homedog_fade vs nfl_home_dog_7510"
+},
+"401873102:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "983037e705e4",
+"ts": "2026-12-06T16:32:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -200,
+"fair": 0.65281,
+"edge_pts": -1.39,
+"why": "Novig home side mid 0.343 inside T-1.5h; audit band 20-35c",
+"now": {
+"venue": "Novig",
+"price": -200
+}
+},
+"401873095:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "5b58e9dd03ae",
+"ts": "2026-12-06T16:32:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -336,
+"fair": 0.76457,
+"edge_pts": -0.58,
+"why": "Novig home side mid 0.237 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_home_dog_7510)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "xch_homedog_fade vs nfl_home_dog_7510"
+},
+"401873099:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "ba278ce26ad3",
+"ts": "2026-12-06T16:32:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -272,
+"fair": 0.73055,
+"edge_pts": -0.04,
+"why": "Novig home side mid 0.278 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
+},
+"401873098:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "19339be01f91",
+"ts": "2026-12-06T16:32:21Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -293,
+"fair": 0.73951,
+"edge_pts": -0.63,
+"why": "Novig home side mid 0.263 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
+"void_at": "2026-12-06T16:32:21Z",
+"untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
 }
 }
