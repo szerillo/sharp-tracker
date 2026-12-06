@@ -1,11 +1,11 @@
 {
- "built": "2026-12-06T05:11:32Z",
+ "built": "2026-12-06T06:09:24Z",
  "record": {
-  "n": 449,
+  "n": 450,
   "won": 201,
-  "lost": 248,
-  "units": -1.58,
-  "roi": -1.4
+  "lost": 249,
+  "units": -1.83,
+  "roi": -1.6
  },
  "record_sb4": {
   "n": 11,
@@ -19,11 +19,11 @@
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
   "n": 100,
   "all_checkable": {
-   "n": 175,
+   "n": 176,
    "won": 78,
-   "lost": 97,
-   "units": -0.91,
-   "roi": -2.1
+   "lost": 98,
+   "units": -1.16,
+   "roi": -2.6
   },
   "half1": {
    "n": 50,
@@ -41,31 +41,5 @@
   },
   "verdict": "KILL (a half is not positive): ask Sean to confirm"
  },
- "rows": [
-  {
-   "key": "401909765|ml|away",
-   "sport": "cbb",
-   "event_id": "401909765",
-   "game": "CSU @ COLO",
-   "start": "2026-12-06T03:00Z",
-   "market": "ml",
-   "side": "away",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.3871,
-   "fair": 0.3978,
-   "fair_power": 0.3919,
-   "venue_fair": 0.3798,
-   "fair_gap": 1.8,
-   "ev": 2.8,
-   "move": 1.6,
-   "flagged": "2026-12-05T20:07:29Z",
-   "venue_ts": "2026-12-05T19:45:26Z",
-   "pin_ts": "2026-12-05T19:45:26Z",
-   "qty_best": 82920,
-   "wide": false,
-   "team": "CSU",
-   "checkable": true
-  }
- ]
+ "rows": []
 }
