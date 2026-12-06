@@ -13067,113 +13067,6 @@
 "edge_pts": -1.26,
 "why": "Novig spread mid 0.527 at T-6h -> 0.482 now (-4.5c); continuation (audit section 3, NBA only)"
 },
-"401937100:nba_momentum:spread": {
-"tag": "nba_momentum",
-"fill_id": "f219b3ec117d",
-"ts": "2026-12-06T22:32:01Z",
-"market": "spread",
-"side": "away",
-"line": 7.5,
-"venue": "Kalshi",
-"price": -117,
-"fair": 0.50394,
-"edge_pts": -3.61,
-"why": "Kalshi spread mid 0.535 at T-6h -> 0.485 now (-5.0c); continuation (audit section 3, NBA only)",
-"now": {
-"venue": "Novig",
-"price": -105
-},
-"ladder": [
-{
-"line": 9.5,
-"steps": -4,
-"venue": "Novig",
-"price": -142,
-"cost": 0.5873,
-"fair": 0.5765,
-"loss": -0.0244
-},
-{
-"line": 8.5,
-"steps": -2,
-"venue": "Novig",
-"price": -126,
-"cost": 0.5574,
-"fair": 0.5465,
-"loss": -0.0243
-},
-{
-"line": 7.5,
-"steps": 0,
-"venue": "Novig",
-"price": -105,
-"cost": 0.5125,
-"fair": 0.5039,
-"loss": -0.0267
-},
-{
-"line": 6.5,
-"steps": 2,
-"venue": "Novig",
-"price": 112,
-"cost": 0.4725,
-"fair": 0.4655,
-"loss": -0.0283
-},
-{
-"line": 5.5,
-"steps": 4,
-"venue": "Novig",
-"price": 124,
-"cost": 0.4474,
-"fair": 0.4335,
-"loss": -0.0213
-}
-],
-"bet_to": {
-"line": 5.5,
-"steps": 4,
-"venue": "Novig",
-"price": 124,
-"cost": 0.4474,
-"fair": 0.4335,
-"loss": -0.0213
-}
-},
-"401892874:xch_homedog_fade:ml": {
-"tag": "xch_homedog_fade",
-"fill_id": "bb9f5936d7ae",
-"ts": "2026-12-06T22:32:01Z",
-"market": "ml",
-"side": "away",
-"line": null,
-"venue": "Novig",
-"price": -209,
-"fair": 0.66799,
-"edge_pts": -0.86,
-"why": "Novig home side mid 0.333 inside T-1.5h; audit band 20-35c",
-"now": {
-"venue": "Novig",
-"price": -209
-}
-},
-"401892873:xch_homedog_fade:spread": {
-"tag": "xch_homedog_fade",
-"fill_id": "c7885d44c1d3",
-"ts": "2026-12-06T22:32:01Z",
-"market": "spread",
-"side": "away",
-"line": 1.5,
-"venue": "Novig",
-"price": -224,
-"fair": 0.68575,
-"edge_pts": -0.57,
-"why": "Novig home side mid 0.318 inside T-1.5h; audit band 20-35c",
-"now": {
-"venue": "Novig",
-"price": -224
-}
-},
 "401937100:nba_momentum:ml": {
 "tag": "nba_momentum",
 "fill_id": "bbad73b8917b",
@@ -13186,5 +13079,44 @@
 "fair": 0.29835,
 "edge_pts": -1.81,
 "why": "Novig ml mid 0.742 at T-6h -> 0.693 now (-5.0c); continuation (audit section 3, NBA only)"
+},
+"401937100:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "f73998b25971",
+"ts": "2026-12-06T22:44:14Z",
+"market": "spread",
+"side": "away",
+"line": 7.5,
+"venue": "Novig",
+"price": -123,
+"fair": 0.53013,
+"edge_pts": -2.23,
+"why": "Novig spread mid 0.522 at T-6h -> 0.460 now (-6.2c); continuation (audit section 3, NBA only)"
+},
+"401892873:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "052a88389e53",
+"ts": "2026-12-06T22:44:14Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -224,
+"fair": 0.68575,
+"edge_pts": -0.57,
+"why": "Novig home side mid 0.318 inside T-1.3h; audit band 20-35c"
+},
+"401892874:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "fa592994d2f3",
+"ts": "2026-12-06T22:44:14Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -209,
+"fair": 0.66751,
+"edge_pts": -0.91,
+"why": "Novig home side mid 0.333 inside T-1.3h; audit band 20-35c"
 }
 }
