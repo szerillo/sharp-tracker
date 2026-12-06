@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T23:24:05Z",
+ "built": "2026-12-06T23:31:35Z",
  "rows": [
   {
    "cond": "0xfe8cf19dbdfb63fb97b2b2f372ebba765d4d97e67cb6e2301f638e5f2d3e7843",
@@ -293,7 +293,7 @@
    "best_rank": 104,
    "usd": 179,
    "paid": 0.55,
-   "ask": 0.62,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -316,28 +316,27 @@
    "books": null
   },
   {
-   "cond": "0xd2112c79d4caeee4be571a5fcb6842e94148da678b62f6d033b6a3f30941b8f8",
+   "cond": "0x57b16da4164a980877870161d6ca08e47ebf25493352bc39d582bd9299fc9105",
    "slug": "nba-lac-min-2026-12-06",
    "title": "Clippers vs. Timberwolves",
-   "mtype": "total",
+   "mtype": "ml",
    "start": "2026-12-07T00:00:00Z",
-   "bet": "Under 217.5",
-   "side": "Under",
-   "flagged": "2026-12-06T14:44:25Z",
-   "why": "2 top-200 accounts",
+   "bet": "Clippers ML",
+   "side": "Clippers",
+   "flagged": "2026-12-06T23:31:11Z",
+   "why": "a top-50 account",
    "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 58,
-   "usd": 1356,
-   "paid": 0.51,
-   "ask": 0.53,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 8741,
+   "paid": 0.313,
+   "ask": 0.34,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
    "kalshi_against": null,
-   "logged": false,
-   "ladder": true,
+   "logged": true,
    "event_id": "401937100",
    "sport": "nba",
    "league": null,
@@ -346,13 +345,22 @@
    "away_name": "LA Clippers",
    "home_name": "Minnesota Timberwolves",
    "game_start": "2026-12-07T00:00Z",
-   "side_std": "under",
+   "side_std": "away",
    "cancel": null,
    "money_with": false,
-   "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
+   "grade": "watch",
+   "fair_board": 0.2984,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-06T22:52:29Z",
+    "fair": 0.2984,
+    "q": {
+     "FD": 0.2941,
+     "DK": 0.3012,
+     "Caesars": 0.3106,
+     "Novig": 0.3164
+    }
+   }
   },
   {
    "cond": "0xe227e1e9775b81bdaa3001f728c10217df4b23cf652db4486590767c38218044",
@@ -747,6 +755,51 @@
    "fair_board": 0.5189,
    "inside_fair": false,
    "books": null
+  },
+  {
+   "cond": "0xd2112c79d4caeee4be571a5fcb6842e94148da678b62f6d033b6a3f30941b8f8",
+   "slug": "nba-lac-min-2026-12-06",
+   "title": "Clippers vs. Timberwolves",
+   "mtype": "total",
+   "start": "2026-12-07T00:00:00Z",
+   "bet": "Under 217.5",
+   "side": "Under",
+   "flagged": "2026-12-06T14:44:25Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 58,
+   "usd": 1356,
+   "paid": 0.51,
+   "ask": 0.51,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 112,
+    "usd": 6052,
+    "first": "2026-12-06T23:31:13Z"
+   },
+   "exit_bid": 0.5,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401937100",
+   "sport": "nba",
+   "league": null,
+   "away": "LAC",
+   "home": "MIN",
+   "away_name": "LA Clippers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-07T00:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   }
  ],
  "record": {
@@ -764,7 +817,7 @@
     "clv": -0.1
    }
   },
-  "n": 666,
+  "n": 667,
   "won": 323,
   "units": -14.93,
   "by_grade": {
@@ -781,14 +834,14 @@
     "clv": -0.67
    },
    "watch": {
-    "n": 73,
+    "n": 74,
     "won": 31,
     "units": -2.09,
-    "clv": -0.16
+    "clv": -0.05
    }
   },
-  "units_1u": -28.37,
-  "clv": -0.25,
+  "units_1u": -29.37,
+  "clv": -0.24,
   "n_venue": 376,
   "units_venue": -5.01,
   "clv_venue": 1.06,
@@ -810,6 +863,14 @@
     "best_rank": 197,
     "usd": 132
    }
+  },
+  "401937100:nba_momentum:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 8741
+   },
+   "against": null
   },
   "401937100:nba_momentum:spread": {
    "with": {
@@ -834,6 +895,11 @@
     "n": 3,
     "best_rank": 58,
     "usd": 1535
+   },
+   "over": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 6052
    }
   },
   "401937100|spread": {
@@ -841,6 +907,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 217
+   }
+  },
+  "401937100|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 8741
    }
   },
   "401937101|ml": {
