@@ -1,11 +1,11 @@
 {
- "built": "2026-12-06T21:08:48Z",
+ "built": "2026-12-06T21:26:14Z",
  "record": {
-  "n": 450,
+  "n": 451,
   "won": 201,
-  "lost": 249,
-  "units": -1.83,
-  "roi": -1.6
+  "lost": 250,
+  "units": -2.08,
+  "roi": -1.8
  },
  "record_sb4": {
   "n": 11,
@@ -19,11 +19,11 @@
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
   "n": 100,
   "all_checkable": {
-   "n": 176,
+   "n": 177,
    "won": 78,
-   "lost": 98,
-   "units": -1.16,
-   "roi": -2.6
+   "lost": 99,
+   "units": -1.41,
+   "roi": -3.2
   },
   "half1": {
    "n": 50,
@@ -41,31 +41,5 @@
   },
   "verdict": "KILL (a half is not positive): ask Sean to confirm"
  },
- "rows": [
-  {
-   "key": "401924860|ml|home",
-   "sport": "cbb",
-   "event_id": "401924860",
-   "game": "SIE @ QUIN",
-   "start": "2026-12-06T19:00Z",
-   "market": "ml",
-   "side": "home",
-   "line": null,
-   "venue": "Novig",
-   "price": 0.3619,
-   "fair": 0.3717,
-   "fair_power": 0.3641,
-   "venue_fair": 0.3552,
-   "fair_gap": 1.6,
-   "ev": 2.7,
-   "move": 1.1,
-   "flagged": "2026-12-06T15:03:47Z",
-   "venue_ts": "2026-12-06T14:47:30Z",
-   "pin_ts": "2026-12-06T14:47:30Z",
-   "qty_best": 116335,
-   "wide": false,
-   "team": "QUIN",
-   "checkable": true
-  }
- ]
+ "rows": []
 }
