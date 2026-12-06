@@ -11583,7 +11583,11 @@
 "price": -108,
 "fair": 0.51636,
 "edge_pts": -0.36,
-"why": "PHI (favourite) off 10 days: dog ARI"
+"why": "PHI (favourite) off 10 days: dog ARI",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_fade_fav_bye vs xch_homedog_fade)",
+"void_at": "2026-12-06T19:40:48Z",
+"untracked": "nfl_fade_fav_bye vs xch_homedog_fade"
 },
 "401910061:nba_badteams_under": {
 "tag": "nba_badteams_under",
@@ -12906,5 +12910,22 @@
 "fair": 0.65209,
 "edge_pts": -0.97,
 "why": "Novig home side mid 0.347 inside T-1.3h; audit band 20-35c"
+},
+"401873104:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "0038146a5dd5",
+"ts": "2026-12-06T19:38:33Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -200,
+"fair": 0.65881,
+"edge_pts": -0.79,
+"why": "Novig home side mid 0.343 inside T-1.4h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
+"void_at": "2026-12-06T19:40:48Z",
+"untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
 }
 }
