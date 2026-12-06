@@ -1,5 +1,5 @@
 {
-"built": "2026-12-06T20:52:49Z",
+"built": "2026-12-06T21:00:40Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,26 +8,6 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
-{
-"event_id": "401892872",
-"market": "ml",
-"line": null,
-"start": "2026-12-06T22:00Z",
-"side": "home",
-"yes_side": "home",
-"home": "St. Louis Blues",
-"away": "Nashville Predators",
-"game": "Nashville Predators @ St. Louis Blues",
-"bet": "St. Louis Blues moneyline",
-"share": 0.791,
-"usd": 4262,
-"trades": 97,
-"price": 0.59,
-"mins_to_start": 67,
-"flag": true,
-"ticker": "KXNHLGAME-26DEC06NSHSTL-NSH",
-"window_h": 6
-},
 {
 "event_id": "401892872",
 "market": "total",
@@ -43,7 +23,7 @@
 "usd": 999,
 "trades": 11,
 "price": 0.57,
-"mins_to_start": 67,
+"mins_to_start": 59,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC06NSHSTL-6",
 "window_h": 6
@@ -63,7 +43,7 @@
 "usd": 10379,
 "trades": 244,
 "price": 0.45,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC06SJPIT-SJ",
 "window_h": 6
@@ -83,7 +63,7 @@
 "usd": 881,
 "trades": 16,
 "price": 0.66,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC06SJPIT-PIT2",
 "window_h": 6
@@ -103,9 +83,29 @@
 "usd": 2714,
 "trades": 38,
 "price": 0.57,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC06SJPIT-7",
+"window_h": 6
+},
+{
+"event_id": "401892872",
+"market": "ml",
+"line": null,
+"start": "2026-12-06T22:00Z",
+"side": "away",
+"yes_side": "home",
+"home": "St. Louis Blues",
+"away": "Nashville Predators",
+"game": "Nashville Predators @ St. Louis Blues",
+"bet": "Nashville Predators moneyline",
+"share": -0.068,
+"usd": 8284,
+"trades": 110,
+"price": 0.43,
+"mins_to_start": 59,
+"flag": false,
+"ticker": "KXNHLGAME-26DEC06NSHSTL-NSH",
 "window_h": 6
 },
 {
@@ -123,7 +123,7 @@
 "usd": 492,
 "trades": 14,
 "price": 0.79,
-"mins_to_start": 67,
+"mins_to_start": 59,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC06NSHSTL-NSH2",
 "window_h": 6
@@ -140,12 +140,12 @@
 "game": "Edmonton Oilers @ Chicago Blackhawks",
 "bet": "Edmonton Oilers moneyline",
 "share": -0.958,
-"usd": 3462,
-"trades": 74,
-"price": 0.67,
-"mins_to_start": 187,
+"usd": 3471,
+"trades": 78,
+"price": 0.66,
+"mins_to_start": 179,
 "flag": false,
-"ticker": "KXNHLGAME-26DEC06EDMCHI-EDM",
+"ticker": "KXNHLGAME-26DEC06EDMCHI-CHI",
 "window_h": 6
 },
 {
@@ -159,13 +159,13 @@
 "away": "Ottawa Senators",
 "game": "Ottawa Senators @ Montreal Canadiens",
 "bet": "Montreal Canadiens moneyline",
-"share": 0.319,
-"usd": 861,
-"trades": 46,
-"price": 0.52,
-"mins_to_start": 187,
+"share": 0.407,
+"usd": 988,
+"trades": 48,
+"price": 0.54,
+"mins_to_start": 179,
 "flag": false,
-"ticker": "KXNHLGAME-26DEC06OTTMTL-OTT",
+"ticker": "KXNHLGAME-26DEC06OTTMTL-MTL",
 "window_h": 6
 },
 {
@@ -183,7 +183,7 @@
 "usd": 315,
 "trades": 8,
 "price": 0.56,
-"mins_to_start": 187,
+"mins_to_start": 179,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC06EDMCHI-6",
 "window_h": 6
@@ -200,10 +200,10 @@
 "game": "Edmonton Oilers @ Chicago Blackhawks",
 "bet": "Edmonton Oilers -1.5",
 "share": -0.997,
-"usd": 1421,
-"trades": 13,
+"usd": 1484,
+"trades": 14,
 "price": 0.43,
-"mins_to_start": 187,
+"mins_to_start": 179,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC06EDMCHI-EDM2",
 "window_h": 6
@@ -223,7 +223,7 @@
 "usd": 257,
 "trades": 8,
 "price": 0.56,
-"mins_to_start": 187,
+"mins_to_start": 179,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC06OTTMTL-6",
 "window_h": 6
@@ -239,13 +239,13 @@
 "away": "Buffalo Sabres",
 "game": "Buffalo Sabres @ Seattle Kraken",
 "bet": "Seattle Kraken moneyline",
-"share": 0.096,
-"usd": 173,
-"trades": 28,
+"share": 0.293,
+"usd": 221,
+"trades": 31,
 "price": 0.39,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
-"ticker": "KXNHLGAME-26DEC06BUFSEA-SEA",
+"ticker": "KXNHLGAME-26DEC06BUFSEA-BUF",
 "window_h": 6
 },
 {
@@ -259,11 +259,11 @@
 "away": "Winnipeg Jets",
 "game": "Winnipeg Jets @ Anaheim Ducks",
 "bet": "Anaheim Ducks moneyline",
-"share": 0.644,
-"usd": 156,
-"trades": 24,
+"share": 0.708,
+"usd": 190,
+"trades": 28,
 "price": 0.58,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC06WPGANA-ANA",
 "window_h": 6
@@ -283,7 +283,7 @@
 "usd": 6,
 "trades": 3,
 "price": 0.53,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC06BUFSEA-7",
 "window_h": 6
@@ -303,7 +303,7 @@
 "usd": 48,
 "trades": 2,
 "price": 0.35,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC06WPGANA-8",
 "window_h": 6
@@ -323,7 +323,7 @@
 "usd": 18,
 "trades": 1,
 "price": 0.37,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC06WPGANA-ANA2",
 "window_h": 6
@@ -343,7 +343,7 @@
 "usd": 51,
 "trades": 2,
 "price": 0.61,
-"mins_to_start": 247,
+"mins_to_start": 239,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC06BUFSEA-BUF2",
 "window_h": 6
@@ -354,5 +354,5 @@
 "won": 305,
 "units": 2.52
 },
-"n_flagged": 2
+"n_flagged": 1
 }
