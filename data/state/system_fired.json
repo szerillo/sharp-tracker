@@ -11936,13 +11936,6 @@
 "edge_pts": -1.92,
 "why": "BUF off 10 days"
 },
-"401873105:nfl_home_dog_7510": {
-"tag": "nfl_home_dog_7510",
-"stacked": true,
-"market": "spread",
-"side": "home",
-"why": "NE +9.5 at home (same bet already taken by a higher-priority rule)"
-},
 "401892840:nhl_loss_streak_over": {
 "tag": "nhl_loss_streak_over",
 "fill_id": "3d9f9e368bbd",
@@ -12952,7 +12945,11 @@
 "price": -200,
 "fair": 0.65881,
 "edge_pts": -0.79,
-"why": "Novig home side mid 0.343 inside T-1.1h; audit band 20-35c"
+"why": "Novig home side mid 0.343 inside T-1.1h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
+"void_at": "2026-12-06T20:34:24Z",
+"untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
 },
 "401873105:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -12970,5 +12967,26 @@
 "void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
 "void_at": "2026-12-06T19:57:19Z",
 "untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
+},
+"401937096:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "98566dd0a754",
+"ts": "2026-12-06T20:12:14Z",
+"market": "total",
+"side": "under",
+"line": 220.5,
+"venue": "Novig",
+"price": -116,
+"fair": 0.52121,
+"edge_pts": -1.63,
+"why": "Novig total mid 0.510 at T-6h -> 0.472 now (-3.8c); continuation (audit section 3, NBA only)",
+"restored": true
+},
+"401873105:nfl_home_dog_7510": {
+"tag": "nfl_home_dog_7510",
+"stacked": true,
+"market": "spread",
+"side": "home",
+"why": "NE +9.5 at home (same bet already taken by a higher-priority rule)"
 }
 }
