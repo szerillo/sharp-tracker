@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T13:21:49Z",
+ "built": "2026-12-06T13:36:47Z",
  "rows": [
   {
    "cond": "0xf0ab364ce45c061ff8279be4e0397d51ab8a57f1dcd66984337658aa607f5ac1",
@@ -38,6 +38,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x284cabf420ba1c046a2b460e74385564b58c12952b8dbb067258c3e76abc7631",
+   "slug": "cbb-mary-ohiost-2026-12-06",
+   "title": "Maryland Terrapins vs. Ohio State Buckeyes",
+   "mtype": "total",
+   "start": "2026-12-06T17:00:00Z",
+   "bet": "Under 154.5",
+   "side": "Under",
+   "flagged": "2026-12-06T13:21:40Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 146,
+   "paid": 0.54,
+   "ask": 0.55,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-mary-ohiost-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401921881",
+   "sport": "cbb",
+   "league": null,
+   "away": "MD",
+   "home": "OSU",
+   "away_name": "Maryland Terrapins",
+   "home_name": "Ohio State Buckeyes",
+   "game_start": "2026-12-06T17:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4927,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-06T03:50:01Z",
+    "fair": 0.4927,
+    "q": {
+     "FD": 0.5122,
+     "DK": 0.5192,
+     "Caesars": 0.5238,
+     "Novig": 0.5275
+    }
+   }
   },
   {
    "cond": "0x3e6ef7c401d08acc6eaee786f2f93a4db48023bce0bf16c5e8cf334c20a67333",
@@ -271,6 +318,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x17b72bb91bcc853cb7617eda18369138e2a753dd5639d7270e44a36ddec23083",
+   "slug": "cbb-siena-quin-2026-12-06",
+   "title": "Siena Saints vs. Quinnipiac Bobcats",
+   "mtype": "spread",
+   "start": "2026-12-06T19:00:00Z",
+   "bet": "Siena Saints -3.5",
+   "side": "Siena Saints",
+   "flagged": "2026-12-06T13:23:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 1915,
+   "paid": 0.527,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-siena-quin-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401924860",
+   "sport": "cbb",
+   "league": null,
+   "away": "SIE",
+   "home": "QUIN",
+   "away_name": "Siena Saints",
+   "home_name": "Quinnipiac Bobcats",
+   "game_start": "2026-12-06T19:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4851,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-06T03:50:01Z",
+    "fair": 0.4851,
+    "q": {
+     "FD": 0.505,
+     "Novig": 0.5075,
+     "Kalshi": 0.51,
+     "DK": 0.5122
+    }
+   }
   },
   {
    "cond": "0xfe8cf19dbdfb63fb97b2b2f372ebba765d4d97e67cb6e2301f638e5f2d3e7843",
@@ -884,6 +978,14 @@
     "usd": 922
    }
   },
+  "401873105:vrest8_1h": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 245
+   }
+  },
   "401873095:nfl_home_dog_7510": {
    "with": {
     "n": 2,
@@ -965,6 +1067,13 @@
     "usd": 808
    }
   },
+  "401873105|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 245
+   }
+  },
   "401937096|total": {
    "under": {
     "n": 1,
@@ -1033,6 +1142,13 @@
     "usd": 132
    }
   },
+  "401921881|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 146
+   }
+  },
   "401920282|spread": {
    "home": {
     "n": 1,
@@ -1059,6 +1175,11 @@
     "n": 1,
     "best_rank": 104,
     "usd": 106
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 1915
    }
   },
   "401926785|ml": {
