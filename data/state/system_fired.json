@@ -12603,7 +12603,11 @@
 "price": -133,
 "fair": null,
 "edge_pts": null,
-"why": "VAN opened +185 on the moneyline: +1.5 on a big dog"
+"why": "VAN opened +185 on the moneyline: +1.5 on a big dog",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_pl_dog_bigml vs nhl_skid_fade_road)",
+"void_at": "2026-12-06T04:11:17Z",
+"untracked": "nhl_pl_dog_bigml vs nhl_skid_fade_road"
 },
 "401892861:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
@@ -12787,6 +12791,10 @@
 "price": -117,
 "fair": null,
 "edge_pts": null,
-"why": "WSH off a win, home VAN has lost 6 straight: road puck line (mined angle)"
+"why": "WSH off a win, home VAN has lost 6 straight: road puck line (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_pl_dog_bigml)",
+"void_at": "2026-12-06T04:11:17Z",
+"untracked": "nhl_skid_fade_road vs nhl_pl_dog_bigml"
 }
 }
