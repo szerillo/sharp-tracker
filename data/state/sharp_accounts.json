@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T23:24:05Z",
+ "built": "2026-12-06T23:39:05Z",
  "rows": [
   {
    "cond": "0xfe8cf19dbdfb63fb97b2b2f372ebba765d4d97e67cb6e2301f638e5f2d3e7843",
@@ -293,7 +293,7 @@
    "best_rank": 104,
    "usd": 179,
    "paid": 0.55,
-   "ask": 0.61,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -331,7 +331,7 @@
    "best_rank": 40,
    "usd": 8741,
    "paid": 0.313,
-   "ask": 0.34,
+   "ask": 0.35,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -349,8 +349,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.2984,
    "inside_fair": false,
+   "fair_board": 0.2984,
    "books": {
     "at": "2026-12-06T22:52:29Z",
     "fair": 0.2984,
@@ -361,6 +361,47 @@
      "Novig": 0.3164
     }
    }
+  },
+  {
+   "cond": "0x15687efe2a59f700c5a46c532e03f3393267373860ce3027139ac5c1ca678cc2",
+   "slug": "nba-lac-min-2026-12-06",
+   "title": "Clippers vs. Timberwolves",
+   "mtype": "spread",
+   "start": "2026-12-07T00:00:00Z",
+   "bet": "Timberwolves -5.5",
+   "side": "Timberwolves",
+   "flagged": "2026-12-06T23:37:40Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 110,
+   "usd": 2684,
+   "paid": 0.5,
+   "ask": 0.5,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937100",
+   "sport": "nba",
+   "league": null,
+   "away": "LAC",
+   "home": "MIN",
+   "away_name": "LA Clippers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-07T00:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0xe227e1e9775b81bdaa3001f728c10217df4b23cf652db4486590767c38218044",
@@ -772,7 +813,7 @@
    "best_rank": 58,
    "usd": 1356,
    "paid": 0.51,
-   "ask": 0.51,
+   "ask": 0.46,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": {
@@ -781,7 +822,7 @@
     "usd": 6052,
     "first": "2026-12-06T23:31:13Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.45,
    "kalshi_against": null,
    "logged": false,
    "ladder": true,
@@ -878,7 +919,11 @@
     "best_rank": 132,
     "usd": 217
    },
-   "against": null
+   "against": {
+    "n": 2,
+    "best_rank": 110,
+    "usd": 2684
+   }
   },
   "401892873:xch_homedog_fade:spread": {
    "with": null,
@@ -907,6 +952,11 @@
     "n": 1,
     "best_rank": 132,
     "usd": 217
+   },
+   "home": {
+    "n": 2,
+    "best_rank": 110,
+    "usd": 2684
    }
   },
   "401937100|ml": {
