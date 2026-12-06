@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T12:21:07Z",
+ "built": "2026-12-06T12:36:02Z",
  "rows": [
   {
    "cond": "0x0ecf706aa71df0fa529fd9acf277bc33e0b187df0dd3b57bdd5c4efd9ceedb37",
@@ -225,54 +225,6 @@
     "q": {
      "Novig": 0.5674,
      "Kalshi": 0.57
-    }
-   }
-  },
-  {
-   "cond": "0xb56f87870d55f5fe7c025c3b1953361bb91f69d79ab22dff3e19556c0b1b7bf3",
-   "slug": "nfl-det-atl-2026-12-06",
-   "title": "Lions vs. Falcons",
-   "mtype": "spread",
-   "start": "2026-12-06T18:00:00Z",
-   "bet": "Lions -6.5",
-   "side": "Lions",
-   "flagged": "2026-12-04T18:48:49Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 49,
-   "usd": 147,
-   "paid": 0.51,
-   "ask": 0.51,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-det-atl-2026-12-06",
-   "other": null,
-   "kalshi_against": null,
-   "logged": false,
-   "ladder": true,
-   "event_id": "401873098",
-   "sport": "nfl",
-   "league": null,
-   "away": "DET",
-   "home": "ATL",
-   "away_name": "Detroit Lions",
-   "home_name": "Atlanta Falcons",
-   "game_start": "2026-12-06T18:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.5054,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-06T03:50:01Z",
-    "fair": 0.5054,
-    "q": {
-     "Novig": 0.5125,
-     "DK": 0.5283,
-     "Caesars": 0.5305,
-     "FD": 0.5349
     }
    }
   },
@@ -515,7 +467,7 @@
    "best_rank": 40,
    "usd": 298,
    "paid": 0.458,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-cle-2026-12-06",
    "other": null,
@@ -791,6 +743,51 @@
    "books": null
   },
   {
+   "cond": "0xb56f87870d55f5fe7c025c3b1953361bb91f69d79ab22dff3e19556c0b1b7bf3",
+   "slug": "nfl-det-atl-2026-12-06",
+   "title": "Lions vs. Falcons",
+   "mtype": "spread",
+   "start": "2026-12-06T18:00:00Z",
+   "bet": "Lions -6.5",
+   "side": "Lions",
+   "flagged": "2026-12-04T18:48:49Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 147,
+   "paid": 0.51,
+   "ask": 0.5,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-det-atl-2026-12-06",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 49,
+    "usd": 7538,
+    "first": "2026-12-06T12:25:04Z"
+   },
+   "exit_bid": 0.49,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401873098",
+   "sport": "nfl",
+   "league": null,
+   "away": "DET",
+   "home": "ATL",
+   "away_name": "Detroit Lions",
+   "home_name": "Atlanta Falcons",
+   "game_start": "2026-12-06T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5054,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0xbd6969fd3470cd7b2556198e7027a67089cd48f98e9b7db1d138a56bf7c526e7",
    "slug": "nfl-sf-nyg-2026-12-06",
    "title": "49ers vs. Giants",
@@ -882,7 +879,11 @@
  },
  "sys_tags": {
   "401873098:nfl_fade_fav_bye": {
-   "with": null,
+   "with": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 7538
+   },
    "against": {
     "n": 1,
     "best_rank": 49,
@@ -916,6 +917,11 @@
     "n": 1,
     "best_rank": 49,
     "usd": 922
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 7538
    }
   },
   "401873097|ml": {
