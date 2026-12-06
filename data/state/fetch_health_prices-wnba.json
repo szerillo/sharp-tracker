@@ -1,6 +1,6 @@
 {
  "job": "prices-wnba",
- "built": "2026-12-06T13:26:36Z",
+ "built": "2026-12-06T13:46:51Z",
  "sources": {
   "ESPN": {
    "requests": 4,
@@ -10,18 +10,19 @@
    "outcomes": {
     "ok": 4
    },
-   "last_ok": "2026-12-06T13:26:36Z",
+   "last_ok": "2026-12-06T13:46:51Z",
    "stale_since": null
   },
   "Pinnacle": {
-   "requests": 2,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 3,
+   "failed": 1,
+   "share": 0.333,
    "failing": false,
    "outcomes": {
+    "blocked": 1,
     "ok": 2
    },
-   "last_ok": "2026-12-06T13:26:36Z",
+   "last_ok": "2026-12-06T13:46:51Z",
    "stale_since": null
   },
   "Action Network": {
@@ -32,7 +33,7 @@
    "outcomes": {
     "ok": 3
    },
-   "last_ok": "2026-12-06T13:26:36Z",
+   "last_ok": "2026-12-06T13:46:51Z",
    "stale_since": null
   }
  },
