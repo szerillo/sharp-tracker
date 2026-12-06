@@ -1,6 +1,53 @@
 {
- "built": "2026-12-06T15:02:43Z",
+ "built": "2026-12-06T15:18:08Z",
  "rows": [
+  {
+   "cond": "0xb9e35044e3a562f6a99966aba9a14404d332badcaeb6caef0986838f720b22f9",
+   "slug": "epl-tot-ars-2026-12-06-more-markets",
+   "title": "Tottenham Hotspur FC vs. Arsenal FC - More Markets",
+   "mtype": "total",
+   "start": "2026-12-06T16:30:00Z",
+   "bet": "Over 2.5",
+   "side": "Over",
+   "flagged": "2026-12-06T15:17:28Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 149,
+   "usd": 7918,
+   "paid": 0.52,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-tot-ars-2026-12-06-more-markets",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401879209",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "ARS",
+   "home": "TOT",
+   "away_name": "Arsenal",
+   "home_name": "Tottenham Hotspur",
+   "game_start": "2026-12-06T16:30Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4992,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-06T03:50:01Z",
+    "fair": 0.4992,
+    "q": {
+     "Novig": 0.5075,
+     "Kalshi": 0.52,
+     "FD": 0.5238,
+     "DK": 0.5349
+    }
+   }
+  },
   {
    "cond": "0xf0ab364ce45c061ff8279be4e0397d51ab8a57f1dcd66984337658aa607f5ac1",
    "slug": "mls-clt-fcc-2026-12-06",
@@ -17,7 +64,7 @@
    "best_rank": 57,
    "usd": 224,
    "paid": 0.56,
-   "ask": 0.59,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/mls-clt-fcc-2026-12-06",
    "other": null,
@@ -338,7 +385,7 @@
    "best_rank": 49,
    "usd": 1915,
    "paid": 0.527,
-   "ask": 0.56,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-siena-quin-2026-12-06",
    "other": null,
@@ -916,7 +963,7 @@
    "best_rank": 49,
    "usd": 817,
    "paid": 0.54,
-   "ask": 0.55,
+   "ask": 0.56,
    "status": "other side",
    "link": "https://polymarket.us/event/nfl-sf-nyg-2026-12-06",
    "other": {
@@ -925,7 +972,7 @@
     "usd": 7647,
     "first": "2026-12-04T20:52:05Z"
    },
-   "exit_bid": 0.54,
+   "exit_bid": 0.55,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401873095",
@@ -1054,6 +1101,14 @@
     "best_rank": 58,
     "usd": 245
    }
+  },
+  "401937102:nba_bigfav_over": {
+   "with": {
+    "n": 2,
+    "best_rank": 61,
+    "usd": 2220
+   },
+   "against": null
   },
   "401873095:nfl_home_dog_7510": {
    "with": {
@@ -1190,6 +1245,13 @@
     "usd": 2300
    }
   },
+  "401937102|total": {
+   "over": {
+    "n": 2,
+    "best_rank": 61,
+    "usd": 2220
+   }
+  },
   "401937106|ml": {
    "home": {
     "n": 1,
@@ -1263,6 +1325,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 191
+   }
+  },
+  "401879209|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 149,
+    "usd": 7918
    }
   }
  },
