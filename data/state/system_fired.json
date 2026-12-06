@@ -12915,10 +12915,36 @@
 "edge_pts": -0.97,
 "why": "Novig home side mid 0.347 inside T-1.3h; audit band 20-35c"
 },
+"401873108:wind1014": {
+"tag": "wind1014",
+"fill_id": "4bbf0b82ee64",
+"ts": "2026-12-06T19:56:37Z",
+"market": "total",
+"side": "under",
+"line": 51.5,
+"venue": "DK",
+"price": -107,
+"fair": 0.50346,
+"edge_pts": -1.34,
+"why": "Bet Labs wind 13 mph (pull Sun 11:17 AM ET); cross-check MySportsWeather 10 mph, gusts 17 (Open-Meteo 8.6 at T-39h), 45.8F"
+},
+"401873116:nfl_fade_fav_bye": {
+"tag": "nfl_fade_fav_bye",
+"fill_id": "d62371ffc6f4",
+"ts": "2026-12-06T19:56:37Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -112,
+"fair": null,
+"edge_pts": null,
+"why": "BAL (favourite) off 14 days: dog TB"
+},
 "401873104:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
-"fill_id": "0038146a5dd5",
-"ts": "2026-12-06T19:38:33Z",
+"fill_id": "a56be0276bf3",
+"ts": "2026-12-06T19:56:37Z",
 "market": "ml",
 "side": "away",
 "line": null,
@@ -12926,11 +12952,7 @@
 "price": -200,
 "fair": 0.65881,
 "edge_pts": -0.79,
-"why": "Novig home side mid 0.343 inside T-1.4h; audit band 20-35c",
-"void": true,
-"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_fade_fav_bye)",
-"void_at": "2026-12-06T19:40:48Z",
-"untracked": "xch_homedog_fade vs nfl_fade_fav_bye"
+"why": "Novig home side mid 0.343 inside T-1.1h; audit band 20-35c"
 },
 "401873105:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
