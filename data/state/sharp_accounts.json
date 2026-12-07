@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T23:32:53Z",
+ "built": "2026-12-07T23:49:12Z",
  "rows": [
   {
    "cond": "0xfeebe25f2d3e06d87d4e9f88231a4c2105902ebea7b2d80045fe18c76b56b7c9",
@@ -131,53 +131,6 @@
      "FD": 0.5146,
      "Caesars": 0.5169,
      "Kalshi": 0.52
-    }
-   }
-  },
-  {
-   "cond": "0xf65bb8c2a2502995488de779c6362571cc9fbed7c8544a24856767a4b31fe47e",
-   "slug": "nba-cha-tor-2026-12-07",
-   "title": "Hornets vs. Raptors",
-   "mtype": "ml",
-   "start": "2026-12-08T00:30:00Z",
-   "bet": "Hornets ML",
-   "side": "Hornets",
-   "flagged": "2026-12-07T22:40:32Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 5475,
-   "paid": 0.32,
-   "ask": 0.33,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cha-tor-2026-12-07",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401937104",
-   "sport": "nba",
-   "league": null,
-   "away": "CHA",
-   "home": "TOR",
-   "away_name": "Charlotte Hornets",
-   "home_name": "Toronto Raptors",
-   "game_start": "2026-12-08T00:30Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.3018,
-   "books": {
-    "at": "2026-12-07T23:00:25Z",
-    "fair": 0.3018,
-    "q": {
-     "Novig": 0.3164,
-     "Caesars": 0.3226,
-     "FD": 0.3226,
-     "DK": 0.3279
     }
    }
   },
@@ -789,7 +742,7 @@
    "best_rank": 12,
    "usd": 650,
    "paid": 0.52,
-   "ask": 0.61,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
    "other": null,
@@ -834,7 +787,7 @@
    "best_rank": 40,
    "usd": 9095,
    "paid": 0.551,
-   "ask": 0.61,
+   "ask": 0.6,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": {
@@ -843,7 +796,7 @@
     "usd": 2084,
     "first": "2026-12-07T23:04:41Z"
    },
-   "exit_bid": 0.6,
+   "exit_bid": 0.59,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937103",
@@ -863,6 +816,50 @@
    "grade": "B",
    "fair_board": 0.5537,
    "inside_fair": false,
+   "books": null
+  },
+  {
+   "cond": "0xf65bb8c2a2502995488de779c6362571cc9fbed7c8544a24856767a4b31fe47e",
+   "slug": "nba-cha-tor-2026-12-07",
+   "title": "Hornets vs. Raptors",
+   "mtype": "ml",
+   "start": "2026-12-08T00:30:00Z",
+   "bet": "Hornets ML",
+   "side": "Hornets",
+   "flagged": "2026-12-07T22:40:32Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 5475,
+   "paid": 0.32,
+   "ask": 0.33,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-cha-tor-2026-12-07",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 55,
+    "usd": 100,
+    "first": "2026-12-07T23:45:59Z"
+   },
+   "exit_bid": 0.32,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937104",
+   "sport": "nba",
+   "league": null,
+   "away": "CHA",
+   "home": "TOR",
+   "away_name": "Charlotte Hornets",
+   "home_name": "Toronto Raptors",
+   "game_start": "2026-12-08T00:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "inside_fair": false,
+   "fair_board": 0.3018,
    "books": null
   },
   {
@@ -1078,6 +1075,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 5475
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 55,
+    "usd": 100
    }
   },
   "401937105|ml": {
