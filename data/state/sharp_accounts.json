@@ -1,5 +1,5 @@
 {
- "built": "2026-12-06T23:55:03Z",
+ "built": "2026-12-07T00:03:04Z",
  "rows": [
   {
    "cond": "0xfe8cf19dbdfb63fb97b2b2f372ebba765d4d97e67cb6e2301f638e5f2d3e7843",
@@ -293,7 +293,7 @@
    "best_rank": 104,
    "usd": 179,
    "paid": 0.55,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -308,6 +308,10 @@
    "home_name": "Minnesota Timberwolves",
    "game_start": "2026-12-07T00:00Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back",
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -331,7 +335,7 @@
    "best_rank": 40,
    "usd": 8741,
    "paid": 0.313,
-   "ask": 0.35,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -378,7 +382,7 @@
    "best_rank": 110,
    "usd": 2684,
    "paid": 0.5,
-   "ask": 0.5,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": null,
@@ -394,11 +398,13 @@
    "game_start": "2026-12-07T00:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi move"
    ],
-   "cancel": null,
-   "money_with": true,
-   "grade": "A",
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -769,7 +775,7 @@
    "best_rank": 31,
    "usd": 921,
    "paid": 0.446,
-   "ask": 0.53,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-okc-2026-12-06",
    "other": {
@@ -778,7 +784,7 @@
     "usd": 2300,
     "first": "2026-12-06T12:52:43Z"
    },
-   "exit_bid": 0.52,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937101",
@@ -794,7 +800,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5204,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -813,7 +819,7 @@
    "best_rank": 58,
    "usd": 1356,
    "paid": 0.51,
-   "ask": 0.46,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lac-min-2026-12-06",
    "other": {
@@ -822,7 +828,7 @@
     "usd": 6052,
     "first": "2026-12-06T23:31:13Z"
    },
-   "exit_bid": 0.45,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": false,
    "ladder": true,
@@ -835,6 +841,10 @@
    "home_name": "Minnesota Timberwolves",
    "game_start": "2026-12-07T00:00Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back",
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -904,92 +914,9 @@
     "best_rank": 197,
     "usd": 132
    }
-  },
-  "401937100:nba_momentum:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 8741
-   },
-   "against": null
-  },
-  "401937100:nba_momentum:spread": {
-   "with": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 217
-   },
-   "against": {
-    "n": 2,
-    "best_rank": 110,
-    "usd": 2684
-   }
-  },
-  "401892873:xch_homedog_fade:spread": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 117
-   }
   }
  },
  "by_event": {
-  "401937100|total": {
-   "under": {
-    "n": 3,
-    "best_rank": 58,
-    "usd": 1535
-   },
-   "over": {
-    "n": 1,
-    "best_rank": 112,
-    "usd": 6052
-   }
-  },
-  "401937100|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 217
-   },
-   "home": {
-    "n": 2,
-    "best_rank": 110,
-    "usd": 2684
-   }
-  },
-  "401937100|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 8741
-   }
-  },
-  "401937101|ml": {
-   "home": {
-    "n": 2,
-    "best_rank": 31,
-    "usd": 921
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 31,
-    "usd": 2300
-   }
-  },
-  "401937101|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 61,
-    "usd": 980
-   },
-   "under": {
-    "n": 2,
-    "best_rank": 119,
-    "usd": 2861
-   }
-  },
   "401937102|total": {
    "over": {
     "n": 2,
@@ -1009,20 +936,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 129
-   }
-  },
-  "401892873|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 699
-   }
-  },
-  "401892873|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 117
    }
   },
   "401892875|total": {
