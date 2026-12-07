@@ -1,5 +1,5 @@
 {
-"built": "2026-12-07T17:22:21Z",
+"built": "2026-12-07T17:30:59Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,26 +8,6 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
-{
-"event_id": "401892877",
-"market": "ml",
-"line": null,
-"start": "2026-12-07T18:00Z",
-"side": "away",
-"yes_side": "home",
-"home": "New York Islanders",
-"away": "Colorado Avalanche",
-"game": "Colorado Avalanche @ New York Islanders",
-"bet": "Colorado Avalanche moneyline",
-"share": -0.589,
-"usd": 39190,
-"trades": 514,
-"price": 0.56,
-"mins_to_start": 38,
-"flag": true,
-"ticker": "KXNHLGAME-26DEC07COLNYI-NYI",
-"window_h": 6
-},
 {
 "event_id": "401892877",
 "market": "total",
@@ -39,11 +19,11 @@
 "away": "Colorado Avalanche",
 "game": "Colorado Avalanche @ New York Islanders",
 "bet": "Under 6.5",
-"share": -0.349,
-"usd": 4644,
-"trades": 69,
+"share": -0.386,
+"usd": 5141,
+"trades": 80,
 "price": 0.54,
-"mins_to_start": 38,
+"mins_to_start": 29,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC07COLNYI-7",
 "window_h": 6
@@ -59,13 +39,33 @@
 "away": "Colorado Avalanche",
 "game": "Colorado Avalanche @ New York Islanders",
 "bet": "New York Islanders -1.5",
-"share": 0.735,
-"usd": 11588,
-"trades": 94,
-"price": 0.64,
-"mins_to_start": 38,
+"share": 0.7,
+"usd": 11919,
+"trades": 101,
+"price": 0.24,
+"mins_to_start": 29,
 "flag": true,
-"ticker": "KXNHLSPREAD-26DEC07COLNYI-COL2",
+"ticker": "KXNHLSPREAD-26DEC07COLNYI-NYI2",
+"window_h": 6
+},
+{
+"event_id": "401892877",
+"market": "ml",
+"line": null,
+"start": "2026-12-07T18:00Z",
+"side": "home",
+"yes_side": "home",
+"home": "New York Islanders",
+"away": "Colorado Avalanche",
+"game": "Colorado Avalanche @ New York Islanders",
+"bet": "New York Islanders moneyline",
+"share": 0.079,
+"usd": 72274,
+"trades": 580,
+"price": 0.44,
+"mins_to_start": 29,
+"flag": false,
+"ticker": "KXNHLGAME-26DEC07COLNYI-NYI",
 "window_h": 6
 }
 ],
@@ -74,5 +74,5 @@
 "won": 305,
 "units": 2.52
 },
-"n_flagged": 3
+"n_flagged": 2
 }
