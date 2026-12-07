@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T23:32:53Z",
+ "built": "2026-12-07T23:41:02Z",
  "rows": [
   {
    "cond": "0xfeebe25f2d3e06d87d4e9f88231a4c2105902ebea7b2d80045fe18c76b56b7c9",
@@ -64,7 +64,7 @@
    "best_rank": 112,
    "usd": 9213,
    "paid": 0.486,
-   "ask": 0.53,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": null,
@@ -143,14 +143,14 @@
    "bet": "Hornets ML",
    "side": "Hornets",
    "flagged": "2026-12-07T22:40:32Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 43,
-   "usd": 5375,
+   "usd": 5475,
    "paid": 0.32,
-   "ask": 0.32,
+   "ask": 0.33,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-tor-2026-12-07",
    "other": null,
@@ -167,9 +167,9 @@
    "side_std": "away",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "inside_fair": false,
-   "fair_board": 0.3065,
+   "fair_board": 0.3018,
    "books": {
     "at": "2026-12-07T23:00:25Z",
     "fair": 0.3018,
@@ -197,7 +197,7 @@
    "best_rank": 112,
    "usd": 6234,
    "paid": 0.476,
-   "ask": 0.48,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
    "other": null,
@@ -789,7 +789,7 @@
    "best_rank": 12,
    "usd": 650,
    "paid": 0.52,
-   "ask": 0.6,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
    "other": null,
@@ -881,7 +881,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.38,
-   "ask": 0.43,
+   "ask": 0.45,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
    "other": {
@@ -890,7 +890,7 @@
     "usd": 44331,
     "first": "2026-12-07T16:52:56Z"
    },
-   "exit_bid": 0.42,
+   "exit_bid": 0.44,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937106",
@@ -1006,7 +1006,11 @@
     "best_rank": 110,
     "usd": 15668
    },
-   "against": null
+   "against": {
+    "n": 1,
+    "best_rank": 110,
+    "usd": 1440
+   }
   }
  },
  "by_event": {
@@ -1062,13 +1066,18 @@
     "n": 4,
     "best_rank": 110,
     "usd": 15668
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 110,
+    "usd": 1440
    }
   },
   "401937104|ml": {
    "away": {
-    "n": 1,
+    "n": 2,
     "best_rank": 43,
-    "usd": 5375
+    "usd": 5475
    }
   },
   "401937105|ml": {
