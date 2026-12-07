@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T13:15:00Z",
+ "built": "2026-12-07T13:48:35Z",
  "ok": true,
  "checks": [
   {
@@ -24,13 +24,13 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1346 in the records, 0 missing from the tracker"
+   "detail": "1347 in the records, 0 missing from the tracker"
   },
   {
    "name": "Bet Labs list games on the board",
-   "ok": false,
+   "ok": true,
    "level": "warn",
-   "detail": "1 of today's list-bet listings not on the board: wind1014_1h Dallas Cowboys @ Seattle Seahawks (matched a tool game, but the rule did not trigger)"
+   "detail": "0 of today's list-bet listings not on the board"
   },
   {
    "name": "paper ledgers kept every row",
