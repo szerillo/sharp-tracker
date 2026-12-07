@@ -215,10 +215,12 @@ def conflicts(rows):
 
 
 def grade(r):
-    """Sean, 11/2 (sharp/account_count.py): A = a sport-proven account flagged it, or big money is on the same side (0.5u); B = any other
-    flag (0.25u); 'watch' = an NBA flag with a single account (-0.39 CLV on 31 in the walk-forward test)."""
+    """Sean, 11/2 (sharp/account_count.py): A = a sport-proven account flagged it (0.5u); B = any other flag (0.25u); 'watch' = an NBA flag
+    with a single account (-0.39 CLV on 31 in the walk-forward test).
+    12/6 (Sean via Kirk, docs/research/JOINT_SIGNALS_2026-12-05.md): big money on the same side no longer makes a flag A. It is a crowding
+    caution (joint lift -5.7 pts), never a reason to bet or size up; 'money_with' stays on the row as a label."""
     if r.get('sport') == 'nba' and (r.get('n_accounts') or 0) < 2: return 'watch'
-    return 'A' if r.get('proven') or r.get('money_with') else 'B'
+    return 'A' if r.get('proven') else 'B'
 
 
 SIZE = 0.25        # sharp signals: grade A 0.5u, B and NBA-single watch rows 0.25u (Sean, 11/2); to WIN over 50%, to RISK on plus money
@@ -367,7 +369,7 @@ def main():
             vp = venue_prices(row); fair_ = (vp or {}).get('fair'); row['fair_board'] = fair_; row['inside_fair'] = (a < fair_) if (fair_ is not None and a is not None) else None
             paper.append(dict(grade=row.get('grade'), venues=vp, inside_fair=row['inside_fair'], event_id=row.get('event_id'), cond=cond, slug=row['slug'], bet=row['bet'], side=side, mtype=row['mtype'], start=row['start'], flagged=row['flagged'],
                               logged=dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), price=a, why=row['why'], best_rank=row['best_rank'],
-                              kalshi_against=bool(row['kalshi_against'])))
+                              kalshi_against=bool(row['kalshi_against']), money_with=bool(row.get('money_with'))))
             logged.add(cond); logged_k.add(lkey(row['slug'], row['mtype'], side)); row['logged'] = True
     # 11/6 (Sean): a logged flag that later grades higher (more accounts pile in, a sport-proven account joins) shows on the board at the new
     # grade and size, so the record takes it at that grade too, at the ask when the upgrade is first seen (the first ask is kept)
@@ -377,6 +379,7 @@ def main():
         map_rows(up); conflicts(up)
         for r in up:
             p = PP[r['cond']]
+            if r.get('money_with') and not p.get('money_with'): p['money_with'] = True   # 12/6: caution label (and keeps an NBA flag out of the live B test, as A did)
             if RK.get(r.get('grade'), 9) < RK.get(p.get('grade'), 9):
                 p.setdefault('first', dict(grade=p.get('grade'), price=p['price'], logged=p['logged'], why=p.get('why')))
                 p.update(grade=r['grade'], price=r['ask'], why=r['why'], logged=dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), venues=venue_prices(r))
@@ -394,7 +397,7 @@ def main():
         sz = SIZE if (p.get('slug') or '').split('-')[0] in ('ucl', 'epl', 'mls', 'bun') else GSIZE.get(p.get('grade'), SIZE)
         if (p.get('logged') or '') >= '2026-11-10T10:00:00Z': sz = 0.0     # 11/10 (Sean): sharp flags are paper, no units (11/24: until a slice meets the profit promote line)
         if (p.get('slug') or '').split('-')[0] in ('ucl', 'epl', 'mls', 'bun') and p.get('grade') in ('A', 'B') and (not p.get('kalshi_against') or '2026-11-24T19:00:00Z' <= (p.get('start') or '') < '2026-11-24T21:45:00Z') and (p.get('start') or '') >= '2026-11-21T18:45:00Z': sz = 0.25   # 11/21 (Sean): soccer A/B real at 0.25u; 11/24: Kalshi against is a warning
-        if (p.get('slug') or '').split('-')[0] == 'nba' and p.get('grade') == 'B' and not p.get('kalshi_against') and (p.get('start') or '') >= '2026-11-24T19:00:00Z': sz = 0.25   # 11/24 (Sean): NBA B live test; 0.25u is the minimum live size
+        if (p.get('slug') or '').split('-')[0] == 'nba' and p.get('grade') == 'B' and not p.get('money_with') and not p.get('kalshi_against') and (p.get('start') or '') >= '2026-11-24T19:00:00Z': sz = 0.25   # 11/24 (Sean): NBA B live test; 0.25u is the minimum live size
         p['u'] = units(p['price'], won, sz)   # soccer 0.25u at any grade (Sean, 11/4)                                                 # Sean's sizing (0.25u to win / to risk) at the Polymarket ask
         vq = {k: v for k, v in ((p.get('venues') or {}).get('q') or {}).items() if k != 'DK'}      # where Sean bets (DK excluded: low limits)
         if vq: bv = min(vq, key=vq.get); p['best_venue'] = bv; p['best_cost'] = vq[bv]; p['u_venue'] = units(vq[bv], won, sz)

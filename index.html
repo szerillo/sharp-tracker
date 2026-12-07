@@ -456,6 +456,8 @@ const NBA_SHARP_B_LIVE_FROM = '2026-11-24T19:00:00Z';     // 11/24 (Sean): NBA s
 const KALSHI_WARN_FROM = '2026-11-24T19:00:00Z';
 const KALSHI_CANCEL_FROM = '2026-11-24T21:45:00Z';   // 11/24 4:40 PM (Sean): reverted, a Kalshi move against cancels the bet again (games outside the 2:00-4:45 PM ET warning window); re-read 12/8
 const kBlocks = start => !(KALSHI_WARN_FROM <= (start || '') && (start || '') < KALSHI_CANCEL_FROM);
+// 12/6 (Sean via Kirk): big money on this side is a crowding caution (joint lift -5.7 pts on 1,195 board positions), never a reason to bet
+const CAUTION_BM = '<span class="stat stat-lapsed" style="margin:2px 0 0 6px;white-space:nowrap" title="Big money is on this side. On 1,195 board positions it was a crowding sign (-5.7 pts vs the close, holding the other signals fixed). It never makes this a bet or raises the size.">Caution: big money on this side</span>';
 const KWARN = '<span class="stat stat-held" style="margin:2px 0 0 6px;white-space:nowrap;font-weight:700" title="Kalshi has moved 4+ points against this side since its first price. This game started inside the 11/24 2:00-4:45 PM ET window, when it was a warning, not a hold; it cancels again from 4:45 PM (re-read 12/8)">⚠ Kalshi moved the other way</span>';
 const HALF_U = new Set(['nba_1h_under_hot_over']);     // tier C rules Sean sizes at 0.5u (11/4: NBA 1H under)
 const amProb = a => a == null ? null : (a < 0 ? -a / (-a + 100) : 100 / (a + 100));
@@ -584,7 +586,7 @@ function sysRow({g, f, tag}) {
   const sp = [bla === true ? '<span class="tag-with">Bet Labs agrees</span>' : bla === false ? '<span class="tag-against">Bet Labs: not on its wind list</span>' : '',
     t && t.with ? `<span class="tag-with">${t.with.n} sharp account${t.with.n === 1 ? '' : 's'} with</span>` : '', t && t.against ? `<span class="tag-against">${t.against.n} sharp account${t.against.n === 1 ? '' : 's'} against</span>` : '',
     sm ? `<span class="tag-with">also a Grade ${sm.grade} sharp signal (${esc(sm.parts)})</span>` : '',
-    ...mk.map(x => `<span class="${x.endsWith('against') ? 'tag-against' : 'tag-with'}">${esc(x)}</span>`)].filter(Boolean).join(' · ');
+    ...mk.map(x => x === 'big money with' ? CAUTION_BM : `<span class="${x.endsWith('against') ? 'tag-against' : 'tag-with'}">${esc(x)}</span>`)].filter(Boolean).join(' · ');
   const trk = fmtRec(x) || `none graded${x && x.n ? ` (${x.n} open)` : ''}`;
   return sRow({id: `s|${g.event_id}|${tag}|${f.market}`, tier: e.tier, flagged: f.ts, mk: f.market, ev: g.event_id, side: f.side, start: g.start_utc, sportLabel: SPORT_LABEL[g.sport] || g.sport, game: `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}`,
     bet: esc(betText(f, g)) + (kWarn ? KWARN : ''), sub: `${per} · tier ${e.tier || '?'}${(() => { const ag = [...(t && t.against ? [`${t.against.n} sharp acct${t.against.n === 1 ? '' : 's'}`] : []), ...mk.filter(x => x.endsWith('against')).map(x => x.replace(/ against$/, ''))];
@@ -757,8 +759,11 @@ function renderToday() {
       // 11/5 (Sean): a LOGGED flag keeps its family when a sharp takes the other side later (hold, see opp_timing); accounts on both
       // sides before any flag still means no flag
       const loggedFlag = rest.find(x => x.kind === 'acct' && x.logged);
-      fam.accounts = !mixed && (!(acct && acct.against) || !!loggedFlag) && (flagged || !!(acct && acct.with));
-      const nfam = [fam.price, fam.money, fam.accounts].filter(Boolean).length;
+      // 12/6 (Sean via Kirk, docs/research/JOINT_SIGNALS_2026-12-05.md): sharp accounts merely WITH a side are shown but are no longer a
+      // confirmation (joint lift -4.6, CI spans 0), and big money with is a crowding caution (-5.7), never a reason to bet, size up or rank
+      // higher. So the accounts family needs a sharp flag, and money does not count as a family.
+      fam.accounts = !mixed && (!(acct && acct.against) || !!loggedFlag) && flagged;
+      const nfam = [fam.price, fam.accounts].filter(Boolean).length;
       // 11/2 (Sean): Strongest = 2+ families agree and nothing against: a sharp account on the other side demotes the row, and a
       // system-bet tag no longer promotes on its own (it still shows in the Your bets column).
       const ka = rest.find(x => x.kind === 'kmove' || x.kind === 'back'), fl = rest.find(x => x.kind === 'acct');
@@ -773,7 +778,7 @@ function renderToday() {
     r.nbaSingle = r.g.sport === 'nba' && (fl ? (fl.n || 0) < 2 : ((r.acct && r.acct.with && r.acct.with.n) || 0) < 2);   // a flag's own account count (11/4: the Hawks)
     if (r.nbaSingle) r.strong = false;
     if (fl && fl.grade === 'watch') r.strong = false;                     // the flag's grade from sharp_live is the one grade (board, paper record, sizing)
-    r.grade = !r.strong ? '' : (r.flagged ? (fl && fl.grade ? fl.grade : (((fl && (fl.trigger === 'proven' || fl.proven)) || r.fam.money) ? 'A' : 'B')) : 'C');
+    r.grade = !r.strong ? '' : (r.flagged ? (fl && fl.grade ? fl.grade : ((fl && (fl.trigger === 'proven' || fl.proven)) ? 'A' : 'B')) : 'C');   // 12/6: big money no longer makes an A
   }   // 11/2 (Sean): sharp accounts required (the one family with a proven edge)
   const VOL = {}; for (const r of (FL && FL.rows) || []) { const k = `${r.event_id}|${r.market}`; VOL[k] = Math.max(VOL[k] || 0, r.total || 0); }   // exchange $ on the market (main line)
   for (const r of wrows) r.vol = VOL[r.id] || 0;
@@ -784,9 +789,9 @@ function renderToday() {
   const strongAll = wrows.filter(r => r.strong);
   window._strongMap = {};
   for (const r of strongAll) { if (r.mixed || !r.rest.length) continue; const y = r.rest[0]; const k = `${r.g.ev}|${(y.market || '').replace(/^(1h|1q|1p)_/, '')}|${y.side}`;
-    const parts = [r.flagged || (r.acct && r.acct.with) ? 'sharp accounts' : '', r.fam.money ? 'big money' : '', r.fam.price ? 'price move' : ''].filter(Boolean).join(', ');
+    const parts = [r.flagged ? 'sharp accounts' : '', r.fam.price ? 'price move' : ''].filter(Boolean).join(', ');   // 12/6: big money and accounts-with are not confirmations
     if (!window._strongMap[k] || r.grade < window._strongMap[k].grade) window._strongMap[k] = {grade: r.grade, parts}; }
-  const strong = strongAll.filter(keepG).sort((x, y) => (x.grade < y.grade ? -1 : x.grade > y.grade ? 1 : 0) || ((y.fam.money ? 1 : 0) - (x.fam.money ? 1 : 0)) || ((y.flagged ? 1 : 0) - (x.flagged ? 1 : 0)) || (x.g.start < y.g.start ? -1 : 1)), othersAll = wrows.filter(r => !r.strong && (r.flagged || (r.acct && (r.acct.with || r.acct.against)) || r.g.sport === 'mma' || r.g.sport === 'cbb')), others = othersAll.filter(keepG)   // MMA has no sharp-account list (UFC tested negative): its price and money rows stay on watch
+  const strong = strongAll.filter(keepG).sort((x, y) => (x.grade < y.grade ? -1 : x.grade > y.grade ? 1 : 0) || ((y.flagged ? 1 : 0) - (x.flagged ? 1 : 0)) || (x.g.start < y.g.start ? -1 : 1)), othersAll = wrows.filter(r => !r.strong && (r.flagged || (r.acct && (r.acct.with || r.acct.against)) || r.g.sport === 'mma' || r.g.sport === 'cbb')), others = othersAll.filter(keepG)   // MMA has no sharp-account list (UFC tested negative): its price and money rows stay on watch
     .sort((x, y) => _ws === 'vol' ? (y.vol - x.vol) || (x.g.start < y.g.start ? -1 : 1) : (x.g.start < y.g.start ? -1 : 1));
   const yn = s => { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(s || ''); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : s; };
   const SAREC = SA && SA.record && SA.record.n ? `${SA.record.won}-${SA.record.n - SA.record.won}, <span class="${SA.record.units >= 0 ? 'pos' : 'neg'}">${SA.record.units > 0 ? '+' : ''}${SA.record.units}u</span>` : 'none graded';
@@ -796,7 +801,7 @@ function renderToday() {
     const nAcc = Math.max((r.acct && r.acct.with && r.acct.with.n) || 0, ...r.rest.filter(x => x.kind === 'acct').map(x => x.n || 0));
     const parts = [];
     if (nAcc || r.flagged) parts.push(`Sharp accounts: ${nAcc}${r.fl ? (r.fl.trigger === 'proven' || r.fl.proven ? ', proven in this sport' : r.fl.trigger === 'top50' ? ', top 50 overall' : '') : ''}`);
-    if (r.fam.money) parts.push('big money');
+    if (r.fam.money) parts.push(CAUTION_BM);   // 12/6: a caution, not a confirmation
     for (const x of r.rest) if (x.kind !== 'big' && x.kind !== 'acct') parts.push(({move: 'sharp move', kmove: 'Kalshi move', back: 'bet back'})[x.kind] + (x.kind === 'kmove' && x.state ? ` (${({fresh: 'fresh', held: 'held', reversed: 'gave back', drift: 'drift'})[x.state]})` : ''));
     if (r.acct && r.acct.against && !(r.fl && r.fl.status === 'other side')) parts.push(`<span class="tag-against">${r.acct.against.n} sharp account${r.acct.against.n === 1 ? '' : 's'} against</span>`);
     if (r.fl && r.fl.status === 'other side') { const o = r.fl.other || {}; parts.push(`<span class="tag-against" title="Hold: on 12,051 first sharp fills (2024-26), the ones a second sharp later opposed did as well (+4.1%) as the ones never opposed (+3.5%); the opposition arrives at every hour before the start, so there is no safe window to wait for">${o.n_accounts || 1} sharp account${(o.n_accounts || 1) === 1 ? '' : 's'} took the other side${o.first ? ' ' + DAYT(o.first) : ''}${o.usd ? ` ($${Math.round(o.usd).toLocaleString()})` : ''} · hold</span>`); }
@@ -843,12 +848,12 @@ function renderToday() {
       }
     } catch (e) {}
     return sRow({id: 'w|' + r.id, unchecked, mk: r.mixed ? '' : (r.rest[0] || {}).market, tier: r.grade, flagged: (r.fl && r.fl.flagged) || r.rest.map(y => y.flagged).filter(Boolean).sort()[0], gone: sharpHeld || boughtOut, action: boughtOut ? ['pass', `Bought out: the price has moved ${pdx.toFixed(0)}% the sharps' way since they bet`] : null, ev: g.ev, side: r.mixed ? '' : (r.rest[0].side_std || r.rest[0].side), start: g.start, sportLabel: SPORT_LABEL[g.sport] || g.sport, game: `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}`,
-      bet: r.mixed ? '<span class="mixed">Mixed, no lean</span>' : esc(yn((r.fl || r.rest[0]).bet)) + altTag + (rKw ? KWARN : '') + (sharpHeld ? '' : SHOWN),   /* 11/8: the title is the sharp flag's own bet (was the first signal's: 'Falcons +3.5' over a 'Falcons -3.5' flag at +300) */ sub: r.mixed ? [...new Set(r.rest.map(y => esc(y.bet)))].join(' vs ') : (r.strong ? `<span class="badge ${r.grade === 'A' ? 'b-fit' : r.grade === 'B' ? 'b-prior' : 'b-gate'}" style="margin-left:0">Grade ${r.grade}</span> <span class="small dim">${r.grade === 'A' ? (r.fl && (r.fl.proven || r.fl.trigger === 'proven') ? 'sport-proven sharp' : 'sharps + big money') : r.grade === 'B' ? ((r.fl && r.fl.n >= 2) ? `${r.fl.n} sharp accounts` : 'one top-50 sharp') : 'sharps + market move, no flag'}</span>${(() => { const n = r.fl && r.fl.status === 'other side' ? ((r.fl.other && r.fl.other.n_accounts) || 1) : r.acct && r.acct.against ? r.acct.against.n : 0;
+      bet: r.mixed ? '<span class="mixed">Mixed, no lean</span>' : esc(yn((r.fl || r.rest[0]).bet)) + altTag + (rKw ? KWARN : '') + (!r.fam.money && (sTags.includes('big money with') || (r.fl && r.fl.money_with)) ? CAUTION_BM : '') + (sharpHeld ? '' : SHOWN),   /* 11/8: the title is the sharp flag's own bet (was the first signal's: 'Falcons +3.5' over a 'Falcons -3.5' flag at +300) */ sub: r.mixed ? [...new Set(r.rest.map(y => esc(y.bet)))].join(' vs ') : (r.strong ? `<span class="badge ${r.grade === 'A' ? 'b-fit' : r.grade === 'B' ? 'b-prior' : 'b-gate'}" style="margin-left:0">Grade ${r.grade}</span> <span class="small dim">${r.grade === 'A' ? (r.fl && (r.fl.proven || r.fl.trigger === 'proven') ? 'sport-proven sharp' : 'graded A before 12/6 (sharps + big money)') : r.grade === 'B' ? ((r.fl && r.fl.n >= 2) ? `${r.fl.n} sharp accounts` : 'one top-50 sharp') : 'sharps + market move, no flag'}</span>${(() => { const n = r.fl && r.fl.status === 'other side' ? ((r.fl.other && r.fl.other.n_accounts) || 1) : r.acct && r.acct.against ? r.acct.against.n : 0;
       return n ? ` <span class="stat stat-held" style="margin:2px 0 0;white-space:nowrap" title="Sharp accounts have bet the opposite side of this market">${n} sharp${n === 1 ? '' : 's'} on the other side</span>` : ''; })()}` : 'Watch only'), status: sharpHeld ? ['held', `Held: ${sMkt.join(', ')} on the other side`] : r.strong || r.mixed ? null : ['gone', r.nbaSingle ? 'Watch only: NBA single account' : r.acct && r.acct.against ? 'Watch only: sharps on both sides' : r.g.sport === 'mma' ? 'Watch only: UFC has no sharp-account list' : 'Watch only: below flag level'],
       /* 11/10 (Sean): sharp flags are paper, no units. 11/24: a slice goes live only on the profit promote line (CLV no longer decides). The row stays a live flag so the hold rule still works. */
       /* 11/24 (Sean): NBA grade B flags are a live 0.25u test (games from 11/24 19:00Z), re-read at 100 graded */
       /* 11/21 (Sean): SOCCER grade A and B flags with nothing against are real bets at 0.25u (games from 11/21 18:45Z); every other sport stays paper */
-      size: r.strong && x && !sharpHeld && !boughtOut && ((g.sport === 'soccer' && ['A', 'B'].includes(r.grade) && (g.start || '') >= SOCCER_SHARP_LIVE_FROM) || (g.sport === 'nba' && r.grade === 'B' && (g.start || '') >= NBA_SHARP_B_LIVE_FROM)) ? unitText(SLIP.small, (() => { const q = {[x.venue]: x.p, ...((r.fl && r.fl.books && r.fl.books.q) || {})}; const bv = Object.keys(q).filter(v => v !== 'DK').sort((a, b) => q[a] - q[b])[0] || x.venue; return q[bv]; })())
+      size: r.strong && x && !sharpHeld && !boughtOut && ((g.sport === 'soccer' && ['A', 'B'].includes(r.grade) && (g.start || '') >= SOCCER_SHARP_LIVE_FROM) || (g.sport === 'nba' && r.grade === 'B' && !(r.fl && r.fl.money_with) && !sTags.includes('big money with') && (g.start || '') >= NBA_SHARP_B_LIVE_FROM)) ? unitText(SLIP.small, (() => { const q = {[x.venue]: x.p, ...((r.fl && r.fl.books && r.fl.books.q) || {})}; const bv = Object.keys(q).filter(v => v !== 'DK').sort((a, b) => q[a] - q[b])[0] || x.venue; return q[bv]; })())
         : r.strong && x && !sharpHeld && !boughtOut ? '<span class="small dim" title="Sharp flags carry no units (since 11/10) until their sport and grade meet the profit promote line; logged and graded as paper">paper<br>no units</span>' : '', price: (() => { if (!x || x.p == null) return ''; const q = {[x.venue]: x.p, ...((r.fl && r.fl.books && r.fl.books.q) || {})};
         const bv = Object.keys(q).filter(v => v !== 'DK').sort((a, b) => q[a] - q[b])[0] || x.venue;
         const fl = r.fl, pd = fl && fl.paid != null && fl.ask != null ? 100 * (fl.ask - fl.paid) : null;
@@ -1643,8 +1648,9 @@ function renderBetLog() {
   const rOk = b => _lr === 'all' || (_lr === 'open' && b.won == null) || (_lr === 'won' && b.won === 1) || (_lr === 'lost' && b.won === 0);
   const SIG = {all: 'Any signals', clean: 'Nothing against it', against: 'Something against it', agree: 'Sharps or another rule agree', conflict: 'Conflicts and middles', conflict1h: 'Conflicts and middles within an hour'};
   const tg = b => b.tags || [];
+  const NOT_CONFIRM = ['sharp accts with', 'big money with'];   // 12/6 (Sean via Kirk): shown, never counted as agreement
   const sOk = b => _lsig === 'all' || (_lsig === 'clean' && !tg(b).includes('any signal against') && !b.opp) || (_lsig === 'against' && (tg(b).includes('any signal against') || !!b.opp)) ||
-    (_lsig === 'agree' && (tg(b).some(t => / with$/.test(t) || / also$/.test(t)) || !!b.with || !!(b.also && b.also.length))) || ((_lsig === 'conflict' || (_lsig === 'conflict1h' && b.pair_gap_h != null && b.pair_gap_h <= 1)) && (b.counted === false || !!b.cancelled_later || !!b.middle || !!b.both_sides));
+    (_lsig === 'agree' && (tg(b).some(t => (/ with$/.test(t) && !NOT_CONFIRM.includes(t)) || / also$/.test(t)) || !!(b.also && b.also.length))) || ((_lsig === 'conflict' || (_lsig === 'conflict1h' && b.pair_gap_h != null && b.pair_gap_h <= 1)) && (b.counted === false || !!b.cancelled_later || !!b.middle || !!b.both_sides));
   const q = (_lq || '').trim().toLowerCase(), qOk = b => !q || [b.game, b.bet, ruleName(blRule(b) || ''), b.venue].join(' ').toLowerCase().includes(q);
   const ruleKey = b => _lg === 'sharp' ? ({'sharp A': 'Grade A', 'sharp B': 'Grade B', 'sharp C': 'Grade C'})[b.cat] || b.cat : blRule(b) || '?';
   const ruleLbl = k => _lg === 'sharp' ? k : ruleName(k);
@@ -1718,8 +1724,8 @@ function renderBetLog() {
       <div style="overflow-x:auto"><table class="tbets">${_ldet ? BLHEAD : cHead}<tbody>${rows.slice(0, 300).map(_ldet ? blRow : cRow).join('')}</tbody></table></div>${rows.length > 300 ? '<div class="small dim">Showing the newest 300; narrow the filters to see the rest.</div>' : ''}</div>`
     : `<div class="small dim" style="margin:12px 0">No bets match these filters.${dirty ? ' <a href="#" onclick="clearTF();return false">Clear filters</a>' : ''}</div>`;
   // ---- signals around the bets (the old tag view, kept for digging)
-  const TAGS = ['sharp accts with', 'sharp accts against', 'big money with', 'big money against', 'Kalshi move with', 'Kalshi move against', 'bet back with', 'bet back against',
-    'sharp move with', 'sharp move against', 'any signal against', 'no signal against', 'system also', 'sharp flag also', 'same-market conflict', 'middle'];
+  const TAGS = ['sharp accts with', 'big money with', 'big money against', 'Kalshi move with', 'Kalshi move against', 'bet back with', 'bet back against',
+    'sharp move with', 'sharp move against', 'sharp flag against', 'any signal against', 'no signal against', 'system also', 'sharp flag also', 'same-market conflict', 'middle'];
   const pool = cnt(rows); const seen = TAGS.filter(t => pool.some(b => tg(b).includes(t)));
   const tagT = seen.length ? `<details class="how"><summary>Signals around these bets (for digging; the Signals filter above is the short version)</summary><table class="rtab">${head('Signal')}<tbody>${seen.map(t => `<tr><td>${esc(t)}</td>${line(pool.filter(b => tg(b).includes(t)))}</tr>`).join('')}</tbody></table></details>` : '';
   return `${bar}${plH}${rec}${blProfitChart(cnt(rows), units, what)}<div class="rgrid">${byRule}${bySport}</div>${list}${tagT}

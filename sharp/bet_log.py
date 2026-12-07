@@ -50,7 +50,11 @@ def soccer_sharp_live(cat, sport, start, against=False):
 # 11/24 (Sean via Kirk): NBA sharp flags graded B are a live test for games starting from here (paper record +11.6% on 53, p 0.18);
 # re-read at 100 graded flags. NBA A and watch flags stay paper. Size 0.25u: Sean 11/24, 0.25u is the minimum live size, no 0.10u tests.
 NBA_SHARP_B_LIVE_FROM = '2026-11-24T19:00:00Z'; NBA_SHARP_B_SIZE = 0.25
-def nba_sharp_b_live(cat, sport, start, against=False): return cat == 'sharp B' and sport == 'nba' and not (against and kalshi_blocks(start)) and (start or '') >= NBA_SHARP_B_LIVE_FROM
+# 12/6 (Sean via Kirk, docs/research/JOINT_SIGNALS_2026-12-05.md): big money on the flag's side no longer grades a flag A (it is a crowding
+# caution, never a reason to bet or size up). An NBA flag with big money behind it was graded A before, and NBA A is paper, so it stays out
+# of the live B test: the live set is exactly what it was. Whether those flags should go live is Sean's call.
+def nba_sharp_b_live(cat, sport, start, against=False, money_with=False):
+    return cat == 'sharp B' and sport == 'nba' and not money_with and not (against and kalshi_blocks(start)) and (start or '') >= NBA_SHARP_B_LIVE_FROM
 # 11/14: a rule promoted from paper counts as a bet only for fills logged from its promotion on; its earlier paper fills stay paper, so
 # no units are backdated into the record.
 PROMOTED_FROM = {'xch_homedog_fade': '2026-11-14T08:30:00Z'}     # Sean 11/14: paper -> tier C
@@ -86,9 +90,9 @@ def tennis_cat(rule, start, old):
     if (start or '') < TENNIS_POLICY_FROM: return old
     if TENNIS_PAUSED_FROM and (start or '') >= TENNIS_PAUSED_FROM: return 'paper P'
     return 'tennis' if rule == 'tennis_serve_dog' else 'paper P'
-def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False):
+def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False, money_with=False):
     if soccer_sharp_live(cat, sport, start, against): return 0.25
-    if nba_sharp_b_live(cat, sport, start, against): return NBA_SHARP_B_SIZE
+    if nba_sharp_b_live(cat, sport, start, against, money_with): return NBA_SHARP_B_SIZE
     if cat == 'watch' or (cat.startswith('sharp') and (flagged or '') >= SHARP_PAPER_FROM): return 0.0
     if (flagged or '') >= FLAT_QUARTER_FROM: return 0.25
     return 0.5 if (cat in ('system A', 'system B') or (cat == 'sharp A' and sport != 'soccer') or rule in HALF_U) else 0.25
@@ -225,7 +229,10 @@ HOLD_TAGS = ('system against',)
 # 11/24 7:10 PM (Sean via Kirk): a sharp flag is cancelled only by a Kalshi move against (outside the 11/24 2:00-4:45 PM warning window) or a
 # system on the other side, the same as systems. Big money, bet back, sharp move, sharp accounts, a sharp flag and a sharp taking the other
 # side are shown, not holds (board_why lists them as 'shown').
-SHOW_TAGS = ('big money against', 'bet back against', 'sharp move against', 'sharp accts against', 'sharp flag against')
+# 12/6 (Sean via Kirk): 'sharp accts against' is merged into 'sharp flag against' (the same bet, phi 0.58; one tag, counted once).
+SHOW_TAGS = ('big money against', 'bet back against', 'sharp move against', 'sharp flag against')
+# 12/6 (Sean via Kirk): tags that are a caution on the row, never a reason to bet, size up or rank higher. Shown as a label only.
+CAUTION_TAGS = ('big money with',)
 def board_status(bets):
     now = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
     try: prev = {r['id']: (r.get('board_status'), r.get('board_why')) for r in json.load(open(OUT)).get('rows', []) if r.get('board_status')}
@@ -351,7 +358,7 @@ def main():
         bets.append(dict(id='p:' + p['cond'], src='sharp', cat=f"sharp {g}", rule=p.get('why'), sport=row.get('sport') or ({'ucl': 'soccer', 'epl': 'soccer', 'mls': 'soccer', 'bun': 'soccer'}.get(p['slug'].split('-')[0], p['slug'].split('-')[0]) if p.get('slug') else None),
                          event_id=row.get('event_id'), game=f"{row.get('away', '')} @ {row.get('home', '')}" if row.get('event_id') else p.get('slug'),
                          start=p['start'], market=p['mtype'], side=row.get('side_std'), line=line, flagged=p['logged'], venue='Polymarket', price=p['price'],
-                         won={'W': 1, 'L': 0}.get(p.get('result')), bet=p['bet'], against=bool(p.get('kalshi_against'))))
+                         won={'W': 1, 'L': 0}.get(p.get('result')), bet=p['bet'], against=bool(p.get('kalshi_against')), money_with=bool(p.get('money_with'))))
     # ---- Grade C sharp rows (11/8, Sean): sharp accounts plus money or a price move, no flag. Logged off the published page by the board
     # check (sharp/sharp_c_log.py) at the price shown when first seen; graded here from final scores (below, with the watch signals).
     cp = os.path.join(SD, 'sharp_c_paper.jsonl')
@@ -659,7 +666,7 @@ def main():
     json.dump(LAPSED, open(lp_path, 'w'), indent=0, sort_keys=True)
     for b in bets:
         b['bet_type'] = b['market'].replace('1s_ml', 'set1_ml')
-        b['size'] = size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against')); b['units'] = units(b['price'], b['won'], b['size'])
+        b['size'] = size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with')); b['units'] = units(b['price'], b['won'], b['size'])
         if b['src'] == 'system' and b['id'][2:] in LAPSED:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
             b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
@@ -803,7 +810,7 @@ def main():
     print(f"[bet_log] {len(bets)} flagged bets ({s.get('graded')} graded, {s.get('units')}u, CLV {s.get('clv')} on {s.get('clv_n')}); {sum(1 for b in bets if b.get('best') is not None)} with a price path")
 
 
-TAG_ORDER = ['sharp accts with', 'sharp accts against', 'big money with', 'big money against', 'Kalshi move with', 'Kalshi move against',
+TAG_ORDER = ['sharp accts with', 'big money with', 'big money against', 'Kalshi move with', 'Kalshi move against',
              'bet back with', 'bet back against', 'sharp move with', 'sharp move against', 'sharp flag against', 'system against', 'any signal against', 'no signal against',
              'system also', 'sharp flag also', 'same-market conflict', 'middle']
 
@@ -828,7 +835,8 @@ def tag_bets(bets):
         if b['cat'] == 'watch' or not b.get('event_id') or not b.get('side') or str(b.get('market', '')).startswith('prop'): continue
         t = []
         if b.get('with'): t.append('sharp accts with')
-        if b.get('opp'): t.append('sharp accts against')
+        # 12/6 (Sean via Kirk): sharp accounts against are the same bet as a sharp flag against (phi 0.58): one merged tag
+        if b.get('opp'): t.append('sharp flag against')
         f_ = fam(b['market'])
         for w in W.get((str(b['event_id']), f_), []):
             if (w.get('flagged') or '9') >= (b.get('start') or ''): continue
@@ -850,6 +858,9 @@ def tag_bets(bets):
         if b.get('counted') is False or b.get('both_sides'): t.append('same-market conflict')
         if b.get('middle'): t.append('middle')
         b['tags'] = sorted(set(t), key=lambda x: TAG_ORDER.index(x) if x in TAG_ORDER else 99)
+        cau = [x for x in CAUTION_TAGS if x in b['tags']]
+        if cau: b['caution'] = cau
+        else: b.pop('caution', None)
     # the backtest of the sample: graded bets by group (systems and leans / sharp flags / everything) and tag
     groups = {'systems and leans': lambda b: b['src'] in ('system', 'curve', 'props', 'mma', 'tennis') and b['cat'] in ('system A', 'system B', 'lean C', 'tennis'),
               'paper rules': lambda b: b['cat'] == 'paper P', 'sharp flags': lambda b: b['src'] == 'sharp' and b['cat'] in ('sharp A', 'sharp B', 'sharp C')}

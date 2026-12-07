@@ -60,7 +60,7 @@ class BoardStatus(unittest.TestCase):
     def test_sharp_flags(self):
         S = [dict(cond='c1', status='live'), dict(cond='c2', status='live'), dict(cond='c3', status='live'), dict(cond='c4', status='expired'),
              dict(cond='c5', status='live', ask=0.49, paid=0.39), dict(cond='c6', status='live', kalshi_against=True), dict(cond='c7', status='live')]
-        rows = [row(id='p:c1', src='sharp', tags=['big money against', 'sharp accts against']),
+        rows = [row(id='p:c1', src='sharp', tags=['big money against', 'sharp flag against']),
                 row(id='p:c2', src='sharp', tags=['system against']),
                 row(id='p:c3', src='sharp', tags=['Kalshi move against']),
                 row(id='p:c4', src='sharp'),
@@ -68,7 +68,7 @@ class BoardStatus(unittest.TestCase):
                 row(id='p:c6', src='sharp'),
                 row(id='p:c7', src='sharp', tags=['Kalshi move against'], start='2026-11-24T20:00:00Z')]      # inside the 11/24 warning-only window
         out = self.run_(rows, sharp=S)
-        self.assertEqual(out[0], ('bet', 'shown, not a hold: big money, sharp accts against'))
+        self.assertEqual(out[0], ('bet', 'shown, not a hold: big money, sharp flag against'))
         self.assertEqual(out[1], ('held', 'system against'))
         self.assertEqual(out[2], ('held', 'Kalshi move against'))
         self.assertEqual(out[3], ('dropped', 'flag no longer live'))
