@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T17:09:41Z",
+ "built": "2026-12-07T17:17:46Z",
  "rows": [
   {
    "cond": "0xe227e1e9775b81bdaa3001f728c10217df4b23cf652db4486590767c38218044",
@@ -114,7 +114,7 @@
    "best_rank": 40,
    "usd": 4871,
    "paid": 0.5,
-   "ask": 0.55,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": null,
@@ -602,6 +602,51 @@
    }
   },
   {
+   "cond": "0x7c9867567261ab48fd261d3536008328d88350945b920a614bc1d13eac3e8104",
+   "slug": "nfl-lac-lv-2026-12-13",
+   "title": "Chargers vs. Raiders",
+   "mtype": "spread",
+   "start": "2026-12-13T21:05:00Z",
+   "bet": "Chargers +3.5",
+   "side": "Chargers",
+   "flagged": "2026-12-07T17:11:00Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 155,
+   "paid": 0.52,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-lac-lv-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873118",
+   "sport": "nfl",
+   "league": null,
+   "away": "LAC",
+   "home": "LV",
+   "away_name": "Los Angeles Chargers",
+   "home_name": "Las Vegas Raiders",
+   "game_start": "2026-12-13T21:05Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5194,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-07T15:07:03Z",
+    "fair": 0.5194,
+    "q": {
+     "Kalshi": 0.54,
+     "Novig": 0.5475
+    }
+   }
+  },
+  {
    "cond": "0xd0c90ebd65a5078e2d44080a112335b41d4377646b4d9a2bd8a81ab36ef14082",
    "slug": "nfl-la-sf-2026-12-13",
    "title": "Rams vs. 49ers",
@@ -745,6 +790,14 @@
     "usd": 132
    }
   },
+  "401873118:nfl_fade_fav_bye": {
+   "with": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 155
+   },
+   "against": null
+  },
   "401873120:nfl_fade_fav_bye": {
    "with": {
     "n": 1,
@@ -760,6 +813,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 389
+   }
+  },
+  "401873118|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 155
    }
   },
   "401873120|spread": {
@@ -790,9 +850,9 @@
   },
   "401937106|spread": {
    "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 286
+    "n": 2,
+    "best_rank": 112,
+    "usd": 6234
    }
   },
   "401937079|total": {
