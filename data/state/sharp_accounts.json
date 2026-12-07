@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T16:37:20Z",
+ "built": "2026-12-07T16:53:43Z",
  "rows": [
   {
    "cond": "0xe227e1e9775b81bdaa3001f728c10217df4b23cf652db4486590767c38218044",
@@ -142,53 +142,6 @@
      "DK": 0.5327,
      "Caesars": 0.5392,
      "FD": 0.5413
-    }
-   }
-  },
-  {
-   "cond": "0x8ab6b2b677fd2370d0110aa326d02abb27d30962dd344ff2004f058d2219f827",
-   "slug": "nba-gsw-nop-2026-12-07",
-   "title": "Warriors vs. Pelicans",
-   "mtype": "ml",
-   "start": "2026-12-08T01:00:00Z",
-   "bet": "Pelicans ML",
-   "side": "Pelicans",
-   "flagged": "2026-12-05T01:03:50Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 129,
-   "paid": 0.38,
-   "ask": 0.43,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401937106",
-   "sport": "nba",
-   "league": null,
-   "away": "GS",
-   "home": "NO",
-   "away_name": "Golden State Warriors",
-   "home_name": "New Orleans Pelicans",
-   "game_start": "2026-12-08T01:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.4219,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-07T15:07:03Z",
-    "fair": 0.4219,
-    "q": {
-     "Novig": 0.4323,
-     "FD": 0.4348,
-     "Caesars": 0.4425,
-     "DK": 0.4444
     }
    }
   },
@@ -642,6 +595,50 @@
      "Kalshi": 0.58
     }
    }
+  },
+  {
+   "cond": "0x8ab6b2b677fd2370d0110aa326d02abb27d30962dd344ff2004f058d2219f827",
+   "slug": "nba-gsw-nop-2026-12-07",
+   "title": "Warriors vs. Pelicans",
+   "mtype": "ml",
+   "start": "2026-12-08T01:00:00Z",
+   "bet": "Pelicans ML",
+   "side": "Pelicans",
+   "flagged": "2026-12-05T01:03:50Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 129,
+   "paid": 0.38,
+   "ask": 0.42,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 112,
+    "usd": 4117,
+    "first": "2026-12-07T16:52:56Z"
+   },
+   "exit_bid": 0.41,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937106",
+   "sport": "nba",
+   "league": null,
+   "away": "GS",
+   "home": "NO",
+   "away_name": "Golden State Warriors",
+   "home_name": "New Orleans Pelicans",
+   "game_start": "2026-12-08T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.4219,
+   "inside_fair": true,
+   "books": null
   }
  ],
  "record": {
@@ -734,6 +731,18 @@
     "n": 1,
     "best_rank": 104,
     "usd": 129
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 4117
+   }
+  },
+  "401937106|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 286
    }
   },
   "401937079|total": {
