@@ -88,7 +88,8 @@ class MergedAgainst(unittest.TestCase):
 
 class PageRules(unittest.TestCase):
     """index.html: the same rules on the page (big money never ranks, grades or counts; accounts-with is not a confirmation)."""
-    def setUp(self): self.s = open(os.path.join(ROOT, 'index.html')).read()
+    def setUp(self):
+        with open(os.path.join(ROOT, 'index.html')) as f: self.s = f.read()
 
     def test_page_rules(self):
         s = self.s
@@ -96,7 +97,7 @@ class PageRules(unittest.TestCase):
         self.assertIn("const nfam = [fam.price, fam.accounts].filter(Boolean).length;", s)
         self.assertNotRegex(s, r"fam\.money\) \? 'A'|y\.fam\.money \? 1|r\.fam\.money \? 'big money'")
         self.assertIn("const NOT_CONFIRM = ['sharp accts with', 'big money with'];", s)
-        self.assertIn("x === 'big money with' ? CAUTION_BM", s)
+        self.assertIn("(mk.includes('big money with') ? CAUTION_BM : '')", s)
         self.assertRegex(s, r"r\.grade === 'B' && !\(r\.fl && r\.fl\.money_with\)")
 
 
