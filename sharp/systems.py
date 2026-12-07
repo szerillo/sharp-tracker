@@ -132,6 +132,14 @@ for _k, _n in WATCH_1124.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('
 # this bad at break-even): flagged on the page, no status change. Retire needs 25+ graded at 1% or less, or 50+ at 5% with both halves negative.
 REVIEW_1130 = {'nhl_loss_streak_over': 'REVIEW (checkpoint 11/30): 6-11 on paper, -2.97u, ROI -40.9% on 17; a 5% chance of a result this bad at break-even. No change'}
 for _k, _n in REVIEW_1130.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '') + '. ' + _n; EVIDENCE[_k]['review'] = _n
+# 12/7 checkpoint (docs/checkpoint_2026-12-07.md): the same review line, read on the 12/2 basis (full sample, flat 0.25u). Two rules newly meet it
+# (flagged, no status change). nhl_loss_streak_over no longer meets it on flat 0.25u (an 18.6% chance; 9.4% on its logged stakes), so its
+# 11/30 flag is cleared. Live rules carry the note in EVIDENCE['review']; the page prints paper_why for paper rules only.
+REVIEW_1207 = {'cfb_road_dog_low_total': 'REVIEW (checkpoint 12/7): 14-22, flat 0.25u ROI -24.0% on 36; an 8.1% chance of a result this bad at break-even (line 10%). No change',
+               'cfb_homefav_7510_under': 'REVIEW (checkpoint 12/7): 5-10, flat 0.25u ROI -35.5% on 15; a 6.5% chance of a result this bad at break-even (line 10%). No change'}
+for _k, _n in REVIEW_1207.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '') + '. ' + _n; EVIDENCE[_k]['review'] = _n
+CLEAR_1207 = {'nhl_loss_streak_over': 'Review cleared (checkpoint 12/7): 9-12, flat 0.25u ROI -18.8% on 21, an 18.6% chance of a result this bad at break-even (line 10%)'}
+for _k, _n in CLEAR_1207.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '').replace(REVIEW_1130.get(_k, '\0'), _n); EVIDENCE[_k].pop('review', None)
 for _k in DEMOTE_1124_GROUP1:
     if EVIDENCE[_k]['tier'] != 'P': EVIDENCE[_k]['tier'] = 'P'; EVIDENCE[_k]['paper_why'] = 'Sean 11/24 (rule group 1): paper. Failed our own multi-season profit replay before the 11/18 blanket move'
 # 11/25 (Sean via Kirk): TIER_RULES.md version 2, unchanged, applied to every saved Tested:/Tracked: Bet Labs screen (sharp/validate_all_screens.py,
