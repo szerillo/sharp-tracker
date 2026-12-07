@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T23:16:48Z",
+ "built": "2026-12-07T23:32:53Z",
  "rows": [
   {
    "cond": "0xfeebe25f2d3e06d87d4e9f88231a4c2105902ebea7b2d80045fe18c76b56b7c9",
@@ -197,7 +197,7 @@
    "best_rank": 112,
    "usd": 6234,
    "paid": 0.476,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
    "other": null,
@@ -247,7 +247,7 @@
    "best_rank": 42,
    "usd": 1680,
    "paid": 0.42,
-   "ask": 0.45,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bkn-chi-2026-12-07",
    "other": null,
@@ -280,6 +280,47 @@
      "DK": 0.4444
     }
    }
+  },
+  {
+   "cond": "0xe1fd3bfced40debe1dcd0cc3d2d286602e839e050181850dacaced4fdb0343d9",
+   "slug": "nfl-dal-sea-2026-12-08",
+   "title": "Cowboys vs. Seahawks",
+   "mtype": "spread",
+   "start": "2026-12-08T01:15:00Z",
+   "bet": "Cowboys +14.5",
+   "side": "Cowboys",
+   "flagged": "2026-12-07T23:30:54Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 482,
+   "paid": 0.77,
+   "ask": 0.78,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-dal-sea-2026-12-08",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873108",
+   "sport": "nfl",
+   "league": null,
+   "away": "DAL",
+   "home": "SEA",
+   "away_name": "Dallas Cowboys",
+   "home_name": "Seattle Seahawks",
+   "game_start": "2026-12-08T01:15Z",
+   "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x98b534724ffb5beb59eb3c031e50f91118f83cee74fe6617d1404ce6c4df6acc",
@@ -846,7 +887,7 @@
    "other": {
     "n_accounts": 1,
     "best_rank": 112,
-    "usd": 24617,
+    "usd": 44331,
     "first": "2026-12-07T16:52:56Z"
    },
    "exit_bid": 0.42,
@@ -915,6 +956,14 @@
   "clv_poly_same": -0.43
  },
  "sys_tags": {
+  "401873108:nfl_fade_fav_bye": {
+   "with": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 482
+   },
+   "against": null
+  },
   "401873118:nfl_fade_fav_bye": {
    "with": {
     "n": 1,
@@ -961,6 +1010,13 @@
   }
  },
  "by_event": {
+  "401873108|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 482
+   }
+  },
   "401873117|spread": {
    "away": {
     "n": 1,
