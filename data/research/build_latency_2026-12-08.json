@@ -1,0 +1,551 @@
+{
+ "pages.yml / check": {
+  "first": "2026-12-08T02:59:32Z",
+  "job_p50": 1.45,
+  "job_p95": 2.02,
+  "last": "2026-12-08T17:49:41Z",
+  "queue_wait_p50": 9.82,
+  "queue_wait_p95": 14.37,
+  "run_spacing_p50": 8.93,
+  "run_spacing_p95": 14.55,
+  "runs": 100,
+  "steps": [
+   [
+    "board check (every sized open bet visible on the live page)",
+    100,
+    0.95,
+    0.97,
+    0.96
+   ],
+   [
+    "install the browser",
+    100,
+    0.32,
+    0.85,
+    0.49
+   ],
+   [
+    "Run actions/setup-node@v4",
+    100,
+    0.07,
+    0.08,
+    0.06
+   ],
+   [
+    "Run actions/checkout@v4",
+    100,
+    0.03,
+    0.08,
+    0.03
+   ],
+   [
+    "Set up job",
+    100,
+    0.02,
+    0.05,
+    0.01
+   ],
+   [
+    "log Grade C sharp rows (sharp accounts plus money or a price move, no flag) for the bet tracker",
+    100,
+    0.0,
+    0.02,
+    0.01
+   ],
+   [
+    "Post Run actions/setup-node@v4",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Post Run actions/checkout@v4",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Complete job",
+    100,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "pages.yml / deploy": {
+  "first": "2026-12-08T02:59:32Z",
+  "job_p50": 6.92,
+  "job_p95": 8.8,
+  "last": "2026-12-08T17:49:41Z",
+  "queue_wait_p50": 2.83,
+  "queue_wait_p95": 6.78,
+  "run_spacing_p50": 8.93,
+  "run_spacing_p95": 14.55,
+  "runs": 100,
+  "steps": [
+   [
+    "debounce (4 minutes since the last successful publish)",
+    100,
+    3.9,
+    3.92,
+    3.44
+   ],
+   [
+    "Run actions/checkout@v4",
+    100,
+    2.5,
+    3.85,
+    2.55
+   ],
+   [
+    "let the artifact register",
+    100,
+    0.33,
+    0.35,
+    0.33
+   ],
+   [
+    "Run actions/deploy-pages@v4",
+    102,
+    0.12,
+    0.68,
+    0.19
+   ],
+   [
+    "Run actions/upload-pages-artifact@v3",
+    100,
+    0.05,
+    0.07,
+    0.05
+   ],
+   [
+    "Set up job",
+    100,
+    0.03,
+    0.07,
+    0.03
+   ],
+   [
+    "Run actions/configure-pages@v5",
+    100,
+    0.02,
+    0.02,
+    0.01
+   ],
+   [
+    "check the page script parses before publishing (a syntax error blanks the whole board)",
+    100,
+    0.0,
+    0.05,
+    0.01
+   ],
+   [
+    "assemble site",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Post Run actions/checkout@v4",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Complete job",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ]
+  ]
+ },
+ "signals.yml / signals": {
+  "first": "2026-12-07T08:34:51Z",
+  "job_p50": 15.4,
+  "job_p95": 17.92,
+  "last": "2026-12-08T17:40:18Z",
+  "queue_wait_p50": 1.95,
+  "queue_wait_p95": 10.05,
+  "run_spacing_p50": 20.37,
+  "run_spacing_p95": 30.5,
+  "runs": 100,
+  "steps": [
+   [
+    "Run actions/checkout@v4",
+    100,
+    4.02,
+    5.22,
+    4.17
+   ],
+   [
+    "offers to rest (Kalshi and Novig sides whose best bid is 3c+ under Pinnacle's fair; paper, 11/10)",
+    100,
+    3.6,
+    4.23,
+    3.5
+   ],
+   [
+    "exchange money split, tape check, tennis, MMA steam and the late pass, in parallel",
+    100,
+    3.35,
+    4.13,
+    3.3
+   ],
+   [
+    "parlay prices against their legs (two- and three-leg Kalshi parlays off the trade feed; paper, 11/10)",
+    100,
+    1.73,
+    2.48,
+    1.75
+   ],
+   [
+    "bet tracker",
+    100,
+    1.25,
+    1.65,
+    1.23
+   ],
+   [
+    "board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)",
+    100,
+    0.2,
+    0.97,
+    0.37
+   ],
+   [
+    "commit",
+    100,
+    0.33,
+    0.68,
+    0.37
+   ],
+   [
+    "stale-book paper lean (a bettable venue 2%+ better than Pinnacle's fair right after Pinnacle moved toward the side; 11/6)",
+    100,
+    0.18,
+    0.33,
+    0.2
+   ],
+   [
+    "Run pip install -q numpy pandas",
+    100,
+    0.18,
+    0.22,
+    0.18
+   ],
+   [
+    "read the latest system-bet files from main (owned by the tracker job; this checkout may predate its last commit)",
+    100,
+    0.02,
+    0.05,
+    0.02
+   ],
+   [
+    "Set up job",
+    100,
+    0.02,
+    0.05,
+    0.01
+   ],
+   [
+    "women's college basketball spreads, two paper rules (dogs +7 to +10, follow a 1+ point move; one Odds API credit a pull, every 18 minutes at most; 11/10)",
+    100,
+    0.0,
+    0.02,
+    0.01
+   ],
+   [
+    "derivatives off the curve (CBB first-half totals, CFB first-quarter and team-total unders; 11/6)",
+    100,
+    0.02,
+    0.03,
+    0.01
+   ],
+   [
+    "Pages publishing alert and stale state files (11/25-26; phone alert once an hour if the live board is 30+ min behind main, or tennis_watch/props_live trail this bet log by 30+ min)",
+    100,
+    0.02,
+    0.03,
+    0.01
+   ],
+   [
+    "Run actions/setup-python@v5",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "remove duplicate bets from the records",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "missed Bet Labs pull alert (scheduled pulls run through Sean's Chrome; phone alert once per missed slot; 11/22)",
+    100,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_signals.json; the audit shows it)",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Post Run actions/setup-python@v5",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Post Run actions/checkout@v4",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Complete job",
+    100,
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "tracker.yml / grade": {
+  "first": "2026-12-01T02:41:07Z",
+  "job_p50": 29.53,
+  "job_p95": 37.62,
+  "last": "2026-12-08T16:44:16Z",
+  "queue_wait_p50": 0.07,
+  "queue_wait_p95": 0.65,
+  "run_spacing_p50": 61.02,
+  "run_spacing_p95": 633.68,
+  "runs": 100,
+  "steps": [
+   [
+    "Run python3 sharp/export.py",
+    100,
+    5.92,
+    8.83,
+    6.03
+   ],
+   [
+    "price database from the last 4 days of ticks (the full 10-day build took 27 min)",
+    100,
+    5.75,
+    7.92,
+    5.78
+   ],
+   [
+    "Run python3 sharp/weights_fit.py",
+    100,
+    3.32,
+    4.85,
+    3.31
+   ],
+   [
+    "Run python3 sharp/grade.py",
+    100,
+    3.0,
+    3.93,
+    3.05
+   ],
+   [
+    "systems engine (pre-registered rules -> paper fills)",
+    100,
+    2.88,
+    4.05,
+    2.93
+   ],
+   [
+    "Run actions/checkout@v4",
+    100,
+    2.6,
+    4.15,
+    2.79
+   ],
+   [
+    "move-based sharp signals (Pinnacle steam, exchange lead, juice, timing, limits) on the tick log",
+    100,
+    0.98,
+    1.22,
+    0.98
+   ],
+   [
+    "season logs (ESPN scores + DK close) for the systems engine",
+    100,
+    0.92,
+    1.58,
+    0.95
+   ],
+   [
+    "Novig settled-market history -> catalog (needs NOVIG_* secrets; skips without them)",
+    100,
+    0.53,
+    0.68,
+    0.55
+   ],
+   [
+    "commit",
+    100,
+    0.53,
+    1.35,
+    0.54
+   ],
+   [
+    "Novig public tape (new days only; publishes after midnight ET)",
+    100,
+    0.48,
+    0.72,
+    0.5
+   ],
+   [
+    "import real fills from the exchanges (Novig / Kalshi keys; skips without them)",
+    100,
+    0.5,
+    0.58,
+    0.5
+   ],
+   [
+    "board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)",
+    100,
+    0.4,
+    0.63,
+    0.44
+   ],
+   [
+    "read the latest signal files from main (owned by the signals and prices jobs)",
+    100,
+    0.25,
+    0.37,
+    0.25
+   ],
+   [
+    "Run pip install -q cryptography numpy pandas",
+    100,
+    0.18,
+    0.25,
+    0.21
+   ],
+   [
+    "final scores (ESPN; NHL API / Odds API backup when ESPN has none after 6 hours, 12/3)",
+    72,
+    0.02,
+    0.08,
+    0.04
+   ],
+   [
+    "signal snapshot per game x market (agree vs conflict, graded later)",
+    100,
+    0.02,
+    0.15,
+    0.04
+   ],
+   [
+    "roll off raw ticks older than 10 days to the raw-archive release",
+    100,
+    0.0,
+    0.45,
+    0.03
+   ],
+   [
+    "tennis schedule and set-by-set results (ESPN ATP/WTA)",
+    100,
+    0.02,
+    0.03,
+    0.02
+   ],
+   [
+    "Run python3 -m sharp.fills grade",
+    100,
+    0.02,
+    0.1,
+    0.02
+   ],
+   [
+    "Run python3 sharp/results.py",
+    28,
+    0.02,
+    0.07,
+    0.02
+   ],
+   [
+    "Set up job",
+    100,
+    0.02,
+    0.03,
+    0.01
+   ],
+   [
+    "Run actions/setup-python@v5",
+    100,
+    0.0,
+    0.02,
+    0.01
+   ],
+   [
+    "remove duplicate bets from the records (one fill per rule per game, one tennis pick per match)",
+    100,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_tracker.json; the audit shows it)",
+    72,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)",
+    72,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "Post Run actions/setup-python@v5",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Post Run actions/checkout@v4",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ],
+   [
+    "Complete job",
+    100,
+    0.0,
+    0.02,
+    0.0
+   ]
+  ]
+ }
+}

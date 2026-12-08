@@ -1,0 +1,413 @@
+{
+ "bet_log_built": "2026-12-08T18:02:09Z",
+ "closes": "pinnacle only",
+ "contrast_other_closes": {
+  "curve / cbb_1h_total_curve": {
+   "clv": -1.27,
+   "clv_t": null,
+   "n": 2,
+   "n_close": 2,
+   "record": "2-0",
+   "roi": 87.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "curve / cfb_q1_under_curve": {
+   "clv": null,
+   "clv_t": null,
+   "n": 44,
+   "n_close": 0,
+   "record": "20-24",
+   "roi": -10.7,
+   "roi_t": -0.71,
+   "verdict": "keep"
+  },
+  "curve / cfb_tt_under_curve": {
+   "clv": -3.69,
+   "clv_t": null,
+   "n": 15,
+   "n_close": 6,
+   "record": "5-10",
+   "roi": -38.6,
+   "roi_t": -1.6,
+   "verdict": "keep"
+  },
+  "curve / nhl_p1_spread_curve": {
+   "clv": -3.96,
+   "clv_t": -18.61,
+   "n": 12,
+   "n_close": 11,
+   "record": "7-5",
+   "roi": -8.8,
+   "roi_t": -0.38,
+   "verdict": "keep"
+  },
+  "curve / nhl_p3_under_curve": {
+   "clv": null,
+   "clv_t": null,
+   "n": 5,
+   "n_close": 0,
+   "record": "0-5",
+   "roi": -100.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "mma / mma_steam_fav": {
+   "clv": 0.61,
+   "clv_t": null,
+   "n": 7,
+   "n_close": 3,
+   "record": "6-1",
+   "roi": 33.8,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "props / nba_threes_under_gap": {
+   "clv": null,
+   "clv_t": null,
+   "n": 34,
+   "n_close": 0,
+   "record": "20-14",
+   "roi": 19.2,
+   "roi_t": 1.2,
+   "verdict": "keep"
+  },
+  "props / nhl_prop_under_gap": {
+   "clv": null,
+   "clv_t": null,
+   "n": 50,
+   "n_close": 0,
+   "record": "28-22",
+   "roi": 17.1,
+   "roi_t": 1.16,
+   "verdict": "keep"
+  },
+  "sharp A / cbb": {
+   "clv": -2.19,
+   "clv_t": null,
+   "n": 5,
+   "n_close": 4,
+   "record": "3-2",
+   "roi": 11.8,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / cfb": {
+   "clv": 0.39,
+   "clv_t": null,
+   "n": 17,
+   "n_close": 8,
+   "record": "8-9",
+   "roi": -12.5,
+   "roi_t": -0.71,
+   "verdict": "keep"
+  },
+  "sharp A / nfl": {
+   "clv": -0.22,
+   "clv_t": null,
+   "n": 6,
+   "n_close": 5,
+   "record": "1-5",
+   "roi": -69.7,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / nhl": {
+   "clv": 0.33,
+   "clv_t": null,
+   "n": 3,
+   "n_close": 3,
+   "record": "0-3",
+   "roi": -100.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / soccer": {
+   "clv": -0.82,
+   "clv_t": -2.66,
+   "n": 79,
+   "n_close": 73,
+   "record": "36-43",
+   "roi": -7.2,
+   "roi_t": -0.56,
+   "verdict": "approaching"
+  },
+  "sharp B / cbb": {
+   "clv": 0.36,
+   "clv_t": null,
+   "n": 6,
+   "n_close": 4,
+   "record": "4-2",
+   "roi": 29.6,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp B / cfb": {
+   "clv": 5.75,
+   "clv_t": null,
+   "n": 1,
+   "n_close": 1,
+   "record": "1-0",
+   "roi": 117.4,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp B / nba": {
+   "clv": 0.37,
+   "clv_t": 0.58,
+   "n": 15,
+   "n_close": 14,
+   "record": "11-4",
+   "roi": 35.8,
+   "roi_t": 1.45,
+   "verdict": "keep"
+  },
+  "sharp B / soccer": {
+   "clv": -1.27,
+   "clv_t": null,
+   "n": 3,
+   "n_close": 1,
+   "record": "3-0",
+   "roi": 119.4,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp watch / nba": {
+   "clv": 0.43,
+   "clv_t": null,
+   "n": 4,
+   "n_close": 4,
+   "record": "2-2",
+   "roi": -9.1,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "system / xch_homedog_fade": {
+   "clv": -0.85,
+   "clv_t": -6.64,
+   "n": 73,
+   "n_close": 73,
+   "record": "52-21",
+   "roi": 0.6,
+   "roi_t": 0.08,
+   "verdict": "approaching"
+  },
+  "tennis": {
+   "clv": -1.76,
+   "clv_t": -6.99,
+   "n": 112,
+   "n_close": 108,
+   "record": "57-55",
+   "roi": -7.5,
+   "roi_t": -0.84,
+   "verdict": "DEMOTE (shadow)"
+  }
+ },
+ "rule": {
+  "clv_t": -3.0,
+  "min_close": 50,
+  "roi": "<= 0"
+ },
+ "units": {
+  "curve / cbb_1h_total_curve": {
+   "clv": -2.14,
+   "clv_t": null,
+   "n": 2,
+   "n_close": 1,
+   "record": "2-0",
+   "roi": 87.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "curve / cfb_q1_under_curve": {
+   "clv": null,
+   "clv_t": null,
+   "n": 44,
+   "n_close": 0,
+   "record": "20-24",
+   "roi": -10.7,
+   "roi_t": -0.71,
+   "verdict": "keep"
+  },
+  "curve / cfb_tt_under_curve": {
+   "clv": null,
+   "clv_t": null,
+   "n": 15,
+   "n_close": 0,
+   "record": "5-10",
+   "roi": -38.6,
+   "roi_t": -1.6,
+   "verdict": "keep"
+  },
+  "curve / nhl_p1_spread_curve": {
+   "clv": -3.96,
+   "clv_t": -18.61,
+   "n": 12,
+   "n_close": 11,
+   "record": "7-5",
+   "roi": -8.8,
+   "roi_t": -0.38,
+   "verdict": "keep"
+  },
+  "curve / nhl_p3_under_curve": {
+   "clv": null,
+   "clv_t": null,
+   "n": 5,
+   "n_close": 0,
+   "record": "0-5",
+   "roi": -100.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "mma / mma_steam_fav": {
+   "clv": 0.61,
+   "clv_t": null,
+   "n": 7,
+   "n_close": 3,
+   "record": "6-1",
+   "roi": 33.8,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "props / nba_threes_under_gap": {
+   "clv": null,
+   "clv_t": null,
+   "n": 34,
+   "n_close": 0,
+   "record": "20-14",
+   "roi": 19.2,
+   "roi_t": 1.2,
+   "verdict": "keep"
+  },
+  "props / nhl_prop_under_gap": {
+   "clv": null,
+   "clv_t": null,
+   "n": 50,
+   "n_close": 0,
+   "record": "28-22",
+   "roi": 17.1,
+   "roi_t": 1.16,
+   "verdict": "keep"
+  },
+  "sharp A / cbb": {
+   "clv": -3.78,
+   "clv_t": null,
+   "n": 5,
+   "n_close": 1,
+   "record": "3-2",
+   "roi": 11.8,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / cfb": {
+   "clv": -2.42,
+   "clv_t": null,
+   "n": 17,
+   "n_close": 2,
+   "record": "8-9",
+   "roi": -12.5,
+   "roi_t": -0.71,
+   "verdict": "keep"
+  },
+  "sharp A / nfl": {
+   "clv": 0.32,
+   "clv_t": null,
+   "n": 6,
+   "n_close": 2,
+   "record": "1-5",
+   "roi": -69.7,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / nhl": {
+   "clv": 0.33,
+   "clv_t": null,
+   "n": 3,
+   "n_close": 3,
+   "record": "0-3",
+   "roi": -100.0,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp A / soccer": {
+   "clv": -0.92,
+   "clv_t": -2.51,
+   "n": 79,
+   "n_close": 56,
+   "record": "36-43",
+   "roi": -7.2,
+   "roi_t": -0.56,
+   "verdict": "approaching"
+  },
+  "sharp B / cbb": {
+   "clv": -2.57,
+   "clv_t": null,
+   "n": 6,
+   "n_close": 1,
+   "record": "4-2",
+   "roi": 29.6,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp B / cfb": {
+   "clv": null,
+   "clv_t": null,
+   "n": 1,
+   "n_close": 0,
+   "record": "1-0",
+   "roi": 117.4,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp B / nba": {
+   "clv": 0.51,
+   "clv_t": null,
+   "n": 15,
+   "n_close": 8,
+   "record": "11-4",
+   "roi": 35.8,
+   "roi_t": 1.45,
+   "verdict": "keep"
+  },
+  "sharp B / soccer": {
+   "clv": -1.27,
+   "clv_t": null,
+   "n": 3,
+   "n_close": 1,
+   "record": "3-0",
+   "roi": 119.4,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "sharp watch / nba": {
+   "clv": -1.02,
+   "clv_t": null,
+   "n": 4,
+   "n_close": 1,
+   "record": "2-2",
+   "roi": -9.1,
+   "roi_t": null,
+   "verdict": "keep"
+  },
+  "system / xch_homedog_fade": {
+   "clv": -0.88,
+   "clv_t": -6.85,
+   "n": 73,
+   "n_close": 71,
+   "record": "52-21",
+   "roi": 0.6,
+   "roi_t": 0.08,
+   "verdict": "approaching"
+  },
+  "tennis": {
+   "clv": -1.78,
+   "clv_t": -7.03,
+   "n": 112,
+   "n_close": 107,
+   "record": "57-55",
+   "roi": -7.5,
+   "roi_t": -0.84,
+   "verdict": "DEMOTE (shadow)"
+  }
+ }
+}
