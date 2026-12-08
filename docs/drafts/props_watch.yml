@@ -1,0 +1,31 @@
+# DRAFT, not a live workflow (it sits in docs/drafts, so GitHub does not run it). 12/8 props audit, branch props-audit-1208.
+# To use: copy to .github/workflows/props_watch.yml after Sean's OK. It needs no secret: when the lane is down the run goes red and a GitHub
+# issue is opened with the built-in token (GitHub then emails / pushes to the repo owner per his notification settings).
+name: props watchdog
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /sharp/props_watchdog.py
+          sparse-checkout-cone-mode: false
+      - name: props lane heartbeat (exit 1 = down)
+        id: w
+        run: python3 sharp/props_watchdog.py --remote | tee /tmp/w.txt
+      - name: open an issue when down (no secret needed)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --label props-down --state open --json number --jq 'length')
+          [ "$n" -gt 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "PROPS LANE DOWN $(date -u +%FT%RZ)" --label props-down --body "$(cat /tmp/w.txt)"

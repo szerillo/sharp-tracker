@@ -1,0 +1,1095 @@
+{
+ "all_flags": {
+  "clv": 1.32,
+  "clv_t": 9.05,
+  "expected_roi_from_close": 3.1,
+  "flags": 126,
+  "mean_price": 2.408,
+  "n": 124,
+  "n_close": 110,
+  "record": "56-68",
+  "roi": -0.9,
+  "roi_t": -0.09,
+  "units_025": -0.29
+ },
+ "auto_lane": {
+  "clv": 1.43,
+  "clv_t": 7.85,
+  "expected_roi_from_close": 3.0,
+  "flags": 95,
+  "mean_price": 2.12,
+  "n": 93,
+  "n_close": 79,
+  "record": "48-45",
+  "roi": 6.5,
+  "roi_t": 0.62,
+  "units_025": 1.52
+ },
+ "auto_lane_logged_only": {
+  "clv": 1.4,
+  "clv_t": 7.2,
+  "expected_roi_from_close": 2.9,
+  "flags": 89,
+  "mean_price": 2.11,
+  "n": 87,
+  "n_close": 73,
+  "record": "48-39",
+  "roi": 13.9,
+  "roi_t": 1.28,
+  "units_025": 3.02
+ },
+ "fill_price": {
+  "logged auto rows with a Novig / Kalshi quote near the start (T-12 price)": {
+   "at_book": {
+    "clv": 1.35,
+    "clv_t": 6.45,
+    "expected_roi_from_close": 2.8,
+    "flags": 78,
+    "mean_price": 2.118,
+    "n": 77,
+    "n_close": 66,
+    "record": "44-33",
+    "roi": 17.7,
+    "roi_t": 1.55,
+    "units_025": 3.41
+   },
+   "at_exchange_only": {
+    "clv": -0.87,
+    "clv_t": -3.5,
+    "expected_roi_from_close": -1.6,
+    "flags": 78,
+    "mean_price": 2.014,
+    "n": 77,
+    "n_close": 66,
+    "record": "44-33",
+    "roi": 11.4,
+    "roi_t": 1.05,
+    "units_025": 2.19
+   },
+   "at_fill": {
+    "clv": 1.44,
+    "clv_t": 6.97,
+    "expected_roi_from_close": 3.0,
+    "flags": 78,
+    "mean_price": 2.123,
+    "n": 77,
+    "n_close": 66,
+    "record": "44-33",
+    "roi": 17.8,
+    "roi_t": 1.55,
+    "units_025": 3.42
+   },
+   "by_venue": {
+    "kalshi @T-12": 29,
+    "novig @T-12": 49
+   },
+   "clv_at_exchange_t": -3.5,
+   "exchange_beats_book": 7,
+   "mean_book": 2.118,
+   "mean_exchange_after_fee": 2.014,
+   "n": 78
+  },
+  "missed rows, auto rules only": {
+   "at_book": {
+    "clv": 1.77,
+    "clv_t": null,
+    "expected_roi_from_close": 4.0,
+    "flags": 6,
+    "mean_price": 2.272,
+    "n": 6,
+    "n_close": 6,
+    "record": "0-6",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -1.5
+   },
+   "at_exchange_only": {
+    "clv": -0.35,
+    "clv_t": null,
+    "expected_roi_from_close": -0.4,
+    "flags": 6,
+    "mean_price": 2.174,
+    "n": 6,
+    "n_close": 6,
+    "record": "0-6",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -1.5
+   },
+   "at_fill": {
+    "clv": 2.21,
+    "clv_t": null,
+    "expected_roi_from_close": 5.1,
+    "flags": 6,
+    "mean_price": 2.295,
+    "n": 6,
+    "n_close": 6,
+    "record": "0-6",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -1.5
+   },
+   "by_venue": {
+    "novig @flag": 6
+   },
+   "clv_at_exchange_t": null,
+   "exchange_beats_book": 2,
+   "mean_book": 2.272,
+   "mean_exchange_after_fee": 2.174,
+   "n": 6
+  },
+  "missed rows, exchange price in the flag snapshot": {
+   "at_book": {
+    "clv": 1.57,
+    "clv_t": null,
+    "expected_roi_from_close": 4.1,
+    "flags": 9,
+    "mean_price": 2.692,
+    "n": 9,
+    "n_close": 9,
+    "record": "0-9",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -2.25
+   },
+   "at_exchange_only": {
+    "clv": 0.16,
+    "clv_t": null,
+    "expected_roi_from_close": 1.1,
+    "flags": 9,
+    "mean_price": 2.627,
+    "n": 9,
+    "n_close": 9,
+    "record": "0-9",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -2.25
+   },
+   "at_fill": {
+    "clv": 1.9,
+    "clv_t": null,
+    "expected_roi_from_close": 4.9,
+    "flags": 9,
+    "mean_price": 2.711,
+    "n": 9,
+    "n_close": 9,
+    "record": "0-9",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -2.25
+   },
+   "by_venue": {
+    "novig @flag": 9
+   },
+   "clv_at_exchange_t": null,
+   "exchange_beats_book": 4,
+   "mean_book": 2.692,
+   "mean_exchange_after_fee": 2.627,
+   "n": 9
+  },
+  "missed_rows_detail": [
+   {
+    "book": "DK",
+    "close": 0.484,
+    "exchange_after_fee": {
+     "novig @flag": 2.233,
+     "prophetx @flag": 2.196
+    },
+    "fair_at_flag": 0.484,
+    "fill": 2.233,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Moritz Seider",
+    "price": 2.15,
+    "sub": "NHL shots on goal under",
+    "won": 0
+   },
+   {
+    "book": "DK",
+    "close": 0.5107,
+    "exchange_after_fee": {
+     "novig @flag": 1.893,
+     "prophetx @flag": 1.862
+    },
+    "fair_at_flag": 0.5107,
+    "fill": 2.06,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Jaylen Wells",
+    "price": 2.06,
+    "sub": "NBA threes under",
+    "won": 0
+   },
+   {
+    "book": "FD",
+    "close": 0.2898,
+    "exchange_after_fee": {
+     "novig @flag": 3.621,
+     "polymarket @flag": 3.308,
+     "prophetx @flag": 3.45
+    },
+    "fair_at_flag": 0.2898,
+    "fill": 3.621,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Jaylen Waddle",
+    "price": 3.6,
+    "sub": "NFL anytime TD (paper)",
+    "won": 0
+   },
+   {
+    "book": "DK",
+    "close": 0.3226,
+    "exchange_after_fee": {
+     "novig @flag": 3.213,
+     "prophetx @flag": 2.725
+    },
+    "fair_at_flag": 0.3226,
+    "fill": 3.213,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Jordan Addison",
+    "price": 3.2,
+    "sub": "NFL anytime TD (paper)",
+    "won": 0
+   },
+   {
+    "book": "FD",
+    "close": 0.4368,
+    "exchange_after_fee": {
+     "novig @flag": 2.097,
+     "prophetx @flag": 1.549
+    },
+    "fair_at_flag": 0.4368,
+    "fill": 2.46,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Juraj Slafkovsky",
+    "price": 2.46,
+    "sub": "NHL shots on goal under",
+    "won": 0
+   },
+   {
+    "book": "FD",
+    "close": 0.4342,
+    "exchange_after_fee": {
+     "novig @flag": 2.456,
+     "prophetx @flag": 2.245
+    },
+    "fair_at_flag": 0.4342,
+    "fill": 2.456,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Cole Perfetti",
+    "price": 2.4,
+    "sub": "NHL shots on goal under",
+    "won": 0
+   },
+   {
+    "book": "FD",
+    "close": 0.4444,
+    "exchange_after_fee": {
+     "novig @flag": 2.291,
+     "prophetx @flag": 2.225
+    },
+    "fair_at_flag": 0.4444,
+    "fill": 2.3,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Zach Werenski",
+    "price": 2.3,
+    "sub": "NHL shots on goal under",
+    "won": 0
+   },
+   {
+    "book": "DK",
+    "close": 0.4471,
+    "exchange_after_fee": {
+     "novig @flag": 2.077,
+     "prophetx @flag": 2.029
+    },
+    "fair_at_flag": 0.4853,
+    "fill": 2.26,
+    "pinnacle_moved_pts": -3.82,
+    "player": "Stephen Curry",
+    "price": 2.26,
+    "sub": "NBA threes under",
+    "won": 0
+   },
+   {
+    "book": "DK",
+    "close": 0.2762,
+    "exchange_after_fee": {
+     "novig @flag": 3.766,
+     "polymarket @flag": 3.425,
+     "prophetx @flag": 3.499
+    },
+    "fair_at_flag": 0.2762,
+    "fill": 3.8,
+    "pinnacle_moved_pts": 0.0,
+    "player": "Cooper Kupp",
+    "price": 3.8,
+    "sub": "NFL anytime TD (paper)",
+    "won": 0
+   }
+  ]
+ },
+ "logged": 117,
+ "missed": 9,
+ "overfit": {
+  "K": 375,
+  "backtest_after_bonferroni": {
+   "NBA threes under": {
+    "bonferroni_p": 0.0,
+    "p_one_sided": 6.64e-08,
+    "record": "2453-2198",
+    "roi": 7.9,
+    "survives": true,
+    "t": 5.27
+   },
+   "NFL anytime TD (paper)": {
+    "bonferroni_p": 1.0,
+    "p_one_sided": 0.00352,
+    "record": "538-1033",
+    "roi": 10.4,
+    "survives": false,
+    "t": 2.69
+   },
+   "NFL rush outlier (paper)": {
+    "bonferroni_p": 1.0,
+    "p_one_sided": 0.00718,
+    "record": "65-35",
+    "roi": 21.9,
+    "survives": false,
+    "t": 2.45
+   },
+   "NHL saves under": {
+    "bonferroni_p": 0.1577,
+    "p_one_sided": 0.000421,
+    "record": "99-54",
+    "roi": 24.9,
+    "survives": false,
+    "t": 3.34
+   },
+   "NHL shots on goal under": {
+    "bonferroni_p": 1.0,
+    "p_one_sided": 0.00886,
+    "record": "1098-1075",
+    "roi": 5.3,
+    "survives": false,
+    "t": 2.37
+   }
+  },
+  "leave_one_sub_market_out": {
+   "NBA threes under": {
+    "clv": 1.37,
+    "clv_t": 6.74,
+    "expected_roi_from_close": 2.8,
+    "flags": 58,
+    "mean_price": 2.149,
+    "n": 57,
+    "n_close": 56,
+    "record": "28-29",
+    "roi": 2.7,
+    "roi_t": 0.19,
+    "units_025": 0.38
+   },
+   "NHL saves under": {
+    "clv": 1.38,
+    "clv_t": 7.44,
+    "expected_roi_from_close": 2.9,
+    "flags": 90,
+    "mean_price": 2.135,
+    "n": 88,
+    "n_close": 74,
+    "record": "44-44",
+    "roi": 4.1,
+    "roi_t": 0.39,
+    "units_025": 0.91
+   },
+   "NHL shots on goal under": {
+    "clv": 1.66,
+    "clv_t": 4.81,
+    "expected_roi_from_close": 3.4,
+    "flags": 42,
+    "mean_price": 2.049,
+    "n": 41,
+    "n_close": 28,
+    "record": "24-17",
+    "roi": 16.9,
+    "roi_t": 1.17,
+    "units_025": 1.73
+   }
+  },
+  "slices_looked_at": {
+   "T-60 and T-180 re-runs (docs/nfl_props_2026-11-08.md)": 6,
+   "props_binary_nba.txt": 27,
+   "props_binary_nfl.txt": 28,
+   "props_binary_nhl.txt": 17,
+   "props_grid_2026-11-07.md (filters)": 12,
+   "props_mlb.json": 50,
+   "props_nba.json": 61,
+   "props_nfl.json": 92,
+   "props_nhl.json": 40,
+   "props_soccer.json": 0,
+   "props_wnba.json": 42
+  },
+  "time_split": {
+   "first_half": {
+    "clv": 1.16,
+    "clv_t": 4.18,
+    "expected_roi_from_close": 2.3,
+    "flags": 47,
+    "mean_price": 2.098,
+    "n": 45,
+    "n_close": 37,
+    "record": "25-20",
+    "roi": 14.2,
+    "roi_t": 0.94,
+    "to": "2026-11-20",
+    "units_025": 1.59
+   },
+   "second_half": {
+    "clv": 1.66,
+    "clv_t": 6.79,
+    "expected_roi_from_close": 3.6,
+    "flags": 48,
+    "frm": "2026-11-20",
+    "mean_price": 2.143,
+    "n": 48,
+    "n_close": 42,
+    "record": "23-25",
+    "roi": -0.6,
+    "roi_t": -0.04,
+    "units_025": -0.08
+   }
+  }
+ },
+ "pinnacle_move_flag_to_close": {
+  "mean_pts": -0.62,
+  "moved_away": 13,
+  "moved_toward": 0,
+  "n": 44,
+  "t": -2.96,
+  "unchanged": 31
+ },
+ "pinnacle_under_calibration": {
+  "Kalshi prop_3PM under": {
+   "n": 7154,
+   "outcome_minus_close_pts": -0.71,
+   "t": -1.12
+  },
+  "Pinnacle prop_SAVES under": {
+   "n": 424,
+   "outcome_minus_close_pts": 1.45,
+   "t": 0.58
+  },
+  "Pinnacle prop_SOG under": {
+   "n": 3946,
+   "outcome_minus_close_pts": 0.64,
+   "t": 0.73
+  }
+ },
+ "reconcile": {
+  "all_logged": {
+   "clv": 1.3,
+   "clv_t": 8.27,
+   "expected_roi_from_close": 3.0,
+   "flags": 117,
+   "mean_price": 2.386,
+   "n": 115,
+   "n_close": 101,
+   "record": "56-59",
+   "roi": 6.8,
+   "roi_t": 0.65,
+   "units_025": 1.96
+  },
+  "bet_rows_any_pinnacle_or_kalshi_close": {
+   "clv": 1.54,
+   "n": 82
+  },
+  "logger_close_rows": {
+   "clv": 1.56,
+   "n": 63
+  },
+  "statuses": {
+   "0": 59,
+   "1": 56,
+   "None": 1,
+   "void": 1
+  }
+ },
+ "rows": 126,
+ "stake": {
+  "actual_path": {
+   "RCK (P(30% drawdown) <= 10%)": {
+    "end_pct": 3.63,
+    "max_dd": 0.0426
+   },
+   "RCK if only half the shrunk edge is real": {
+    "end_pct": 1.85,
+    "max_dd": 0.0215
+   },
+   "flat 0.25u (1u = 1% of bankroll)": {
+    "end_pct": 1.51,
+    "max_dd": 0.0169
+   },
+   "full Kelly (reference)": {
+    "end_pct": 11.98,
+    "max_dd": 0.1512
+   },
+   "quarter Kelly": {
+    "end_pct": 3.39,
+    "max_dd": 0.0398
+   }
+  },
+  "bets_per_day": 3.1,
+  "clv_edge_pct": 2.97,
+  "clv_edge_se": 0.38,
+  "edge_at_exchange_price_pct": -1.53,
+  "edge_at_exchange_se": 0.51,
+  "entry_edge_at_flag_pct": 4.65,
+  "growth_per_bet_bp": {
+   "RCK (P(30% drawdown) <= 10%)": 1.392,
+   "RCK if only half the shrunk edge is real": 0.75,
+   "flat 0.25u (1u = 1% of bankroll)": 0.648,
+   "full Kelly (reference)": 2.996,
+   "quarter Kelly": 1.311
+  },
+  "history_bets": 93,
+  "mean_price": 2.119,
+  "n_close": 79,
+  "n_exchange": 72,
+  "per_sub_market": {
+   "NBA threes under": {
+    "clv_edge_pct": 3.29,
+    "n_close": 23,
+    "shrunk_pct": 2.48
+   },
+   "NHL saves under": {
+    "n_close": 5
+   },
+   "NHL shots on goal under": {
+    "clv_edge_pct": 2.73,
+    "n_close": 51,
+    "shrunk_pct": 2.29
+   }
+  },
+  "rck": {
+   "alpha": 0.7,
+   "beta": 0.1,
+   "lam": 6.456
+  },
+  "roi_confirms_edge": false,
+  "roi_contradicts_edge": false,
+  "roi_minus_se_pct": -4.0,
+  "roi_pct": 6.5,
+  "roi_se": 10.5,
+  "shrunk_edge_pct": 2.59,
+  "sim": {
+   "bets": 1000,
+   "paths": 4000,
+   "scenarios": {
+    "bootstrap of the lane's own results (realized ROI, optimistic)": {
+     "RCK (P(30% drawdown) <= 10%)": {
+      "growth_median_pct": 48.08,
+      "max_dd_median": 0.1267,
+      "max_dd_p95": 0.2118,
+      "p_dd30": 0.0053
+     },
+     "RCK if only half the shrunk edge is real": {
+      "growth_median_pct": 22.33,
+      "max_dd_median": 0.0649,
+      "max_dd_p95": 0.1114,
+      "p_dd30": 0.0
+     },
+     "flat 0.25u (1u = 1% of bankroll)": {
+      "growth_median_pct": 16.66,
+      "max_dd_median": 0.0483,
+      "max_dd_p95": 0.0868,
+      "p_dd30": 0.0
+     },
+     "full Kelly (reference)": {
+      "growth_median_pct": 249.28,
+      "max_dd_median": 0.4146,
+      "max_dd_p95": 0.6185,
+      "p_dd30": 0.9035
+     },
+     "quarter Kelly": {
+      "growth_median_pct": 44.4,
+      "max_dd_median": 0.1185,
+      "max_dd_p95": 0.1989,
+      "p_dd30": 0.002
+     }
+    },
+    "edge = 0 (the book price is fair)": {
+     "RCK (P(30% drawdown) <= 10%)": {
+      "growth_median_pct": -1.72,
+      "max_dd_median": 0.2157,
+      "max_dd_p95": 0.3829,
+      "p_dd10": 0.9822,
+      "p_dd20": 0.5745,
+      "p_dd30": 0.1852,
+      "p_end_below_start": 0.535
+     },
+     "RCK if only half the shrunk edge is real": {
+      "growth_median_pct": -0.33,
+      "max_dd_median": 0.1128,
+      "max_dd_p95": 0.2118,
+      "p_dd10": 0.6092,
+      "p_dd20": 0.0698,
+      "p_dd30": 0.0015,
+      "p_end_below_start": 0.514
+     },
+     "flat 0.25u (1u = 1% of bankroll)": {
+      "growth_median_pct": 0.17,
+      "max_dd_median": 0.0898,
+      "max_dd_p95": 0.1843,
+      "p_dd10": 0.4052,
+      "p_dd20": 0.03,
+      "p_dd30": 0.0003,
+      "p_end_below_start": 0.4928
+     },
+     "full Kelly (reference)": {
+      "growth_median_pct": -24.7,
+      "max_dd_median": 0.6334,
+      "max_dd_p95": 0.8613,
+      "p_dd10": 1.0,
+      "p_dd20": 1.0,
+      "p_dd30": 0.997,
+      "p_end_below_start": 0.6502
+     },
+     "quarter Kelly": {
+      "growth_median_pct": -1.47,
+      "max_dd_median": 0.2024,
+      "max_dd_p95": 0.3619,
+      "p_dd10": 0.9677,
+      "p_dd20": 0.511,
+      "p_dd30": 0.1432,
+      "p_end_below_start": 0.5325
+     }
+    },
+    "edge = half the shrunk edge": {
+     "RCK (P(30% drawdown) <= 10%)": {
+      "growth_median_pct": 6.15,
+      "max_dd_median": 0.1896,
+      "max_dd_p95": 0.3418,
+      "p_dd10": 0.97,
+      "p_dd20": 0.4442,
+      "p_dd30": 0.107,
+      "p_end_below_start": 0.3837
+     },
+     "RCK if only half the shrunk edge is real": {
+      "growth_median_pct": 3.59,
+      "max_dd_median": 0.0982,
+      "max_dd_p95": 0.1859,
+      "p_dd10": 0.4815,
+      "p_dd20": 0.033,
+      "p_dd30": 0.0003,
+      "p_end_below_start": 0.3643
+     },
+     "flat 0.25u (1u = 1% of bankroll)": {
+      "growth_median_pct": 3.28,
+      "max_dd_median": 0.0776,
+      "max_dd_p95": 0.1577,
+      "p_dd10": 0.285,
+      "p_dd20": 0.0127,
+      "p_dd30": 0.0003,
+      "p_end_below_start": 0.346
+     },
+     "full Kelly (reference)": {
+      "growth_median_pct": 0.31,
+      "max_dd_median": 0.5795,
+      "max_dd_p95": 0.8198,
+      "p_dd10": 1.0,
+      "p_dd20": 1.0,
+      "p_dd30": 0.9915,
+      "p_end_below_start": 0.498
+     },
+     "quarter Kelly": {
+      "growth_median_pct": 5.87,
+      "max_dd_median": 0.1776,
+      "max_dd_p95": 0.3222,
+      "p_dd10": 0.9553,
+      "p_dd20": 0.3865,
+      "p_dd30": 0.079,
+      "p_end_below_start": 0.381
+     }
+    },
+    "edge = shrunk CLV edge": {
+     "RCK (P(30% drawdown) <= 10%)": {
+      "growth_median_pct": 14.29,
+      "max_dd_median": 0.1694,
+      "max_dd_p95": 0.3109,
+      "p_dd10": 0.9515,
+      "p_dd20": 0.3247,
+      "p_dd30": 0.0638,
+      "p_end_below_start": 0.259
+     },
+     "RCK if only half the shrunk edge is real": {
+      "growth_median_pct": 7.48,
+      "max_dd_median": 0.0875,
+      "max_dd_p95": 0.1674,
+      "p_dd10": 0.36,
+      "p_dd20": 0.018,
+      "p_dd30": 0.0,
+      "p_end_below_start": 0.2447
+     },
+     "flat 0.25u (1u = 1% of bankroll)": {
+      "growth_median_pct": 6.25,
+      "max_dd_median": 0.068,
+      "max_dd_p95": 0.1402,
+      "p_dd10": 0.1857,
+      "p_dd20": 0.005,
+      "p_dd30": 0.0,
+      "p_end_below_start": 0.224
+     },
+     "full Kelly (reference)": {
+      "growth_median_pct": 32.05,
+      "max_dd_median": 0.5308,
+      "max_dd_p95": 0.7863,
+      "p_dd10": 1.0,
+      "p_dd20": 1.0,
+      "p_dd30": 0.9838,
+      "p_end_below_start": 0.3565
+     },
+     "quarter Kelly": {
+      "growth_median_pct": 13.41,
+      "max_dd_median": 0.1587,
+      "max_dd_p95": 0.2927,
+      "p_dd10": 0.9243,
+      "p_dd20": 0.2707,
+      "p_dd30": 0.0435,
+      "p_end_below_start": 0.2575
+     }
+    }
+   },
+   "seed": 1208
+  },
+  "stake_pct_of_bankroll": {
+   "RCK (P(30% drawdown) <= 10%)": 0.621,
+   "RCK if only half the shrunk edge is real": 0.31,
+   "flat 0.25u (1u = 1% of bankroll)": 0.25,
+   "full Kelly (reference)": 2.315,
+   "quarter Kelly": 0.579
+  },
+  "stake_units_if_1u_is_1pct": {
+   "RCK (P(30% drawdown) <= 10%)": 0.621,
+   "RCK if only half the shrunk edge is real": 0.31,
+   "flat 0.25u (1u = 1% of bankroll)": 0.25,
+   "full Kelly (reference)": 2.315,
+   "quarter Kelly": 0.579
+  }
+ },
+ "sub_markets": {
+  "NBA threes under": {
+   "close_sources": {
+    "None": 14,
+    "logger": 23
+   },
+   "clv": 1.56,
+   "clv_t": 4.03,
+   "expected_roi_from_close": 3.3,
+   "flags": 37,
+   "logged": {
+    "clv": 1.57,
+    "clv_t": 3.73,
+    "expected_roi_from_close": 3.3,
+    "flags": 35,
+    "mean_price": 2.07,
+    "n": 34,
+    "n_close": 21,
+    "record": "20-14",
+    "roi": 19.2,
+    "roi_t": 1.2,
+    "units_025": 1.63
+   },
+   "mean_price": 2.075,
+   "missed": {
+    "clv": 1.49,
+    "clv_t": null,
+    "expected_roi_from_close": 3.1,
+    "flags": 2,
+    "mean_price": 2.16,
+    "n": 2,
+    "n_close": 2,
+    "record": "0-2",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -0.5
+   },
+   "n": 36,
+   "n_close": 23,
+   "record": "20-16",
+   "roi": 12.6,
+   "roi_t": 0.8,
+   "units_025": 1.13
+  },
+  "NFL anytime TD (paper)": {
+   "close_sources": {
+    "closes file": 9,
+    "logger": 22
+   },
+   "clv": 1.06,
+   "clv_t": 4.87,
+   "expected_roi_from_close": 3.4,
+   "flags": 31,
+   "logged": {
+    "clv": 1.05,
+    "clv_t": 4.34,
+    "expected_roi_from_close": 3.3,
+    "flags": 28,
+    "mean_price": 3.263,
+    "n": 28,
+    "n_close": 28,
+    "record": "8-20",
+    "roi": -15.0,
+    "roi_t": -0.55,
+    "units_025": -1.05
+   },
+   "mean_price": 3.289,
+   "missed": {
+    "clv": 1.17,
+    "clv_t": null,
+    "expected_roi_from_close": 4.2,
+    "flags": 3,
+    "mean_price": 3.533,
+    "n": 3,
+    "n_close": 3,
+    "record": "0-3",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -0.75
+   },
+   "n": 31,
+   "n_close": 31,
+   "record": "8-23",
+   "roi": -23.2,
+   "roi_t": -0.93,
+   "units_025": -1.8
+  },
+  "NHL saves under": {
+   "close_sources": {
+    "closes file": 3,
+    "logger": 2
+   },
+   "clv": 2.14,
+   "clv_t": null,
+   "expected_roi_from_close": 4.0,
+   "flags": 5,
+   "logged": {
+    "clv": 2.14,
+    "clv_t": null,
+    "expected_roi_from_close": 4.0,
+    "flags": 5,
+    "mean_price": 1.856,
+    "n": 5,
+    "n_close": 5,
+    "record": "4-1",
+    "roi": 48.2,
+    "roi_t": null,
+    "units_025": 0.6
+   },
+   "mean_price": 1.856,
+   "missed": {
+    "clv": null,
+    "clv_t": null,
+    "expected_roi_from_close": null,
+    "flags": 0,
+    "mean_price": null,
+    "n": 0,
+    "n_close": 0,
+    "record": "0-0",
+    "roi": null,
+    "roi_t": null,
+    "units_025": 0.0
+   },
+   "n": 5,
+   "n_close": 5,
+   "record": "4-1",
+   "roi": 48.2,
+   "roi_t": null,
+   "units_025": 0.6
+  },
+  "NHL shots on goal under": {
+   "close_sources": {
+    "None": 2,
+    "closes file": 26,
+    "logger": 25
+   },
+   "clv": 1.29,
+   "clv_t": 6.27,
+   "expected_roi_from_close": 2.7,
+   "flags": 53,
+   "logged": {
+    "clv": 1.24,
+    "clv_t": 5.62,
+    "expected_roi_from_close": 2.6,
+    "flags": 49,
+    "mean_price": 2.165,
+    "n": 48,
+    "n_close": 47,
+    "record": "24-24",
+    "roi": 6.5,
+    "roi_t": 0.42,
+    "units_025": 0.78
+   },
+   "mean_price": 2.177,
+   "missed": {
+    "clv": 1.91,
+    "clv_t": null,
+    "expected_roi_from_close": 4.5,
+    "flags": 4,
+    "mean_price": 2.327,
+    "n": 4,
+    "n_close": 4,
+    "record": "0-4",
+    "roi": -100.0,
+    "roi_t": null,
+    "units_025": -1.0
+   },
+   "n": 52,
+   "n_close": 51,
+   "record": "24-28",
+   "roi": -1.7,
+   "roi_t": -0.12,
+   "units_025": -0.22
+  }
+ },
+ "tests": {
+  "holm": [
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 7.85,
+    "test": "CLV auto lane (threes + SOG + saves)"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 7.44,
+    "test": "CLV auto lane without NHL saves under"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 6.79,
+    "test": "CLV auto second half"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 6.74,
+    "test": "CLV auto lane without NBA threes under"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 6.27,
+    "test": "CLV NHL shots on goal under"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 4.87,
+    "test": "CLV NFL anytime TD (paper)"
+   },
+   {
+    "holm": 0.0,
+    "p_one_sided": 0.0,
+    "t": 4.81,
+    "test": "CLV auto lane without NHL shots on goal under"
+   },
+   {
+    "holm": 0.0002,
+    "p_one_sided": 1e-05,
+    "t": 4.18,
+    "test": "CLV auto first half"
+   },
+   {
+    "holm": 0.0004,
+    "p_one_sided": 3e-05,
+    "t": 4.03,
+    "test": "CLV NBA threes under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.12135,
+    "t": 1.17,
+    "test": "ROI auto lane without NHL shots on goal under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.1731,
+    "t": 0.94,
+    "test": "ROI auto first half"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.21097,
+    "t": 0.8,
+    "test": "ROI NBA threes under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.23169,
+    "t": 0.73,
+    "test": "calibration Pinnacle prop_SOG under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.26706,
+    "t": 0.62,
+    "test": "ROI auto lane (threes + SOG + saves)"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.28117,
+    "t": 0.58,
+    "test": "calibration Pinnacle prop_SAVES under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.34944,
+    "t": 0.39,
+    "test": "ROI auto lane without NHL saves under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.42433,
+    "t": 0.19,
+    "test": "ROI auto lane without NBA threes under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.51748,
+    "t": -0.04,
+    "test": "ROI auto second half"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.54583,
+    "t": -0.12,
+    "test": "ROI NHL shots on goal under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.82414,
+    "t": -0.93,
+    "test": "ROI NFL anytime TD (paper)"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.86949,
+    "t": -1.12,
+    "test": "calibration Kalshi prop_3PM under"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.99845,
+    "t": -2.96,
+    "test": "Pinnacle fair moved toward our side by the close (auto rows)"
+   },
+   {
+    "holm": 1.0,
+    "p_one_sided": 0.99977,
+    "t": -3.5,
+    "test": "CLV at exchange price: logged auto rows with a Novi"
+   }
+  ],
+  "n": 23
+ }
+}
