@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T17:20:14Z",
+ "built": "2026-12-08T17:28:15Z",
  "rows": [
   {
    "cond": "0xa1990943fc4ece35496b9f352647e7832dfa02e39f9e818b3a77dd10873d7251",
@@ -55,7 +55,7 @@
    "best_rank": 71,
    "usd": 104,
    "paid": 0.83,
-   "ask": 0.83,
+   "ask": 0.82,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-vil-sf-2026-12-08",
    "other": null,
@@ -137,7 +137,7 @@
    "best_rank": 57,
    "usd": 167,
    "paid": 0.67,
-   "ask": 0.69,
+   "ask": 0.7,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-nap-bru-2026-12-08-more-markets",
    "other": null,
@@ -727,7 +727,7 @@
    "best_rank": 43,
    "usd": 772,
    "paid": 0.35,
-   "ask": 0.4,
+   "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nba-det-phi-2026-12-10",
    "other": null,
@@ -1010,7 +1010,7 @@
    "best_rank": 43,
    "usd": 237,
    "paid": 0.38,
-   "ask": 0.44,
+   "ask": 0.45,
    "status": "other side",
    "link": "https://polymarket.us/event/ucl-vf-fey-2026-12-08",
    "other": {
@@ -1019,7 +1019,7 @@
     "usd": 287,
     "first": "2026-12-08T15:13:07Z"
    },
-   "exit_bid": 0.43,
+   "exit_bid": 0.44,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401915290",
@@ -1086,6 +1086,62 @@
      "Caesars": 0.4386,
      "Novig": 0.4424,
      "FD": 0.4444
+    }
+   }
+  },
+  {
+   "cond": "0x015f9b4e5f1418bd25d33aedd0768d878f000000000000000000000000000000",
+   "slug": "nba-bos-atl-2026-12-08",
+   "title": "Celtics vs. Hawks",
+   "mtype": "ml",
+   "start": "2026-12-09T00:00:00Z",
+   "bet": "Hawks ML",
+   "side": "Hawks",
+   "flagged": "2026-12-08T17:21:54Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 31,
+   "usd": 883,
+   "paid": 0.38,
+   "ask": 0.38,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
+   "other": null,
+   "kalshi_against": {
+    "move": 5.5,
+    "now": 64.5,
+    "state": "drift"
+   },
+   "logged": true,
+   "event_id": "401937079",
+   "sport": "nba",
+   "league": null,
+   "away": "BOS",
+   "home": "ATL",
+   "away_name": "Boston Celtics",
+   "home_name": "Atlanta Hawks",
+   "game_start": "2026-12-09T00:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.3554,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-08T17:03:29Z",
+    "fair": 0.3554,
+    "q": {
+     "Novig": 0.3619,
+     "DK": 0.3774,
+     "FD": 0.3788,
+     "Caesars": 0.3788
     }
    }
   },
@@ -1305,6 +1361,13 @@
     "n": 2,
     "best_rank": 58,
     "usd": 608
+   }
+  },
+  "401937079|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 31,
+    "usd": 883
    }
   },
   "401937080|total": {
