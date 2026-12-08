@@ -125,7 +125,15 @@ def main():
         with open(CYCLE, 'a') as f: f.write(json.dumps(rec) + '\n')
         print(f'[props_loop] {rec}')
         push_fn(f'props credits {iso(utc())}')
-    return 0
+    return exit_code(cycles)
+
+
+def exit_code(cycles):
+    """12/8: props_live crashed on every check from 12/5 to 12/8 (ModuleNotFoundError: loggers, missing from the job's sparse checkout) and the
+    job still ended green, so nothing alerted and the lane logged no flag for three days. A run where every props_live pass failed is a
+    failed run: exit 1 so the workflow's failure branch sends the phone alert and the run shows red."""
+    ran = [c for c in cycles or [] if 'ok' in c]
+    return 1 if ran and not any(c['ok'] for c in ran) else 0
 
 
 if __name__ == '__main__':

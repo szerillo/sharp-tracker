@@ -27,6 +27,7 @@ jobs:
           sparse-checkout: |
             /.gitattributes
             /sharp/
+            /loggers/box_scores.py
             /tools/fetch_health/
             /data/state/props_live.json
             /data/state/props_paper.jsonl

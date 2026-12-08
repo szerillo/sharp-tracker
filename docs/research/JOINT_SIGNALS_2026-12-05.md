@@ -5,6 +5,7 @@ Paper research only. Nothing on the board, tiers, sizes or auto-bettor changed.
 - Script: `sharp/research/joint_signals.py`. Input: `bet_log.json` built 2026-12-06T03:19:15Z (origin/main 387b2d0fbe).
 - Unit: one graded board position (event, market, side, line), dropped rows excluded. A position's tags are the union over every row on it. Watch rows count as "<rule> with" on their own side.
 - Outcome: lift = won minus the Pinnacle no-vig close, in win-probability points (nv close = price + clv_nv/100).
+  - Correction 12/8: bet_log's close is Pinnacle for about 59% of rows and a Novig mid for the rest. On Pinnacle-sourced closes only, the results below hold (docs/research/FABLE_REVIEW_2026-12-08.md).
 - Model: OLS on all 16 features at once. Controls are the no-vig close and sport. Standard errors are clustered by game.
 - Second model: flat 1u ROI at the best logged price.
 - p is two-sided (normal). Holm runs across the 16 features.

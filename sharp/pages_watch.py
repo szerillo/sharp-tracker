@@ -54,6 +54,11 @@ def main():
                 if topic:
                     try: urllib.request.urlopen(urllib.request.Request(f'https://ntfy.sh/{topic}', data=msg.encode(), headers={'Title': 'State file stale', 'Priority': 'high'}), timeout=15); rec['alerted'] = st['checked']
                     except Exception as e: print('ntfy failed', e)
+                else:
+                    # 12/8: props_live.json sat 74 hours stale with 'alerted': null. The check saw it every run, but NTFY_TOPIC was empty in
+                    # this job, so no phone alert was ever sent and nothing said so. Say it, and fail the step's annotation loudly.
+                    rec['alert_unsent'] = 'NTFY_TOPIC is not set in this job: the phone alert was NOT sent'
+                    print('::error::' + rec['alert_unsent'] + ' (' + f.split('/')[-1] + ')')
                 print('ALERT', msg)
         lag_files[f] = rec
     st['files'] = lag_files
