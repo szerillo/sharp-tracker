@@ -38,8 +38,7 @@ def cost(r):
         a = r['american']; return 1 / (1 + (a / 100 if a > 0 else 100 / -a))
     a = r.get('ask')
     if a is None or not 0.02 < a < 0.98: return None
-    if r['venue'] == 'Kalshi': a += math.ceil(0.07 * a * (1 - a) * 100) / 100
-    elif r['venue'] == 'Novig': a += C.exch_fee('Novig', a, r.get('ts'))   # 12/2: Novig taker fee from 12/1
+    a += C.exch_fee(r['venue'], a, r.get('ts'))   # 12/8: one fee function (Kalshi unrounded, Novig, Polymarket, ProphetX)
     return a
 
 

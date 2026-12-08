@@ -90,8 +90,42 @@ def tennis_cat(rule, start, old):
     if (start or '') < TENNIS_POLICY_FROM: return old
     if TENNIS_PAUSED_FROM and (start or '') >= TENNIS_PAUSED_FROM: return 'paper P'
     return 'tennis' if rule == 'tennis_serve_dog' else 'paper P'
+# 12/8 (Sean via Kirk): sharp A tier PER SPORT. 'live' = real money at 0.25u (same holds as soccer: nothing against with a Kalshi block);
+# 'paper' = graded, no units. Soccer stays live. NFL, CFB, NBA and NHL sharp A stay PAPER "until it improves / shows an upward trend" (by sport
+# since the 11/10 paper switch: nfl -57.8% t -3.3, nba -37%, cfb -19%, nhl 0-7). CBB: Sean said "keep live", but CBB sharp A has been paper since
+# 11/10 (n about 9); it stays paper here until Sean confirms a new live lane. No rule is deleted; a sport not listed is paper.
+# Re-promotion is never automatic: sharp_a_promote_check() FLAGS a paper sport for Sean when its last SHARP_A_PROMOTE_N graded paper flags
+# have flat ROI > 0 AND mean CLV > 0 (t shown); the flag lands in bet_log.json 'sharp_a_tiers'.
+SHARP_A_TIER = {'soccer': 'live', 'cbb': 'paper', 'nfl': 'paper', 'cfb': 'paper', 'nba': 'paper', 'nhl': 'paper'}
+SHARP_A_TIER_FROM = '2026-12-08T23:00:00Z'      # games starting from here follow SHARP_A_TIER; earlier games keep the call they had
+SHARP_A_PROMOTE_N = 30
+def sharp_a_tier(sport): return SHARP_A_TIER.get(sport, 'paper')
+def sharp_a_live(cat, sport, start, against=False):
+    """A non-soccer sport set to 'live' in SHARP_A_TIER (soccer keeps its own rule, soccer_sharp_live)."""
+    return cat == 'sharp A' and sport != 'soccer' and sharp_a_tier(sport) == 'live' and not (against and kalshi_blocks(start)) and (start or '') >= SHARP_A_TIER_FROM
+def sharp_a_promote_check(bets, now=None):
+    """Flag-only re-promotion check for paper sharp A sports: last N graded paper flags (by start), flat 1u ROI and mean CLV (points vs
+    the close, row 'clv'), each with its t. flag = n >= N and ROI > 0 and mean CLV > 0. Never changes a tier."""
+    out = []
+    for sp in sorted(set(SHARP_A_TIER) | {b.get('sport') for b in bets if b.get('cat') == 'sharp A' and b.get('sport')}):
+        if sharp_a_tier(sp) != 'paper': continue
+        G = sorted([b for b in bets if b.get('cat') == 'sharp A' and b.get('sport') == sp and not b.get('size') and not b.get('excluded')
+                    and b.get('won') in (0, 1, 0.5) and b.get('price') and 0 < b['price'] < 1], key=lambda b: b.get('start') or '')[-SHARP_A_PROMOTE_N:]
+        def t_(x):
+            if len(x) < 2: return None
+            m = sum(x) / len(x); sd = (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** 0.5
+            return round(m / (sd / len(x) ** 0.5), 2) if sd else None
+        u = [_flat1(b['price'], b['won']) for b in G]; rk = [0.0 if b['won'] == 0.5 else (1.0 if b['price'] <= 0.5 else b['price'] / (1 - b['price'])) for b in G]
+        c = [b['clv'] for b in G if b.get('clv') is not None]
+        roi = round(100 * sum(u) / sum(rk), 1) if G and sum(rk) else None; clv = round(sum(c) / len(c), 2) if c else None
+        out.append(dict(sport=sp, tier='paper', n=len(G), needed=SHARP_A_PROMOTE_N, w=sum(b['won'] == 1 for b in G), l=sum(b['won'] == 0 for b in G),
+                        units=round(sum(u), 2), roi=roi, roi_t=t_(u), clv=clv, clv_t=t_(c), clv_n=len(c), first=G[0]['start'] if G else None, last=G[-1]['start'] if G else None,
+                        flag=bool(len(G) >= SHARP_A_PROMOTE_N and roi is not None and roi > 0 and clv is not None and clv > 0)))
+    return dict(tiers=dict(SHARP_A_TIER), tier_from=SHARP_A_TIER_FROM, rule=f'flag (never auto-promote) when the last {SHARP_A_PROMOTE_N} graded paper flags have ROI > 0 and mean CLV > 0', checks=out)
 def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False, money_with=False):
+    if cat == 'sharp A' and (start or '') >= SHARP_A_TIER_FROM and sharp_a_tier(sport) == 'paper': return 0.0   # 12/8: per-sport sharp A tier
     if soccer_sharp_live(cat, sport, start, against): return 0.25
+    if sharp_a_live(cat, sport, start, against): return 0.25
     if nba_sharp_b_live(cat, sport, start, against, money_with): return NBA_SHARP_B_SIZE
     if cat == 'watch' or (cat.startswith('sharp') and (flagged or '') >= SHARP_PAPER_FROM): return 0.0
     if (flagged or '') >= FLAT_QUARTER_FROM: return 0.25
@@ -116,7 +150,7 @@ def units(p, won, size):
 
 def cost(r):
     if r.get('ask') is not None:
-        a = r['ask']; return a + (math.ceil(KFEE * a * (1 - a) * 100) / 100 if r['venue'] == 'Kalshi' else C.exch_fee('Novig', a, r.get('ts')) if r['venue'] == 'Novig' else 0)
+        a = r['ask']; return a + C.exch_fee(r['venue'], a, r.get('ts'))   # 12/8: one fee function (Kalshi unrounded, Novig, Polymarket, ProphetX)
     if r.get('american') is not None: return implied(r['american'])
     return None
 
@@ -357,7 +391,8 @@ def main():
         g = p.get('grade') or 'B'
         bets.append(dict(id='p:' + p['cond'], src='sharp', cat=f"sharp {g}", rule=p.get('why'), sport=row.get('sport') or ({'ucl': 'soccer', 'epl': 'soccer', 'mls': 'soccer', 'bun': 'soccer'}.get(p['slug'].split('-')[0], p['slug'].split('-')[0]) if p.get('slug') else None),
                          event_id=row.get('event_id'), game=f"{row.get('away', '')} @ {row.get('home', '')}" if row.get('event_id') else p.get('slug'),
-                         start=p['start'], market=p['mtype'], side=row.get('side_std'), line=line, flagged=p['logged'], venue='Polymarket', price=p['price'],
+                         start=p['start'], market=p['mtype'], side=row.get('side_std'), line=line, flagged=p['logged'], venue='Polymarket', price=round(p['price'] + C.exch_fee('Polymarket', p['price'], p['logged']), 4) if p.get('price') else p.get('price'),   # 12/8: our PM cost incl. fee (0 before FEE_FIX_FROM)
+                         
                          won={'W': 1, 'L': 0}.get(p.get('result')), bet=p['bet'], against=bool(p.get('kalshi_against')), money_with=bool(p.get('money_with'))))
     # ---- Grade C sharp rows (11/8, Sean): sharp accounts plus money or a price move, no flag. Logged off the published page by the board
     # check (sharp/sharp_c_log.py) at the price shown when first seen; graded here from final scores (below, with the watch signals).
@@ -803,6 +838,8 @@ def main():
         u_ = round(sum(b.get('units') or 0 for b in g_), 2)
         WR.append(dict(rule=rule_, graded=len(g_), needed=25, w=sum(b['won'] == 1 for b in g_), l=sum(b['won'] == 0 for b in g_), units=u_, due=len(g_) >= 25))
     out['watch_rereads'] = WR
+    try: out['sharp_a_tiers'] = sharp_a_promote_check(bets)        # 12/8: flag-only re-promotion check for paper sharp A sports
+    except Exception as e: out['sharp_a_tiers'] = dict(error=f'{type(e).__name__}: {e}')
     json.dump(out, open(OUT, 'w'), separators=(',', ':'), default=str)
     try: against_panel(bets)
     except Exception as e: print(f"[bet_log] against panel failed: {e}")

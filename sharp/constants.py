@@ -42,21 +42,54 @@ BETTABLE_VENUES = dict(value=["Novig", "Kalshi", "Polymarket", "FD", "Caesars", 
                               "BetRivers, BetMGM are slow and not bettable at size: logged for the archive and the fair line, never a price, a fill or an edge. "
                               "Pinnacle is the sharp reference, not a place he bets.")
 LOW_LIMIT_VENUES = dict(value=["DK"], status="rule", source="Sean 10/31: DraftKings is bettable but at low limits; shown with a 'low limits' tag")
-KALSHI_TAKER_FEE = dict(value=0.07, status="rule", source="Kalshi fee schedule: taker fee = 0.07 x contracts x p x (1-p), rounded up to the cent; applied to the ask when ranking bettable prices; Novig charges no pregame fee")
+KALSHI_TAKER_FEE = dict(value=0.07, status="rule", source="Kalshi taker fee = 0.07 x contracts x p x (1-p) per fill, NOT rounded to the cent (fee_cost has 4 dp; 200/200 of our fills within $0.001, Kirk 12/8). Applied to the ask when ranking bettable prices. Before FEE_FIX_FROM the board rounded it up to the cent per contract (kept for those rows so graded history is unchanged)")
 # 12/2 (Kirk): Novig charges a taker fee from about 11/29-12/1 (fills show about $2 a bet). Same shape as Kalshi's, unrounded:
 # 0.03 x contracts x p x (1-p). Applied to Novig prices quoted from NOVIG_FEE_FROM on, when ranking bettable prices.
 NOVIG_TAKER_FEE = dict(value=0.03, status="rule", source="Novig taker fee (Kirk 12/2, tools/betting/fees.py): 0.03 x contracts x p x (1-p); none before 2026-12-01T05:00Z")
 NOVIG_FEE_FROM = '2026-12-01T05:00:00Z'
 
 
-def exch_fee(venue, p, ts=None):
-    """Taker fee per $1 contract at price p, for ranking bettable prices. ts: quote time (ISO string); None = now."""
+# 12/8 (Sean via Kirk, research/process/VENUE_FEES_2026-12-08.md in Kirk's workspace; one change, decision D2): the board's fee math matches
+# what each venue charged on our own fills. From FEE_FIX_FROM: Kalshi unrounded; Polymarket US 0.0695 x p(1-p) gross, 70% of it rebated weekly
+# through 12/31, and the board ranks / caps PM at the NET cost while PM_REBATE_IN_ROUTING (Sean 12/8, D3; same rule as Kirk's fees.py; sizing
+# stays gross on Kirk's side); ProphetX 2% of net winnings at settlement, priced as the break-even add-on p / (1 - 0.02 (1-p)) - p.
+# Rows quoted before FEE_FIX_FROM keep the old math (Kalshi rounded up, no PM / PX fee), so nothing already graded is re-scored.
+FEE_FIX_FROM = '2026-12-08T23:00:00Z'
+PM_TAKER_FEE = dict(value=0.0695, status="rule", source="Polymarket US API taker fee 0.0695 x contracts x p x (1-p), gross at the fill (6/6 of our orders to the cent, Kirk 12/8)")
+PM_REBATE = dict(value=0.70, status="rule", source="Polymarket US pays back 70% of taker fees weekly through 2026-12-31 (12/7 rebate $15.68 = 0.70 x $22.40)")
+PM_REBATE_UNTIL = '2027-01-01T05:00:00Z'     # end of 12/31 ET
+PM_REBATE_IN_ROUTING = True                  # Sean 12/8 (D3): rank + cap PM-US at its net cost until 12/31
+PROPHETX_COMMISSION = dict(value=0.02, status="rule", source="ProphetX: 2% of net winnings per market at settlement, nothing on a loss (5/5 winners to the cent, Kirk 12/8)")
+
+
+def exch_fee(venue, p, ts=None, routing=True, board=True):
+    """Taker fee per $1 contract at price p, as a price add-on, for ranking bettable prices and flag prices (caps).
+    ts: quote time (ISO string); None = now. routing=False gives the gross Polymarket fee (what the fill debits).
+    board=False (research scripts): the venue's real fee at any date (Novig still only from 12/1); board=True keeps the pre-FEE_FIX_FROM
+    board math for older quotes so graded rows are not re-scored."""
     if p is None or not 0 < p < 1: return 0.0
+    t = (str(ts).replace(' ', 'T') if ts is not None else None)
+    new = (not board) or t is None or t >= FEE_FIX_FROM
     if venue == 'Kalshi':
-        import math
-        return math.ceil(KALSHI_TAKER_FEE['value'] * p * (1 - p) * 100) / 100
-    if venue == 'Novig' and (ts is None or str(ts).replace(' ', 'T') >= NOVIG_FEE_FROM): return NOVIG_TAKER_FEE['value'] * p * (1 - p)
+        if not new:
+            import math
+            return math.ceil(KALSHI_TAKER_FEE['value'] * p * (1 - p) * 100) / 100
+        return KALSHI_TAKER_FEE['value'] * p * (1 - p)
+    if venue == 'Novig' and (t is None or t >= NOVIG_FEE_FROM): return NOVIG_TAKER_FEE['value'] * p * (1 - p)
+    if not new: return 0.0
+    if venue == 'Polymarket':
+        c = PM_TAKER_FEE['value']
+        if routing and PM_REBATE_IN_ROUTING and (t or _now_iso()) < PM_REBATE_UNTIL: c *= 1 - PM_REBATE['value']
+        return c * p * (1 - p)
+    if venue == 'ProphetX':
+        c = PROPHETX_COMMISSION['value']
+        return p / (1 - c * (1 - p)) - p
     return 0.0
+
+
+def _now_iso():
+    import datetime as _dt
+    return _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 # ---------------------------------------------------------------- devig ----------
 # Method per sport/market class. Until the calibration harness has MIN_EVENTS_DEVIG_FIT settled events the method is a
@@ -124,7 +157,7 @@ def dump():
                     ("min_prop_rows", MIN_PROP_ROWS), ("min_pairs_props", MIN_PAIRS_PROPS), ("min_events_devig_fit", MIN_EVENTS_DEVIG_FIT),
                     ("weight_cap", WEIGHT_CAP), ("new_venue_days", NEW_VENUE_DAYS), ("close_window_min", CLOSE_WINDOW_MIN), ("horizon_tolerance_min", HORIZON_TOLERANCE_MIN),
                     ("stale_book_min", STALE_BOOK_MIN), ("stale_exchange_min", STALE_EXCHANGE_MIN), ("steam_move_pts", STEAM_MOVE_PTS),
-                    ("opener_move_pts", OPENER_MOVE_PTS), ("unbettable_venues", UNBETTABLE_VENUES), ("bettable_venues", BETTABLE_VENUES), ("low_limit_venues", LOW_LIMIT_VENUES), ("kalshi_taker_fee", KALSHI_TAKER_FEE)]:
+                    ("opener_move_pts", OPENER_MOVE_PTS), ("unbettable_venues", UNBETTABLE_VENUES), ("bettable_venues", BETTABLE_VENUES), ("low_limit_venues", LOW_LIMIT_VENUES), ("kalshi_taker_fee", KALSHI_TAKER_FEE), ("pm_taker_fee", PM_TAKER_FEE), ("pm_rebate", PM_REBATE), ("prophetx_commission", PROPHETX_COMMISSION)]:
         out.append(dict(name=name, **c))
     for (s, m), c in DEVIG_METHOD.items(): out.append(dict(name=f"devig_method[{s}][{m}]", **c))
     for (s, m), c in WEIGHTS.items(): out.append(dict(name=f"weights[{s}][{m}]", **c))

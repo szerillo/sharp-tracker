@@ -9,9 +9,12 @@ An opportunity is counted once per market side per pull; "episodes" merges pulls
 Usage: python3 sharp/arb_scan.py [first_day] [last_day]"""
 import os, sys, json, gzip, glob, math, collections, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, ROOT) if ROOT not in sys.path else None
+from sharp import constants as C   # 12/8: one fee function
 D0 = sys.argv[1] if len(sys.argv) > 1 else '2026-10-30'; D1 = sys.argv[2] if len(sys.argv) > 2 else '2026-11-10'
 OTH = dict(home='away', away='home', over='under', under='over')
-kfee = lambda p: math.ceil(0.07 * p * (1 - p) * 100 - 1e-9) / 100
+kfee = lambda p: C.exch_fee('Kalshi', p, board=False)   # 12/8: unrounded (was rounded up to the cent)
+xfee = lambda v, p: C.exch_fee(v, p, board=False)   # Kalshi, Novig, Polymarket (net of rebate thru 12/31), ProphetX
 def ts(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00')).timestamp()
 
 
@@ -54,7 +57,7 @@ def main():
                             o = D.get((v2, OTH[s1], l2))
                             if not o or not o[1] or not 0.03 < o[1] < 0.97: continue
                             if v1 == v2 and s1 > OTH[s1]: continue
-                            cost = a1 + (kfee(a1) if v1 == 'Kalshi' else 0) + o[1] + (kfee(o[1]) if v2 == 'Kalshi' else 0)
+                            cost = a1 + xfee(v1, a1) + o[1] + xfee(v2, o[1])
                             if cost < 0.995: locks[(v1 + ' + ' + v2, sp, m.split('_')[-1] if m.startswith('1') else m)].append((e, m, s1, l1, round(1 - cost, 4), t1, sub))
                     # B. Kalshi ladders
                     K = collections.defaultdict(list)

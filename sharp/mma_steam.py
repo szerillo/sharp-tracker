@@ -183,7 +183,7 @@ def main():
             for v in ('Kalshi', 'Novig'):
                 r = L.get((ev, v, side))
                 if r and r.get('ask') and 'oneside' not in (r.get('flags') or []):
-                    cost = round(r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else C.exch_fee('Novig', r['ask'], r.get('ts'))), 4)   # 12/2: Novig fee
+                    cost = round(r['ask'] + C.exch_fee(v, r['ask'], r.get('ts')), 4)   # 12/8: one fee function (constants.exch_fee)
                     if c['best'] is None or cost < c['best']['cost']: c['best'] = dict(venue=v, cost=cost)
             c['espn'] = ev; c['espn_side'] = side
         c['flag'] = bool(c['move'] >= MOVE and c['best'] and c['cur_p'] <= .92)

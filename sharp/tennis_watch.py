@@ -256,7 +256,7 @@ def main():
         for v in ('Kalshi', 'Novig'):
             r = L.get((ev, '1s_ml', v, fav))
             if not r or not r.get('ask') or 'oneside' in (r.get('flags') or []) or not sane_quote(r): continue
-            cost = r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else C.exch_fee('Novig', r['ask'], r.get('ts')))   # 12/2: Novig fee
+            cost = r['ask'] + C.exch_fee(v, r['ask'], r.get('ts'))   # 12/8: one fee function (constants.exch_fee)
             cands.append(dict(venue=v, ask=r['ask'], cost=round(cost, 4), ticker=(r.get('extra') or {}).get('ticker')))
         for v in ('DK', 'FD', 'Caesars'):                # US books via Action Network (11/2): American odds, cost = implied probability
             r = L.get((ev, '1s_ml', v, fav))
@@ -279,7 +279,7 @@ def main():
             mc = []
             for v in ('Kalshi', 'Novig'):
                 r = L.get((ev, 'ml', v, side))
-                if r and r.get('ask') and 'oneside' not in (r.get('flags') or []) and sane_quote(r): mc.append(dict(venue=v, cost=round(r['ask'] + (math.ceil(KFEE * r['ask'] * (1 - r['ask']) * 100) / 100 if v == 'Kalshi' else 0), 4)))
+                if r and r.get('ask') and 'oneside' not in (r.get('flags') or []) and sane_quote(r): mc.append(dict(venue=v, cost=round(r['ask'] + C.exch_fee(v, r['ask'], r.get('ts')), 4)))
             for v in ('DK', 'FD', 'Caesars'):
                 r = L.get((ev, 'ml', v, side))
                 if r and r.get('american') is not None: mc.append(dict(venue=v, american=r['american'], cost=round(implied(r['american']), 4)))

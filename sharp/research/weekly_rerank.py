@@ -8,8 +8,8 @@ Definitions (stated, not tuned):
 - All flags = every row of a live rule with status bet, held, paper or pass (dropped left out): the rule's edge, not what was bet.
 - Every row re-priced at flat 0.25u from its logged price (implied probability): favourites to win 0.25u, plus money risks 0.25u,
   loss capped at 19x the stake (sharp/bet_log.units).
-- Fees (Kirk 12/2): Novig taker 0.03 x contracts x p(1-p) on rows flagged from 12/1 05:00Z; Polymarket 0.11 x contracts x p(1-p);
-  ProphetX 1% of winnings. Kalshi prices already include its fee. Contracts = to-win / (1 - p) for favourites, risk / p for dogs.
+- Fees (Kirk 12/2): Novig taker 0.03 x contracts x p(1-p) on rows flagged from 12/1 05:00Z; Polymarket 0.0695 x contracts x p(1-p) gross
+  (12/8; the 70% rebate thru 12/31 is not counted here); ProphetX 2% of winnings (12/8). Kalshi prices already include its fee. Contracts = to-win / (1 - p) for favourites, risk / p for dogs.
 - Windows by game start: all-time, last 14 days, last 7 days before the bet_log build time.
 - Chance at break-even: 20,000 simulations, each bet won with probability = its price (fair at the price paid), pushes kept as pushes,
   the same fees charged. p_bad = share of simulations at or below the result; p_good = share at or above.
@@ -42,8 +42,8 @@ def contracts(p, size=STAKE): return size / (1 - p) if p > 0.5 else size / p
 def fee(r, p, won):
     v = r.get('venue') or ''
     if v == 'Novig' and (r.get('flagged') or '') >= NOVIG_FEE_FROM: return 0.03 * contracts(p) * p * (1 - p)
-    if v == 'Polymarket': return 0.11 * contracts(p) * p * (1 - p)
-    if v == 'ProphetX': return 0.01 * max(units(p, won), 0) if won == 1 else 0.0
+    if v == 'Polymarket': return 0.0695 * contracts(p) * p * (1 - p)   # 12/8: API rate 0.0695 gross (0.11 was a small-order minimum)
+    if v == 'ProphetX': return 0.02 * max(units(p, won), 0) if won == 1 else 0.0   # 12/8: 2% of net winnings (was 1%)
     return 0.0
 
 
@@ -56,7 +56,7 @@ def key(r):
 def sim_fee_vec(rows, P, W):
     """fees for simulated outcomes: only ProphetX depends on the result"""
     base = np.array([fee(r, p, 0) for r, p in zip(rows, P)])
-    pxw = np.array([0.01 * units(p, 1) if (r.get('venue') == 'ProphetX') else 0.0 for r, p in zip(rows, P)])
+    pxw = np.array([0.02 * units(p, 1) if (r.get('venue') == 'ProphetX') else 0.0 for r, p in zip(rows, P)])
     return base[None, :] + W * pxw[None, :]
 
 

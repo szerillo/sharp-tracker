@@ -8,13 +8,15 @@ at the first tick after the move (+0-5 min), +15m, +30m and +60m. Positive = the
 Writes data/research/catchup.json. Usage: python3 sharp/catchup.py"""
 import os, sys, json, gzip, glob, math, bisect, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, ROOT) if ROOT not in sys.path else None
+from sharp import constants as C   # 12/8: one fee function
 KFEE = 0.07
 
 
 def ts(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 
-def kfee(p): return math.ceil(KFEE * p * (1 - p) * 100) / 100
+def kfee(p, ts=None): return C.exch_fee('Kalshi', p, ts, board=False)   # 12/8: unrounded (was rounded up to the cent)
 
 
 def main():
@@ -46,7 +48,7 @@ def main():
             for name, off in OFFS.items():
                 tt = t0 + dt.timedelta(minutes=off); i = bisect.bisect_left(T, tt)
                 if i >= len(L) or (L[i][0] - tt).total_seconds() > 600 or L[i][0] >= ts(m['start']): continue
-                ask = L[i][1]; cost = ask + (kfee(ask) if v == 'Kalshi' else 0)
+                ask = L[i][1]; cost = ask + C.exch_fee(v, ask, L[i][0].strftime('%Y-%m-%dT%H:%M:%SZ'), board=False)   # 12/8: Kalshi unrounded + Novig fee from 12/1
                 out[(v, name)].append(dict(edge=100 * (p_new - cost), clv=100 * (p_close - cost), sport=m['sport'], size=m['size_pts']))
     res = {}
     for (v, name), L in sorted(out.items()):
