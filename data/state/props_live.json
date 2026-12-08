@@ -1,19 +1,19 @@
 {
- "built": "2026-12-08T23:47:50Z",
+ "built": "2026-12-08T23:59:50Z",
  "record": {
   "n": 115,
   "won": 56,
   "lost": 59,
   "units": 1.96,
   "line_value": {
-   "n": 44,
+   "n": 49,
    "avg": 0.0,
    "positive": 0
   },
   "clv": {
-   "n": 63,
-   "avg": 1.56,
-   "beat": 59,
+   "n": 68,
+   "avg": 1.55,
+   "beat": 62,
    "by_rule": {
     "anytime td": {
      "n": 19,
@@ -21,14 +21,14 @@
      "beat": 19
     },
     "nhl under": {
-     "n": 23,
-     "avg": 1.54,
-     "beat": 22
+     "n": 27,
+     "avg": 1.51,
+     "beat": 24
     },
     "threes under": {
-     "n": 21,
-     "avg": 1.57,
-     "beat": 18
+     "n": 22,
+     "avg": 1.59,
+     "beat": 19
     }
    }
   }
@@ -58,7 +58,13 @@
    "ev_strict": 4.8,
    "pin_ts": "2026-12-08T23:07:30Z",
    "book_ts": "2026-12-08T23:07:27Z",
-   "flagged": "2026-12-08T23:07:36Z"
+   "flagged": "2026-12-08T23:07:36Z",
+   "close_ts": "2026-12-08T23:55:50Z",
+   "close_line": 1.5,
+   "close_fair": 0.4433,
+   "clv": -0.11,
+   "beat_fair": -2.6,
+   "line_value": 0.0
   },
   {
    "key": "ff2137dfd6aad32ac9b777e5ae5fafad|player_shots_on_goal|Beckett Sennecke|2.5",
@@ -84,7 +90,13 @@
    "ev_strict": 3.2,
    "pin_ts": "2026-12-08T23:10:53Z",
    "book_ts": "2026-12-08T23:10:51Z",
-   "flagged": "2026-12-08T23:11:36Z"
+   "flagged": "2026-12-08T23:11:36Z",
+   "close_ts": "2026-12-08T23:59:50Z",
+   "close_line": 2.5,
+   "close_fair": 0.5567,
+   "clv": -0.51,
+   "beat_fair": -2.29,
+   "line_value": 0.0
   },
   {
    "key": "d227a4aed470de9d15141e0e5fd3191e|player_threes|Jalen Johnson|1.5",
@@ -110,7 +122,13 @@
    "ev_strict": 4.0,
    "pin_ts": "2026-12-08T23:14:32Z",
    "book_ts": "2026-12-08T23:15:27Z",
-   "flagged": "2026-12-08T23:15:36Z"
+   "flagged": "2026-12-08T23:15:36Z",
+   "close_ts": "2026-12-08T23:59:50Z",
+   "close_line": 1.5,
+   "close_fair": 0.5917,
+   "clv": 2.03,
+   "beat_fair": -0.26,
+   "line_value": 0.0
   },
   {
    "key": "a9d633ad4335af2e4abfae217304bf20|player_shots_on_goal|Cole Perfetti|2.5",
@@ -136,7 +154,45 @@
    "ev_strict": 2.3,
    "pin_ts": "2026-12-08T23:38:44Z",
    "book_ts": "2026-12-08T23:39:19Z",
-   "flagged": "2026-12-08T23:39:36Z"
+   "flagged": "2026-12-08T23:39:36Z",
+   "close_ts": "2026-12-08T23:59:50Z",
+   "close_line": 2.5,
+   "close_fair": 0.6309,
+   "clv": 0.98,
+   "beat_fair": -0.46,
+   "line_value": 0.0
+  },
+  {
+   "key": "ff2137dfd6aad32ac9b777e5ae5fafad|player_shots_on_goal|Troy Terry|1.5",
+   "sport": "nhl",
+   "odds_id": "ff2137dfd6aad32ac9b777e5ae5fafad",
+   "espn": "401892882",
+   "game": "Anaheim Ducks @ Ottawa Senators",
+   "start": "2026-12-09T00:10:00Z",
+   "market": "player_shots_on_goal",
+   "player": "Troy Terry",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.25,
+   "fair": 0.4947,
+   "ev": 11.3,
+   "pin_under": 1.89,
+   "pin_over": 1.85,
+   "book_over": 1.59,
+   "fair_power": 0.4941,
+   "book_fair": 0.4141,
+   "fair_gap": 8.1,
+   "ev_strict": 11.2,
+   "pin_ts": "2026-12-08T23:59:01Z",
+   "book_ts": "2026-12-08T23:59:35Z",
+   "flagged": "2026-12-08T23:59:50Z",
+   "close_ts": "2026-12-08T23:59:50Z",
+   "close_line": 1.5,
+   "close_fair": 0.4947,
+   "clv": 5.03,
+   "beat_fair": 0.0,
+   "line_value": 0.0
   }
  ]
 }
