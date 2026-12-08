@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T16:06:12Z",
+ "built": "2026-12-08T16:13:50Z",
  "rows": [
   {
    "cond": "0x7f445846e3430abfe555e4b1440e1a4ea3784b04cd5350c2afdf3e5ecbe6664e",
@@ -70,9 +70,6 @@
    "home_name": "Napoli",
    "game_start": "2026-12-08T20:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -309,7 +306,12 @@
    "home_name": "Memphis Grizzlies",
    "game_start": "2026-12-09T02:30Z",
    "side_std": "over",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -781,7 +783,7 @@
    "best_rank": 43,
    "usd": 237,
    "paid": 0.38,
-   "ask": 0.47,
+   "ask": 0.46,
    "status": "other side",
    "link": "https://polymarket.us/event/ucl-vf-fey-2026-12-08",
    "other": {
@@ -790,7 +792,7 @@
     "usd": 287,
     "first": "2026-12-08T15:13:07Z"
    },
-   "exit_bid": 0.46,
+   "exit_bid": 0.45,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401915290",
