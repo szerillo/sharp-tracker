@@ -1,6 +1,44 @@
 {
- "built": "2026-12-08T16:13:50Z",
+ "built": "2026-12-08T16:21:39Z",
  "rows": [
+  {
+   "cond": "0xa1990943fc4ece35496b9f352647e7832dfa02e39f9e818b3a77dd10873d7251",
+   "slug": "ucl-vil-sf-2026-12-08-more-markets",
+   "title": "Villarreal CF vs. Sabah FK - More Markets",
+   "mtype": "total",
+   "start": "2026-12-08T17:45:00Z",
+   "bet": "Over 3.5",
+   "side": "Over",
+   "flagged": "2026-12-08T16:13:39Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 132,
+   "usd": 4603,
+   "paid": 0.58,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/ucl-vil-sf-2026-12-08-more-markets",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401915372",
+   "sport": "soccer",
+   "league": "ucl",
+   "away": "SAB",
+   "home": "VIL",
+   "away_name": "Sabah FK",
+   "home_name": "Villarreal",
+   "game_start": "2026-12-08T17:45Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
   {
    "cond": "0x7f445846e3430abfe555e4b1440e1a4ea3784b04cd5350c2afdf3e5ecbe6664e",
    "slug": "ucl-fcb-mnc-2026-12-08",
@@ -76,10 +114,10 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-08T15:07:35Z",
+    "at": "2026-12-08T16:07:01Z",
     "fair": null,
     "q": {
-     "Novig": 0.6964,
+     "Novig": 0.6915,
      "Kalshi": 0.71
     }
    }
@@ -355,10 +393,10 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-08T15:07:35Z",
+    "at": "2026-12-08T16:07:01Z",
     "fair": null,
     "q": {
-     "Novig": 0.3619,
+     "Novig": 0.3568,
      "Kalshi": 0.37
     }
    }
@@ -400,11 +438,11 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-08T15:07:35Z",
+    "at": "2026-12-08T16:07:01Z",
     "fair": null,
     "q": {
-     "Kalshi": 0.37,
-     "Novig": 0.372
+     "Novig": 0.3669,
+     "Kalshi": 0.37
     }
    }
   },
@@ -719,13 +757,13 @@
    "inside_fair": false,
    "fair_board": 0.5194,
    "books": {
-    "at": "2026-12-08T15:07:35Z",
-    "fair": 0.5202,
+    "at": "2026-12-08T16:07:01Z",
+    "fair": 0.5256,
     "q": {
      "Caesars": 0.5327,
+     "Kalshi": 0.54,
      "DK": 0.5413,
-     "Novig": 0.5425,
-     "FD": 0.5455
+     "Novig": 0.5425
     }
    }
   },
@@ -810,6 +848,62 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18",
+   "slug": "nfl-ten-det-2026-12-13",
+   "title": "Titans vs. Lions",
+   "mtype": "ml",
+   "start": "2026-12-13T18:00:00Z",
+   "bet": "Lions ML",
+   "side": "Lions",
+   "flagged": "2026-12-08T16:14:18Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 12,
+   "usd": 323,
+   "paid": 0.8,
+   "ask": 0.81,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-ten-det-2026-12-13",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 19.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401873117",
+   "sport": "nfl",
+   "league": null,
+   "away": "TEN",
+   "home": "DET",
+   "away_name": "Tennessee Titans",
+   "home_name": "Detroit Lions",
+   "game_start": "2026-12-13T18:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.8088,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-08T16:07:01Z",
+    "fair": 0.8088,
+    "q": {
+     "Novig": 0.8195,
+     "Caesars": 0.8214,
+     "Kalshi": 0.83,
+     "DK": 0.8316
+    }
+   }
   }
  ],
  "record": {
@@ -889,6 +983,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 389
+   }
+  },
+  "401873117|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 12,
+    "usd": 323
    }
   },
   "401873118|spread": {
@@ -1008,6 +1109,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 122
+   }
+  },
+  "401915372|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 4603
    }
   },
   "401915289|total": {
