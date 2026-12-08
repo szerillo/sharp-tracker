@@ -1,0 +1,32 @@
+name: props replay 12/5-12/8 (one-shot research, branch props-replay-1208 only)
+# 12/8 (Sean): reconstruct what the props lane would have flagged during the 12/5-12/8 outage. Runs only on a push to this branch;
+# writes an artifact, commits nothing, touches no live state.
+on:
+  push:
+    branches: [props-replay-1208]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /.gitattributes
+            /sharp/
+            /loggers/box_scores.py
+            /data/nba/schedule.json
+            /data/nhl/schedule.json
+            /data/nfl/schedule.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: replay
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: python3 sharp/research/props_replay.py 2026-12-05T04:30:00Z 2026-12-08T18:30:00Z props_replay_1208.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: props_replay_1208, path: props_replay_1208.json, if-no-files-found: warn}
