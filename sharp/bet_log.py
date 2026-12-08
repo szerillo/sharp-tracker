@@ -103,6 +103,17 @@ def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=Fal
 # whatever its price: 19 x, the risk of a to-win bet at the 0.95 ceiling (0.25u size: at most 4.75u). A tighter cap would understate real
 # favourite losses (a 0.25u to-win bet at -450 loses 1.125u).
 LOSS_CAP = 19
+def close_source(src):
+    """12/8 (review round): which venue a no-vig close came from. Tape.novig_pin returns 'Pinnacle', else the 'Novig mid'; 41% of closes on
+    12/8 were Novig mids (median 3.25 pts off the Pinnacle closes file), so research reads Pinnacle-only by default."""
+    s = (src or '').lower()
+    if not s: return None
+    if 'pinnacle' in s: return 'pinnacle'
+    if 'novig' in s: return 'novig_mid'
+    if 'kalshi' in s: return 'kalshi'
+    return 'other'
+
+
 def bad_price(p, rule):
     return p is not None and (p > 0.95 or ('dog' in (rule or '') and p > 0.90))
 
@@ -750,6 +761,10 @@ def main():
         if S_: wk[kind] = dict(n=len(S_), w=sum(1 for b in S_ if b['won'] == 1), l=sum(1 for b in S_ if b['won'] == 0),
                                 roi=round(sum((1 / b['price'] - 1) if b['won'] == 1 else -1 if b['won'] == 0 else 0 for b in S_) / len(S_) * 100, 1),
                                 clv_nv=round(sum(c_) / len(c_), 2) if c_ else None, clv_n=len(c_))
+    for b in bets:                              # 12/8: close_source on every row with a no-vig close (cached rows included)
+        cs = close_source(b.get('nv_src')) if b.get('nv_close') is not None else None
+        if cs: b['close_source'] = cs
+        else: b.pop('close_source', None)
     tag_stats = tag_bets(bets)
     # 11/14 (Sean): what the board holds now: a Kalshi move against a system or lean, or a rule on the other side.
     # 11/24 (Sean): a Kalshi move against was a warning (b['kalshi_warn']) for games starting 2:00-4:45 PM ET 11/24; from KALSHI_CANCEL_FROM it holds (cancels) again.
@@ -758,6 +773,14 @@ def main():
         if 'Kalshi move against' in tg: b['kalshi_warn'] = True
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
     board_status(bets)
+    # 12/8 (review round): bet latch, REPORT ONLY. Logs every row the first time the board shows it as a bet, and reports rows that were
+    # shown as a bet and are not one now (data/state/bet_flips.json). It never changes a row; what the record does with them is Sean's call.
+    try:
+        import bet_latch as BLT
+        built_ = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+        flips = BLT.report(bets, built_, os.path.join(SD, 'bet_latch.jsonl'), os.path.join(SD, 'bet_flips.json'))
+        print(f"[bet_latch] {len(flips)} rows shown as a bet earlier are not a bet now (data/state/bet_flips.json); no row changed")
+    except Exception as e: print(f"[bet_latch] report failed: {e}")
     def rest_summ(L):
         L = [b for b in L if b.get('won') in (0, 1) and b.get('rest') is not None and b.get('rest_filled') is not None and b.get('price')]
         def rec(G_, pk):
@@ -837,6 +860,7 @@ def tag_bets(bets):
         if b.get('with'): t.append('sharp accts with')
         # 12/6 (Sean via Kirk): sharp accounts against are the same bet as a sharp flag against (phi 0.58): one merged tag
         if b.get('opp'): t.append('sharp flag against')
+        src_ag = ['sharp accts against'] if b.get('opp') else []     # 12/8: the two sources behind the one label, for research only
         f_ = fam(b['market'])
         for w in W.get((str(b['event_id']), f_), []):
             if (w.get('flagged') or '9') >= (b.get('start') or ''): continue
@@ -848,7 +872,9 @@ def tag_bets(bets):
         OPPS = {'home': 'away', 'away': 'home', 'over': 'under', 'under': 'over', 'not_home': 'home', 'not_away': 'away'}
         opp_k = set(S_side.get((str(b['event_id']), f_, OPPS.get(b['side'], '')), set()))
         if b['side'] in ('home', 'away'): opp_k |= S_side.get((str(b['event_id']), f_, 'not_' + b['side']), set())   # a 'not to win' flag on this team
-        if 'sharp' in opp_k: t.append('sharp flag against')
+        if 'sharp' in opp_k: t.append('sharp flag against'); src_ag.append('sharp flag against')
+        if src_ag: b['sharp_against_src'] = src_ag
+        else: b.pop('sharp_against_src', None)
         if 'system' in opp_k: t.append('system against')
         if any(x.endswith('against') for x in t): t.append('any signal against')
         else: t.append('no signal against')

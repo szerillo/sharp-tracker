@@ -45,3 +45,7 @@ jobs:
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
+      - name: alert secret guard (12/8; red when this job sends phone alerts and NTFY_TOPIC is empty)
+        if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: '[ -n "$NTFY_TOPIC" ] || { echo "::error::NTFY_TOPIC is empty in prices_fast.yml/fast: this job''s phone alerts are NOT being sent (secret missing or empty)"; exit 1; }'

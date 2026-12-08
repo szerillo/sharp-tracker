@@ -10,7 +10,8 @@ its rows:
   - row kinds present: system (system / curve / props / tennis / MMA row), sharp flag (sharp A/B/C row), stale book (paper stale_book row).
 Outcome y = won - nv_close (win-probability points over the no-vig close; > 0 beats the close). OLS with standard errors clustered by
 event (both sides of a game can appear), controls = no-vig close (linear) + sport. A second model uses flat-1u ROI at the row price.
-Usage: python3 sharp/research/joint_signals.py BET_LOG.json OUT.json"""
+Usage: python3 sharp/research/joint_signals.py BET_LOG.json OUT.json [--all-closes]
+12/8: Pinnacle closes only by default (sharp/research/closes.py). The 12/5 report used every close: re-run it with --all-closes."""
 import collections, json, sys
 import numpy as np
 
@@ -98,8 +99,10 @@ def phi_table(P):
 
 
 def main():
-    D = json.load(open(sys.argv[1])); P = positions(D['rows'])
-    res = dict(built=D['built'], positions=len(P), events=len({p['event'] for p in P}),
+    from sharp.research.closes import all_closes, scrub
+    use_all = all_closes()
+    D = json.load(open(sys.argv[1])); P = positions(scrub(D['rows'], use_all))
+    res = dict(built=D['built'], closes='all' if use_all else 'pinnacle only', positions=len(P), events=len({p['event'] for p in P}),
                baseline_lift=round(100 * float(np.mean([p['won'] - p['nv'] for p in P])), 2),
                marginal=marginal(P), joint_lift=fit(P, 'lift'), joint_roi=fit(P, 'roi'), overlap=phi_table(P),
                by_sport={s: n for s, n in collections.Counter(p['sport'] for p in P).most_common()})

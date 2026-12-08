@@ -120,3 +120,7 @@ jobs:
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           git add data/state/sharp_c_paper.jsonl; git commit -q -m "grade C sharp rows $(date -u +%H:%M)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --no-tags origin main && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done
+      - name: alert secret guard (12/8; red when this job sends phone alerts and NTFY_TOPIC is empty)
+        if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: '[ -n "$NTFY_TOPIC" ] || { echo "::error::NTFY_TOPIC is empty in pages.yml/check: this job''s phone alerts are NOT being sent (secret missing or empty)"; exit 1; }'

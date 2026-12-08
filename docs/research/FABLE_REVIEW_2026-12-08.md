@@ -19,7 +19,9 @@ Re-run:
 
     for f in bet_log.json closes.jsonl.gz props_paper.jsonl props_cycle.jsonl; do git show 5bd420cc7f:data/state/$f > /tmp/$f; done
     python3 sharp/research/fable_review.py /tmp/bet_log.json /tmp/closes.jsonl.gz /tmp/props_paper.jsonl /tmp/props_cycle.jsonl \
-        data/research/fable_review_builds_2026-12-08.txt out.json out.md
+        data/research/fable_review_builds_2026-12-08.txt out.json out.md --all-closes
+
+(12/8 fable-apply-1208: `--all-closes` reproduces this report; the default now reads Pinnacle closes only.)
 
 ## Three things found that were not on the list
 

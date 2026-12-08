@@ -21,7 +21,8 @@ Verdict (fixed before running):
   (12/8, after the first run and before any verdict was used: no t is computed under 10 rows, so the 'ROI t <= -2' arm needs 10+ rows.
   The first run printed t-stats in the thousands for all-loss runs of 2-4 bets.)
   WATCH anything else (n < 100, or positive but short of t 3)     -> keep, re-read at 100
-Usage: python3 sharp/research/tier_recheck.py BET_LOG.json OUT.json OUT.md"""
+Usage: python3 sharp/research/tier_recheck.py BET_LOG.json OUT.json OUT.md [--all-closes]
+12/8: CLV reads Pinnacle closes only by default (sharp/research/closes.py). The 12/8 table used every close: re-run it with --all-closes."""
 import collections, json, math, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.abspath(os.path.join(HERE, '..', '..')))
@@ -94,9 +95,11 @@ def verdict(s, trials):
 
 
 def main():
+    from sharp.research.closes import all_closes, scrub
+    use_all = all_closes()
     blp, outj, outm = sys.argv[1:4]
     labs, labs_from, soc_from, nba_from, ten_pause = bl_constants()
-    D = json.load(open(blp)); R = [r for r in D['rows'] if r.get('board_status') == 'bet']
+    D = json.load(open(blp)); R = [r for r in scrub(D['rows'], use_all) if r.get('board_status') == 'bet']
     by_lane = collections.defaultdict(list); by_rule = collections.defaultdict(list)
     for r in R:
         ln = lane(r, labs); by_lane[ln].append(r)

@@ -34,3 +34,7 @@ jobs:
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: |
           [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Sharp tracker tests failed" -H "Priority: high" -d "Unit tests failed on ${GITHUB_SHA::8}: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true
+      - name: alert secret guard (12/8; red when this job sends phone alerts and NTFY_TOPIC is empty)
+        if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: '[ -n "$NTFY_TOPIC" ] || { echo "::error::NTFY_TOPIC is empty in tests.yml/unit: this job''s phone alerts are NOT being sent (secret missing or empty)"; exit 1; }'

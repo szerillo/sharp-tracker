@@ -3,7 +3,9 @@
 
 Inputs (all pinned to one commit so a clean clone reproduces the output byte for byte):
   BET_LOG.json  CLOSES.jsonl.gz  PROPS_PAPER.jsonl  PROPS_CYCLE.jsonl  BUILDS.txt (bet_log commit times, one ISO per line)
-Usage: python3 sharp/research/fable_review.py BET_LOG CLOSES PROPS_PAPER PROPS_CYCLE BUILDS OUT.json OUT.md
+Usage: python3 sharp/research/fable_review.py BET_LOG CLOSES PROPS_PAPER PROPS_CYCLE BUILDS OUT.json OUT.md [--all-closes]
+12/8 (fable-apply-1208): bet_log closes are Pinnacle only by default (sharp/research/closes.py); the committed 12/8 report used every
+close, so it is reproduced with --all-closes. Section C's closes-file checks read the closes file directly either way.
 
 Every inferential test is appended to TESTS, so the trial count is the script's own count, not a claim.
 Sections
@@ -319,8 +321,10 @@ def section_f(cycle_path, builds_path):
 
 
 def main():
+    from sharp.research.closes import all_closes, scrub
+    use_all = all_closes()
     blp, closes, props, cycle, builds, outj, outm = sys.argv[1:8]
-    D = json.load(open(blp)); R = D['rows']
+    D = json.load(open(blp)); R = scrub(D['rows'], use_all)
     labs = TR.bl_constants()[0]
     res = dict(bet_log_built=D['built'], rows=len(R))
     res['A_lanes'] = section_a(R, labs)

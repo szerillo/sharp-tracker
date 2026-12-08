@@ -100,3 +100,7 @@ jobs:
       - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
         if: always()
         run: python3 -m sharp.fetch_health check --job tracker
+      - name: alert secret guard (12/8; red when this job sends phone alerts and NTFY_TOPIC is empty)
+        if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: '[ -n "$NTFY_TOPIC" ] || { echo "::error::NTFY_TOPIC is empty in tracker.yml/grade: this job''s phone alerts are NOT being sent (secret missing or empty)"; exit 1; }'

@@ -51,3 +51,7 @@ jobs:
       - name: feed health
         if: always()
         run: python3 -m sharp.fetch_health gate --job props || true
+      - name: alert secret guard (12/8; red when this job sends phone alerts and NTFY_TOPIC is empty)
+        if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: '[ -n "$NTFY_TOPIC" ] || { echo "::error::NTFY_TOPIC is empty in props.yml/props: this job''s phone alerts are NOT being sent (secret missing or empty)"; exit 1; }'

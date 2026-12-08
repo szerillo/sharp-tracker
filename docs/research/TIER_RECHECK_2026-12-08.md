@@ -5,7 +5,7 @@ Recommend only. No tier, size, schedule or auto-bet change was made.
 - **Script:** `sharp/research/tier_recheck.py`, which states the verdict rules in its docstring.
 - **Input:** `data/state/bet_log.json` at commit c525a9aa57 (built 2026-12-08T04:47:04Z).
 - **Output:** `data/research/tier_recheck_2026-12-08.json` and the table below. The table is also saved as `docs/research/TIER_RECHECK_2026-12-08_table.md`.
-- **Re-run:** `git show c525a9aa57:data/state/bet_log.json > bl.json && python3 sharp/research/tier_recheck.py bl.json out.json out.md`
+- **Re-run:** `git show c525a9aa57:data/state/bet_log.json > bl.json && python3 sharp/research/tier_recheck.py bl.json out.json out.md --all-closes` (12/8: `--all-closes` reproduces this table; the default now reads Pinnacle closes only)
 
 ## Bar and method
 
