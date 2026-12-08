@@ -11,6 +11,7 @@ Writes data/research/exch_deriv.json. Usage: python3 sharp/exch_deriv.py"""
 import os, sys, json, gzip, glob, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp.gzlines import lines
+from sharp import constants as C
 VEN = ('Kalshi', 'Novig', 'Polymarket', 'FD', 'Caesars', 'DK')
 DER = {'1h_total', '1q_total', '1p_total', '1h_spread', '1q_spread', '1p_spread', 'tt_home', 'tt_away'}
 PER = {'nba': {'1h': 2, '1q': 1}, 'nfl': {'1h': 2, '1q': 1}, 'cfb': {'1h': 2, '1q': 1}, 'cbb': {'1h': 1}, 'nhl': {'1p': 1}}
@@ -25,7 +26,7 @@ def cost(r):
         a = r['american']; return 1 / (1 + (a / 100 if a > 0 else 100 / -a))
     a = r.get('ask')
     if a is None or not 0.03 < a < 0.97: return None
-    if r['venue'] == 'Kalshi': a += math.ceil(0.07 * a * (1 - a) * 100) / 100
+    a += C.exch_fee(r['venue'], a, r.get('ts'), board=False)   # 12/8: Kalshi unrounded, Novig from 12/1, Polymarket, ProphetX
     return a
 
 

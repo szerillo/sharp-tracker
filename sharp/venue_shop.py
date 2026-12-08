@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Line shopping across the venues Sean bets (Sean 11/6: "needs to include Novig and Kalshi and Polymarket too"). Our own tape
 (data/<sport>/ticks), every game's main lines (Pinnacle's number) at about one hour before the start: each venue's cost to take the side
-(books at their price, Novig at 1 - the other side's best bid, Kalshi at the ask plus the taker fee, Polymarket at the ask) against
+(books at their price, Novig at 1 - the other side's best bid, Kalshi at the ask plus the taker fee, Polymarket at the ask plus its fee; 12/8: one fee function, constants.exch_fee) against
 Pinnacle's no-vig fair. Expected value per venue, how often each venue is the best, and what best-of-all adds over best-of-books and over
 one book. Writes data/research/venue_shop.json. Usage: python3 sharp/venue_shop.py [days]"""
 import os, sys, json, gzip, glob, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, ROOT) if ROOT not in sys.path else None
+from sharp import constants as C   # 12/8: one fee function
 V = ('Novig', 'Kalshi', 'Polymarket', 'FD', 'Caesars', 'DK')
 BOOKS = ('FD', 'Caesars', 'DK')
 OPP = {'home': 'away', 'away': 'home', 'over': 'under', 'under': 'over'}
@@ -19,7 +21,7 @@ def cost(r):
         a = r['american']; return 1 / (1 + (a / 100 if a > 0 else 100 / -a))
     a = r.get('ask')
     if a is None or not 0.02 < a < 0.98: return None
-    if r['venue'] == 'Kalshi': a = a + math.ceil(0.07 * a * (1 - a) * 100) / 100
+    a = a + C.exch_fee(r['venue'], a, r.get('ts'), board=False)   # 12/8: Kalshi unrounded, Novig fee from 12/1, Polymarket fee
     return a
 
 

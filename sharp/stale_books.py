@@ -9,6 +9,8 @@ same number. Kalshi graded at the ask plus the taker fee. Writes data/research/s
 Usage: python3 sharp/stale_books.py [sports...]"""
 import os, sys, json, gzip, glob, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, ROOT) if ROOT not in sys.path else None
+from sharp import constants as C   # 12/8: one fee function
 BOOKS = ('DK', 'FD', 'Caesars', 'BetRivers', 'Fanatics', 'theScore', 'Kalshi')
 OUT = os.path.join(ROOT, 'data', 'research', 'stale_books.json')
 OPP = {'home': 'away', 'away': 'home', 'over': 'under', 'under': 'over'}
@@ -18,7 +20,7 @@ def dec(r):
     if r.get('venue') == 'Kalshi':
         a = r.get('ask')
         if a is None or not 0.02 < a < 0.98: return None
-        fee = math.ceil(0.07 * a * (1 - a) * 100) / 100
+        fee = C.exch_fee('Kalshi', a, r.get('ts'), board=False)   # 12/8: unrounded
         return 1 / (a + fee)
     a = r.get('american')
     if a is None: return None
