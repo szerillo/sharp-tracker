@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T00:21:23Z",
+ "built": "2026-12-08T00:29:28Z",
  "rows": [
   {
    "cond": "0xfeebe25f2d3e06d87d4e9f88231a4c2105902ebea7b2d80045fe18c76b56b7c9",
@@ -203,7 +203,7 @@
    "best_rank": 42,
    "usd": 1680,
    "paid": 0.42,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bkn-chi-2026-12-07",
    "other": null,
@@ -236,47 +236,6 @@
      "FD": 0.4808
     }
    }
-  },
-  {
-   "cond": "0xe1fd3bfced40debe1dcd0cc3d2d286602e839e050181850dacaced4fdb0343d9",
-   "slug": "nfl-dal-sea-2026-12-08",
-   "title": "Cowboys vs. Seahawks",
-   "mtype": "spread",
-   "start": "2026-12-08T01:15:00Z",
-   "bet": "Cowboys +14.5",
-   "side": "Cowboys",
-   "flagged": "2026-12-07T23:30:54Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 143,
-   "usd": 482,
-   "paid": 0.77,
-   "ask": 0.78,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-dal-sea-2026-12-08",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401873108",
-   "sport": "nfl",
-   "league": null,
-   "away": "DAL",
-   "home": "SEA",
-   "away_name": "Dallas Cowboys",
-   "home_name": "Seattle Seahawks",
-   "game_start": "2026-12-08T01:15Z",
-   "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
   },
   {
    "cond": "0x98b534724ffb5beb59eb3c031e50f91118f83cee74fe6617d1404ce6c4df6acc",
@@ -837,7 +796,7 @@
    "best_rank": 43,
    "usd": 5475,
    "paid": 0.32,
-   "ask": 0.33,
+   "ask": 0.34,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-cha-tor-2026-12-07",
    "other": {
@@ -846,7 +805,7 @@
     "usd": 100,
     "first": "2026-12-07T23:45:59Z"
    },
-   "exit_bid": 0.32,
+   "exit_bid": 0.33,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937104",
@@ -908,6 +867,53 @@
    "fair_board": 0.4254,
    "inside_fair": false,
    "books": null
+  },
+  {
+   "cond": "0xe1fd3bfced40debe1dcd0cc3d2d286602e839e050181850dacaced4fdb0343d9",
+   "slug": "nfl-dal-sea-2026-12-08",
+   "title": "Cowboys vs. Seahawks",
+   "mtype": "spread",
+   "start": "2026-12-08T01:15:00Z",
+   "bet": "Cowboys +14.5",
+   "side": "Cowboys",
+   "flagged": "2026-12-07T23:30:54Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 482,
+   "paid": 0.77,
+   "ask": 0.76,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-dal-sea-2026-12-08",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 143,
+    "usd": 264,
+    "first": "2026-12-08T00:27:45Z"
+   },
+   "exit_bid": 0.75,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873108",
+   "sport": "nfl",
+   "league": null,
+   "away": "DAL",
+   "home": "SEA",
+   "away_name": "Dallas Cowboys",
+   "home_name": "Seattle Seahawks",
+   "game_start": "2026-12-08T01:15Z",
+   "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   }
  ],
  "record": {
@@ -962,7 +968,11 @@
     "best_rank": 143,
     "usd": 482
    },
-   "against": null
+   "against": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 264
+   }
   },
   "401873118:nfl_fade_fav_bye": {
    "with": {
@@ -995,6 +1005,11 @@
     "n": 1,
     "best_rank": 143,
     "usd": 482
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 264
    }
   },
   "401873117|spread": {
