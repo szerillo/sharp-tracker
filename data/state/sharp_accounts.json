@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T23:57:19Z",
+ "built": "2026-12-08T00:05:38Z",
  "rows": [
   {
    "cond": "0xfeebe25f2d3e06d87d4e9f88231a4c2105902ebea7b2d80045fe18c76b56b7c9",
@@ -17,7 +17,7 @@
    "best_rank": 197,
    "usd": 132,
    "paid": 0.397,
-   "ask": 0.45,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-cbj-tb-2026-12-07",
    "other": null,
@@ -36,7 +36,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.4501,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-07T23:00:25Z",
     "fair": 0.4501,
@@ -64,7 +64,7 @@
    "best_rank": 112,
    "usd": 9213,
    "paid": 0.486,
-   "ask": 0.52,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": null,
@@ -103,7 +103,7 @@
    "best_rank": 112,
    "usd": 12771,
    "paid": 0.518,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": null,
@@ -787,7 +787,7 @@
    "best_rank": 40,
    "usd": 9095,
    "paid": 0.551,
-   "ask": 0.61,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-mia-ind-2026-12-07",
    "other": {
@@ -796,7 +796,7 @@
     "usd": 2084,
     "first": "2026-12-07T23:04:41Z"
    },
-   "exit_bid": 0.6,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937103",
@@ -815,7 +815,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5537,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -878,7 +878,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.38,
-   "ask": 0.45,
+   "ask": 0.44,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-nop-2026-12-07",
    "other": {
@@ -887,7 +887,7 @@
     "usd": 44331,
     "first": "2026-12-07T16:52:56Z"
    },
-   "exit_bid": 0.44,
+   "exit_bid": 0.43,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937106",
@@ -984,30 +984,6 @@
     "usd": 389
    },
    "against": null
-  },
-  "401937103:nba_momentum:ml": {
-   "with": {
-    "n": 3,
-    "best_rank": 40,
-    "usd": 9095
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 2084
-   }
-  },
-  "401937103:nba_momentum:spread": {
-   "with": {
-    "n": 4,
-    "best_rank": 110,
-    "usd": 15668
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 1440
-   }
   }
  },
  "by_event": {
@@ -1044,30 +1020,6 @@
     "n": 1,
     "best_rank": 57,
     "usd": 105
-   }
-  },
-  "401937103|ml": {
-   "home": {
-    "n": 3,
-    "best_rank": 40,
-    "usd": 9095
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 2084
-   }
-  },
-  "401937103|spread": {
-   "home": {
-    "n": 4,
-    "best_rank": 110,
-    "usd": 15668
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 1440
    }
   },
   "401937104|ml": {
@@ -1113,39 +1065,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 128
-   }
-  },
-  "401892878|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 197,
-    "usd": 132
-   }
-  },
-  "401921882|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 1568
-   }
-  },
-  "401920821|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 107
-   }
-  },
-  "401920821|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 110,
-    "usd": 580
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 95,
-    "usd": 200
    }
   },
   "401918458|total": {
