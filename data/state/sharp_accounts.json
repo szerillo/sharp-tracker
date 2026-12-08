@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T14:35:02Z",
+ "built": "2026-12-08T14:50:09Z",
  "rows": [
   {
    "cond": "0x98b534724ffb5beb59eb3c031e50f91118f83cee74fe6617d1404ce6c4df6acc",
@@ -17,7 +17,7 @@
    "best_rank": 43,
    "usd": 237,
    "paid": 0.38,
-   "ask": 0.46,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-vf-fey-2026-12-08",
    "other": null,
@@ -353,6 +353,82 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
+   "slug": "nhl-det-nj-2026-12-09",
+   "title": "Red Wings vs. Devils",
+   "mtype": "ml",
+   "start": "2026-12-10T00:00:00Z",
+   "bet": "Red Wings ML",
+   "side": "Red Wings",
+   "flagged": "2026-12-08T14:45:07Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 700,
+   "paid": 0.35,
+   "ask": 0.35,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-det-nj-2026-12-09",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892891",
+   "sport": "nhl",
+   "league": null,
+   "away": "DET",
+   "home": "NJ",
+   "away_name": "Detroit Red Wings",
+   "home_name": "New Jersey Devils",
+   "game_start": "2026-12-10T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x0156592fe84c849191482beb3049b5cd3e000000000000000000000000000000",
+   "slug": "nhl-tor-dal-2026-12-09",
+   "title": "Maple Leafs vs. Stars",
+   "mtype": "ml",
+   "start": "2026-12-10T00:30:00Z",
+   "bet": "Maple Leafs ML",
+   "side": "Maple Leafs",
+   "flagged": "2026-12-08T14:36:36Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 264,
+   "paid": 0.35,
+   "ask": 0.36,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-tor-dal-2026-12-09",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892892",
+   "sport": "nhl",
+   "league": null,
+   "away": "TOR",
+   "home": "DAL",
+   "away_name": "Toronto Maple Leafs",
+   "home_name": "Dallas Stars",
+   "game_start": "2026-12-10T00:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -862,6 +938,27 @@
     "n": 1,
     "best_rank": 43,
     "usd": 233
+   }
+  },
+  "401892891|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 197,
+    "usd": 700
+   }
+  },
+  "401892892|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 197,
+    "usd": 264
+   }
+  },
+  "401919812|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 111
    }
   },
   "401923326|ml": {
