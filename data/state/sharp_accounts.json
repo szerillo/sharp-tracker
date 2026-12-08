@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T16:06:12Z",
+ "built": "2026-12-08T16:29:17Z",
  "rows": [
   {
    "cond": "0xa1990943fc4ece35496b9f352647e7832dfa02e39f9e818b3a77dd10873d7251",
@@ -17,7 +17,7 @@
    "best_rank": 132,
    "usd": 4603,
    "paid": 0.58,
-   "ask": 0.58,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-vil-sf-2026-12-08-more-markets",
    "other": null,
@@ -252,7 +252,7 @@
    "best_rank": 104,
    "usd": 128,
    "paid": 0.34,
-   "ask": 0.36,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
    "other": null,
@@ -290,7 +290,7 @@
    "best_rank": 104,
    "usd": 239,
    "paid": 0.4,
-   "ask": 0.39,
+   "ask": 0.41,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
    "other": null,
@@ -312,6 +312,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x1bc5b23627d4c7a1a6869e30b39156b367e227d1b79b27f0b1ac6cc6e9d97a80",
+   "slug": "nhl-chi-pit-2026-12-08",
+   "title": "Blackhawks vs. Penguins",
+   "mtype": "ml",
+   "start": "2026-12-09T00:30:00Z",
+   "bet": "Blackhawks ML",
+   "side": "Blackhawks",
+   "flagged": "2026-12-08T16:28:06Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 79,
+   "usd": 6600,
+   "paid": 0.33,
+   "ask": 0.33,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-chi-pit-2026-12-08",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892884",
+   "sport": "nhl",
+   "league": null,
+   "away": "CHI",
+   "home": "PIT",
+   "away_name": "Chicago Blackhawks",
+   "home_name": "Pittsburgh Penguins",
+   "game_start": "2026-12-09T00:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.3246,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-08T16:07:01Z",
+    "fair": 0.3246,
+    "q": {
+     "Novig": 0.3316,
+     "Kalshi": 0.35,
+     "DK": 0.3571,
+     "FD": 0.3571
+    }
+   }
   },
   {
    "cond": "0x0106bec3df2498b8ac90b0d6eeb0ef9f96000000000000000000000000000000",
@@ -500,7 +547,7 @@
    "best_rank": 104,
    "usd": 291,
    "paid": 0.3,
-   "ask": 0.38,
+   "ask": 0.35,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-cha-2026-12-10",
    "other": null,
@@ -850,6 +897,57 @@
    "books": null
   },
   {
+   "cond": "0x9abe216ea260bd54c02653e8be1c564b6f22293991a587b431890d7a015256a1",
+   "slug": "nhl-bos-fla-2026-12-08",
+   "title": "Bruins vs. Panthers",
+   "mtype": "ml",
+   "start": "2026-12-09T00:00:00Z",
+   "bet": "Bruins ML",
+   "side": "Bruins",
+   "flagged": "2026-12-08T16:21:42Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 79,
+   "usd": 1635,
+   "paid": 0.421,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-bos-fla-2026-12-08",
+   "other": null,
+   "kalshi_against": {
+    "move": 7.5,
+    "now": 72.5,
+    "state": "held"
+   },
+   "logged": true,
+   "event_id": "401892883",
+   "sport": "nhl",
+   "league": null,
+   "away": "BOS",
+   "home": "FLA",
+   "away_name": "Boston Bruins",
+   "home_name": "Florida Panthers",
+   "game_start": "2026-12-09T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4206,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-08T16:07:01Z",
+    "fair": 0.4206,
+    "q": {
+     "Novig": 0.4323,
+     "DK": 0.4348,
+     "Caesars": 0.4386,
+     "FD": 0.4444
+    }
+   }
+  },
+  {
    "cond": "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18",
    "slug": "nfl-ten-det-2026-12-13",
    "title": "Titans vs. Lions",
@@ -892,8 +990,8 @@
    ],
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.8088,
    "inside_fair": false,
+   "fair_board": 0.8088,
    "books": {
     "at": "2026-12-08T16:07:01Z",
     "fair": 0.8088,
@@ -1057,9 +1155,16 @@
   },
   "401892883|ml": {
    "away": {
+    "n": 2,
+    "best_rank": 79,
+    "usd": 1635
+   }
+  },
+  "401892884|ml": {
+   "away": {
     "n": 1,
-    "best_rank": 115,
-    "usd": 1434
+    "best_rank": 79,
+    "usd": 6600
    }
   },
   "401892891|ml": {
