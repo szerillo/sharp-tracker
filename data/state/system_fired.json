@@ -13379,5 +13379,22 @@
 "fair": 0.50344,
 "edge_pts": -2.66,
 "why": "Kalshi total mid 0.530 at T-6h -> 0.495 now (-3.5c); continuation (audit section 3, NBA only)"
+},
+"401892880:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "3d6484c21a25",
+"ts": "2026-12-08T00:33:00Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -279,
+"fair": 0.72916,
+"edge_pts": -0.67,
+"why": "Novig home side mid 0.273 inside T-1.4h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_pl_dog_bigml)",
+"void_at": "2026-12-08T00:35:04Z",
+"untracked": "xch_homedog_fade vs nhl_pl_dog_bigml"
 }
 }
