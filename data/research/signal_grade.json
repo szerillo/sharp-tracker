@@ -1,13 +1,13 @@
 {
- "snapshots": 4525,
- "graded": 4478,
+ "snapshots": 4592,
+ "graded": 4502,
  "cells": {
   "agree | ml": {
    "W": 62,
-   "L": 45,
+   "L": 46,
    "P": 0,
-   "win": 0.579,
-   "mean_price": 0.572,
+   "win": 0.574,
+   "mean_price": 0.57,
    "clv_n": 53,
    "clv": 1.22,
    "clv_pos": 0.68
@@ -23,8 +23,8 @@
    "clv_pos": 0.44
   },
   "agree | total": {
-   "W": 43,
-   "L": 43,
+   "W": 44,
+   "L": 44,
    "P": 0,
    "win": 0.5,
    "mean_price": null,
@@ -94,12 +94,12 @@
   },
   "kind: back | ml": {
    "W": 245,
-   "L": 234,
+   "L": 237,
    "P": 0,
-   "win": 0.511,
+   "win": 0.508,
    "mean_price": 0.522,
-   "clv_n": 148,
-   "clv": 0.19,
+   "clv_n": 150,
+   "clv": 0.2,
    "clv_pos": 0.55
   },
   "kind: back | spread": {
@@ -108,23 +108,23 @@
    "P": 0,
    "win": 0.495,
    "mean_price": null,
-   "clv_n": 68,
-   "clv": 0.16,
-   "clv_pos": 0.43
+   "clv_n": 71,
+   "clv": 0.2,
+   "clv_pos": 0.44
   },
   "kind: back | total": {
-   "W": 214,
-   "L": 217,
+   "W": 215,
+   "L": 218,
    "P": 0,
    "win": 0.497,
    "mean_price": null,
-   "clv_n": 56,
-   "clv": 0.03,
-   "clv_pos": 0.38
+   "clv_n": 57,
+   "clv": -0.0,
+   "clv_pos": 0.37
   },
   "kind: big | ml": {
-   "W": 188,
-   "L": 196,
+   "W": 189,
+   "L": 197,
    "P": 0,
    "win": 0.49,
    "mean_price": null,
@@ -133,40 +133,40 @@
    "clv_pos": 0.46
   },
   "kind: big | spread": {
-   "W": 177,
+   "W": 180,
    "L": 192,
    "P": 0,
-   "win": 0.48,
+   "win": 0.484,
    "mean_price": null,
    "clv_n": 112,
    "clv": 0.14,
    "clv_pos": 0.31
   },
   "kind: big | total": {
-   "W": 145,
-   "L": 166,
+   "W": 147,
+   "L": 167,
    "P": 0,
-   "win": 0.466,
+   "win": 0.468,
    "mean_price": null,
-   "clv_n": 84,
+   "clv_n": 85,
    "clv": 0.07,
-   "clv_pos": 0.31
+   "clv_pos": 0.32
   },
   "kind: kmove (drift) | ml": {
-   "W": 133,
+   "W": 134,
    "L": 123,
    "P": 0,
-   "win": 0.52,
-   "mean_price": 0.542,
-   "clv_n": 118,
-   "clv": 0.67,
+   "win": 0.521,
+   "mean_price": 0.541,
+   "clv_n": 120,
+   "clv": 0.64,
    "clv_pos": 0.55
   },
   "kind: kmove (drift) | spread": {
    "W": 134,
-   "L": 115,
+   "L": 116,
    "P": 0,
-   "win": 0.538,
+   "win": 0.536,
    "mean_price": null,
    "clv_n": 45,
    "clv": 0.44,
@@ -178,9 +178,9 @@
    "P": 0,
    "win": 0.552,
    "mean_price": null,
-   "clv_n": 32,
-   "clv": 0.27,
-   "clv_pos": 0.44
+   "clv_n": 33,
+   "clv": 0.21,
+   "clv_pos": 0.42
   },
   "kind: kmove (fresh) | ml": {
    "W": 6,
@@ -218,9 +218,9 @@
    "P": 0,
    "win": 0.559,
    "mean_price": 0.552,
-   "clv_n": 80,
-   "clv": 0.27,
-   "clv_pos": 0.4
+   "clv_n": 82,
+   "clv": 0.29,
+   "clv_pos": 0.41
   },
   "kind: kmove (held) | spread": {
    "W": 245,
@@ -228,15 +228,15 @@
    "P": 0,
    "win": 0.567,
    "mean_price": null,
-   "clv_n": 38,
+   "clv_n": 39,
    "clv": 0.28,
-   "clv_pos": 0.58
+   "clv_pos": 0.59
   },
   "kind: kmove (held) | total": {
-   "W": 263,
-   "L": 198,
+   "W": 264,
+   "L": 200,
    "P": 0,
-   "win": 0.57,
+   "win": 0.569,
    "mean_price": null,
    "clv_n": 19,
    "clv": 0.33,
@@ -244,11 +244,11 @@
   },
   "kind: kmove (reversed) | ml": {
    "W": 107,
-   "L": 91,
+   "L": 92,
    "P": 0,
-   "win": 0.54,
+   "win": 0.538,
    "mean_price": 0.557,
-   "clv_n": 93,
+   "clv_n": 94,
    "clv": 1.15,
    "clv_pos": 0.54
   },
@@ -263,43 +263,43 @@
    "clv_pos": 0.6
   },
   "kind: kmove (reversed) | total": {
-   "W": 76,
+   "W": 77,
    "L": 51,
    "P": 0,
-   "win": 0.598,
+   "win": 0.602,
    "mean_price": null,
-   "clv_n": 16,
-   "clv": 0.49,
-   "clv_pos": 0.5
+   "clv_n": 17,
+   "clv": 0.46,
+   "clv_pos": 0.47
   },
   "kind: move | ml": {
-   "W": 193,
+   "W": 194,
    "L": 186,
    "P": 0,
-   "win": 0.509,
+   "win": 0.511,
    "mean_price": null,
-   "clv_n": 361,
-   "clv": 0.24,
+   "clv_n": 364,
+   "clv": 0.23,
    "clv_pos": 0.43
   },
   "kind: move | spread": {
-   "W": 161,
-   "L": 122,
+   "W": 167,
+   "L": 124,
    "P": 8,
-   "win": 0.569,
-   "mean_price": null,
-   "clv_n": 200,
-   "clv": -0.32,
-   "clv_pos": 0.28
-  },
-  "kind: move | total": {
-   "W": 156,
-   "L": 125,
-   "P": 8,
-   "win": 0.555,
+   "win": 0.574,
    "mean_price": null,
    "clv_n": 207,
-   "clv": -0.2,
+   "clv": -0.33,
+   "clv_pos": 0.27
+  },
+  "kind: move | total": {
+   "W": 159,
+   "L": 125,
+   "P": 8,
+   "win": 0.56,
+   "mean_price": null,
+   "clv_n": 212,
+   "clv": -0.23,
    "clv_pos": 0.28
   },
   "money_only | ml": {
@@ -313,64 +313,64 @@
    "clv_pos": 0.44
   },
   "money_only | spread": {
-   "W": 91,
+   "W": 94,
    "L": 100,
    "P": 0,
-   "win": 0.476,
+   "win": 0.485,
    "mean_price": null,
    "clv_n": 69,
    "clv": 0.21,
    "clv_pos": 0.33
   },
   "money_only | total": {
-   "W": 70,
+   "W": 71,
    "L": 74,
    "P": 0,
-   "win": 0.486,
+   "win": 0.49,
    "mean_price": null,
-   "clv_n": 49,
+   "clv_n": 50,
    "clv": 0.04,
-   "clv_pos": 0.27
+   "clv_pos": 0.28
   },
   "price_only | ml": {
-   "W": 435,
-   "L": 409,
+   "W": 436,
+   "L": 410,
    "P": 0,
    "win": 0.515,
    "mean_price": 0.549,
-   "clv_n": 463,
+   "clv_n": 471,
    "clv": 0.21,
-   "clv_pos": 0.44
+   "clv_pos": 0.45
   },
   "price_only | spread": {
-   "W": 589,
-   "L": 500,
+   "W": 595,
+   "L": 503,
    "P": 7,
-   "win": 0.541,
+   "win": 0.542,
    "mean_price": null,
-   "clv_n": 296,
-   "clv": -0.04,
+   "clv_n": 307,
+   "clv": -0.03,
    "clv_pos": 0.38
   },
   "price_only | total": {
-   "W": 642,
-   "L": 520,
+   "W": 645,
+   "L": 521,
    "P": 8,
-   "win": 0.552,
+   "win": 0.553,
    "mean_price": null,
-   "clv_n": 260,
-   "clv": -0.06,
-   "clv_pos": 0.33
+   "clv_n": 266,
+   "clv": -0.09,
+   "clv_pos": 0.32
   },
   "price_split: back | ml": {
    "W": 78,
-   "L": 82,
+   "L": 83,
    "P": 0,
-   "win": 0.487,
+   "win": 0.484,
    "mean_price": 0.48,
-   "clv_n": 48,
+   "clv_n": 49,
    "clv": -1.17,
-   "clv_pos": 0.42
+   "clv_pos": 0.41
   },
   "price_split: back | spread": {
    "W": 59,
@@ -384,13 +384,13 @@
   },
   "price_split: back | total": {
    "W": 39,
-   "L": 57,
+   "L": 58,
    "P": 0,
-   "win": 0.406,
+   "win": 0.402,
    "mean_price": null,
-   "clv_n": 12,
-   "clv": -0.89,
-   "clv_pos": 0.17
+   "clv_n": 13,
+   "clv": -0.94,
+   "clv_pos": 0.15
   },
   "price_split: kmove | ml": {
    "W": 84,
@@ -398,9 +398,9 @@
    "P": 0,
    "win": 0.525,
    "mean_price": 0.535,
-   "clv_n": 64,
+   "clv_n": 65,
    "clv": 1.11,
-   "clv_pos": 0.5
+   "clv_pos": 0.51
   },
   "price_split: kmove | spread": {
    "W": 44,
@@ -413,20 +413,20 @@
    "clv_pos": 0.55
   },
   "price_split: kmove | total": {
-   "W": 54,
+   "W": 55,
    "L": 39,
    "P": 0,
-   "win": 0.581,
+   "win": 0.585,
    "mean_price": null,
-   "clv_n": 11,
-   "clv": 0.29,
-   "clv_pos": 0.45
+   "clv_n": 12,
+   "clv": 0.27,
+   "clv_pos": 0.42
   },
   "price_split: move | ml": {
-   "W": 37,
+   "W": 38,
    "L": 40,
    "P": 0,
-   "win": 0.481,
+   "win": 0.487,
    "mean_price": null,
    "clv_n": 76,
    "clv": 0.02,
@@ -443,10 +443,10 @@
    "clv_pos": 0.15
   },
   "price_split: move | total": {
-   "W": 17,
+   "W": 18,
    "L": 13,
    "P": 0,
-   "win": 0.567,
+   "win": 0.581,
    "mean_price": null,
    "clv_n": 22,
    "clv": -0.23,
