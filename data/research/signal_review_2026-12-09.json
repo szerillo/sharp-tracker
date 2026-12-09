@@ -1,0 +1,5649 @@
+{
+ "all_tests": [
+  {
+   "feature": "lane",
+   "level": "paper P",
+   "scope": "system",
+   "test": {
+    "n": 125,
+    "roi": 5.2,
+    "t": 0.55
+   },
+   "train": {
+    "bh_q": 0.607,
+    "n": 283,
+    "roi": -18.2,
+    "t": -3.1
+   }
+  },
+  {
+   "feature": "tag: Kalshi move against",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 60,
+    "roi": -13.1,
+    "t": -1.05
+   },
+   "train": {
+    "bh_q": 0.607,
+    "n": 126,
+    "roi": -23.3,
+    "t": -2.79
+   }
+  },
+  {
+   "feature": "tag: Kalshi move against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 184,
+    "roi": -20.8,
+    "t": -2.57
+   },
+   "train": {
+    "bh_q": 0.607,
+    "n": 239,
+    "roi": -19.8,
+    "t": -2.78
+   }
+  },
+  {
+   "feature": "tag: sharp flag also",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 117,
+    "roi": -7.5,
+    "t": -0.72
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 138,
+    "roi": -26.1,
+    "t": -2.57
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "1",
+   "scope": "paper",
+   "test": {
+    "n": 148,
+    "roi": -0.0,
+    "t": -0.0
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 117,
+    "roi": 25.6,
+    "t": 2.42
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "system",
+   "test": {
+    "n": 165,
+    "roi": 2.4,
+    "t": 0.3
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 374,
+    "roi": -12.0,
+    "t": -2.32
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "system",
+   "test": {
+    "n": 196,
+    "roi": -6.7,
+    "t": -0.92
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 447,
+    "roi": -9.8,
+    "t": -2.29
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sat",
+   "scope": "system",
+   "test": {
+    "n": 80,
+    "roi": -7.8,
+    "t": -0.69
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 263,
+    "roi": -12.9,
+    "t": -2.29
+   }
+  },
+  {
+   "feature": "tag: system against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 76,
+    "roi": -4.7,
+    "t": -0.38
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 117,
+    "roi": -23.6,
+    "t": -2.23
+   }
+  },
+  {
+   "feature": "tag: big money with",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 52,
+    "roi": -17.1,
+    "t": -1.32
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 113,
+    "roi": -22.0,
+    "t": -2.22
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 82,
+    "roi": 2.5,
+    "t": 0.26
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 170,
+    "roi": -17.5,
+    "t": -2.2
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 82,
+    "roi": 2.5,
+    "t": 0.26
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 170,
+    "roi": -17.5,
+    "t": -2.2
+   }
+  },
+  {
+   "feature": "tag: sharp accts with",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 81,
+    "roi": 3.8,
+    "t": 0.38
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 161,
+    "roi": -17.7,
+    "t": -2.16
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "sharp",
+   "test": {
+    "n": 44,
+    "roi": -20.3,
+    "t": -1.35
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 66,
+    "roi": -25.3,
+    "t": -2.16
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "FD",
+   "scope": "all rows",
+   "test": {
+    "n": 62,
+    "roi": -25.2,
+    "t": -1.82
+   },
+   "train": {
+    "bh_q": 0.7595,
+    "n": 121,
+    "roi": -19.3,
+    "t": -2.12
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "2+",
+   "scope": "system",
+   "test": {
+    "n": 66,
+    "roi": -18.0,
+    "t": -1.57
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 166,
+    "roi": -14.7,
+    "t": -2.04
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "5-15k",
+   "scope": "sharp",
+   "test": {
+    "n": 56,
+    "roi": -16.3,
+    "t": -1.06
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 68,
+    "roi": 25.5,
+    "t": 1.97
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "system",
+   "test": {
+    "n": 23,
+    "roi": -12.5,
+    "t": -0.65
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 83,
+    "roi": -20.8,
+    "t": -1.96
+   }
+  },
+  {
+   "feature": "tag: big money with",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 79,
+    "roi": -20.3,
+    "t": -1.31
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 113,
+    "roi": -21.9,
+    "t": -1.93
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "2+",
+   "scope": "all rows",
+   "test": {
+    "n": 263,
+    "roi": -15.1,
+    "t": -2.17
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 358,
+    "roi": -11.7,
+    "t": -1.91
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "paper P",
+   "scope": "all rows",
+   "test": {
+    "n": 686,
+    "roi": 1.3,
+    "t": 0.33
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 912,
+    "roi": -6.1,
+    "t": -1.88
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Kalshi",
+   "scope": "system",
+   "test": {
+    "n": 23,
+    "roi": -12.5,
+    "t": -0.65
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 70,
+    "roi": -21.8,
+    "t": -1.84
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 74,
+    "roi": -22.7,
+    "t": -1.86
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 93,
+    "roi": -19.9,
+    "t": -1.83
+   }
+  },
+  {
+   "feature": "tag: sharp accts with",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 185,
+    "roi": 0.8,
+    "t": 0.1
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 245,
+    "roi": -13.6,
+    "t": -1.82
+   }
+  },
+  {
+   "feature": "tag: sharp flag also",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 48,
+    "roi": -13.4,
+    "t": -0.99
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 96,
+    "roi": -21.7,
+    "t": -1.81
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "24h+",
+   "scope": "system",
+   "test": {
+    "n": 89,
+    "roi": 1.4,
+    "t": 0.14
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 195,
+    "roi": -12.5,
+    "t": -1.77
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sun",
+   "scope": "watch",
+   "test": {
+    "n": 293,
+    "roi": 15.3,
+    "t": 2.34
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 493,
+    "roi": -7.8,
+    "t": -1.77
+   }
+  },
+  {
+   "feature": "tag: big money with",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 191,
+    "roi": -15.9,
+    "t": -1.69
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 269,
+    "roi": -13.4,
+    "t": -1.77
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "15k+",
+   "scope": "watch",
+   "test": {
+    "n": 76,
+    "roi": -1.2,
+    "t": -0.1
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 95,
+    "roi": -18.6,
+    "t": -1.75
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "system",
+   "test": {
+    "n": 14,
+    "roi": -42.2,
+    "t": -1.66
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 54,
+    "roi": 22.5,
+    "t": 1.71
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "under 1k",
+   "scope": "watch",
+   "test": {
+    "n": 143,
+    "roi": 6.3,
+    "t": 0.72
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 236,
+    "roi": 11.9,
+    "t": 1.69
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nfl",
+   "scope": "all rows",
+   "test": {
+    "n": 197,
+    "roi": 5.6,
+    "t": 0.53
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 310,
+    "roi": -11.7,
+    "t": -1.67
+   }
+  },
+  {
+   "feature": "price",
+   "level": "under 35c",
+   "scope": "all rows",
+   "test": {
+    "n": 226,
+    "roi": -7.4,
+    "t": -0.58
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 314,
+    "roi": -17.9,
+    "t": -1.66
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Mon",
+   "scope": "system",
+   "test": {
+    "n": 39,
+    "roi": -0.8,
+    "t": -0.05
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 52,
+    "roi": 23.8,
+    "t": 1.63
+   }
+  },
+  {
+   "feature": "price",
+   "level": "under 35c",
+   "scope": "watch",
+   "test": {
+    "n": 137,
+    "roi": -10.0,
+    "t": -0.64
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 205,
+    "roi": -20.1,
+    "t": -1.6
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "under 1h",
+   "scope": "all rows",
+   "test": {
+    "n": 442,
+    "roi": -0.1,
+    "t": -0.01
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 710,
+    "roi": -6.1,
+    "t": -1.58
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nhl",
+   "scope": "watch",
+   "test": {
+    "n": 137,
+    "roi": -13.3,
+    "t": -1.48
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 207,
+    "roi": 12.0,
+    "t": 1.57
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "under 1h",
+   "scope": "watch",
+   "test": {
+    "n": 241,
+    "roi": -5.1,
+    "t": -0.73
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 381,
+    "roi": -8.2,
+    "t": -1.57
+   }
+  },
+  {
+   "feature": "tag: sharp flag against",
+   "level": "yes",
+   "scope": "paper",
+   "test": {
+    "n": 105,
+    "roi": -2.2,
+    "t": -0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 60,
+    "roi": 23.5,
+    "t": 1.57
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nfl",
+   "scope": "watch",
+   "test": {
+    "n": 117,
+    "roi": 10.6,
+    "t": 0.89
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 174,
+    "roi": -12.7,
+    "t": -1.56
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "soccer",
+   "scope": "sharp",
+   "test": {
+    "n": 67,
+    "roi": -1.6,
+    "t": -0.1
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 55,
+    "roi": 24.6,
+    "t": 1.56
+   }
+  },
+  {
+   "feature": "market",
+   "level": "spread",
+   "scope": "system",
+   "test": {
+    "n": 69,
+    "roi": -6.5,
+    "t": -0.59
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 161,
+    "roi": -11.6,
+    "t": -1.53
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "tennis",
+   "test": {
+    "n": 72,
+    "roi": -18.1,
+    "t": -1.82
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 204,
+    "roi": -9.2,
+    "t": -1.51
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "all rows",
+   "test": {
+    "n": 1265,
+    "roi": -2.0,
+    "t": -0.67
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 2028,
+    "roi": -3.4,
+    "t": -1.5
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "5-15k",
+   "scope": "paper",
+   "test": {
+    "n": 201,
+    "roi": -5.1,
+    "t": -0.71
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 202,
+    "roi": 11.5,
+    "t": 1.49
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small against",
+   "scope": "all rows",
+   "test": {
+    "n": 337,
+    "roi": -7.4,
+    "t": -1.22
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 443,
+    "roi": -7.1,
+    "t": -1.48
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "all rows",
+   "test": {
+    "n": 1776,
+    "roi": 0.6,
+    "t": 0.25
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 2662,
+    "roi": -2.9,
+    "t": -1.45
+   }
+  },
+  {
+   "feature": "tag: big money against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 169,
+    "roi": -10.0,
+    "t": -1.1
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 269,
+    "roi": 11.8,
+    "t": 1.45
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "under 100",
+   "scope": "watch",
+   "test": {
+    "n": 320,
+    "roi": 5.0,
+    "t": 0.85
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 399,
+    "roi": -7.6,
+    "t": -1.44
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "system",
+   "test": {
+    "n": 195,
+    "roi": -8.7,
+    "t": -1.24
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 508,
+    "roi": -6.2,
+    "t": -1.43
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "1-3h",
+   "scope": "system",
+   "test": {
+    "n": 125,
+    "roi": -9.2,
+    "t": -1.07
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 254,
+    "roi": -8.3,
+    "t": -1.42
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "system",
+   "test": {
+    "n": 125,
+    "roi": -6.3,
+    "t": -0.68
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 239,
+    "roi": -8.6,
+    "t": -1.42
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sun",
+   "scope": "all rows",
+   "test": {
+    "n": 451,
+    "roi": 10.9,
+    "t": 1.83
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 810,
+    "roi": -5.4,
+    "t": -1.42
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: big money",
+   "scope": "all rows",
+   "test": {
+    "n": 367,
+    "roi": -7.5,
+    "t": -1.45
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 644,
+    "roi": -6.0,
+    "t": -1.42
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: big money",
+   "scope": "watch",
+   "test": {
+    "n": 367,
+    "roi": -7.5,
+    "t": -1.45
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 644,
+    "roi": -6.0,
+    "t": -1.42
+   }
+  },
+  {
+   "feature": "tag: big money against",
+   "level": "yes",
+   "scope": "paper",
+   "test": {
+    "n": 71,
+    "roi": -7.1,
+    "t": -0.56
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 61,
+    "roi": 24.8,
+    "t": 1.4
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small against",
+   "scope": "watch",
+   "test": {
+    "n": 187,
+    "roi": -3.3,
+    "t": -0.41
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 251,
+    "roi": -8.6,
+    "t": -1.38
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nhl",
+   "scope": "paper",
+   "test": {
+    "n": 280,
+    "roi": -1.8,
+    "t": -0.3
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 334,
+    "roi": 7.9,
+    "t": 1.38
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "1-3h",
+   "scope": "watch",
+   "test": {
+    "n": 446,
+    "roi": 0.7,
+    "t": 0.15
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 526,
+    "roi": -6.1,
+    "t": -1.36
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "paper",
+   "test": {
+    "n": 295,
+    "roi": 10.1,
+    "t": 1.7
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 297,
+    "roi": 8.6,
+    "t": 1.35
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "FD",
+   "scope": "system",
+   "test": {
+    "n": 33,
+    "roi": -22.7,
+    "t": -1.33
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 86,
+    "roi": -14.5,
+    "t": -1.34
+   }
+  },
+  {
+   "feature": "tag: Kalshi move with",
+   "level": "yes",
+   "scope": "paper",
+   "test": {
+    "n": 96,
+    "roi": -2.4,
+    "t": -0.2
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 76,
+    "roi": 16.0,
+    "t": 1.34
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "15k+",
+   "scope": "all rows",
+   "test": {
+    "n": 112,
+    "roi": -5.9,
+    "t": -0.54
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 165,
+    "roi": -10.7,
+    "t": -1.33
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "system B",
+   "scope": "all rows",
+   "test": {
+    "n": 31,
+    "roi": -13.0,
+    "t": -0.75
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 53,
+    "roi": -16.5,
+    "t": -1.33
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 259,
+    "roi": -5.4,
+    "t": -0.64
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 360,
+    "roi": -8.8,
+    "t": -1.33
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "watch",
+   "test": {
+    "n": 1462,
+    "roi": 4.2,
+    "t": 1.44
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 2082,
+    "roi": -3.2,
+    "t": -1.33
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Kalshi",
+   "scope": "paper",
+   "test": {
+    "n": 263,
+    "roi": -0.9,
+    "t": -0.13
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 333,
+    "roi": 7.7,
+    "t": 1.33
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "system",
+   "test": {
+    "n": 101,
+    "roi": -11.2,
+    "t": -1.15
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 225,
+    "roi": -8.8,
+    "t": -1.31
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "5-15k",
+   "scope": "all rows",
+   "test": {
+    "n": 578,
+    "roi": -7.8,
+    "t": -1.72
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 831,
+    "roi": 4.8,
+    "t": 1.31
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "paper",
+   "test": {
+    "n": 263,
+    "roi": -0.9,
+    "t": -0.13
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 327,
+    "roi": 7.6,
+    "t": 1.3
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "all rows",
+   "test": {
+    "n": 2802,
+    "roi": 0.8,
+    "t": 0.4
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 4406,
+    "roi": -1.9,
+    "t": -1.29
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "1",
+   "scope": "system",
+   "test": {
+    "n": 78,
+    "roi": 18.5,
+    "t": 1.71
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 148,
+    "roi": -9.7,
+    "t": -1.29
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "sharp B",
+   "scope": "all rows",
+   "test": {
+    "n": 51,
+    "roi": 29.4,
+    "t": 1.85
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 88,
+    "roi": 17.4,
+    "t": 1.28
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "sharp B",
+   "scope": "sharp",
+   "test": {
+    "n": 51,
+    "roi": 29.4,
+    "t": 1.85
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 88,
+    "roi": 17.4,
+    "t": 1.28
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Tue",
+   "scope": "all rows",
+   "test": {
+    "n": 538,
+    "roi": 6.0,
+    "t": 1.23
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 513,
+    "roi": -6.0,
+    "t": -1.28
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big with",
+   "scope": "paper",
+   "test": {
+    "n": 114,
+    "roi": 5.3,
+    "t": 0.5
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 75,
+    "roi": 18.2,
+    "t": 1.28
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "2+",
+   "scope": "all rows",
+   "test": {
+    "n": 321,
+    "roi": -4.9,
+    "t": -0.71
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 382,
+    "roi": -7.6,
+    "t": -1.24
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "paper",
+   "test": {
+    "n": 120,
+    "roi": -15.6,
+    "t": -1.6
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 61,
+    "roi": -15.2,
+    "t": -1.24
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cfb",
+   "scope": "system",
+   "test": {
+    "n": 67,
+    "roi": -28.2,
+    "t": -2.46
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 211,
+    "roi": -7.6,
+    "t": -1.22
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nhl",
+   "scope": "system",
+   "test": {
+    "n": 86,
+    "roi": -6.4,
+    "t": -0.66
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 144,
+    "roi": -9.1,
+    "t": -1.22
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "2+",
+   "scope": "system",
+   "test": {
+    "n": 92,
+    "roi": -2.9,
+    "t": -0.26
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 183,
+    "roi": -9.1,
+    "t": -1.21
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "24h+",
+   "scope": "sharp",
+   "test": {
+    "n": 93,
+    "roi": 10.2,
+    "t": 0.68
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 65,
+    "roi": -16.2,
+    "t": -1.21
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "paper",
+   "test": {
+    "n": 359,
+    "roi": -1.6,
+    "t": -0.29
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 298,
+    "roi": 7.0,
+    "t": 1.2
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sat",
+   "scope": "all rows",
+   "test": {
+    "n": 850,
+    "roi": -6.2,
+    "t": -1.58
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1422,
+    "roi": -3.3,
+    "t": -1.19
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "under 100",
+   "scope": "all rows",
+   "test": {
+    "n": 457,
+    "roi": 5.8,
+    "t": 1.12
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 520,
+    "roi": -5.5,
+    "t": -1.18
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "paper P",
+   "scope": "tennis",
+   "test": {
+    "n": 99,
+    "roi": 12.1,
+    "t": 1.27
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 216,
+    "roi": -7.3,
+    "t": -1.16
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "all rows",
+   "test": {
+    "n": 2847,
+    "roi": 1.6,
+    "t": 0.7
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 4398,
+    "roi": -1.9,
+    "t": -1.15
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Fri",
+   "scope": "system",
+   "test": {
+    "n": 44,
+    "roi": -15.8,
+    "t": -1.2
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 57,
+    "roi": -14.0,
+    "t": -1.15
+   }
+  },
+  {
+   "feature": "market",
+   "level": "spread",
+   "scope": "all rows",
+   "test": {
+    "n": 978,
+    "roi": 4.1,
+    "t": 1.27
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1567,
+    "roi": -3.0,
+    "t": -1.15
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "watch",
+   "test": {
+    "n": 269,
+    "roi": -9.1,
+    "t": -1.35
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 392,
+    "roi": -6.7,
+    "t": -1.15
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "watch",
+   "test": {
+    "n": 1307,
+    "roi": -0.3,
+    "t": -0.1
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1845,
+    "roi": -2.8,
+    "t": -1.15
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "system",
+   "test": {
+    "n": 100,
+    "roi": -19.3,
+    "t": -1.99
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 261,
+    "roi": -6.8,
+    "t": -1.14
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "watch",
+   "test": {
+    "n": 366,
+    "roi": 0.1,
+    "t": 0.02
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 536,
+    "roi": 4.8,
+    "t": 1.14
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "lean C",
+   "scope": "all rows",
+   "test": {
+    "n": 124,
+    "roi": -3.5,
+    "t": -0.42
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 228,
+    "roi": 6.7,
+    "t": 1.13
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "paper",
+   "test": {
+    "n": 57,
+    "roi": -1.5,
+    "t": -0.13
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 65,
+    "roi": 14.1,
+    "t": 1.12
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "paper",
+   "test": {
+    "n": 81,
+    "roi": -1.8,
+    "t": -0.15
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 63,
+    "roi": 15.9,
+    "t": 1.12
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "1",
+   "scope": "paper",
+   "test": {
+    "n": 123,
+    "roi": -8.2,
+    "t": -0.88
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 113,
+    "roi": 12.5,
+    "t": 1.11
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "tennis",
+   "test": {
+    "n": 80,
+    "roi": 6.5,
+    "t": 0.58
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 140,
+    "roi": -8.7,
+    "t": -1.1
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "all rows",
+   "test": {
+    "n": 3210,
+    "roi": 0.9,
+    "t": 0.43
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 4842,
+    "roi": -1.6,
+    "t": -1.09
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "no",
+   "scope": "all rows",
+   "test": {
+    "n": 371,
+    "roi": 0.9,
+    "t": 0.16
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 793,
+    "roi": -3.7,
+    "t": -1.09
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "tennis",
+   "test": {
+    "n": 6,
+    "roi": -9.5,
+    "t": -0.33
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 56,
+    "roi": -13.5,
+    "t": -1.09
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "watch",
+   "test": {
+    "n": 1183,
+    "roi": 3.3,
+    "t": 1.09
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1822,
+    "roi": -2.5,
+    "t": -1.09
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "fair price / other",
+   "scope": "system",
+   "test": {
+    "n": 30,
+    "roi": -13.8,
+    "t": -0.78
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 54,
+    "roi": -14.5,
+    "t": -1.08
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Fri",
+   "scope": "watch",
+   "test": {
+    "n": 287,
+    "roi": 0.8,
+    "t": 0.13
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 452,
+    "roi": 5.1,
+    "t": 1.08
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "wncaab",
+   "scope": "all rows",
+   "test": {
+    "n": 0
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 51,
+    "roi": -14.2,
+    "t": -1.08
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "wncaab",
+   "scope": "paper",
+   "test": {
+    "n": 0
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 51,
+    "roi": -14.2,
+    "t": -1.08
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "sharp A",
+   "scope": "all rows",
+   "test": {
+    "n": 199,
+    "roi": -8.2,
+    "t": -0.98
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 262,
+    "roi": -7.6,
+    "t": -1.05
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "sharp A",
+   "scope": "sharp",
+   "test": {
+    "n": 199,
+    "roi": -8.2,
+    "t": -0.98
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 262,
+    "roi": -7.6,
+    "t": -1.05
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "3-12h",
+   "scope": "sharp",
+   "test": {
+    "n": 130,
+    "roi": 5.8,
+    "t": 0.67
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 158,
+    "roi": 8.9,
+    "t": 1.04
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nfl",
+   "scope": "system",
+   "test": {
+    "n": 32,
+    "roi": 24.1,
+    "t": 1.48
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 63,
+    "roi": -13.6,
+    "t": -1.03
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "paper",
+   "test": {
+    "n": 248,
+    "roi": -0.2,
+    "t": -0.03
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 234,
+    "roi": 7.1,
+    "t": 1.03
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "system",
+   "test": {
+    "n": 41,
+    "roi": 1.0,
+    "t": 0.07
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 120,
+    "roi": -7.1,
+    "t": -1.02
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "1-3h",
+   "scope": "all rows",
+   "test": {
+    "n": 862,
+    "roi": -3.7,
+    "t": -0.99
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1115,
+    "roi": -3.2,
+    "t": -1.02
+   }
+  },
+  {
+   "feature": "price",
+   "level": "55-65c",
+   "scope": "watch",
+   "test": {
+    "n": 493,
+    "roi": 4.0,
+    "t": 0.92
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 781,
+    "roi": 3.3,
+    "t": 1.02
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Tue",
+   "scope": "watch",
+   "test": {
+    "n": 362,
+    "roi": 6.0,
+    "t": 1.09
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 346,
+    "roi": -6.1,
+    "t": -1.02
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "all rows",
+   "test": {
+    "n": 1316,
+    "roi": -3.4,
+    "t": -1.0
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1834,
+    "roi": -2.5,
+    "t": -1.01
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "all rows",
+   "test": {
+    "n": 642,
+    "roi": 0.4,
+    "t": 0.11
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 946,
+    "roi": 3.3,
+    "t": 1.01
+   }
+  },
+  {
+   "feature": "market",
+   "level": "total",
+   "scope": "system",
+   "test": {
+    "n": 97,
+    "roi": 8.4,
+    "t": 0.85
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 182,
+    "roi": -7.2,
+    "t": -1.01
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "1-5k",
+   "scope": "system",
+   "test": {
+    "n": 41,
+    "roi": -5.1,
+    "t": -0.36
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 129,
+    "roi": -8.7,
+    "t": -1.0
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "under 1k",
+   "scope": "tennis",
+   "test": {
+    "n": 119,
+    "roi": 3.0,
+    "t": 0.33
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 178,
+    "roi": -7.1,
+    "t": -1.0
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Kalshi",
+   "scope": "tennis",
+   "test": {
+    "n": 6,
+    "roi": -9.5,
+    "t": -0.33
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 59,
+    "roi": -11.8,
+    "t": -1.0
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: bet back",
+   "scope": "all rows",
+   "test": {
+    "n": 519,
+    "roi": -1.5,
+    "t": -0.32
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 804,
+    "roi": -3.6,
+    "t": -1.0
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: bet back",
+   "scope": "watch",
+   "test": {
+    "n": 519,
+    "roi": -1.5,
+    "t": -0.32
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 804,
+    "roi": -3.6,
+    "t": -1.0
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "all rows",
+   "test": {
+    "n": 343,
+    "roi": 4.0,
+    "t": 0.71
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 571,
+    "roi": -4.4,
+    "t": -0.99
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "paper",
+   "test": {
+    "n": 214,
+    "roi": -6.0,
+    "t": -0.87
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 128,
+    "roi": 7.9,
+    "t": 0.99
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "no",
+   "scope": "system",
+   "test": {
+    "n": 188,
+    "roi": -5.1,
+    "t": -0.67
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 422,
+    "roi": -4.5,
+    "t": -0.98
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "24h+",
+   "scope": "all rows",
+   "test": {
+    "n": 557,
+    "roi": 0.2,
+    "t": 0.04
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 873,
+    "roi": -3.3,
+    "t": -0.98
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "watch",
+   "test": {
+    "n": 2201,
+    "roi": 1.2,
+    "t": 0.5
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 3425,
+    "roi": -1.7,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "watch",
+   "test": {
+    "n": 2201,
+    "roi": 1.2,
+    "t": 0.5
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 3425,
+    "roi": -1.7,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "watch",
+   "test": {
+    "n": 2201,
+    "roi": 1.2,
+    "t": 0.5
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 3425,
+    "roi": -1.7,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Mon",
+   "scope": "tennis",
+   "test": {
+    "n": 26,
+    "roi": 24.3,
+    "t": 1.06
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 65,
+    "roi": -11.4,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cbb",
+   "scope": "all rows",
+   "test": {
+    "n": 1428,
+    "roi": 3.1,
+    "t": 1.0
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1723,
+    "roi": -2.4,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cbb",
+   "scope": "watch",
+   "test": {
+    "n": 1211,
+    "roi": 2.6,
+    "t": 0.85
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1675,
+    "roi": -2.4,
+    "t": -0.97
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "sharp",
+   "test": {
+    "n": 135,
+    "roi": -7.4,
+    "t": -0.86
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 143,
+    "roi": 8.5,
+    "t": 0.97
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "all rows",
+   "test": {
+    "n": 1952,
+    "roi": 1.9,
+    "t": 0.77
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 3039,
+    "roi": -1.7,
+    "t": -0.94
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cfb",
+   "scope": "all rows",
+   "test": {
+    "n": 353,
+    "roi": -12.2,
+    "t": -2.34
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 852,
+    "roi": -3.1,
+    "t": -0.93
+   }
+  },
+  {
+   "feature": "price",
+   "level": "65c+",
+   "scope": "system",
+   "test": {
+    "n": 59,
+    "roi": -11.5,
+    "t": -1.26
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 128,
+    "roi": 5.2,
+    "t": 0.93
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "fair price / other",
+   "scope": "watch",
+   "test": {
+    "n": 767,
+    "roi": 0.9,
+    "t": 0.24
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1121,
+    "roi": -3.0,
+    "t": -0.93
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "watch",
+   "test": {
+    "n": 767,
+    "roi": 0.9,
+    "t": 0.24
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1121,
+    "roi": -3.0,
+    "t": -0.93
+   }
+  },
+  {
+   "feature": "market",
+   "level": "spread",
+   "scope": "watch",
+   "test": {
+    "n": 717,
+    "roi": 6.1,
+    "t": 1.71
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1147,
+    "roi": -2.7,
+    "t": -0.93
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "tennis",
+   "scope": "all rows",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "tennis",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "no",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "100-500",
+   "scope": "paper",
+   "test": {
+    "n": 113,
+    "roi": 7.7,
+    "t": 0.75
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 75,
+    "roi": 10.6,
+    "t": 0.92
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "sharp",
+   "test": {
+    "n": 279,
+    "roi": -0.2,
+    "t": -0.02
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 382,
+    "roi": -5.2,
+    "t": -0.91
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "lean C",
+   "scope": "props",
+   "test": {
+    "n": 37,
+    "roi": 32.7,
+    "t": 2.04
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 53,
+    "roi": 12.5,
+    "t": 0.91
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Fri",
+   "scope": "all rows",
+   "test": {
+    "n": 490,
+    "roi": -1.7,
+    "t": -0.31
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 623,
+    "roi": 3.5,
+    "t": 0.9
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "watch",
+   "test": {
+    "n": 769,
+    "roi": -4.4,
+    "t": -1.08
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 1110,
+    "roi": -3.0,
+    "t": -0.9
+   }
+  },
+  {
+   "feature": "tag: bet back against",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 42,
+    "roi": 18.7,
+    "t": 0.96
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 83,
+    "roi": -9.5,
+    "t": -0.9
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big against",
+   "scope": "sharp",
+   "test": {
+    "n": 41,
+    "roi": 0.5,
+    "t": 0.03
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 54,
+    "roi": 12.9,
+    "t": 0.89
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "all rows",
+   "test": {
+    "n": 2239,
+    "roi": 5.2,
+    "t": 2.04
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 3129,
+    "roi": -1.8,
+    "t": -0.87
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "500-2000",
+   "scope": "watch",
+   "test": {
+    "n": 571,
+    "roi": 3.5,
+    "t": 0.86
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 765,
+    "roi": -3.5,
+    "t": -0.87
+   }
+  },
+  {
+   "feature": "tag: big money against",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 51,
+    "roi": -15.0,
+    "t": -1.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 135,
+    "roi": 7.4,
+    "t": 0.87
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sat",
+   "scope": "watch",
+   "test": {
+    "n": 560,
+    "roi": -6.1,
+    "t": -1.32
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 894,
+    "roi": -3.0,
+    "t": -0.87
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nba",
+   "scope": "system",
+   "test": {
+    "n": 69,
+    "roi": 5.6,
+    "t": 0.42
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 159,
+    "roi": -7.1,
+    "t": -0.86
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "3-12h",
+   "scope": "tennis",
+   "test": {
+    "n": 75,
+    "roi": 5.9,
+    "t": 0.52
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 135,
+    "roi": -7.1,
+    "t": -0.86
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "tennis",
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 293,
+    "roi": -4.6,
+    "t": -0.86
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "sharp",
+   "test": {
+    "n": 54,
+    "roi": 15.1,
+    "t": 1.19
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 74,
+    "roi": 13.8,
+    "t": 0.86
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 63,
+    "roi": -7.4,
+    "t": -0.59
+   },
+   "train": {
+    "bh_q": 0.8125,
+    "n": 166,
+    "roi": -6.5,
+    "t": -0.85
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "DK",
+   "scope": "system",
+   "test": {
+    "n": 38,
+    "roi": -22.1,
+    "t": -1.47
+   },
+   "train": {
+    "bh_q": 0.8125,
+    "n": 59,
+    "roi": -10.9,
+    "t": -0.85
+   }
+  },
+  {
+   "feature": "price",
+   "level": "55-65c",
+   "scope": "all rows",
+   "test": {
+    "n": 716,
+    "roi": 3.1,
+    "t": 0.82
+   },
+   "train": {
+    "bh_q": 0.8304,
+    "n": 1103,
+    "roi": 2.4,
+    "t": 0.83
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "fair price / other",
+   "scope": "all rows",
+   "test": {
+    "n": 876,
+    "roi": -0.2,
+    "t": -0.06
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 1211,
+    "roi": -2.5,
+    "t": -0.81
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "1",
+   "scope": "sharp",
+   "test": {
+    "n": 107,
+    "roi": -8.3,
+    "t": -0.88
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 126,
+    "roi": -7.6,
+    "t": -0.8
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big against",
+   "scope": "all rows",
+   "test": {
+    "n": 426,
+    "roi": -4.6,
+    "t": -0.86
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 565,
+    "roi": 3.8,
+    "t": 0.79
+   }
+  },
+  {
+   "feature": "tag: Kalshi move against",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 56,
+    "roi": -39.6,
+    "t": -2.77
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 87,
+    "roi": -9.7,
+    "t": -0.79
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "paper P",
+   "scope": "paper",
+   "test": {
+    "n": 451,
+    "roi": -1.8,
+    "t": -0.36
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 394,
+    "roi": 4.1,
+    "t": 0.79
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "2000+",
+   "scope": "paper",
+   "test": {
+    "n": 150,
+    "roi": -10.4,
+    "t": -1.4
+   },
+   "train": {
+    "bh_q": 0.8464,
+    "n": 103,
+    "roi": 7.4,
+    "t": 0.79
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big against",
+   "scope": "system",
+   "test": {
+    "n": 23,
+    "roi": 12.1,
+    "t": 0.68
+   },
+   "train": {
+    "bh_q": 0.848,
+    "n": 54,
+    "roi": 9.6,
+    "t": 0.78
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "3+",
+   "scope": "watch",
+   "test": {
+    "n": 46,
+    "roi": -8.7,
+    "t": -0.56
+   },
+   "train": {
+    "bh_q": 0.848,
+    "n": 78,
+    "roi": 8.3,
+    "t": 0.78
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "under 1c",
+   "scope": "all rows",
+   "test": {
+    "n": 252,
+    "roi": 1.1,
+    "t": 0.19
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 135,
+    "roi": 8.9,
+    "t": 0.77
+   }
+  },
+  {
+   "feature": "tag: sharp flag against",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 85,
+    "roi": -1.8,
+    "t": -0.2
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 187,
+    "roi": -5.0,
+    "t": -0.76
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "1 to 3",
+   "scope": "watch",
+   "test": {
+    "n": 96,
+    "roi": 12.2,
+    "t": 0.98
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 137,
+    "roi": -7.0,
+    "t": -0.75
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Polymarket",
+   "scope": "all rows",
+   "test": {
+    "n": 286,
+    "roi": -1.4,
+    "t": -0.2
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 408,
+    "roi": -4.4,
+    "t": -0.75
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "1c+",
+   "scope": "watch",
+   "test": {
+    "n": 1381,
+    "roi": 3.1,
+    "t": 1.13
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 2191,
+    "roi": -1.5,
+    "t": -0.74
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "watch",
+   "test": {
+    "n": 213,
+    "roi": 15.3,
+    "t": 2.23
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 341,
+    "roi": -4.4,
+    "t": -0.74
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "DK",
+   "scope": "all rows",
+   "test": {
+    "n": 84,
+    "roi": 8.7,
+    "t": 0.72
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 152,
+    "roi": -6.0,
+    "t": -0.73
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "under 1k",
+   "scope": "all rows",
+   "test": {
+    "n": 308,
+    "roi": 6.0,
+    "t": 1.0
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 442,
+    "roi": 3.6,
+    "t": 0.73
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "100-500",
+   "scope": "sharp",
+   "test": {
+    "n": 103,
+    "roi": -16.3,
+    "t": -1.7
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 85,
+    "roi": -8.8,
+    "t": -0.73
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "1-3h",
+   "scope": "paper",
+   "test": {
+    "n": 227,
+    "roi": -3.5,
+    "t": -0.49
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 234,
+    "roi": 4.9,
+    "t": 0.73
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "paper",
+   "test": {
+    "n": 105,
+    "roi": -9.0,
+    "t": -0.93
+   },
+   "train": {
+    "bh_q": 0.8519,
+    "n": 103,
+    "roi": 6.7,
+    "t": 0.73
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nhl",
+   "scope": "all rows",
+   "test": {
+    "n": 572,
+    "roi": -3.9,
+    "t": -0.82
+   },
+   "train": {
+    "bh_q": 0.8538,
+    "n": 758,
+    "roi": 2.8,
+    "t": 0.72
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "paper",
+   "test": {
+    "n": 192,
+    "roi": -3.4,
+    "t": -0.48
+   },
+   "train": {
+    "bh_q": 0.8538,
+    "n": 162,
+    "roi": 5.5,
+    "t": 0.72
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "5-15k",
+   "scope": "system",
+   "test": {
+    "n": 61,
+    "roi": -12.0,
+    "t": -1.06
+   },
+   "train": {
+    "bh_q": 0.8604,
+    "n": 123,
+    "roi": -4.9,
+    "t": -0.71
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big with",
+   "scope": "watch",
+   "test": {
+    "n": 827,
+    "roi": 8.5,
+    "t": 2.08
+   },
+   "train": {
+    "bh_q": 0.8669,
+    "n": 1163,
+    "roi": -2.5,
+    "t": -0.7
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "all rows",
+   "test": {
+    "n": 1869,
+    "roi": 1.0,
+    "t": 0.38
+   },
+   "train": {
+    "bh_q": 0.8689,
+    "n": 2575,
+    "roi": -1.5,
+    "t": -0.69
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "soccer",
+   "scope": "all rows",
+   "test": {
+    "n": 169,
+    "roi": -1.0,
+    "t": -0.1
+   },
+   "train": {
+    "bh_q": 0.8689,
+    "n": 146,
+    "roi": 6.8,
+    "t": 0.69
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Novig",
+   "scope": "tennis",
+   "test": {
+    "n": 127,
+    "roi": 2.2,
+    "t": 0.25
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 219,
+    "roi": -4.3,
+    "t": -0.68
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Polymarket",
+   "scope": "sharp",
+   "test": {
+    "n": 286,
+    "roi": -1.4,
+    "t": -0.2
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 394,
+    "roi": -4.1,
+    "t": -0.68
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "sharp",
+   "test": {
+    "n": 168,
+    "roi": -10.3,
+    "t": -1.36
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 177,
+    "roi": -4.9,
+    "t": -0.67
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "1",
+   "scope": "all rows",
+   "test": {
+    "n": 359,
+    "roi": 2.1,
+    "t": 0.36
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 446,
+    "roi": 3.5,
+    "t": 0.66
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "yes",
+   "scope": "tennis",
+   "test": {
+    "n": 38,
+    "roi": -20.9,
+    "t": -1.28
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 85,
+    "roi": -7.2,
+    "t": -0.66
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "2+",
+   "scope": "sharp",
+   "test": {
+    "n": 110,
+    "roi": -13.7,
+    "t": -1.18
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 134,
+    "roi": -6.6,
+    "t": -0.66
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Caesars",
+   "scope": "system",
+   "test": {
+    "n": 16,
+    "roi": 8.0,
+    "t": 0.33
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 50,
+    "roi": -8.5,
+    "t": -0.65
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big with",
+   "scope": "sharp",
+   "test": {
+    "n": 101,
+    "roi": 2.4,
+    "t": 0.22
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 88,
+    "roi": -7.2,
+    "t": -0.65
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "system",
+   "test": {
+    "n": 27,
+    "roi": -15.2,
+    "t": -1.0
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 65,
+    "roi": -7.0,
+    "t": -0.64
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "tennis",
+   "test": {
+    "n": 16,
+    "roi": 8.9,
+    "t": 0.36
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 51,
+    "roi": 7.7,
+    "t": 0.64
+   }
+  },
+  {
+   "feature": "tag: sharp move against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 104,
+    "roi": -14.5,
+    "t": -1.2
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 96,
+    "roi": -6.9,
+    "t": -0.64
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sat",
+   "scope": "paper",
+   "test": {
+    "n": 108,
+    "roi": -10.9,
+    "t": -1.14
+   },
+   "train": {
+    "bh_q": 0.8703,
+    "n": 99,
+    "roi": 6.4,
+    "t": 0.64
+   }
+  },
+  {
+   "feature": "price",
+   "level": "65c+",
+   "scope": "tennis",
+   "test": {
+    "n": 48,
+    "roi": 8.2,
+    "t": 0.99
+   },
+   "train": {
+    "bh_q": 0.8768,
+    "n": 110,
+    "roi": -3.8,
+    "t": -0.63
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "tennis",
+   "test": {
+    "n": 44,
+    "roi": -6.3,
+    "t": -0.4
+   },
+   "train": {
+    "bh_q": 0.879,
+    "n": 110,
+    "roi": -5.3,
+    "t": -0.62
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cfb",
+   "scope": "watch",
+   "test": {
+    "n": 235,
+    "roi": -7.0,
+    "t": -1.01
+   },
+   "train": {
+    "bh_q": 0.879,
+    "n": 554,
+    "roi": -2.9,
+    "t": -0.62
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "1 to 3",
+   "scope": "all rows",
+   "test": {
+    "n": 256,
+    "roi": 5.6,
+    "t": 0.8
+   },
+   "train": {
+    "bh_q": 0.8855,
+    "n": 189,
+    "roi": -4.7,
+    "t": -0.61
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 80,
+    "roi": -12.0,
+    "t": -0.94
+   },
+   "train": {
+    "bh_q": 0.9029,
+    "n": 89,
+    "roi": 7.1,
+    "t": 0.59
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "tennis",
+   "test": {
+    "n": 91,
+    "roi": 9.1,
+    "t": 0.84
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 200,
+    "roi": -3.6,
+    "t": -0.58
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nba",
+   "scope": "all rows",
+   "test": {
+    "n": 602,
+    "roi": 5.1,
+    "t": 1.02
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 1032,
+    "roi": -2.2,
+    "t": -0.57
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "tennis",
+   "scope": "all rows",
+   "test": {
+    "n": 34,
+    "roi": -28.4,
+    "t": -1.57
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 72,
+    "roi": 5.8,
+    "t": 0.56
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "tennis",
+   "scope": "tennis",
+   "test": {
+    "n": 34,
+    "roi": -28.4,
+    "t": -1.57
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 72,
+    "roi": 5.8,
+    "t": 0.56
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sun",
+   "scope": "system",
+   "test": {
+    "n": 40,
+    "roi": 21.9,
+    "t": 1.22
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 104,
+    "roi": -5.7,
+    "t": -0.56
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Kalshi",
+   "scope": "watch",
+   "test": {
+    "n": 1434,
+    "roi": 1.3,
+    "t": 0.49
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 2304,
+    "roi": -1.1,
+    "t": -0.56
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Thu",
+   "scope": "watch",
+   "test": {
+    "n": 167,
+    "roi": -5.5,
+    "t": -0.71
+   },
+   "train": {
+    "bh_q": 0.9051,
+    "n": 297,
+    "roi": 3.4,
+    "t": 0.56
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "sharp",
+   "test": {
+    "n": 64,
+    "roi": -20.6,
+    "t": -1.44
+   },
+   "train": {
+    "bh_q": 0.9073,
+    "n": 65,
+    "roi": 8.4,
+    "t": 0.55
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "500-2000",
+   "scope": "sharp",
+   "test": {
+    "n": 81,
+    "roi": 16.1,
+    "t": 1.32
+   },
+   "train": {
+    "bh_q": 0.9073,
+    "n": 95,
+    "roi": 5.9,
+    "t": 0.55
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "under 100",
+   "scope": "system",
+   "test": {
+    "n": 35,
+    "roi": -4.4,
+    "t": -0.26
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 52,
+    "roi": -6.6,
+    "t": -0.54
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "sharp",
+   "test": {
+    "n": 161,
+    "roi": 9.4,
+    "t": 0.97
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 151,
+    "roi": 4.6,
+    "t": 0.54
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "tennis",
+   "test": {
+    "n": 56,
+    "roi": -5.9,
+    "t": -0.42
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 235,
+    "roi": -3.2,
+    "t": -0.53
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "sharp",
+   "test": {
+    "n": 169,
+    "roi": 0.7,
+    "t": 0.08
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 189,
+    "roi": -4.1,
+    "t": -0.53
+   }
+  },
+  {
+   "feature": "tag: bet back with",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 43,
+    "roi": -16.7,
+    "t": -1.26
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 99,
+    "roi": -5.4,
+    "t": -0.52
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "500-2000",
+   "scope": "all rows",
+   "test": {
+    "n": 838,
+    "roi": 4.6,
+    "t": 1.31
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 1038,
+    "roi": -1.8,
+    "t": -0.51
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "under 1c",
+   "scope": "watch",
+   "test": {
+    "n": 53,
+    "roi": -45.5,
+    "t": -6.25
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 113,
+    "roi": 5.8,
+    "t": 0.51
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "3+",
+   "scope": "all rows",
+   "test": {
+    "n": 66,
+    "roi": -3.6,
+    "t": -0.28
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 89,
+    "roi": 5.0,
+    "t": 0.51
+   }
+  },
+  {
+   "feature": "tag: bet back against",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 71,
+    "roi": -10.8,
+    "t": -0.77
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 88,
+    "roi": 9.1,
+    "t": 0.51
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "lean C",
+   "scope": "system",
+   "test": {
+    "n": 85,
+    "roi": -19.0,
+    "t": -2.15
+   },
+   "train": {
+    "bh_q": 0.9083,
+    "n": 170,
+    "roi": 3.5,
+    "t": 0.51
+   }
+  },
+  {
+   "feature": "tag: big money against",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 47,
+    "roi": -9.0,
+    "t": -0.55
+   },
+   "train": {
+    "bh_q": 0.9147,
+    "n": 73,
+    "roi": 9.3,
+    "t": 0.5
+   }
+  },
+  {
+   "feature": "tag: sharp flag against",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 115,
+    "roi": -11.8,
+    "t": -1.14
+   },
+   "train": {
+    "bh_q": 0.9194,
+    "n": 160,
+    "roi": -4.6,
+    "t": -0.49
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small against",
+   "scope": "tennis",
+   "test": {
+    "n": 9,
+    "roi": -31.1,
+    "t": -1.1
+   },
+   "train": {
+    "bh_q": 0.9194,
+    "n": 51,
+    "roi": -6.1,
+    "t": -0.48
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "3-12h",
+   "scope": "watch",
+   "test": {
+    "n": 930,
+    "roi": 1.5,
+    "t": 0.45
+   },
+   "train": {
+    "bh_q": 0.9194,
+    "n": 1584,
+    "roi": 1.3,
+    "t": 0.48
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "DK",
+   "scope": "props",
+   "test": {
+    "n": 31,
+    "roi": 38.2,
+    "t": 1.86
+   },
+   "train": {
+    "bh_q": 0.9194,
+    "n": 56,
+    "roi": 6.9,
+    "t": 0.48
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "3-12h",
+   "scope": "all rows",
+   "test": {
+    "n": 1265,
+    "roi": 2.4,
+    "t": 0.78
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 1933,
+    "roi": 1.1,
+    "t": 0.46
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "no",
+   "scope": "sharp",
+   "test": {
+    "n": 290,
+    "roi": 2.6,
+    "t": 0.38
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 327,
+    "roi": 3.1,
+    "t": 0.46
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big with",
+   "scope": "all rows",
+   "test": {
+    "n": 1113,
+    "roi": 9.4,
+    "t": 2.36
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 1460,
+    "roi": -1.5,
+    "t": -0.45
+   }
+  },
+  {
+   "feature": "tag: bet back with",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 161,
+    "roi": -16.6,
+    "t": -1.91
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 225,
+    "roi": -3.5,
+    "t": -0.45
+   }
+  },
+  {
+   "feature": "price",
+   "level": "55-65c",
+   "scope": "paper",
+   "test": {
+    "n": 100,
+    "roi": 7.7,
+    "t": 1.0
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 116,
+    "roi": 3.1,
+    "t": 0.45
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "under 1h",
+   "scope": "paper",
+   "test": {
+    "n": 91,
+    "roi": 4.7,
+    "t": 0.47
+   },
+   "train": {
+    "bh_q": 0.9265,
+    "n": 157,
+    "roi": 3.7,
+    "t": 0.45
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Kalshi",
+   "scope": "all rows",
+   "test": {
+    "n": 1726,
+    "roi": 0.8,
+    "t": 0.31
+   },
+   "train": {
+    "bh_q": 0.9274,
+    "n": 2766,
+    "roi": -0.8,
+    "t": -0.44
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "yes",
+   "scope": "paper",
+   "test": {
+    "n": 92,
+    "roi": -2.6,
+    "t": -0.23
+   },
+   "train": {
+    "bh_q": 0.9274,
+    "n": 96,
+    "roi": -4.7,
+    "t": -0.44
+   }
+  },
+  {
+   "feature": "price",
+   "level": "65c+",
+   "scope": "watch",
+   "test": {
+    "n": 200,
+    "roi": -2.3,
+    "t": -0.46
+   },
+   "train": {
+    "bh_q": 0.9274,
+    "n": 336,
+    "roi": -1.6,
+    "t": -0.43
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nba",
+   "scope": "sharp",
+   "test": {
+    "n": 100,
+    "roi": -5.7,
+    "t": -0.51
+   },
+   "train": {
+    "bh_q": 0.9274,
+    "n": 151,
+    "roi": -3.8,
+    "t": -0.43
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "cfb",
+   "scope": "sharp",
+   "test": {
+    "n": 42,
+    "roi": -6.2,
+    "t": -0.41
+   },
+   "train": {
+    "bh_q": 0.9274,
+    "n": 87,
+    "roi": 5.8,
+    "t": 0.43
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "1-3h",
+   "scope": "sharp",
+   "test": {
+    "n": 54,
+    "roi": -38.2,
+    "t": -2.98
+   },
+   "train": {
+    "bh_q": 0.9399,
+    "n": 78,
+    "roi": 6.4,
+    "t": 0.41
+   }
+  },
+  {
+   "feature": "tag: sharp accts with",
+   "level": "yes",
+   "scope": "paper",
+   "test": {
+    "n": 104,
+    "roi": -1.5,
+    "t": -0.14
+   },
+   "train": {
+    "bh_q": 0.9399,
+    "n": 84,
+    "roi": -5.8,
+    "t": -0.41
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Novig",
+   "scope": "all rows",
+   "test": {
+    "n": 406,
+    "roi": 2.0,
+    "t": 0.39
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 482,
+    "roi": -1.8,
+    "t": -0.4
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "all rows",
+   "test": {
+    "n": 1031,
+    "roi": 0.1,
+    "t": 0.03
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 1596,
+    "roi": -1.0,
+    "t": -0.4
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "system",
+   "test": {
+    "n": 161,
+    "roi": 5.5,
+    "t": 0.71
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 304,
+    "roi": -2.1,
+    "t": -0.39
+   }
+  },
+  {
+   "feature": "another rule on the same bet",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 74,
+    "roi": 7.7,
+    "t": 0.69
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 145,
+    "roi": -3.5,
+    "t": -0.39
+   }
+  },
+  {
+   "feature": "tag: Kalshi move with",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 334,
+    "roi": 5.8,
+    "t": 0.86
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 370,
+    "roi": 2.5,
+    "t": 0.38
+   }
+  },
+  {
+   "feature": "tag: Kalshi move with",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 163,
+    "roi": 3.0,
+    "t": 0.34
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 152,
+    "roi": -3.6,
+    "t": -0.38
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "paper",
+   "test": {
+    "n": 209,
+    "roi": 0.1,
+    "t": 0.01
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 216,
+    "roi": 2.6,
+    "t": 0.38
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big against",
+   "scope": "watch",
+   "test": {
+    "n": 271,
+    "roi": -5.9,
+    "t": -0.92
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 411,
+    "roi": 2.0,
+    "t": 0.37
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "small with",
+   "scope": "all rows",
+   "test": {
+    "n": 457,
+    "roi": -9.2,
+    "t": -1.66
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 638,
+    "roi": -1.6,
+    "t": -0.36
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "soccer",
+   "scope": "watch",
+   "test": {
+    "n": 102,
+    "roi": -0.6,
+    "t": -0.06
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 91,
+    "roi": -3.9,
+    "t": -0.36
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "2+",
+   "scope": "paper",
+   "test": {
+    "n": 119,
+    "roi": 1.7,
+    "t": 0.17
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 65,
+    "roi": -5.3,
+    "t": -0.36
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "2000+",
+   "scope": "system",
+   "test": {
+    "n": 60,
+    "roi": 7.4,
+    "t": 0.64
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 129,
+    "roi": 2.7,
+    "t": 0.35
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "500-2000",
+   "scope": "system",
+   "test": {
+    "n": 51,
+    "roi": 17.8,
+    "t": 1.29
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 87,
+    "roi": 3.8,
+    "t": 0.35
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "1-5k",
+   "scope": "watch",
+   "test": {
+    "n": 502,
+    "roi": 4.6,
+    "t": 0.96
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 664,
+    "roi": 1.5,
+    "t": 0.35
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "2+",
+   "scope": "sharp",
+   "test": {
+    "n": 96,
+    "roi": -16.3,
+    "t": -1.36
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 143,
+    "roi": -4.0,
+    "t": -0.35
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "tennis",
+   "test": {
+    "n": 51,
+    "roi": 21.8,
+    "t": 1.34
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 72,
+    "roi": 4.1,
+    "t": 0.34
+   }
+  },
+  {
+   "feature": "tag: bet back with",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 67,
+    "roi": -12.6,
+    "t": -0.92
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 105,
+    "roi": 3.9,
+    "t": 0.34
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sun",
+   "scope": "sharp",
+   "test": {
+    "n": 56,
+    "roi": -22.2,
+    "t": -1.18
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 94,
+    "roi": -4.7,
+    "t": -0.34
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "1",
+   "scope": "system",
+   "test": {
+    "n": 103,
+    "roi": 15.3,
+    "t": 1.54
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 201,
+    "roi": -2.3,
+    "t": -0.33
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "2000+",
+   "scope": "sharp",
+   "test": {
+    "n": 73,
+    "roi": -12.7,
+    "t": -0.89
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 101,
+    "roi": 3.6,
+    "t": 0.33
+   }
+  },
+  {
+   "feature": "market",
+   "level": "spread",
+   "scope": "paper",
+   "test": {
+    "n": 102,
+    "roi": 9.4,
+    "t": 0.91
+   },
+   "train": {
+    "bh_q": 0.9408,
+    "n": 139,
+    "roi": 3.0,
+    "t": 0.33
+   }
+  },
+  {
+   "feature": "market",
+   "level": "total",
+   "scope": "sharp",
+   "test": {
+    "n": 117,
+    "roi": -0.6,
+    "t": -0.07
+   },
+   "train": {
+    "bh_q": 0.9612,
+    "n": 123,
+    "roi": -3.2,
+    "t": -0.3
+   }
+  },
+  {
+   "feature": "market",
+   "level": "total",
+   "scope": "all rows",
+   "test": {
+    "n": 1064,
+    "roi": 1.8,
+    "t": 0.57
+   },
+   "train": {
+    "bh_q": 0.9612,
+    "n": 1600,
+    "roi": -0.7,
+    "t": -0.29
+   }
+  },
+  {
+   "feature": "price",
+   "level": "35-45c",
+   "scope": "watch",
+   "test": {
+    "n": 188,
+    "roi": -7.6,
+    "t": -0.78
+   },
+   "train": {
+    "bh_q": 0.9612,
+    "n": 281,
+    "roi": 2.5,
+    "t": 0.29
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Wed",
+   "scope": "all rows",
+   "test": {
+    "n": 530,
+    "roi": -2.2,
+    "t": -0.48
+   },
+   "train": {
+    "bh_q": 0.9612,
+    "n": 610,
+    "roi": -1.3,
+    "t": -0.29
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Wed",
+   "scope": "watch",
+   "test": {
+    "n": 341,
+    "roi": -1.8,
+    "t": -0.32
+   },
+   "train": {
+    "bh_q": 0.9612,
+    "n": 430,
+    "roi": -1.5,
+    "t": -0.29
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "2000+",
+   "scope": "all rows",
+   "test": {
+    "n": 740,
+    "roi": -4.8,
+    "t": -1.19
+   },
+   "train": {
+    "bh_q": 0.9671,
+    "n": 1035,
+    "roi": 0.9,
+    "t": 0.28
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "yes",
+   "scope": "watch",
+   "test": {
+    "n": 522,
+    "roi": -7.0,
+    "t": -1.45
+   },
+   "train": {
+    "bh_q": 0.9731,
+    "n": 759,
+    "roi": 1.1,
+    "t": 0.27
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "system A",
+   "scope": "all rows",
+   "test": {
+    "n": 29,
+    "roi": 21.6,
+    "t": 1.18
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 92,
+    "roi": 2.7,
+    "t": 0.26
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "system A",
+   "scope": "system",
+   "test": {
+    "n": 29,
+    "roi": 21.6,
+    "t": 1.18
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 92,
+    "roi": 2.7,
+    "t": 0.26
+   }
+  },
+  {
+   "feature": "price",
+   "level": "under 35c",
+   "scope": "sharp",
+   "test": {
+    "n": 40,
+    "roi": -5.6,
+    "t": -0.18
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 50,
+    "roi": -7.4,
+    "t": -0.25
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nba",
+   "scope": "watch",
+   "test": {
+    "n": 386,
+    "roi": 6.2,
+    "t": 1.03
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 693,
+    "roi": -1.0,
+    "t": -0.24
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "1-5k",
+   "scope": "sharp",
+   "test": {
+    "n": 59,
+    "roi": 8.9,
+    "t": 0.63
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 62,
+    "roi": -3.3,
+    "t": -0.23
+   }
+  },
+  {
+   "feature": "tag: sharp move with",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 157,
+    "roi": 9.6,
+    "t": 0.81
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 108,
+    "roi": -2.7,
+    "t": -0.23
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "2000+",
+   "scope": "watch",
+   "test": {
+    "n": 457,
+    "roi": -3.3,
+    "t": -0.7
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 701,
+    "roi": -0.9,
+    "t": -0.22
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: sharp move",
+   "scope": "all rows",
+   "test": {
+    "n": 400,
+    "roi": 8.6,
+    "t": 1.66
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 477,
+    "roi": 1.0,
+    "t": 0.21
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: sharp move",
+   "scope": "watch",
+   "test": {
+    "n": 400,
+    "roi": 8.6,
+    "t": 1.66
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 477,
+    "roi": 1.0,
+    "t": 0.21
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "3-12h",
+   "scope": "system",
+   "test": {
+    "n": 26,
+    "roi": 26.0,
+    "t": 1.32
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 53,
+    "roi": -3.1,
+    "t": -0.2
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Mon",
+   "scope": "all rows",
+   "test": {
+    "n": 343,
+    "roi": 3.7,
+    "t": 0.53
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 695,
+    "roi": -0.9,
+    "t": -0.2
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "no",
+   "scope": "sharp",
+   "test": {
+    "n": 230,
+    "roi": 3.4,
+    "t": 0.46
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 242,
+    "roi": -1.3,
+    "t": -0.19
+   }
+  },
+  {
+   "feature": "market",
+   "level": "prop",
+   "scope": "all rows",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "market",
+   "level": "prop",
+   "scope": "props",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "props",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "props",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "system + sharp agree",
+   "level": "no",
+   "scope": "props",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "fee drag",
+   "level": "none",
+   "scope": "props",
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "under 1h",
+   "scope": "props",
+   "test": {
+    "n": 41,
+    "roi": 11.3,
+    "t": 0.6
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 65,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "5-15k",
+   "scope": "watch",
+   "test": {
+    "n": 260,
+    "roi": -7.0,
+    "t": -1.01
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 431,
+    "roi": 0.9,
+    "t": 0.18
+   }
+  },
+  {
+   "feature": "market",
+   "level": "ml",
+   "scope": "sharp",
+   "test": {
+    "n": 157,
+    "roi": 0.1,
+    "t": 0.01
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 177,
+    "roi": -1.6,
+    "t": -0.18
+   }
+  },
+  {
+   "feature": "market",
+   "level": "total",
+   "scope": "paper",
+   "test": {
+    "n": 135,
+    "roi": -3.5,
+    "t": -0.44
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 127,
+    "roi": 1.5,
+    "t": 0.18
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "-1 to 1",
+   "scope": "system",
+   "test": {
+    "n": 94,
+    "roi": 10.9,
+    "t": 1.24
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 233,
+    "roi": 1.1,
+    "t": 0.17
+   }
+  },
+  {
+   "feature": "sport",
+   "level": "nfl",
+   "scope": "sharp",
+   "test": {
+    "n": 31,
+    "roi": -11.5,
+    "t": -0.38
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 55,
+    "roi": -3.5,
+    "t": -0.17
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Tue",
+   "scope": "paper",
+   "test": {
+    "n": 57,
+    "roi": 16.6,
+    "t": 1.35
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 50,
+    "roi": -2.2,
+    "t": -0.17
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Caesars",
+   "scope": "all rows",
+   "test": {
+    "n": 29,
+    "roi": 23.1,
+    "t": 1.18
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 62,
+    "roi": 1.9,
+    "t": 0.16
+   }
+  },
+  {
+   "feature": "tag: Kalshi move with",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 75,
+    "roi": 22.3,
+    "t": 1.97
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 141,
+    "roi": 1.4,
+    "t": 0.16
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "100-500",
+   "scope": "watch",
+   "test": {
+    "n": 565,
+    "roi": -0.1,
+    "t": -0.02
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 840,
+    "roi": -0.5,
+    "t": -0.16
+   }
+  },
+  {
+   "feature": "tag: sharp move with",
+   "level": "yes",
+   "scope": "sharp",
+   "test": {
+    "n": 60,
+    "roi": 4.1,
+    "t": 0.2
+   },
+   "train": {
+    "bh_q": 0.9747,
+    "n": 52,
+    "roi": 2.4,
+    "t": 0.16
+   }
+  },
+  {
+   "feature": "price",
+   "level": "35-45c",
+   "scope": "all rows",
+   "test": {
+    "n": 371,
+    "roi": 2.0,
+    "t": 0.25
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 456,
+    "roi": -1.0,
+    "t": -0.15
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "1-5k",
+   "scope": "tennis",
+   "test": {
+    "n": 13,
+    "roi": -17.9,
+    "t": -0.66
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 84,
+    "roi": -1.4,
+    "t": -0.15
+   }
+  },
+  {
+   "feature": "market",
+   "level": "spread",
+   "scope": "sharp",
+   "test": {
+    "n": 90,
+    "roi": -9.7,
+    "t": -0.91
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 120,
+    "roi": -1.3,
+    "t": -0.14
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "0",
+   "scope": "paper",
+   "test": {
+    "n": 202,
+    "roi": 2.1,
+    "t": 0.25
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 228,
+    "roi": -0.9,
+    "t": -0.14
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Thu",
+   "scope": "paper",
+   "test": {
+    "n": 46,
+    "roi": 9.1,
+    "t": 0.58
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 110,
+    "roi": -1.3,
+    "t": -0.13
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "100-500",
+   "scope": "all rows",
+   "test": {
+    "n": 831,
+    "roi": -0.7,
+    "t": -0.19
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 1086,
+    "roi": -0.4,
+    "t": -0.12
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "big with",
+   "scope": "system",
+   "test": {
+    "n": 59,
+    "roi": 40.8,
+    "t": 3.26
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 112,
+    "roi": -1.1,
+    "t": -0.12
+   }
+  },
+  {
+   "feature": "tag: sharp flag against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 305,
+    "roi": -5.7,
+    "t": -0.91
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 407,
+    "roi": -0.7,
+    "t": -0.12
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sun",
+   "scope": "paper",
+   "test": {
+    "n": 39,
+    "roi": 9.1,
+    "t": 0.51
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 53,
+    "roi": 2.1,
+    "t": 0.12
+   }
+  },
+  {
+   "feature": "Pinnacle limit",
+   "level": "1-5k",
+   "scope": "all rows",
+   "test": {
+    "n": 764,
+    "roi": 2.5,
+    "t": 0.59
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 976,
+    "roi": -0.4,
+    "t": -0.11
+   }
+  },
+  {
+   "feature": "market",
+   "level": "total",
+   "scope": "watch",
+   "test": {
+    "n": 715,
+    "roi": 2.2,
+    "t": 0.63
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 1168,
+    "roi": 0.3,
+    "t": 0.11
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "500-2000",
+   "scope": "paper",
+   "test": {
+    "n": 135,
+    "roi": -2.8,
+    "t": -0.31
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 91,
+    "roi": -1.1,
+    "t": -0.11
+   }
+  },
+  {
+   "feature": "market",
+   "level": "1st half / period / quarter total",
+   "scope": "all rows",
+   "test": {
+    "n": 30,
+    "roi": -4.6,
+    "t": -0.26
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 73,
+    "roi": -1.2,
+    "t": -0.1
+   }
+  },
+  {
+   "feature": "market",
+   "level": "1st half / period / quarter total",
+   "scope": "system",
+   "test": {
+    "n": 30,
+    "roi": -4.6,
+    "t": -0.26
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 73,
+    "roi": -1.2,
+    "t": -0.1
+   }
+  },
+  {
+   "feature": "price",
+   "level": "45-55c",
+   "scope": "tennis",
+   "test": {
+    "n": 48,
+    "roi": -24.6,
+    "t": -1.58
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 95,
+    "roi": 1.1,
+    "t": 0.1
+   }
+  },
+  {
+   "feature": "price",
+   "level": "55-65c",
+   "scope": "sharp",
+   "test": {
+    "n": 79,
+    "roi": -1.0,
+    "t": -0.1
+   },
+   "train": {
+    "bh_q": 0.9757,
+    "n": 105,
+    "roi": -0.9,
+    "t": -0.1
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "1",
+   "scope": "all rows",
+   "test": {
+    "n": 346,
+    "roi": 2.3,
+    "t": 0.38
+   },
+   "train": {
+    "bh_q": 0.981,
+    "n": 414,
+    "roi": 0.5,
+    "t": 0.09
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Thu",
+   "scope": "all rows",
+   "test": {
+    "n": 267,
+    "roi": -2.9,
+    "t": -0.44
+   },
+   "train": {
+    "bh_q": 0.9947,
+    "n": 529,
+    "roi": 0.4,
+    "t": 0.07
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: Kalshi move",
+   "scope": "all rows",
+   "test": {
+    "n": 915,
+    "roi": 2.9,
+    "t": 0.82
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 1500,
+    "roi": 0.2,
+    "t": 0.06
+   }
+  },
+  {
+   "feature": "lane",
+   "level": "watch: Kalshi move",
+   "scope": "watch",
+   "test": {
+    "n": 915,
+    "roi": 2.9,
+    "t": 0.82
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 1500,
+    "roi": 0.2,
+    "t": 0.06
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "Novig",
+   "scope": "system",
+   "test": {
+    "n": 130,
+    "roi": 10.9,
+    "t": 1.3
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 259,
+    "roi": -0.3,
+    "t": -0.05
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "24h+",
+   "scope": "watch",
+   "test": {
+    "n": 371,
+    "roi": -3.3,
+    "t": -0.63
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 593,
+    "roi": -0.2,
+    "t": -0.05
+   }
+  },
+  {
+   "feature": "resting order would fill",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 859,
+    "roi": -11.2,
+    "t": -2.89
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 1132,
+    "roi": -0.1,
+    "t": -0.04
+   }
+  },
+  {
+   "feature": "price",
+   "level": "55-65c",
+   "scope": "system",
+   "test": {
+    "n": 35,
+    "roi": -22.0,
+    "t": -1.43
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 52,
+    "roi": -0.5,
+    "t": -0.04
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "under 1h",
+   "scope": "sharp",
+   "test": {
+    "n": 43,
+    "roi": 7.5,
+    "t": 0.44
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 53,
+    "roi": -0.6,
+    "t": -0.04
+   }
+  },
+  {
+   "feature": "Novig depth",
+   "level": "100-500",
+   "scope": "system",
+   "test": {
+    "n": 50,
+    "roi": 5.3,
+    "t": 0.4
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 85,
+    "roi": -0.3,
+    "t": -0.03
+   }
+  },
+  {
+   "feature": "price",
+   "level": "65c+",
+   "scope": "all rows",
+   "test": {
+    "n": 380,
+    "roi": -2.6,
+    "t": -0.64
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 667,
+    "roi": 0.1,
+    "t": 0.03
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Sat",
+   "scope": "sharp",
+   "test": {
+    "n": 85,
+    "roi": -5.4,
+    "t": -0.5
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 126,
+    "roi": -0.2,
+    "t": -0.03
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "1",
+   "scope": "sharp",
+   "test": {
+    "n": 144,
+    "roi": 3.1,
+    "t": 0.32
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 149,
+    "roi": 0.2,
+    "t": 0.02
+   }
+  },
+  {
+   "feature": "agreeing signals",
+   "level": "0",
+   "scope": "sharp",
+   "test": {
+    "n": 110,
+    "roi": 1.1,
+    "t": 0.11
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 137,
+    "roi": 0.2,
+    "t": 0.02
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Wed",
+   "scope": "sharp",
+   "test": {
+    "n": 54,
+    "roi": 6.5,
+    "t": 0.35
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 58,
+    "roi": -0.3,
+    "t": -0.02
+   }
+  },
+  {
+   "feature": "move before flag",
+   "level": "flat",
+   "scope": "system",
+   "test": {
+    "n": 37,
+    "roi": -4.1,
+    "t": -0.23
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 91,
+    "roi": 0.2,
+    "t": 0.01
+   }
+  },
+  {
+   "feature": "edge vs fair at flag",
+   "level": "under -1",
+   "scope": "watch",
+   "test": {
+    "n": 642,
+    "roi": 5.1,
+    "t": 1.22
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 943,
+    "roi": 0.0,
+    "t": 0.01
+   }
+  },
+  {
+   "feature": "tag: bet back against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 164,
+    "roi": 0.4,
+    "t": 0.04
+   },
+   "train": {
+    "bh_q": 0.995,
+    "n": 197,
+    "roi": -0.1,
+    "t": -0.01
+   }
+  },
+  {
+   "feature": "day",
+   "level": "Mon",
+   "scope": "watch",
+   "test": {
+    "n": 191,
+    "roi": 3.1,
+    "t": 0.33
+   },
+   "train": {
+    "bh_q": 1.0,
+    "n": 513,
+    "roi": 0.0,
+    "t": 0.0
+   }
+  }
+ ],
+ "bet_log_built": "2026-12-09T06:17:15Z",
+ "groups": {
+  "mma": {
+   "test": {
+    "n": 2,
+    "roi": -10.5,
+    "t": -0.12
+   },
+   "train": {
+    "n": 5,
+    "roi": 51.5,
+    "t": 5.27
+   }
+  },
+  "paper": {
+   "test": {
+    "n": 451,
+    "roi": -1.8,
+    "t": -0.36
+   },
+   "train": {
+    "n": 394,
+    "roi": 4.1,
+    "t": 0.79
+   }
+  },
+  "props": {
+   "test": {
+    "n": 48,
+    "roi": 22.3,
+    "t": 1.28
+   },
+   "train": {
+    "n": 72,
+    "roi": 2.5,
+    "t": 0.19
+   }
+  },
+  "sharp": {
+   "test": {
+    "n": 364,
+    "roi": -2.6,
+    "t": -0.42
+   },
+   "train": {
+    "n": 420,
+    "roi": -2.0,
+    "t": -0.34
+   }
+  },
+  "system": {
+   "test": {
+    "n": 270,
+    "roi": -2.8,
+    "t": -0.45
+   },
+   "train": {
+    "n": 592,
+    "roi": -8.2,
+    "t": -2.11
+   }
+  },
+  "tennis": {
+   "test": {
+    "n": 133,
+    "roi": 1.7,
+    "t": 0.19
+   },
+   "train": {
+    "n": 294,
+    "roi": -4.9,
+    "t": -0.92
+   }
+  },
+  "watch": {
+   "test": {
+    "n": 2201,
+    "roi": 1.2,
+    "t": 0.5
+   },
+   "train": {
+    "n": 3425,
+    "roi": -1.7,
+    "t": -0.97
+   }
+  }
+ },
+ "holds": [],
+ "leads": [
+  {
+   "feature": "tag: Kalshi move against",
+   "level": "yes",
+   "scope": "all rows",
+   "test": {
+    "n": 184,
+    "roi": -20.8,
+    "t": -2.57
+   },
+   "train": {
+    "bh_q": 0.607,
+    "n": 239,
+    "roi": -19.8,
+    "t": -2.78
+   }
+  },
+  {
+   "feature": "venue",
+   "level": "FD",
+   "scope": "all rows",
+   "test": {
+    "n": 62,
+    "roi": -25.2,
+    "t": -1.82
+   },
+   "train": {
+    "bh_q": 0.7595,
+    "n": 121,
+    "roi": -19.3,
+    "t": -2.12
+   }
+  },
+  {
+   "feature": "opposing signals",
+   "level": "2+",
+   "scope": "system",
+   "test": {
+    "n": 66,
+    "roi": -18.0,
+    "t": -1.57
+   },
+   "train": {
+    "bh_q": 0.8111,
+    "n": 166,
+    "roi": -14.7,
+    "t": -2.04
+   }
+  },
+  {
+   "feature": "hours to start",
+   "level": "12-24h",
+   "scope": "sharp",
+   "test": {
+    "n": 44,
+    "roi": -20.3,
+    "t": -1.35
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 66,
+    "roi": -25.3,
+    "t": -2.16
+   }
+  },
+  {
+   "feature": "tag: big money with",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 52,
+    "roi": -17.1,
+    "t": -1.32
+   },
+   "train": {
+    "bh_q": 0.7363,
+    "n": 113,
+    "roi": -22.0,
+    "t": -2.22
+   }
+  },
+  {
+   "feature": "tag: Kalshi move against",
+   "level": "yes",
+   "scope": "system",
+   "test": {
+    "n": 60,
+    "roi": -13.1,
+    "t": -1.05
+   },
+   "train": {
+    "bh_q": 0.607,
+    "n": 126,
+    "roi": -23.3,
+    "t": -2.79
+   }
+  }
+ ],
+ "model": {
+  "bottom_third_real_money": {
+   "n": 55,
+   "roi": 5.2,
+   "t": 0.3
+  },
+  "ci90": [
+   -7.1,
+   8.5
+  ],
+  "features": 100,
+  "largest_train_weights": [
+   {
+    "feature": "tag: big money against",
+    "level": "yes",
+    "weight_pts": 11.2
+   },
+   {
+    "feature": "tag: Kalshi move against",
+    "level": "yes",
+    "weight_pts": -9.4
+   },
+   {
+    "feature": "price",
+    "level": "under 35c",
+    "weight_pts": -8.4
+   },
+   {
+    "feature": "Pinnacle limit",
+    "level": "5-15k",
+    "weight_pts": 7.6
+   },
+   {
+    "feature": "opposing signals",
+    "level": "2+",
+    "weight_pts": -7.4
+   },
+   {
+    "feature": "tag: system against",
+    "level": "yes",
+    "weight_pts": -7.4
+   },
+   {
+    "feature": "tag: sharp flag also",
+    "level": "yes",
+    "weight_pts": -7.2
+   },
+   {
+    "feature": "move before flag",
+    "level": "big against",
+    "weight_pts": 6.8
+   },
+   {
+    "feature": "lane",
+    "level": "sharp B",
+    "weight_pts": 5.9
+   },
+   {
+    "feature": "tag: sharp flag against",
+    "level": "yes",
+    "weight_pts": 5.8
+   },
+   {
+    "feature": "Pinnacle limit",
+    "level": "under 1k",
+    "weight_pts": 5.8
+   },
+   {
+    "feature": "tag: big money with",
+    "level": "yes",
+    "weight_pts": -5.6
+   }
+  ],
+  "rank_corr_test": 0.001,
+  "ridge": 200.0,
+  "test_bottom_third": {
+   "n": 1156,
+   "roi": 1.6,
+   "t": 0.44
+  },
+  "test_middle_third": {
+   "n": 1157,
+   "roi": -2.9,
+   "t": -0.95
+  },
+  "test_top_third": {
+   "n": 1156,
+   "roi": 2.5,
+   "t": 0.8
+  },
+  "top_minus_bottom": 0.9,
+  "top_third_real_money": {
+   "n": 144,
+   "roi": -4.6,
+   "t": -0.58
+  }
+ },
+ "pass_bh_train": 0,
+ "rows": 8671,
+ "split_at": "2026-11-24T00:30:00Z",
+ "test": 3469,
+ "tests": 335,
+ "train": 5202
+}

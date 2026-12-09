@@ -1,0 +1,272 @@
+{
+ "by_file": {
+  "curve_early_cbb_cbb_curve_t120m.json": 2,
+  "curve_early_cbb_cbb_full.json": 6,
+  "curve_early_cfb_cfb_curve_t120m.json": 4,
+  "curve_early_cfb_cfb_curve_t1440m.json": 4,
+  "curve_early_cfb_cfb_early120.json": 10,
+  "curve_early_cfb_cfb_full.json": 10,
+  "curve_early_nba_nba_early360.json": 10,
+  "curve_early_nba_nba_full.json": 10,
+  "curve_early_nfl_nfl_early1440.json": 10,
+  "curve_early_nfl_nfl_full.json": 10,
+  "curve_early_nhl_nhl_curve_t1440m.json": 2,
+  "curve_early_nhl_nhl_early360.json": 10,
+  "curve_early_nhl_nhl_full.json": 10,
+  "curve_early_wnba_wnba_early120.json": 6,
+  "curve_early_wnba_wnba_full.json": 6,
+  "deriv_share_cfb.json": 40,
+  "deriv_share_nba.json": 40,
+  "deriv_share_nfl.json": 40,
+  "deriv_share_nhl.json": 14,
+  "deriv_share_wnba.json": 40,
+  "deriv_split.json": 29,
+  "props_mlb.json": 44,
+  "props_nba.json": 54,
+  "props_nfl.json": 85,
+  "props_nhl.json": 37
+ },
+ "cells_found": 546,
+ "near_misses": [
+  {
+   "name": "totals_p3 | gap 7+",
+   "plateau": true,
+   "src": "curve_early_nhl_nhl_early360.json",
+   "test": {
+    "n": 124,
+    "record": "72-52",
+    "roi": 17.9,
+    "season": "2025",
+    "t": 1.99
+   },
+   "train": {
+    "bh_q": 0.5477,
+    "n": 304,
+    "record": "171-133",
+    "roi": 11.4,
+    "seasons": {
+     "2022": 71.5,
+     "2023": 19.7,
+     "2024": 5.3
+    },
+    "t": 2.03
+   }
+  },
+  {
+   "name": "B player_threes | price gap EV 4%+",
+   "plateau": true,
+   "src": "props_nba.json",
+   "test": {
+    "n": 678,
+    "record": "335-343",
+    "roi": 8.1,
+    "season": "2026",
+    "t": 1.93
+   },
+   "train": {
+    "bh_q": 0.1558,
+    "n": 3309,
+    "record": "1590-1719",
+    "roi": 5.5,
+    "seasons": {
+     "2023": 5.8,
+     "2024": 4.8,
+     "2025": 5.9
+    },
+    "t": 2.87
+   }
+  },
+  {
+   "name": "B all markets | price gap under",
+   "plateau": true,
+   "src": "props_nba.json",
+   "test": {
+    "n": 4170,
+    "record": "2105-2065",
+    "roi": 2.8,
+    "season": "2026",
+    "t": 1.78
+   },
+   "train": {
+    "bh_q": 0.3304,
+    "n": 17653,
+    "record": "8977-8676",
+    "roi": 1.8,
+    "seasons": {
+     "2023": 3.0,
+     "2024": 1.1,
+     "2025": 2.0
+    },
+    "t": 2.33
+   }
+  },
+  {
+   "name": "totals_q1 | gap 4-7",
+   "plateau": true,
+   "src": "curve_early_cfb_cfb_curve_t120m.json",
+   "test": {
+    "n": 166,
+    "record": "93-73",
+    "roi": 5.9,
+    "season": "2025",
+    "t": 0.81
+   },
+   "train": {
+    "bh_q": 0.0712,
+    "n": 380,
+    "record": "232-148",
+    "roi": 15.5,
+    "seasons": {
+     "2023": 13.7,
+     "2024": 17.1
+    },
+    "t": 3.27
+   }
+  },
+  {
+   "name": "totals_q1 | gap 4-7",
+   "plateau": true,
+   "src": "curve_early_cfb_cfb_early120.json",
+   "test": {
+    "n": 166,
+    "record": "93-73",
+    "roi": 5.9,
+    "season": "2025",
+    "t": 0.81
+   },
+   "train": {
+    "bh_q": 0.0712,
+    "n": 380,
+    "record": "232-148",
+    "roi": 15.5,
+    "seasons": {
+     "2023": 13.7,
+     "2024": 17.1
+    },
+    "t": 3.27
+   }
+  },
+  {
+   "name": "B all markets | price gap under",
+   "plateau": true,
+   "src": "props_nhl.json",
+   "test": {
+    "n": 287,
+    "record": "143-144",
+    "roi": 3.7,
+    "season": "2026",
+    "t": 0.6
+   },
+   "train": {
+    "bh_q": 0.188,
+    "n": 3096,
+    "record": "1562-1534",
+    "roi": 5.0,
+    "seasons": {
+     "2023": 11.3,
+     "2024": 5.0,
+     "2025": -9.1
+    },
+    "t": 2.7
+   }
+  },
+  {
+   "name": "totals_h1 | gap 7+",
+   "plateau": true,
+   "src": "curve_early_cbb_cbb_full.json",
+   "test": {
+    "n": 189,
+    "record": "103-86",
+    "roi": 4.1,
+    "season": "2025",
+    "t": 0.59
+   },
+   "train": {
+    "bh_q": 0.2039,
+    "n": 372,
+    "record": "220-152",
+    "roi": 12.6,
+    "seasons": {
+     "2023": 14.2,
+     "2024": 10.7
+    },
+    "t": 2.61
+   }
+  },
+  {
+   "name": "B player_points | price gap EV 2-4%",
+   "plateau": true,
+   "src": "props_nba.json",
+   "test": {
+    "n": 1349,
+    "record": "678-671",
+    "roi": 0.6,
+    "season": "2026",
+    "t": 0.22
+   },
+   "train": {
+    "bh_q": 0.5047,
+    "n": 4938,
+    "record": "2588-2350",
+    "roi": 2.9,
+    "seasons": {
+     "2023": 4.7,
+     "2024": 1.5,
+     "2025": 3.7
+    },
+    "t": 2.1
+   }
+  },
+  {
+   "name": "totals_q1 | gap 4-7",
+   "plateau": true,
+   "src": "curve_early_cfb_cfb_full.json",
+   "test": {
+    "n": 170,
+    "record": "90-80",
+    "roi": 0.2,
+    "season": "2025",
+    "t": 0.03
+   },
+   "train": {
+    "bh_q": 0.0989,
+    "n": 338,
+    "record": "206-132",
+    "roi": 15.7,
+    "seasons": {
+     "2023": 8.8,
+     "2024": 21.5
+    },
+    "t": 3.11
+   }
+  }
+ ],
+ "pass_bh": 5,
+ "survivors": [
+  {
+   "name": "B player_threes | price gap under",
+   "plateau": true,
+   "src": "props_nba.json",
+   "test": {
+    "n": 733,
+    "record": "384-349",
+    "roi": 7.0,
+    "season": "2026",
+    "t": 1.86
+   },
+   "train": {
+    "bh_q": 0.0002,
+    "n": 3918,
+    "record": "2069-1849",
+    "roi": 8.0,
+    "seasons": {
+     "2023": 20.3,
+     "2024": 5.5,
+     "2025": 7.0
+    },
+    "t": 4.92
+   }
+  }
+ ],
+ "tests": 533
+}

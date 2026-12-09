@@ -1,0 +1,148 @@
+{
+ "baseline": {
+  "FD / DK / Caesars": {
+   "cost": 0.523,
+   "games": 1515,
+   "gap": -2.3,
+   "n": 23499,
+   "record": "11523-11722-254",
+   "roi": -5.5,
+   "share_gap_2plus": 0.003,
+   "t": -22.46
+  },
+  "Kalshi": {
+   "cost": 0.522,
+   "games": 1799,
+   "gap": -2.23,
+   "n": 34796,
+   "record": "17394-17402",
+   "roi": -4.8,
+   "share_gap_2plus": 0.004,
+   "t": -15.77
+  },
+  "Novig": {
+   "cost": 0.515,
+   "games": 1878,
+   "gap": -1.5,
+   "n": 39578,
+   "record": "19740-19746-92",
+   "roi": -3.3,
+   "share_gap_2plus": 0.018,
+   "t": -16.97
+  },
+  "Polymarket": {
+   "cost": 0.524,
+   "games": 91,
+   "gap": -2.28,
+   "n": 468,
+   "record": "231-233-4",
+   "roi": -10.3,
+   "share_gap_2plus": 0.002,
+   "t": -7.13
+  },
+  "other US books": {
+   "cost": 0.526,
+   "games": 1513,
+   "gap": -2.58,
+   "n": 20820,
+   "record": "10214-10411-195",
+   "roi": -6.2,
+   "share_gap_2plus": 0.009,
+   "t": -23.29
+  }
+ },
+ "by_hunt": {
+  "H1 close": {
+   "bh_pass": 0,
+   "slices": 53,
+   "tests": 78
+  },
+  "H2 T-1h est.": {
+   "bh_pass": 0,
+   "slices": 12,
+   "tests": 20
+  },
+  "H3 lean": {
+   "bh_pass": 0,
+   "slices": 192,
+   "tests": 192
+  }
+ },
+ "coverage": {
+  "1st half ml": 5028,
+  "1st half spread": 3497,
+  "1st half team total": 6362,
+  "1st half total": 3902,
+  "1st period ml": 1068,
+  "1st period spread": 1054,
+  "1st period team total": 2134,
+  "1st period total": 1260,
+  "1st quarter ml": 1348,
+  "1st quarter spread": 1132,
+  "1st quarter team total": 2328,
+  "1st quarter total": 986,
+  "first 5 innings ml": 4,
+  "first 5 innings total": 6,
+  "first 5 innings tt_away": 2,
+  "first 5 innings tt_home": 2,
+  "full game: ml": 10494,
+  "full game: spread": 7352,
+  "full game: total": 6460,
+  "prop: ANYTD": 2184,
+  "prop: AST": 16344,
+  "prop: DIST": 66,
+  "prop: GOALS": 6077,
+  "prop: INT": 316,
+  "prop: MOV_DEC": 135,
+  "prop: MOV_KO": 132,
+  "prop: MOV_SUB": 77,
+  "prop: PASSATT": 412,
+  "prop: PASSCOMP": 470,
+  "prop: PASSYDS": 156,
+  "prop: PTS": 5134,
+  "prop: REB": 5586,
+  "prop: REC": 3381,
+  "prop: RECYDS": 1525,
+  "prop: RUSHATT": 786,
+  "prop: RUSHYDS": 734,
+  "prop: SAVES": 402,
+  "prop: SOG": 5327,
+  "prop: STARTR2": 54,
+  "prop: STARTR3": 52,
+  "prop: STARTR4": 4,
+  "prop: STARTR5": 4,
+  "rl": 6,
+  "team total": 15378
+ },
+ "families": 44,
+ "first": "2026-10-13",
+ "games": 2396,
+ "h2_matched": 83135,
+ "h2_share_gap_2plus": {
+  "FD / DK / Caesars": 0.002,
+  "Kalshi": 0.002,
+  "Novig": 0.002,
+  "Polymarket": 0.0,
+  "other US books": 0.008
+ },
+ "last": "2026-12-08",
+ "matched_prices": 119161,
+ "near_miss_count": 0,
+ "near_misses": [],
+ "slices": 257,
+ "split": "2026-11-20",
+ "sports": {
+  "?": 42,
+  "cbb": 15870,
+  "cfb": 11378,
+  "mma": 744,
+  "nba": 31110,
+  "nfl": 15148,
+  "nhl": 39733,
+  "soccer": 5136
+ },
+ "survivors": [],
+ "survivors_all_thresholds": 0,
+ "tests": 290,
+ "tests_passing_bh": 0
+}
