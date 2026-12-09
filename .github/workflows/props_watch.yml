@@ -1,0 +1,41 @@
+# Props outage watchdog (12/8 props audit -> TD props-watchdog-1209 934698b0, 7/7 tests; wired 12/9 by Kirk after 3 clean --remote dry runs).
+# Monitoring only: reads public files on main, writes nothing to the repo. Down = red run + one open GitHub issue labelled props-down
+# (built-in token, no secret), plus a phone alert when NTFY_TOPIC is set. Warn (R4 drought, exit 3) is logged only, never a red run.
+name: props watchdog
+on:
+  schedule:
+    - cron: '7-59/10 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: props-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /sharp/props_watchdog.py
+          sparse-checkout-cone-mode: false
+      - name: props lane heartbeat (exit 1 = down, 3 = warn)
+        run: |
+          set +e
+          python3 sharp/props_watchdog.py --remote | tee /tmp/w.txt
+          rc=${PIPESTATUS[0]}
+          [ "$rc" = 3 ] && { echo "::warning::$(cat /tmp/w.txt)"; exit 0; }
+          exit $rc
+      - name: open an issue when down (no secret needed)
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          gh label create props-down -R "$GITHUB_REPOSITORY" --color B60205 --force >/dev/null 2>&1 || true
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --label props-down --state open --json number --jq 'length')
+          [ "$n" -gt 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "PROPS LANE DOWN $(date -u +%FT%RZ)" --label props-down --body "$(cat /tmp/w.txt 2>/dev/null || echo 'watchdog step failed before writing output')"
+          [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: PROPS LANE DOWN" -H "Priority: high" -d "$(cat /tmp/w.txt 2>/dev/null) ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true
