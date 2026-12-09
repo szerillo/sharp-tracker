@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T01:03:53Z",
+ "built": "2026-12-09T01:12:01Z",
  "rows": [
   {
    "cond": "0x015c1847a2920b201a4233979ccac49175000000000000000000000000000000",
@@ -575,7 +575,7 @@
    "best_rank": 43,
    "usd": 344,
    "paid": 0.33,
-   "ask": 0.36,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-was-2026-12-10",
    "other": null,
@@ -707,6 +707,47 @@
    "home_name": "Brooklyn Nets",
    "game_start": "2026-12-11T00:30Z",
    "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0xe5452abb2ff3d4a8b7c867d46c3dcc577f46c5de67e105b8062189d2d7186718",
+   "slug": "nba-cle-mia-2026-12-10",
+   "title": "Cavaliers vs. Heat",
+   "mtype": "ml",
+   "start": "2026-12-11T00:30:00Z",
+   "bet": "Cavaliers ML",
+   "side": "Cavaliers",
+   "flagged": "2026-12-09T01:09:07Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 244,
+   "paid": 0.44,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-cle-mia-2026-12-10",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937111",
+   "sport": "nba",
+   "league": null,
+   "away": "CLE",
+   "home": "MIA",
+   "away_name": "Cleveland Cavaliers",
+   "home_name": "Miami Heat",
+   "game_start": "2026-12-11T00:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -921,7 +962,7 @@
    "best_rank": 12,
    "usd": 650,
    "paid": 0.52,
-   "ask": 0.59,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
    "other": null,
@@ -964,8 +1005,8 @@
    "link": "https://polymarket.us/event/nba-den-gsw-2026-12-10",
    "other": null,
    "kalshi_against": {
-    "move": 7.5,
-    "now": 58.0,
+    "move": 7.0,
+    "now": 57.5,
     "state": "held"
    },
    "logged": true,
@@ -1195,6 +1236,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 233
+   }
+  },
+  "401937111|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 244
    }
   },
   "401937114|ml": {
