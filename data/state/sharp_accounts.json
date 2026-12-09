@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T18:55:55Z",
+ "built": "2026-12-09T19:03:57Z",
  "rows": [
   {
    "cond": "0x36cae7ae334e59325697e8f9bc06474c435e28ac3ff4656b07086cfedcd73a0a",
@@ -89,7 +89,7 @@
    "best_rank": 3,
    "usd": 260,
    "paid": 0.74,
-   "ask": 0.77,
+   "ask": 0.76,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-psv-atm-2026-12-09",
    "other": null,
@@ -108,6 +108,44 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x0b319586a728586337fc5aef55b21837517fb28f97f86bc1364ba2239a14e94c",
+   "slug": "ucl-stu-lil-2026-12-09-more-markets",
+   "title": "VfB Stuttgart vs. Lille OSC - More Markets",
+   "mtype": "total",
+   "start": "2026-12-09T20:00:00Z",
+   "bet": "Under 3.5",
+   "side": "Under",
+   "flagged": "2026-12-09T18:56:05Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 132,
+   "usd": 3284,
+   "paid": 0.55,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/ucl-stu-lil-2026-12-09-more-markets",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401915365",
+   "sport": "soccer",
+   "league": "ucl",
+   "away": "LILL",
+   "home": "VFB",
+   "away_name": "Lille",
+   "home_name": "VfB Stuttgart",
+   "game_start": "2026-12-09T20:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1021,6 +1059,11 @@
     "n": 1,
     "best_rank": 57,
     "usd": 105
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 57,
+    "usd": 3296
    }
   },
   "401937107|ml": {
@@ -1145,6 +1188,13 @@
     "n": 1,
     "best_rank": 58,
     "usd": 161
+   }
+  },
+  "401915365|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 3284
    }
   }
  },
