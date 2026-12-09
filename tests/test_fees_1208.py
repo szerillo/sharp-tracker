@@ -76,12 +76,19 @@ class SharpATiers1208(unittest.TestCase):
             B.SHARP_A_TIER.clear(); B.SHARP_A_TIER.update(old)
 
     def test_promote_check_flags_only(self):
-        def row(i, won, clv): return dict(cat='sharp A', sport='nhl', size=0.0, won=won, price=0.5, clv=clv, start=f'2026-12-{1 + i // 10:02d}T{i % 10:02d}:00:00Z')
+        """12/9: the flag is ROI at our fill prices (bootstrap interval, plateau check); CLV is a diagnostic and never decides."""
+        def row(i, won, clv, ev=None): return dict(cat='sharp A', sport='nhl', size=0.0, won=won, price=0.5, clv=clv, event_id=ev or f'e{i}', start=f'2026-12-{1 + i // 10:02d}T{i % 10:02d}:00:00Z')
         good = [row(i, 1 if i % 3 else 0, 0.5 + (i % 4) / 10) for i in range(30)]
         r = {c['sport']: c for c in B.sharp_a_promote_check(good)['checks']}
-        self.assertTrue(r['nhl']['flag']); self.assertEqual(r['nhl']['n'], 30); self.assertIsNotNone(r['nhl']['clv_t'])
+        self.assertTrue(r['nhl']['flag']); self.assertEqual(r['nhl']['n'], 30); self.assertIsNotNone(r['nhl']['clv_t']); self.assertGreater(r['nhl']['roi_ci90'][0], 0)
         self.assertEqual(B.sharp_a_tier('nhl'), 'paper')                                  # flag never promotes
-        bad = [row(i, 1 if i % 3 else 0, -0.5 - (i % 4) / 10) for i in range(30)]
-        self.assertFalse({c['sport']: c for c in B.sharp_a_promote_check(bad)['checks']}['nhl']['flag'])
+        neg_clv = [row(i, 1 if i % 3 else 0, -0.5 - (i % 4) / 10) for i in range(30)]     # winning at our prices with negative CLV: still flagged
+        self.assertTrue({c['sport']: c for c in B.sharp_a_promote_check(neg_clv)['checks']}['nhl']['flag'])
+        pos_clv_losing = [row(i, 0 if i % 3 else 1, 2.0) for i in range(30)]              # great CLV, losing at our prices: never flagged
+        c = {c['sport']: c for c in B.sharp_a_promote_check(pos_clv_losing)['checks']}['nhl']
+        self.assertFalse(c['flag']); self.assertEqual(c['clv_role'], 'diagnostic only')
+        fading = [row(i, 1 if i < 26 else 0, 1.0) for i in range(39)]                     # won early, lost the latest third: plateau check blocks the flag
+        c = {c['sport']: c for c in B.sharp_a_promote_check(fading)['checks']}['nhl']
+        self.assertGreater(c['roi'], 0); self.assertFalse(c['plateau']); self.assertFalse(c['flag'])
         self.assertFalse({c['sport']: c for c in B.sharp_a_promote_check(good[:29])['checks']}['nhl']['flag'])   # needs 30
         self.assertNotIn('soccer', {c['sport'] for c in B.sharp_a_promote_check(good)['checks']})             # live sports not checked

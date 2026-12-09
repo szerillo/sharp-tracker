@@ -94,8 +94,9 @@ def tennis_cat(rule, start, old):
 # 'paper' = graded, no units. Soccer stays live. NFL, CFB, NBA and NHL sharp A stay PAPER "until it improves / shows an upward trend" (by sport
 # since the 11/10 paper switch: nfl -57.8% t -3.3, nba -37%, cfb -19%, nhl 0-7). CBB: Sean said "keep live", but CBB sharp A has been paper since
 # 11/10 (n about 9); it stays paper here until Sean confirms a new live lane. No rule is deleted; a sport not listed is paper.
-# Re-promotion is never automatic: sharp_a_promote_check() FLAGS a paper sport for Sean when its last SHARP_A_PROMOTE_N graded paper flags
-# have flat ROI > 0 AND mean CLV > 0 (t shown); the flag lands in bet_log.json 'sharp_a_tiers'.
+# Re-promotion is never automatic: sharp_a_promote_check() FLAGS a paper sport for Sean. 12/9: the flag is ROI at our fill prices over 30+
+# graded flags (90% bootstrap interval above 0, plateau check; sharp/lane_rules.py). CLV is shown as a diagnostic and no longer decides.
+# The flag lands in bet_log.json 'sharp_a_tiers'.
 SHARP_A_TIER = {'soccer': 'live', 'cbb': 'paper', 'nfl': 'paper', 'cfb': 'paper', 'nba': 'paper', 'nhl': 'paper'}
 SHARP_A_TIER_FROM = '2026-12-08T23:00:00Z'      # games starting from here follow SHARP_A_TIER; earlier games keep the call they had
 SHARP_A_PROMOTE_N = 30
@@ -104,24 +105,31 @@ def sharp_a_live(cat, sport, start, against=False):
     """A non-soccer sport set to 'live' in SHARP_A_TIER (soccer keeps its own rule, soccer_sharp_live)."""
     return cat == 'sharp A' and sport != 'soccer' and sharp_a_tier(sport) == 'live' and not (against and kalshi_blocks(start)) and (start or '') >= SHARP_A_TIER_FROM
 def sharp_a_promote_check(bets, now=None):
-    """Flag-only re-promotion check for paper sharp A sports: last N graded paper flags (by start), flat 1u ROI and mean CLV (points vs
-    the close, row 'clv'), each with its t. flag = n >= N and ROI > 0 and mean CLV > 0. Never changes a tier."""
+    """Flag-only re-promotion check for paper sharp A sports. 12/9 (Sean 12/8: tails are judged on ROI at OUR fill prices, CLV is a
+    diagnostic): the read is sharp/lane_rules.verdict on every graded sharp A flag in the sport (full sample, time order, profit per unit
+    risked at the logged price, fees in): n >= 30, a 90% bootstrap ROI interval above 0 and a plateau check (latest third > 0, 2 of 3
+    thirds > 0). Mean CLV is reported and never decides. Never changes a tier."""
+    try: import lane_rules as LR
+    except ImportError: from sharp import lane_rules as LR
     out = []
     for sp in sorted(set(SHARP_A_TIER) | {b.get('sport') for b in bets if b.get('cat') == 'sharp A' and b.get('sport')}):
         if sharp_a_tier(sp) != 'paper': continue
-        G = sorted([b for b in bets if b.get('cat') == 'sharp A' and b.get('sport') == sp and not b.get('size') and not b.get('excluded')
-                    and b.get('won') in (0, 1, 0.5) and b.get('price') and 0 < b['price'] < 1], key=lambda b: b.get('start') or '')[-SHARP_A_PROMOTE_N:]
+        G = sorted([b for b in bets if b.get('cat') == 'sharp A' and b.get('sport') == sp and not b.get('excluded')
+                    and b.get('won') in (0, 1, 0.5) and b.get('price') and 0 < b['price'] < 1], key=lambda b: b.get('start') or '')
+        u = [_flat1(b['price'], b['won']) for b in G]; rk = [0.0 if b['won'] == 0.5 else (1.0 if b['price'] <= 0.5 else b['price'] / (1 - b['price'])) for b in G]
+        ret = [x / r for x, r in zip(u, rk) if r]; grp = [b.get('event_id') or b.get('id') or i for i, (b, r) in enumerate(zip(G, rk)) if r]
+        c = [b['clv'] for b in G if b.get('clv') is not None]
+        v = LR.verdict(ret, grp, clv=c)
         def t_(x):
             if len(x) < 2: return None
-            m = sum(x) / len(x); sd = (sum((v - m) ** 2 for v in x) / (len(x) - 1)) ** 0.5
+            m = sum(x) / len(x); sd = (sum((y - m) ** 2 for y in x) / (len(x) - 1)) ** 0.5
             return round(m / (sd / len(x) ** 0.5), 2) if sd else None
-        u = [_flat1(b['price'], b['won']) for b in G]; rk = [0.0 if b['won'] == 0.5 else (1.0 if b['price'] <= 0.5 else b['price'] / (1 - b['price'])) for b in G]
-        c = [b['clv'] for b in G if b.get('clv') is not None]
-        roi = round(100 * sum(u) / sum(rk), 1) if G and sum(rk) else None; clv = round(sum(c) / len(c), 2) if c else None
-        out.append(dict(sport=sp, tier='paper', n=len(G), needed=SHARP_A_PROMOTE_N, w=sum(b['won'] == 1 for b in G), l=sum(b['won'] == 0 for b in G),
-                        units=round(sum(u), 2), roi=roi, roi_t=t_(u), clv=clv, clv_t=t_(c), clv_n=len(c), first=G[0]['start'] if G else None, last=G[-1]['start'] if G else None,
-                        flag=bool(len(G) >= SHARP_A_PROMOTE_N and roi is not None and roi > 0 and clv is not None and clv > 0)))
-    return dict(tiers=dict(SHARP_A_TIER), tier_from=SHARP_A_TIER_FROM, rule=f'flag (never auto-promote) when the last {SHARP_A_PROMOTE_N} graded paper flags have ROI > 0 and mean CLV > 0', checks=out)
+        out.append(dict(sport=sp, tier='paper', n=len(G), needed=LR.MIN_N, w=sum(b['won'] == 1 for b in G), l=sum(b['won'] == 0 for b in G),
+                        units=round(sum(u), 2), roi=v.get('roi'), roi_t=v.get('t'), roi_ci90=v.get('ci90'), thirds=v.get('thirds'), plateau=v.get('plateau'),
+                        clv=v.get('clv'), clv_t=t_(c), clv_n=len(c), clv_role='diagnostic only', first=G[0]['start'] if G else None, last=G[-1]['start'] if G else None,
+                        read=v['flag'], why=v['why'], flag=bool(v['flag'] == 'PROMOTE?')))
+    return dict(tiers=dict(SHARP_A_TIER), tier_from=SHARP_A_TIER_FROM,
+                rule='flag (never auto-promote) when 30+ graded flags have a 90% bootstrap ROI interval above 0 at our fill prices and the plateau holds; CLV is a diagnostic', checks=out)
 def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False, money_with=False):
     if cat == 'sharp A' and (start or '') >= SHARP_A_TIER_FROM and sharp_a_tier(sport) == 'paper': return 0.0   # 12/8: per-sport sharp A tier
     if soccer_sharp_live(cat, sport, start, against): return 0.25
