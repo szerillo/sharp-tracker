@@ -21,3 +21,14 @@ From Kirk's ESPN risk audit (12/3): every board game, bet and grade is keyed on 
 orphans rows. After launch: our own game key (sport + date + home + away, from the schedule we already build), with ESPN, Odds API,
 Kalshi, Novig and Pinnacle ids as aliases on it. sharp/results_backup.py's team + start-time matcher is the starting point. Not started;
 only Sean can start it.
+
+## Props sizing follow-ups (queued 12/9/2026, after launch)
+
+From the 12/9 props sizing run (branch props-sizing-1209, docs/research/PROPS_SIZING_2026-12-09.md). Not started; only Sean can start these.
+
+- Adopt the own-slope fix in the shrink rule: slope used = the smaller of the sub-market's own slope and 0.5 x pooled. As written, a
+  sub-market under 200 fills never looks at its own results (the negative control kept a 0.30u stake on a zero-edge sub-market).
+- Rerun the sizing script when any props sub-market reaches 200 graded fills (today: threes 35, shots on goal 50, saves 5, anytime TD 28).
+- Log a confirmed fill price for props rows; bet_log holds the book price at flag time only.
+- Fill in close fair on the 42 auto-lane fills that lack it, so the CLV slope rests on more than 24 later-half rows.
+- Replace the assumed 100u bankroll with Sean's number before any RCK stake is used.
