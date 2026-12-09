@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T00:16:06Z",
+ "built": "2026-12-09T00:24:33Z",
  "rows": [
   {
    "cond": "0x015c1847a2920b201a4233979ccac49175000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 128,
    "paid": 0.34,
-   "ask": 0.37,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
    "other": null,
@@ -79,6 +79,100 @@
    "books": null
   },
   {
+   "cond": "0x9abe216ea260bd54c02653e8be1c564b6f22293991a587b431890d7a015256a1",
+   "slug": "nhl-bos-fla-2026-12-08",
+   "title": "Bruins vs. Panthers",
+   "mtype": "ml",
+   "start": "2026-12-09T00:00:00Z",
+   "bet": "Bruins ML",
+   "side": "Bruins",
+   "flagged": "2026-12-08T16:21:42Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 79,
+   "usd": 1635,
+   "paid": 0.421,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-bos-fla-2026-12-08",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892883",
+   "sport": "nhl",
+   "league": null,
+   "away": "BOS",
+   "home": "FLA",
+   "away_name": "Boston Bruins",
+   "home_name": "Florida Panthers",
+   "game_start": "2026-12-09T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "inside_fair": false,
+   "fair_board": 0.4206,
+   "books": {
+    "at": "2026-12-08T23:23:21Z",
+    "fair": 0.4359,
+    "q": {
+     "Novig": 0.4474,
+     "DK": 0.4545,
+     "FD": 0.4545,
+     "Kalshi": 0.4572
+    }
+   }
+  },
+  {
+   "cond": "0x015f9b4e5f1418bd25d33aedd0768d878f000000000000000000000000000000",
+   "slug": "nba-bos-atl-2026-12-08",
+   "title": "Celtics vs. Hawks",
+   "mtype": "ml",
+   "start": "2026-12-09T00:00:00Z",
+   "bet": "Hawks ML",
+   "side": "Hawks",
+   "flagged": "2026-12-08T17:21:54Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 31,
+   "usd": 883,
+   "paid": 0.38,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937079",
+   "sport": "nba",
+   "league": null,
+   "away": "BOS",
+   "home": "ATL",
+   "away_name": "Boston Celtics",
+   "home_name": "Atlanta Hawks",
+   "game_start": "2026-12-09T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "inside_fair": false,
+   "fair_board": 0.3554,
+   "books": {
+    "at": "2026-12-08T23:23:38Z",
+    "fair": 0.3563,
+    "q": {
+     "Novig": 0.3669,
+     "DK": 0.369,
+     "Kalshi": 0.3761,
+     "Caesars": 0.3788
+    }
+   }
+  },
+  {
    "cond": "0x1bc5b23627d4c7a1a6869e30b39156b367e227d1b79b27f0b1ac6cc6e9d97a80",
    "slug": "nhl-chi-pit-2026-12-08",
    "title": "Blackhawks vs. Penguins",
@@ -115,13 +209,13 @@
    "inside_fair": false,
    "fair_board": 0.3246,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.3202,
+    "at": "2026-12-09T00:07:01Z",
+    "fair": 0.3113,
     "q": {
-     "Novig": 0.3265,
-     "DK": 0.339,
-     "Caesars": 0.3448,
-     "Kalshi": 0.35
+     "Novig": 0.3215,
+     "Caesars": 0.3333,
+     "FD": 0.3356,
+     "DK": 0.339
     }
    }
   },
@@ -162,12 +256,12 @@
    "inside_fair": false,
    "fair_board": 0.4907,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.4902,
+    "at": "2026-12-09T00:07:01Z",
+    "fair": 0.4903,
     "q": {
      "Novig": 0.5025,
      "FD": 0.505,
-     "Kalshi": 0.51,
+     "Kalshi": 0.5075,
      "DK": 0.5122
     }
    }
@@ -252,11 +346,11 @@
    "inside_fair": false,
    "fair_board": 0.506,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
+    "at": "2026-12-09T00:07:01Z",
     "fair": null,
     "q": {
      "Novig": 0.5624,
-     "Kalshi": 0.58
+     "Kalshi": 0.5772
     }
    }
   },
@@ -297,11 +391,11 @@
    "inside_fair": false,
    "fair_board": 0.4379,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.4355,
+    "at": "2026-12-09T00:07:01Z",
+    "fair": 0.4318,
     "q": {
      "Novig": 0.4424,
-     "Kalshi": 0.46
+     "Kalshi": 0.4572
     }
    }
   },
@@ -405,11 +499,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3383,
+   "fair_board": 0.3377,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.3383,
+    "at": "2026-12-09T00:07:01Z",
+    "fair": 0.3377,
     "q": {
      "DK": 0.3448,
      "Novig": 0.3518,
@@ -452,11 +546,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3586,
+   "fair_board": 0.3607,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.3586,
+    "at": "2026-12-09T00:07:01Z",
+    "fair": 0.3607,
     "q": {
      "Caesars": 0.3704,
      "Novig": 0.372,
@@ -803,11 +897,11 @@
    "inside_fair": false,
    "fair_board": 0.5194,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
+    "at": "2026-12-09T00:07:01Z",
     "fair": null,
     "q": {
-     "Novig": 0.5774,
-     "Kalshi": 0.59
+     "Kalshi": 0.5772,
+     "Novig": 0.5823
     }
    }
   },
@@ -848,113 +942,6 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0x9abe216ea260bd54c02653e8be1c564b6f22293991a587b431890d7a015256a1",
-   "slug": "nhl-bos-fla-2026-12-08",
-   "title": "Bruins vs. Panthers",
-   "mtype": "ml",
-   "start": "2026-12-09T00:00:00Z",
-   "bet": "Bruins ML",
-   "side": "Bruins",
-   "flagged": "2026-12-08T16:21:42Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 79,
-   "usd": 1635,
-   "paid": 0.421,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nhl-bos-fla-2026-12-08",
-   "other": null,
-   "kalshi_against": {
-    "move": 8.5,
-    "now": 73.5,
-    "state": "held"
-   },
-   "logged": true,
-   "event_id": "401892883",
-   "sport": "nhl",
-   "league": null,
-   "away": "BOS",
-   "home": "FLA",
-   "away_name": "Boston Bruins",
-   "home_name": "Florida Panthers",
-   "game_start": "2026-12-09T00:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": true,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.4206,
-   "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.4336,
-    "q": {
-     "Novig": 0.4424,
-     "DK": 0.4545,
-     "Kalshi": 0.46,
-     "FD": 0.463
-    }
-   }
-  },
-  {
-   "cond": "0x015f9b4e5f1418bd25d33aedd0768d878f000000000000000000000000000000",
-   "slug": "nba-bos-atl-2026-12-08",
-   "title": "Celtics vs. Hawks",
-   "mtype": "ml",
-   "start": "2026-12-09T00:00:00Z",
-   "bet": "Hawks ML",
-   "side": "Hawks",
-   "flagged": "2026-12-08T17:21:54Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 31,
-   "usd": 883,
-   "paid": 0.38,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-bos-atl-2026-12-08",
-   "other": null,
-   "kalshi_against": {
-    "move": 5.5,
-    "now": 64.5,
-    "state": "drift"
-   },
-   "logged": true,
-   "event_id": "401937079",
-   "sport": "nba",
-   "league": null,
-   "away": "BOS",
-   "home": "ATL",
-   "away_name": "Boston Celtics",
-   "home_name": "Atlanta Hawks",
-   "game_start": "2026-12-09T00:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "inside_fair": false,
-   "fair_board": 0.3554,
-   "books": {
-    "at": "2026-12-08T23:07:03Z",
-    "fair": 0.3605,
-    "q": {
-     "Novig": 0.372,
-     "DK": 0.3774,
-     "Caesars": 0.3788,
-     "Kalshi": 0.38
-    }
-   }
   },
   {
    "cond": "0xc527fbe1ea6a691c85a1bace10f1037b48ff918e8c9161411a7fbe4e2d8dd7a4",
@@ -1050,7 +1037,7 @@
    "inside_fair": false,
    "fair_board": 0.8088,
    "books": {
-    "at": "2026-12-08T23:07:03Z",
+    "at": "2026-12-09T00:07:01Z",
     "fair": 0.798,
     "q": {
      "Novig": 0.8048,
