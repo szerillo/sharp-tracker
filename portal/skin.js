@@ -1,0 +1,94 @@
+/* Winners Circle skin (shipped Dec 9): kit masthead + a fair-price strip from data/state/dashboard.json (real board). */
+(function () {
+  if (!window.PK) return;
+  const hdr = document.querySelector('header.hdr');
+  PK.mount(hdr, PK.mast({
+    word: 'Winners', em: ' Circle', href: './', tagline: 'Sharp tracker · fair prices from the sharpest books',
+    icon: window.pkIcon ? pkIcon('flag', 'x2') : '',
+    util: [['Today', '?tab=today'], ['Bet tracker', '?tab=tracker'], ['Systems', '?tab=systems'], ['Market moves', '?tab=moves']],
+  }), 'before');
+  const tb = document.getElementById('theme'), ud = document.querySelector('.pk-util .pk-wrap');
+  if (tb && ud) ud.appendChild(tb);   // the reader's Day/Night switch lives on in the utility bar
+  fetch('data/state/dashboard.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
+    const am = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
+    const games = (d.board || []).filter(g => !g.closed).slice(0, 12).map(g => {
+      const ml = s => (g.markets || []).find(m => m.market === 'ml' && m.side === s);
+      const a = ml('away'), h = ml('home');
+      if (!a || !h) return null;
+      const t = new Date(g.start_utc).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+      return { st: t, lines: [[g.away, am(a.fair_american)], [g.home, am(h.fair_american)]] };
+    }).filter(Boolean);
+    if (!games.length) return;
+    PK.mount(document.querySelector('.pk-mast'), PK.strip((d.label || '') + ' fair ML', games), 'after');
+  }).catch(() => {});
+})();
+
+/* Results desk (Dec 8, ideas borrowed as concepts from Rusty Bill's Props Lab, drawn in our portal style):
+   freshness wire line, one stand-alone card back per lane (never summed), recorded price + venue + time + CLV on every bet,
+   plain fine print. Shown on the Bet tracker tab only. Data: data/state/bet_log.json (board_status 'bet' rows, as placed). */
+(function () {
+  if (!window.PK) return;
+  const E = PK.esc, ET = { timeZone: 'America/New_York' };
+  const fmt = iso => iso ? new Date(iso).toLocaleString('en-US', { ...ET, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' ET' : 'n/a';
+  const am = p => p == null ? '—' : (p > 0.5 ? '−' + Math.round(100 * p / (1 - p)) : '+' + Math.round(100 * (1 - p) / p));
+  const sg = (v, d = 2) => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(d);
+  const cls = v => v > 0 ? 'pk-up' : v < 0 ? 'pk-down' : '';
+  // keep in step with sharp/bet_log.py TIER_1125_RULES (tier_recheck.py lane())
+  const LABS = new Set(['bounce15_1h', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_pl_dog_bigml', 'nba_1h_under_hot_over', 'cfb_road_dog_low_total', 'cbb_under_good_over_drop', 'cfb_road_streak_dog', 'nba_under_good_home_over_small', 'wind1014_cold']);
+  const lane = r => {
+    const s = r.src, c = r.cat || '', sp = r.sport;
+    if (s === 'system' || s === 'curve') { if (LABS.has(r.rule)) return 'Bet Labs live systems'; return { 'system A': 'Tracker system A', 'system B': 'Tracker system B', 'lean C': 'Tracker lean C' }[c] || 'Tracker ' + c; }
+    if (s === 'sharp') return sp === 'soccer' ? 'Soccer sharp A/B' : sp === 'nba' && c === 'sharp B' ? 'NBA sharp B' : 'Sharp flags, other sports (before the 11/10 paper switch)';
+    return { tennis: 'Tennis (serve dog)', props: 'Props lane', mma: 'MMA lean C' }[s] || 'Other (' + s + ')';
+  };
+  const risk = r => r.price > 0.5 ? r.size * r.price / (1 - r.price) : r.size;
+  let BL = null, host = null;
+  function block(name, L, i) {
+    const G = L.filter(r => [0, 0.5, 1].includes(r.won) && r.units != null && r.price > 0 && risk(r) > 0);
+    const w = G.filter(r => r.won === 1).length, l = G.filter(r => r.won === 0).length, p = G.length - w - l;
+    const u = G.reduce((a, r) => a + r.units, 0), rk = G.reduce((a, r) => a + risk(r), 0);
+    const C = G.filter(r => typeof r.clv_nv === 'number'), clv = C.length ? C.reduce((a, r) => a + r.clv_nv, 0) / C.length : null;
+    const pend = L.length - G.length;
+    return `<section class="pk-cardback rd-lane">
+  <div class="pk-cb-head"><span class="pk-cb-no">No. ${i + 1}</span><span class="pk-cb-name">${E(name)}</span></div>
+  <p class="pk-cb-bio">${G.length} graded bets · ${pend} ungraded or void · first ${E((G.map(r => r.start).sort()[0] || '').slice(0, 10) || 'n/a')}</p>
+  <div class="pk-tw"><table class="pk-table rd-stat"><thead><tr><th>Record</th><th>Win rate</th><th>Net units</th><th>ROI</th><th>Avg. CLV</th></tr></thead>
+  <tbody><tr><td>${w}–${l}${p ? '–' + p : ''}</td><td>${G.length ? (100 * w / Math.max(1, w + l)).toFixed(1) + '%' : '—'}</td>
+  <td class="${cls(u)}">${sg(u)}u</td><td class="${cls(u)}">${rk ? sg(100 * u / rk, 1) + '%' : '—'}</td>
+  <td class="${cls(clv)}">${clv == null ? '—' : sg(clv) + ' pts'} <span class="pk-unit">(${C.length})</span></td></tr></tbody></table></div>
+</section>`;
+  }
+  function render() {
+    if (!BL) return;
+    const rows = (BL.rows || []).filter(r => r.board_status === 'bet');
+    const by = {}; rows.forEach(r => (by[lane(r)] = by[lane(r)] || []).push(r));
+    const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+    const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
+    const recent = rows.filter(r => r.flagged).sort((a, b) => b.flagged.localeCompare(a.flagged)).slice(0, 12);
+    const res = r => r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
+    const html = `<div id="rd-desk" class="rd-desk">
+  <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
+  <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together</small></h2>
+    <div class="pk-modbd"><p class="rd-rule"><b>Staking rule.</b> Sizes are the board's units as placed. A favorite bets to win its size; plus money risks its size. ROI = net units ÷ units risked. CLV = no-vig closing probability minus the probability we paid, in points; the count of bets with a close is in brackets.</p>
+    <div class="rd-lanes">${names.map((n, i) => block(n, by[n], i)).join('')}</div></div></section>
+  <section class="pk-mod"><h2>Recorded bets <small>newest first · price, venue and time as recorded</small></h2>
+    <div class="pk-tw"><table class="pk-table rd-rec"><thead><tr><th>Bet</th><th>Lane</th><th>Recorded price</th><th>Result</th><th>Units</th><th>CLV</th></tr></thead><tbody>
+    ${recent.map(r => `<tr><td class="rd-bet">${E(r.bet || r.game)}${r.game && !(r.bet || '').includes(r.game) ? `<span>${E(r.game)} · ${E((r.sport || '').toUpperCase())}</span>` : ''}</td><td>${E(lane(r))}</td>
+      <td class="rd-price"><b>${am(r.price)}</b> · ${E(r.venue || '?')}<span>${E(fmt(r.flagged))}</span></td><td>${res(r)}</td>
+      <td class="${cls(r.units)}">${r.won == null ? '—' : sg(r.units) + 'u'}</td><td class="${cls(r.clv_nv)}">${typeof r.clv_nv === 'number' ? sg(r.clv_nv) + ' pts' : '—'}</td></tr>`).join('')}
+    </tbody></table></div></section>
+  <div class="pk-cartoon rd-fine"><span><b>The fine print.</b> Prices are the ones we recorded when the board flagged each bet, with the venue and the time (ET). Prices move, so the price open now may differ or the market may be closed. Results use the sizes shown. Samples per lane are small, and past results don't predict future results. This is a personal tracker, not betting advice. Bet legally and only what you can afford to lose.</span></div>
+</div>`;
+    document.getElementById('rd-desk')?.remove();
+    PK.mount(document.getElementById('view'), html, 'before');
+  }
+  function sync() {
+    const on = document.querySelector('#tabs button.on');
+    const isTracker = on ? /tracker/i.test(on.textContent) : new URLSearchParams(location.search).get('tab') === 'tracker';
+    const d = document.getElementById('rd-desk');
+    if (isTracker && !d) render(); else if (!isTracker && d) d.remove();
+  }
+  fetch('data/state/bet_log.json', { cache: 'no-store' }).then(r => r.json()).then(d => { BL = d; sync(); }).catch(() => {});
+  const t = document.getElementById('tabs');
+  if (t) new MutationObserver(sync).observe(t, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+})();

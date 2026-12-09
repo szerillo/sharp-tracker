@@ -1,0 +1,101 @@
+/* Winners Circle (sharp tracker) skin on the portal kit (shipped Dec 9; light newsprint by default, dark only when the reader picked it). Loaded after the inline <style>. */
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --pk-team:#00813a;--pk-team2:#111111;
+  --bg:var(--pk-paper)!important;--panel:var(--pk-white)!important;--panel2:#f1ede1!important;--border:var(--pk-rule)!important;--text:var(--pk-ink)!important;
+  --muted:var(--pk-ink2)!important;--faint:#8a8576!important;--hover:var(--pk-hl)!important;--line:var(--pk-rule)!important;--onfg:#fff!important;
+  --okbg:var(--pk-white)!important;--badbg:var(--pk-white)!important;--warnbg:var(--pk-white)!important;color-scheme:light}
+html body{background:var(--pk-paper)!important;color:var(--pk-ink);font-family:var(--pk-body)!important;font-variant-numeric:tabular-nums}
+/* old header (Poppins italic + theme toggle) -> kit masthead with the checkered racing stripe kept as the brand piping */
+header.hdr{display:none!important}
+.pk-stripes{height:10px;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0 0/10px 10px}
+/* fonts: Poppins/Mona Sans out */
+h1,h2,.sec-h .name,.tile .k,.card .bet,.brow .bet,.ghead .gname,.slipt .c-bet .bet,.betbtn,.stat,.tabs button{font-family:var(--pk-head)!important}
+.card .bet,.brow .bet,.slipt .c-bet .bet{font-family:var(--pk-serif)!important;font-weight:700!important;letter-spacing:0}
+.wrap{padding:0 10px 60px!important;max-width:1360px}
+/* pill tabs -> folder tabs that scroll in one row */
+#tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:0!important;margin:0 -10px 10px!important;padding:6px 6px 0;border-bottom:3px solid var(--pk-team);max-width:calc(100% + 20px)}
+#tabs::-webkit-scrollbar{display:none}
+#tabs button{flex:0 0 auto;min-height:44px;border-radius:0!important;border:1px solid var(--pk-rule)!important;border-bottom:0!important;background:var(--pk-paper2)!important;color:var(--pk-ink)!important;
+  font:700 13px/1 var(--pk-head)!important;letter-spacing:.05em;text-transform:uppercase;padding:0 12px!important;margin-right:2px;box-shadow:none!important}
+#tabs button.on{background:var(--pk-team)!important;border-color:var(--pk-team)!important;color:#fff!important}
+/* secondary filters (sports, time windows): square agate toggles, not pills */
+.tabs:not(#tabs) button,.tabs.inline button,.sub2 button{border-radius:0!important;box-shadow:none!important;border:1px solid var(--pk-ink)!important;background:var(--pk-white)!important;color:var(--pk-ink)!important;
+  font:600 12px/1 var(--pk-head)!important;letter-spacing:.04em;text-transform:uppercase;min-height:36px;padding:0 10px!important}
+.tabs:not(#tabs) button.on,.tabs.inline button.on,.sub2 button.on{background:var(--pk-ink)!important;color:#fff!important}
+.tabs.inline.when button.on .small{color:#fff!important}
+/* sections: rounded panels -> black title-bar modules */
+.sec,.gcard,.card,.tile,.summary,.banner,.lad,.chip,.badge,.pill,.stat,.act,.newpill,.controls select,.controls input,.bar{border-radius:0!important}
+.sec,.gcard{border:1px solid var(--pk-bar)!important;box-shadow:none!important}
+.sec-h,.ghead{background:var(--pk-bar)!important;color:#fff!important;border-left:8px solid var(--pk-team);border-bottom:0!important}
+.sec-h .meta,.sec-h .right,.ghead .small,.ghead .dim{color:#c9c2ae!important}
+.ghead .gname{color:#fff}
+.hdr2{border-bottom:3px solid var(--pk-bar);padding-bottom:4px}
+.hdr2::after{display:none}
+.hdr2 h2{font:700 20px/1 var(--pk-head)!important;letter-spacing:.04em;text-transform:uppercase}
+th{background:var(--pk-team2)!important;color:#fff!important;font:700 11px var(--pk-head)!important;letter-spacing:.05em;text-transform:uppercase}
+tbody tr:nth-child(even)>td{background:var(--pk-zebra)}
+tr:hover td{background:var(--pk-hl)!important}
+.tile{border:1px solid var(--pk-bar)!important;background:var(--pk-white)}
+.tile .k{font:400 24px var(--pk-display)!important}
+.summary{border:2px solid var(--pk-ink)!important;border-left:8px solid var(--pk-team)!important;background:var(--pk-white)!important}
+.banner{border:2px solid var(--pk-ink)!important;background:var(--pk-white)!important}
+.pill{background:var(--pk-white)!important;border:1px solid var(--pk-ink2)!important;font:600 12px var(--pk-head)!important;text-transform:uppercase;letter-spacing:.03em}
+/* bet buttons: from neon pill to a printed ticket button */
+.betbtn{border-radius:0!important;background:var(--pk-hl)!important;color:var(--pk-ink)!important;border:2px solid var(--pk-ink)!important;box-shadow:2px 2px 0 var(--pk-ink);font:700 12px/1 var(--pk-head)!important;text-transform:uppercase;letter-spacing:.04em;padding:6px 9px!important}
+.betbtn:hover{background:var(--pk-white)!important}
+/* status chips -> verdict stamps */
+.act,.stat,.newpill{font:400 9.5px/1 var(--pk-pixel)!important;letter-spacing:.04em;text-transform:uppercase;padding:4px 5px 3px!important;background:transparent!important;border:2px solid currentColor!important;box-shadow:none!important}
+.act-bet,.stat-fit{color:var(--pk-up)!important} .act-hold,.stat-held{color:var(--pk-down)!important} .act-pass,.act-watch,.stat-gone{color:var(--pk-ink2)!important} .stat-lapsed,.stat-wait{color:#9a6a00!important}
+.act{transform:rotate(-3deg)}
+.chip.best{box-shadow:none!important;border:2px solid var(--pk-up)!important;background:var(--pk-white)!important}
+/* mobile overflow fix: the slip table was 30px wider than the phone */
+.cardcol,.cardgrid>div{min-width:0}
+.sec{max-width:100%}
+.slipt{table-layout:auto}
+@media (max-width:760px){.slipt .c-game,.slipt .c-price,.slipt .c-rec,.slipt .c-when{width:auto!important}.slipt td,.slipt th{white-space:normal!important;word-break:break-word}}
+/* Results desk (Dec 8): freshness wire line, stand-alone lane card backs, recorded-price ledger, fine print */
+.rd-desk{margin:0 0 14px}
+.rd-wire{margin:0 0 10px;padding:6px 8px;border:2px solid var(--pk-ink);border-left:8px solid var(--pk-team);background:var(--pk-paper2);
+  font:600 12px/1.4 var(--pk-head);letter-spacing:.03em;text-transform:uppercase;display:flex;flex-wrap:wrap;gap:2px 8px}
+.rd-wire b{font:400 10px/1.6 var(--pk-pixel);color:var(--pk-team)}
+.rd-wire span{color:var(--pk-ink2)}
+.rd-rule{margin:0 0 10px;font:12.5px/1.45 var(--pk-body);max-width:72ch}
+.rd-lanes{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.rd-lanes{grid-template-columns:1fr 1fr}}
+.rd-lane{min-width:0}
+.rd-lane .pk-cb-name{font-size:16px}
+.rd-stat td{font-size:13px}
+.rd-rec td.rd-bet{white-space:normal;min-width:180px;font:700 12.5px/1.25 var(--pk-serif)}
+.rd-rec td.rd-price{text-align:left}
+.rd-rec td.rd-price span{display:block;font:11px var(--pk-body);color:var(--pk-ink2)}
+.rd-rec .pk-stamp{font-size:10px;padding:3px 4px 2px;border-width:2px}
+.rd-fine{display:block;border:1px dashed var(--pk-ink2);background:var(--pk-white);padding:8px 10px;font:12px/1.45 var(--pk-body);color:var(--pk-ink2)}
+.rd-fine b{color:var(--pk-ink)}
+.pk-tw{max-width:100%;overflow-x:auto}
+.rd-rec td.rd-bet span{display:block;font:11px var(--pk-body);color:var(--pk-ink2)}
+
+/* tokens used above: light values here, dark values below */
+:root{--pk-white:#fff;--pk-zebra:#f8f5ec}
+/* Day/Night switch (kept from the old header): a square printed button in the masthead utility bar */
+.pk-util #theme{display:inline-flex!important;align-items:center;margin:0 0 0 8px;width:auto;height:22px;padding:0 8px;border-radius:0!important;
+  border:1px solid #e9e4d6!important;background:transparent!important;color:#e9e4d6!important;font:600 11px/1 var(--pk-head)!important;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.pk-util #theme:hover{background:var(--pk-hl)!important;color:var(--pk-ink)!important}
+@media (max-width:480px){.pk-util .pk-wrap{overflow-x:auto;scrollbar-width:none}.pk-util .pk-wrap::-webkit-scrollbar{display:none}}
+/* Bet Labs tab: the segmented filters were pills and its bets table had no scroll frame (124px sideways at 390px before the skin) */
+.seg{border-radius:0!important;border:1px solid var(--pk-ink)!important;flex-wrap:wrap;max-width:100%;background:var(--pk-white)!important}
+.seg button{font:600 12px/1 var(--pk-head)!important;letter-spacing:.04em;text-transform:uppercase;min-height:36px;box-shadow:none!important;color:var(--pk-ink)!important}
+.seg button+button{border-left:1px solid var(--pk-ink)!important}
+.seg button.on{background:var(--pk-ink)!important;color:var(--pk-paper)!important}
+@media (max-width:760px){#view table.tbets{display:block;overflow-x:auto;max-width:100%}}
+/* Night: only when the reader chose it (saved awc-theme=dark). Same layout, ink and paper swapped, no neon. */
+:root[data-theme="dark"]{--pk-paper:#161512;--pk-paper2:#22201b;--pk-card:#1c1b17;--pk-ink:#ebe5d4;--pk-ink2:#a9a290;--pk-rule:#3d392f;--pk-bar:#000;
+  --pk-hl:#4a4113;--pk-up:#5cc274;--pk-down:#ff7a72;--pk-white:#1c1b17;--pk-zebra:#201e19;color-scheme:dark}
+:root[data-theme="dark"] .pk-mod,:root[data-theme="dark"] .pk-cartoon{background:var(--pk-white)}
+:root[data-theme="dark"] .pk-tab:hover{background:var(--pk-paper2)}
+:root[data-theme="dark"] .pk-table tbody tr:nth-child(even) td{background:var(--pk-zebra)}
+:root[data-theme="dark"] .pk-cardback .pk-table tbody tr:nth-child(even) td{background:transparent}
+:root[data-theme="dark"] .pk-chip{background:var(--pk-white)}
+:root[data-theme="dark"] .pk-mast .pk-tagline{color:var(--pk-ink2)}
+:root[data-theme="dark"] .betbtn{box-shadow:2px 2px 0 #000}
+:root[data-theme="dark"] .pk-stripes{background:repeating-conic-gradient(#000 0 25%,#ebe5d4 0 50%) 0 0/10px 10px}
+:root[data-theme="dark"] a{color:#8fc3ff}

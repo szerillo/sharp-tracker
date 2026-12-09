@@ -17,7 +17,7 @@
         --check:repeating-conic-gradient(#000 0 25%,#fff 0 50%) 0 0/14px 14px;
         --gcheck:repeating-conic-gradient(#000 0 25%,var(--green) 0 50%) 0 0/10px 10px;
         --okbg:#effbf4;--okbd:#a8e6c2;--badbg:#fff3f4;--badbd:#f5b5ba;--warnbg:#fff9ea;--warnbd:#f3d48a;--warnink:#6b4a00;--badink:#8a1520;--hover:#f7fdf9;--xbg:#e6f1fe;--xbd:#b9d8fb;--xink:#0059b3;--gonebg:#ececf1;--goneink:#3a3a42;--gonebd:#d4d5dc;--onfg:#fff;color-scheme:light}
-  /* dark mode (Sean, 11/4): follows the system setting, or the ☾ / ☀ switch in the header (remembered in this browser) */
+  /* dark mode (Sean, 11/4): follows the system setting, or the Day/Night switch in the header (remembered in this browser) */
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--border:#2a2f3a;--text:#e8e9ee;--muted:#9a9ca8;--faint:#6b6e7a;
         --green:#00c358;--greenink:#3ddc84;--black:#000;--bad:#ff6b76;--warn:#e0b352;--gold:#ffb724;--over:#3ddc84;--under:#ff9b5c;--x:#5aa9ff;
         --check:repeating-conic-gradient(#000 0 25%,#e8e9ee 0 50%) 0 0/14px 14px;
@@ -165,12 +165,17 @@
 .rb-title{font-weight:600}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.rtab td,.rtab th{padding:4px 8px}.rtab tr.click{cursor:pointer}
 .badge.b-tier{background:var(--panel2);border:1px solid var(--line);font-weight:600}.notcounted{opacity:.55}
 </style>
+
+
+
+
+<!-- portal-kit --><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo+Narrow:wght@400;600;700&family=Libre+Franklin:wght@400;600;700&family=Silkscreen&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap"><link rel="stylesheet" href="portal/portal.css?v=1209"><link rel="stylesheet" href="portal/skin.css?v=1209"><!-- /portal-kit -->
 </head>
 <body>
-<script>(function(){try{var t=localStorage.getItem('awc-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<script>(function(){var t=null;try{t=localStorage.getItem('awc-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script><!-- Dec 9 portal skin: a saved Night choice is kept; otherwise the light newsprint default -->
 <header class="hdr"><div class="hdr-in"><img src="data:image/png;base64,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" alt="">
   <h1>Action Winners Circle<span id="sporthdr"><span id="sportname">…</span></span></h1>
-  <button id="theme" class="theme" type="button" aria-label="Switch between light and dark mode" title="Light / dark">☾</button></div>
+  <button id="theme" class="theme" type="button" aria-label="Switch between light and dark mode" title="Light / dark">Night</button></div>
   <div class="flag"></div><div class="flag2"></div></header>
 <div class="wrap">
   <div class="tabs" id="tabs"></div>
@@ -354,7 +359,7 @@ function betHref(venue, ev, market) {
 function betLink(venue, ev, market, label) {
   const u = betHref(venue, ev, market); if (!u) return '';
   const via = ['Kalshi', 'Polymarket', 'Novig'].includes(venue) ? '' : ' title="Opens the Action Network game page (every book\'s bet button is there)"';
-  return `<a class="betbtn"${via} target="_blank" rel="noopener" href="${esc(u)}" onclick="event.stopPropagation()">${label || 'Bet at ' + esc(venue)} ↗</a>`;
+  return `<a class="betbtn"${via} target="_blank" rel="noopener" href="${esc(u)}" onclick="event.stopPropagation()">${label || 'Bet at ' + esc(venue)} &rsaquo;</a>`;
 }
 function priceChip(f) {
   if (f.now === undefined) return '';
@@ -606,7 +611,7 @@ function sysRow({g, f, tag}) {
       ['Polymarket sharps', sp],
       ['Other numbers', (f.ladder || []).length ? (f.ladder || []).map(x => `${esc(betText({...f, line: x.line}, g))}: ${am(x.price)} ${VS(x.venue)}${x.loss != null ? ` <span class="${x.loss <= 0.02 ? 'ok-chip' : 'dim'}">(${x.loss <= 0 ? '+' : '-'}${Math.abs(100 * x.loss).toFixed(1)}% vs the flagged number)</span>` : ''}`).join('<br>') : ''], ['Flagged', f.ts ? `${DAYT(f.ts)} at ${VS(f.venue)} ${am(f.price)}` : `${VS(f.venue)} ${am(f.price)}`],
       ['Status', untr ? `Untracked, not a bet: ${esc(untr)} take opposite sides of this game, so both sides are untracked (Sean, 11/18). No fill is graded and neither side counts in any record, until a backtest shows a stronger tier should override.` : kAg ? 'Held, not a bet: Kalshi moved the other way. Since 11/14 that is the only market signal that holds a bet (29-67 against it across systems and paper); the fill stays in the ledger and is graded' : windWait(tag, g.start_utc) ? `Wait to bet: wind does not lock until ${WIND_LOCK_H} hours before kickoff, because the forecast can still move. Flagged and logged now; bet it once inside ${WIND_LOCK_H} hours if the trigger still holds.` : f.lapsed ? 'The trigger is no longer met on the latest data (for wind: the forecast moved out of the band). Stays in the ledger and is graded either way; not a new bet.' : (f.now === null ? 'No bettable price right now. Still counted at the flagged price.' : '')],
-      ['Links', r.labs ? `<a target="_blank" href="https://sportsinsights.actionnetwork.com/betlabs/screen?ScreenId=${r.labs.id}">Bet Labs screen ↗</a>` : '']])});
+      ['Links', r.labs ? `<a target="_blank" href="https://sportsinsights.actionnetwork.com/betlabs/screen?ScreenId=${r.labs.id}">Bet Labs screen &rsaquo;</a>` : '']])});
 }
 function gameHead(x) {
   return `<div class="ghead"><span class="badge b-sport">${SPORT_LABEL[x.sport] || x.sport}</span>${x.league && LEAGUE_LABEL[x.league] ? `<span class="badge b-gate">${LEAGUE_LABEL[x.league]}</span>` : ''}
@@ -719,7 +724,7 @@ function renderToday() {
   const tRow = r => { const b = r.best, p = b ? (b.venue === 'Kalshi' ? b.ask : b.cost) : null, lg = r.logged;
     const fl = lg ? `<b>${toAm(lg.price)}</b> <span class="small dim">${VS(lg.venue)}</span>` : (b ? `<b>${toAm(b.cost)}</b> <span class="small dim">${VS(b.venue)}</span>` : '');
     const st = !r.flag ? '<span class="neg">price gone</span>' : (lg && b && b.cost > lg.price + 0.002 ? `<span class="moved-chip">now ${toAm(b.cost)} ${VS(b.venue)}</span>` : '<span class="ok-chip">still there</span>');
-    const link = r.flag && b && b.venue === 'Kalshi' && b.ticker ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://kalshi.com/markets/${b.ticker.toLowerCase().split('-')[0]}/x/${b.ticker.toLowerCase().split('-').slice(0, -1).join('-')}">Bet at Kalshi ↗</a>` : (r.flag && b && b.venue === 'Novig' ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://novig.com/">Bet at Novig ↗</a>` : '');
+    const link = r.flag && b && b.venue === 'Kalshi' && b.ticker ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://kalshi.com/markets/${b.ticker.toLowerCase().split('-')[0]}/x/${b.ticker.toLowerCase().split('-').slice(0, -1).join('-')}">Bet at Kalshi &rsaquo;</a>` : (r.flag && b && b.venue === 'Novig' ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="https://novig.com/">Bet at Novig &rsaquo;</a>` : '');
     return sRow({timing: r, id: `t|${r.event_id}|${r.fav_name}`, flagged: r.flagged || r.ts, tier: 'C', start: r.start, sportLabel: (r.tour || 'tennis').toUpperCase(), game: `${esc(r.fav_name || '')} vs ${esc(r.opp_name || '')}`,
       bet: `${esc(r.fav_name || 'Favourite')} set 1`, sub: 'Set 1 winner · tier C · paper, no units', gone: !r.flag, status: r.flag ? null : ['gone', 'Price gone: no longer under the curve'], size: '<span class="dim">paper</span>', price: fl ? fl + `<div class="small">${st}</div>` : '', link,
       why: `Set-1 price under fair (${r.fair_src && r.fair_src.startsWith('Tennis Abstract') ? 'Tennis Abstract model' : 'curve'}): fair ${(100 * r.fair).toFixed(1)}%, ${b ? `best ${(100 * b.cost).toFixed(1)}% (${r.edge >= 0 ? '+' : ''}${(100 * r.edge).toFixed(1)}%)` : 'no price now'}`,
@@ -809,7 +814,7 @@ function renderToday() {
     else if (r.fl && r.fl.inside_fair === false) parts.push('<span class="dim" title="The sharps paid more than the Pinnacle-based fair for this side (held out: +3.8%, negative CLV)">priced above fair</span>');
     const x = r.mixed ? null : (r.fl || r.rest.find(y => (y.kind === 'kmove' || y.kind === 'back') && y.p != null));
     const lv = r.mixed ? null : (r.rest.find(y => y.kind === 'kmove' || y.kind === 'back') ? 'Kalshi' : 'AN');
-    const link = r.mixed ? '' : (lv === 'Kalshi' ? betLink('Kalshi', g.ev, r.rest[0].market) : r.fl && r.fl.link ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${r.fl.link}">Bet at Polymarket ↗</a>` : betLink('FD', g.ev, r.rest[0].market, 'Game page'));
+    const link = r.mixed ? '' : (lv === 'Kalshi' ? betLink('Kalshi', g.ev, r.rest[0].market) : r.fl && r.fl.link ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${r.fl.link}">Bet at Polymarket &rsaquo;</a>` : betLink('FD', g.ev, r.rest[0].market, 'Game page'));
     const sn = SN && SN[r.id] && SN[r.id].signals, fs = sn ? r.rest.map(y => sn[y.kind] && sn[y.kind].side === y.side && sn[y.kind].first).filter(Boolean).sort()[0] : null;
     // 11/7 (Sean): sharp action is bet only without signals against it: sharp accounts on the other side now hold the flag (no size)
     // 11/7: market signals against, from the tracker's tags (they keep signals the live feed has dropped, e.g. FSU/BC: a Kalshi move to the
@@ -1020,7 +1025,7 @@ function renderToday() {
     return sRow({id: 'wc|' + r.id, mk: f.market, ev: g.ev, side: f.side, start: g.start, sportLabel: SPORT_LABEL[g.sport] || g.sport, game: `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}`, bet: esc(f.bet),
       sub: `${f.grade && f.grade !== 'watch' ? `Grade ${f.grade} flag` : 'Sharp flag'}`, status: ['held', 'No size: ' + ([...new Set(r.rest.filter(y => y.side !== f.side).map(y => ({acct: 'sharps', big: 'big money', move: 'sharp move', kmove: 'Kalshi move', back: 'Kalshi bet back'})[y.kind] || y.kind))].join(', ') || 'signal') + ' against'], size: '',
       price: f.paid != null ? `<div class="small">sharps ${f.market === 'total' || f.market === 'spread' ? esc(f.bet) + ' ' : ''}<b>${toAm(f.paid)}</b>${f.ask != null ? ` → ${toAm(f.ask)}` : ''}</div><div class="small dim">${DAYT(f.flagged)}</div>` : '',
-      link: f.link ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${f.link}">Polymarket ↗</a>` : '',
+      link: f.link ? `<a class="betbtn" target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${f.link}">Polymarket &rsaquo;</a>` : '',
       why: `${f.n || 1} sharp account${(f.n || 1) === 1 ? '' : 's'} on ${esc(f.bet)}${f.status === 'other side' && f.other ? ` · <span class="tag-against">${f.other.n_accounts} took the other side ${f.other.first ? DAYT(f.other.first) : ''}${f.other.usd ? ` ($${Math.round(f.other.usd).toLocaleString()})` : ''}</span>` : ''} · <span class="tag-against">against: ${vs.join(', ')}</span>`,
       rec: sharpRec(g.sport), detail: r.rest.map(y => `<div><b>${KIND[y.kind]} → ${esc(y.bet)}:</b> ${y.why}</div>`).join(''), gone: true}); });
   const SL = (window._SL && window._SL.rows || []).filter(r => future(r.start) && passW(r.start) && passS(r.sport, r.sport));
@@ -1163,7 +1168,7 @@ function priceCell(c, label) {
   if (!c) return '<span class="dim">—</span>';
   const b = bestOf(c); const edge = c.edge_pts != null && c.edge_pts >= 1.5 ? ` <span class="pos small">+${c.edge_pts}</span>` : '';
   const u = b ? betHref(b.venue, c.event_id || (window._curEv || ''), c.market) : null;
-  return `<span class="small">${label}</span> <b class="mono">${b ? am(b.cost_american ?? b.american) : '—'}</b> <span class="dim small">${b ? (u ? `<a target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${esc(u)}">${VEN(b.venue)} ↗</a>` : VEN(b.venue)) : ''}</span>${edge}`;
+  return `<span class="small">${label}</span> <b class="mono">${b ? am(b.cost_american ?? b.american) : '—'}</b> <span class="dim small">${b ? (u ? `<a target="_blank" rel="noopener" onclick="event.stopPropagation()" href="${esc(u)}">${VEN(b.venue)} &rsaquo;</a>` : VEN(b.venue)) : ''}</span>${edge}`;
 }
 function gameFlags(g) {
   const out = [];
@@ -1861,9 +1866,14 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 
 (function(){ const b = document.getElementById('theme'); if (!b) return;
   const cur = () => document.documentElement.getAttribute('data-theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  const paint = () => { b.textContent = cur() === 'dark' ? '☀' : '☾'; };
+  const paint = () => { b.textContent = cur() === 'dark' ? 'Day' : 'Night'; };
   b.addEventListener('click', () => { const n = cur() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); try { localStorage.setItem('awc-theme', n); } catch (e) {} paint(); });
   paint(); })();
 </script>
+
+
+
+
+<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1209"></script><!-- /portal-kit -->
 </body>
 </html>
