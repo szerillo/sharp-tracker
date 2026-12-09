@@ -4,7 +4,7 @@ Recommendation only. Nothing live changes here: no tier, cap, size, schedule or 
 
 Bars were fixed first in `PROPS_SIZING_PREREG_2026-12-09.md` (commit 75383b3406), before any stake was computed.
 Numbers: `PROPS_SIZING_2026-12-09_tables.md` and `data/research/props_sizing_2026-12-09.json`. Script: `sharp/research/props_sizing.py`.
-Inputs: `data/bet_log.json` and `data/props_paper.jsonl` at main 8004ff2447 (bet_log built 2026-12-09T07:43:26Z).
+Inputs: `data/state/bet_log.json` and `data/state/props_paper.jsonl` at main 8004ff2447 (bet_log built 2026-12-09T07:43:26Z).
 
 ## The pick
 
@@ -70,8 +70,8 @@ Recommend adopting it before any sizing run decides a live stake. `--strict-prer
 ## Rerun
 
 ```
-git show 8004ff2447:data/bet_log.json > bet_log.json
-git show 8004ff2447:data/props_paper.jsonl > props_paper.jsonl
+git show 8004ff2447:data/state/bet_log.json > bet_log.json
+git show 8004ff2447:data/state/props_paper.jsonl > props_paper.jsonl
 python3 sharp/research/props_sizing.py bet_log.json props_paper.jsonl out.json out.md
 python3 sharp/research/props_sizing.py bet_log.json props_paper.jsonl neg.json neg.md --negative "NHL shots on goal under"
 python3 -m unittest tests.test_props_sizing
