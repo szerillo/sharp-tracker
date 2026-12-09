@@ -107,6 +107,8 @@ def main():
             row.update(wind_mph=round(sum(x for x in ws if x is not None) / max(1, sum(1 for x in ws if x is not None)), 1), wind_mph_kick=hr['wind_speed_10m'][i],
                        gust_mph=hr['wind_gusts_10m'][i], temp_f=hr['temperature_2m'][i], precip_mm=hr['precipitation'][i], forecast_model='open-meteo best_match')
         rows.append(row)
+    sys.path.insert(0, os.path.join(HERE, '..', '..')); from sharp.log_rotate import rotate
+    rotate(os.path.join(OUT, 'weather.jsonl'))     # 12/9: keep the log under GitHub's 100 MB file limit (old rows -> weather_archive/)
     with open(os.path.join(OUT, 'weather.jsonl'), 'a') as f:
         for r in rows: f.write(json.dumps(r) + '\n')
     json.dump(cache, open(VEN, 'w'), indent=0)

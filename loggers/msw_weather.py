@@ -87,6 +87,8 @@ def main():
                 cands = [(k, v) for k, v in byk.items() if k[0] == c['date'] and (k[1] == c['away'] or k[2] == c['home'])]
             if len(cands) == 1: r['event_id'] = cands[0][1]; r['match'] = 'fuzzy'
         rows.append(r)
+    from sharp.log_rotate import rotate
+    rotate(os.path.join(OUT, 'msw.jsonl'))     # 12/9: cfb msw.jsonl hit 100 MB and GitHub refused every prices push; old rows -> msw_archive/
     with open(os.path.join(OUT, 'msw.jsonl'), 'a') as f:
         for r in rows: f.write(json.dumps(r) + '\n')
     n_m = sum(1 for r in rows if r.get('event_id')); n_w = sum(1 for r in rows if r.get('wind_mph') is not None)
