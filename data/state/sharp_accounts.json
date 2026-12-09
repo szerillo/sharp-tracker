@@ -1,5 +1,5 @@
 {
- "built": "2026-12-09T19:57:28Z",
+ "built": "2026-12-09T20:06:02Z",
  "rows": [
   {
    "cond": "0x36cae7ae334e59325697e8f9bc06474c435e28ac3ff4656b07086cfedcd73a0a",
@@ -17,7 +17,7 @@
    "best_rank": 43,
    "usd": 502,
    "paid": 0.444,
-   "ask": 0.45,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-ars-rma-2026-12-09",
    "other": null,
@@ -62,7 +62,7 @@
    "best_rank": 3,
    "usd": 230,
    "paid": 0.77,
-   "ask": 0.76,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-psv-atm-2026-12-09",
    "other": null,
@@ -89,7 +89,7 @@
    "best_rank": 3,
    "usd": 260,
    "paid": 0.74,
-   "ask": 0.76,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-psv-atm-2026-12-09",
    "other": null,
@@ -128,7 +128,7 @@
    "best_rank": 132,
    "usd": 3284,
    "paid": 0.55,
-   "ask": 0.59,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-stu-lil-2026-12-09-more-markets",
    "other": null,
@@ -166,7 +166,7 @@
    "best_rank": 43,
    "usd": 490,
    "paid": 0.51,
-   "ask": 0.51,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-psv-atm-2026-12-09",
    "other": null,
@@ -184,8 +184,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5352,
    "inside_fair": true,
+   "fair_board": 0.5352,
    "books": {
     "at": "2026-12-09T18:59:57Z",
     "fair": 0.5352,
@@ -211,7 +211,7 @@
    "best_rank": 43,
    "usd": 495,
    "paid": 0.33,
-   "ask": 0.33,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/ucl-ars-rma-2026-12-09",
    "other": null,
@@ -231,7 +231,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.329,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-09T18:59:57Z",
     "fair": 0.329,
@@ -240,6 +240,60 @@
      "Kalshi": 0.3557
     }
    }
+  },
+  {
+   "cond": "0xe5ffe217cd408b56a015fa85c8574cd48c0e607107e0ac65504f02be826100fe",
+   "slug": "ucl-rcl-bog-2026-12-09",
+   "title": "Racing Club de Lens vs. FK Bod\u00f8/Glimt",
+   "mtype": "ml",
+   "start": "2026-12-09T20:00:00Z",
+   "bet": "Will Racing Club de Lens win on 2026-12-09: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-09T19:58:50Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 225,
+   "paid": 0.4,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/ucl-rcl-bog-2026-12-09",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x5cdeb7ae90cfbbbda200786ef4e44ef81228ee1750dd91118af7eed1a88e393b",
+   "slug": "ucl-rcl-bog-2026-12-09",
+   "title": "Racing Club de Lens vs. FK Bod\u00f8/Glimt",
+   "mtype": "ml",
+   "start": "2026-12-09T20:00:00Z",
+   "bet": "Will FK Bod\u00f8/Glimt win on 2026-12-09: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-09T19:58:59Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 175,
+   "paid": 0.35,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/ucl-rcl-bog-2026-12-09",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
@@ -1279,13 +1333,6 @@
     "n": 1,
     "best_rank": 58,
     "usd": 161
-   }
-  },
-  "401915365|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 3284
    }
   }
  },
