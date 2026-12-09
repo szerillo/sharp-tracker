@@ -7,13 +7,14 @@ Second actual for NFL through 11/2: the Open-Meteo archive (ERA5) already in dat
 Graded by mean absolute error, bias (forecast minus actual), and agreement on the rule's 10-14 mph band."""
 import json, sys, os, time, collections, datetime as dt, urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT); from sharp.log_rotate import rows as log_rows
 D = os.path.join(ROOT, 'data', 'research', 'wx_cache'); os.makedirs(D, exist_ok=True)
 P = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 NOW = dt.datetime.now(dt.timezone.utc)
 
 games = {}
 for sp in ('nfl', 'cfb'):
-    for l in open(os.path.join(ROOT, 'data', sp, 'weather', 'weather.jsonl')):
+    for l in log_rows(os.path.join(ROOT, 'data', sp, 'weather', 'weather.jsonl')):     # archives + live file (12/9 rotation)
         try: r = json.loads(l)
         except Exception: continue
         if r.get('indoor') or r.get('wind_mph') is None: continue
@@ -21,7 +22,7 @@ for sp in ('nfl', 'cfb'):
         if ko > NOW - dt.timedelta(hours=4) or ko < P('2026-10-29T00:00:00Z'): continue
         g = games.setdefault(k, dict(sp=sp, ko=ko, lat=r['lat'], lon=r['lon'], home=r['home'], away=r['away'], om=[], msw=[]))
         g['om'].append((r['hours_to_kickoff'], r['wind_mph_kick'] if r.get('wind_mph_kick') is not None else r['wind_mph']))
-    for l in open(os.path.join(ROOT, 'data', sp, 'weather', 'msw.jsonl')):
+    for l in log_rows(os.path.join(ROOT, 'data', sp, 'weather', 'msw.jsonl')):     # archives + live file (12/9 rotation)
         try: r = json.loads(l)
         except Exception: continue
         k = (sp, str(r.get('event_id')))
