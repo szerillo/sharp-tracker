@@ -1,11 +1,11 @@
 {
- "built": "2026-12-09T05:11:58Z",
+ "built": "2026-12-09T05:41:12Z",
  "record": {
-  "n": 460,
+  "n": 461,
   "won": 206,
-  "lost": 254,
-  "units": -1.61,
-  "roi": -1.4
+  "lost": 255,
+  "units": -1.86,
+  "roi": -1.6
  },
  "record_sb4": {
   "n": 11,
@@ -19,11 +19,11 @@
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
   "n": 100,
   "all_checkable": {
-   "n": 186,
+   "n": 187,
    "won": 83,
-   "lost": 103,
-   "units": -0.94,
-   "roi": -2.0
+   "lost": 104,
+   "units": -1.19,
+   "roi": -2.5
   },
   "half1": {
    "n": 50,
@@ -41,31 +41,5 @@
   },
   "verdict": "KILL (a half is not positive): ask Sean to confirm"
  },
- "rows": [
-  {
-   "key": "401937080|spread|home",
-   "sport": "nba",
-   "event_id": "401937080",
-   "game": "SA @ MEM",
-   "start": "2026-12-09T02:30Z",
-   "market": "spread",
-   "side": "home",
-   "line": 7.5,
-   "venue": "Novig",
-   "price": 0.4875,
-   "fair": 0.5046,
-   "fair_power": 0.5048,
-   "venue_fair": 0.4756,
-   "fair_gap": 2.9,
-   "ev": 3.5,
-   "move": 1.1,
-   "flagged": "2026-12-07T18:28:40Z",
-   "venue_ts": "2026-12-07T18:05:59Z",
-   "pin_ts": "2026-12-07T18:05:59Z",
-   "qty_best": 20000,
-   "wide": false,
-   "team": "MEM",
-   "checkable": true
-  }
- ]
+ "rows": []
 }
