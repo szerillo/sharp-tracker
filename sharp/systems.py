@@ -357,6 +357,15 @@ def prev_scheduled(sport, team, st):
     return best
 
 
+def prior_pending(sport, pg, now=None):
+    """12/9: True when the team's previous scheduled game (prev_scheduled's (start, event_id)) has started but is not final in the season
+    log yet, so its result is not in the team's record. A game not started is handled by the caller (pg[0] > NOW)."""
+    if not pg: return False
+    now = now or NOW
+    if pg[0] > now or (now - pg[0]).total_seconds() > 12 * 3600: return False      # older than 12 h: a season-log gap, not a game in progress
+    return not ((SEA.load(sport).get('games') or {}).get(str(pg[1])) or {}).get('final')
+
+
 def main_line(eq, market, home):
     """(line_home, n_books) of the line the most sportsbooks are hanging right now (each book's latest quote; opener and exchanges
     excluded). Spreads: home-side line; totals: the line."""
@@ -869,6 +878,10 @@ def main():
             # 11/14: a team with a game still to play before this one has no final "last game" yet; Bet Labs only lists the next game
             # (FLA @ DAL 11/15 fired on DAL's loss two games back while DAL vs BUF 11/14 was still to play)
             if any(pg and pg[0] > NOW for pg in (prev_scheduled('nhl', home, st), prev_scheduled('nhl', away, st))): mined_ok = False
+            # 12/9 (lane reset, missed-flag audit): a prior game that has STARTED but is not final yet (in progress, or its result not in the
+            # season log) is pending too. NYR 12/6, DAL 11/16 and NYR 11/29 fired while the prior game was being played, on the stale last
+            # result, and were voided an hour later (docs/research/MISSED_FLAGS_1209.md).
+            if mined_ok and any(prior_pending('nhl', pg) for pg in (prev_scheduled('nhl', home, st), prev_scheduled('nhl', away, st))): mined_ok = False
             if mined_ok and ph.get('loss_streak', 0) >= 3 and ph.get('over_pct') is not None and 0.40 <= ph['over_pct'] < 0.60:
                 trig['nhl_loss_streak_over'] = ('total', 'over', f"home {home} has lost {ph['loss_streak']} straight, season over rate {100 * ph['over_pct']:.0f}%: over (mined angle)")
             if mined_ok and ph.get('last_margin') is not None and -20 <= ph['last_margin'] <= -3 and 50 <= int(100 * ph['win_pct']) <= 64:
