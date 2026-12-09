@@ -226,7 +226,14 @@ def main():
                           by_rule={k: dict(n=len(v), avg=round(sum(r['clv'] for r in v) / len(v), 2), beat=sum(1 for r in v if r['clv'] > 0))
                                    for k in sorted({rule_(r) for r in c_}) for v in [[r for r in c_ if rule_(r) == k]]})
     open_ = [r for r in rows if r.get('won') is None and ts(r['start']) > NOW - dt.timedelta(hours=4)]
-    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_), open(OUT, 'w'), indent=1)
+    # 12/9 (Sean via Kirk, lane reset; sharp/lane_tiers.py): no props lane is on the live list, so every open props row is paper for games
+    # starting from LANE_RESET_FROM. The board copy (not the paper record) carries tier / board_status / live so the auto-bettor, which reads
+    # this file and places only rows with live true, skips them. The paper record keeps logging and grading every row.
+    from sharp.lane_tiers import LANE_RESET_FROM, LIVE_LANES
+    def lane_(r): return {'player_threes': 'nba_threes_under_gap'}.get(r['market']) if r['sport'] == 'nba' else f"{r['sport']}_prop_under_gap"
+    open_ = [dict(r, tier='paper', board_status='paper', live=False, live_why='paper 12/9: props lanes are not on the live list')
+             if (r.get('start') or '') >= LANE_RESET_FROM and lane_(r) not in LIVE_LANES else r for r in open_]
+    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
 
 

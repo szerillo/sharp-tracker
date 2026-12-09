@@ -126,6 +126,11 @@ def main():
                                 ev=round(100 * ev_, 1), move=round(100 * (p - q[0]), 1), flagged=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venue_ts=r['ts'], pin_ts=t_now.strftime('%Y-%m-%dT%H:%M:%SZ'), qty_best=(r.get('extra') or {}).get('qty_best'), wide='wide' in (r.get('flags') or []),
                                 team=(e.get('home') if side == 'home' else e.get('away') if side == 'away' else None)), key=lambda x: x['ev'])
             for k_, x in cand.items(): x['checkable'] = checkable(x); seen.add(k_); new.append(x)
+    # 12/9 (Sean via Kirk, lane reset): 'stale book price' is retired. No new rows are logged; the history stays and keeps grading.
+    from sharp.lane_tiers import RETIRED
+    if 'stale_book' in RETIRED:
+        if new: print(f"[stale_live] retired 12/9: {len(new)} new candidate(s) not logged")
+        new = []
     rows = old + new
     # grade on the schedule's finals
     for r in rows:

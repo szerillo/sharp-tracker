@@ -1,0 +1,3358 @@
+{
+ "built_from": "2026-12-09T22:53:00Z",
+ "now": "2026-12-09T23:00:00Z",
+ "reset_from": "2026-12-10T00:30:00Z",
+ "live_set": [
+  "kalshi_nhl_flow",
+  "tennis_fs_fav"
+ ],
+ "lanes": [
+  {
+   "lane": "awfuldog",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 4,
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "units": -4.22,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 4
+   },
+   "real": {
+    "n": 3,
+    "w": 0,
+    "l": 3,
+    "p": 0,
+    "units": -3.2,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 3
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "awfuldog_deep",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "bounce15_1h",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 11,
+    "w": 3,
+    "l": 8,
+    "p": 0,
+    "units": -5.57,
+    "roi": -45.9,
+    "ci95": [
+     -100.0,
+     6.2
+    ],
+    "mid": -46.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "real": {
+    "n": 2,
+    "w": 0,
+    "l": 2,
+    "p": 0,
+    "units": -2.22,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cbb_1h_total_curve",
+   "before": "live",
+   "before_why": "3 real-money board calls in the last 14 days",
+   "record": {
+    "n": 14,
+    "w": 7,
+    "l": 6,
+    "p": 1,
+    "units": 0.34,
+    "roi": 2.3,
+    "ci95": [
+     -50.9,
+     50.7
+    ],
+    "mid": -0.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "real": {
+    "n": 3,
+    "w": 3,
+    "l": 0,
+    "p": 0,
+    "units": 3.0,
+    "roi": 89.7,
+    "ci95": [
+     83.0,
+     96.0
+    ],
+    "mid": 89.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 3
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cbb_bigloss_vs_top5",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "units": -1.15,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "real": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "units": -1.15,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cbb_under_good_over_drop",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 17,
+    "w": 12,
+    "l": 5,
+    "p": 0,
+    "units": 6.98,
+    "roi": 38.3,
+    "ci95": [
+     -6.8,
+     73.8
+    ],
+    "mid": 33.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 17
+   },
+   "real": {
+    "n": 9,
+    "w": 7,
+    "l": 2,
+    "p": 0,
+    "units": 4.96,
+    "roi": 51.2,
+    "ci95": [
+     -11.7,
+     95.4
+    ],
+    "mid": 41.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 9
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_day_over",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 38,
+    "w": 17,
+    "l": 21,
+    "p": 0,
+    "units": -6.09,
+    "roi": -14.8,
+    "ci95": [
+     -45.1,
+     16.4
+    ],
+    "mid": -14.3,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 38
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.0,
+    "roi": 90.9,
+    "ci95": [
+     90.9,
+     90.9
+    ],
+    "mid": 90.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "cfb_homefav_7510_under",
+   "before": "live",
+   "before_why": "tier C (system_fires)",
+   "record": {
+    "n": 15,
+    "w": 5,
+    "l": 10,
+    "p": 0,
+    "units": -5.4,
+    "roi": -34.1,
+    "ci95": [
+     -73.9,
+     17.1
+    ],
+    "mid": -28.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 15
+   },
+   "real": {
+    "n": 14,
+    "w": 5,
+    "l": 9,
+    "p": 0,
+    "units": -4.36,
+    "roi": -29.5,
+    "ci95": [
+     -72.0,
+     24.7
+    ],
+    "mid": -23.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_hot_over_low_total",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_q1_under_curve",
+   "before": "live",
+   "before_why": "11 real-money board calls in the last 14 days",
+   "record": {
+    "n": 55,
+    "w": 23,
+    "l": 32,
+    "p": 0,
+    "units": -9.88,
+    "roi": -16.7,
+    "ci95": [
+     -41.9,
+     9.4
+    ],
+    "mid": -16.3,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 55
+   },
+   "real": {
+    "n": 44,
+    "w": 20,
+    "l": 24,
+    "p": 0,
+    "units": -4.44,
+    "roi": -9.4,
+    "ci95": [
+     -37.3,
+     20.0
+    ],
+    "mid": -8.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 44
+   },
+   "after": "paper",
+   "reason": "part 6: Sean never bet it (12/9): every row is paper (every row relabelled)"
+  },
+  {
+   "lane": "cfb_road_dog_low_total",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 36,
+    "w": 14,
+    "l": 22,
+    "p": 0,
+    "units": -9.69,
+    "roi": -25.2,
+    "ci95": [
+     -56.9,
+     7.2
+    ],
+    "mid": -24.8,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 36
+   },
+   "real": {
+    "n": 7,
+    "w": 1,
+    "l": 6,
+    "p": 0,
+    "units": -5.35,
+    "roi": -71.3,
+    "ci95": [
+     -100.0,
+     -15.4
+    ],
+    "mid": -57.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 7
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_road_streak_dog",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 9,
+    "w": 5,
+    "l": 4,
+    "p": 0,
+    "units": 0.05,
+    "roi": 0.5,
+    "ci95": [
+     -60.6,
+     66.1
+    ],
+    "mid": 2.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 9
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.0,
+    "roi": 98.0,
+    "ci95": [
+     98.0,
+     98.0
+    ],
+    "mid": 98.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_tt_under_curve",
+   "before": "live",
+   "before_why": "10 real-money board calls in the last 14 days",
+   "record": {
+    "n": 57,
+    "w": 24,
+    "l": 33,
+    "p": 0,
+    "units": -11.97,
+    "roi": -18.5,
+    "ci95": [
+     -42.7,
+     5.7
+    ],
+    "mid": -18.5,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 52
+   },
+   "real": {
+    "n": 15,
+    "w": 5,
+    "l": 10,
+    "p": 0,
+    "units": -5.85,
+    "roi": -34.7,
+    "ci95": [
+     -75.7,
+     10.7
+    ],
+    "mid": -32.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "cfb_wind14",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 25,
+    "w": 16,
+    "l": 9,
+    "p": 0,
+    "units": 6.84,
+    "roi": 26.5,
+    "ci95": [
+     -13.1,
+     65.3
+    ],
+    "mid": 26.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 25
+   },
+   "real": {
+    "n": 22,
+    "w": 14,
+    "l": 8,
+    "p": 0,
+    "units": 5.84,
+    "roi": 25.6,
+    "ci95": [
+     -12.1,
+     62.9
+    ],
+    "mid": 25.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 22
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "kalshi_nhl_flow",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 623,
+    "w": 351,
+    "l": 272,
+    "p": 0,
+    "units": 21.25,
+    "roi": 2.2,
+    "ci95": [
+     -4.7,
+     8.9
+    ],
+    "mid": 2.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 242
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "gate_record": {
+    "n": 623,
+    "w": 351,
+    "l": 272,
+    "p": 0,
+    "units": 21.25,
+    "roi": 2.2,
+    "ci95": [
+     -4.7,
+     8.9
+    ],
+    "mid": 2.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 242
+   },
+   "gate_real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "decision": "live",
+   "decision_why": "passes: n >= 30 and the CI is not centered below 0",
+   "after": "live",
+   "reason": "live at 0.25u: passes: n >= 30 and the CI is not centered below 0"
+  },
+  {
+   "lane": "mlb_road_over_under",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "mma_steam_fav",
+   "before": "live",
+   "before_why": "2 real-money board calls in the last 14 days",
+   "record": {
+    "n": 7,
+    "w": 6,
+    "l": 1,
+    "p": 0,
+    "units": 5.0,
+    "roi": 37.8,
+    "ci95": [
+     8.2,
+     60.6
+    ],
+    "mid": 34.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 7
+   },
+   "real": {
+    "n": 7,
+    "w": 6,
+    "l": 1,
+    "p": 0,
+    "units": 5.0,
+    "roi": 37.8,
+    "ci95": [
+     8.2,
+     60.6
+    ],
+    "mid": 34.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 7
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "mnf_1h",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nba_1h_under_hot_over",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 6,
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "units": 3.85,
+    "roi": 57.5,
+    "ci95": [
+     -6.7,
+     91.1
+    ],
+    "mid": 42.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.0,
+    "roi": 90.5,
+    "ci95": [
+     90.5,
+     90.5
+    ],
+    "mid": 90.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "gate_record": {
+    "n": 6,
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "units": 3.85,
+    "roi": 57.5,
+    "ci95": [
+     -6.7,
+     91.1
+    ],
+    "mid": 42.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "gate_real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.0,
+    "roi": 90.5,
+    "ci95": [
+     90.5,
+     90.5
+    ],
+    "mid": 90.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "decision": "flag to Sean",
+   "decision_why": "paper record: n under 30",
+   "after": "paper",
+   "reason": "flag to Sean: paper record: n under 30"
+  },
+  {
+   "lane": "nba_ats_hot_home",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 31,
+    "w": 16,
+    "l": 15,
+    "p": 0,
+    "units": -0.24,
+    "roi": -0.7,
+    "ci95": [
+     -32.3,
+     30.9
+    ],
+    "mid": -0.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 31
+   },
+   "real": {
+    "n": 13,
+    "w": 8,
+    "l": 5,
+    "p": 0,
+    "units": 2.5,
+    "roi": 17.1,
+    "ci95": [
+     -39.9,
+     60.9
+    ],
+    "mid": 10.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 13
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nba_badteams_under",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 9,
+    "w": 7,
+    "l": 2,
+    "p": 0,
+    "units": 4.94,
+    "roi": 48.9,
+    "ci95": [
+     -11.7,
+     90.5
+    ],
+    "mid": 39.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 9
+   },
+   "real": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 3.0,
+    "roi": 52.1,
+    "ci95": [
+     -20.0,
+     94.8
+    ],
+    "mid": 37.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "replay_rows": 4,
+   "gate_record": {
+    "n": 13,
+    "w": 8,
+    "l": 5,
+    "p": 0,
+    "units": 2.74,
+    "roi": 19.0,
+    "ci95": [
+     -25.8,
+     62.6
+    ],
+    "mid": 18.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 13
+   },
+   "gate_real": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 3.0,
+    "roi": 52.1,
+    "ci95": [
+     -20.0,
+     94.8
+    ],
+    "mid": 37.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "decision": "flag to Sean",
+   "decision_why": "paper record: n under 30",
+   "after": "paper",
+   "reason": "flag to Sean: paper record: n under 30"
+  },
+  {
+   "lane": "nba_bigfav_over",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 14,
+    "w": 7,
+    "l": 7,
+    "p": 0,
+    "units": -0.34,
+    "roi": -2.3,
+    "ci95": [
+     -57.6,
+     43.5
+    ],
+    "mid": -7.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "real": {
+    "n": 9,
+    "w": 4,
+    "l": 5,
+    "p": 0,
+    "units": -1.3,
+    "roi": -13.5,
+    "ci95": [
+     -78.3,
+     50.6
+    ],
+    "mid": -13.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 9
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nba_momentum",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 80,
+    "w": 32,
+    "l": 48,
+    "p": 0,
+    "units": -16.78,
+    "roi": -16.7,
+    "ci95": [
+     -42.9,
+     7.5
+    ],
+    "mid": -17.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 44
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nba_roadtrip_over",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 21,
+    "w": 10,
+    "l": 11,
+    "p": 0,
+    "units": -1.68,
+    "roi": -7.4,
+    "ci95": [
+     -45.1,
+     36.9
+    ],
+    "mid": -4.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 21
+   },
+   "real": {
+    "n": 5,
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "units": 0.76,
+    "roi": 13.6,
+    "ci95": [
+     -62.6,
+     90.6
+    ],
+    "mid": 14.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nba_threes_under_gap",
+   "before": "live",
+   "before_why": "11 real-money board calls in the last 14 days",
+   "record": {
+    "n": 35,
+    "w": 21,
+    "l": 14,
+    "p": 0,
+    "units": 8.4,
+    "roi": 21.8,
+    "ci95": [
+     -7.1,
+     50.8
+    ],
+    "mid": 21.9,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 29
+   },
+   "real": {
+    "n": 35,
+    "w": 21,
+    "l": 14,
+    "p": 0,
+    "units": 8.4,
+    "roi": 21.8,
+    "ci95": [
+     -7.1,
+     50.8
+    ],
+    "mid": 21.9,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 29
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nba_under_good_home_over",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 17,
+    "w": 12,
+    "l": 5,
+    "p": 0,
+    "units": 6.96,
+    "roi": 39.2,
+    "ci95": [
+     -6.6,
+     74.6
+    ],
+    "mid": 34.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 17
+   },
+   "real": {
+    "n": 16,
+    "w": 11,
+    "l": 5,
+    "p": 0,
+    "units": 5.92,
+    "roi": 35.4,
+    "ci95": [
+     -13.0,
+     72.6
+    ],
+    "mid": 29.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 16
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nba_under_good_home_over_small",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 3,
+    "w": 1,
+    "l": 2,
+    "p": 0,
+    "units": -1.08,
+    "roi": -34.2,
+    "ci95": [
+     -100.0,
+     92.6
+    ],
+    "mid": -3.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 3
+   },
+   "real": {
+    "n": 2,
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "units": -0.02,
+    "roi": -1.0,
+    "ci95": [
+     -100.0,
+     92.6
+    ],
+    "mid": -3.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nfl_fade_fav_bye",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 12,
+    "w": 6,
+    "l": 6,
+    "p": 0,
+    "units": -2.99,
+    "roi": -18.8,
+    "ci95": [
+     -69.4,
+     55.3
+    ],
+    "mid": -7.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 12
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nfl_home_dog_7510",
+   "before": "live",
+   "before_why": "tier C (system_fires)",
+   "record": {
+    "n": 4,
+    "w": 0,
+    "l": 4,
+    "p": 0,
+    "units": -4.56,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 4
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nfl_prop_under_gap",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 28,
+    "w": 8,
+    "l": 20,
+    "p": 0,
+    "units": -4.2,
+    "roi": -15.0,
+    "ci95": [
+     -64.8,
+     40.5
+    ],
+    "mid": -12.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 18
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nfl_road_dog_7510",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 6,
+    "w": 2,
+    "l": 4,
+    "p": 0,
+    "units": -2.35,
+    "roi": -36.4,
+    "ci95": [
+     -100.0,
+     29.4
+    ],
+    "mid": -35.3,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "real": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "units": -1.09,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nhl_bounce_home_ml",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 10,
+    "w": 6,
+    "l": 4,
+    "p": 0,
+    "units": 0.55,
+    "roi": 3.8,
+    "ci95": [
+     -48.3,
+     53.9
+    ],
+    "mid": 2.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 10
+   },
+   "real": {
+    "n": 2,
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "units": 0.0,
+    "roi": 0.0,
+    "ci95": [
+     -100.0,
+     69.5
+    ],
+    "mid": -15.3,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "replay_rows": 16,
+   "gate_record": {
+    "n": 26,
+    "w": 16,
+    "l": 10,
+    "p": 0,
+    "units": 2.15,
+    "roi": 5.7,
+    "ci95": [
+     -26.9,
+     36.6
+    ],
+    "mid": 4.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 26
+   },
+   "gate_real": {
+    "n": 2,
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "units": 0.0,
+    "roi": 0.0,
+    "ci95": [
+     -100.0,
+     69.5
+    ],
+    "mid": -15.3,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "decision": "flag to Sean",
+   "decision_why": "paper record: n under 30",
+   "after": "paper",
+   "reason": "flag to Sean: paper record: n under 30"
+  },
+  {
+   "lane": "nhl_early_home_fav_qual",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 26,
+    "w": 13,
+    "l": 13,
+    "p": 0,
+    "units": -5.54,
+    "roi": -13.7,
+    "ci95": [
+     -46.4,
+     16.6
+    ],
+    "mid": -14.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 26
+   },
+   "real": {
+    "n": 16,
+    "w": 9,
+    "l": 7,
+    "p": 0,
+    "units": -1.65,
+    "roi": -7.0,
+    "ci95": [
+     -48.8,
+     37.7
+    ],
+    "mid": -5.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 16
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_loss_streak_over",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 23,
+    "w": 10,
+    "l": 13,
+    "p": 0,
+    "units": -4.63,
+    "roi": -17.4,
+    "ci95": [
+     -57.0,
+     21.4
+    ],
+    "mid": -17.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 23
+   },
+   "real": {
+    "n": 2,
+    "w": 2,
+    "l": 0,
+    "p": 0,
+    "units": 2.02,
+    "roi": 97.0,
+    "ci95": [
+     92.3,
+     102.0
+    ],
+    "mid": 97.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "nhl_p1_spread_curve",
+   "before": "live",
+   "before_why": "10 real-money board calls in the last 14 days",
+   "record": {
+    "n": 21,
+    "w": 12,
+    "l": 9,
+    "p": 0,
+    "units": -0.25,
+    "roi": -0.8,
+    "ci95": [
+     -35.4,
+     31.2
+    ],
+    "mid": -2.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 21
+   },
+   "real": {
+    "n": 13,
+    "w": 8,
+    "l": 5,
+    "p": 0,
+    "units": 1.03,
+    "roi": 4.7,
+    "ci95": [
+     -39.7,
+     47.0
+    ],
+    "mid": 3.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 13
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_p3_under_curve",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 68,
+    "w": 18,
+    "l": 34,
+    "p": 16,
+    "units": -20.31,
+    "roi": -33.4,
+    "ci95": [
+     -57.8,
+     -7.1
+    ],
+    "mid": -32.5,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 68
+   },
+   "real": {
+    "n": 5,
+    "w": 0,
+    "l": 5,
+    "p": 0,
+    "units": -7.38,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "after": "paper",
+   "reason": "part 6: Sean never bet it (12/9): every row is paper (every row relabelled)"
+  },
+  {
+   "lane": "nhl_pl_dog_bigml",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 12,
+    "w": 5,
+    "l": 7,
+    "p": 0,
+    "units": -3.12,
+    "roi": -23.0,
+    "ci95": [
+     -70.6,
+     29.7
+    ],
+    "mid": -20.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 12
+   },
+   "real": {
+    "n": 4,
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "units": -0.77,
+    "roi": -15.9,
+    "ci95": [
+     -100.0,
+     99.0
+    ],
+    "mid": -0.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 4
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_pl_fav_gap",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 1,
+    "w": 0,
+    "l": 1,
+    "p": 0,
+    "units": -1.0,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_pl_fav_strong_opp",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 8,
+    "w": 3,
+    "l": 5,
+    "p": 0,
+    "units": 0.43,
+    "roi": 5.4,
+    "ci95": [
+     -73.4,
+     110.8
+    ],
+    "mid": 18.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 8
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.13,
+    "roi": 112.8,
+    "ci95": [
+     112.8,
+     112.8
+    ],
+    "mid": 112.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_prop_under_gap",
+   "before": "live",
+   "before_why": "22 real-money board calls in the last 14 days",
+   "record": {
+    "n": 57,
+    "w": 32,
+    "l": 25,
+    "p": 0,
+    "units": 10.51,
+    "roi": 17.3,
+    "ci95": [
+     -9.6,
+     44.1
+    ],
+    "mid": 17.2,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 47
+   },
+   "real": {
+    "n": 55,
+    "w": 32,
+    "l": 23,
+    "p": 0,
+    "units": 12.51,
+    "roi": 21.3,
+    "ci95": [
+     -5.9,
+     47.4
+    ],
+    "mid": 20.7,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 46
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "nhl_skid_fade_road",
+   "before": "paper",
+   "before_why": "tier P (system_fires)",
+   "record": {
+    "n": 14,
+    "w": 10,
+    "l": 4,
+    "p": 0,
+    "units": 4.8,
+    "roi": 18.8,
+    "ci95": [
+     -26.8,
+     71.6
+    ],
+    "mid": 22.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "real": {
+    "n": 9,
+    "w": 8,
+    "l": 1,
+    "p": 0,
+    "units": 9.61,
+    "roi": 68.2,
+    "ci95": [
+     30.6,
+     120.1
+    ],
+    "mid": 75.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 9
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A cbb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 18,
+    "w": 6,
+    "l": 12,
+    "p": 0,
+    "units": -9.42,
+    "roi": -38.3,
+    "ci95": [
+     -78.7,
+     0.6
+    ],
+    "mid": -39.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 18
+   },
+   "real": {
+    "n": 5,
+    "w": 3,
+    "l": 2,
+    "p": 0,
+    "units": 0.74,
+    "roi": 13.0,
+    "ci95": [
+     -62.3,
+     86.5
+    ],
+    "mid": 12.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A cfb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 109,
+    "w": 53,
+    "l": 56,
+    "p": 0,
+    "units": -7.34,
+    "roi": -6.0,
+    "ci95": [
+     -26.3,
+     10.9
+    ],
+    "mid": -7.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 84
+   },
+   "real": {
+    "n": 17,
+    "w": 8,
+    "l": 9,
+    "p": 0,
+    "units": -1.9,
+    "roi": -9.7,
+    "ci95": [
+     -61.3,
+     31.9
+    ],
+    "mid": -14.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 10
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A nba",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 80,
+    "w": 38,
+    "l": 42,
+    "p": 0,
+    "units": -4.98,
+    "roi": -4.6,
+    "ci95": [
+     -25.8,
+     16.7
+    ],
+    "mid": -4.6,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 68
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A nfl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 65,
+    "w": 26,
+    "l": 39,
+    "p": 0,
+    "units": -11.06,
+    "roi": -13.0,
+    "ci95": [
+     -44.1,
+     21.2
+    ],
+    "mid": -11.5,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 45
+   },
+   "real": {
+    "n": 6,
+    "w": 1,
+    "l": 5,
+    "p": 0,
+    "units": -4.0,
+    "roi": -64.3,
+    "ci95": [
+     -100.0,
+     42.9
+    ],
+    "mid": -28.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 4
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A nhl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 73,
+    "w": 29,
+    "l": 44,
+    "p": 0,
+    "units": -18.65,
+    "roi": -21.5,
+    "ci95": [
+     -42.1,
+     -0.7
+    ],
+    "mid": -21.4,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 68
+   },
+   "real": {
+    "n": 3,
+    "w": 0,
+    "l": 3,
+    "p": 0,
+    "units": -3.04,
+    "roi": -100.0,
+    "ci95": [
+     -100.0,
+     -100.0
+    ],
+    "mid": -100.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 3
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp A soccer",
+   "before": "live",
+   "before_why": "55 real-money board calls in the last 14 days",
+   "record": {
+    "n": 117,
+    "w": 61,
+    "l": 56,
+    "p": 0,
+    "units": 9.42,
+    "roi": 6.0,
+    "ci95": [
+     -14.0,
+     26.7
+    ],
+    "mid": 6.4,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 81
+   },
+   "real": {
+    "n": 87,
+    "w": 40,
+    "l": 47,
+    "p": 0,
+    "units": -8.96,
+    "roi": -7.6,
+    "ci95": [
+     -29.5,
+     14.1
+    ],
+    "mid": -7.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 66
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "sharp B cbb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 28,
+    "w": 20,
+    "l": 8,
+    "p": 0,
+    "units": 10.48,
+    "roi": 31.2,
+    "ci95": [
+     -1.7,
+     62.6
+    ],
+    "mid": 30.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 28
+   },
+   "real": {
+    "n": 6,
+    "w": 4,
+    "l": 2,
+    "p": 0,
+    "units": 0.91,
+    "roi": 12.3,
+    "ci95": [
+     -50.8,
+     96.0
+    ],
+    "mid": 22.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp B cfb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 13,
+    "w": 9,
+    "l": 4,
+    "p": 0,
+    "units": 12.87,
+    "roi": 45.9,
+    "ci95": [
+     -2.0,
+     153.2
+    ],
+    "mid": 75.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 13
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.17,
+    "roi": 117.4,
+    "ci95": [
+     117.4,
+     117.4
+    ],
+    "mid": 117.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp B nba",
+   "before": "live",
+   "before_why": "23 real-money board calls in the last 14 days",
+   "record": {
+    "n": 80,
+    "w": 46,
+    "l": 34,
+    "p": 0,
+    "units": 14.84,
+    "roi": 13.1,
+    "ci95": [
+     -5.1,
+     30.1
+    ],
+    "mid": 12.5,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 71
+   },
+   "real": {
+    "n": 16,
+    "w": 12,
+    "l": 4,
+    "p": 0,
+    "units": 9.18,
+    "roi": 30.3,
+    "ci95": [
+     4.6,
+     67.7
+    ],
+    "mid": 36.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 16
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "sharp B nfl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 10,
+    "w": 8,
+    "l": 2,
+    "p": 0,
+    "units": 6.4,
+    "roi": 34.1,
+    "ci95": [
+     2.6,
+     67.2
+    ],
+    "mid": 34.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 10
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp B nhl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 6,
+    "w": 1,
+    "l": 5,
+    "p": 0,
+    "units": -4.96,
+    "roi": -56.3,
+    "ci95": [
+     -100.0,
+     91.0
+    ],
+    "mid": -4.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp B soccer",
+   "before": "live",
+   "before_why": "2 real-money board calls in the last 14 days",
+   "record": {
+    "n": 6,
+    "w": 3,
+    "l": 3,
+    "p": 0,
+    "units": 1.35,
+    "roi": 11.6,
+    "ci95": [
+     -100.0,
+     115.7
+    ],
+    "mid": 7.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "real": {
+    "n": 3,
+    "w": 3,
+    "l": 0,
+    "p": 0,
+    "units": 5.0,
+    "roi": 62.5,
+    "ci95": [
+     28.6,
+     300.0
+    ],
+    "mid": 164.3,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "sharp C cbb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 65,
+    "w": 36,
+    "l": 29,
+    "p": 0,
+    "units": 4.07,
+    "roi": 5.3,
+    "ci95": [
+     -17.1,
+     27.2
+    ],
+    "mid": 5.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 64
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp C cfb",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 7,
+    "w": 3,
+    "l": 4,
+    "p": 0,
+    "units": -1.52,
+    "roi": -19.0,
+    "ci95": [
+     -75.2,
+     57.9
+    ],
+    "mid": -8.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 7
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp C nba",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 15,
+    "w": 8,
+    "l": 7,
+    "p": 0,
+    "units": 0.3,
+    "roi": 1.7,
+    "ci95": [
+     -45.1,
+     47.4
+    ],
+    "mid": 1.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp C nfl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 11,
+    "w": 6,
+    "l": 5,
+    "p": 0,
+    "units": 1.3,
+    "roi": 10.2,
+    "ci95": [
+     -44.8,
+     62.7
+    ],
+    "mid": 8.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp C nhl",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 6,
+    "w": 3,
+    "l": 3,
+    "p": 0,
+    "units": -1.14,
+    "roi": -13.1,
+    "ci95": [
+     -79.0,
+     87.4
+    ],
+    "mid": 4.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "sharp watch nba",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 81,
+    "w": 34,
+    "l": 47,
+    "p": 0,
+    "units": -22.0,
+    "roi": -17.3,
+    "ci95": [
+     -37.2,
+     2.1
+    ],
+    "mid": -17.5,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 75
+   },
+   "real": {
+    "n": 4,
+    "w": 2,
+    "l": 2,
+    "p": 0,
+    "units": -0.71,
+    "roi": -13.9,
+    "ci95": [
+     -100.0,
+     81.7
+    ],
+    "mid": -9.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 4
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "stale_book",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 187,
+    "w": 83,
+    "l": 104,
+    "p": 0,
+    "units": -6.55,
+    "roi": -3.4,
+    "ci95": [
+     -18.3,
+     12.2
+    ],
+    "mid": -3.0,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 165
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "retired",
+   "reason": "retired 12/9 (Sean): sample is big enough; history kept, no new rows"
+  },
+  {
+   "lane": "stale_book_sb4",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 11,
+    "w": 4,
+    "l": 7,
+    "p": 0,
+    "units": -3.55,
+    "roi": -26.6,
+    "ci95": [
+     -81.7,
+     33.6
+    ],
+    "mid": -24.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "retired",
+   "reason": "retired 12/9 with stale_book (same angle, sb4 variant)"
+  },
+  {
+   "lane": "tennis_fs_fav",
+   "before": "paper",
+   "before_why": "all tennis auto-betting paused since 12/2 (bet_log TENNIS_PAUSED_FROM)",
+   "record": {
+    "n": 56,
+    "w": 39,
+    "l": 17,
+    "p": 0,
+    "units": 12.03,
+    "roi": 11.4,
+    "ci95": [
+     -6.3,
+     27.6
+    ],
+    "mid": 10.7,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 56
+   },
+   "real": {
+    "n": 44,
+    "w": 30,
+    "l": 14,
+    "p": 0,
+    "units": 6.83,
+    "roi": 8.4,
+    "ci95": [
+     -12.5,
+     27.5
+    ],
+    "mid": 7.5,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 44
+   },
+   "gated_on": "ATP main rows only (the eligible tour level, part 1)",
+   "gate_record": {
+    "n": 32,
+    "w": 25,
+    "l": 7,
+    "p": 0,
+    "units": 12.42,
+    "roi": 18.4,
+    "ci95": [
+     -2.2,
+     36.5
+    ],
+    "mid": 17.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 32
+   },
+   "gate_real": {
+    "n": 27,
+    "w": 21,
+    "l": 6,
+    "p": 0,
+    "units": 9.42,
+    "roi": 16.7,
+    "ci95": [
+     -6.5,
+     37.8
+    ],
+    "mid": 15.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 27
+   },
+   "decision": "live",
+   "decision_why": "passes: n >= 30 and the CI is not centered below 0",
+   "after": "live",
+   "reason": "live at 0.25u: passes: n >= 30 and the CI is not centered below 0 (ATP main only)"
+  },
+  {
+   "lane": "tennis_hot_dog",
+   "before": "paper",
+   "before_why": "all tennis auto-betting paused since 12/2 (bet_log TENNIS_PAUSED_FROM)",
+   "record": {
+    "n": 55,
+    "w": 19,
+    "l": 36,
+    "p": 0,
+    "units": -7.13,
+    "roi": -12.9,
+    "ci95": [
+     -44.4,
+     20.7
+    ],
+    "mid": -11.8,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 55
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "tennis_hot_fav",
+   "before": "paper",
+   "before_why": "all tennis auto-betting paused since 12/2 (bet_log TENNIS_PAUSED_FROM)",
+   "record": {
+    "n": 62,
+    "w": 39,
+    "l": 23,
+    "p": 0,
+    "units": -22.09,
+    "roi": -11.6,
+    "ci95": [
+     -27.5,
+     2.9
+    ],
+    "mid": -12.3,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 62
+   },
+   "real": {
+    "n": 6,
+    "w": 2,
+    "l": 4,
+    "p": 0,
+    "units": -9.85,
+    "roi": -63.7,
+    "ci95": [
+     -100.0,
+     -6.1
+    ],
+    "mid": -53.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "tennis_serve_dog",
+   "before": "paper",
+   "before_why": "all tennis auto-betting paused since 12/2 (bet_log TENNIS_PAUSED_FROM)",
+   "record": {
+    "n": 169,
+    "w": 75,
+    "l": 94,
+    "p": 0,
+    "units": -9.56,
+    "roi": -5.5,
+    "ci95": [
+     -21.7,
+     10.9
+    ],
+    "mid": -5.4,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 169
+   },
+   "real": {
+    "n": 62,
+    "w": 25,
+    "l": 37,
+    "p": 0,
+    "units": -8.69,
+    "roi": -13.8,
+    "ci95": [
+     -38.8,
+     13.3
+    ],
+    "mid": -12.8,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 62
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "tennis_serve_fav",
+   "before": "paper",
+   "before_why": "all tennis auto-betting paused since 12/2 (bet_log TENNIS_PAUSED_FROM)",
+   "record": {
+    "n": 91,
+    "w": 72,
+    "l": 19,
+    "p": 0,
+    "units": 10.57,
+    "roi": 3.4,
+    "ci95": [
+     -7.9,
+     13.8
+    ],
+    "mid": 3.0,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 91
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "gated_on": "ATP main rows only (the eligible tour level, part 1)",
+   "gate_record": {
+    "n": 11,
+    "w": 9,
+    "l": 2,
+    "p": 0,
+    "units": 3.11,
+    "roi": 8.1,
+    "ci95": [
+     -22.8,
+     31.0
+    ],
+    "mid": 4.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "gate_real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "decision": "flag to Sean",
+   "decision_why": "paper record: n under 30",
+   "after": "paper",
+   "reason": "flag to Sean: paper record: n under 30"
+  },
+  {
+   "lane": "vrest8_1h",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 14,
+    "w": 5,
+    "l": 9,
+    "p": 0,
+    "units": -4.95,
+    "roi": -32.5,
+    "ci95": [
+     -74.0,
+     22.2
+    ],
+    "mid": -25.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "real": {
+    "n": 12,
+    "w": 4,
+    "l": 8,
+    "p": 0,
+    "units": -4.89,
+    "roi": -37.1,
+    "ci95": [
+     -84.7,
+     12.9
+    ],
+    "mid": -35.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 12
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "wind1014",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 20,
+    "w": 15,
+    "l": 5,
+    "p": 0,
+    "units": 10.04,
+    "roi": 47.6,
+    "ci95": [
+     8.8,
+     79.2
+    ],
+    "mid": 44.0,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 20
+   },
+   "real": {
+    "n": 19,
+    "w": 15,
+    "l": 4,
+    "p": 0,
+    "units": 11.04,
+    "roi": 55.0,
+    "ci95": [
+     14.8,
+     86.0
+    ],
+    "mid": 50.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 19
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "wind1014_1h",
+   "before": "live",
+   "before_why": "tier B (system_fires)",
+   "record": {
+    "n": 15,
+    "w": 12,
+    "l": 3,
+    "p": 0,
+    "units": 8.87,
+    "roi": 55.0,
+    "ci95": [
+     15.5,
+     92.7
+    ],
+    "mid": 54.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 15
+   },
+   "real": {
+    "n": 14,
+    "w": 12,
+    "l": 2,
+    "p": 0,
+    "units": 9.87,
+    "roi": 65.2,
+    "ci95": [
+     23.2,
+     94.4
+    ],
+    "mid": 58.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 14
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "wind1014_cold",
+   "before": "live",
+   "before_why": "tier A (system_fires)",
+   "record": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list (was live: moves to paper)"
+  },
+  {
+   "lane": "wncaab_dog_7_10",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 5,
+    "w": 1,
+    "l": 4,
+    "p": 0,
+    "units": -3.27,
+    "roi": -60.9,
+    "ci95": [
+     -100.0,
+     16.7
+    ],
+    "mid": -41.7,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "wncaab_move_follow",
+   "before": "paper",
+   "before_why": "no real-money board call in the last 14 days",
+   "record": {
+    "n": 46,
+    "w": 22,
+    "l": 24,
+    "p": 0,
+    "units": -4.51,
+    "roi": -8.9,
+    "ci95": [
+     -37.5,
+     19.7
+    ],
+    "mid": -8.9,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 46
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "after": "paper",
+   "reason": "not on Sean's live list"
+  },
+  {
+   "lane": "xch_homedog_fade",
+   "before": "live",
+   "before_why": "tier C (system_fires)",
+   "record": {
+    "n": 167,
+    "w": 120,
+    "l": 47,
+    "p": 0,
+    "units": 3.05,
+    "roi": 0.7,
+    "ci95": [
+     -9.2,
+     9.9
+    ],
+    "mid": 0.4,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 167
+   },
+   "real": {
+    "n": 77,
+    "w": 55,
+    "l": 22,
+    "p": 0,
+    "units": -0.62,
+    "roi": -0.3,
+    "ci95": [
+     -14.8,
+     13.3
+    ],
+    "mid": -0.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 77
+   },
+   "gate_record": {
+    "n": 167,
+    "w": 120,
+    "l": 47,
+    "p": 0,
+    "units": 3.05,
+    "roi": 0.7,
+    "ci95": [
+     -9.2,
+     9.9
+    ],
+    "mid": 0.4,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 167
+   },
+   "gate_real": {
+    "n": 77,
+    "w": 55,
+    "l": 22,
+    "p": 0,
+    "units": -0.62,
+    "roi": -0.3,
+    "ci95": [
+     -14.8,
+     13.3
+    ],
+    "mid": -0.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 77
+   },
+   "decision": "flag to Sean",
+   "decision_why": "paper record passes, but the real-money rows fail: the 95% CI is centered below 0",
+   "after": "paper",
+   "reason": "flag to Sean: paper record passes, but the real-money rows fail: the 95% CI is centered below 0"
+  }
+ ],
+ "promote": [
+  {
+   "name": "NHL late Kalshi flow",
+   "lane": "kalshi_nhl_flow",
+   "paper": {
+    "n": 623,
+    "w": 351,
+    "l": 272,
+    "p": 0,
+    "units": 21.25,
+    "roi": 2.2,
+    "ci95": [
+     -4.7,
+     8.9
+    ],
+    "mid": 2.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 242
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "gate": {
+    "n": 623,
+    "w": 351,
+    "l": 272,
+    "p": 0,
+    "units": 21.25,
+    "roi": 2.2,
+    "ci95": [
+     -4.7,
+     8.9
+    ],
+    "mid": 2.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 242
+   },
+   "decision": "live",
+   "why": "passes: n >= 30 and the CI is not centered below 0",
+   "replay_rows": 0,
+   "gated_on": null
+  },
+  {
+   "name": "NBA 1H under vs over teams",
+   "lane": "nba_1h_under_hot_over",
+   "paper": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 2.85,
+    "roi": 51.0,
+    "ci95": [
+     -25.7,
+     91.2
+    ],
+    "mid": 32.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "real": {
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "p": 0,
+    "units": 1.0,
+    "roi": 90.5,
+    "ci95": [
+     90.5,
+     90.5
+    ],
+    "mid": 90.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 1
+   },
+   "gate": {
+    "n": 6,
+    "w": 5,
+    "l": 1,
+    "p": 0,
+    "units": 3.85,
+    "roi": 57.5,
+    "ci95": [
+     -6.7,
+     91.1
+    ],
+    "mid": 42.2,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 6
+   },
+   "decision": "flag to Sean",
+   "why": "paper record: n under 30",
+   "replay_rows": 0,
+   "gated_on": null
+  },
+  {
+   "name": "NBA bad teams under",
+   "lane": "nba_badteams_under",
+   "paper": {
+    "n": 8,
+    "w": 4,
+    "l": 4,
+    "p": 0,
+    "units": -0.26,
+    "roi": -3.0,
+    "ci95": [
+     -75.4,
+     67.2
+    ],
+    "mid": -4.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 8
+   },
+   "real": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 3.0,
+    "roi": 52.1,
+    "ci95": [
+     -20.0,
+     94.8
+    ],
+    "mid": 37.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "gate": {
+    "n": 13,
+    "w": 8,
+    "l": 5,
+    "p": 0,
+    "units": 2.74,
+    "roi": 19.0,
+    "ci95": [
+     -25.8,
+     62.6
+    ],
+    "mid": 18.4,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 13
+   },
+   "decision": "flag to Sean",
+   "why": "paper record: n under 30",
+   "replay_rows": 4,
+   "gated_on": null
+  },
+  {
+   "name": "NHL home bounce-back",
+   "lane": "nhl_bounce_home_ml",
+   "paper": {
+    "n": 24,
+    "w": 15,
+    "l": 9,
+    "p": 0,
+    "units": 2.15,
+    "roi": 6.1,
+    "ci95": [
+     -28.1,
+     37.9
+    ],
+    "mid": 4.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 24
+   },
+   "real": {
+    "n": 2,
+    "w": 1,
+    "l": 1,
+    "p": 0,
+    "units": 0.0,
+    "roi": 0.0,
+    "ci95": [
+     -100.0,
+     69.5
+    ],
+    "mid": -15.3,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 2
+   },
+   "gate": {
+    "n": 26,
+    "w": 16,
+    "l": 10,
+    "p": 0,
+    "units": 2.15,
+    "roi": 5.7,
+    "ci95": [
+     -26.9,
+     36.6
+    ],
+    "mid": 4.8,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 26
+   },
+   "decision": "flag to Sean",
+   "why": "paper record: n under 30",
+   "replay_rows": 16,
+   "gated_on": null
+  },
+  {
+   "name": "tennis 1st-set favourite",
+   "lane": "tennis_fs_fav",
+   "paper": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 3.0,
+    "roi": 26.4,
+    "ci95": [
+     -13.5,
+     52.6
+    ],
+    "mid": 19.5,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "real": {
+    "n": 27,
+    "w": 21,
+    "l": 6,
+    "p": 0,
+    "units": 9.42,
+    "roi": 16.7,
+    "ci95": [
+     -6.5,
+     37.8
+    ],
+    "mid": 15.6,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 27
+   },
+   "gate": {
+    "n": 32,
+    "w": 25,
+    "l": 7,
+    "p": 0,
+    "units": 12.42,
+    "roi": 18.4,
+    "ci95": [
+     -2.2,
+     36.5
+    ],
+    "mid": 17.1,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 32
+   },
+   "decision": "live",
+   "why": "passes: n >= 30 and the CI is not centered below 0",
+   "replay_rows": 0,
+   "gated_on": "ATP main rows only (the eligible tour level, part 1)"
+  },
+  {
+   "name": "tennis favourite vs bigger server",
+   "lane": "tennis_serve_fav",
+   "paper": {
+    "n": 11,
+    "w": 9,
+    "l": 2,
+    "p": 0,
+    "units": 3.11,
+    "roi": 8.1,
+    "ci95": [
+     -22.8,
+     31.0
+    ],
+    "mid": 4.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "real": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "gate": {
+    "n": 11,
+    "w": 9,
+    "l": 2,
+    "p": 0,
+    "units": 3.11,
+    "roi": 8.1,
+    "ci95": [
+     -22.8,
+     31.0
+    ],
+    "mid": 4.1,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 11
+   },
+   "decision": "flag to Sean",
+   "why": "paper record: n under 30",
+   "replay_rows": 0,
+   "gated_on": "ATP main rows only (the eligible tour level, part 1)"
+  },
+  {
+   "name": "fade the home dog (exchange)",
+   "lane": "xch_homedog_fade",
+   "paper": {
+    "n": 90,
+    "w": 65,
+    "l": 25,
+    "p": 0,
+    "units": 3.67,
+    "roi": 1.6,
+    "ci95": [
+     -11.2,
+     14.2
+    ],
+    "mid": 1.5,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 90
+   },
+   "real": {
+    "n": 77,
+    "w": 55,
+    "l": 22,
+    "p": 0,
+    "units": -0.62,
+    "roi": -0.3,
+    "ci95": [
+     -14.8,
+     13.3
+    ],
+    "mid": -0.7,
+    "eligible": false,
+    "why": "the 95% CI is centered below 0",
+    "clusters": 77
+   },
+   "gate": {
+    "n": 167,
+    "w": 120,
+    "l": 47,
+    "p": 0,
+    "units": 3.05,
+    "roi": 0.7,
+    "ci95": [
+     -9.2,
+     9.9
+    ],
+    "mid": 0.4,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 167
+   },
+   "decision": "flag to Sean",
+   "why": "paper record passes, but the real-money rows fail: the 95% CI is centered below 0",
+   "replay_rows": 0,
+   "gated_on": null
+  }
+ ]
+}

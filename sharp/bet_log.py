@@ -16,6 +16,7 @@ import os, sys, re, json, gzip, glob, math, bisect, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
+from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
 VENUES = ('Novig', 'Kalshi', 'FD', 'Caesars', 'DK'); REF = ('Pinnacle', 'AN_Consensus')
@@ -538,6 +539,10 @@ def main():
     # Current schedule, not immutable flag-time estimates, drives upcoming tennis.
     from sharp.tennis_timing import reconcile_bet
     for b in bets: reconcile_bet(b, S, dt.datetime.now(dt.timezone.utc))
+    # 12/9 (Sean via Kirk): lane reset. Only the lanes in sharp/lane_tiers.py LIVE_LANES are real money for games starting from
+    # LT.LANE_RESET_FROM; every other lane is paper; cfb_q1_under_curve / nhl_p3_under_curve rows are all paper; stale book is retired.
+    TE_ = LT.load_tennis_events(ROOT)
+    for b in bets: LT.apply(b, TE_)
     # ---- price paths
     # 11/7 (Sean: "have it update quicker"): the tape is the slow part (43.7M tick lines a run, 95% of this step). A game 12+ hours past its
     # start has a final close, CLV and line movement, so those fields are kept in data/state/bet_paths.json and its tape is not read again.
@@ -701,7 +706,7 @@ def main():
     json.dump(LAPSED, open(lp_path, 'w'), indent=0, sort_keys=True)
     for b in bets:
         b['bet_type'] = b['market'].replace('1s_ml', 'set1_ml')
-        b['size'] = size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with')); b['units'] = units(b['price'], b['won'], b['size'])
+        b['size'] = LT.size(b, size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with'))); b['units'] = units(b['price'], b['won'], b['size'])
         if b['src'] == 'system' and b['id'][2:] in LAPSED:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
             b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
