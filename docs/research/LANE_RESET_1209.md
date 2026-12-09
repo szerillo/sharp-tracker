@@ -102,9 +102,10 @@ EV 4%+ (489, +19.2%), NBA points unders (2,535, +2.3%), NBA all-market unders (1
 
 ## Replay diff (before pushing)
 
-`sharp/research/lane_reset_replay.py` on the bet_log main built before the reset: see `docs/research/LANE_RESET_1209_replay.md`. Every
-changed row is a tier label (category, and the size / units / board call that follow from it) in a part 2 or part 6 lane or the retired
-stale book; 0 unintended.
+Two checks, both in `docs/research/LANE_RESET_1209_replay.md`: the reset applied to main's last bet_log (7,818 rows from the last 30 days
+plus upcoming: 56 changed, 0 unintended), and the real `bet_log.py`, old code vs new, on the same inputs (59 changed rows in the window plus
+13 older part 6 rows, 0 unintended; the 3 newly live rows are Kalshi flow on the 7:30 PM ET NHL game). Every changed row is a tier label
+(category, and the size / units / board call that follow) in a part 2 or part 6 lane.
 
 ## Files
 
