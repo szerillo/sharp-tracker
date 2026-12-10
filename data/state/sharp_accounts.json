@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T20:03:19Z",
+ "built": "2026-12-10T20:10:54Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -45,56 +45,6 @@
      "FD": 0.3846,
      "Caesars": 0.3846,
      "Kalshi": 0.3965
-    }
-   }
-  },
-  {
-   "cond": "0x0149e6e70a847eb6dd5ea891a05b8c8f3d000000000000000000000000000000",
-   "slug": "nba-det-phi-2026-12-10",
-   "title": "Pistons vs. 76ers",
-   "mtype": "ml",
-   "start": "2026-12-11T00:00:00Z",
-   "bet": "Pistons ML",
-   "side": "Pistons",
-   "flagged": "2026-12-08T09:38:56Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 972,
-   "paid": 0.346,
-   "ask": 0.37,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-det-phi-2026-12-10",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401938680",
-   "sport": "nba",
-   "league": null,
-   "away": "DET",
-   "home": "PHI",
-   "away_name": "Detroit Pistons",
-   "home_name": "Philadelphia 76ers",
-   "game_start": "2026-12-11T00:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": true,
-   "grade": "A",
-   "fair_board": 0.3621,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-10T19:01:54Z",
-    "fair": 0.3621,
-    "q": {
-     "Novig": 0.372,
-     "DK": 0.3788,
-     "FD": 0.3846,
-     "Caesars": 0.3846
     }
    }
   },
@@ -318,6 +268,53 @@
      "Kalshi": 0.4472,
      "FD": 0.4505,
      "DK": 0.4545
+    }
+   }
+  },
+  {
+   "cond": "0x473ab42a1e801b1eafec0fccdd118835e0b39c172a403bc6f50652f264f3dec3",
+   "slug": "nba-okc-phx-2026-12-10",
+   "title": "Thunder vs. Suns",
+   "mtype": "ml",
+   "start": "2026-12-11T02:00:00Z",
+   "bet": "Suns ML",
+   "side": "Suns",
+   "flagged": "2026-12-10T20:08:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 561,
+   "paid": 0.41,
+   "ask": 0.41,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-okc-phx-2026-12-10",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937113",
+   "sport": "nba",
+   "league": null,
+   "away": "OKC",
+   "home": "PHX",
+   "away_name": "Oklahoma City Thunder",
+   "home_name": "Phoenix Suns",
+   "game_start": "2026-12-11T02:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.4023,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-10T19:01:54Z",
+    "fair": 0.4023,
+    "q": {
+     "Caesars": 0.4082,
+     "Novig": 0.4122,
+     "DK": 0.4167,
+     "Kalshi": 0.4269
     }
    }
   },
@@ -715,7 +712,7 @@
    "best_rank": 104,
    "usd": 146,
    "paid": 0.41,
-   "ask": 0.43,
+   "ask": 0.42,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -943,6 +940,53 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.3577,
+   "inside_fair": false,
+   "books": null
+  },
+  {
+   "cond": "0x0149e6e70a847eb6dd5ea891a05b8c8f3d000000000000000000000000000000",
+   "slug": "nba-det-phi-2026-12-10",
+   "title": "Pistons vs. 76ers",
+   "mtype": "ml",
+   "start": "2026-12-11T00:00:00Z",
+   "bet": "Pistons ML",
+   "side": "Pistons",
+   "flagged": "2026-12-08T09:38:56Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 972,
+   "paid": 0.346,
+   "ask": 0.37,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-det-phi-2026-12-10",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 3122,
+    "first": "2026-12-10T20:07:33Z"
+   },
+   "exit_bid": 0.36,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401938680",
+   "sport": "nba",
+   "league": null,
+   "away": "DET",
+   "home": "PHI",
+   "away_name": "Detroit Pistons",
+   "home_name": "Philadelphia 76ers",
+   "game_start": "2026-12-11T00:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": 0.3621,
    "inside_fair": false,
    "books": null
   },
@@ -1483,6 +1527,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 972
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 3122
    }
   },
   "401937110|ml": {
@@ -1526,6 +1575,13 @@
     "n": 1,
     "best_rank": 119,
     "usd": 5979
+   }
+  },
+  "401937113|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 561
    }
   },
   "401937114|ml": {
