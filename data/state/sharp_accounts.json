@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T02:57:37Z",
+ "built": "2026-12-10T03:46:10Z",
  "rows": [
   {
    "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
@@ -152,12 +152,12 @@
    "inside_fair": false,
    "fair_board": 0.3437,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.3702,
+    "at": "2026-12-10T02:23:32Z",
+    "fair": 0.3732,
     "q": {
      "Caesars": 0.3774,
-     "Novig": 0.382,
      "DK": 0.3846,
+     "Novig": 0.3871,
      "FD": 0.3922
     }
    }
@@ -178,7 +178,7 @@
    "best_rank": 104,
    "usd": 291,
    "paid": 0.3,
-   "ask": 0.36,
+   "ask": 0.38,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-cha-2026-12-10",
    "other": null,
@@ -196,11 +196,11 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.3588,
+   "fair_board": 0.3603,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.3588,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.3603,
     "q": {
      "Novig": 0.372,
      "DK": 0.3774,
@@ -246,11 +246,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3457,
+   "fair_board": 0.3472,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.3457,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.3472,
     "q": {
      "Novig": 0.3568,
      "Kalshi": 0.3659,
@@ -293,11 +293,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5171,
+   "fair_board": 0.5174,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.5171,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.5174,
     "q": {
      "Novig": 0.5275,
      "Caesars": 0.5349,
@@ -322,7 +322,7 @@
    "best_rank": 104,
    "usd": 130,
    "paid": 0.61,
-   "ask": 0.61,
+   "ask": 0.62,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-cha-2026-12-10",
    "other": null,
@@ -338,9 +338,12 @@
    "game_start": "2026-12-11T00:00Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -381,14 +384,14 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.5141,
+   "fair_board": 0.5121,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.5141,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.5121,
     "q": {
+     "Novig": 0.5225,
      "Caesars": 0.5261,
-     "Novig": 0.5275,
      "FD": 0.5283,
      "DK": 0.537
     }
@@ -504,11 +507,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4573,
+   "fair_board": 0.4551,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.4573,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.4551,
     "q": {
      "Novig": 0.4675,
      "Caesars": 0.4739,
@@ -551,16 +554,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.517,
+   "fair_board": 0.5156,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": 0.517,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.5156,
     "q": {
+     "Novig": 0.5275,
      "FD": 0.5283,
-     "Novig": 0.5325,
-     "DK": 0.5327,
-     "Caesars": 0.5349
+     "Caesars": 0.5349,
+     "DK": 0.5349
     }
    }
   },
@@ -601,14 +604,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.2166,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
-    "fair": null,
+    "at": "2026-12-10T02:58:48Z",
+    "fair": 0.2166,
     "q": {
-     "Novig": 0.2353,
-     "Kalshi": 0.2424
+     "Novig": 0.2251,
+     "Kalshi": 0.232,
+     "FD": 0.25,
+     "Caesars": 0.2532
     }
    }
   },
@@ -725,7 +730,7 @@
    "fair_board": 0.4187,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
+    "at": "2026-12-10T02:58:48Z",
     "fair": 0.4187,
     "q": {
      "Novig": 0.4323,
@@ -837,7 +842,7 @@
    "inside_fair": false,
    "fair_board": 0.5194,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
+    "at": "2026-12-10T02:58:48Z",
     "fair": null,
     "q": {
      "Kalshi": 0.5971,
@@ -909,7 +914,11 @@
     "first": "2026-12-09T09:59:01Z"
    },
    "exit_bid": 0.34,
-   "kalshi_against": null,
+   "kalshi_against": {
+    "move": 4.0,
+    "now": 65.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401937109",
    "sport": "nba",
@@ -920,11 +929,16 @@
    "home_name": "Washington Wizards",
    "game_start": "2026-12-11T00:00Z",
    "side_std": "home",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3488,
-   "inside_fair": false,
+   "fair_board": 0.3514,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -970,8 +984,8 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.4804,
-   "inside_fair": true,
+   "fair_board": 0.4755,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -1017,8 +1031,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.3168,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -1068,7 +1082,7 @@
    "inside_fair": false,
    "fair_board": 0.8088,
    "books": {
-    "at": "2026-12-10T02:02:02Z",
+    "at": "2026-12-10T02:58:48Z",
     "fair": 0.8125,
     "q": {
      "Novig": 0.8146,
@@ -1094,15 +1108,15 @@
     "clv": -0.12
    }
   },
-  "n": 708,
+  "n": 710,
   "won": 342,
   "units": -16.84,
   "by_grade": {
    "A": {
-    "n": 474,
+    "n": 476,
     "won": 217,
     "units": -16.71,
-    "clv": -0.14
+    "clv": -0.12
    },
    "B": {
     "n": 153,
@@ -1117,8 +1131,8 @@
     "clv": 0.06
    }
   },
-  "units_1u": -30.14,
-  "clv": -0.23,
+  "units_1u": -32.14,
+  "clv": -0.22,
   "n_venue": 400,
   "units_venue": -6.21,
   "clv_venue": 1.02,
