@@ -1,0 +1,123 @@
+{
+ "games": 1706,
+ "outcomes": {
+  "away win": {
+   "lane": false,
+   "mean_price": 4.6894,
+   "n": 1706,
+   "no_us_price": 0,
+   "roi": -0.06708,
+   "roi_ci": [
+    -0.147573,
+    0.019807
+   ],
+   "vs_pin_close": 0.00097,
+   "vs_pin_close_ci": [
+    -0.018153,
+    0.021039
+   ],
+   "wins": 550
+  },
+  "draw": {
+   "lane": false,
+   "mean_price": 4.3433,
+   "n": 1706,
+   "no_us_price": 0,
+   "roi": -0.07031,
+   "roi_ci": [
+    -0.154426,
+    0.015358
+   ],
+   "vs_pin_close": -0.00802,
+   "vs_pin_close_ci": [
+    -0.027762,
+    0.012078
+   ],
+   "wins": 392
+  },
+  "home win": {
+   "lane": false,
+   "mean_price": 2.9586,
+   "n": 1706,
+   "no_us_price": 0,
+   "roi": -0.04233,
+   "roi_ci": [
+    -0.101788,
+    0.017304
+   ],
+   "vs_pin_close": 0.00704,
+   "vs_pin_close_ci": [
+    -0.013344,
+    0.027291
+   ],
+   "wins": 764
+  }
+ },
+ "seasons_from": "2021-08-01",
+ "sharp_a": {
+  "away win": {
+   "l": 4,
+   "n": 10,
+   "roi": 0.26707,
+   "roi_ci": [
+    -0.441176,
+    1.043193
+   ],
+   "w": 6
+  },
+  "home win": {
+   "l": 8,
+   "n": 21,
+   "roi": 0.35572,
+   "roi_ci": [
+    -0.198652,
+    1.027527
+   ],
+   "w": 13
+  },
+  "not to win": {
+   "l": 16,
+   "n": 27,
+   "roi": -0.12685,
+   "roi_ci": [
+    -0.532217,
+    0.304096
+   ],
+   "w": 11
+  },
+  "other markets": {
+   "l": 22,
+   "n": 46,
+   "roi": 0.00801,
+   "roi_ci": [
+    -0.263465,
+    0.303725
+   ],
+   "w": 24
+  },
+  "unknown": {
+   "l": 8,
+   "n": 16,
+   "roi": 0.15544,
+   "roi_ci": [
+    -0.423432,
+    0.733934
+   ],
+   "w": 8
+  }
+ },
+ "sharp_a_interaction": {
+  "ci": [
+   -1.07113,
+   0.90792
+  ],
+  "diff": -0.08865,
+  "n_draw_away": 10,
+  "n_home": 21,
+  "skews": false
+ },
+ "trials": {
+  "registry_total_after": 1938,
+  "this_test": 4
+ }
+}

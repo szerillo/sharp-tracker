@@ -1,0 +1,188 @@
+{
+ "decision": {
+  "call": "keep multiplicative",
+  "winner": null
+ },
+ "dropped": {
+  "props": {
+   "no box score": 947,
+   "one side only": 4,
+   "player not in box": 1089
+  },
+  "soccer": {
+   "no ESPN result matched": 201,
+   "no Pinnacle 1X2 before the start": 12,
+   "no Pinnacle snapshot 3-24 h out": 50
+  }
+ },
+ "flag_flips": {
+  "examples": [
+   {
+    "ev_mult": 3.21,
+    "ev_new": 1.89,
+    "key": "41a3f4e9221afae1081031d9f6af0db4|player_shots_on_goal|Yegor Chinakhov|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.65,
+    "ev_new": 1.97,
+    "key": "fe4c6dbd3b40768336356b2a02966544|player_shots_on_goal|Joel Eriksson Ek|2.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.33,
+    "ev_new": 1.95,
+    "key": "ce4dd515ea49344d4707778f27669fec|player_shots_on_goal|Emil Heineman|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 3.52,
+    "ev_new": 1.94,
+    "key": "539a387d9fd0da9af213bf8002fdb0d4|player_shots_on_goal|Mikael Backlund|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.98,
+    "ev_new": 1.45,
+    "key": "2ef747b5f529d07b71843f1b5240eb38|player_shots_on_goal|Alexis Lafreni\u00e8re|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.94,
+    "ev_new": 1.2,
+    "key": "3e6894e350f62db024db622aedba4507|player_shots_on_goal|Matvei Gridin|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.04,
+    "ev_new": 0.94,
+    "key": "6c4d4bc698a434e4b1d5492b9bff28cb|player_shots_on_goal|Victor Olofsson|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 3.04,
+    "ev_new": 1.88,
+    "key": "7472170e7ddebcf27cc4e03a8b32edcc|player_shots_on_goal|Vasily Podkolzin|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.45,
+    "ev_new": 1.1,
+    "key": "f59fbb4eb34e72efeecfce2b7adc2198|player_shots_on_goal|Cole Hutson|1.5",
+    "now_flag": false
+   },
+   {
+    "ev_mult": 2.05,
+    "ev_new": 1.68,
+    "key": "13c3edd2c9dc19cce0a916e9db43cc44|player_shots_on_goal|Pierre-Luc Dubois|1.5",
+    "now_flag": false
+   }
+  ],
+  "flags_checked": 86,
+  "flips": 11,
+  "information_only": true,
+  "method": "additive"
+ },
+ "props": {
+  "additive_fallback_rows": 0,
+  "close_rows": 89992,
+  "games": 8248,
+  "methods": {
+   "additive": {
+    "ae": 0.00476,
+    "beats": false,
+    "br": 0.244374,
+    "d_brier": 3.7e-05,
+    "d_ll": 7.7e-05,
+    "d_ll_ci": [
+     4e-06,
+     0.000146
+    ],
+    "ll": 0.681804
+   },
+   "multiplicative": {
+    "ae": 0.007106,
+    "br": 0.244337,
+    "ll": 0.681727
+   },
+   "power": {
+    "ae": 0.006538,
+    "beats": false,
+    "br": 0.244421,
+    "d_brier": 8.3e-05,
+    "d_ll": 0.000175,
+    "d_ll_ci": [
+     6.1e-05,
+     0.000283
+    ],
+    "ll": 0.681902
+   },
+   "shin": {
+    "ae": 0.00476,
+    "beats": false,
+    "br": 0.244374,
+    "d_brier": 3.7e-05,
+    "d_ll": 7.7e-05,
+    "d_ll_ci": [
+     4e-06,
+     0.000146
+    ],
+    "ll": 0.681804
+   }
+  },
+  "rows": 98065
+ },
+ "soccer": {
+  "additive_fallback_rows": 0,
+  "close_rows": 1706,
+  "games": 1706,
+  "methods": {
+   "additive": {
+    "ae": 0.009674,
+    "beats": false,
+    "br": 0.559608,
+    "d_brier": -0.000264,
+    "d_ll": -0.000598,
+    "d_ll_ci": [
+     -0.001469,
+     0.000313
+    ],
+    "ll": 0.945128
+   },
+   "multiplicative": {
+    "ae": 0.009848,
+    "br": 0.559872,
+    "ll": 0.945726
+   },
+   "power": {
+    "ae": 0.009792,
+    "beats": false,
+    "br": 0.559593,
+    "d_brier": -0.000279,
+    "d_ll": -0.000652,
+    "d_ll_ci": [
+     -0.001539,
+     0.000266
+    ],
+    "ll": 0.945075
+   },
+   "shin": {
+    "ae": 0.009463,
+    "beats": false,
+    "br": 0.559658,
+    "d_brier": -0.000214,
+    "d_ll": -0.00048,
+    "d_ll_ci": [
+     -0.001118,
+     0.000185
+    ],
+    "ll": 0.945246
+   }
+  },
+  "rows": 1706
+ },
+ "trials": {
+  "registry_total_after": 1938,
+  "this_test": 6
+ }
+}
