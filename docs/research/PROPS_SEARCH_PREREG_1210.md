@@ -64,9 +64,12 @@ Reading: a discover cell needs roughly a +14% true ROI at n 1,000 or +25% at n 3
 pass in the confirm family with n in the thousands, or by pooling (ALL-market and both-side cells exist for that reason).
 
 ## Negative controls
-- N1 (primary, 50 runs): no-edge null. Each prop's result is simulated from the BOOKS' own no-vig (median proportional no-vig across the US
-  books quoting both sides at that line; fallback 1/price/1.05), one uniform draw per game x player x market so over/under and
-  different lines stay consistent; real pushes stay pushes; prices kept. Whole pipeline rerun. PASS = mean DISCOVER survivors (bars 1-3)
+- N1 (primary, 50 runs): no-edge null. Each prop's result is simulated so that no bet has a positive expectation at the price it pays:
+  P(over) = the no-vig of the BEST FanDuel / DraftKings / Caesars prices on each side at that line (one side only: 1/price/1.05; best
+  prices summing under 100%: the gap is split; line-gap rows: that book's own no-vig at its line). One uniform draw per game x player x
+  market so over/under and different lines stay consistent; real pushes stay pushes; prices kept. Whole pipeline rerun.
+  (Amended 12/10 before any real cell was scored: the first draft used the median no-vig across US books, under which a best-of-three
+  outlier price is truly +EV, so it was not a no-edge null either. Caught by the unit test on synthetic rows.) PASS = mean DISCOVER survivors (bars 1-3)
   < 1 and the real survivor count above the 95th percentile of the null counts (or real = 0, in which case nothing is promoted anyway).
 - N2 (20 runs): results shuffled within sport x market x side x timing file (base rates kept). Same pass rule.
 - N3 (reported, not a gate): Kirk's ask, results simulated from Pinnacle's no-vig. Under that model every EV>=x% cell truly earns about
