@@ -237,6 +237,13 @@ def main():
     open_ = [dict(r, lane=lane_(r), tier='live', live=True) if lane_(r) in LIVE_LANES else r for r in open_]
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
+    # 12/9 (Kirk bet-sprint, paper only): prop paper lanes (NHL assists EV 4%+, NBA points unders, NFL pass TDs) log to their own file
+    # after the live board is written; any failure is printed and swallowed so the live board and record cannot change.
+    try:
+        from sharp import props_paper_lanes
+        props_paper_lanes.run(KEY, get, API, PLAN, NOW, espn_event, window_h=float(os.environ.get('PROPS_H', 1)))
+    except Exception as ex:
+        print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
 
 
 if __name__ == '__main__':
