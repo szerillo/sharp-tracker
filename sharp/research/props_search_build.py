@@ -28,6 +28,37 @@ def stat_y(sp, mk, p):
     return stat_x(sp, mk, p)
 
 
+SNAP_TEAM = {'LAR': 'LA', 'WSH': 'WAS'}          # ESPN box abbreviation -> nflverse
+SNAP_TEAM_INV = {v: k for k, v in SNAP_TEAM.items()}
+
+
+def load_snaps(snap_dir, BOX):
+    """Sean's 12/10 rule for NFL props with no box-score line: nflverse snap counts decide. -> {box event_id: {nm(player): team}} for every
+    player with at least one snap (offense + defense + special teams). A box game missing from the map has no snap coverage.
+    Games are matched on season + away + home; a regular-season and a playoff meeting of the same pair are paired in date / week order."""
+    import csv, glob
+    G = collections.defaultdict(dict); order = {}
+    for f in sorted(glob.glob(os.path.join(snap_dir, 'snap_counts_*.csv'))):
+        for r in csv.DictReader(open(f)):
+            if float(r['offense_snaps'] or 0) + float(r['defense_snaps'] or 0) + float(r['st_snaps'] or 0) <= 0: continue
+            se, wk, aw, ho = r['game_id'].split('_')
+            G[(int(se), aw, ho, int(wk))][nm(r['player'])] = r['team']; order[(int(se), aw, ho, int(wk))] = int(wk)
+    by = collections.defaultdict(list)
+    for (se, aw, ho, wk) in G: by[(se, aw, ho)].append(wk)
+    boxes = collections.defaultdict(list)
+    for eid, B in BOX.items():
+        m = B['_meta']; st = m['start']; se = st.year if st.month >= 8 else st.year - 1
+        boxes[(se, SNAP_TEAM.get(m['away'], m['away']), SNAP_TEAM.get(m['home'], m['home']))].append((st, eid))
+    out = {}
+    for k, L in boxes.items():
+        for (st, eid), wk in zip(sorted(L), sorted(by.get(k, []))): out[eid] = G[(k[0], k[1], k[2], wk)]
+    return out
+
+
+NFL_ZERO = ('player_pass_yds', 'player_pass_tds', 'player_pass_interceptions', 'player_pass_completions', 'player_pass_attempts', 'player_rush_yds',
+            'player_rush_attempts', 'player_receptions', 'player_reception_yds', 'player_anytime_td', 'player_rush_reception_yds', 'player_pass_rush_yds')
+
+
 def quotes(d):
     """(market, player) -> book -> {(side, line): price}; yes/no markets become over/under 0.5"""
     Q = collections.defaultdict(lambda: collections.defaultdict(dict)); desc = {}
@@ -54,12 +85,14 @@ def us_over(books, ln, skip=None):
 
 def main():
     sp, root, out = sys.argv[1], os.path.abspath(sys.argv[2]), os.path.abspath(sys.argv[3])
+    snap_dir = sys.argv[4] if len(sys.argv) > 4 else None          # NFL only: grade-or-void by snap counts (Sean 12/10)
     D = os.path.join(root, 'data', 'oddsapi', 'derivs')
     # props_dive_build helpers read <root>/box/<sp>.jsonl.gz and <root>/derivs/..: give them a shim root
     shim = os.path.join(out, '_shim'); os.makedirs(shim, exist_ok=True)
     for a, b in (('box', os.path.join(root, 'data', 'boxscores')), ('derivs', D)):
         if not os.path.exists(os.path.join(shim, a)): os.symlink(b, os.path.join(shim, a))
     BOX, BYDAY, HIST, TEAMDAYS = load_box(sp, shim); TT = team_totals(sp, shim)
+    SNAPS = load_snaps(snap_dir, BOX) if (snap_dir and sp == 'nfl') else None
     G = {}; PID = {}; MK = {}
     def idx(tab, k):
         if k not in tab: tab[k] = len(tab)
@@ -84,9 +117,25 @@ def main():
             g = idx(G, d['game_id']); day = d['start'][:10]
             for (mk, pl), books in Q.items():
                 p = box.get(pl) or fuzzy({k: v for k, v in box.items() if k != '_meta'}, desc.get((mk, pl)))
-                if p is None: nb[f'{timing} player not in box (void)'] += 1; continue
-                v = stat_y(sp, mk, p)
-                if v is None: nb[f'{timing} no stat: {mk}'] += 1; continue
+                if SNAPS is None:
+                    if p is None: nb[f'{timing} player not in box (void)'] += 1; continue
+                    v = stat_y(sp, mk, p)
+                    if v is None: nb[f'{timing} no stat: {mk}'] += 1; continue
+                else:
+                    # snap rule: 0 snaps = void; any snap = grade, and a missing stat line means 0 for that stat
+                    sg = SNAPS.get(eid); team = None if sg is None else sg.get(pl)
+                    if p is None:
+                        if sg is None: nb[f'{timing} player not in box, game has no snap data (void)'] += 1; continue
+                        if team is None: nb[f'{timing} player not in box, 0 snaps (void)'] += 1; continue
+                        if mk not in NFL_ZERO: nb[f'{timing} no stat: {mk}'] += 1; continue
+                        p = dict(_name=desc.get((mk, pl)) or pl, team=SNAP_TEAM_INV.get(team, team)); v = 0.0
+                        nb[f'{timing} MOVED void -> graded 0 (snaps, no box line): {mk}'] += 1
+                    else:
+                        v = stat_y(sp, mk, p)
+                        if v is None:
+                            if mk not in NFL_ZERO: nb[f'{timing} no stat: {mk}'] += 1; continue
+                            if sg is None: nb[f'{timing} no stat, game has no snap data (void): {mk}'] += 1; continue
+                            v = 0.0; nb[f'{timing} MOVED void -> graded 0 ({"snaps" if team else "box line, not in snap file"}, no stat line): {mk}'] += 1
                 pid = idx(PID, (d['game_id'], pl, mk)); m = idx(MK, mk)
                 team = p.get('team'); home = team == meta['home']
                 md = recent_role(sp, HIST, nm(p['_name']), st)

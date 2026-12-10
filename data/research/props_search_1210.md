@@ -2,12 +2,12 @@
 
 Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `1e3fd8f8d4`. Research only. Rerun: see the bottom.
 
-- Cells in the universe m = 22,944 (with at least one bet 11,918; test n >= 100: 2,494).
+- Cells in the universe m = 22,944 (with at least one bet 11,997; test n >= 100: 2,511).
 - Discover-family survivors (bars 1-3, BH q <= 0.10): **0**. Best test t among cells with n >= 100: 2.80.
-- Control N1 (50 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.51, 95th pct 3.20. Gate PASS.
-- Control N2 (20 runs): survivors mean 412.55, 95th pct 505, max 517; best test t mean 9.33, 95th pct 10.73. Gate FAIL.
-- Control N2b (20 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.59, 95th pct 3.15. Not a gate.
-- Control N3 (10 runs): survivors mean 49.50, 95th pct 129, max 134; best test t mean 4.48, 95th pct 5.17. Not a gate.
+- Control N1 (50 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.55, 95th pct 3.22. Gate PASS.
+- Control N2 (20 runs): survivors mean 359.40, 95th pct 440, max 448; best test t mean 9.57, 95th pct 11.18. Gate FAIL.
+- Control N2b (20 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.67, 95th pct 3.42. Not a gate.
+- Control N3 (10 runs): survivors mean 51.90, 95th pct 131, max 138; best test t mean 4.45, 95th pct 5.17. Not a gate.
 - Controls gate overall: FAIL (nothing can be promoted).
 
 ## Confirm family (Holm across 4; T-10, Pinnacle fair, best of FD / DK / Caesars, main line)
@@ -97,8 +97,9 @@ Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `1e3fd8f8d4`
 | PAPER | nba player_rebounds under EV>=3% DK T10 PIN | 147 | +4.9% (+6.4%) | [-11.0, 20.8] | +0.2% (n 339) | +1.27 pts, 79% | 42, +10.2% | +4.4% (n 212) | fails the correction, control failed |
 | PAPER | nba player_rebounds under line gap 0.5-1 DK T10 PIN | 680 | +1.9% (+3.2%) |  | +1.3% (n 682) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | nba ALL both EV>=5% DK T60 PIN | 332 | +3.3% (+4.9%) | [-8.4, 15.1] | +6.7% (n 377) | +1.38 pts, 78% | 63, +9.8% | +2.0% (n 473) | fails the correction, control failed |
+| PAPER | nfl player_receptions under EV>=1% DK T10 PIN | 139 | +4.7% (+6.2%) | [-12.0, 21.4] | +9.1% (n 222) | +0.42 pts, 74% | 22, -14.4% | -8.1% (n 177) | fails the correction, control failed |
 | PAPER | nba ALL over EV>=8% FD T10 PIN | 116 | +5.9% (+7.7%) | [-15.6, 27.4] | +1.2% (n 156) | n/a | 5, +32.2% | +6.3% (n 105) | fails the correction, CLV n/a, control failed |
-| PAPER | nfl player_rush_yds under line gap 1.5-4 DK T10 PIN | 305 | +1.9% (+3.3%) |  | +5.1% (n 115) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
+| PAPER | nfl ALL under EV>=2% DK T10 PIN | 155 | +1.8% (+3.2%) | [-12.8, 16.3] | +7.7% (n 429) | +1.03 pts, 82% | 28, +2.5% | +3.1% (n 214) | fails the correction, control failed |
 | PAPER | mlb batter_hits both EV>=5% best3 T10 CONS | 121 | +1.6% (+3.6%) | [-24.2, 27.3] | +2.7% (n 543) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | nba player_rebounds over EV>=1% DK T60 CONS | 115 | +0.4% (+1.9%) | [-18.2, 19.0] | +0.1% (n 147) | n/a | 24, +2.8% | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | mlb batter_hits over EV>=5% best3 T10 CONS | 117 | +0.2% (+2.3%) | [-26.0, 26.4] | +2.2% (n 523) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
@@ -112,9 +113,8 @@ Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `1e3fd8f8d4`
 | PAPER | nhl player_goal_scorer_anytime both EV>=10% DK T10 PIN | 221 | +62.5% (+66.8%) | [6.2, 118.7] | -0.2% (n 72) | +6.63 pts, 100% | 104, +42.2% | +276.1% (n 53) | train fails, fails the correction, control failed |
 | PAPER | nhl ALL over EV>=10% DK T10 PIN | 225 | +61.1% (+65.4%) | [5.9, 116.3] | +7.7% (n 99) | +6.58 pts, 100% | 149, +28.9% | +269.1% (n 54) | train fails, fails the correction, control failed |
 | PAPER | mlb batter_home_runs over EV>=4% CZR T10 PIN | 265 | +34.0% (+37.4%) | [0.4, 67.6] | -5.7% (n 2738) | +1.43 pts, 98% | 504, -21.2% | n/a (n 0) | train fails, fails the correction, control failed |
-| PAPER | mlb batter_home_runs both EV>=4% CZR T10 PIN | 265 | +34.0% (+37.4%) | [0.4, 67.6] | -5.7% (n 2738) | +1.43 pts, 98% | 504, -21.2% | n/a (n 0) | train fails, fails the correction, control failed |
 
-Calls across all cells with test n >= 100: {'DEAD': 1914, 'PAPER': 580}.
+Calls across all cells with test n >= 100: {'DEAD': 1929, 'PAPER': 582}.
 
 ## Forward check: the 3 lanes live from 12/10 (live rule unit: every Pinnacle line, best of FD / DK / Caesars, net of the Novig fee)
 
@@ -156,8 +156,8 @@ Reconcile vs sharp/props_paper_lanes.flag() replayed on the same T-10 snapshots:
 | nba | player_rebounds | over | line move T60 to T10 | with us (1+ pt) (184, +10.3%) | flat (210, -9.7%) | 19.9 pts | 1.98 | no |
 | nba | player_points | under | own team total tercile | low (139, +17.1%) | mid (188, -3.7%) | 20.8 pts | 1.97 | yes |
 | nba | player_points | over | line move T60 to T10 | flat (209, -2.7%) | with us (1+ pt) (190, -21.4%) | 18.7 pts | 1.91 | no |
-| nfl | player_anytime_td | over | own team total tercile | high (259, +9.8%) | mid (238, -17.4%) | 27.2 pts | 1.83 | yes |
 | mlb | batter_home_runs | over | own team total tercile | high (288, +0.5%) | low (1639, -22.3%) | 22.8 pts | 1.69 | yes |
+| nfl | player_anytime_td | over | own team total tercile | high (275, +3.4%) | mid (245, -19.8%) | 23.2 pts | 1.63 | no |
 | mlb | batter_home_runs | over | back-to-back | no (704, -0.4%) | yes (3098, -16.6%) | 16.3 pts | 1.52 | yes |
 | mlb | pitcher_strikeouts | under | own team total tercile | mid (122, +10.6%) | low (130, -7.7%) | 18.4 pts | 1.45 | yes |
 | nba | player_threes | over | own team total tercile | mid (279, +0.2%) | low (271, -13.1%) | 13.3 pts | 1.44 | yes |
@@ -176,7 +176,9 @@ Reconcile vs sharp/props_paper_lanes.flag() replayed on the same T-10 snapshots:
 
 ```
 git checkout 1e3fd8f8d4 -- data/oddsapi/derivs data/boxscores          # the data snapshot
-for s in nba nhl nfl mlb wnba; do python3 sharp/research/props_search_build.py $s . /tmp/ps; done
+for y in 2023 2024 2025 2026; do curl -sL -o /tmp/snaps/snap_counts_$y.csv https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_$y.csv; done
+for s in nba nhl mlb wnba; do python3 sharp/research/props_search_build.py $s . /tmp/ps; done
+python3 sharp/research/props_search_build.py nfl . /tmp/ps /tmp/snaps          # NFL: grade-or-void by snap counts (Sean 12/10)
 python3 sharp/research/props_search_score.py /tmp/ps --count
 python3 sharp/research/props_search_score.py /tmp/ps --out /tmp/ps
 python3 sharp/research/props_search_score.py /tmp/ps --control N1 50 --out /tmp/ps      # also N2 20, N2b 20, N3 10
@@ -189,6 +191,6 @@ python3 sharp/research/props_search_report.py /tmp/ps . 1e3fd8f8d4
 |---|---|---|---|---|---|
 | nba | 2025-04-10 | 2026-06-15 | 4289 | {'T10': 647799, 'T60': 267818, 'T180': 74909} | {'T10': '2026-12-09', 'T60': '2026-12-09', 'T180': '2026-11-09'} |
 | nhl | 2025-04-02 | 2026-06-15 | 4704 | {'T10': 487697, 'T60': 340401} | {'T10': '2026-12-09', 'T60': '2026-12-09'} |
-| nfl | 2025-09-15 | 2026-11-09 | 978 | {'T10': 78168, 'T60': 32508, 'T180': 18562, 'T360': 41946} | {'T10': '2026-12-08', 'T60': '2026-12-08', 'T180': '2026-11-09', 'T360': '2026-11-09'} |
+| nfl | 2025-09-15 | 2026-11-09 | 978 | {'T10': 82708, 'T60': 34121, 'T180': 20193, 'T360': 43993} | {'T10': '2026-12-08', 'T60': '2026-12-08', 'T180': '2026-11-09', 'T360': '2026-11-09'} |
 | mlb | 2024-10-18 | 2026-06-15 | 8762 | {'T10': 1008402, 'T60': 83970} | {'T10': '2026-10-29', 'T60': '2026-10-29'} |
 | wnba | 2025-05-17 | 2026-06-15 | 814 | {'T10': 20623, 'T60': 10599} | {'T10': '2025-10-11', 'T60': '2025-10-11'} |

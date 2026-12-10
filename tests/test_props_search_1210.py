@@ -76,6 +76,24 @@ class T(unittest.TestCase):
         o = {c['key']: c for c in cells}[('gap', 'nba', 'T10', 'PIN', 'player_points', 'over', 'best3', 3)]
         self.assertFalse(o['survivor'])
 
+    def test_nfl_snap_rule_map(self):
+        # Sean 12/10: 0 snaps = void, any snap = grade. The map lists only players with a snap; ESPN LAR / WSH map to nflverse LA / WAS;
+        # a regular-season and a playoff meeting of the same pair are paired in date order.
+        import tempfile, datetime as dt
+        from sharp.research import props_search_build as B
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, 'snap_counts_2025.csv'), 'w').write(
+                'game_id,pfr_game_id,season,game_type,week,player,pfr_player_id,position,team,opponent,offense_snaps,offense_pct,defense_snaps,defense_pct,st_snaps,st_pct\n'
+                '2025_03_WAS_LA,x,2025,REG,3,Puka Nacua,a,WR,LA,WAS,50,0.8,0,0,0,0\n'
+                '2025_03_WAS_LA,x,2025,REG,3,Zero Snaps Jr.,b,WR,LA,WAS,0,0,0,0,0,0\n'
+                '2025_03_WAS_LA,x,2025,REG,3,Gunner Only,c,CB,WAS,LA,0,0,0,0,7,0.3\n'
+                '2025_20_WAS_LA,y,2025,DIV,20,Playoff Guy,d,RB,WAS,LA,30,0.5,0,0,0,0\n')
+            box = lambda m, day: {'_meta': dict(home='LAR', away='WSH', start=dt.datetime(2025 if m > 6 else 2026, m, day, tzinfo=dt.timezone.utc))}
+            S_ = B.load_snaps(d, {'reg': box(9, 21), 'post': box(1, 18)})
+        self.assertEqual(set(S_['reg']), {'pukanacua', 'gunneronly'})          # special-teams snaps count; 0 snaps is absent = void
+        self.assertEqual(set(S_['post']), {'playoffguy'})
+        self.assertIn('player_anytime_td', B.NFL_ZERO)
+
 
 if __name__ == '__main__':
     unittest.main()
