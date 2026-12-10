@@ -32,6 +32,14 @@ STAKE = 0.25
 def iso(t): return t.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def is_live(r):
+    """12/9 23:25 ET (Sean): a row is a real-money bet when its lane is in LIVE_LANES, it was flagged from PROPS_LIVE_FROM on, and it passed the
+    same Pinnacle check the live props lanes use (fresh quote, positive edge on the strict fair; props_live's fc['ok'])."""
+    from sharp.lane_tiers import LIVE_LANES, PROPS_LIVE_FROM
+    return (r.get('lane') in LIVE_LANES and (r.get('flagged') or '') >= PROPS_LIVE_FROM and r.get('fresh') is True
+            and (r.get('ev_strict') or 0) > 0)
+
+
 def ts(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 

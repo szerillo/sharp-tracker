@@ -20,9 +20,10 @@ def ev(mk, player, ln, pin, books, eid='e1'):
 
 
 class T(unittest.TestCase):
-    def test_ids_are_paper_candidates_not_live(self):
-        self.assertEqual(set(PPL.RULES), set(PAPER_CANDIDATES))
-        self.assertFalse(set(PPL.RULES) & set(LIVE_LANES))
+    def test_ids_are_the_live_prop_lanes(self):
+        # 12/9 23:25 ET (Sean): the three lanes went live (were paper candidates); flagged rows still log to their own file
+        from sharp.lane_tiers import PROPS_LIVE_1209
+        self.assertEqual(set(PPL.RULES), set(PROPS_LIVE_1209)); self.assertTrue(set(PPL.RULES) <= set(LIVE_LANES))
 
     def test_nhl_assists_needs_4pct_either_side(self):
         # Pinnacle 2.00/2.00 -> fair 0.5 each side. 2.06 = +3% (no), 2.10 = +5% (yes)

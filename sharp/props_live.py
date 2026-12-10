@@ -235,16 +235,19 @@ def main():
         if r['sport'] == 'nhl': return PROPS_SPLIT.get(r['market'], 'nhl_prop_under_gap')
         return f"{r['sport']}_prop_under_gap"
     open_ = [dict(r, lane=lane_(r), tier='live', live=True) if lane_(r) in LIVE_LANES else r for r in open_]
-    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
-    print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
-    # 12/9 (Kirk bet-sprint, paper only): prop paper lanes (NHL assists EV 4%+, NBA points unders, NFL pass TDs) log to their own file
-    # after the live board is written; any failure is printed and swallowed so the live board and record cannot change.
+    # 12/9 (Kirk bet-sprint): prop lanes from sharp/props_paper_lanes.py log to their own file (CLV log kept there). Run BEFORE the board is
+    # written; any failure is printed and swallowed, so the board above cannot change. 12/9 23:25 ET (Sean): their rows that pass
+    # props_paper_lanes.is_live (lane in LIVE_LANES, fresh Pinnacle, positive strict-fair edge) go on the board with live true; others stay off it.
     try:
         from sharp import props_paper_lanes
         props_paper_lanes.run(KEY, get, API, PLAN, NOW, espn_event, window_h=float(os.environ.get('PROPS_H', 1)))
+        for r in props_paper_lanes.load(props_paper_lanes.LOG):
+            if r.get('won') is None and ts(r['start']) > NOW - dt.timedelta(hours=4) and props_paper_lanes.is_live(r):
+                open_.append(dict(r, tier='live', live=True))
     except Exception as ex:
         print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
-
+    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
+    print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
 
 if __name__ == '__main__':
     main()

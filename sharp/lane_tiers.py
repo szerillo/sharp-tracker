@@ -44,8 +44,13 @@ PROMOTED = {
 TENNIS_LIVE_LEVELS = ('ATP main',)
 # 5. NHL props split (by market) into two lanes; nhl_prop_under_gap stops being a lane of its own
 PROPS_SPLIT = {'player_total_saves': 'nhl_saves_under_gap', 'player_shots_on_goal': 'nhl_sog_under_gap'}
-PAPER_CANDIDATES = ('nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap')   # backtest only, paper (docs/research/PROPS_SPLIT_1209.md)
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED)) - set(MOVED_TO_PAPER))
+PAPER_CANDIDATES = ()   # 12/9 23:25 ET (Sean): the three backtest candidates are live now (PROPS_LIVE_1209)
+# 7. 12/9 23:25 ET (Sean): prop lanes from sharp/props_paper_lanes.py go LIVE at flat 0.25u (big backtest samples), same guardrails as the
+# other props lanes (exchange fill at/better than the book price, placement lock, $800/order, -500 floor, held check). Rows flagged from
+# PROPS_LIVE_FROM on, fresh Pinnacle quote and a positive strict-fair edge (props_paper_lanes.is_live). Their CLV log stays in props_paper_lanes.jsonl.
+PROPS_LIVE_1209 = ('nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap')
+PROPS_LIVE_FROM = '2026-12-10T05:00:00Z'
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER))
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
 

@@ -548,6 +548,19 @@ def main():
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=f"{p['sport']}_prop_under_gap" if p['sport'] != 'nba' else ('nba_threes_under_gap' if live else 'nba_prop_under_gap'), sport=p['sport'],
                              event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side='under', line=p['line'],
                              flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')), bet=f"{p['player']} under {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
+    # 12/9 23:25 ET (Sean): prop lanes from sharp/props_paper_lanes.py (nhl_assists_gap, nba_points_under_gap, nfl_pass_td_gap). Live rows
+    # (props_paper_lanes.is_live) are lean C at 0.25u; earlier / unchecked rows stay paper. Either side (assists, pass TDs over or under).
+    pl_ = os.path.join(SD, 'props_paper_lanes.jsonl')
+    if os.path.exists(pl_):
+        from sharp import props_paper_lanes as PPL
+        for l in open(pl_):
+            try: p = json.loads(l)
+            except Exception: continue
+            live = PPL.is_live(p)
+            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=p['lane'], sport=p['sport'],
+                             event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side=p['side'],
+                             line=p['line'], flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
+                             bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
     sp_ = os.path.join(SD, 'stale_paper.jsonl')
     if os.path.exists(sp_):
         for l in open(sp_):
