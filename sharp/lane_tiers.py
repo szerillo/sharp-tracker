@@ -116,18 +116,68 @@ def load_tennis_levels(root):
     return dict(kalshi=K, hist=H)
 
 
+def _last(n):
+    t = [w for w in ''.join(ch if ch.isalpha() or ch in " -'" else ' ' for ch in str(n or '').lower()).replace('-', ' ').split() if w not in ('n', 'a')]
+    return t[-1] if t else ''
+
+
+def _named_twin(ev, tennis_events):
+    """12/10: a Pinnacle / Novig copy of a match often has no tournament name; find the same match (same two last names, start within 12h)
+    in a record that names its tournament (ESPN), so its level can be read. Returns that record or {}."""
+    if not ev: return {}
+    names = {_last((ev.get('home_team') or {}).get('displayName') or ev.get('home')), _last((ev.get('away_team') or {}).get('displayName') or ev.get('away'))} - {''}
+    if len(names) < 1: return {}
+    try:
+        from datetime import datetime
+        t0 = datetime.fromisoformat(str(ev.get('start')).replace('Z', '+00:00'))
+    except Exception: return {}
+    for k, o in (tennis_events or {}).items():
+        if o is ev or not o.get('tournament'): continue
+        on = {_last((o.get('home_team') or {}).get('displayName') or o.get('home')), _last((o.get('away_team') or {}).get('displayName') or o.get('away'))} - {''}
+        if not (names <= on if len(names) == 1 else names == on): continue
+        try:
+            if abs((datetime.fromisoformat(str(o.get('start')).replace('Z', '+00:00')) - t0).total_seconds()) > 12 * 3600: continue
+        except Exception: continue
+        return o
+    return {}
+
+
 def row_level(b, tennis_events=None, levels=None):
-    """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record."""
+    """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record.
+    12/10 (Sean, fail closed): from TENNIS_RESUME_FROM a main-tour answer also needs a NAMED main-draw tournament (on the row, its event
+    record, or the same match in a named record); otherwise 'Unknown' (paper). Kalshi's KXATPMATCH also lists Next Gen, and Pinnacle
+    copies of Challenger / Next Gen matches arrive as tour 'ATP' with no tournament."""
+    lv, src = _row_level(b, tennis_events, levels)
+    if lv in TENNIS_LIVE_LEVELS and (b.get('start') or '') >= TENNIS_RESUME_FROM:
+        ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
+        if not (ev.get('tournament') or b.get('tournament') or _named_twin(ev, tennis_events).get('tournament')):
+            return 'Unknown', f'{src}: tournament unverified'
+    return lv, src
+
+
+def _row_level(b, tennis_events=None, levels=None):
     L = levels or {}
     ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
+    tw = _named_twin(ev, tennis_events) if not (ev.get('tournament') or b.get('tournament')) else {}
     # 12/10 (Kirk): Next Gen ATP Finals is not regular main-draw play (sets to 4 games, no-ad): the set-1 / serve models were fit on standard
     # scoring, so it is 'Exhibition' (paper) whatever Kalshi's series says. Flagged to Sean.
-    if 'next gen' in f"{ev.get('tournament') or ''} {b.get('tournament') or ''}".lower(): return 'Exhibition', 'event'
+    txt = f"{ev.get('tournament') or ''} {b.get('tournament') or ''} {ev.get('round') or ''} {tw.get('tournament') or ''} {tw.get('round') or ''}".lower()
+    if 'next gen' in txt: return 'Exhibition', 'event'
+    # 12/10 (Sean: Challenger rows showed as ATP on the board): any source that names a lower level wins over a main-tour series, so a
+    # mislabelled Kalshi / Pinnacle row can never read as main draw. Fail closed: only positive main-draw evidence makes 'ATP/WTA main'.
+    lower = 'Team event' if ('billie jean king' in txt or 'davis cup' in txt) else 'Qualifying' if 'qualif' in txt else 'Challenger' if ('challenger' in txt or 'wta 125' in txt) else 'ITF' if ('itf' in txt or 'futures' in txt) else None
     lv = (L.get('kalshi') or {}).get(str(b.get('event_id')))
+    if lv and lv not in TENNIS_LIVE_LEVELS: return lv, 'kalshi'
+    if lower: return lower, 'event'
     if lv: return lv, 'kalshi'
     lv = (L.get('hist') or {}).get(b.get('id'))
     if lv: return lv, 'research_1209'
     return tennis_level((tennis_events or {}).get(str(b.get('event_id')))), 'event'
+
+
+def is_main_draw(level):
+    """True only for a verified ATP/WTA main-draw level (12/10, fail closed: Unknown / unverifiable / Exhibition / Challenger -> False)."""
+    return level in TENNIS_LIVE_LEVELS
 
 
 def apply(b, tennis_events=None, levels=None):
@@ -144,7 +194,7 @@ def apply(b, tennis_events=None, levels=None):
     if lane in PAPER_ALWAYS:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
         return b
-    if lane in TENNIS_MAIN_ONLY:                                    # 12/9 23:40 (Sean): below ATP/WTA main draw = paper, every row
+    if lane in TENNIS_MAIN_ONLY or (str(lane).startswith('tennis') and (b.get('start') or '') >= TENNIS_RESUME_FROM):   # 12/9 23:40 (Sean): below ATP/WTA main draw = paper; 12/10: every tennis lane from the resume, Unknown = paper (history of other lanes untouched)
         lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
         if lv not in TENNIS_LIVE_LEVELS:
             b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'

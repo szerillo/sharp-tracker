@@ -1,4 +1,4 @@
-/* Winners Circle skin (shipped Dec 9): kit masthead + a fair-price strip from data/state/dashboard.json (real board). */
+/* Winners Circle skin (shipped Dec 9): kit masthead. The fair-price strip was removed 12/10 (Sean); fair prices stay on the Games tab. */
 (function () {
   if (!window.PK) return;
   const hdr = document.querySelector('header.hdr');
@@ -9,18 +9,8 @@
   }), 'before');
   const tb = document.getElementById('theme'), ud = document.querySelector('.pk-util .pk-wrap');
   if (tb && ud) ud.appendChild(tb);   // the reader's Day/Night switch lives on in the utility bar
-  fetch('data/state/dashboard.json', { cache: 'no-store' }).then(r => r.json()).then(d => {
-    const am = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
-    const games = (d.board || []).filter(g => !g.closed).slice(0, 12).map(g => {
-      const ml = s => (g.markets || []).find(m => m.market === 'ml' && m.side === s);
-      const a = ml('away'), h = ml('home');
-      if (!a || !h) return null;
-      const t = new Date(g.start_utc).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
-      return { st: t, lines: [[g.away, am(a.fair_american)], [g.home, am(h.fair_american)]] };
-    }).filter(Boolean);
-    if (!games.length) return;
-    PK.mount(document.querySelector('.pk-mast'), PK.strip((d.label || '') + ' fair ML', games), 'after');
-  }).catch(() => {});
+  // 12/10 (Sean): the fair-price strip under the masthead is gone (he found it odd at the top of the board). The same fair prices
+  // (data/state/dashboard.json) are still on the Games tab, which is where they are read.
 })();
 
 /* Results desk (Dec 8, ideas borrowed as concepts from Rusty Bill's Props Lab, drawn in our portal style):
@@ -66,11 +56,13 @@
     const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
     const recent = rows.filter(r => r.flagged).sort((a, b) => b.flagged.localeCompare(a.flagged)).slice(0, 12);
     const res = r => r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
-    const html = `<div id="rd-desk" class="rd-desk">
+    const lanesHtml = `<div id="rd-desk" class="rd-desk">
   <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
   <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together</small></h2>
     <div class="pk-modbd"><p class="rd-rule"><b>Staking rule.</b> Sizes are the board's units as placed. A favorite bets to win its size; plus money risks its size. ROI = net units ÷ units risked. CLV = no-vig closing probability minus the probability we paid, in points; the count of bets with a close is in brackets.</p>
     <div class="rd-lanes">${names.map((n, i) => block(n, by[n], i)).join('')}</div></div></section>
+</div>`;
+    const recHtml = `<div id="rd-rec" class="rd-desk">
   <section class="pk-mod"><h2>Recorded bets <small>newest first · price, venue and time as recorded</small></h2>
     <div class="pk-tw"><table class="pk-table rd-rec"><thead><tr><th>Bet</th><th>Lane</th><th>Recorded price</th><th>Result</th><th>Units</th><th>CLV</th></tr></thead><tbody>
     ${recent.map(r => `<tr><td class="rd-bet">${E(r.bet || r.game)}${r.game && !(r.bet || '').includes(r.game) ? `<span>${E(r.game)} · ${E((r.sport || '').toUpperCase())}</span>` : ''}</td><td>${E(lane(r))}</td>
@@ -79,16 +71,22 @@
     </tbody></table></div></section>
   <div class="pk-cartoon rd-fine"><span><b>The fine print.</b> Prices are the ones we recorded when the board flagged each bet, with the venue and the time (ET). Prices move, so the price open now may differ or the market may be closed. Results use the sizes shown. Samples per lane are small, and past results don't predict future results. This is a personal tracker, not betting advice. Bet legally and only what you can afford to lose.</span></div>
 </div>`;
-    document.getElementById('rd-desk')?.remove();
-    PK.mount(document.getElementById('view'), html, 'before');
+    document.getElementById('rd-desk')?.remove(); document.getElementById('rd-rec')?.remove();
+    // 12/10 (Sean): page order = filters + graph, results by rule, results by lane, then the recorded / full bet list.
+    // Anchors come from index.html renderBetLog (#bl-rules after the by-rule tables, #bl-list before the full list).
+    const a = document.getElementById('bl-rules'), b = document.getElementById('bl-list');
+    if (a) PK.mount(a, lanesHtml, 'after'); else PK.mount(document.getElementById('view'), lanesHtml, 'prepend');
+    if (b) PK.mount(b, recHtml, 'before'); else document.getElementById('rd-desk')?.insertAdjacentHTML('afterend', recHtml);
   }
   function sync() {
     const on = document.querySelector('#tabs button.on');
     const isTracker = on ? /tracker/i.test(on.textContent) : new URLSearchParams(location.search).get('tab') === 'tracker';
     const d = document.getElementById('rd-desk');
-    if (isTracker && !d) render(); else if (!isTracker && d) d.remove();
+    if (isTracker && !d) render(); else if (!isTracker && d) { d.remove(); document.getElementById('rd-rec')?.remove(); }
   }
   fetch('data/state/bet_log.json', { cache: 'no-store' }).then(r => r.json()).then(d => { BL = d; sync(); }).catch(() => {});
   const t = document.getElementById('tabs');
   if (t) new MutationObserver(sync).observe(t, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
+  const v = document.getElementById('view');   // the tracker re-renders #view on every filter change: re-place the desk each time
+  if (v) new MutationObserver(sync).observe(v, { childList: true });
 })();

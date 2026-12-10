@@ -15,6 +15,7 @@ import os, sys, json, gzip, glob, math, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import tennis_timing as timing
 from sharp import constants as C
+from sharp import lane_tiers as LT
 TD = os.path.join(ROOT, 'data', 'tennis'); OUT = os.path.join(ROOT, 'data', 'state', 'tennis_watch.json'); PAPER = os.path.join(TD, 'fs_paper.jsonl')
 NOW = dt.datetime.fromisoformat(os.environ['TENNIS_NOW'].replace('Z', '+00:00')) if os.environ.get('TENNIS_NOW') else dt.datetime.now(dt.timezone.utc);   # TENNIS_NOW replays a past run (backfill)
 GAP = 0.033; MIN_FAV = 0.55; MIN_EDGE = 0.01; KFEE = 0.07; STALE_MIN = 45
@@ -235,6 +236,7 @@ def main():
     if os.path.exists(SERVE_PAPER):
         for l in open(SERVE_PAPER): r = json.loads(l); serve_paper[r['event_id']] = r
     rows = []; new = []; new_hot = []; new_serve = []; new_hotdog = []
+    LEVELS = LT.load_tennis_levels(ROOT)   # 12/10: verified tour level per row (fail closed)
     for ev in evs:
         e = E.get(ev)
         if not e or not timing.retain(e, NOW) or e.get('match_status') in timing.STOP: continue
@@ -304,7 +306,12 @@ def main():
         row['hot_best'] = mbest
         # 11/4 (Odds API, tour-level 2026 + slams 2015-23): the hot favourite is a tier C lean at TOUR level (board, 0.25u); Challenger
         # picks stay paper. New paper line: the hot dog (dog's last-10 is 10-30% better than the favourite's), bet the dog.
-        row['tour_level'] = g in ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5')
+        # 12/10 (Sean): Pinnacle rows with no tournament name defaulted to atp_tour, so Challenger matches (Roca-Batalla) showed as ATP on
+        # the board. tour_level now means VERIFIED ATP/WTA main draw (sharp/lane_tiers.row_level: Kalshi series, research rows, event
+        # record; a lower level named anywhere wins). Unknown = not main = paper (fail closed). g still picks the set-1 model group.
+        lv_name, lv_src = LT.row_level(dict(event_id=ev, tournament=e.get('tournament'), start=e.get('start')), E, LEVELS)
+        row['level_name'] = lv_name; row['level_src'] = lv_src; row['main_draw'] = LT.is_main_draw(lv_name)
+        row['tour_level'] = row['main_draw']
         row['settled'] = settled(name, e) if row['hot'] else None
         row['hot_live'] = bool(timing.pregame(e, NOW) and row['hot'] and row['tour_level'] and row['settled'] and row['settled']['ok'])   # 11/5: tier C only when settled; the rest is paper
         dbest = match_best('away' if fav == 'home' else 'home')

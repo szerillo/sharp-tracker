@@ -75,7 +75,9 @@ class Tiers(unittest.TestCase):
     def test_paper_rules_stay_paper(self):
         for rule in ('nhl_bounce_home_ml', 'nba_badteams_under', 'cfb_day_over', 'tennis_hot_dog'):
             b = LT.apply(row(rule=rule, cat='paper P'))
-            self.assertEqual(b['cat'], 'paper P', rule); self.assertNotIn('lane_tier', b)
+            self.assertEqual(b['cat'], 'paper P', rule)
+            if rule.startswith('tennis'): self.assertEqual(b['lane_tier'], 'paper', rule)   # 12/10: every tennis lane is level-gated (fail closed)
+            else: self.assertNotIn('lane_tier', b)
 
     def test_nhl_props_split_into_two_live_lanes(self):
         sog = LT.apply(row(src='props', rule='nhl_prop_under_gap', id='pr:abc|player_shots_on_goal|X|2.5'))
@@ -154,8 +156,11 @@ class TennisMainDraw1210(unittest.TestCase):
     def test_fs_fav_and_serve_fav_live_at_atp_and_wta_main(self):
         for rule in ('tennis_fs_fav', 'tennis_serve_fav'):
             for ev in ('10', '11'):
-                b = LT.apply(row(src='tennis', cat='paper P', rule=rule, event_id=ev), {}, self.LV)
+                named = {ev: dict(source='espn', tour='atp', tournament='Some Main Tour Event')}   # 12/10: main draw needs a named tournament
+                b = LT.apply(row(src='tennis', cat='paper P', rule=rule, event_id=ev), named, self.LV)
                 self.assertEqual((b['cat'], b['lane_tier'], LT.size(b, 0.25)), ('tennis', 'live', 0.25), (rule, ev))
+                u = LT.apply(row(src='tennis', cat='tennis', rule=rule, event_id=ev), {}, self.LV)   # Kalshi series alone, no tournament: paper (fail closed)
+                self.assertEqual((u['cat'], u['lane_tier'], u['tour_level']), ('paper P', 'paper', 'Unknown'), (rule, ev))
 
     def test_lower_levels_paper_in_every_row(self):
         for ev in ('12', '13', '99'):
