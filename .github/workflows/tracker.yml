@@ -75,17 +75,23 @@ jobs:
       - name: roll off raw ticks older than 10 days to the raw-archive release
         env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}', GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
         run: python3 sharp/rolloff.py || true
+      # 12/10: a plain fetch here hung 19.5 min (run 48483382652) while props_archive pushed big data to main, and the job hit its
+      # 45-min limit. --filter=blob:none skips the file contents of every commit in between (6 files are pulled on demand). No --depth:
+      # a depth-1 fetch cuts the link to this checkout, so the commit step's pull --rebase finds no merge base and replays the whole tree.
       - name: read the latest signal files from main (owned by the signals and prices jobs)
-        run: git fetch -q origin main && git checkout -q origin/main -- data/state/flow_live.json data/state/tennis_watch.json data/state/bet_log.json data/state/sharp_accounts.json data/state/sharp_paper.jsonl data/tennis/fs_paper.jsonl || true
+        timeout-minutes: 5
+        continue-on-error: true
+        run: timeout 240 git fetch -q --filter=blob:none origin main && git checkout -q origin/main -- data/state/flow_live.json data/state/tennis_watch.json data/state/bet_log.json data/state/sharp_accounts.json data/state/sharp_paper.jsonl data/tennis/fs_paper.jsonl || true
       - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_tracker.json; the audit shows it)
         run: python3 -m sharp.fetch_health gate --job tracker || true
       - name: board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: python3 sharp/audit.py || true
       - name: commit
+        timeout-minutes: 10   # 12/10: normally under 1 min (5 push retries included); a hung fetch must not eat the job
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git fetch -q origin main && python3 sharp/merge_state.py origin/main || true     # 11/7: keep every fill / fire the signals job logged meanwhile
+          timeout 240 git fetch -q --filter=blob:none origin main && python3 sharp/merge_state.py origin/main || true     # 11/7: keep every fill / fire the signals job logged meanwhile
           for d in data/*/ticks5 data/kalshi/trades5 data/novig/trades5; do [ -d "$d" ] && git add -A "$d"; done
           git add -A data/state data/tennis data/kalshi/steam_rev_paper.jsonl data/kalshi/steam_rev_results.json data/research/signal_log.jsonl data/novig/daily data/novig/catalog data/novig/_history_state.json data/nfl/season.json data/nfl/ticks data/nba/ticks data/cfb/ticks data/nhl/ticks data/soccer/ticks data/mma/ticks data/nhl/season.json data/nba/season.json data/cfb/season.json data/cbb/season.json data/polymarket && git commit -m "tracker $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           for i in 1 2 3 4 5; do
