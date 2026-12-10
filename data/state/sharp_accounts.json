@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T00:50:49Z",
+ "built": "2026-12-10T00:58:40Z",
  "rows": [
   {
    "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
@@ -80,7 +80,7 @@
    "game_start": "2026-12-10T00:30Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.3668,
    "inside_fair": null,
@@ -340,7 +340,7 @@
    "best_rank": 104,
    "usd": 244,
    "paid": 0.44,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cle-mia-2026-12-10",
    "other": null,
@@ -371,6 +371,53 @@
      "FD": 0.5098,
      "Caesars": 0.5122,
      "DK": 0.5122
+    }
+   }
+  },
+  {
+   "cond": "0x01c89b216febce5292f6fa1e4093fcc401000000000000000000000000000000",
+   "slug": "nba-por-dal-2026-12-10",
+   "title": "Trail Blazers vs. Mavericks",
+   "mtype": "total",
+   "start": "2026-12-11T01:00:00Z",
+   "bet": "Over 226.5",
+   "side": "Over",
+   "flagged": "2026-12-10T00:58:13Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 109,
+   "paid": 0.48,
+   "ask": 0.49,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-por-dal-2026-12-10",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401938765",
+   "sport": "nba",
+   "league": null,
+   "away": "POR",
+   "home": "DAL",
+   "away_name": "Portland Trail Blazers",
+   "home_name": "Dallas Mavericks",
+   "game_start": "2026-12-11T01:00Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-10T00:00:03Z",
+    "fair": null,
+    "q": {
+     "FD": 0.5146,
+     "DK": 0.5238,
+     "Kalshi": 0.6757,
+     "Novig": 0.9981
     }
    }
   },
@@ -916,6 +963,14 @@
     "best_rank": 197,
     "usd": 368
    }
+  },
+  "401938765:nba_roadtrip_over": {
+   "with": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 109
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -997,6 +1052,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 244
+   }
+  },
+  "401938765|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 109
    }
   },
   "401937114|ml": {
