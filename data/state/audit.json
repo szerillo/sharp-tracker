@@ -1,12 +1,12 @@
 {
- "built": "2026-12-10T17:20:41Z",
+ "built": "2026-12-10T17:38:59Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 12 min ago (allowed 20)"
+   "detail": "last built 14 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
@@ -30,13 +30,13 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 85 min ago (allowed 300)"
+   "detail": "last built 43 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.5 h ago"
+   "detail": "newest sharp fill 0.4 h ago"
   },
   {
    "name": "open system bets all on the board",
@@ -54,13 +54,13 @@
    "name": "open tennis picks on the tennis watch",
    "ok": true,
    "level": "warn",
-   "detail": "2 open, 0 not on the watch"
+   "detail": "1 open, 0 not on the watch"
   },
   {
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1430 in the records, 0 missing from the tracker"
+   "detail": "1431 in the records, 0 missing from the tracker"
   },
   {
    "name": "Bet Labs list games on the board",
@@ -76,9 +76,9 @@
   },
   {
    "name": "outside data feeds",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "Pinnacle data stale since 2026-12-10 16:23 UTC (4 of 4 requests failed in the prices-wnba job: blocked 4); fair prices and the sharp/stale signals stop"
+   "detail": "ESPN, Pinnacle and Action Network answered"
   }
  ]
 }
