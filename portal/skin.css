@@ -99,3 +99,6 @@ tr:hover td{background:var(--pk-hl)!important}
 :root[data-theme="dark"] .betbtn{box-shadow:2px 2px 0 #000}
 :root[data-theme="dark"] .pk-stripes{background:repeating-conic-gradient(#000 0 25%,#ebe5d4 0 50%) 0 0/10px 10px}
 :root[data-theme="dark"] a{color:#8fc3ff}
+/* phones: the utility links scroll, the Day/Night switch stays pinned at the right edge (it was off-screen at 390px) */
+.pk-util #theme{position:sticky;right:0;margin-left:auto!important;flex:0 0 auto;background:var(--pk-bar)!important}
+@media (max-width:600px){.pk-util .pk-date{display:none}}
