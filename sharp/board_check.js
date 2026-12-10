@@ -38,7 +38,9 @@ const SRC = new Set(['system', 'sharp', 'curve', 'props']);
   // 11/8 (Sean, Grade C into the tracker): a Grade C sharp row (sharp accounts plus money or a price move, no flag) exists only on the page,
   // so the page is the record of it. Every sized C row on the default view is written out; the pages job appends new ones to
   // data/state/sharp_c_paper.jsonl at the price shown when first seen, and the bet tracker grades them from final scores.
-  const sharpC = await page.evaluate(() => [...document.querySelectorAll('tr.erow[data-kind="sharp"][data-tier="C"][data-rank="0"]')].map(tr => ({
+  // 12/10 (Sean): paper Grade C comes from window._gradeC (computed on the page, not drawn); the old row read stays as a fallback.
+  const sharpCPaper = await page.evaluate(() => Array.isArray(window._gradeC) ? window._gradeC : null);
+  const sharpC = sharpCPaper || await page.evaluate(() => [...document.querySelectorAll('tr.erow[data-kind="sharp"][data-tier="C"][data-rank="0"]')].map(tr => ({
     ev: tr.dataset.ev, mk: tr.dataset.mk || '', side: tr.dataset.side, t: +tr.dataset.t || 0, f: +tr.dataset.f || 0, lbl: tr.dataset.lbl || '',
     bet: (tr.querySelector('.bet') || {}).innerText || '', price: ((tr.querySelector('.c-price') || {}).innerText || '').replace(/\s+/g, ' ').trim(),
     size: ((tr.querySelector('.c-size') || {}).innerText || '').replace(/\s+/g, ' ').trim() })));

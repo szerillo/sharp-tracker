@@ -785,6 +785,12 @@ function renderToday() {
     if (fl && fl.grade === 'watch') r.strong = false;                     // the flag's grade from sharp_live is the one grade (board, paper record, sizing)
     r.grade = !r.strong ? '' : (r.flagged ? (fl && fl.grade ? fl.grade : ((fl && (fl.trigger === 'proven' || fl.proven)) ? 'A' : 'B')) : 'C');   // 12/6: big money no longer makes an A
   }   // 11/2 (Sean): sharp accounts required (the one family with a proven edge)
+  // 12/10 (Sean): Grade C is back as a PAPER lane, logged only (no board row, no size, nothing changes A / B or the board). Since 12/6 the
+  // accounts family needs a flag, so no row could be C. Paper C = the pre-12/6 definition: sharp accounts WITH the side, none against,
+  // no flag, and a price move or big money on the same side; not mixed, not an NBA single account. Read by sharp/board_check.js.
+  window._gradeC = wrows.filter(r => !r.mixed && !r.flagged && !r.nbaSingle && r.acct && r.acct.with && !r.acct.against && (r.fam.price || r.fam.money) && r.rest[0])
+    .map(r => ({ev: r.g.ev, mk: r.rest[0].market || '', side: r.rest[0].side_std || r.rest[0].side, t: Date.parse(r.g.start) || 0, f: 0,
+                bet: r.rest[0].bet || '', price: String(r.price || ''), size: '', lbl: `${r.rest[0].bet || ''} · paper grade C: ${r.acct.with.n || '?'} sharp account(s) + ${r.fam.price ? 'price move' : 'big money'}, no flag`}));
   const VOL = {}; for (const r of (FL && FL.rows) || []) { const k = `${r.event_id}|${r.market}`; VOL[k] = Math.max(VOL[k] || 0, r.total || 0); }   // exchange $ on the market (main line)
   for (const r of wrows) r.vol = VOL[r.id] || 0;
   window._ws = window._ws || 'vol';

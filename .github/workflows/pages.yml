@@ -120,9 +120,13 @@ jobs:
         run: sleep 45 && node sharp/board_check.js "${{ needs.deploy.outputs.page_url || 'https://szerillo.github.io/sharp-tracker/' }}"
       - name: log Grade C sharp rows (sharp accounts plus money or a price move, no flag) for the bet tracker
         if: always()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: |
-          [ -f board_check.json ] || exit 0
-          python3 sharp/sharp_c_log.py board_check.json data/state/sharp_c_paper.jsonl || exit 0
+          # 12/10 (Sean): no more silent exits. A missing board_check.json or a logger crash fails this step (red run); and when the log has
+          # had no new row for 7 days, a phone alert says so (the Dec 6 change made Grade C impossible and nothing noticed for days).
+          [ -f board_check.json ] || { echo "::error::board_check.json missing: Grade C rows not logged"; exit 1; }
+          python3 sharp/sharp_c_log.py board_check.json data/state/sharp_c_paper.jsonl
+          python3 sharp/sharp_c_log.py --stale-check data/state/sharp_c_paper.jsonl 7 || { [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Grade C paper lane: no new rows in 7 days" -d "data/state/sharp_c_paper.jsonl has no new row in 7 days: check window._gradeC on the board" "https://ntfy.sh/$NTFY_TOPIC" || true; }
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           git add data/state/sharp_c_paper.jsonl; git commit -q -m "grade C sharp rows $(date -u +%H:%M)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done

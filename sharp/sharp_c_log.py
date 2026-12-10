@@ -49,5 +49,19 @@ def main(src, dst):
     return new
 
 
+def stale(dst, days):
+    """12/10: exit 1 when the paper log's newest 'logged' is older than `days` (a lane that silently stopped)."""
+    last = ''
+    try:
+        for l in open(dst):
+            try: last = max(last, json.loads(l).get('logged') or '')
+            except Exception: pass
+    except FileNotFoundError: pass
+    age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(last.replace('Z', '+00:00'))).days if last else 10 ** 6
+    print(f'[sharp C] newest row logged {last or "never"} ({age} days ago; limit {days})')
+    return 1 if age >= days else 0
+
+
 if __name__ == '__main__':
+    if sys.argv[1] == '--stale-check': sys.exit(stale(sys.argv[2], float(sys.argv[3])))
     main(sys.argv[1], sys.argv[2])
