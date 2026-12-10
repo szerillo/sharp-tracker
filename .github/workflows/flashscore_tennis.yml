@@ -1,0 +1,56 @@
+name: flashscore tennis results (all levels)
+# 12/10 (Sean 12/9 23:40 ET): Flashscore as the results source for ALL tennis incl. Challenger / ITF, so lower-level rows can be graded.
+# Read-only page/text reads (loggers/flashscore_tennis.mjs): the /tennis/ listing (allowed by robots.txt) + at most 40 match pages a run,
+# 2 s apart, nothing clicked. Parsing + logs: loggers/flashscore_tennis.py -> data/tennis/flashscore_results.jsonl, graded by
+# sharp/tennis_watch.py after ESPN and Kalshi. A failed run is red and sends one phone alert.
+# Manual runs only until 3 verified-correct runs (process rule 11); then the schedule below is switched on.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: flashscore-tennis
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            loggers/flashscore_tennis.mjs
+            loggers/flashscore_extract.mjs
+            loggers/flashscore_tennis.py
+            data/tennis/flashscore_matches.json
+            data/tennis/flashscore_results.jsonl
+            sharp/append_merge.py
+            tools/size_guard.sh
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '20'}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: install the browser
+        run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+      - name: read the listing and the finished match pages
+        run: |
+          set -e
+          mkdir -p data/tennis
+          node loggers/flashscore_tennis.mjs list /tmp/fs_list.json
+          python3 loggers/flashscore_tennis.py merge /tmp/fs_list.json /tmp/fs_targets.json
+          node loggers/flashscore_tennis.mjs detail /tmp/fs_targets.json /tmp/fs_details.json
+          python3 loggers/flashscore_tennis.py parse /tmp/fs_details.json
+      - name: commit
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/tennis/flashscore_matches.json data/tennis/flashscore_results.jsonl
+          git commit -q -m "flashscore tennis $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done
+          exit 1
+      - name: phone alert on a failure
+        if: failure()
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |
+          [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Flashscore tennis results failed" -H "Priority: high" -d "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true

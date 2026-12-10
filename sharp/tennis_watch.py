@@ -355,6 +355,9 @@ def main():
     rp = os.path.join(TD, 'results.jsonl')
     if os.path.exists(rp):
         for l in open(rp): r = json.loads(l); res[r['match_id']] = r
+    sys.path.insert(0, os.path.join(ROOT, 'loggers'))
+    import flashscore_tennis as FSR                                         # 12/10: third results source (loggers/flashscore_tennis.py)
+    FSRES = FSR.load_results(os.path.join(TD, 'flashscore_results.jsonl'))
     graded = []; closes = pin_closes({ev for ev in paper})
     for ev, p in paper.items():
         if ts(p['start']) > NOW: continue
@@ -363,6 +366,10 @@ def main():
             won = (r['first_set_winner'] == 'p1') == (p['fav'] == 'home'); src = 'ESPN'
         elif p.get('kalshi_set1'):
             won = kalshi_result(p['kalshi_set1']); src = 'Kalshi' if won is not None else None
+        if won is None:                                                     # 12/10 (Sean): Flashscore covers Challenger / ITF too
+            hn, an = (p.get('fav_name'), p.get('opp_name')) if p.get('fav') == 'home' else (p.get('opp_name'), p.get('fav_name'))
+            fs_ = FSR.first_set_side(hn, an, p['start'], FSRES)
+            if fs_: won = fs_ == p['fav']; src = 'Flashscore'
         if won is None: continue
         c = closes.get((ev, p['fav']))
         graded.append(dict(p, won=won, graded_by=src, pnl=round((1 - p['price']) / p['price'] if won else -1.0, 3),
@@ -394,6 +401,9 @@ def main():
                 hn, an = (p.get('fav_name'), p.get('opp_name')) if p.get('fav') == 'home' else (p.get('opp_name'), p.get('fav_name'))
                 w = KR.winner_side(hn, an, p['start'], KRES)
                 if w: r = dict(winner=w, src='Kalshi')
+                else:                                                        # 12/10 (Sean): Flashscore, every level incl. Challenger / ITF
+                    w = FSR.winner_side(hn, an, p['start'], FSRES)
+                    if w: r = dict(winner='void' if w == 'void' else ('p1' if w == 'home' else 'p2'), src='Flashscore')
             if r and r.get('winner') == 'void' or r and r.get('walkover'):     # 11/24: not played (Kalshi scalar settlement / ESPN walkover): no action
                 out.append(dict(p, won=None, void=True, pnl=0.0)); continue
             if not r or not r.get('winner'): continue
