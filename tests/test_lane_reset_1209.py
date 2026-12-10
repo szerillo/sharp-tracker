@@ -173,6 +173,11 @@ class TennisMainDraw1210(unittest.TestCase):
         self.assertEqual(LT.row_level(row(event_id='12'), ev, self.LV)[0], 'Challenger')     # Kalshi first
         self.assertEqual(LT.row_level(row(event_id='12'), ev, {})[0], 'ATP main')            # event record fallback
 
+    def test_next_gen_finals_is_paper(self):
+        ev = {'10': dict(source='espn', tour='atp', tournament='Next Gen ATP Finals', round='Round Robin')}
+        b = LT.apply(row(src='tennis', cat='tennis', rule='tennis_fs_fav', event_id='10'), ev, self.LV)
+        self.assertEqual((b['cat'], b['tour_level']), ('paper P', 'Exhibition'))
+
     def test_serve_fav_waits_for_the_resume(self):
         b = LT.apply(row(src='tennis', cat='paper P', rule='tennis_serve_fav', event_id='10', start='2026-12-10T05:30:00Z'), {}, self.LV)
         self.assertEqual(b['cat'], 'paper P')

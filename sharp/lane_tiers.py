@@ -113,6 +113,10 @@ def load_tennis_levels(root):
 def row_level(b, tennis_events=None, levels=None):
     """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record."""
     L = levels or {}
+    ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
+    # 12/10 (Kirk): Next Gen ATP Finals is not regular main-draw play (sets to 4 games, no-ad): the set-1 / serve models were fit on standard
+    # scoring, so it is 'Exhibition' (paper) whatever Kalshi's series says. Flagged to Sean.
+    if 'next gen' in f"{ev.get('tournament') or ''} {b.get('tournament') or ''}".lower(): return 'Exhibition', 'event'
     lv = (L.get('kalshi') or {}).get(str(b.get('event_id')))
     if lv: return lv, 'kalshi'
     lv = (L.get('hist') or {}).get(b.get('id'))
