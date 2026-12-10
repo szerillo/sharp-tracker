@@ -268,8 +268,27 @@ HOLD_TAGS = ('system against',)
 SHOW_TAGS = ('big money against', 'bet back against', 'sharp move against', 'sharp flag against')
 # 12/6 (Sean via Kirk): tags that are a caution on the row, never a reason to bet, size up or rank higher. Shown as a label only.
 CAUTION_TAGS = ('big money with',)
+def placed_positions(path=None):
+    """12/9 (Sean via Kirk, board-label-1209): the bets we hold, from the one fills record the bet log already reads (data/state/placed.jsonl,
+    the same file the 'placed' section grades): tracker row id ('match') -> that fill (venue, price, size, placed)."""
+    H = {}
+    try:
+        for l in open(path or os.path.join(SD, 'placed.jsonl')):
+            try: f = json.loads(l)
+            except Exception: continue
+            if f.get('match'): H.setdefault(f['match'], f)
+    except Exception: pass
+    return H
+
+
 def board_status(bets):
     now = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+    # 12/9 (Sean via Kirk; board-label-1209): a bet we already placed and still hold can never show as 'pass' (or lose its size). The sharp-flag
+    # calls (bought out, held, dropped) were re-run every build until the start: on 12/8 MNC@BAR 'Barcelona not to win' (held on Novig) and
+    # FEY@VFK Viking ML (held on Kalshi) were 'bet' when placed, flipped to 'pass' once the ask moved 5c+ over the sharps' price, and the
+    # start froze the 'pass'. Now a real-money row (not paper / watch / excluded, size > 0) with a recorded fill stays 'bet' at its size at
+    # placement, before and after the start; what the board would say today goes in board_why as a note, never in the status or the size.
+    HELD = placed_positions()
     try: prev = {r['id']: (r.get('board_status'), r.get('board_why')) for r in json.load(open(OUT)).get('rows', []) if r.get('board_status')}
     except Exception: prev = {}
     try: SAJ = json.load(open(os.path.join(SD, 'sharp_accounts.json')))
@@ -277,7 +296,13 @@ def board_status(bets):
     SAR = {r.get('cond'): r for r in SAJ.get('rows', []) if r.get('cond')}
     for b in bets:
         st_ = b.get('start') or ''
-        if st_ and st_ <= now and b['id'] in prev and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or b.get('excluded')):   # paper / watch / excluded rows are never frozen as a bet
+        f = HELD.get(b['id'])
+        if f is not None and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or b.get('excluded')) and (b.get('size') or 0) > 0:
+            b['board_status'], b['board_why'] = 'bet', None
+            if f.get('size') and f['size'] != b.get('size'): b['size'] = f['size']; b['units'] = units(b.get('price'), b.get('won'), b['size'])
+            b['holding'] = dict(venue=f.get('venue'), price=f.get('price'), size=f.get('size'), placed=f.get('placed'), fill=f.get('id'))
+            b['_held_note'] = True                                    # the note is filled in below from the call the board would make today
+        if st_ and st_ <= now and b['id'] in prev and not b.get('_held_note') and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or b.get('excluded')):   # paper / watch / excluded rows are never frozen as a bet
             b['board_status'], b['board_why'] = prev[b['id']]
             if b['board_status'] == 'held': b['held'] = True
             continue
@@ -299,6 +324,11 @@ def board_status(bets):
             if st == 'bet' and shown: why = 'shown, not a hold: ' + ', '.join(shown) + ' against'
         elif b.get('held'): st, why = 'held', 'a rule on the other side' if 'system against' in tg else 'Kalshi moved the other way'
         elif b.get('rule') in WIND_TAGS and st_ and (dt.datetime.fromisoformat(st_.replace('Z', '+00:00')) - NOW).total_seconds() > 12 * 3600: st, why = 'wait', 'wind rules wait until 12h before kickoff'
+        if b.pop('_held_note', None):
+            h = b['holding']; base = f"we hold this ({h.get('venue')} @ {h.get('price')}, {h.get('size')}u)"
+            b['board_status'] = 'bet'; b.pop('held', None)            # a hold on the row is a note now, not the call
+            b['board_why'] = base + (f"; would {st} today: {why}" if st != 'bet' and why else (f"; {why}" if why else ''))
+            continue
         b['board_status'], b['board_why'] = st, why
         if st == 'held': b['held'] = True
 
