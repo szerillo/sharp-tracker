@@ -151,3 +151,17 @@ details.how>summary,details>summary.how{display:inline-flex!important;align-item
 .tabs:not(#tabs) button,.tabs.inline button,.sub2 button,.seg button{min-width:44px}
 details>summary.sec-h{min-height:44px;align-items:center}
 .sec-h label.small{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;cursor:pointer}
+/* board width, Dec 10 (Sean: Sharp board cut off on the right; the two-column board at 1150px+ gives each table ~620px).
+   Nothing in a table may push past its box at any width 360-1600: tags, times and bet buttons wrap; PRICE takes a share,
+   not a fixed 260px. A table that still can't fit scrolls inside its own .tscroll frame with a hint line (portal/fit.js). */
+.slipt{width:100%;max-width:100%}
+.slipt td,.slipt th{min-width:0}
+.slipt .c-when,.slipt .c-when div,.slipt .c-when span{white-space:normal!important}
+.slipt .c-when b{white-space:nowrap}
+.slipt .c-price{width:30%!important;min-width:0}
+.slipt .c-bet{overflow-wrap:anywhere}
+.stat,.act{white-space:normal!important;overflow-wrap:anywhere;max-width:100%}
+.betbtn{white-space:normal!important;max-width:100%;text-align:left;line-height:1.15!important}
+@media (max-width:760px){.slipt tr.erow td{min-width:0}.slipt tr.erow{grid-template-columns:minmax(0,1fr) auto!important}.slipt .c-price{width:auto!important;max-width:46vw}}
+.tscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.scroll-hint{font:400 9.5px/1 var(--pk-pixel);text-transform:uppercase;letter-spacing:.04em;color:var(--pk-ink2);padding:8px 10px 6px}
