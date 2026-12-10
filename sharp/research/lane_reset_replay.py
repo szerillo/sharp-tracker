@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """12/9 lane reset: replay diff before pushing. Takes a bet_log.json built by the code on main BEFORE the reset, applies the reset
 (sharp/lane_tiers.py, the same call bet_log.py now makes) to every row, recomputes size, units and the board call for the rows the reset
-touches, and diffs row by row over the last DAYS days plus every upcoming game. Pass = every changed row is in an intended lane:
-  a lane that is paper / live from LANE_RESET_FROM (only rows starting from then), a PAPER_ALWAYS lane (any row), or a RETIRED lane.
+touches, and diffs row by row over the last DAYS days plus every upcoming game. Pass = every changed row is in an intended lane (12/9 correction):
+  a PROMOTED lane (only rows starting from LANE_RESET_FROM), a PAPER_ALWAYS lane (any row), or a RETIRED lane. Every pre-reset live lane and
+  every paper lane must come through unchanged; the NHL props split only names a lane (b['lane']) and changes no call.
 Fields compared: cat, size, units, board_status. Writes the diff (json) and a markdown summary.
 Usage: python3 sharp/research/lane_reset_replay.py BET_LOG_BEFORE SYSTEM_FIRES NOW_ISO OUT.json OUT.md [--tennis-events EVENTS.json]"""
 import os, sys, json, copy, collections, datetime as dt
@@ -42,7 +43,7 @@ def main(argv):
         b = after(b0, TE)
         d = {f: (b0.get(f), b.get(f)) for f in FIELDS if b0.get(f) != b.get(f)}
         if not d: continue
-        lane = b.get('lane'); intended = (lane in LT.PAPER_ALWAYS or lane in LT.RETIRED or ((b.get('start') or '') >= LT.LANE_RESET_FROM and b.get('lane_tier') in ('paper', 'live')))
+        lane = b.get('lane'); intended = (lane in LT.PAPER_ALWAYS or lane in LT.RETIRED or ((b.get('start') or '') >= LT.LANE_RESET_FROM and lane in LT.PROMOTED))
         rec = dict(id=b0['id'], lane=lane, start=b0.get('start'), tier=b.get('lane_tier'), change={f: list(v) for f, v in d.items()}, intended=intended)
         ch.append(rec); by_lane[(lane, b.get('lane_tier'), tuple(sorted(d)))] += 1
         if not intended: unintended.append(rec)

@@ -1,20 +1,11 @@
 {
- "before_built": "2026-12-09T23:06:51Z",
- "window_from": "2026-11-09T23:30:00Z",
- "reset_from": "2026-12-10T00:30:00Z",
- "rows_compared": 7818,
- "changed": 56,
+ "before_built": "2026-12-10T00:48:53Z",
+ "window_from": "2026-11-10T01:15:00Z",
+ "reset_from": "2026-12-10T15:00:00Z",
+ "rows_compared": 7756,
+ "changed": 46,
  "unintended": 0,
  "by_lane": [
-  {
-   "lane": "bounce15_1h",
-   "tier": "paper",
-   "fields": [
-    "board_status",
-    "cat"
-   ],
-   "rows": 1
-  },
   {
    "lane": "cfb_q1_under_curve",
    "tier": "paper",
@@ -46,14 +37,6 @@
    "rows": 1
   },
   {
-   "lane": "nfl_home_dog_7510",
-   "tier": "paper",
-   "fields": [
-    "cat"
-   ],
-   "rows": 1
-  },
-  {
    "lane": "nhl_p3_under_curve",
    "tier": "paper",
    "fields": [
@@ -72,196 +55,12 @@
     "units"
    ],
    "rows": 3
-  },
-  {
-   "lane": "sharp A soccer",
-   "tier": "paper",
-   "fields": [
-    "board_status",
-    "size"
-   ],
-   "rows": 4
-  },
-  {
-   "lane": "vrest8_1h",
-   "tier": "paper",
-   "fields": [
-    "board_status",
-    "cat"
-   ],
-   "rows": 4
   }
  ],
- "real_money_units_window_before": 5.08,
+ "real_money_units_window_before": 3.21,
  "real_money_units_moved_to_paper": -3.92,
  "unintended_rows": [],
  "rows": [
-  {
-   "id": "s:e6f414ad5c6e",
-   "lane": "vrest8_1h",
-   "start": "2026-12-15T01:15:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "system B",
-     "paper P"
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "s:277b60038099",
-   "lane": "vrest8_1h",
-   "start": "2026-12-13T21:25:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "system B",
-     "paper P"
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "s:ef60d8f6cdf3",
-   "lane": "nfl_home_dog_7510",
-   "start": "2026-12-13T18:00:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "lean C",
-     "paper P"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "s:0ac6d6c20ebd",
-   "lane": "vrest8_1h",
-   "start": "2026-12-13T18:00:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "system B",
-     "paper P"
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "s:0f76cedde464",
-   "lane": "vrest8_1h",
-   "start": "2026-12-13T18:00:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "system B",
-     "paper P"
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "s:bc6a2db444da",
-   "lane": "bounce15_1h",
-   "start": "2026-12-13T18:00:00Z",
-   "tier": "paper",
-   "change": {
-    "cat": [
-     "system B",
-     "paper P"
-    ],
-    "board_status": [
-     "held",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "p:0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
-   "lane": "sharp A soccer",
-   "start": "2026-12-13T16:30:00Z",
-   "tier": "paper",
-   "change": {
-    "size": [
-     0.25,
-     0.0
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "p:0x02fd921efc44e642906dba90cb2439a9fc000300000000000000000000000200",
-   "lane": "sharp A soccer",
-   "start": "2026-12-12T15:00:00Z",
-   "tier": "paper",
-   "change": {
-    "size": [
-     0.25,
-     0.0
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "p:0x0265332909313b4ea1535457cbdad420c0000300000000000000000000000200",
-   "lane": "sharp A soccer",
-   "start": "2026-12-12T15:00:00Z",
-   "tier": "paper",
-   "change": {
-    "size": [
-     0.25,
-     0.0
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
-  {
-   "id": "p:0x02062ccf92cc3328771b43037437504870000300000000000000000000000000",
-   "lane": "sharp A soccer",
-   "start": "2026-12-12T14:30:00Z",
-   "tier": "paper",
-   "change": {
-    "size": [
-     0.25,
-     0.0
-    ],
-    "board_status": [
-     "bet",
-     "paper"
-    ]
-   },
-   "intended": true
-  },
   {
    "id": "cv:cfb_q1_under_curve|59c0c40d83de9865c9f8da6344349353||under",
    "lane": "cfb_q1_under_curve",

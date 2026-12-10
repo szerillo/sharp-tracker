@@ -1,10 +1,79 @@
 {
  "built_from": "2026-12-09T22:53:00Z",
  "now": "2026-12-09T23:00:00Z",
- "reset_from": "2026-12-10T00:30:00Z",
+ "reset_from": "2026-12-10T15:00:00Z",
  "live_set": [
+  "awfuldog",
+  "bounce15_1h",
+  "cbb_1h_total_curve",
+  "cbb_bigloss_vs_top5",
+  "cbb_under_good_over_drop",
+  "cfb_homefav_7510_under",
+  "cfb_hot_over_low_total",
+  "cfb_road_dog_low_total",
+  "cfb_road_streak_dog",
+  "cfb_tt_under_curve",
+  "cfb_wind14",
   "kalshi_nhl_flow",
-  "tennis_fs_fav"
+  "mma_steam_fav",
+  "mnf_1h",
+  "nba_1h_under_hot_over",
+  "nba_threes_under_gap",
+  "nba_under_good_home_over",
+  "nba_under_good_home_over_small",
+  "nfl_home_dog_7510",
+  "nhl_early_home_fav_qual",
+  "nhl_p1_spread_curve",
+  "nhl_pl_dog_bigml",
+  "nhl_pl_fav_gap",
+  "nhl_pl_fav_strong_opp",
+  "nhl_saves_under_gap",
+  "nhl_sog_under_gap",
+  "sharp A soccer",
+  "sharp B nba",
+  "sharp B soccer",
+  "tennis_fs_fav",
+  "vrest8_1h",
+  "wind1014",
+  "wind1014_1h",
+  "wind1014_cold",
+  "xch_homedog_fade"
+ ],
+ "pre_reset_live": [
+  "awfuldog",
+  "bounce15_1h",
+  "cbb_1h_total_curve",
+  "cbb_bigloss_vs_top5",
+  "cbb_under_good_over_drop",
+  "cfb_homefav_7510_under",
+  "cfb_hot_over_low_total",
+  "cfb_q1_under_curve",
+  "cfb_road_dog_low_total",
+  "cfb_road_streak_dog",
+  "cfb_tt_under_curve",
+  "cfb_wind14",
+  "mma_steam_fav",
+  "mnf_1h",
+  "nba_1h_under_hot_over",
+  "nba_threes_under_gap",
+  "nba_under_good_home_over",
+  "nba_under_good_home_over_small",
+  "nfl_home_dog_7510",
+  "nhl_early_home_fav_qual",
+  "nhl_p1_spread_curve",
+  "nhl_pl_dog_bigml",
+  "nhl_pl_fav_gap",
+  "nhl_pl_fav_strong_opp",
+  "nhl_saves_under_gap",
+  "nhl_sog_under_gap",
+  "sharp A soccer",
+  "sharp B nba",
+  "sharp B soccer",
+  "vrest8_1h",
+  "wind1014",
+  "wind1014_1h",
+  "wind1014_cold",
+  "xch_homedog_fade"
  ],
  "lanes": [
   {
@@ -43,8 +112,8 @@
     "why": "n under 30",
     "clusters": 3
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "awfuldog_deep",
@@ -75,7 +144,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "bounce15_1h",
@@ -113,8 +182,9 @@
     "why": "n under 30",
     "clusters": 2
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "cbb_1h_total_curve",
@@ -152,8 +222,8 @@
     "why": "n under 30",
     "clusters": 3
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cbb_bigloss_vs_top5",
@@ -191,8 +261,8 @@
     "why": "n under 30",
     "clusters": 1
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cbb_under_good_over_drop",
@@ -230,8 +300,8 @@
     "why": "n under 30",
     "clusters": 9
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cfb_day_over",
@@ -270,7 +340,7 @@
     "clusters": 1
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cfb_homefav_7510_under",
@@ -308,8 +378,9 @@
     "why": "n under 30",
     "clusters": 14
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "cfb_hot_over_low_total",
@@ -339,8 +410,8 @@
     "eligible": false,
     "why": "no graded rows"
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cfb_q1_under_curve",
@@ -417,8 +488,9 @@
     "why": "n under 30",
     "clusters": 7
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "cfb_road_streak_dog",
@@ -456,8 +528,8 @@
     "why": "n under 30",
     "clusters": 1
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "cfb_tt_under_curve",
@@ -495,8 +567,9 @@
     "why": "n under 30",
     "clusters": 14
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "cfb_wind14",
@@ -534,8 +607,8 @@
     "why": "n under 30",
     "clusters": 22
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "kalshi_nhl_flow",
@@ -600,7 +673,7 @@
    "decision": "live",
    "decision_why": "passes: n >= 30 and the CI is not centered below 0",
    "after": "live",
-   "reason": "live at 0.25u: passes: n >= 30 and the CI is not centered below 0"
+   "reason": "promoted, 0.25u: passes: n >= 30 and the CI is not centered below 0"
   },
   {
    "lane": "mlb_road_over_under",
@@ -631,7 +704,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "mma_steam_fav",
@@ -669,8 +742,8 @@
     "why": "n under 30",
     "clusters": 7
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "mnf_1h",
@@ -700,8 +773,8 @@
     "eligible": false,
     "why": "no graded rows"
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_1h_under_hot_over",
@@ -773,8 +846,8 @@
    },
    "decision": "flag to Sean",
    "decision_why": "paper record: n under 30",
-   "after": "paper",
-   "reason": "flag to Sean: paper record: n under 30"
+   "after": "live",
+   "reason": "flag to Sean, keeps its pre-reset tier (live): paper record: n under 30"
   },
   {
    "lane": "nba_ats_hot_home",
@@ -813,7 +886,7 @@
     "clusters": 13
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_badteams_under",
@@ -887,7 +960,7 @@
    "decision": "flag to Sean",
    "decision_why": "paper record: n under 30",
    "after": "paper",
-   "reason": "flag to Sean: paper record: n under 30"
+   "reason": "flag to Sean, keeps its pre-reset tier (paper): paper record: n under 30"
   },
   {
    "lane": "nba_bigfav_over",
@@ -926,7 +999,7 @@
     "clusters": 9
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_momentum",
@@ -961,7 +1034,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_roadtrip_over",
@@ -1000,7 +1073,7 @@
     "clusters": 5
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_threes_under_gap",
@@ -1038,8 +1111,8 @@
     "why": "passes: n >= 30 and the CI is not centered below 0",
     "clusters": 29
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_under_good_home_over",
@@ -1077,8 +1150,8 @@
     "why": "n under 30",
     "clusters": 16
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nba_under_good_home_over_small",
@@ -1116,8 +1189,8 @@
     "why": "n under 30",
     "clusters": 2
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nfl_fade_fav_bye",
@@ -1152,7 +1225,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nfl_home_dog_7510",
@@ -1186,8 +1259,8 @@
     "eligible": false,
     "why": "no graded rows"
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nfl_prop_under_gap",
@@ -1222,7 +1295,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nfl_road_dog_7510",
@@ -1261,7 +1334,7 @@
     "clusters": 1
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nhl_bounce_home_ml",
@@ -1335,7 +1408,7 @@
    "decision": "flag to Sean",
    "decision_why": "paper record: n under 30",
    "after": "paper",
-   "reason": "flag to Sean: paper record: n under 30"
+   "reason": "flag to Sean, keeps its pre-reset tier (paper): paper record: n under 30"
   },
   {
    "lane": "nhl_early_home_fav_qual",
@@ -1373,8 +1446,9 @@
     "why": "n under 30",
     "clusters": 16
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "nhl_loss_streak_over",
@@ -1413,7 +1487,7 @@
     "clusters": 2
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nhl_p1_spread_curve",
@@ -1451,8 +1525,8 @@
     "why": "n under 30",
     "clusters": 13
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nhl_p3_under_curve",
@@ -1529,8 +1603,9 @@
     "why": "n under 30",
     "clusters": 4
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "nhl_pl_fav_gap",
@@ -1564,8 +1639,8 @@
     "eligible": false,
     "why": "no graded rows"
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "nhl_pl_fav_strong_opp",
@@ -1603,47 +1678,47 @@
     "why": "n under 30",
     "clusters": 1
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
-   "lane": "nhl_prop_under_gap",
+   "lane": "nhl_saves_under_gap",
    "before": "live",
-   "before_why": "22 real-money board calls in the last 14 days",
+   "before_why": "3 real-money board calls in the last 14 days",
    "record": {
-    "n": 57,
-    "w": 32,
-    "l": 25,
+    "n": 5,
+    "w": 4,
+    "l": 1,
     "p": 0,
-    "units": 10.51,
-    "roi": 17.3,
+    "units": 2.85,
+    "roi": 48.7,
     "ci95": [
-     -9.6,
-     44.1
+     -25.2,
+     87.0
     ],
-    "mid": 17.2,
-    "eligible": true,
-    "why": "passes: n >= 30 and the CI is not centered below 0",
-    "clusters": 47
+    "mid": 30.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
    },
    "real": {
-    "n": 55,
-    "w": 32,
-    "l": 23,
+    "n": 5,
+    "w": 4,
+    "l": 1,
     "p": 0,
-    "units": 12.51,
-    "roi": 21.3,
+    "units": 2.85,
+    "roi": 48.7,
     "ci95": [
-     -5.9,
-     47.4
+     -25.2,
+     87.0
     ],
-    "mid": 20.7,
-    "eligible": true,
-    "why": "passes: n >= 30 and the CI is not centered below 0",
-    "clusters": 46
+    "mid": 30.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "NHL props split: its own lane, keeps the live call of nhl_prop_under_gap"
   },
   {
    "lane": "nhl_skid_fade_road",
@@ -1682,7 +1757,46 @@
     "clusters": 9
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
+  },
+  {
+   "lane": "nhl_sog_under_gap",
+   "before": "live",
+   "before_why": "19 real-money board calls in the last 14 days",
+   "record": {
+    "n": 52,
+    "w": 28,
+    "l": 24,
+    "p": 0,
+    "units": 7.66,
+    "roi": 13.9,
+    "ci95": [
+     -14.4,
+     41.9
+    ],
+    "mid": 13.8,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 43
+   },
+   "real": {
+    "n": 50,
+    "w": 28,
+    "l": 22,
+    "p": 0,
+    "units": 9.66,
+    "roi": 18.2,
+    "ci95": [
+     -9.6,
+     45.9
+    ],
+    "mid": 18.2,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 42
+   },
+   "after": "live",
+   "reason": "NHL props split: its own lane, keeps the live call of nhl_prop_under_gap"
   },
   {
    "lane": "sharp A cbb",
@@ -1721,7 +1835,7 @@
     "clusters": 5
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp A cfb",
@@ -1760,7 +1874,7 @@
     "clusters": 10
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp A nba",
@@ -1795,7 +1909,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp A nfl",
@@ -1834,7 +1948,7 @@
     "clusters": 4
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp A nhl",
@@ -1873,7 +1987,7 @@
     "clusters": 3
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp A soccer",
@@ -1911,8 +2025,8 @@
     "why": "the 95% CI is centered below 0",
     "clusters": 66
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B cbb",
@@ -1951,7 +2065,7 @@
     "clusters": 6
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B cfb",
@@ -1990,7 +2104,7 @@
     "clusters": 1
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B nba",
@@ -2028,8 +2142,8 @@
     "why": "n under 30",
     "clusters": 16
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B nfl",
@@ -2064,7 +2178,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B nhl",
@@ -2099,7 +2213,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp B soccer",
@@ -2137,8 +2251,8 @@
     "why": "n under 30",
     "clusters": 2
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp C cbb",
@@ -2173,7 +2287,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp C cfb",
@@ -2208,7 +2322,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp C nba",
@@ -2243,7 +2357,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp C nfl",
@@ -2278,7 +2392,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp C nhl",
@@ -2313,7 +2427,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "sharp watch nba",
@@ -2352,7 +2466,7 @@
     "clusters": 4
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "stale_book",
@@ -2496,7 +2610,7 @@
    "decision": "live",
    "decision_why": "passes: n >= 30 and the CI is not centered below 0",
    "after": "live",
-   "reason": "live at 0.25u: passes: n >= 30 and the CI is not centered below 0 (ATP main only)"
+   "reason": "promoted, 0.25u: passes: n >= 30 and the CI is not centered below 0 (ATP main only)"
   },
   {
    "lane": "tennis_hot_dog",
@@ -2531,7 +2645,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "tennis_hot_fav",
@@ -2570,7 +2684,7 @@
     "clusters": 6
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "tennis_serve_dog",
@@ -2609,7 +2723,7 @@
     "clusters": 62
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "tennis_serve_fav",
@@ -2675,7 +2789,7 @@
    "decision": "flag to Sean",
    "decision_why": "paper record: n under 30",
    "after": "paper",
-   "reason": "flag to Sean: paper record: n under 30"
+   "reason": "flag to Sean, keeps its pre-reset tier (paper): paper record: n under 30"
   },
   {
    "lane": "vrest8_1h",
@@ -2713,8 +2827,9 @@
     "why": "n under 30",
     "clusters": 12
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "recommend_paper": true,
+   "after": "live",
+   "reason": "keeps its pre-reset tier; recommend paper (CI mostly below 0)"
   },
   {
    "lane": "wind1014",
@@ -2752,8 +2867,8 @@
     "why": "n under 30",
     "clusters": 19
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "wind1014_1h",
@@ -2791,8 +2906,8 @@
     "why": "n under 30",
     "clusters": 14
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "wind1014_cold",
@@ -2822,8 +2937,8 @@
     "eligible": false,
     "why": "no graded rows"
    },
-   "after": "paper",
-   "reason": "not on Sean's live list (was live: moves to paper)"
+   "after": "live",
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "wncaab_dog_7_10",
@@ -2858,7 +2973,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "wncaab_move_follow",
@@ -2893,7 +3008,7 @@
     "why": "no graded rows"
    },
    "after": "paper",
-   "reason": "not on Sean's live list"
+   "reason": "keeps its pre-reset tier"
   },
   {
    "lane": "xch_homedog_fade",
@@ -2965,8 +3080,8 @@
    },
    "decision": "flag to Sean",
    "decision_why": "paper record passes, but the real-money rows fail: the 95% CI is centered below 0",
-   "after": "paper",
-   "reason": "flag to Sean: paper record passes, but the real-money rows fail: the 95% CI is centered below 0"
+   "after": "live",
+   "reason": "flag to Sean, keeps its pre-reset tier (live): paper record passes, but the real-money rows fail: the 95% CI is centered below 0"
   }
  ],
  "promote": [
@@ -3354,5 +3469,14 @@
    "replay_rows": 0,
    "gated_on": null
   }
+ ],
+ "recommend_paper": [
+  "bounce15_1h",
+  "cfb_homefav_7510_under",
+  "cfb_road_dog_low_total",
+  "cfb_tt_under_curve",
+  "nhl_early_home_fav_qual",
+  "nhl_pl_dog_bigml",
+  "vrest8_1h"
  ]
 }

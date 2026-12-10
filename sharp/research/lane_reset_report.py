@@ -17,6 +17,7 @@ PROMOTE = [('NHL late Kalshi flow', 'kalshi_nhl_flow'), ('tennis 1st-set favouri
            ('NHL home bounce-back', 'nhl_bounce_home_ml'), ('NBA bad teams under', 'nba_badteams_under'), ('NBA 1H under vs over teams', 'nba_1h_under_hot_over'),
            ('fade the home dog (exchange)', 'xch_homedog_fade')]
 ELIGIBLE_TENNIS = ('ATP main',)
+REC_N = 10; REC_MID = -5.0      # 'recommend paper': a live lane with 10+ graded rows whose 95% CI midpoint is -5% or lower
 
 
 def graded(L): return [r for r in L if r.get('won') in (0, 1, 0.5) and not r.get('excluded')]
@@ -68,14 +69,21 @@ def main(argv):
             row.update(gate_record=rg, gate_real=rr, decision=dec, decision_why=why)
             promo.append(dict(name=dict((v, k) for k, v in PROMOTE)[lane], lane=lane, paper=record([r for r in G_ if r not in real] + rp, cluster='event_id'), real=rr, gate=rg, decision=dec, why=why,
                               replay_rows=len(rp), gated_on=row.get('gated_on')))
-            after = 'live' if dec == 'live' else 'paper'
-            reason = ('live at 0.25u: ' + why + (' (ATP main only)' if lane.startswith('tennis_') else '')) if dec == 'live' else ('flag to Sean: ' + why)
+            if dec == 'live': after, reason = 'live', 'promoted, 0.25u: ' + why + (' (ATP main only)' if lane.startswith('tennis_') else '')
+            else: after, reason = bt, f'flag to Sean, keeps its pre-reset tier ({bt}): ' + why
         elif lane in LT.RETIRED: after, reason = 'retired', LT.RETIRED[lane]
         elif lane in LT.PAPER_ALWAYS: after, reason = 'paper', 'part 6: ' + LT.PAPER_ALWAYS[lane] + ' (every row relabelled)'
-        else: after, reason = 'paper', 'not on Sean\'s live list' + (' (was live: moves to paper)' if bt == 'live' else '')
+        elif str(lane).startswith('tennis_') and bt == 'live': after, reason = 'paper', 'tennis live only at ATP main (not this lane)'
+        elif lane in LT.PROPS_SPLIT.values(): after, reason = bt, 'NHL props split: its own lane, keeps the live call of nhl_prop_under_gap'
+        else: after, reason = bt, 'keeps its pre-reset tier'
+        x = row.get('gate_record') or rec
+        if after == 'live' and x.get('n', 0) >= REC_N and x.get('mid') is not None and x['mid'] <= REC_MID:
+            row['recommend_paper'] = True; reason += '; recommend paper (CI mostly below 0)'
         row.update(after=after, reason=reason); lanes.append(row)
-    live_set = sorted(p['lane'] for p in promo if p['decision'] == 'live')
-    out = dict(built_from=D.get('built'), now=now, reset_from=LT.LANE_RESET_FROM, live_set=live_set, lanes=lanes, promote=promo)
+    live_set = sorted(r['lane'] for r in lanes if r['after'] == 'live')
+    pre_live = sorted(r['lane'] for r in lanes if r['before'] == 'live')
+    out = dict(built_from=D.get('built'), now=now, reset_from=LT.LANE_RESET_FROM, live_set=live_set, pre_reset_live=pre_live, lanes=lanes, promote=promo,
+               recommend_paper=[r['lane'] for r in lanes if r.get('recommend_paper')])
     json.dump(out, open(oj, 'w'), indent=1, default=str)
 
     md = ['## Every lane: before and after', '',
@@ -86,6 +94,11 @@ def main(argv):
         x = r.get('gate_record') or r['record']
         roi = '' if x.get('roi') is None else f"{x['roi']:+.1f}%"; ci = '' if not x.get('ci95') else f"{x['ci95'][0]:+.1f} to {x['ci95'][1]:+.1f}"
         md.append(f"| {r['lane']} | {r['before']} | **{r['after']}** | {x['n']} | {roi} | {ci} | {r['reason']} |")
+    md += ['', f'## Recommend paper (live lanes, n >= {REC_N}, 95% CI midpoint {REC_MID:+.0f}% or lower): Sean\'s call, not changed', '',
+           '| Lane | n | ROI | 95% CI |', '|---|---|---|---|']
+    for r in lanes:
+        if r.get('recommend_paper'):
+            x = r.get('gate_record') or r['record']; md.append(f"| {r['lane']} | {x['n']} | {x['roi']:+.1f}% | {x['ci95'][0]:+.1f} to {x['ci95'][1]:+.1f} |")
     md += ['', '## Sean\'s promote list: the gate', '', '| Lane | Paper record | Real-money record | Replay rows | Decision |', '|---|---|---|---|---|']
     for p in promo:
         md.append(f"| {p['name']} (`{p['lane']}`){' ' + p['gated_on'] if p.get('gated_on') else ''} | {fmt(p['paper'])} | {fmt(p['real'])} | {p['replay_rows']} | **{p['decision']}**: {p['why']} |")

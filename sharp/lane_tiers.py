@@ -1,28 +1,42 @@
-"""12/9 lane reset (Sean via Kirk, Dec 9 17:53 ET; docs/research/LANE_RESET_1209.md). One table that decides which lanes are real money.
+"""12/9 lane reset (Sean via Kirk, Dec 9 17:53 ET; corrected 20:04 ET; docs/research/LANE_RESET_1209.md). Which lanes are real money.
 
-Sean's list: only these lanes may go live, at 0.25u with the existing caps, and only if their paper record passes the gate (n >= 30
-graded and the 95% CI of ROI at our price not centered below 0; sharp/research/lane_stats.py):
-  NHL late Kalshi flow (kalshi_nhl_flow) ............ passes: n 623, ROI +2.2% at our price (ask + Kalshi fee), CI -4.6 to +9.0 -> LIVE
-  tennis 1st-set favourite (tennis_fs_fav) ......... ATP main draws only (the one tour level that passes part 1): n 32, +18.4% -> LIVE
-  tennis favourite vs bigger server (tennis_serve_fav)  ATP main n 11 -> flag to Sean (paper)
-  NHL home bounce-back (nhl_bounce_home_ml) ........ n 26 with replay rows -> flag to Sean (paper)
-  NBA bad teams under (nba_badteams_under) ......... n 13 with replay rows -> flag to Sean (paper)
-  NBA 1H under vs over teams (nba_1h_under_hot_over)  n 6 -> flag to Sean (paper; was tier B)
-  fade the home dog, exchange (xch_homedog_fade) ... paper record passes, real-money rows' CI centered below 0 -> flag to Sean (paper)
-EVERY other lane is paper for games starting from LANE_RESET_FROM (earlier games keep the call they had; no history is rewritten),
-except PAPER_ALWAYS (part 6: cfb_q1_under_curve and nhl_p3_under_curve were never bet by Sean, so every row of theirs is paper and leaves
-the real-money P&L) and RETIRED ('stale book price': no new rows are logged; its history stays, graded, as paper).
-Watch signals are untouched (never bets). Re-promotion is Sean's call: edit LIVE_LANES."""
+Correction (Kirk, 20:04 ET): "everything else stays paper" meant the PAPER rules not on Sean's promote list stay paper; live lanes stay live.
+  1. Every lane live before the reset (PRE_RESET_LIVE, read off main's board on 12/9) stays live and keeps its own call, except
+     cfb_q1_under_curve and nhl_p3_under_curve (PAPER_ALWAYS: Sean never bet them, every row is paper and leaves the real-money P&L).
+     Tennis: live only at ATP main draws. No tennis lane was live before the reset (all tennis paused since 12/2), so the only live tennis
+     lane is tennis_fs_fav, at ATP main; serve dog stays paper at every level.
+  2. Promoted to live at 0.25u, existing caps (PROMOTED): kalshi_nhl_flow; tennis_fs_fav at ATP main.
+  3. Sean's list items that are under n 30 or fail the gate keep their pre-reset tier: xch_homedog_fade (live), nba_1h_under_hot_over
+     (live, tier B), nhl_bounce_home_ml (paper), nba_badteams_under (paper), tennis_serve_fav (paper). Listed for Sean, not changed.
+  4. 'stale book price' (stale_book, stale_book_sb4) is RETIRED: no new rows, history kept as paper.
+  5. NHL props are split into two live lanes, nhl_saves_under_gap and nhl_sog_under_gap (props_live.json rows carry live true); overs are
+     not flagged. Backtest candidates (NHL assists gap, NBA points unders, NFL pass TDs) are paper: no scanner logs them.
+Rows for games starting before LANE_RESET_FROM keep the call they had (PAPER_ALWAYS and RETIRED apply to every row).
+Watch signals are untouched. Re-tiering is Sean's call: edit PRE_RESET_LIVE / PROMOTED."""
 import json, os
 
-LANE_RESET_FROM = '2026-12-10T00:30:00Z'      # games starting from here follow this table
+LANE_RESET_FROM = '2026-12-10T15:00:00Z'      # 10 AM ET Thu 12/10, after Kirk's merge: games starting from here follow this table
 LIVE_SIZE = 0.25
-LIVE_LANES = {
+# 1. live before the reset (bet_log / system_fires on main, 12/9 23:06 UTC; docs/research/LANE_RESET_1209_tables.md 'Before' column)
+PRE_RESET_LIVE = frozenset({
+    'awfuldog', 'bounce15_1h', 'cbb_1h_total_curve', 'cbb_bigloss_vs_top5', 'cbb_under_good_over_drop', 'cfb_homefav_7510_under',
+    'cfb_hot_over_low_total', 'cfb_q1_under_curve', 'cfb_road_dog_low_total', 'cfb_road_streak_dog', 'cfb_tt_under_curve', 'cfb_wind14',
+    'mma_steam_fav', 'mnf_1h', 'nba_1h_under_hot_over', 'nba_threes_under_gap', 'nba_under_good_home_over', 'nba_under_good_home_over_small',
+    'nfl_home_dog_7510', 'nhl_early_home_fav_qual', 'nhl_p1_spread_curve', 'nhl_pl_dog_bigml', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp',
+    'nhl_prop_under_gap', 'sharp A soccer', 'sharp B nba', 'sharp B soccer', 'vrest8_1h', 'wind1014', 'wind1014_1h', 'wind1014_cold',
+    'xch_homedog_fade'})
+PAPER_ALWAYS = {'cfb_q1_under_curve': 'Sean never bet it (12/9): every row is paper', 'nhl_p3_under_curve': 'Sean never bet it (12/9): every row is paper'}
+RETIRED = {'stale_book': 'retired 12/9 (Sean): sample is big enough; history kept, no new rows', 'stale_book_sb4': 'retired 12/9 with stale_book (same angle, sb4 variant)'}
+# 2. promoted to live at 0.25u
+PROMOTED = {
     'kalshi_nhl_flow': dict(cat='lean C'),
     'tennis_fs_fav': dict(cat='tennis', levels=('ATP main',)),
 }
-PAPER_ALWAYS = {'cfb_q1_under_curve': 'Sean never bet it (12/9): every row is paper', 'nhl_p3_under_curve': 'Sean never bet it (12/9): every row is paper'}
-RETIRED = {'stale_book': 'retired 12/9 (Sean): sample is big enough; history kept, no new rows', 'stale_book_sb4': 'retired 12/9 with stale_book (same angle, sb4 variant)'}
+TENNIS_LIVE_LEVELS = ('ATP main',)
+# 5. NHL props split (by market) into two lanes; nhl_prop_under_gap stops being a lane of its own
+PROPS_SPLIT = {'player_total_saves': 'nhl_saves_under_gap', 'player_shots_on_goal': 'nhl_sog_under_gap'}
+PAPER_CANDIDATES = ('nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap')   # backtest only, paper (docs/research/PROPS_SPLIT_1209.md)
+LIVE_LANES = frozenset((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED))
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
 
@@ -30,6 +44,9 @@ def lane_of(b):
     """The lane a bet_log row belongs to: the rule for systems / curve / props / tennis / MMA / paper rules; grade x sport for sharp flags."""
     if b.get('src') == 'watch' or b.get('cat') == 'watch': return None
     if b.get('src') == 'sharp': return f"{b.get('cat')} {b.get('sport')}"
+    if b.get('rule') == 'nhl_prop_under_gap':
+        mk = str(b.get('id', '')).split('|')[1] if '|' in str(b.get('id', '')) else None
+        return PROPS_SPLIT.get(mk, b.get('rule'))
     return b.get('rule')
 
 
@@ -53,36 +70,32 @@ def load_tennis_events(root):
 
 
 def apply(b, tennis_events=None):
-    """Set the lane-reset category on one bet_log row (call after the row's own category is set and its start is reconciled).
-    Marks: b['lane'], b['lane_tier'] ('live' / 'paper' / 'retired'), b['lane_why']. A paper row of a rule lane becomes 'paper P' (it keeps
-    its paper size, so paper records still grade it, and the board shows it as paper, never a bet); a sharp flag keeps its grade and gets
-    b['lane_paper'] = True, which sizes it 0 (how sharp flags have always been papered)."""
+    """Set the lane-reset call on one bet_log row (call after the row's own category is set and its start is reconciled).
+    Touches only: PAPER_ALWAYS and RETIRED lanes (every row -> 'paper P'), PROMOTED lanes (games from LANE_RESET_FROM -> live at 0.25u, tennis
+    at ATP main only), and the NHL props split (b['lane'] names the split lane; the row keeps its call). Every other row is left as it was.
+    Marks b['lane'], b['lane_tier'] ('live' / 'paper' / 'retired'), b['lane_why'] on the rows it touches."""
     lane = lane_of(b)
     if lane is None: return b
-    b['lane'] = lane
+    if lane in PROPS_SPLIT.values(): b['lane'] = lane
     if lane in RETIRED:
-        b['lane_tier'] = 'retired'; b['lane_why'] = RETIRED[lane]; b['retired'] = True; b['cat'] = 'paper P'
+        b['lane'] = lane; b['lane_tier'] = 'retired'; b['lane_why'] = RETIRED[lane]; b['retired'] = True; b['cat'] = 'paper P'
         return b
     if lane in PAPER_ALWAYS:
-        b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
         return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
-    spec = LIVE_LANES.get(lane)
-    if spec:
-        lv = tennis_level((tennis_events or {}).get(str(b.get('event_id')))) if spec.get('levels') else None
-        if not spec.get('levels') or lv in spec['levels']:
-            b['lane_tier'] = 'live'; b['lane_why'] = 'live 12/9 (Sean list, passed the n >= 30 / CI gate)' + (f'; tour level {lv}' if lv else ''); b['cat'] = spec['cat']
-            return b
-        b['lane_tier'] = 'paper'; b['lane_why'] = f'paper 12/9: tour level {lv} is not eligible (only {", ".join(spec["levels"])})'; b['cat'] = 'paper P'
-        return b
-    b['lane_tier'] = 'paper'; b['lane_why'] = 'paper 12/9: not on Sean\'s live list, or did not pass the gate'
-    if b.get('src') == 'sharp': b['lane_paper'] = True
-    else: b['cat'] = 'paper P'
+    spec = PROMOTED.get(lane)
+    if not spec: return b                                           # pre-reset live lanes and paper lanes keep their own call
+    b['lane'] = lane
+    lv = tennis_level((tennis_events or {}).get(str(b.get('event_id')))) if spec.get('levels') else None
+    if not spec.get('levels') or lv in spec['levels']:
+        b['lane_tier'] = 'live'; b['lane_why'] = 'live 12/9 (Sean list, passed the n >= 30 / CI gate)' + (f'; tour level {lv}' if lv else ''); b['cat'] = spec['cat']
+    else:
+        b['lane_tier'] = 'paper'; b['lane_why'] = f'paper 12/9: tour level {lv} is not eligible (only {", ".join(spec["levels"])})'
     return b
 
 
 def size(b, size_now):
-    """The row's size after the reset: 0 for a papered sharp flag, the live size for a live lane row, else unchanged."""
-    if b.get('lane_paper'): return 0.0
+    """The row's size after the reset: the live size for a promoted lane row, else unchanged."""
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now
