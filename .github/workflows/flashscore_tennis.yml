@@ -6,6 +6,9 @@ name: flashscore tennis results (all levels)
 # Manual runs only until 3 verified-correct runs (process rule 11); then the schedule below is switched on.
 on:
   workflow_dispatch: {}
+  push:                       # manual trigger without an actions-scoped token: a commit to this marker file starts one run
+    branches: [main]
+    paths: ['.github/flashscore_run.txt']
 permissions:
   contents: write
 concurrency:

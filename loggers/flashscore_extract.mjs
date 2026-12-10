@@ -12,7 +12,7 @@ export const LIST_JS = `(() => {
 
 export const DETAIL_JS = `(() => {
   const all = s => [...document.querySelectorAll(s)];
-  const parts = side => all('.smh__part.smh__' + side).map(e => [String(e.className), (e.textContent || '').trim()]);
+  const parts = side => all('.smh__part.smh__' + side).map(e => [String(e.className), ((e.firstChild && e.firstChild.nodeType === 3 ? e.firstChild.nodeValue : e.textContent) || '').trim()]);   // games only: a tiebreak score is a <sup> after the games
   return { title: document.title, status: all('.detailScore__status, .fixedHeaderDuel__detailStatus').map(e => (e.textContent || '').trim()),
            home: parts('home'), away: parts('away'),
            crumbs: all('[data-testid="wcl-breadcrumbs"], .detail__breadcrumbs--content').map(e => (e.textContent || '').replace(/\\s+/g, ' ').trim()).slice(0, 2),

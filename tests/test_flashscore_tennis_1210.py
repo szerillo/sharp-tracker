@@ -37,6 +37,10 @@ class Parse(unittest.TestCase):
         r = F.parse_detail(page('Finished', [7, 6], [6, 4]))
         self.assertTrue(r['first_set_complete']); self.assertEqual(r['first_set_winner'], 'p1')
 
+    def test_tiebreak_superscript_is_not_games(self):
+        r = F.parse_detail(page('Finished', [6, 77], [4, 63]))                 # real read 12/10: Purcell-Trotter 6-4 7-6(3)
+        self.assertEqual((r['sets'], r['winner']), ([[6, 4], [7, 6]], 'p1'))
+
     def test_levels(self):
         self.assertEqual(F.level_of('ATP - SINGLES', 'Next Gen Final - Reggio Calabria'), 'Exhibition')
         self.assertEqual(F.level_of('ATP - SINGLES', 'Brisbane'), 'ATP main')

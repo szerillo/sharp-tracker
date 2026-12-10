@@ -86,7 +86,11 @@ def parse_detail(d):
         S = {}
         for cls, txt in side:
             m = re.search(r'smh__part--(\d)(?!-)\b', cls)
-            if m and txt.strip().isdigit(): S[int(m.group(1))] = int(txt.strip())
+            t = txt.strip()
+            if m and t.isdigit():
+                v = int(t)
+                if v > 7 and len(t) >= 2 and int(t[0]) in (6, 7): v = int(t[0])   # '77' / '63' = games + tiebreak points (old reads)
+                S[int(m.group(1))] = v
         return S
     h, a = sets(d.get('home') or []), sets(d.get('away') or [])
     S = [[h[i], a[i]] for i in sorted(set(h) & set(a))]
