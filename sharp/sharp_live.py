@@ -21,6 +21,7 @@ Usage: python3 sharp/sharp_live.py"""
 import os, sys, re, json, time, math, datetime as dt, urllib.request, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT); sys.path.insert(0, os.path.join(ROOT, 'loggers'))
 import polydata                      # Data API v2 (v1 retired 11/2)
+from sharp import meta_store         # 12/9: _sharp_meta.json is hot file + dated parts
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 FILLS = os.path.join(ROOT, 'data', 'polymarket', 'sharp_fills.jsonl'); OUT = os.path.join(ROOT, 'data', 'state', 'sharp_accounts.json')
 PAPER = os.path.join(ROOT, 'data', 'state', 'sharp_paper.jsonl'); META = os.path.join(ROOT, 'data', 'polymarket', '_sharp_meta.json')
@@ -60,7 +61,7 @@ def ask(token):
 def close_mid(cond, start):
     """Polymarket two-sided close from the public tape (last yes-buy and last no-buy before the start, within 2h), yes = outcome 0."""
     T = polydata.trades(condition=cond, limit=500, max_rows=1500)
-    meta = json.load(open(META)).get(cond) or {}; o0 = (meta.get('outcomes') or [None])[0]
+    meta = meta_store.load(META).get(cond) or {}; o0 = (meta.get('outcomes') or [None])[0]
     ly = ln = None
     for t in sorted(T, key=lambda t: t['timestamp']):
         if t['timestamp'] >= start: break
@@ -305,7 +306,7 @@ def main():
         try: r = json.loads(l)
         except Exception: continue
         if r.get('rank') and epoch(r['start']) > NOW - 6 * 3600 and (r.get('slug') or '').split('-')[0] in LEAGUES: F[r['cond']].append(r)   # specialists (rank None) are logged only
-    meta = json.load(open(META)) if os.path.exists(META) else {}
+    meta = meta_store.load(META)
     paper = [json.loads(l) for l in open(PAPER)] if os.path.exists(PAPER) else []
     logged = {p['cond'] for p in paper}
     # 11/9: Polymarket lists every spread / total line as its own market, so one account laddering a game (Under 228.5, 229.5, 230.5)

@@ -3,9 +3,13 @@
 account on data/state/poly_sharps_list.json (top 200 by CLV, sharp/poly_rescore.py), pull its recent taker fills from
 data-api.polymarket.com, keep pregame fills on game moneylines / spreads / totals (no UFC: the backtest was negative there) of $100+
 risk-equivalent (shares x min(p, 1-p)), and append them to data/polymarket/sharp_fills.jsonl. Market metadata (question, type, line,
-outcomes, tokens, start) comes from the Gamma API and is cached in data/polymarket/_sharp_meta.json.
+outcomes, tokens, start) comes from the Gamma API and is cached in data/polymarket/_sharp_meta.json (12/9: size-capped, old entries roll
+to data/polymarket/_sharp_meta_parts/; read and written through sharp/meta_store.py).
 Usage: python3 loggers/poly_sharps.py"""
 import os, json, time, datetime as dt, urllib.request, urllib.error, concurrent.futures as cf
+import sys
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')))
+from sharp import meta_store         # 12/9: hot file + dated parts (the single file hit 48 MB)
 import polydata                      # Data API v2 (v1 retired 11/2 and returned 410: no fills were logged 11/2 evening to 11/4)
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 PD = os.path.join(ROOT, 'data', 'polymarket'); LIST = os.path.join(ROOT, 'data', 'state', 'poly_sharps_list.json')
@@ -30,7 +34,7 @@ def main():
     LS = json.load(open(LIST)); acc = {a['w']: a for a in LS['accounts']}
     for sp_ in LS.get('specialists') or []: acc.setdefault(sp_['w'], dict(w=sp_['w'], rank=None, specialist=sp_['sports']))   # logged, not flagged (11/2: archive to test)
     st = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    meta = json.load(open(META)) if os.path.exists(META) else {}
+    meta = dict(meta_store.load(META))
     with cf.ThreadPoolExecutor(8) as ex:
         res = dict(zip(acc, ex.map(lambda w: polydata.trades(user=w, limit=100), acc)))
     need = {t['conditionId'] for T in res.values() for t in T if t.get('conditionId') and (t['conditionId'] not in meta or 'stat' not in meta[t['conditionId']])}
@@ -82,7 +86,7 @@ def main():
         for r in sorted(new, key=lambda r: r['ts']): f.write(json.dumps(r) + '\n')
     with open(PROPS, 'a') as f:                                      # prop fills: built up for a later test (Polymarket props were too thin on 11/2)
         for r in sorted(props, key=lambda r: r['ts']): f.write(json.dumps(r) + '\n')
-    json.dump(st, open(STATE, 'w')); json.dump(meta, open(META, 'w'), separators=(',', ':'))
+    json.dump(st, open(STATE, 'w')); print('[poly_sharps]', meta_store.save(META, meta))
     print(f"[poly_sharps] {len(acc)} accounts, {sum(len(T) for T in res.values())} recent fills, {len(new)} new pregame game-line fills and {len(props)} prop fills of ${MIN_USD:.0f}+")
 
 
