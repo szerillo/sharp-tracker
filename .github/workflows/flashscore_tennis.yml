@@ -44,7 +44,7 @@ jobs:
           python3 loggers/flashscore_tennis.py parse /tmp/fs_details.json
       - name: commit
         run: |
-          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           git add data/tennis/flashscore_matches.json data/tennis/flashscore_results.jsonl
           git commit -q -m "flashscore tennis $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done
