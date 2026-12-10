@@ -64,9 +64,11 @@ class FetchHealth(unittest.TestCase):
         self.assertTrue(lines and lines[0].startswith('ESPN data stale since 2026-12-05 18:00 UTC'), lines)
         # the board audit turns it into a red check and posts the phone alert (ntfy) on the first failing run
         import audit as AU
+        _real_load = AU.load   # 12/10: the previous audit is the live board's; if it already lists a failing feed, no 'new' alert fires (test must not read live state)
         sent = []
         with mock.patch.object(AU, 'SD', d), mock.patch.object(AU, 'OUT', os.path.join(d, 'audit.json')), \
              mock.patch.dict(os.environ, {'NTFY_TOPIC': 'test-topic'}), \
+             mock.patch.object(AU, 'load', side_effect=lambda p, default=None: default if p == 'data/state/audit.json' else _real_load(p, default)), \
              mock.patch.object(AU.urllib.request, 'urlopen', side_effect=lambda req, timeout=None: sent.append(req)), \
              mock.patch.dict(sys.modules, {'ledger_watch': __import__('types').SimpleNamespace(check=lambda: {})}):   # the audit's other writers stay out of the repo
             AU.main()
