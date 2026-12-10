@@ -146,3 +146,8 @@ details.how>summary,details>summary.how{display:inline-flex!important;align-item
 @media (min-width:760px){.wc-board-cells{grid-template-columns:repeat(4,1fr)}.wc-v{font-size:36px}}
 :root[data-theme="dark"] .wc-v{color:#fff1a8}
 .tf select,.tf input[type=search],.controls select,.controls input{min-height:44px}
+/* taps, merge check Dec 10: the last few controls under 44px wide or tall (TODAY, ALL, Your fills, Show details) */
+.pk-util a{min-width:44px;justify-content:center}
+.tabs:not(#tabs) button,.tabs.inline button,.sub2 button,.seg button{min-width:44px}
+details>summary.sec-h{min-height:44px;align-items:center}
+.sec-h label.small{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;cursor:pointer}
