@@ -229,12 +229,13 @@ def main():
     # 12/9 (Sean via Kirk, lane reset, corrected 20:04 ET; sharp/lane_tiers.py): NHL props are two live lanes (saves under, SOG under) and
     # NBA threes unders stays live. Their open rows in this board copy carry lane / tier / live true, the flag the auto-bettor reads.
     # Rows of any other props lane (NFL anytime TD, paper) are left exactly as before. The paper record is unchanged.
-    from sharp.lane_tiers import LANE_RESET_FROM, LIVE_LANES, PROPS_SPLIT
+    from sharp.lane_tiers import LANE_RESET_FROM, LIVE_LANES, PROPS_SPLIT, prop_size_u
     def lane_(r):
         if r['sport'] == 'nba' and r['market'] == 'player_threes': return 'nba_threes_under_gap'
         if r['sport'] == 'nhl': return PROPS_SPLIT.get(r['market'], 'nhl_prop_under_gap')
         return f"{r['sport']}_prop_under_gap"
-    open_ = [dict(r, lane=lane_(r), tier='live', live=True) if lane_(r) in LIVE_LANES else r for r in open_]
+    # 12/10 (Sean): live rows carry size_u (units; 1u = $500): 0.5 props default, nfl_pass_td_gap 0.25 (lane_tiers.PROPS_LANE_SIZE).
+    open_ = [dict(r, lane=lane_(r), tier='live', live=True, size_u=prop_size_u(lane_(r))) if lane_(r) in LIVE_LANES else r for r in open_]
     # 12/9 (Kirk bet-sprint): prop lanes from sharp/props_paper_lanes.py log to their own file (CLV log kept there). Run BEFORE the board is
     # written; any failure is printed and swallowed, so the board above cannot change. 12/9 23:25 ET (Sean): their rows that pass
     # props_paper_lanes.is_live (lane in LIVE_LANES, fresh Pinnacle, positive strict-fair edge) go on the board with live true; others stay off it.
@@ -243,7 +244,7 @@ def main():
         props_paper_lanes.run(KEY, get, API, PLAN, NOW, espn_event, window_h=float(os.environ.get('PROPS_H', 1)))
         for r in props_paper_lanes.load(props_paper_lanes.LOG):
             if r.get('won') is None and ts(r['start']) > NOW - dt.timedelta(hours=4) and props_paper_lanes.is_live(r):
-                open_.append(dict(r, tier='live', live=True))
+                open_.append(dict(r, tier='live', live=True, size_u=prop_size_u(r.get('lane'))))
     except Exception as ex:
         print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)

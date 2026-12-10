@@ -12,7 +12,7 @@ def prop(**k):
 class Sizing(unittest.TestCase):
     def test_live_props_half_unit_from_the_switch(self):
         self.assertEqual(LT.size(LT.apply(prop()), 0.25), 0.5)
-        self.assertEqual(LT.size(LT.apply(prop(id='pl:e|player_points|X|25.5|under', rule='nba_points_under_gap', sport='nba')), 0.25), 0.5)
+        self.assertEqual(LT.size(LT.apply(prop(id='pl:e|player_points|X|25.5|under', rule='nba_points_under_gap', sport='nba')), 0.25), 0.25)   # 12/10: paper lane, not live
 
     def test_earlier_paper_and_non_props_rows_unchanged(self):
         self.assertEqual(LT.size(LT.apply(prop(flagged='2026-12-09T00:00:00Z')), 0.25), 0.25)

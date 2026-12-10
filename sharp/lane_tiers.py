@@ -60,7 +60,13 @@ PAPER_CANDIDATES = ()   # 12/9 23:25 ET (Sean): the three backtest candidates ar
 # PROPS_LIVE_FROM on, fresh Pinnacle quote and a positive strict-fair edge (props_paper_lanes.is_live). Their CLV log stays in props_paper_lanes.jsonl.
 PROPS_LIVE_1209 = ('nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap')
 PROPS_LIVE_FROM = '2026-12-10T05:00:00Z'
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER))
+# 10. 12/10 ~11:00 ET (Sean): nba_points_under_gap -> PAPER (no row of it had been logged yet: props_paper_lanes.jsonl was empty, so no
+# history changes). nhl_assists_gap stays live (NHL assists are listed on Novig, PM-US and Kalshi; venue_compare quotes Novig/PM-US/ProphetX).
+# nfl_pass_td_gap stays live at 0.25u: PROPS_LANE_SIZE overrides the 0.5u props default for that lane only; the auto-bettor reads it from the
+# props_live row (size_u) via tools/betting/props_scan.py (unit_dollars).
+PROPS_TO_PAPER_1210 = {'nba_points_under_gap': 'paper 12/10 (Sean)'}
+PROPS_LANE_SIZE = {'nfl_pass_td_gap': 0.25}
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210))
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
 
@@ -165,9 +171,14 @@ PROPS_LIVE_SIZE = 0.5
 PROPS_HALF_FROM = '2026-12-10T06:00:00Z'
 
 
+def prop_size_u(lane):
+    """Live props size in units: the lane's override (PROPS_LANE_SIZE, 12/10: nfl_pass_td_gap 0.25u) or the 0.5u props default."""
+    return PROPS_LANE_SIZE.get(lane, PROPS_LIVE_SIZE)
+
+
 def size(b, size_now):
     """The row's size after the reset: 0.5u for a live props row flagged from PROPS_HALF_FROM, the live size for a promoted lane row, else unchanged."""
     if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
-            and lane_of(b) in LIVE_LANES and (b.get('flagged') or '') >= PROPS_HALF_FROM): return PROPS_LIVE_SIZE
+            and lane_of(b) in LIVE_LANES and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b))
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now
