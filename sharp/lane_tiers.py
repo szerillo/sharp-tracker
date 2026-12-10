@@ -15,7 +15,7 @@ Rows for games starting before LANE_RESET_FROM keep the call they had (PAPER_ALW
 Watch signals are untouched. Re-tiering is Sean's call: edit PRE_RESET_LIVE / PROMOTED."""
 import json, os
 
-LANE_RESET_FROM = '2026-12-10T15:00:00Z'      # 10 AM ET Thu 12/10, after Kirk's merge: games starting from here follow this table
+LANE_RESET_FROM = '2026-12-10T05:00:00Z'      # 12 AM ET Thu 12/10 (moved up from 10 AM by Kirk 12/9 ~22:30 ET; merge landed ~03:30Z): games starting from here follow this table
 LIVE_SIZE = 0.25
 # 1. live before the reset (bet_log / system_fires on main, 12/9 23:06 UTC; docs/research/LANE_RESET_1209_tables.md 'Before' column)
 PRE_RESET_LIVE = frozenset({

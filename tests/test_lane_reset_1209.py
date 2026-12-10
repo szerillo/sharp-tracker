@@ -110,7 +110,7 @@ class Tiers(unittest.TestCase):
         self.assertNotIn('lane_tier', b)
 
     def test_reset_starts_after_the_merge(self):
-        self.assertGreaterEqual(LT.LANE_RESET_FROM, '2026-12-10T15:00:00Z')
+        self.assertGreaterEqual(LT.LANE_RESET_FROM, '2026-12-10T05:00:00Z')   # 12/9: after the merge (landed ~03:30Z), before 10 AM ET
 
 
 class PriorPending(unittest.TestCase):
