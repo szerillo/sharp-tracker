@@ -36,12 +36,27 @@ def load(p, d):
     except Exception: return d
 
 
+def credits_now(key):
+    """Odds API credits remaining from the free /v4/sports endpoint (costs 0 credits), or None."""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(f'https://api.the-odds-api.com/v4/sports/?apiKey={key}', headers={'User-Agent': 'sharp-tracker'}), timeout=15) as r:
+            v = r.headers.get('x-requests-remaining')
+            return int(float(v)) if v not in (None, '') else None
+    except Exception: return None
+
+
 def pull():
     key = os.environ.get('ODDS_API_KEY')
     if not key: print('[wncaab] no ODDS_API_KEY; pull skipped'); return None
     st = load(STATE, {})
     if st.get('last_pull') and (NOW - ts(st['last_pull'])).total_seconds() < THROTTLE_MIN * 60: print(f"[wncaab] pulled at {st['last_pull']}; next pull after {THROTTLE_MIN} minutes"); return None
-    if st.get('remaining') is not None and st['remaining'] < FLOOR: print(f"[wncaab] Odds API credits {st['remaining']:,} under the {FLOOR:,} floor; pull skipped"); return None
+    if st.get('remaining') is not None and st['remaining'] < FLOOR:
+        # 12/9 (Kirk bet-sprint): the stored count is from the LAST pull, so once it dipped under the floor (11/21: 2,949,682) no pull ever
+        # ran again to refresh it and the lane logged nothing for 19 days while the account had ~15M. Re-read the live count from the free
+        # /v4/sports endpoint (0 credits) before skipping.
+        live = credits_now(key)
+        if live is None or live < FLOOR: print(f"[wncaab] Odds API credits {(live if live is not None else st['remaining']):,} under the {FLOOR:,} floor; pull skipped"); return None
+        st['remaining'] = live
     q = f'{API}?apiKey={key}&bookmakers={BOOKS}&markets=spreads&oddsFormat=decimal&dateFormat=iso'
     for i in range(3):
         try:
