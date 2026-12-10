@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T00:58:40Z",
+ "built": "2026-12-10T01:15:51Z",
  "rows": [
   {
    "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
@@ -35,18 +35,9 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3674,
+   "fair_board": null,
    "inside_fair": null,
-   "books": {
-    "at": "2026-12-09T23:25:32Z",
-    "fair": 0.3674,
-    "q": {
-     "Novig": 0.377,
-     "Caesars": 0.3774,
-     "Kalshi": 0.3863,
-     "DK": 0.3937
-    }
-   }
+   "books": null
   },
   {
    "cond": "0x0156592fe84c849191482beb3049b5cd3e000000000000000000000000000000",
@@ -82,11 +73,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3668,
+   "fair_board": 0.3669,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.3668,
+    "at": "2026-12-10T00:25:41Z",
+    "fair": 0.3669,
     "q": {
      "Novig": 0.377,
      "Caesars": 0.3774,
@@ -167,16 +158,16 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.3711,
+   "fair_board": 0.3611,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.3711,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.3611,
     "q": {
-     "Novig": 0.382,
-     "Caesars": 0.3891,
-     "DK": 0.3937,
-     "Kalshi": 0.3965
+     "Novig": 0.372,
+     "FD": 0.3817,
+     "DK": 0.3846,
+     "Caesars": 0.3846
     }
    }
   },
@@ -217,16 +208,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3662,
+   "fair_board": 0.3511,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.3662,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.3511,
     "q": {
-     "Novig": 0.377,
-     "FD": 0.3846,
-     "Kalshi": 0.3863,
-     "Caesars": 0.3984
+     "Novig": 0.3568,
+     "Kalshi": 0.3659,
+     "Caesars": 0.3891,
+     "DK": 0.3922
     }
    }
   },
@@ -264,11 +255,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5216,
+   "fair_board": 0.5186,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.5216,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.5186,
     "q": {
      "Novig": 0.5325,
      "Caesars": 0.5349,
@@ -311,66 +302,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.5093,
+   "fair_board": 0.5156,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.5093,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.5156,
     "q": {
-     "Novig": 0.5225,
-     "Kalshi": 0.5275,
-     "Caesars": 0.5283,
-     "FD": 0.537
-    }
-   }
-  },
-  {
-   "cond": "0xe5452abb2ff3d4a8b7c867d46c3dcc577f46c5de67e105b8062189d2d7186718",
-   "slug": "nba-cle-mia-2026-12-10",
-   "title": "Cavaliers vs. Heat",
-   "mtype": "ml",
-   "start": "2026-12-11T00:30:00Z",
-   "bet": "Cavaliers ML",
-   "side": "Cavaliers",
-   "flagged": "2026-12-09T01:09:07Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 244,
-   "paid": 0.44,
-   "ask": 0.51,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cle-mia-2026-12-10",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401937111",
-   "sport": "nba",
-   "league": null,
-   "away": "CLE",
-   "home": "MIA",
-   "away_name": "Cleveland Cavaliers",
-   "home_name": "Miami Heat",
-   "game_start": "2026-12-11T00:30Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": true,
-   "grade": "watch",
-   "fair_board": 0.4936,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.4936,
-    "q": {
-     "Novig": 0.5075,
-     "FD": 0.5098,
-     "Caesars": 0.5122,
-     "DK": 0.5122
+     "Caesars": 0.5261,
+     "Novig": 0.5275,
+     "FD": 0.5283,
+     "DK": 0.537
     }
    }
   },
@@ -390,7 +331,7 @@
    "best_rank": 104,
    "usd": 109,
    "paid": 0.48,
-   "ask": 0.49,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-dal-2026-12-10",
    "other": null,
@@ -411,13 +352,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
+    "at": "2026-12-10T01:03:37Z",
     "fair": null,
     "q": {
-     "FD": 0.5146,
-     "DK": 0.5238,
-     "Kalshi": 0.6757,
-     "Novig": 0.9981
+     "Novig": 0.4875,
+     "Caesars": 0.5146,
+     "Kalshi": 0.5175,
+     "DK": 0.5238
     }
    }
   },
@@ -455,14 +396,14 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4476,
+   "fair_board": 0.4573,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.4476,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.4573,
     "q": {
-     "Novig": 0.4524,
-     "Caesars": 0.4651,
+     "Novig": 0.4675,
+     "Caesars": 0.4739,
      "DK": 0.4762,
      "Kalshi": 0.4774
     }
@@ -505,11 +446,11 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
+    "at": "2026-12-10T01:03:37Z",
     "fair": null,
     "q": {
-     "Novig": 0.4975,
-     "Kalshi": 0.5175
+     "Novig": 0.5275,
+     "Kalshi": 0.5375
     }
    }
   },
@@ -553,10 +494,10 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
+    "at": "2026-12-10T01:03:37Z",
     "fair": null,
     "q": {
-     "Novig": 0.1946,
+     "Novig": 0.1997,
      "Kalshi": 0.2112
     }
    }
@@ -671,11 +612,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4178,
+   "fair_board": 0.4191,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
-    "fair": 0.4178,
+    "at": "2026-12-10T01:03:37Z",
+    "fair": 0.4191,
     "q": {
      "Novig": 0.4323,
      "DK": 0.4348,
@@ -786,7 +727,7 @@
    "inside_fair": false,
    "fair_board": 0.5194,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
+    "at": "2026-12-10T01:03:37Z",
     "fair": null,
     "q": {
      "Kalshi": 0.5971,
@@ -872,7 +813,54 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3546,
+   "fair_board": 0.3503,
+   "inside_fair": false,
+   "books": null
+  },
+  {
+   "cond": "0xe5452abb2ff3d4a8b7c867d46c3dcc577f46c5de67e105b8062189d2d7186718",
+   "slug": "nba-cle-mia-2026-12-10",
+   "title": "Cavaliers vs. Heat",
+   "mtype": "ml",
+   "start": "2026-12-11T00:30:00Z",
+   "bet": "Cavaliers ML",
+   "side": "Cavaliers",
+   "flagged": "2026-12-09T01:09:07Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 244,
+   "paid": 0.44,
+   "ask": 0.5,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-cle-mia-2026-12-10",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 132,
+    "usd": 187,
+    "first": "2026-12-10T01:14:34Z"
+   },
+   "exit_bid": 0.48,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937111",
+   "sport": "nba",
+   "league": null,
+   "away": "CLE",
+   "home": "MIA",
+   "away_name": "Cleveland Cavaliers",
+   "home_name": "Miami Heat",
+   "game_start": "2026-12-11T00:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "watch",
+   "fair_board": 0.4855,
    "inside_fair": false,
    "books": null
   },
@@ -892,7 +880,7 @@
    "best_rank": 49,
    "usd": 558,
    "paid": 0.321,
-   "ask": 0.33,
+   "ask": 0.32,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-uta-lal-2026-12-10",
    "other": {
@@ -901,7 +889,7 @@
     "usd": 513,
     "first": "2026-12-10T01:02:02Z"
    },
-   "exit_bid": 0.32,
+   "exit_bid": 0.31,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401937115",
@@ -970,13 +958,13 @@
    "inside_fair": false,
    "fair_board": 0.8088,
    "books": {
-    "at": "2026-12-10T00:00:03Z",
+    "at": "2026-12-10T01:03:37Z",
     "fair": 0.8125,
     "q": {
      "Novig": 0.8146,
      "Kalshi": 0.8208,
      "Caesars": 0.8333,
-     "DK": 0.8445
+     "DK": 0.844
     }
    }
   }
@@ -1147,6 +1135,11 @@
     "n": 1,
     "best_rank": 104,
     "usd": 244
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 187
    }
   },
   "401938765|total": {
