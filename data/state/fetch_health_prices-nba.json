@@ -1,6 +1,6 @@
 {
  "job": "prices-nba",
- "built": "2026-12-10T20:27:17Z",
+ "built": "2026-12-10T20:37:42Z",
  "sources": {
   "ESPN": {
    "requests": 4,
@@ -10,19 +10,19 @@
    "outcomes": {
     "ok": 4
    },
-   "last_ok": "2026-12-10T20:27:17Z",
+   "last_ok": "2026-12-10T20:37:42Z",
    "stale_since": null
   },
   "Pinnacle": {
-   "requests": 4,
-   "failed": 4,
-   "share": 1.0,
-   "failing": true,
+   "requests": 2,
+   "failed": 0,
+   "share": 0.0,
+   "failing": false,
    "outcomes": {
-    "blocked": 4
+    "ok": 2
    },
-   "last_ok": "2026-12-10T20:13:09Z",
-   "stale_since": "2026-12-10T20:27:17Z"
+   "last_ok": "2026-12-10T20:37:42Z",
+   "stale_since": null
   },
   "Action Network": {
    "requests": 3,
@@ -32,11 +32,9 @@
    "outcomes": {
     "ok": 3
    },
-   "last_ok": "2026-12-10T20:27:17Z",
+   "last_ok": "2026-12-10T20:37:42Z",
    "stale_since": null
   }
  },
- "failing": [
-  "Pinnacle"
- ]
+ "failing": []
 }
