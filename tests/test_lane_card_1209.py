@@ -66,6 +66,29 @@ class T(unittest.TestCase):
         self.assertTrue(LC.same_team('Los Angeles Clippers', 'LA Clippers'))
         self.assertFalse(LC.same_team('Ohio State Buckeyes', 'Oregon Ducks'))
 
+    def test_tear_drawdown_rolling_monthly(self):
+        L = [row(i, 0.5, w, f'2026-11-{2 + i:02d}T18:00:00Z') for i, w in enumerate([1, 0, 0, 1, 0])]
+        d = LC.drawdown(L)
+        self.assertEqual(d['series'], [0.0, 1.0, 2.0, 1.0, 2.0]); self.assertEqual((d['max'], d['open'], d['bets_since_peak']), (2.0, 2.0, 4))
+        self.assertEqual(LC.rolling_roi(L, 3), [-33.33, -33.33, -33.33])
+        m = LC.monthly(L); self.assertEqual(len(m), 1); self.assertEqual((m[0]['w'], m[0]['l'], m[0]['units']), (2, 3, -1.0))
+
+    def test_spearman(self):
+        self.assertAlmostEqual(LC.spearman([1, 2, 3, 4], [10, 20, 30, 40]), 1.0)
+        self.assertAlmostEqual(LC.spearman([1, 2, 3, 4], [4, 3, 2, 1]), -1.0)
+        self.assertAlmostEqual(LC.spearman([1, 2, 3], [5, 5, 9]), 0.8660254, places=6)     # ties get average ranks
+
+    def test_factor_check_finds_a_real_edge(self):
+        # bigger edge -> more wins: deciles should climb and the CI should sit above 0
+        L = []
+        for i in range(400):
+            e = (i % 40) / 4                                    # edge 0 to 9.75 points
+            L.append(row(i, 0.5, 1 if (i * 7919) % 100 < 30 + 5 * e else 0, f'2026-11-{1 + i % 28:02d}T18:00:00Z', fair_at_flag=0.5 + e / 100, event_id=str(i)))
+        f = LC.factor_check(L)
+        self.assertTrue(f['computed']); self.assertEqual(sum(d['n'] for d in f['deciles']), 400)
+        self.assertGreater(f['spearman'], 0.8); self.assertGreater(f['ci'][0], 0)
+        self.assertFalse(LC.factor_check(L[:99])['computed'])
+
 
 if __name__ == '__main__':
     unittest.main()

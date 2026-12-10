@@ -167,7 +167,7 @@
 .lc-tab caption{text-align:left;font-weight:700;padding:6px 0 2px}.lc-tab th.lc-oos,.lc-tab td.lc-oos{background:color-mix(in srgb,var(--greenink) 10%,transparent)}
 .lc-grey td{opacity:.45}.lc-scroll{overflow-x:auto;max-width:100%}.lc-scroll .lc-tab{min-width:620px}.lc-scroll td{white-space:nowrap}.lc-note{margin:2px 0 8px;max-width:72ch}.lc-h{margin:10px 0 2px;font-size:14px}
 .lc-flag{display:inline-block;font-size:12px;font-weight:700;padding:2px 6px;border:1px solid var(--bad);color:var(--bad)}
-.lc-chart{display:block;width:100%;height:auto;color:var(--muted);margin:4px 0 6px}.lc-shade{fill:var(--greenink);opacity:.10}.lc-shade-t{fill:var(--greenink);font-weight:700}
+.lc-chart{display:block;width:100%;height:auto;color:var(--muted);margin:4px 0 6px}.lc-shade{fill:var(--greenink);opacity:.10}.lc-neg{stroke:var(--bad)}.lc-pos{stroke:var(--greenink)}.lc-shade-t{fill:var(--greenink);font-weight:700}
 @media (max-width:600px){.lc-tab{font-size:12px}.lc-tab th,.lc-tab td{padding:3px 4px}.lc-body{padding:8px}.lc .rgrid{grid-template-columns:1fr}}
 .rb-title{font-weight:600}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.rtab td,.rtab th{padding:4px 8px}.rtab tr.click{cursor:pointer}
 .badge.b-tier{background:var(--panel2);border:1px solid var(--line);font-weight:600}.notcounted{opacity:.55}
@@ -1787,6 +1787,24 @@ function renderLaneCard() {
       <text x="${L}" y="${H - 8}" font-size="11" fill="currentColor">${esc(d10(P[0][0] + 'Z'))}</text><text x="${W - Rr}" y="${H - 8}" text-anchor="end" font-size="11" fill="currentColor">${esc(d10(P[P.length - 1][0] + 'Z'))}, ${P.length} bets</text>
     </svg>`;
   }
+  // tear sheet: drawdown, rolling ROI, months, edge-decile check
+  const TS = pick.tear, mini = (vals, label, fmtv, base, cls) => {
+    if (!vals.length) return '';
+    const W2 = 640, H2 = 120, L2 = 48, R2 = 12, T2 = 10, B2 = 22, lo = Math.min(base, ...vals), hi = Math.max(base, ...vals), pd = Math.max((hi - lo) * .08, .5);
+    const mn = lo - pd, mx = hi + pd, xx = i => L2 + (W2 - L2 - R2) * (vals.length === 1 ? .5 : i / (vals.length - 1)), yy = v => T2 + (H2 - T2 - B2) * (mx - v) / (mx - mn);
+    const d = vals.map((v, i) => `${i ? 'L' : 'M'}${xx(i).toFixed(1)},${yy(v).toFixed(1)}`).join(' ');
+    return `<svg class="lc-chart" viewBox="0 0 ${W2} ${H2}" role="img" aria-label="${esc(label)}">
+      <line x1="${L2}" x2="${W2 - R2}" y1="${yy(base)}" y2="${yy(base)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+      ${[mx - pd, mn + pd].map(v => `<text x="${L2 - 6}" y="${yy(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${fmtv(v)}</text>`).join('')}
+      <path d="${d}" fill="none" class="${cls}" stroke-width="2" stroke-linejoin="round"/><text x="${L2}" y="${H2 - 6}" font-size="11" fill="currentColor">${esc(label)}</text></svg>`;
+  };
+  const dd = TS.drawdown, ddH = `<h4 class="lc-h">Drawdown</h4><div class="small dim lc-note">Units below the best running total so far. Deepest ${dd.max.toFixed(2)}u; now ${dd.open.toFixed(2)}u below the peak${dd.open > 0 ? `, ${dd.bets_since_peak} bet${dd.bets_since_peak === 1 ? '' : 's'} since it` : ''}.</div>${mini(dd.series.map(v => -v), 'Units below peak, by bet', v => v.toFixed(1), 0, 'lc-neg')}`;
+  const rl = TS.rolling, rlH = `<h4 class="lc-h">Rolling ${TS.roll_window}-bet ROI</h4>${rl.length ? `<div class="small dim lc-note">ROI over the latest ${TS.roll_window} bets at each point. Last: ${pc(rl[rl.length - 1])}.</div>${mini(rl, 'ROI over the last ' + TS.roll_window + ' bets, %', v => v.toFixed(0) + '%', 0, 'lc-pos')}` : `<div class="small dim lc-note">Needs ${TS.roll_window} graded bets; this lane has ${pick.all.n}.</div>`}`;
+  const moH = TS.monthly.length ? `<h4 class="lc-h">By month</h4><table class="lc-tab"><thead><tr><th>Month</th><th class="num">Bets</th><th class="num">Record</th><th class="num">Units</th><th class="num">ROI</th></tr></thead><tbody>${TS.monthly.map(m => `<tr><td>${new Date(m.month + '-15T12:00:00Z').toLocaleDateString('en-US', {month: 'short', year: 'numeric', timeZone: 'UTC'})}</td><td class="num">${m.n}</td><td class="num">${recS(m)}</td><td class="num">${u(m.units)}</td><td class="num">${pc(m.roi)}</td></tr>`).join('')}</tbody></table>` : '';
+  const FC = TS.factor, faH = `<h4 class="lc-h">Does a bigger edge win more?</h4>${!FC.computed ? `<div class="small dim lc-note">Shown for lanes with 100 or more graded bets that carry an edge at the flag; this lane has ${FC.n}.</div>` :
+    `<div class="small dim lc-note">Bets split into ten equal groups by edge at the flag (fair price minus the price we got, in points). If the edge is real, ROI should climb from the smallest-edge group to the largest. Rank correlation of group vs ROI: <b>${FC.spearman > 0 ? '+' : ''}${FC.spearman.toFixed(2)}</b> (95% range ${FC.ci[0].toFixed(2)} to ${FC.ci[1] > 0 ? '+' : ''}${FC.ci[1].toFixed(2)}, ${FC.n} bets in ${FC.games} games). ${FC.ci[0] > 0 ? 'Bigger edges have paid more.' : 'Not enough evidence that bigger edges pay more.'}</div>
+    <table class="lc-tab"><thead><tr><th>Group</th><th class="num">Bets</th><th class="num">Edge range</th><th class="num">Units</th><th class="num">ROI</th></tr></thead><tbody>${FC.deciles.map(d => `<tr><td>${d.decile}${d.decile === 1 ? ' (smallest)' : d.decile === 10 ? ' (largest)' : ''}</td><td class="num">${d.n}</td><td class="num">${d.edge_lo.toFixed(1)} to ${d.edge_hi.toFixed(1)}</td><td class="num">${u(d.units)}</td><td class="num">${pc(d.roi)}</td></tr>`).join('')}</tbody></table>`}`;
+  const tear = `<div class="rgrid"><div>${ddH}${rlH}</div><div>${moH}${faH}</div></div>`;
   // calibration
   const cal = pick.calibration.length ? `<h4 class="lc-h">Price vs result</h4><div class="small dim lc-note">Implied chance at the price we got against how often the bets won, in 5-point buckets. Grey buckets have under ${C.min_call} bets and are not called.</div>
     <table class="lc-tab"><thead><tr><th>Implied</th><th class="num">Bets</th><th class="num">Avg implied</th><th class="num">Won</th><th class="num">Gap</th></tr></thead><tbody>${pick.calibration.map(b => `<tr class="${b.called ? '' : 'lc-grey'}"><td>${b.lo} to ${b.hi}%</td><td class="num">${b.n}</td><td class="num">${b.implied.toFixed(1)}%</td><td class="num">${b.hit.toFixed(1)}%</td><td class="num">${b.called ? pc(b.hit - b.implied).replace('%', ' pts') : 'not called'}</td></tr>`).join('')}</tbody></table>` : '';
@@ -1809,7 +1827,7 @@ function renderLaneCard() {
     <div class="small dim lc-note">Every graded Polymarket sharp flag (live and paper), by the gap between the price and the fair price at the flag. Grey rows are under ${C.min_call} bets.</div>
     <table class="lc-tab"><thead><tr><th>Gap from fair</th><th class="num">Bets</th><th class="num">Record</th><th class="num">ROI</th><th class="num">z</th><th class="num">CLV</th></tr></thead><tbody>${S.map(x => `<tr class="${x.called ? '' : 'lc-grey'}"><td>${esc(x.bucket)}</td><td class="num">${x.n}</td><td class="num">${recS(x)}</td><td class="num">${pc(x.roi)}</td><td class="num">${zz(x.z)}</td><td class="num">${x.clv == null ? '—' : (x.clv > 0 ? '+' : '') + x.clv.toFixed(2)}</td></tr>`).join('')}</tbody></table></details>` : '';
   return `<details class="sec lc" ${_lcOpen ? 'open' : ''} ontoggle="window._lcOpen=this.open"><summary class="sec-h"><span class="name">Lane record card</span><span class="meta">flat 1u at our price · built ${ET(C.built)} ET</span></summary>
-    <div class="lc-body"><div class="lc-top">${sel}${B && B.no_edge_over_baseline ? '<span class="lc-flag">No edge over baseline</span>' : ''}</div>${stats}${chart}<div class="rgrid">${cal ? `<div>${cal}</div>` : ''}<div>${bl}</div></div>${frozen}${svm}</div></details>`;
+    <div class="lc-body"><div class="lc-top">${sel}${B && B.no_edge_over_baseline ? '<span class="lc-flag">No edge over baseline</span>' : ''}</div>${stats}${chart}${tear}<div class="rgrid">${cal ? `<div>${cal}</div>` : ''}<div>${bl}</div></div>${frozen}${svm}</div></details>`;
 }
 function renderLedger() { return renderBetLog(); }
 function renderLedgerOld() {

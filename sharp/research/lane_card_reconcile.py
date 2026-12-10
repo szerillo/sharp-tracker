@@ -83,6 +83,43 @@ for c in C['lanes']:
         same(f"running: {c['lane']} #{i}", c['running'][i][1], run, 6e-5)
     same(f"running: {c['lane']} length", len(c['running']), len(L), 0)
     same(f"max_dd: {c['lane']}", c['max_dd'], dd, 6e-5)
+    # tear sheet: underwater series, open drawdown, rolling ROI, months, edge deciles (bootstrap CI is checked by rerun, not here)
+    tsd = c['tear']; run = peak = 0.0; under = []; legs = []
+    for b in L:
+        x, rk = leg(1 / b['price'], b['won']); legs.append((x, rk)); run += x; peak = max(peak, run); under.append(peak - run)
+    same(f"tear: {c['lane']} underwater length", len(tsd['drawdown']['series']), len(under), 0)
+    for i, v in enumerate(under): same(f"tear: {c['lane']} underwater #{i}", tsd['drawdown']['series'][i], v, 6e-5)
+    same(f"tear: {c['lane']} open drawdown", tsd['drawdown']['open'], under[-1] if under else 0.0, 6e-5)
+    same(f"tear: {c['lane']} max drawdown = card", tsd['drawdown']['max'], c['max_dd'], 6e-5)
+    w = tsd['roll_window']; roll = [100 * sum(x for x, _ in legs[i - w + 1:i + 1]) / sum(r for _, r in legs[i - w + 1:i + 1]) for i in range(w - 1, len(legs))]
+    same(f"tear: {c['lane']} rolling length", len(tsd['rolling']), len(roll), 0)
+    for i, v in enumerate(roll): same(f"tear: {c['lane']} rolling #{i}", tsd['rolling'][i], v, 6e-3)
+    import zoneinfo
+    mo = collections.defaultdict(list)
+    for b in L: mo[T(b['start']).astimezone(zoneinfo.ZoneInfo('America/New_York')).strftime('%Y-%m')].append(leg_of(b))
+    same(f"tear: {c['lane']} months", len(tsd['monthly']), len(mo), 0)
+    for m in tsd['monthly']: cmp_rec(f"tear month {c['lane']} {m['month']}", m, rec(mo[m['month']], 'm'))
+    same(f"tear: {c['lane']} months sum to all", sum(m['n'] for m in tsd['monthly']), c['all']['n'], 0)
+    fc = tsd['factor']; E = sorted([(100 * (b['fair_at_flag'] - b['price']), b) for b in L if type(b.get('fair_at_flag')) in (int, float) and 0 < b['fair_at_flag'] < 1], key=lambda x: x[0])
+    same(f"tear: {c['lane']} factor n", fc['n'], len(E), 0)
+    same(f"tear: {c['lane']} factor computed", int(fc['computed']), int(len(E) >= 100), 0)
+    if fc['computed']:
+        n = len(E); dr = []
+        for d in range(10):
+            G = E[d * n // 10:(d + 1) * n // 10]; U = sum(leg(1 / b['price'], b['won'])[0] for _, b in G); Rk = sum(leg(1 / b['price'], b['won'])[1] for _, b in G)
+            same(f"tear: {c['lane']} decile {d + 1} n", fc['deciles'][d]['n'], len(G), 0)
+            same(f"tear: {c['lane']} decile {d + 1} units", fc['deciles'][d]['units'], U, 6e-5)
+            same(f"tear: {c['lane']} decile {d + 1} roi", fc['deciles'][d]['roi'], 100 * U / Rk, 6e-3); dr.append(100 * U / Rk)
+        # Spearman of decile rank (1..10, no ties) vs decile ROI, by the textbook formula 1 - 6 sum d^2 / (n (n^2 - 1)) (ROI ties averaged)
+        od = sorted(range(10), key=lambda i: dr[i]); rr = [0.0] * 10; i = 0
+        while i < 10:
+            j = i
+            while j + 1 < 10 and dr[od[j + 1]] == dr[od[i]]: j += 1
+            for k in range(i, j + 1): rr[od[k]] = (i + j) / 2 + 1
+            i = j + 1
+        rho = 1 - 6 * sum((k + 1 - rr[k]) ** 2 for k in range(10)) / (10 * 99)
+        same(f"tear: {c['lane']} spearman", fc['spearman'], rho, 6e-4)
+        same(f"tear: {c['lane']} spearman inside its CI", int(fc['ci'][0] <= fc['spearman'] <= fc['ci'][1]), 1, 0)
     bk = collections.defaultdict(list)
     for b in L:
         if b['won'] in (0, 1): bk[min(int(math.floor(b['price'] * 20)) * 5, 95)].append(b)

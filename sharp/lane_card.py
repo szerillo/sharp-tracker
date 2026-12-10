@@ -103,6 +103,93 @@ def running(L):
     return pts, r2(dd, 4)
 
 
+ROLL = 50                       # rolling ROI window, bets
+DECILES = 10
+FACTOR_MIN = 100                # edge-decile check only for lanes with at least this many graded bets carrying an edge
+BOOT = 2000; BOOT_SEED = 1210
+
+
+def drawdown(L):
+    """Underwater series (units below the running peak, peak starts at 0), max and open drawdown, bets since the last peak."""
+    cum = peak = 0.0; dd = []; since = 0
+    for b in sorted(L, key=order_key):
+        cum += flat(b['price'], b['won'])[0]
+        if cum >= peak: peak = cum; since = 0
+        else: since += 1
+        dd.append(r2(peak - cum, 4))
+    return dict(series=dd, max=r2(max(dd), 4) if dd else 0.0, open=dd[-1] if dd else 0.0, bets_since_peak=since)
+
+
+def rolling_roi(L, w=ROLL):
+    """ROI over the last w bets, one point per bet from bet w on (start order)."""
+    G = [flat(b['price'], b['won'])[:2] for b in sorted(L, key=order_key)]; out = []
+    for i in range(w - 1, len(G)):
+        u = sum(x[0] for x in G[i - w + 1:i + 1]); r = sum(x[1] for x in G[i - w + 1:i + 1])
+        out.append(r2(100 * u / r, 2))
+    return out
+
+
+def monthly(L):
+    by = collections.defaultdict(list)
+    for b in L: by[ts(b['start']).astimezone(ET).strftime('%Y-%m')].append(b)
+    out = []
+    for m in sorted(by):
+        s = summ(by[m]); out.append(dict(month=m, n=s['n'], w=s['w'], l=s['l'], p=s['p'], units=s['units'], roi=s['roi']))
+    return out
+
+
+def edge_of(b):
+    """Edge at the flag in probability points: fair at the flag minus the implied probability of the price we got."""
+    f = b.get('fair_at_flag')
+    return 100 * (f - b['price']) if isinstance(f, (int, float)) and 0 < f < 1 else None
+
+
+def spearman(x, y):
+    def rk(v):
+        o = sorted(range(len(v)), key=lambda i: v[i]); r = [0.0] * len(v); i = 0
+        while i < len(o):
+            j = i
+            while j + 1 < len(o) and v[o[j + 1]] == v[o[i]]: j += 1
+            for k in range(i, j + 1): r[o[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return r
+    a, b = rk(x), rk(y); n = len(a); ma, mb = sum(a) / n, sum(b) / n
+    sa = math.sqrt(sum((v - ma) ** 2 for v in a)); sb = math.sqrt(sum((v - mb) ** 2 for v in b))
+    return sum((p - ma) * (q - mb) for p, q in zip(a, b)) / (sa * sb) if sa and sb else None
+
+
+def decile_table(E):
+    """E: list of (edge, units, risked) sorted by edge -> 10 near-equal groups by rank (ties broken by order)."""
+    n = len(E); out = []
+    for d in range(DECILES):
+        G = E[d * n // DECILES:(d + 1) * n // DECILES]
+        U = sum(x[1] for x in G); R = sum(x[2] for x in G)
+        out.append(dict(decile=d + 1, n=len(G), edge_lo=r2(G[0][0], 2), edge_hi=r2(G[-1][0], 2), edge_mean=r2(sum(x[0] for x in G) / len(G), 2),
+                        units=r2(U, 4), roi=r2(100 * U / R, 2) if R else None))
+    return out
+
+
+def factor_check(L):
+    """Alphalens-style: does the edge at the flag predict the result? Bets in edge deciles; Spearman of decile rank vs decile ROI,
+    95% CI from a bootstrap that resamples games (event_id) 2000 times, seed 1210, re-cutting the deciles each time."""
+    rows = [(edge_of(b), b) for b in L]; rows = [(e, b) for e, b in rows if e is not None]
+    if len(rows) < FACTOR_MIN: return dict(computed=False, n=len(rows), why=f'under {FACTOR_MIN} graded bets with an edge')
+    def table(rs):
+        E = sorted(((e,) + flat(b['price'], b['won'])[:2] for e, b in rs), key=lambda x: x[0]); return decile_table(E)
+    T = table(rows); rho = spearman([d['decile'] for d in T], [d['roi'] for d in T])
+    games = collections.defaultdict(list)
+    for e, b in rows: games[str(b.get('event_id') or b['game'])].append((e, b))
+    keys = sorted(games); rng = __import__('random').Random(BOOT_SEED); boots = []
+    for _ in range(BOOT):
+        rs = [x for k in (keys[rng.randrange(len(keys))] for _ in keys) for x in games[k]]
+        t = table(rs); r = spearman([d['decile'] for d in t], [d['roi'] for d in t])
+        if r is not None: boots.append(r)
+    boots.sort(); lo, hi = boots[int(0.025 * len(boots))], boots[int(0.975 * len(boots)) - 1]
+    up = all(T[i + 1]['roi'] >= T[i]['roi'] for i in range(DECILES - 1))
+    return dict(computed=True, n=len(rows), deciles=T, spearman=r2(rho, 3), ci=[r2(lo, 3), r2(hi, 3)], monotone=up,
+                top_minus_bottom=r2(T[-1]['roi'] - T[0]['roi'], 2), games=len(keys))
+
+
 def calibration(L):
     by = collections.defaultdict(list)
     for b in L:
@@ -374,7 +461,8 @@ def build(root, now, write_picks=True):
         lanes_oos[ln] = (oos_from, oos)
         cards.append(dict(lane=ln, sport=sorted({b['sport'] for b in L}), oos_from=oos_from, oos_why=why, all=summ(L), in_sample=summ(ins), oos=summ(oos),
                           max_dd=dd, running=pts, held=sum(1 for b in L if b.get('held')), paper=sum(1 for b in L if (b.get('cat') or '').startswith('paper')),
-                          calibration=calibration(L), ids=[b['id'] for b in L]))
+                          calibration=calibration(L), ids=[b['id'] for b in L],
+                          tear=dict(drawdown=drawdown(L), rolling=rolling_roi(L), roll_window=ROLL, monthly=monthly(L), factor=factor_check(L))))
     base, lists = baselines(root, lanes_oos, iso(now))
     for c in cards: c['baseline'] = base[c['lane']]
     allL = [b for ln in LT.LIVE_LANES for b in by.get(ln, [])]
