@@ -4,7 +4,7 @@
 Input: <rows_dir>/rows_<sport>.pkl from props_search_build.py.
   python3 sharp/research/props_search_score.py <rows_dir> --count              cell count m only (reads no result)
   python3 sharp/research/props_search_score.py <rows_dir> --out <dir>          real run -> <dir>/props_search_1210.json
-  python3 sharp/research/props_search_score.py <rows_dir> --control N1 50      negative control (N1 books' no-vig null, N2 shuffle, N3 Pinnacle)
+  python3 sharp/research/props_search_score.py <rows_dir> --control N1 50      negative control (N1 no-edge null, N2 shuffle, N3 Pinnacle; N2b = exploratory price-banded shuffle)
 Deterministic: controls use seed 1210 + run number."""
 import os, sys, json, math, pickle
 import numpy as np
@@ -115,8 +115,12 @@ def sim_results(D, mode, rng):
     u = rng.random(npid)
     for name, T in list(D['tables'].items()) + ([('lg', D['lg'])] if D['lg'] else []):
         res = T['res']
-        if mode == 'N2':
-            grp = T['mk'].astype(np.int64) * 2 + T['side']; o = np.lexsort((rng.random(len(res)), grp)); s = np.argsort(grp, kind='stable')
+        if mode in ('N2', 'N2b'):
+            grp = T['mk'].astype(np.int64) * 2 + T['side']
+            if mode == 'N2b':          # added 12/10 AFTER N2 failed (exploratory, not pre-registered): also within 2-point bands of 1/price
+                pr = T['price'] if name == 'lg' else np.nanmax(np.stack([T['p_fd'], T['p_dk'], T['p_cz']]), 0)
+                grp = grp * 64 + np.clip((1 / pr * 50).astype(np.int64), 0, 63)
+            o = np.lexsort((rng.random(len(res)), grp)); s = np.argsort(grp, kind='stable')
             new = np.empty_like(res); new[s] = res[o]; out[name] = new; continue
         if name == 'lg': po = T['null_over']                 # the book's own no-vig at its own line: no edge at that book's price
         else:
