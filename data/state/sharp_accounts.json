@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T09:08:33Z",
+ "built": "2026-12-10T09:22:30Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -205,7 +205,7 @@
    "best_rank": 43,
    "usd": 233,
    "paid": 0.51,
-   "ask": 0.52,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nop-bkn-2026-12-10",
    "other": null,
@@ -464,6 +464,44 @@
      "FD": 0.241
     }
    }
+  },
+  {
+   "cond": "0xde3cf3e7bf31201c194333cc44b19b91ff04e87d03eebfa6a7f12745280bb816",
+   "slug": "nba-hou-lac-2026-12-10",
+   "title": "Rockets vs. Clippers",
+   "mtype": "total",
+   "start": "2026-12-11T03:30:00Z",
+   "bet": "Under 222.5",
+   "side": "Under",
+   "flagged": "2026-12-10T09:17:13Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 1807,
+   "paid": 0.53,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-hou-lac-2026-12-10",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937117",
+   "sport": "nba",
+   "league": null,
+   "away": "HOU",
+   "home": "LAC",
+   "away_name": "Houston Rockets",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-11T03:30Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x02062ccf92cc3328771b43037437504870000300000000000000000000000000",
@@ -1143,6 +1181,14 @@
     "usd": 368
    }
   },
+  "401937117:nba_roadtrip_over": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 1807
+   }
+  },
   "401938765:nba_roadtrip_over": {
    "with": {
     "n": 1,
@@ -1314,6 +1360,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 143
+   }
+  },
+  "401937117|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 1807
    }
   },
   "401910091|ml": {
