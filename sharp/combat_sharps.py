@@ -11,6 +11,7 @@ moved toward the side after the fill (is the wallet early?), and on results at t
 Usage: python3 sharp/combat_sharps.py [mma|boxing|both]"""
 import os, sys, json, gzip, glob, re, math, bisect, collections, unicodedata, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, ROOT); from sharp.log_rotate import gz_lines, parts as gz_parts  # noqa: E402  (12/9: gz logs rotate into <stem>_parts/)
 WHICH = sys.argv[1] if len(sys.argv) > 1 else 'both'
 P = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00').replace('+00', '+00:00') if s.endswith('+00') else s.replace('Z', '+00:00'))
 def norm(s): return re.sub(r'[^a-z ]', ' ', unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()).split()
@@ -28,8 +29,8 @@ def add(fid, home, away, start, t, q):
 plans = {'mma': ['mma'], 'boxing': ['boxing'], 'both': ['mma', 'boxing']}[WHICH]
 for plan in plans:
     for p in (os.path.join(ROOT, 'data/oddsapi/compact', f'{plan}.jsonl.gz'), os.path.join(ROOT, 'data/oddsapi/compact', f'{plan}_lines_at.jsonl.gz')):
-        if not os.path.exists(p): continue
-        for l in gzip.open(p, 'rt'):
+        if not gz_parts(p): continue
+        for l in gz_lines(p):     # 12/9: parts then the live file
             try: d = json.loads(l)
             except Exception: continue
             if d['t'] < d['start']: add(d['id'], d['home'], d['away'], d['start'], d['t'], ((d['books'].get('pinnacle') or {}).get('h2h')))

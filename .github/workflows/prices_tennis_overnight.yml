@@ -33,7 +33,7 @@ jobs:
           git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           git add data/tennis data/kalshi/fast_meta_tennis.json data/state/tennis_watch.json && git commit -m "tennis overnight $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           for i in 1 2 3 4 5; do
-            if git pull --rebase -X theirs --no-tags origin main && git push; then exit 0; fi
+            if git pull --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep $((RANDOM % 15 + 5))
           done

@@ -1,12 +1,21 @@
 """Read a .jsonl.gz built by appending gzip members, tolerating broken members.
 A runner killed mid-write leaves a truncated member; gzip.open stops there and everything appended after it becomes unreadable. This
-walks the raw bytes member by member, keeps every complete line, and resyncs at the next gzip header after a broken member."""
+walks the raw bytes member by member, keeps every complete line, and resyncs at the next gzip header after a broken member.
+12/9: a log rotated by sharp/log_rotate.rotate_gz is read as its closed parts (<stem>_parts/<stem>.pNNN.jsonl.gz, oldest first) then
+the live file; with no parts this is exactly the old single-file read."""
 import zlib
 
 MAGIC = b'\x1f\x8b\x08'
 
 
 def lines(path):
+    try: from sharp.log_rotate import parts
+    except ImportError: from log_rotate import parts
+    for f in parts(path) or [path]:          # nothing on disk: open(path) raises as before
+        yield from _member_lines(f)
+
+
+def _member_lines(path):
     data = open(path, 'rb').read(); i = 0; n = len(data)
     while i < n:
         j = data.find(MAGIC, i)

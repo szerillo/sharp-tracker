@@ -44,13 +44,15 @@ def main():
             w = st - dt.timedelta(minutes=o); w = w.replace(minute=w.minute - w.minute % 5, second=0, microsecond=0)   # snapshots every 5 minutes
             when.add(w)
     done = set()
-    if os.path.exists(out):
-        for l in lines(out):
+    from sharp.log_rotate import gz_lines, rotate_gz     # 12/9: past 45 MB the output closes into <out>_parts/
+    if True:
+        for l in gz_lines(out):
             try: done.add(json.loads(l)['asked'])
             except Exception: pass
     todo = sorted(w for w in when if w.strftime('%Y-%m-%dT%H:%M:%SZ') not in done)
     print(f'[lines_at] {sp}: {len(starts)} start times, {len(when)} asked times, {len(todo)} to pull', flush=True)
     spent = 0; left = None; n = 0
+    rotate_gz(out)
     with gzip.open(out, 'at') as f:
         for w in todo:
             if left is not None and left - 20 < floor: print(f'[lines_at] stopping at the {floor} floor ({left} left)'); break

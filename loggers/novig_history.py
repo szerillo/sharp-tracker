@@ -14,6 +14,7 @@ import os, sys, json, gzip, time, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, HERE)
 from sharp import novig_auth as N
 from novig_catalog import load_catalog, CDIR
+from sharp.log_rotate import dated_target     # 12/9: a day's history file splits into .p2.. past 45 MB (10-29 backfill reached 57 MB)
 
 OUT = os.path.join(HERE, '..', 'data', 'novig'); STATE = os.path.join(OUT, '_history_state.json')
 TAPE_START = int(dt.datetime(2026, 8, 3, tzinfo=dt.timezone.utc).timestamp() * 1000)
@@ -74,7 +75,7 @@ def main():
                     if rec.get(f_) is None and old.get(f_) is not None: rec[f_] = old[f_]
             cat[m['marketId']] = rec; fresh.append(rec)
     if fresh:
-        with gzip.open(os.path.join(CDIR, f'history-{now[:10]}.jsonl.gz'), 'at') as f:
+        with gzip.open(dated_target(os.path.join(CDIR, f'history-{now[:10]}.jsonl.gz')), 'at') as f:
             for r in fresh: f.write(json.dumps(r, separators=(',', ':')) + '\n')
     if backfilling and not st.get('markets_cursor'): st['backfill_done'] = True
     if backfilling:

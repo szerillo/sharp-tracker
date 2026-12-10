@@ -8,6 +8,7 @@ Usage: ODDS_API_KEY=... python3 loggers/oddsapi_props.py nba|nfl|nhl [--from 202
 Output: data/oddsapi/props/<sport>.jsonl.gz"""
 import os, sys, json, gzip, time, datetime as dt, urllib.request, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, ROOT); from sharp.log_rotate import gz_lines, parts as gz_parts  # noqa: E402  (12/9: gz logs rotate into <stem>_parts/)
 COMPACT = os.path.join(ROOT, 'data', 'oddsapi', 'compact'); OUT = os.path.join(ROOT, 'data', 'oddsapi', 'props')
 API = "https://api.the-odds-api.com/v4"; KEY = os.environ.get('ODDS_API_KEY')
 BOOKS = 'pinnacle,draftkings,fanduel,williamhill_us,betmgm,betonlineag,betrivers,bovada,fanatics,espnbet'
@@ -37,10 +38,9 @@ def main():
     os.makedirs(OUT, exist_ok=True); donep = os.path.join(OUT, f'_done_{sport}.json')
     done = set(json.load(open(donep))) if os.path.exists(donep) else set()
     events = {}
-    with gzip.open(os.path.join(COMPACT, f'{sport}.jsonl.gz'), 'rt') as fh:
-        for l in fh:
-            r = json.loads(l)
-            if r['start'][:10] >= d0: events[r['id']] = r
+    for l in gz_lines(os.path.join(COMPACT, f'{sport}.jsonl.gz')):     # 12/9: parts then the live file (sharp/log_rotate.py)
+        r = json.loads(l)
+        if r['start'][:10] >= d0: events[r['id']] = r
     print(f"[props {sport}] {len(events)} events on file, {len(done)} done", flush=True)
     spent = 0; n = 0; t0 = time.time(); left = None
     for eid, r in sorted(events.items(), key=lambda kv: kv[1]['start']):

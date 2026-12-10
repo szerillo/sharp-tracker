@@ -29,10 +29,10 @@ jobs:
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           push() {
-            git add data/oddsapi/derivs/${{ matrix.sport }}_*.jsonl.gz
+            git add -A -- 'data/oddsapi/derivs/${{ matrix.sport }}_*.jsonl.gz'     # 12/9: quoted so git globs it (* spans /): also <stem>_parts/ files and a rotated-away live file
             git commit -q -m "derivatives (${{ inputs.mode || 'full' }}): ${{ matrix.sport }} $(date -u +%Y-%m-%dT%H:%M)" || return 0
             for i in 1 2 3 4 5 6 7 8; do
-              if git pull -q --rebase -X theirs --no-tags origin main && git push -q; then return 0; fi
+              if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then return 0; fi
               git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
             done
           }

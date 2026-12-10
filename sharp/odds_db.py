@@ -14,6 +14,7 @@ Tables (data/oddsapi/odds.sqlite, gitignored):
 Usage: python3 sharp/odds_db.py   |   sqlite3 data/oddsapi/odds.sqlite "select ..." """
 import os, sys, json, gzip, glob, sqlite3, collections, datetime as dt, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp.log_rotate import live_paths, parts as gz_parts  # noqa: E402  (12/9: compact files rotate into <plan>_parts/ past 45 MB)
 OA = os.path.join(ROOT, 'data', 'oddsapi'); DB = os.path.join(OA, 'odds.sqlite')
 US = ('draftkings', 'fanduel', 'williamhill_us', 'betmgm', 'betrivers', 'espnbet', 'fanatics')
 SPORT_OF_PLAN = {'soccer': 'soccer', 'soccer2': 'soccer', 'soccer3': 'soccer', 'cups': 'soccer', 'futures': None}
@@ -32,19 +33,20 @@ def raw_rows():
 
 
 def compact_rows(plans=None):
-    for f in sorted(glob.glob(os.path.join(OA, 'compact', '*.jsonl.gz'))):
-        plan = os.path.basename(f).split('.')[0]
+    for live in live_paths(os.path.join(OA, 'compact', '*.jsonl.gz')):
+        plan = os.path.basename(live).split('.')[0]
         if plan == 'futures' or (plans and plan not in plans): continue
-        try:
-            with gzip.open(f, 'rt') as fh:
-                for l in fh:
-                    try: r = json.loads(l)
-                    except Exception: continue
-                    # 11/24: plans named <sport>_lines_at (lines at fixed minutes before the start, sharp 11/9) are that sport. Read as their
-                    # own sport, the 2026 NFL and boxing games were filed under 'nfl_lines_at' / 'boxing_lines_at' (the first file to name
-                    # the game wins), so every 2026 NFL game was missing from sport='nfl' and got no result.
-                    sp_ = SPORT_OF_PLAN.get(plan, plan.rstrip('0123456789')); r['sport'] = sp_[:-len('_lines_at')] if sp_.endswith('_lines_at') else sp_; yield r
-        except (EOFError, OSError): pass       # a file still being written: the complete lines are in
+        for f in gz_parts(live):     # 12/9: <plan>_parts/<plan>.pNNN.jsonl.gz (oldest first), then the live file
+            try:
+                with gzip.open(f, 'rt') as fh:
+                    for l in fh:
+                        try: r = json.loads(l)
+                        except Exception: continue
+                        # 11/24: plans named <sport>_lines_at (lines at fixed minutes before the start, sharp 11/9) are that sport. Read as their
+                        # own sport, the 2026 NFL and boxing games were filed under 'nfl_lines_at' / 'boxing_lines_at' (the first file to name
+                        # the game wins), so every 2026 NFL game was missing from sport='nfl' and got no result.
+                        sp_ = SPORT_OF_PLAN.get(plan, plan.rstrip('0123456789')); r['sport'] = sp_[:-len('_lines_at')] if sp_.endswith('_lines_at') else sp_; yield r
+            except (EOFError, OSError): pass       # a file still being written: the complete lines are in
 
 
 def nv(a, b, c=None):

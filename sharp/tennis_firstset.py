@@ -17,6 +17,7 @@ Writes data/research/tennis_firstset.json and prints the tables. Usage: python3 
 import os, sys, json, gzip, glob, math, re, collections, datetime as dt, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 import sharp.exchange_backtest as EB
+from sharp import log_rotate
 
 KH = os.path.join(ROOT, 'data', 'kalshi', 'history')
 MATCH = ('KXATPMATCH', 'KXWTAMATCH'); SETS = ('KXATPSETWINNER', 'KXWTASETWINNER')
@@ -39,8 +40,8 @@ TH = os.path.join(ROOT, 'data', 'tennis', 'kalshi_hist')     # 11/6: the repaire
 
 def load_markets():
     M = {}
-    if os.path.exists(os.path.join(TH, 'markets.jsonl.gz')):
-        for l in gzip.open(os.path.join(TH, 'markets.jsonl.gz'), 'rt'):
+    if log_rotate.parts(os.path.join(TH, 'markets.jsonl.gz')):
+        for l in log_rotate.gz_lines(os.path.join(TH, 'markets.jsonl.gz')):     # 12/9: parts then the live file
             try: r = json.loads(l)
             except Exception: continue
             if r.get('series') in MATCH + SETS: M[r['ticker']] = r
@@ -58,7 +59,7 @@ def hist_trades():
     if _HT is None:
         import glob as _g
         _HT = collections.defaultdict(list)
-        for f in sorted(_g.glob(os.path.join(TH, 'trades*.jsonl.gz'))):
+        for f in log_rotate.parts(os.path.join(TH, 'trades.jsonl.gz')):     # 12/9: parts then the live file (sharp/log_rotate.py)
             try:
                 for l in gzip.open(f, 'rt'):
                     try: r = json.loads(l)

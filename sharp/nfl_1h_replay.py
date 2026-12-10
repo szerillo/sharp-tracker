@@ -10,6 +10,7 @@ import os, sys, json, gzip, sqlite3, statistics as st, collections, datetime as 
 from zoneinfo import ZoneInfo
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 import sharp.rule_replay as RR, sharp.nfl_replay as NR, sharp.oddsapi_edge as E
+from sharp.log_rotate import gz_lines     # 12/9: gz logs rotate into <stem>_parts/
 ET = ZoneInfo('America/New_York'); OUT = os.path.join(ROOT, 'data', 'research', 'nfl_1h_replay.json')
 
 
@@ -37,7 +38,7 @@ def lines(game):
 
 def main():
     D = {}
-    for l in gzip.open(os.path.join(ROOT, 'data', 'oddsapi', 'derivs', 'nfl.jsonl.gz'), 'rt'):
+    for l in gz_lines(os.path.join(ROOT, 'data', 'oddsapi', 'derivs', 'nfl.jsonl.gz')):     # 12/9: parts then live
         r = json.loads(l)
         if r['bookmakers']: D[r['game_id']] = r
     LS = json.load(open(os.path.join(ROOT, 'data', 'state', 'linescores.json'))).get('nfl', {})

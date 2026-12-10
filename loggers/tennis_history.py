@@ -14,6 +14,7 @@ on file are skipped), run on GitHub's runner by .github/workflows/tennis_history
 Usage: python3 loggers/tennis_history.py [kalshi|poly] [--months N]"""
 import os, sys, json, gzip, time, datetime as dt, urllib.request, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT); from sharp import log_rotate  # noqa: E402
 KH = os.path.join(ROOT, 'data', 'tennis', 'kalshi_hist'); PH = os.path.join(ROOT, 'data', 'tennis', 'poly_hist')
 K = "https://api.elections.kalshi.com/trade-api/v2"; G = "https://gamma-api.polymarket.com"
 K_SERIES = ['KXATPMATCH', 'KXWTAMATCH', 'KXATPCHALLENGERMATCH', 'KXATPSETWINNER', 'KXWTASETWINNER', 'KXATPGTOTAL', 'KXWTAGTOTAL', 'KXATPGAMETOTAL',
@@ -34,18 +35,9 @@ def g(u, tries=6):
 
 
 def shards(path):
-    """11/6: trades.jsonl.gz plus trades_2.jsonl.gz ... (the repair grew the single file to 129 MB, over GitHub's 100 MB limit, and the push failed)"""
-    import glob
-    b = path[:-len('.jsonl.gz')]
-    return [p for p in [path] + sorted(glob.glob(b + '_*.jsonl.gz'), key=lambda x: int(x[len(b) + 1:-len('.jsonl.gz')])) if os.path.exists(p)]
-
-
-def shard_for_append(path, limit=80e6):
-    S = shards(path)
-    if not S: return path
-    last = S[-1]
-    if os.path.getsize(last) < limit: return last
-    b = path[:-len('.jsonl.gz')]; return f"{b}_{len(S) + 1}.jsonl.gz"
+    """Every file of a gz log in write order. 11/6: trades.jsonl.gz plus trades_2.jsonl.gz (one file passed GitHub's 100 MB limit);
+    12/9: both 80 MB shards re-cut into <stem>_parts/<stem>.pNNN.jsonl.gz (<45 MB each) + the live file, via sharp/log_rotate.py."""
+    return log_rotate.parts(path)
 
 
 def have(path, key):
@@ -62,7 +54,7 @@ def have(path, key):
 
 def append(path, rows):
     if not rows: return
-    path = shard_for_append(path) if path.endswith('trades.jsonl.gz') else path
+    log_rotate.rotate_gz(path)          # 12/9: past 45 MB the live file closes into <stem>_parts/ (was an 80 MB trades_N shard)
     with gzip.open(path, 'at') as fh:
         for r in rows: fh.write(json.dumps(r, separators=(',', ':')) + '\n')
 

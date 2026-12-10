@@ -10,6 +10,7 @@ Usage: python3 sharp/line_outlier.py <compact dir> <sport plans, e.g. nfl or nba
 import os, sys, json, gzip, math, sqlite3, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 import sharp.odds_db as ODB
+from sharp.log_rotate import gz_lines  # noqa: E402
 SRC, PLANS = sys.argv[1], sys.argv[2].split(',')
 WIN = float(sys.argv[3]) if len(sys.argv) > 3 else 3.0
 BET = {'draftkings': 'DK', 'fanduel': 'FD', 'williamhill_us': 'Caesars', 'betrivers': 'BetRivers', 'fanatics': 'Fanatics', 'espnbet': 'theScore'}
@@ -18,7 +19,7 @@ P = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 snaps = collections.defaultdict(list); games = {}
 for plan in PLANS:
-    for l in gzip.open(os.path.join(SRC, f'{plan}.jsonl.gz'), 'rt'):
+    for l in gz_lines(os.path.join(SRC, f'{plan}.jsonl.gz')):     # 12/9: parts then the live file
         try: d = json.loads(l)
         except Exception: continue
         h = (P(d['start']) - P(d['t'])).total_seconds() / 3600

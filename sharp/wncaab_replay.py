@@ -9,6 +9,7 @@ before the start; 3+ books at the close. Bets at the best price among books on t
 Usage: python3 sharp/wncaab_replay.py [compact] [hist_schedule] [espn_teams]   -> data/research/wncaab_replay.json"""
 import os, sys, json, gzip, statistics, collections, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); sys.path.insert(0, ROOT)
+sys.path.insert(0, ROOT); from sharp.log_rotate import gz_lines, parts as gz_parts  # noqa: E402  (12/9: gz logs rotate into <stem>_parts/)
 from sharp.oddsapi_edge import norm
 A = sys.argv[1:] + [None] * 3
 SRC = A[0] or os.path.join(ROOT, 'data', 'oddsapi', 'compact', 'wncaab.jsonl.gz')
@@ -43,7 +44,7 @@ def best_at(L, med, side):
 
 def main():
     G = collections.defaultdict(list)
-    for l in gzip.open(SRC, 'rt'):
+    for l in gz_lines(SRC):     # 12/9: parts then the live file
         try: x = json.loads(l)
         except Exception: continue
         G[x['id']].append(x)

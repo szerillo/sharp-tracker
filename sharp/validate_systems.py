@@ -11,6 +11,7 @@ import os, sys, json, gzip, bisect, itertools, collections, datetime as dt, sqli
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 import sharp.rule_replay as RR
+from sharp.log_rotate import gz_lines     # 12/9: gz logs rotate into <stem>_parts/
 SEED = 20261118; N_PERM = 1000; N_WF_PERM = 200; MIN_N = 30
 ET = zoneinfo.ZoneInfo('America/New_York')
 OUTJ = os.path.join(ROOT, 'data', 'research', 'validation.json'); DOCD = os.path.join(ROOT, 'docs', 'validation')
@@ -89,7 +90,7 @@ def nfl_1h():
     """game_id -> dict(tot=(line, over_dec, under_dec), sp=(home_line, home_dec, away_dec), h1=(home pts, away pts))"""
     import sharp.nfl_1h_replay as H1
     D = {}
-    for l in gzip.open(os.path.join(ROOT, 'data', 'oddsapi', 'derivs', 'nfl.jsonl.gz'), 'rt'):
+    for l in gz_lines(os.path.join(ROOT, 'data', 'oddsapi', 'derivs', 'nfl.jsonl.gz')):     # 12/9: parts then live
         r = json.loads(l)
         if r.get('bookmakers'): D[r['game_id']] = r
     LS = json.load(open(os.path.join(ROOT, 'data', 'state', 'linescores.json'))).get('nfl', {})

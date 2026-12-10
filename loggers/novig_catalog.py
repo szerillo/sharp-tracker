@@ -60,7 +60,8 @@ def main():
                 if m['marketId'] in cat: continue                      # immutable once written; ids never change meaning
                 rec['first_seen'] = now; n_new += 1; cat[m['marketId']] = rec; fresh.append(dict(market=m['marketId'], **rec))
     if fresh:
-        with gzip.open(os.path.join(CDIR, now[:10] + '.jsonl.gz'), 'at') as f:
+        import sys; sys.path.insert(0, os.path.join(HERE, '..')); from sharp.log_rotate import dated_target     # 12/9: past 45 MB -> <day>.p2..
+        with gzip.open(dated_target(os.path.join(CDIR, now[:10] + '.jsonl.gz')), 'at') as f:
             for r in fresh: f.write(json.dumps(r, separators=(',', ':')) + '\n')
     print(f"[novig catalog] {len(events)} events, {n_mk} open markets, {n_new} new; {len(cat)} in catalog")
 

@@ -13,6 +13,7 @@ Output: data/oddsapi/compact/<sport>.jsonl.gz  rows {t (snapshot), id, sport, ke
 import os, sys, json, gzip, time, datetime as dt, urllib.request, urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 OUT = os.path.join(ROOT, 'data', 'oddsapi', 'compact')
+sys.path.insert(0, ROOT); from sharp.log_rotate import rotate_gz     # 12/9: soccer.jsonl.gz reached 92 MB; past 45 MB the live file closes into <plan>_parts/
 API = "https://api.the-odds-api.com/v4"; KEY = os.environ.get('ODDS_API_KEY')
 BOOKS = 'pinnacle,draftkings,fanduel,williamhill_us,betmgm,betonlineag,lowvig,betrivers,bovada,circasports'
 D = dt.date
@@ -112,6 +113,7 @@ class Run:
         self.spent += used; self.left = left
         if d is None: self.done.add(k); return True
         rows = compact(sport, key, d)
+        rotate_gz(os.path.join(OUT, f'{sport}.jsonl.gz'))
         with gzip.open(os.path.join(OUT, f'{sport}.jsonl.gz'), 'at') as fh:
             for r in rows: fh.write(json.dumps(r, separators=(',', ':')) + '\n')
         self.done.add(k); self.n += 1
@@ -173,6 +175,7 @@ def run_plan(plan, budget):
                         d, used, left = get(f"{API}/historical/sports/{key}/odds/?apiKey={KEY}&bookmakers={BOOKS}&markets=outrights&oddsFormat=decimal&date={w:%Y-%m-%dT%H:%M:%SZ}")
                         R.spent += used; R.left = left; R.done.add(k)
                         if d and d.get('data'):
+                            rotate_gz(os.path.join(OUT, 'futures.jsonl.gz'))
                             with gzip.open(os.path.join(OUT, 'futures.jsonl.gz'), 'at') as fh:
                                 for g in d['data']:
                                     B = {b['key']: {o['name']: o.get('price') for m in b.get('markets') or [] for o in m.get('outcomes') or []} for b in g.get('bookmakers') or []}

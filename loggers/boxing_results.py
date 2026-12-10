@@ -8,6 +8,7 @@ in data/boxing/wiki_cache.json.gz). Runs on a GitHub runner (Wikipedia is not re
 Usage: python3 loggers/boxing_results.py [max_minutes]"""
 import os, sys, json, gzip, re, time, unicodedata, datetime as dt, urllib.request, urllib.parse
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, ROOT); from sharp.log_rotate import gz_lines, parts as gz_parts  # noqa: E402  (12/9: gz logs rotate into <stem>_parts/)
 SRC = os.path.join(ROOT, 'data', 'oddsapi', 'compact', 'boxing.jsonl.gz')
 OUT = os.path.join(ROOT, 'data', 'boxing', 'results.json')
 CACHE = os.path.join(ROOT, 'data', 'boxing', 'wiki_cache.json.gz')
@@ -96,7 +97,7 @@ def save_cache(cache):
 def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     fights = {}
-    for l in gzip.open(SRC, 'rt'):
+    for l in gz_lines(SRC):     # 12/9: parts then the live file
         try: x = json.loads(l)
         except Exception: continue
         fights[x['id']] = (x['home'], x['away'], x['start'])

@@ -10,6 +10,7 @@ Usage: ODDS_API_KEY=... python3 loggers/oddsapi_derivs.py nfl nba [--floor 12000
 import os, sys, json, gzip, time, signal, sqlite3, urllib.request, urllib.error, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp.gzlines import lines as gz_lines
+from sharp.log_rotate import rotate_gz, parts as gz_parts     # 12/9: mlb_props.jsonl.gz reached 48.7 MB; past 45 MB the live file closes into <stem>_parts/
 # 11/6: the 30-minute `timeout` SIGTERM killed the process mid-member, leaving a truncated gzip member; the next pass appended after it and
 # gzip readers stop at the break. Exit cleanly on SIGTERM so the open member is closed, and read the done set member by member.
 signal.signal(signal.SIGTERM, lambda *a: sys.exit(124))
@@ -99,8 +100,8 @@ def main():
     now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     for sp in sports:
         path = os.path.join(OUTD, f'{sp}{suffix}.jsonl.gz'); done = set()
-        if os.path.exists(path):
-            for l in gz_lines(path):
+        if gz_parts(path):
+            for l in gz_lines(path):     # parts then the live file
                 try: done.add(json.loads(l)['game_id'])
                 except Exception: pass
         order = 'DESC' if '--newest-first' in sys.argv else 'ASC'
@@ -113,6 +114,7 @@ def main():
         todo = [g for g in G if g[0] not in done]
         print(f'[derivs] {sp}: {len(G)} games since {SINCE}, {len(done)} done, {len(todo)} to pull ({PLAN[sp]})', flush=True)
         n = spent = fails = 0; left = None
+        rotate_gz(path)
         with gzip.open(path, 'at') as out:
             for gid, key, start, home, away in todo:
                 when = (dt.datetime.fromisoformat(start.replace('Z', '+00:00')) - dt.timedelta(minutes=EARLY or 10)).strftime('%Y-%m-%dT%H:%M:%SZ')

@@ -65,7 +65,7 @@ jobs:
             python3 sharp/dedupe_fills.py || true
             git add data/state/fills.jsonl data/tennis/fs_paper.jsonl
             git commit -q -m "backfill ${{ github.event.inputs.from }} to ${{ github.event.inputs.to }}" || exit 0
-            if git push -q; then
+            if bash tools/size_guard.sh --pushing && git push -q; then
               GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/tracker.yml/dispatches" -f ref=main || true
               exit 0
             fi

@@ -13,13 +13,14 @@ Tests:
 Usage: python3 sharp/boxing_test.py [odds file] [results file]"""
 import os, sys, json, gzip, math, collections, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, ROOT); from sharp.log_rotate import gz_lines, parts as gz_parts  # noqa: E402  (12/9: gz logs rotate into <stem>_parts/)
 ODDS = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'data/oddsapi/compact/boxing.jsonl.gz')
 RES = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'data/boxing/results.json')
 US = {'draftkings': 'DK', 'fanduel': 'FD', 'williamhill_us': 'Caesars', 'betrivers': 'BetRivers'}
 P = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
 R = json.load(open(RES))
 F = collections.defaultdict(list); meta = {}
-for l in gzip.open(ODDS, 'rt'):
+for l in gz_lines(ODDS):     # 12/9: parts then the live file
     try: d = json.loads(l)
     except Exception: continue
     if P(d['t']) >= P(d['start']): continue
