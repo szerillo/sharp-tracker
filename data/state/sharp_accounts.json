@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T23:36:21Z",
+ "built": "2026-12-10T23:43:45Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -135,56 +135,6 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0x99920ffc34ec07e5e2e3d13fc8851b449819c1d6a5ae635680dc901047ed9ea3",
-   "slug": "nba-tor-mil-2026-12-10",
-   "title": "Raptors vs. Bucks",
-   "mtype": "ml",
-   "start": "2026-12-11T01:00:00Z",
-   "bet": "Raptors ML",
-   "side": "Raptors",
-   "flagged": "2026-12-10T19:13:23Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 7327,
-   "paid": 0.717,
-   "ask": 0.73,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-tor-mil-2026-12-10",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401937112",
-   "sport": "nba",
-   "league": null,
-   "away": "TOR",
-   "home": "MIL",
-   "away_name": "Toronto Raptors",
-   "home_name": "Milwaukee Bucks",
-   "game_start": "2026-12-11T01:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.7096,
-   "books": {
-    "at": "2026-12-10T23:05:57Z",
-    "fair": 0.7096,
-    "q": {
-     "Novig": 0.7162,
-     "FD": 0.7183,
-     "Caesars": 0.726,
-     "DK": 0.734
-    }
-   }
   },
   {
    "cond": "0x46e7ed5cebc3c9bcce47d5ded7897ec80620ee1d40139c456aae781252b76f84",
@@ -1039,7 +989,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.3662,
    "inside_fair": true,
@@ -1225,6 +1175,53 @@
    "grade": "watch",
    "fair_board": 0.4978,
    "inside_fair": false,
+   "books": null
+  },
+  {
+   "cond": "0x99920ffc34ec07e5e2e3d13fc8851b449819c1d6a5ae635680dc901047ed9ea3",
+   "slug": "nba-tor-mil-2026-12-10",
+   "title": "Raptors vs. Bucks",
+   "mtype": "ml",
+   "start": "2026-12-11T01:00:00Z",
+   "bet": "Raptors ML",
+   "side": "Raptors",
+   "flagged": "2026-12-10T19:13:23Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 7327,
+   "paid": 0.717,
+   "ask": 0.73,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-tor-mil-2026-12-10",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 119,
+    "usd": 5573,
+    "first": "2026-12-10T23:40:01Z"
+   },
+   "exit_bid": 0.72,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937112",
+   "sport": "nba",
+   "league": null,
+   "away": "TOR",
+   "home": "MIL",
+   "away_name": "Toronto Raptors",
+   "home_name": "Milwaukee Bucks",
+   "game_start": "2026-12-11T01:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "inside_fair": false,
+   "fair_board": 0.7096,
    "books": null
   },
   {
@@ -1689,6 +1686,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 7327
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 5573
    }
   },
   "401938765|total": {
