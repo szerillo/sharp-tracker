@@ -1,0 +1,6 @@
+FAIL  settings=36 eligible=24
+  P1_plateau: FAIL  neighbours=8, min_roi=-0.06541, median_roi=0.03186, best_roi=0.10374, why=spike: a neighbour is <= 0 or the median neighbour is < keep x best
+  P2_min_n_floor: PASS  best_n=111, floor=37.5, why=ok
+  P3_deflated_sharpe: FAIL  prob=0.0126, sr=0.09283, sr0_expected_max_null=0.30679, trials=36
+  P4_open_drawdown: PASS  open_dd=15.712, closed_dd=15.606, ratio_cap=1.5, max_dd=None
+  P5_frozen: FAIL  

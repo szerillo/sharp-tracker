@@ -1,0 +1,6 @@
+FAIL  settings=49 eligible=15
+  P1_plateau: PASS  neighbours=5, min_roi=0.19014, median_roi=0.239, best_roi=0.27213, why=plateau
+  P2_min_n_floor: PASS  best_n=61, floor=37.5, why=ok
+  P3_deflated_sharpe: FAIL  prob=0.0069, sr=0.28182, sr0_expected_max_null=0.6063, trials=49
+  P4_open_drawdown: PASS  open_dd=4.011, closed_dd=4.0, ratio_cap=1.5, max_dd=None
+  P5_frozen: FAIL  
