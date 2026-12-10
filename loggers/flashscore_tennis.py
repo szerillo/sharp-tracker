@@ -18,7 +18,7 @@ import json, os, re, sys, unicodedata, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TD = os.path.join(ROOT, 'data', 'tennis')
 MATCHES = os.path.join(TD, 'flashscore_matches.json'); RESULTS = os.path.join(TD, 'flashscore_results.jsonl')
-MAX_TRIES = 6; MAX_TARGETS = 40; AFTER_H = 2.5; KEEP_DAYS = 4
+MAX_TRIES = 6; MAX_TARGETS = 120; AFTER_H = 2.5; KEEP_DAYS = 4
 FINAL = re.compile(r'(?i)^(finished|after|retired|walkover|w\.o\.|awarded|cancelled|abandoned)')
 
 

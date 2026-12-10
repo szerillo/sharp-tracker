@@ -10,7 +10,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 import { LIST_JS, DETAIL_JS } from './flashscore_extract.mjs';
 
-const PAUSE_MS = 2000, MAX_DETAIL = 40;
+const PAUSE_MS = 2000, MAX_DETAIL = 120;   // 12/10: 2 runs a day instead of 12, so read more per run
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function main() {

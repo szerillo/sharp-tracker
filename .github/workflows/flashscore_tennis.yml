@@ -6,7 +6,7 @@ name: flashscore tennis results (all levels)
 # Scheduled every 2 hours from 12/10 after 3 verified-correct manual runs (48485100072, 48565577830, 48566004893; process rule 11).
 on:
   schedule:
-    - cron: '25 */2 * * *'
+    - cron: '25 4,18 * * *'   # 12/10 Sean: twice a day is enough (results only, no start-time updates): 1:25 PM + 11:25 PM ET; the late run sees the full ET-day listing
   workflow_dispatch: {}
   push:                       # manual trigger without an actions-scoped token: a commit to this marker file starts one run
     branches: [main]
