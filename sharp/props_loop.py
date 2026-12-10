@@ -16,7 +16,7 @@ import datetime as dt, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 SD = os.path.join(ROOT, 'data', 'state')
-FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl']
+FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl']   # 12/9: + paper lanes log
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl')
 
@@ -57,7 +57,8 @@ def git(*a, check=False): return subprocess.run(['git', *a], cwd=ROOT, capture_o
 
 def push(msg):
     """Commit the props files and push to main (row logs merge row by row; props_live.json is ours alone). True when pushed."""
-    git('add', *FILES, CYCLE.replace(ROOT + '/', ''))
+    # 12/9: add only files that exist (git add fails whole on a missing pathspec, which would block the live board's push)
+    git('add', *[f for f in FILES if os.path.exists(os.path.join(ROOT, f))], CYCLE.replace(ROOT + '/', ''))
     if git('diff', '--cached', '--quiet').returncode == 0: return False
     git('commit', '-q', '-m', msg)
     for i in range(5):

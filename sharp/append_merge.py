@@ -32,6 +32,7 @@ KEYS = {
     'data/kalshi/flow_paper.jsonl': ('event_id', 'market', 'line'), # sharp/kalshi_flow.py (re-grades spread rows every run)
     'data/state/stale_paper.jsonl': ('key',),                       # sharp/stale_live.py
     'data/state/props_paper.jsonl': ('key',),                       # sharp/props_live.py
+    'data/state/props_paper_lanes.jsonl': ('key',),                 # sharp/props_paper_lanes.py (12/9 paper lanes)
     'data/state/curve_paper.jsonl': ('key',),                       # sharp/curve_live.py
     'data/state/wncaab_paper.jsonl': ('key',),                      # loggers/wncaab_live.py
     'data/state/sharp_c_paper.jsonl': ('key',),                     # sharp/sharp_c_log.py
