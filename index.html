@@ -162,6 +162,13 @@
 .recpill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:12px;white-space:nowrap;margin-left:4px}
 .recpill.rp-pos{background:rgba(22,163,74,.16);color:var(--pos,#15803d)}.recpill.rp-neg{background:rgba(220,38,38,.14);color:var(--neg,#b91c1c)}.recpill.rp-flat{background:var(--panel2);color:inherit}
 .recpill.big{font-size:18px;padding:4px 12px;margin:4px 0}.recbanner{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:var(--panel)}
+.lc-body{padding:10px 12px}.lc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}.lc-top select{max-width:100%}
+.lc-tab{border-collapse:collapse;width:100%;margin:4px 0 8px;font-size:13px}.lc-tab th,.lc-tab td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}.lc-tab .num{text-align:right;white-space:nowrap}
+.lc-tab caption{text-align:left;font-weight:700;padding:6px 0 2px}.lc-tab th.lc-oos,.lc-tab td.lc-oos{background:color-mix(in srgb,var(--greenink) 10%,transparent)}
+.lc-grey td{opacity:.45}.lc-scroll{overflow-x:auto;max-width:100%}.lc-scroll .lc-tab{min-width:620px}.lc-scroll td{white-space:nowrap}.lc-note{margin:2px 0 8px;max-width:72ch}.lc-h{margin:10px 0 2px;font-size:14px}
+.lc-flag{display:inline-block;font-size:12px;font-weight:700;padding:2px 6px;border:1px solid var(--bad);color:var(--bad)}
+.lc-chart{display:block;width:100%;height:auto;color:var(--muted);margin:4px 0 6px}.lc-shade{fill:var(--greenink);opacity:.10}.lc-shade-t{fill:var(--greenink);font-weight:700}
+@media (max-width:600px){.lc-tab{font-size:12px}.lc-tab th,.lc-tab td{padding:3px 4px}.lc-body{padding:8px}.lc .rgrid{grid-template-columns:1fr}}
 .rb-title{font-weight:600}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.rtab td,.rtab th{padding:4px 8px}.rtab tr.click{cursor:pointer}
 .badge.b-tier{background:var(--panel2);border:1px solid var(--line);font-weight:600}.notcounted{opacity:.55}
 </style>
@@ -1733,13 +1740,76 @@ function renderBetLog() {
     'sharp move with', 'sharp move against', 'sharp flag against', 'any signal against', 'no signal against', 'system also', 'sharp flag also', 'same-market conflict', 'middle'];
   const pool = cnt(rows); const seen = TAGS.filter(t => pool.some(b => tg(b).includes(t)));
   const tagT = seen.length ? `<details class="how"><summary>Signals around these bets (for digging; the Signals filter above is the short version)</summary><table class="rtab">${head('Signal')}<tbody>${seen.map(t => `<tr><td>${esc(t)}</td>${line(pool.filter(b => tg(b).includes(t)))}</tr>`).join('')}</tbody></table></details>` : '';
-  return `${bar}${plH}${rec}${blProfitChart(cnt(rows), units, what)}<div class="rgrid">${byRule}${bySport}</div>${list}${tagT}
+  return `${bar}${plH}${renderLaneCard()}${rec}${blProfitChart(cnt(rows), units, what)}<div class="rgrid">${byRule}${bySport}</div>${list}${tagT}
     ${BL.rest ? (() => { const R = BL.rest, f = x => !x || !x.n ? '—' : `${x.w}-${x.l}, ${x.roi > 0 ? '+' : ''}${x.roi}% (${x.n})`;
       const row = (k, x) => `<tr><td>${esc(k)}</td><td class="num">${f(x.filled_at_rest)}</td><td class="num">${f(x.filled_at_flag)}</td><td class="num">${f(x.never_at_flag)}</td><td class="num">${f(x.all_at_flag)}</td></tr>`;
       const tbl = X => `<table class="small"><thead><tr><th>Group</th><th class="num">Came back, at the rest price</th><th class="num">Same bets at the flag price</th><th class="num">Never came back, at the flag price</th><th class="num">All, at the flag price</th></tr></thead><tbody>${['bets', 'systems and leans', 'sharp flags', 'paper rules', 'watch signals', 'everything'].filter(k => X[k]).map(k => row(k, X[k])).join('')}</tbody></table>`;
       return `<details class="how"><summary>Rest or take: bets whose price came back to 1c under fair, against the ones that never did</summary><div class="small dim" style="margin:4px 0">Flat 1 unit per bet. "Came back" = the best price on a bettable venue later reached 1c under Pinnacle's fair price at the flag. Forward test from 11/10, read at 150 filled.</div><div class="small"><b>Since 11/10</b></div>${tbl(R.since || {})}<div class="small" style="margin-top:6px"><b>Whole log</b> (how the idea was found, not a test)</div>${tbl(R)}</details>`; })() : ''}
     ${BL.opposed ? `<details class="how"><summary>Sharps on the other side: how those bets have done</summary><div class="small">No sharps against ${recPill(BL.opposed.none)} · sharps against at the flag ${recPill(BL.opposed.at_flag)} · sharps came in later ${recPill(BL.opposed.after)}</div></details>` : ''}
     ${D && D.ledger ? `<details class="how"><summary>Manually logged fills (old ledger)</summary>${renderLedgerOld()}</details>` : ''}`;
+}
+// ---- 12/9 (Sean's Dec 8 takeaways #5 and #7 via Kirk): lane record card. Reader-facing only; numbers come from data/state/lane_cards.json
+// (sharp/lane_card.py), which sharp/research/lane_card_reconcile.py checks row by row against bet_log.json.
+window._lcard = window._lcard || null; window._lcOpen = window._lcOpen == null ? true : window._lcOpen;
+function renderLaneCard() {
+  const C = window._LC; if (!C || !C.lanes) return '';
+  const lanes = C.lanes.filter(c => c.all.n > 0).sort((a, b) => b.all.n - a.all.n);
+  if (!lanes.length) return '';
+  const pick = lanes.find(c => c.lane === _lcard) || lanes.find(c => c.lane === _lsub) || lanes[0];
+  const nm = l => /^sharp /.test(l) ? l.replace(/^sharp ([ABC]) (\w+)$/, (m, g, s) => `Sharp ${g}, ${(SPORT_LABEL[s] || s).toString()}`) : ruleName(l);
+  const u = x => x == null ? '—' : `<span class="${x > 0.004 ? 'pos' : x < -0.004 ? 'neg' : ''}">${x > 0 ? '+' : ''}${x.toFixed(2)}u</span>`;
+  const pc = x => x == null ? '—' : `<span class="${x > 0.004 ? 'pos' : x < -0.004 ? 'neg' : ''}">${x > 0 ? '+' : ''}${x.toFixed(1)}%</span>`;
+  const zz = x => x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(2)}`;
+  const recS = s => s.n ? `${s.w}-${s.l}${s.p ? '-' + s.p : ''}` : '—';
+  const d10 = s => new Date(s).toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'America/New_York'});
+  const sel = `<select aria-label="Lane" onchange="window._lcard=this.value;draw()">${lanes.map(c => `<option value="${esc(c.lane)}"${c === pick ? ' selected' : ''}>${esc(nm(c.lane))} (${c.all.n})</option>`).join('')}</select>`;
+  const oosLbl = `Out of sample, from ${d10(pick.oos_from)}`;
+  const col = s => [s.n, recS(s), s.n ? u(s.units) : '—', pc(s.roi), zz(s.z), s.win_pct == null ? '—' : s.win_pct.toFixed(1) + '%', s.clv == null ? '—' : `${s.clv > 0 ? '+' : ''}${s.clv.toFixed(2)}`];
+  const A = col(pick.all), I = col(pick.in_sample), O = col(pick.oos);
+  const statRows = ['Bets', 'Record', 'Units', 'ROI', 'z', 'Win %', 'CLV (no-vig pts)'].map((k, i) => `<tr><th scope="row">${k}</th><td class="num">${A[i]}</td><td class="num">${I[i]}</td><td class="num lc-oos">${O[i]}</td></tr>`).join('');
+  const stats = `<table class="lc-tab"><thead><tr><th></th><th class="num">All</th><th class="num">Before</th><th class="num lc-oos">${esc(oosLbl)}</th></tr></thead><tbody>${statRows}</tbody></table>
+    <div class="small dim lc-note">Max drawdown ${pick.max_dd.toFixed(2)}u. ${esc(pick.oos_why.charAt(0).toUpperCase() + pick.oos_why.slice(1))}. z is units won against what the same bets return if each wins exactly as often as its price implies; under about 2 either way reads as noise. ${pick.paper ? `${pick.paper} of these bets were paper. ` : ''}${pick.held ? `${pick.held} were held (sharps on the other side). ` : ''}</div>`;
+  // running units with the out-of-sample span shaded
+  const P = pick.running, W = 640, H = 190, L = 48, Rr = 12, Tp = 14, Bt = 28;
+  let chart = '';
+  if (P.length) {
+    const vals = [0, ...P.map(p => p[1])], lo = Math.min(...vals), hi = Math.max(...vals), pad = Math.max((hi - lo) * .1, .5), mn = lo - pad, mx = hi + pad;
+    const x = i => L + (W - L - Rr) * (P.length === 1 ? .5 : i / (P.length - 1)), y = v => Tp + (H - Tp - Bt) * (mx - v) / (mx - mn);
+    const k0 = P.findIndex(p => new Date(p[0] + 'Z') >= new Date(pick.oos_from));
+    const sx = k0 < 0 ? null : k0 === 0 ? L : (x(k0 - 1) + x(k0)) / 2;
+    const path = `M${L},${y(0).toFixed(1)} ` + P.map((p, i) => `L${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ');
+    const end = P[P.length - 1][1];
+    chart = `<svg class="lc-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(nm(pick.lane))}: running units ${end.toFixed(2)} over ${P.length} graded bets; shaded span is out of sample">
+      ${sx != null ? `<rect x="${sx.toFixed(1)}" y="${Tp}" width="${(W - Rr - sx).toFixed(1)}" height="${H - Tp - Bt}" class="lc-shade"/><text x="${(sx + 6).toFixed(1)}" y="${Tp + 13}" font-size="12" class="lc-shade-t">Out of sample</text>` : ''}
+      <line x1="${L}" x2="${W - Rr}" y1="${y(0)}" y2="${y(0)}" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
+      ${[mn + pad, (mn + mx) / 2, mx - pad].map(v => `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="currentColor">${v.toFixed(1)}</text>`).join('')}
+      <path d="${path}" fill="none" stroke="${end < -.004 ? 'var(--bad)' : 'var(--greenink)'}" stroke-width="2.2" stroke-linejoin="round"/>
+      <text x="${L}" y="${H - 8}" font-size="11" fill="currentColor">${esc(d10(P[0][0] + 'Z'))}</text><text x="${W - Rr}" y="${H - 8}" text-anchor="end" font-size="11" fill="currentColor">${esc(d10(P[P.length - 1][0] + 'Z'))}, ${P.length} bets</text>
+    </svg>`;
+  }
+  // calibration
+  const cal = pick.calibration.length ? `<h4 class="lc-h">Price vs result</h4><div class="small dim lc-note">Implied chance at the price we got against how often the bets won, in 5-point buckets. Grey buckets have under ${C.min_call} bets and are not called.</div>
+    <table class="lc-tab"><thead><tr><th>Implied</th><th class="num">Bets</th><th class="num">Avg implied</th><th class="num">Won</th><th class="num">Gap</th></tr></thead><tbody>${pick.calibration.map(b => `<tr class="${b.called ? '' : 'lc-grey'}"><td>${b.lo} to ${b.hi}%</td><td class="num">${b.n}</td><td class="num">${b.implied.toFixed(1)}%</td><td class="num">${b.hit.toFixed(1)}%</td><td class="num">${b.called ? pc(b.hit - b.implied).replace('%', ' pts') : 'not called'}</td></tr>`).join('')}</tbody></table>` : '';
+  // baseline
+  const B = pick.baseline, bl = !B ? '' : !B.available ? `<h4 class="lc-h">Against a simple baseline</h4><div class="small dim lc-note">Not available: ${esc(B.why)}.</div>`
+    : (() => { const r = (k, s) => `<tr><th scope="row">${k}</th><td class="num">${s.n}</td><td class="num">${u(s.units)}</td><td class="num">${pc(s.roi)}</td><td class="num">${zz(s.z)}</td></tr>`;
+      return `<h4 class="lc-h">Against a simple baseline${B.no_edge_over_baseline ? ' <span class="lc-flag">No edge over baseline</span>' : ''}</h4>
+      <div class="small dim lc-note">Out of sample only. Baseline = every ${B.cells.map(c => `${(SPORT_LABEL[c.sport] || c.sport).toString()} ${c.market === 'ml' ? 'moneyline' : c.market} ${c.side}`).join(', ')} bet in the same span, no lane filter. Both rows use one price: the best FanDuel, DraftKings or Caesars price at the last Odds API pull before the start.</div>
+      <table class="lc-tab"><thead><tr><th></th><th class="num">Bets</th><th class="num">Units</th><th class="num">ROI</th><th class="num">z</th></tr></thead><tbody>
+      ${r('This lane, our prices', pick.oos)}${r('This lane, common price', B.lane_at_source)}${r('Baseline, common price', B.baseline)}</tbody></table>
+      <div class="small dim lc-note">${B.no_edge_over_baseline ? 'The lane did not beat the baseline ROI at the common price. Display only: no tier or size changes from this.' : B.no_edge_over_baseline === false ? 'The lane beat the baseline ROI at the common price.' : 'Too few bets to compare.'}${B.lane_unpriced ? ` ${B.lane_unpriced} lane bet${B.lane_unpriced === 1 ? '' : 's'} had no common price and are left out.` : ''}${B.uncovered ? ` ${B.uncovered} out-of-sample bet${B.uncovered === 1 ? ' is' : 's are'} in markets with no common price.` : ''}</div>`; })();
+  // frozen-tag split (every live lane together)
+  const F = C.frozen, lk = (k, x) => k === 'tier' ? `flag, ${Math.round(x.lock_min_before_start.median / 60)}h before (median)` : 'start';
+  const ft = (k, title) => `<div class="lc-scroll"><table class="lc-tab"><caption>${title}</caption><thead><tr><th>Tag</th><th class="num">Bets</th><th class="num">Record</th><th class="num">Units</th><th class="num">ROI</th><th class="num">z</th><th class="num">CLV</th><th>Tag locked</th></tr></thead><tbody>${F.tables[k].map(x =>
+    `<tr class="${x.called ? '' : 'lc-grey'}"><td>${esc(k === 'tier' ? x.tag.replace('paper P', 'paper') : x.tag)}</td><td class="num">${x.n}</td><td class="num">${recS(x)}</td><td class="num">${u(x.units)}</td><td class="num">${pc(x.roi)}</td><td class="num">${zz(x.z)}</td><td class="num">${x.clv == null ? '—' : (x.clv > 0 ? '+' : '') + x.clv.toFixed(2)}</td><td class="small">${lk(k, x)}</td></tr>`).join('')}</tbody></table></div>`;
+  const frozen = `<details class="how"><summary>Results by tags fixed before the start (every live lane, ${F.n} bets)</summary>
+    <div class="small dim lc-note">Split only by what was known before the game: the tier call, how many sources agreed on the same side before the start, and the share of sharp money on our side before the start. CLV is shown beside, not used to sort. Every day's picks with these tags are published once all of that day's games have started, with a sha256 of the file: <a href="https://github.com/szerillo/sharp-tracker/blob/main/data/state/picks/hashes.jsonl" target="_blank" rel="noopener">pick file hashes</a>.${F.flag_after_listed_start.length ? ` ${F.flag_after_listed_start.length} tennis bets were flagged after the listed start time (tennis matches go on after their listed time).` : ''}</div>
+    ${ft('tier', 'By tier')}${ft('sources', 'By sources agreeing')}${ft('share', 'By sharp money share before the start')}</details>`;
+  const S = C.source_vs_market || [], svm = S.length ? `<details class="how"><summary>Sharp accounts against the market: by how far their price sat from fair</summary>
+    <div class="small dim lc-note">Every graded Polymarket sharp flag (live and paper), by the gap between the price and the fair price at the flag. Grey rows are under ${C.min_call} bets.</div>
+    <table class="lc-tab"><thead><tr><th>Gap from fair</th><th class="num">Bets</th><th class="num">Record</th><th class="num">ROI</th><th class="num">z</th><th class="num">CLV</th></tr></thead><tbody>${S.map(x => `<tr class="${x.called ? '' : 'lc-grey'}"><td>${esc(x.bucket)}</td><td class="num">${x.n}</td><td class="num">${recS(x)}</td><td class="num">${pc(x.roi)}</td><td class="num">${zz(x.z)}</td><td class="num">${x.clv == null ? '—' : (x.clv > 0 ? '+' : '') + x.clv.toFixed(2)}</td></tr>`).join('')}</tbody></table></details>` : '';
+  return `<details class="sec lc" ${_lcOpen ? 'open' : ''} ontoggle="window._lcOpen=this.open"><summary class="sec-h"><span class="name">Lane record card</span><span class="meta">flat 1u at our price · built ${ET(C.built)} ET</span></summary>
+    <div class="lc-body"><div class="lc-top">${sel}${B && B.no_edge_over_baseline ? '<span class="lc-flag">No edge over baseline</span>' : ''}</div>${stats}${chart}<div class="rgrid">${cal ? `<div>${cal}</div>` : ''}<div>${bl}</div></div>${frozen}${svm}</div></details>`;
 }
 function renderLedger() { return renderBetLog(); }
 function renderLedgerOld() {
@@ -1822,13 +1892,13 @@ async function load() {
     window._J = J;
     const SIDE = ['data/state/edges.json', 'data/state/moves.json', 'data/state/system_fires.json', 'data/state/flow_live.json', 'data/state/tennis_watch.json',
       'data/state/mma_steam.json', 'data/state/kalshi_flow.json', 'data/state/stale_live.json', 'data/state/props_live.json', 'data/state/curve_live.json',
-      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json'];
+      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/lane_cards.json'];
     const fresh = window._SIDE && Date.now() - window._SIDE.t < 120000;
     const [d0, side] = await Promise.all([J(u), fresh ? Promise.resolve(window._SIDE.v) : Promise.all(SIDE.map(J))]);
     if (!fresh) window._SIDE = {t: Date.now(), v: side};
     if (!d0) throw new Error('no data');
     D = d0;
-    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP] = side;
+    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._LC] = side;
     const idx = D.index;
     if (idx && idx.sports && idx.sports.length) {
       if (!SPORT) SPORT = idx.sports[0].sport;
