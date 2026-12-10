@@ -1490,13 +1490,15 @@ const blPts = x => x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(2)}`;
 const blState = b => b.won != null ? 'graded' : new Date(b.start) > Date.now() ? 'upcoming' : (Date.now() - new Date(b.start) < (b.sport === 'tennis' ? 3 : 4) * 36e5 ? 'live' : 'awaiting');
 // units risked on a bet at Sean's sizing: the size to win when the price is over 50% (risk = size x p / (1 - p)), the size itself on plus money
 const blRisk = b => b.price > 0.5 ? b.size * b.price / (1 - b.price) : b.size;
+const blRisk1 = b => b.price > 0.5 ? b.price / (1 - b.price) : 1;   // 12/9: risk at 1u flat (records)
 const blRoi = s => s && s.graded && s.risked ? s.units / s.risked * 100 : null;
 const blPct = x => x == null ? '—' : `<span class="${x >= 0 ? 'pos' : 'neg'}">${x > 0 ? '+' : ''}${x.toFixed(1)}%</span>`;
 const avgOf = (L, k) => { const x = L.filter(b => b[k] != null).map(b => b[k]); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : null; };
 function blSumm(L) {
   const G = L.filter(b => b.won != null), cl = L.filter(b => b.clv != null).map(b => b.clv), gain = L.filter(b => b.best != null).map(b => 100 * (b.price - b.best));
   return {n: L.length, graded: G.length, w: G.filter(b => b.won === 1).length, l: G.filter(b => b.won === 0).length, p: G.filter(b => b.won === 0.5).length,
-    units: G.reduce((a, b) => a + (b.units || 0), 0), risked: G.filter(b => b.price > 0 && b.price < 1).reduce((a, b) => a + blRisk(b), 0), clv: cl.length ? cl.reduce((a, b) => a + b, 0) / cl.length : null, clv_n: cl.length,
+    // 12/9 (Sean): records at 1u flat for every lane (units_1u from bet_log; old builds fall back to units / size), apart from real stakes
+    units: G.reduce((a, b) => a + (b.units_1u != null ? b.units_1u : b.units != null && b.size ? b.units / b.size : 0), 0), risked: G.filter(b => b.price > 0 && b.price < 1).reduce((a, b) => a + blRisk1(b), 0), clv: cl.length ? cl.reduce((a, b) => a + b, 0) / cl.length : null, clv_n: cl.length,
     clv_nv: avgOf(L, 'clv_nv'), clv_nv_n: L.filter(b => b.clv_nv != null).length, edge: avgOf(L, 'edge'), line_value: avgOf(L, 'line_value'),
     positions: new Set(L.map(b => b.position || b.id)).size,
     best_gain: gain.length ? gain.reduce((a, b) => a + b, 0) / gain.length : null, better_later: gain.filter(x => x >= 1).length, lead_h: L.length ? Math.round(10 * L.reduce((a, b) => a + b.lead_h, 0) / L.length) / 10 : null};

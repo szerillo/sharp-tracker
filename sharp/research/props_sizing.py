@@ -25,7 +25,8 @@ MIN_N = 200
 FEES = dict(Novig=lambda p: 0.03 * p * (1 - p), Kalshi=lambda p: 0.07 * p * (1 - p), Polymarket=lambda p: 0.0695 * p * (1 - p))   # ProphetX: 2% of net winnings
 AUTO = ['NBA threes under', 'NHL shots on goal under', 'NHL saves under']
 PAPER = ['NFL anytime TD (paper)']
-TODAY_U = 0.25
+TODAY_U = 0.5           # 12/9 23:40 ET (Sean): live props at 0.5u
+FLAT_CAP_U = 0.5        # hard cap (Sean yes 12/10): no sizing output may exceed the flat rule's stake
 
 
 def sub(mk, rule):
@@ -162,12 +163,12 @@ def main():
     k = 1.0 if score(X, S, subs, kelly_u)['p_down_20u'] <= DD_P else lo
     r05 = lambda u: round(math.floor(u / 0.05 + 1e-9) * 0.05, 2)            # rounded DOWN to 0.05u, so the rounded stake never breaks the bar
     for s in T:
-        T[s]['rck_fraction_of_kelly'] = round(k, 3); T[s]['rck_stake_u_exact'] = round(k * kelly_u.get(s, 0.0), 3); T[s]['rck_stake_u'] = r05(k * kelly_u.get(s, 0.0)) if s in kelly_u else 0.0
+        T[s]['rck_fraction_of_kelly'] = round(k, 3); T[s]['rck_stake_u_exact'] = round(k * kelly_u.get(s, 0.0), 3); T[s]['rck_stake_u'] = min(FLAT_CAP_U, r05(k * kelly_u.get(s, 0.0))) if s in kelly_u else 0.0
         t = T[s]; lo_ci = (t['roi'].get('ci90') or [None])[0]
         if t['shrunk_edge_pct'] <= 0 or (t['n'] >= MIN_N and t['roi']['roi'] < -3): t['call'] = 'RETIRE TO PAPER: ' + ('shrunk edge <= 0' if t['shrunk_edge_pct'] <= 0 else 'ROI under -3% at n >= 200')
         elif t['shrunk_edge_pct'] > 0 and lo_ci is not None and lo_ci > -1 and t['n'] >= MIN_N: t['call'] = 'EXPAND: shrunk edge > 0, ROI lower bound > -1%, n >= 200'
         else: t['call'] = 'HOLD at today\'s stake: ' + ('n under 200' if t['n'] < MIN_N else 'ROI lower bound not above -1%')
-    opts = {'(a) flat 0.25u (today)': {s: TODAY_U for s in kelly_u}, '(b) RCK on the shrunk edge': {s: T[s]['rck_stake_u'] for s in kelly_u}, '(c) half of (b)': {s: r05(T[s]['rck_stake_u_exact'] / 2) for s in kelly_u}}
+    opts = {'(a) flat 0.5u (today)': {s: TODAY_U for s in kelly_u}, '(b) RCK on the shrunk edge': {s: T[s]['rck_stake_u'] for s in kelly_u}, '(c) half of (b)': {s: min(FLAT_CAP_U, r05(T[s]['rck_stake_u_exact'] / 2)) for s in kelly_u}}
     O = {name: dict(stakes=st, at_shrunk_edge=score(X, S, subs, st), at_zero_edge=score(X0, S, subs, st)) for name, st in opts.items()}
     res = dict(bet_log_built=built, negative=negative, strict_prereg=strict, fills=len(rows), auto_fills=len(A), pooled_auto_slope=pooled, same_game_correlation=round(rho, 3), same_game_pairs=npairs, bankroll_units_assumed=BANKROLL_U,
                bar=dict(drawdown_u=DD_U, p=DD_P, bets=N_BETS, paths=PATHS, seed=SEED, min_n=MIN_N), sub_markets=T, options=O, venues=dict(collections.Counter(x['venue'] for x in rows)))

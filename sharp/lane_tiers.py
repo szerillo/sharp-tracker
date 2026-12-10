@@ -112,7 +112,15 @@ def apply(b, tennis_events=None):
     return b
 
 
+# 8. 12/9 23:40 ET (Sean): size UP live props: 0.5u (to win 0.5u on favourites, risk 0.5u on plus money), rows flagged from PROPS_HALF_FROM.
+# Per-order $800 cap (tools/betting/venues_enabled.json) unchanged. Records are kept at 1u flat (bet_log units_1u), apart from real stakes.
+PROPS_LIVE_SIZE = 0.5
+PROPS_HALF_FROM = '2026-12-10T06:00:00Z'
+
+
 def size(b, size_now):
-    """The row's size after the reset: the live size for a promoted lane row, else unchanged."""
+    """The row's size after the reset: 0.5u for a live props row flagged from PROPS_HALF_FROM, the live size for a promoted lane row, else unchanged."""
+    if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
+            and lane_of(b) in LIVE_LANES and (b.get('flagged') or '') >= PROPS_HALF_FROM): return PROPS_LIVE_SIZE
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now

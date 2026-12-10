@@ -773,6 +773,7 @@ def main():
         return dict(positions=len({b.get('position') or b['id'] for b in L}), clv_nv=round(sum(nvc) / len(nvc), 2) if nvc else None, clv_nv_n=len(nvc),
                     line_value=round(sum(lv) / len(lv), 2) if lv else None, edge=round(sum(ed) / len(ed), 2) if ed else None, n=len(L), graded=len(G_), w=sum(1 for b in G_ if b['won'] == 1), l=sum(1 for b in G_ if b['won'] == 0), p=sum(1 for b in G_ if b['won'] == 0.5),
                     units=round(sum(b['units'] or 0 for b in G_), 2), clv=round(sum(cl) / len(cl), 2) if cl else None, clv_n=len(cl),
+                    units_1u=round(sum(units(b['price'], b['won'], 1.0) or 0 for b in G_ if b.get('units') is not None), 2),
                     best_gain=round(sum(gain) / len(gain), 2) if gain else None, better_later=len(later), lead_h=round(sum(b['lead_h'] for b in L) / len(L), 1) if L else None)
     groups = collections.defaultdict(list)
     for b in bets:
@@ -888,6 +889,10 @@ def main():
     out['watch_rereads'] = WR
     try: out['sharp_a_tiers'] = sharp_a_promote_check(bets)        # 12/8: flag-only re-promotion check for paper sharp A sports
     except Exception as e: out['sharp_a_tiers'] = dict(error=f'{type(e).__name__}: {e}')
+    # 12/9 23:40 ET (Sean): records at 1u FLAT for every lane (to win 1u on favourites, risk 1u on plus money), apart from the real stake.
+    # units_1u is None wherever units is None (excluded / lapsed / conflict rows stay out of every record).
+    for b in out.get('rows') or []:
+        b['units_1u'] = units(b.get('price'), b.get('won'), 1.0) if b.get('units') is not None else None
     json.dump(out, open(OUT, 'w'), separators=(',', ':'), default=str)
     try: against_panel(bets)
     except Exception as e: print(f"[bet_log] against panel failed: {e}")
