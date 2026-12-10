@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T17:41:36Z",
+ "built": "2026-12-10T17:49:27Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -185,53 +185,6 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0xc99c9fe2fb1715e7d5295853682e8565640262424c7e7d93a31ad10530fa4800",
-   "slug": "nba-nop-bkn-2026-12-10",
-   "title": "Pelicans vs. Nets",
-   "mtype": "ml",
-   "start": "2026-12-11T00:30:00Z",
-   "bet": "Nets ML",
-   "side": "Nets",
-   "flagged": "2026-12-08T09:41:56Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 233,
-   "paid": 0.51,
-   "ask": 0.51,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nop-bkn-2026-12-10",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401937110",
-   "sport": "nba",
-   "league": null,
-   "away": "NO",
-   "home": "BKN",
-   "away_name": "New Orleans Pelicans",
-   "home_name": "Brooklyn Nets",
-   "game_start": "2026-12-11T00:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.5028,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-10T17:06:31Z",
-    "fair": 0.5028,
-    "q": {
-     "Novig": 0.5125,
-     "DK": 0.5261,
-     "Kalshi": 0.5275,
-     "FD": 0.5283
-    }
-   }
   },
   {
    "cond": "0x01c89b216febce5292f6fa1e4093fcc401000000000000000000000000000000",
@@ -988,6 +941,50 @@
    "books": null
   },
   {
+   "cond": "0xc99c9fe2fb1715e7d5295853682e8565640262424c7e7d93a31ad10530fa4800",
+   "slug": "nba-nop-bkn-2026-12-10",
+   "title": "Pelicans vs. Nets",
+   "mtype": "ml",
+   "start": "2026-12-11T00:30:00Z",
+   "bet": "Nets ML",
+   "side": "Nets",
+   "flagged": "2026-12-08T09:41:56Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 233,
+   "paid": 0.51,
+   "ask": 0.5,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-nop-bkn-2026-12-10",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 378,
+    "first": "2026-12-10T17:43:50Z"
+   },
+   "exit_bid": 0.49,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937110",
+   "sport": "nba",
+   "league": null,
+   "away": "NO",
+   "home": "BKN",
+   "away_name": "New Orleans Pelicans",
+   "home_name": "Brooklyn Nets",
+   "game_start": "2026-12-11T00:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.5028,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0xe5452abb2ff3d4a8b7c867d46c3dcc577f46c5de67e105b8062189d2d7186718",
    "slug": "nba-cle-mia-2026-12-10",
    "title": "Cavaliers vs. Heat",
@@ -1433,6 +1430,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 233
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 378
    }
   },
   "401937111|ml": {
