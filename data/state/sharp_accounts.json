@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T00:58:40Z",
+ "built": "2026-12-10T01:07:00Z",
  "rows": [
   {
    "cond": "0x01a0e28648661ce4a1241210678a35b1e2000000000000000000000000000000",
@@ -514,6 +514,54 @@
    }
   },
   {
+   "cond": "0xb9fcde68b41f6fb2369ec356837c652eacec3c9c662728ab1916192e309bb10a",
+   "slug": "nba-min-sac-2026-12-10",
+   "title": "Timberwolves vs. Kings",
+   "mtype": "ml",
+   "start": "2026-12-11T03:00:00Z",
+   "bet": "Kings ML",
+   "side": "Kings",
+   "flagged": "2026-12-10T01:00:43Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 143,
+   "paid": 0.2,
+   "ask": 0.24,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-sac-2026-12-10",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401937116",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "SAC",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "Sacramento Kings",
+   "game_start": "2026-12-11T03:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-10T00:00:03Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.1946,
+     "Kalshi": 0.2112
+    }
+   }
+  },
+  {
    "cond": "0x02062ccf92cc3328771b43037437504870000300000000000000000000000000",
    "slug": "bun-stu-uni-2026-12-12",
    "title": "VfB Stuttgart vs. 1. FC Union Berlin",
@@ -829,6 +877,53 @@
    "books": null
   },
   {
+   "cond": "0x1475b3de8098cb5d7c2ba889465cde091e32bbbdafa80b75896ab9635a1ab235",
+   "slug": "nba-uta-lal-2026-12-10",
+   "title": "Jazz vs. Lakers",
+   "mtype": "ml",
+   "start": "2026-12-11T03:00:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-12-10T01:00:28Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 49,
+   "usd": 558,
+   "paid": 0.321,
+   "ask": 0.33,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-uta-lal-2026-12-10",
+   "other": {
+    "n_accounts": 2,
+    "best_rank": 104,
+    "usd": 513,
+    "first": "2026-12-10T01:02:02Z"
+   },
+   "exit_bid": 0.32,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401937115",
+   "sport": "nba",
+   "league": null,
+   "away": "UTAH",
+   "home": "LAL",
+   "away_name": "Utah Jazz",
+   "home_name": "Los Angeles Lakers",
+   "game_start": "2026-12-11T03:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18",
    "slug": "nfl-ten-det-2026-12-13",
    "title": "Titans vs. Lions",
@@ -1070,9 +1165,21 @@
   },
   "401937115|ml": {
    "away": {
+    "n": 2,
+    "best_rank": 49,
+    "usd": 558
+   },
+   "home": {
+    "n": 2,
+    "best_rank": 104,
+    "usd": 513
+   }
+  },
+  "401937116|ml": {
+   "home": {
     "n": 1,
-    "best_rank": 142,
-    "usd": 181
+    "best_rank": 104,
+    "usd": 143
    }
   },
   "401892893|spread": {
@@ -1094,13 +1201,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 368
-   }
-  },
-  "401909755|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 281
    }
   },
   "401921886|ml": {
