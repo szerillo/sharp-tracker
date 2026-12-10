@@ -39,7 +39,7 @@ class Gate(unittest.TestCase):
 
     def test_live_lanes_match_the_committed_decision_table(self):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
-        self.assertEqual(sorted(LT.LIVE_LANES), D['live_set'])
+        self.assertEqual(sorted(LT.LIVE_LANES), sorted(set(D['live_set']) - set(LT.MOVED_TO_PAPER)))   # 12/9 21:40 ET: Sean's move-to-paper call
 
     def test_live_set_is_pre_reset_live_plus_two_promotions_minus_the_two_curves(self):
         """Check (b), 12/9 correction: LIVE_LANES = the lanes live before the reset (read off main's board, recorded in the decision table)
@@ -47,7 +47,7 @@ class Gate(unittest.TestCase):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
         pre = (set(D['pre_reset_live']) - {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) | {'nhl_prop_under_gap'}   # the table lists the split lanes
         self.assertEqual(set(LT.PRE_RESET_LIVE), pre)
-        want = (pre | {'kalshi_nhl_flow', 'tennis_fs_fav'}) - {'cfb_q1_under_curve', 'nhl_p3_under_curve', 'nhl_prop_under_gap'} | {'nhl_saves_under_gap', 'nhl_sog_under_gap'}
+        want = ((pre | {'kalshi_nhl_flow', 'tennis_fs_fav'}) - {'cfb_q1_under_curve', 'nhl_p3_under_curve', 'nhl_prop_under_gap'} | {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) - set(LT.MOVED_TO_PAPER)
         self.assertEqual(set(LT.LIVE_LANES), want)
         self.assertNotIn('nhl_p3_under_curve', LT.LIVE_LANES); self.assertNotIn('stale_book', LT.LIVE_LANES)
         for lane in LT.LIVE_LANES:                                  # tennis: ATP main only
@@ -66,7 +66,7 @@ class Tiers(unittest.TestCase):
 
     def test_pre_reset_live_lanes_keep_their_call(self):
         for rule, cat in (('xch_homedog_fade', 'lean C'), ('wind1014', 'system A'), ('nba_threes_under_gap', 'lean C'), ('nba_1h_under_hot_over', 'system B'),
-                          ('cfb_tt_under_curve', 'lean C')):
+                          ('bounce15_1h', 'system B'), ('nhl_p1_spread_curve', 'lean C')):
             b = LT.apply(row(rule=rule, cat=cat))
             self.assertEqual(b['cat'], cat, rule); self.assertNotIn('lane_tier', b); self.assertEqual(LT.size(b, 0.25), 0.25)
         b = LT.apply(row(src='sharp', cat='sharp A', sport='soccer', rule='a top-50 account'))
@@ -111,6 +111,38 @@ class Tiers(unittest.TestCase):
 
     def test_reset_starts_after_the_merge(self):
         self.assertGreaterEqual(LT.LANE_RESET_FROM, '2026-12-10T05:00:00Z')   # 12/9: after the merge (landed ~03:30Z), before 10 AM ET
+
+
+class MovedToPaper1209(unittest.TestCase):
+    """12/9 21:40 ET (Sean on the 16 move-to-paper candidates: "some yes, not all, not soccer"; Kirk's pick)."""
+    LIVE = {'awfuldog', 'bounce15_1h', 'cbb_1h_total_curve', 'cbb_bigloss_vs_top5', 'cbb_under_good_over_drop', 'cfb_homefav_7510_under',
+            'cfb_hot_over_low_total', 'cfb_road_streak_dog', 'cfb_wind14', 'kalshi_nhl_flow', 'mma_steam_fav', 'mnf_1h', 'nba_1h_under_hot_over',
+            'nba_threes_under_gap', 'nba_under_good_home_over', 'nba_under_good_home_over_small', 'nfl_home_dog_7510', 'nhl_early_home_fav_qual',
+            'nhl_p1_spread_curve', 'nhl_pl_dog_bigml', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_saves_under_gap', 'nhl_sog_under_gap',
+            'sharp A soccer', 'sharp B nba', 'sharp B soccer', 'tennis_fs_fav', 'vrest8_1h', 'wind1014', 'wind1014_1h', 'wind1014_cold', 'xch_homedog_fade'}
+
+    def test_live_lanes_exact_set(self):
+        self.assertEqual(set(LT.LIVE_LANES), self.LIVE)
+
+    def test_three_moved_lanes_are_paper_from_the_reset(self):
+        self.assertEqual(set(LT.MOVED_TO_PAPER), {'cfb_tt_under_curve', 'cfb_road_dog_low_total', 'tennis_serve_dog'})
+        for rule, cat in (('cfb_tt_under_curve', 'lean C'), ('cfb_road_dog_low_total', 'lean C'), ('tennis_serve_dog', 'tennis')):
+            b = LT.apply(row(rule=rule, cat=cat))
+            self.assertEqual((b['cat'], b['lane_tier']), ('paper P', 'paper'), rule)
+            self.assertNotIn(rule, LT.LIVE_LANES)
+            old = LT.apply(row(rule=rule, cat=cat, start=BEFORE))           # games before the reset keep their call
+            self.assertEqual(old['cat'], cat); self.assertNotIn('lane_tier', old)
+
+    def test_not_soccer_and_kept_lanes_stay_live(self):
+        for lane in ('sharp A soccer', 'sharp B soccer', 'sharp B nba', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nba_threes_under_gap',
+                     'xch_homedog_fade', 'bounce15_1h', 'vrest8_1h', 'nhl_pl_dog_bigml', 'cfb_homefav_7510_under', 'nhl_early_home_fav_qual', 'nhl_p1_spread_curve'):
+            self.assertIn(lane, LT.LIVE_LANES, lane)
+        b = LT.apply(row(src='sharp', cat='sharp B', sport='soccer', rule='acct'))
+        self.assertEqual(b['cat'], 'sharp B')
+
+    def test_props_stay_flat_quarter_unit(self):
+        b = LT.apply(row(src='props', rule='nhl_prop_under_gap', id='pr:abc|player_total_saves|Y|27.5'))
+        self.assertEqual(LT.size(b, 0.25), 0.25); self.assertEqual(LT.LIVE_SIZE, 0.25)
 
 
 class PriorPending(unittest.TestCase):
