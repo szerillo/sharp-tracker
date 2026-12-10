@@ -37,11 +37,21 @@ MOVED_TO_PAPER = {
     'tennis_serve_dog': 'paper 12/9 (Sean): real money -14.1%, n 62; every tour level',
 }
 # 2. promoted to live at 0.25u
+# 9. 12/9 23:40 ET (Sean): tennis resumes for ATP and WTA MAIN DRAW only. tennis_fs_fav and tennis_serve_fav are live systems there (0.25u);
+# every row of these lanes below main draw (Challenger, WTA 125, ITF, Qualifying, Team event, Unknown) is paper, history included, so the
+# live record is ATP/WTA rows only. tennis_serve_dog: ATP/WTA main split n 11 (9-2) < 30 -> stays paper (MOVED_TO_PAPER) at every level.
+# Level: the match's Kalshi market first (data/kalshi/fast_meta_tennis.json ticker series), then the 12/9 research row levels
+# (data/research/tennis_levels_1209_rows.json, Kalshi history first), then the event record (tennis_level).
+TENNIS_LIVE_LEVELS = ('ATP main', 'WTA main')
+TENNIS_RESUME_FROM = '2026-12-10T06:00:00Z'
+TENNIS_MAIN_ONLY = ('tennis_fs_fav', 'tennis_serve_fav', 'tennis_serve_dog')
 PROMOTED = {
     'kalshi_nhl_flow': dict(cat='lean C'),
-    'tennis_fs_fav': dict(cat='tennis', levels=('ATP main',)),
+    'tennis_fs_fav': dict(cat='tennis', levels=TENNIS_LIVE_LEVELS),
+    'tennis_serve_fav': dict(cat='tennis', levels=TENNIS_LIVE_LEVELS, start_from=TENNIS_RESUME_FROM),
 }
-TENNIS_LIVE_LEVELS = ('ATP main',)
+K_SERIES = {'KXATPMATCH': 'ATP main', 'KXWTAMATCH': 'WTA main', 'KXATPSETWINNER': 'ATP main', 'KXWTASETWINNER': 'WTA main',
+            'KXATPCHALLENGERMATCH': 'Challenger', 'KXWTACHALLENGERMATCH': 'Challenger', 'KXITFMATCH': 'ITF', 'KXITFWMATCH': 'ITF'}
 # 5. NHL props split (by market) into two lanes; nhl_prop_under_gap stops being a lane of its own
 PROPS_SPLIT = {'player_total_saves': 'nhl_saves_under_gap', 'player_shots_on_goal': 'nhl_sog_under_gap'}
 PAPER_CANDIDATES = ()   # 12/9 23:25 ET (Sean): the three backtest candidates are live now (PROPS_LIVE_1209)
@@ -83,7 +93,34 @@ def load_tennis_events(root):
     except Exception: return {}
 
 
-def apply(b, tennis_events=None):
+def load_tennis_levels(root):
+    """(kalshi: event_id -> level from the Kalshi market series, hist: bet_log row id -> level from the 12/9 research rows)."""
+    K = {}
+    try:
+        for t, m in json.load(open(os.path.join(root, 'data', 'kalshi', 'fast_meta_tennis.json'))).items():
+            lv = K_SERIES.get(t.split('-')[0])
+            if not lv or m.get('sport') != 'tennis': continue
+            if 'qualif' in str(m.get('title') or '').lower(): lv = 'Qualifying'
+            ev = str(m.get('event_id')); K[ev] = lv if K.get(ev) in (None, lv) else 'Unknown'      # series disagree -> Unknown (paper)
+    except Exception: pass
+    H = {}
+    try:
+        for r in json.load(open(os.path.join(root, 'data', 'research', 'tennis_levels_1209_rows.json'))): H[r['id']] = r.get('level')
+    except Exception: pass
+    return dict(kalshi=K, hist=H)
+
+
+def row_level(b, tennis_events=None, levels=None):
+    """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record."""
+    L = levels or {}
+    lv = (L.get('kalshi') or {}).get(str(b.get('event_id')))
+    if lv: return lv, 'kalshi'
+    lv = (L.get('hist') or {}).get(b.get('id'))
+    if lv: return lv, 'research_1209'
+    return tennis_level((tennis_events or {}).get(str(b.get('event_id')))), 'event'
+
+
+def apply(b, tennis_events=None, levels=None):
     """Set the lane-reset call on one bet_log row (call after the row's own category is set and its start is reconciled).
     Touches only: PAPER_ALWAYS and RETIRED lanes (every row -> 'paper P'), PROMOTED lanes (games from LANE_RESET_FROM -> live at 0.25u, tennis
     at ATP main only), and the NHL props split (b['lane'] names the split lane; the row keeps its call). Every other row is left as it was.
@@ -97,14 +134,20 @@ def apply(b, tennis_events=None):
     if lane in PAPER_ALWAYS:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
         return b
+    if lane in TENNIS_MAIN_ONLY:                                    # 12/9 23:40 (Sean): below ATP/WTA main draw = paper, every row
+        lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
+        if lv not in TENNIS_LIVE_LEVELS:
+            b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'
+            return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
     if lane in MOVED_TO_PAPER:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER[lane]; b['cat'] = 'paper P'
         return b
     spec = PROMOTED.get(lane)
     if not spec: return b                                           # pre-reset live lanes and paper lanes keep their own call
+    if (b.get('start') or '') < spec.get('start_from', ''): return b
     b['lane'] = lane
-    lv = tennis_level((tennis_events or {}).get(str(b.get('event_id')))) if spec.get('levels') else None
+    lv = (b.get('tour_level') or row_level(b, tennis_events, levels)[0]) if spec.get('levels') else None
     if not spec.get('levels') or lv in spec['levels']:
         b['lane_tier'] = 'live'; b['lane_why'] = 'live 12/9 (Sean list, passed the n >= 30 / CI gate)' + (f'; tour level {lv}' if lv else ''); b['cat'] = spec['cat']
     else:

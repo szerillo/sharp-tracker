@@ -584,8 +584,8 @@ def main():
     for b in bets: reconcile_bet(b, S, dt.datetime.now(dt.timezone.utc))
     # 12/9 (Sean via Kirk): lane reset. Only the lanes in sharp/lane_tiers.py LIVE_LANES are real money for games starting from
     # LT.LANE_RESET_FROM; every other lane is paper; cfb_q1_under_curve / nhl_p3_under_curve rows are all paper; stale book is retired.
-    TE_ = LT.load_tennis_events(ROOT)
-    for b in bets: LT.apply(b, TE_)
+    TE_ = LT.load_tennis_events(ROOT); TL_ = LT.load_tennis_levels(ROOT)   # 12/9 23:40: tennis tour level (Kalshi series first)
+    for b in bets: LT.apply(b, TE_, TL_)
     # ---- price paths
     # 11/7 (Sean: "have it update quicker"): the tape is the slow part (43.7M tick lines a run, 95% of this step). A game 12+ hours past its
     # start has a final close, CLV and line movement, so those fields are kept in data/state/bet_paths.json and its tape is not read again.

@@ -235,7 +235,7 @@ def kalshi(R, meta):
                 if not bid or not ask or ask >= 1: fl.append('oneside')
                 tick(ev, mk, sd, 'Kalshi', 'kalshi_api', R, bid=bid, ask=ask, last=float(m.get('last_price_dollars') or 0) or None,
                      vol=float(m.get('volume_fp') or m.get('volume') or 0), flags=fl or None, extra=dict(ticker=m['ticker'], yes=sd), participant=nm)
-                meta[m['ticker']] = dict(sport='tennis', event_id=ev, market=mk, line=None, yes_side=sd, seen=NOW.date().isoformat(), start=R.ev[ev]['start'])
+                meta[m['ticker']] = dict(sport='tennis', event_id=ev, market=mk, line=None, yes_side=sd, seen=NOW.date().isoformat(), start=R.ev[ev]['start'], title=m.get('title'))   # 12/9: title -> qualifying flag (lane_tiers.load_tennis_levels)
             n += 1
     STATS['kalshi_unmatched'] = un
     return n

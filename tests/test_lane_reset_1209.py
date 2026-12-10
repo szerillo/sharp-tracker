@@ -39,7 +39,7 @@ class Gate(unittest.TestCase):
 
     def test_live_lanes_match_the_committed_decision_table(self):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
-        self.assertEqual(sorted(LT.LIVE_LANES), sorted((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | set(LT.PROPS_LIVE_1209)))   # 12/9: Sean's move-to-paper call + 3 prop lanes live
+        self.assertEqual(sorted(LT.LIVE_LANES), sorted((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | set(LT.PROPS_LIVE_1209) | {'tennis_serve_fav'}))   # 12/9 23:40: + serve fav (ATP/WTA main)   # 12/9: Sean's move-to-paper call + 3 prop lanes live
 
     def test_live_set_is_pre_reset_live_plus_two_promotions_minus_the_two_curves(self):
         """Check (b), 12/9 correction: LIVE_LANES = the lanes live before the reset (read off main's board, recorded in the decision table)
@@ -47,11 +47,11 @@ class Gate(unittest.TestCase):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
         pre = (set(D['pre_reset_live']) - {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) | {'nhl_prop_under_gap'}   # the table lists the split lanes
         self.assertEqual(set(LT.PRE_RESET_LIVE), pre)
-        want = (((pre | {'kalshi_nhl_flow', 'tennis_fs_fav'}) - {'cfb_q1_under_curve', 'nhl_p3_under_curve', 'nhl_prop_under_gap'} | {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) - set(LT.MOVED_TO_PAPER)) | set(LT.PROPS_LIVE_1209)
+        want = (((pre | {'kalshi_nhl_flow', 'tennis_fs_fav'}) - {'cfb_q1_under_curve', 'nhl_p3_under_curve', 'nhl_prop_under_gap'} | {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) - set(LT.MOVED_TO_PAPER)) | set(LT.PROPS_LIVE_1209) | {'tennis_serve_fav'}
         self.assertEqual(set(LT.LIVE_LANES), want)
         self.assertNotIn('nhl_p3_under_curve', LT.LIVE_LANES); self.assertNotIn('stale_book', LT.LIVE_LANES)
-        for lane in LT.LIVE_LANES:                                  # tennis: ATP main only
-            if lane.startswith('tennis_'): self.assertEqual(LT.PROMOTED[lane]['levels'], ('ATP main',))
+        for lane in LT.LIVE_LANES:                                  # tennis: ATP/WTA main draw only (12/9 23:40 ET)
+            if lane.startswith('tennis_'): self.assertEqual(LT.PROMOTED[lane]['levels'], ('ATP main', 'WTA main'))
         self.assertNotIn('tennis_serve_dog', LT.LIVE_LANES)
 
 
@@ -73,7 +73,7 @@ class Tiers(unittest.TestCase):
         self.assertEqual(b['cat'], 'sharp A'); self.assertEqual(LT.size(b, 0.25), 0.25)
 
     def test_paper_rules_stay_paper(self):
-        for rule in ('nhl_bounce_home_ml', 'nba_badteams_under', 'cfb_day_over', 'tennis_serve_fav'):
+        for rule in ('nhl_bounce_home_ml', 'nba_badteams_under', 'cfb_day_over', 'tennis_hot_dog'):
             b = LT.apply(row(rule=rule, cat='paper P'))
             self.assertEqual(b['cat'], 'paper P', rule); self.assertNotIn('lane_tier', b)
 
@@ -120,7 +120,8 @@ class MovedToPaper1209(unittest.TestCase):
             'nba_threes_under_gap', 'nba_under_good_home_over', 'nba_under_good_home_over_small', 'nfl_home_dog_7510', 'nhl_early_home_fav_qual',
             'nhl_p1_spread_curve', 'nhl_pl_dog_bigml', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_saves_under_gap', 'nhl_sog_under_gap',
             'sharp A soccer', 'sharp B nba', 'sharp B soccer', 'tennis_fs_fav', 'vrest8_1h', 'wind1014', 'wind1014_1h', 'wind1014_cold', 'xch_homedog_fade',
-            'nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap'}           # 12/9 23:25 ET (Sean): three prop lanes live
+            'nhl_assists_gap', 'nba_points_under_gap', 'nfl_pass_td_gap',           # 12/9 23:25 ET (Sean): three prop lanes live
+            'tennis_serve_fav'}                                                    # 12/9 23:40 ET (Sean): live at ATP/WTA main draw
 
     def test_live_lanes_exact_set(self):
         self.assertEqual(set(LT.LIVE_LANES), self.LIVE)
@@ -131,8 +132,8 @@ class MovedToPaper1209(unittest.TestCase):
             b = LT.apply(row(rule=rule, cat=cat))
             self.assertEqual((b['cat'], b['lane_tier']), ('paper P', 'paper'), rule)
             self.assertNotIn(rule, LT.LIVE_LANES)
-            old = LT.apply(row(rule=rule, cat=cat, start=BEFORE))           # games before the reset keep their call
-            self.assertEqual(old['cat'], cat); self.assertNotIn('lane_tier', old)
+            old = LT.apply(row(rule=rule, cat=cat, start=BEFORE), {}, dict(kalshi={'1': 'ATP main'}))   # games before the reset keep their call
+            self.assertEqual(old['cat'], cat, rule)
 
     def test_not_soccer_and_kept_lanes_stay_live(self):
         for lane in ('sharp A soccer', 'sharp B soccer', 'sharp B nba', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nba_threes_under_gap',
@@ -144,6 +145,37 @@ class MovedToPaper1209(unittest.TestCase):
     def test_props_stay_flat_quarter_unit(self):
         b = LT.apply(row(src='props', rule='nhl_prop_under_gap', id='pr:abc|player_total_saves|Y|27.5'))
         self.assertEqual(LT.size(b, 0.25), 0.25); self.assertEqual(LT.LIVE_SIZE, 0.25)
+
+
+class TennisMainDraw1210(unittest.TestCase):
+    """12/9 23:40 ET (Sean): tennis live at ATP/WTA main draw only; lower levels paper in every row; serve dog paper (ATP/WTA n 11 < 30)."""
+    LV = dict(kalshi={'10': 'ATP main', '11': 'WTA main', '12': 'Challenger', '13': 'Qualifying'}, hist={'old-chal': 'Challenger', 'old-atp': 'ATP main'})
+
+    def test_fs_fav_and_serve_fav_live_at_atp_and_wta_main(self):
+        for rule in ('tennis_fs_fav', 'tennis_serve_fav'):
+            for ev in ('10', '11'):
+                b = LT.apply(row(src='tennis', cat='paper P', rule=rule, event_id=ev), {}, self.LV)
+                self.assertEqual((b['cat'], b['lane_tier'], LT.size(b, 0.25)), ('tennis', 'live', 0.25), (rule, ev))
+
+    def test_lower_levels_paper_in_every_row(self):
+        for ev in ('12', '13', '99'):
+            b = LT.apply(row(src='tennis', cat='tennis', rule='tennis_fs_fav', event_id=ev), {}, self.LV)
+            self.assertEqual(b['cat'], 'paper P', ev)
+        old = LT.apply(row(id='old-chal', src='tennis', cat='tennis', rule='tennis_serve_dog', event_id='x', start=BEFORE), {}, self.LV)
+        self.assertEqual(old['cat'], 'paper P')                                     # history: Challenger rows leave the live record
+        keep = LT.apply(row(id='old-atp', src='tennis', cat='tennis', rule='tennis_serve_dog', event_id='x', start=BEFORE), {}, self.LV)
+        self.assertEqual(keep['cat'], 'tennis')                                     # history: ATP main rows keep their call
+
+    def test_serve_dog_paper_at_main_too_and_kalshi_beats_event_record(self):
+        b = LT.apply(row(src='tennis', cat='tennis', rule='tennis_serve_dog', event_id='10'), {}, self.LV)
+        self.assertEqual(b['cat'], 'paper P')
+        ev = {'12': dict(source='espn', tour='atp', tournament='Some ATP 250', round='Round 1')}
+        self.assertEqual(LT.row_level(row(event_id='12'), ev, self.LV)[0], 'Challenger')     # Kalshi first
+        self.assertEqual(LT.row_level(row(event_id='12'), ev, {})[0], 'ATP main')            # event record fallback
+
+    def test_serve_fav_waits_for_the_resume(self):
+        b = LT.apply(row(src='tennis', cat='paper P', rule='tennis_serve_fav', event_id='10', start='2026-12-10T05:30:00Z'), {}, self.LV)
+        self.assertEqual(b['cat'], 'paper P')
 
 
 class PriorPending(unittest.TestCase):
