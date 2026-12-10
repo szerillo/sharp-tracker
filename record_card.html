@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lane record cards</title>
+<style>
+:root { --bg:#f7f5f0; --fg:#1c1b19; --mut:#6b675f; --line:#d9d4c9; --card:#fff; --pos:#1f7a3a; --neg:#b3261e; --oos:rgba(70,110,200,.10); --grey:#a8a39a; }
+html.dark { --bg:#15161a; --fg:#ecebe8; --mut:#a3a09a; --line:#2e3036; --card:#1d1f24; --pos:#5cc47c; --neg:#ff7a70; --oos:rgba(120,160,255,.14); --grey:#6d6a64; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 "Libre Franklin", system-ui, sans-serif; }
+header { padding:16px 14px 8px; max-width:980px; margin:0 auto; display:flex; gap:12px; align-items:baseline; flex-wrap:wrap; }
+h1 { font-size:20px; margin:0; flex:1 1 auto; }
+.note { color:var(--mut); font-size:13px; max-width:980px; margin:0 auto; padding:0 14px 10px; }
+.bar { max-width:980px; margin:0 auto; padding:0 14px 10px; display:flex; gap:8px; flex-wrap:wrap; }
+button, select { font:inherit; font-size:13px; padding:4px 10px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:6px; }
+main { max-width:980px; margin:0 auto; padding:0 14px 40px; display:grid; gap:12px; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; min-width:0; }
+.card h2 { font-size:16px; margin:0 0 6px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+.tag { font-size:11px; padding:1px 7px; border-radius:10px; border:1px solid var(--line); color:var(--mut); }
+.tag.live { color:var(--pos); border-color:var(--pos); }
+.tag.warn { color:var(--neg); border-color:var(--neg); }
+table { width:100%; border-collapse:collapse; font-size:13px; font-variant-numeric:tabular-nums; }
+th, td { text-align:right; padding:3px 5px; border-bottom:1px solid var(--line); white-space:nowrap; }
+th:first-child, td:first-child { text-align:left; }
+th { color:var(--mut); font-weight:600; }
+.scroll { overflow-x:auto; }
+.pos { color:var(--pos); } .neg { color:var(--neg); }
+.z { color:var(--mut); font-size:12px; }
+tr.grey td { color:var(--grey); }
+svg { width:100%; height:90px; display:block; margin:6px 0; }
+details summary { cursor:pointer; color:var(--mut); font-size:13px; margin-top:6px; }
+.legend { font-size:12px; color:var(--mut); }
+.legend i { display:inline-block; width:12px; height:10px; background:var(--oos); border:1px solid var(--line); vertical-align:middle; margin-right:4px; }
+</style>
+</head>
+<body>
+<header><h1>Lane record cards</h1><button id="theme" type="button">Night</button></header>
+<p class="note" id="note">Loading…</p>
+<div class="bar"><select id="show"><option value="live">Live lanes</option><option value="all">All lanes</option></select></div>
+<main id="cards"></main>
+<script>
+(function () {
+  var KEY = 'awc-theme', root = document.documentElement, btn = document.getElementById('theme');
+  function apply(t) { root.classList.toggle('dark', t === 'dark'); btn.textContent = t === 'dark' ? 'Day' : 'Night'; }
+  apply(localStorage.getItem(KEY) || 'light');
+  btn.onclick = function () { var t = root.classList.contains('dark') ? 'light' : 'dark'; localStorage.setItem(KEY, t); apply(t); };
+})();
+function f(x, d) { return x === null || x === undefined ? '–' : (+x).toFixed(d === undefined ? 1 : d); }
+function sg(x, d) { return x === null || x === undefined ? '–' : (x > 0 ? '+' : '') + (+x).toFixed(d === undefined ? 1 : d); }
+function cls(x) { return x > 0 ? 'pos' : x < 0 ? 'neg' : ''; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]; }); }
+function row(label, s) {
+  if (!s.n) return '<tr><td>' + label + '</td><td colspan="7" class="z">no comparable rows in this span</td></tr>';
+  return '<tr><td>' + label + '</td><td>' + s.n + '</td><td>' + s.w + '-' + s.l + (s.p ? '-' + s.p : '') + '</td><td class="' + cls(s.units) + '">' + sg(s.units, 2) +
+    '</td><td class="' + cls(s.roi) + '">' + sg(s.roi) + '%</td><td class="z">' + (s.z === null ? '–' : 'z ' + sg(s.z, 2)) + '</td><td>' + f(s.win_pct) + '%</td><td>' + (s.max_dd === undefined ? '–' : f(s.max_dd, 2)) + '</td></tr>';
+}
+function spark(run, since) {
+  if (!run || run.length < 2) return '';
+  var W = 600, H = 90, ys = run.map(function (p) { return p[1]; }), lo = Math.min(0, Math.min.apply(null, ys)), hi = Math.max(0, Math.max.apply(null, ys));
+  if (hi === lo) hi = lo + 1;
+  var X = function (i) { return 4 + i * (W - 8) / (run.length - 1); }, Y = function (v) { return H - 6 - (v - lo) * (H - 12) / (hi - lo); };
+  var k = run.findIndex(function (p) { return p[0] >= since.slice(0, 10); }), shade = '';
+  if (k >= 0) shade = '<rect x="' + X(k) + '" y="0" width="' + (W - X(k)) + '" height="' + H + '" fill="var(--oos)"/><text x="' + (X(k) + 4) + '" y="12" font-size="11" fill="var(--mut)">held out</text>';
+  var d = run.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join(' ');
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="running units">' + shade +
+    '<line x1="0" x2="' + W + '" y1="' + Y(0) + '" y2="' + Y(0) + '" stroke="var(--line)"/><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+}
+function card(c) {
+  var h = c.held_out, b = c.baseline;
+  var cal = c.calibration.map(function (k) {
+    return '<tr class="' + (k.called ? '' : 'grey') + '"><td>' + k.bucket + '</td><td>' + k.n + '</td><td>' + f(k.implied) + '%</td><td>' + f(k.hit) + '%</td><td>' + (k.called ? sg(k.hit - k.implied) : 'n < 30') + '</td></tr>';
+  }).join('');
+  return '<section class="card"><h2>' + esc(c.lane) + ' <span class="tag ' + (c.live ? 'live' : '') + '">' + (c.live ? 'live' : 'paper') + '</span>' +
+    (c.flag ? '<span class="tag warn">' + esc(c.flag) + '</span>' : '') + '</h2>' + spark(c.all.running, h.since) +
+    '<div class="legend"><i></i>held out from ' + esc(h.since.slice(0, 10)) + ' (' + esc(h.why) + ')</div>' +
+    '<div class="scroll"><table><tr><th></th><th>n</th><th>W-L</th><th>units</th><th>ROI</th><th>z</th><th>win</th><th>max DD</th></tr>' +
+    row('All', c.all) + row('Held out', h) + row('Baseline', b) + '</table></div>' +
+    '<details><summary>Calibration: our price vs hit rate</summary><div class="scroll"><table><tr><th>price</th><th>n</th><th>implied</th><th>hit</th><th>diff</th></tr>' + cal + '</table></div></details></section>';
+}
+fetch('data/state/record_card.json?t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+  document.getElementById('note').innerHTML = 'Flat 1u at our price (a favourite is bet to win 1u; even or plus money risks 1u). z = units ÷ their standard deviation if our price were the true chance, so |z| under 2 reads as noise. Baseline = the same sport and bet type over the held-out span without the lane’s filter. Built ' + esc(d.built) + '.';
+  var sel = document.getElementById('show');
+  function draw() { document.getElementById('cards').innerHTML = d.cards.filter(function (c) { return sel.value === 'all' || c.live; }).map(card).join(''); }
+  sel.onchange = draw; draw();
+}).catch(function () { document.getElementById('note').textContent = 'Record cards are not built yet.'; });
+</script>
+</body>
+</html>

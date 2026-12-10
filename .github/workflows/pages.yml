@@ -1,6 +1,6 @@
 name: pages (publish dashboard)
 # Publishes the dashboard to GitHub Pages after every tracker run and on demand. Uses the Actions deployment path so Pages
-# turns itself on (enablement: true) without touching repo settings by hand. Only index.html + data/state are published.
+# turns itself on (enablement: true) without touching repo settings by hand. Only index.html + data/state are published (+ record_card.html, 12/9).
 on:
   workflow_run:
     workflows: ["tracker (fold, grade, export)"]
@@ -52,6 +52,10 @@ jobs:
           mkdir -p _site/data/research && cp data/research/poly_pinnacle.json _site/data/research/ 2>/dev/null || true     # the sharp backtest line on the board
           cp -r docs _site/docs
           cp -r portal _site/portal     # 12/9: portal-kit skin (CSS/JS) that index.html loads
+          # 12/9 (Sean): lane record card page. record_card.json is rebuilt from this commit's bet_log.json at publish time; a failure
+          # skips the card (warning) and never blocks the board.
+          cp record_card.html _site/
+          python3 sharp/record_card.py data/state/bet_log.json _site/data/state/record_card.json || echo "::warning::record card build failed"
           # 11/20 (Sean): keep every published page out of search. index.html carries the tag; this adds it to any other .html that lands
           # in the site later (docs/ is published as-is). JSON feeds keep their URLs and are untouched.
           for f in $(find _site -name '*.html'); do grep -qi 'name="robots"' "$f" || sed -i '0,/<head[^>]*>/s//&\n<meta name="robots" content="noindex,nofollow">/' "$f"; done
