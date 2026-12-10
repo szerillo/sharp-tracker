@@ -5,7 +5,7 @@ name: tests (unit tests on every code change)
 on:
   push:
     branches: ['**']
-    paths: ['sharp/**', 'loggers/**', 'tests/**', '.github/workflows/tests.yml']
+    paths: ['sharp/**', 'loggers/**', 'tests/**', 'scripts/**', '.github/workflows/tests.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,8 @@ jobs:
       - run: pip install -q numpy pandas
       - name: unit tests
         run: python3 -W ignore -m unittest discover -s tests -v
+      - name: plateau_check self-test (12/9, Kirk; planted plateau PASS, spike / floor-hugger / noise / open DD FAIL)
+        run: python3 -I scripts/plateau_check.py --selftest
       - name: phone alert on a failure
         if: failure() && github.ref == 'refs/heads/main'
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
