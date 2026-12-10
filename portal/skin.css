@@ -102,3 +102,52 @@ tr:hover td{background:var(--pk-hl)!important}
 /* phones: the utility links scroll, the Day/Night switch stays pinned at the right edge (it was off-screen at 390px) */
 .pk-util #theme{position:sticky;right:0;margin-left:auto!important;flex:0 0 auto;background:var(--pk-bar)!important}
 @media (max-width:600px){.pk-util .pk-date{display:none}}
+
+/* ---------- Flair + taps (Dec 10) ---------- */
+/* crest beside the wordmark */
+.pk-logo .wc-badge{width:48px;height:48px;flex:0 0 auto;display:block}
+@media (min-width:760px){.pk-logo .wc-badge{width:68px;height:68px}}
+/* pixel sprites: tabs, title bars, lane-box headers */
+svg.wc-spr{width:16px;height:16px;flex:0 0 auto;image-rendering:pixelated;shape-rendering:crispEdges;vertical-align:-3px;margin-right:6px}
+#tabs button svg.wc-spr{margin-right:7px}
+.sec-h>.name svg.wc-spr,.pk-mod>h2 svg.wc-spr{background:#fff;padding:2px;width:20px;height:20px;outline:1px solid #000}
+.pk-cb-head svg.wc-spr{align-self:center}
+/* taps: every control on the board is at least 44px tall */
+.pk-util .pk-wrap{min-height:44px}
+.pk-util a{display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.pk-util #theme{height:44px!important;min-height:44px;padding:0 12px!important}
+.tabs:not(#tabs) button,.tabs.inline button,.sub2 button,.seg button{min-height:44px!important}
+.betbtn{display:inline-flex!important;align-items:center;min-height:44px}
+details.how>summary,details>summary.how{display:inline-flex!important;align-items:center;min-height:44px;padding-top:0!important;padding-bottom:0!important}
+#view .small a[onclick]{display:inline-flex;align-items:center;min-height:44px}
+/* phones: each filter row is one line that scrolls sideways instead of wrapping */
+@media (max-width:760px){
+  .controls .tabs.inline{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%;gap:4px}
+  .controls .tabs.inline::-webkit-scrollbar{display:none}
+  .controls .tabs.inline button{flex:0 0 auto}
+  .controls.topbar{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+}
+/* Mona Sans is no longer loaded: the few rules that named it use the kit body face */
+.badge,.tierl,.tf select,.tf input[type=search],.tf-clear{font-family:var(--pk-body)!important}
+/* empty state: a scoreboard instead of a plain box */
+.summary.wc-board{background:var(--pk-bar)!important;color:#efeadc;border:3px solid var(--pk-bar)!important;border-left:8px solid var(--pk-team)!important;padding:0!important}
+.wc-board-hd{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;padding:8px 10px;border-bottom:2px solid #333;font:700 13px/1.2 var(--pk-head);letter-spacing:.05em;text-transform:uppercase}
+.wc-board-hd b{color:#fff}
+.wc-board-now{font:400 12px/1 var(--pk-pixel);color:var(--pk-gold);letter-spacing:.04em}
+.wc-board-cells{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#333}
+.wc-cell{background:var(--pk-bar);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.wc-k{font:700 11px/1.1 var(--pk-head);letter-spacing:.06em;text-transform:uppercase;color:#a9a493}
+.wc-v{font:400 30px/1 var(--pk-pixel);color:var(--pk-hl);font-variant-numeric:tabular-nums}
+.wc-board-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;padding:6px 10px;border-top:2px solid #333;font:12.5px/1.35 var(--pk-body)}
+.wc-board-ft b{color:#fff;font-weight:700}
+.wc-board-go{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid #efeadc;color:#efeadc!important;text-decoration:none;
+  font:700 12px/1 var(--pk-head);letter-spacing:.05em;text-transform:uppercase}
+.wc-board-go:hover{background:var(--pk-hl);color:var(--pk-ink)!important}
+@media (min-width:760px){.wc-board-cells{grid-template-columns:repeat(4,1fr)}.wc-v{font-size:36px}}
+:root[data-theme="dark"] .wc-v{color:#fff1a8}
+.tf select,.tf input[type=search],.controls select,.controls input{min-height:44px}
+/* taps, merge check Dec 10: the last few controls under 44px wide or tall (TODAY, ALL, Your fills, Show details) */
+.pk-util a{min-width:44px;justify-content:center}
+.tabs:not(#tabs) button,.tabs.inline button,.sub2 button,.seg button{min-width:44px}
+details>summary.sec-h{min-height:44px;align-items:center}
+.sec-h label.small{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;cursor:pointer}
