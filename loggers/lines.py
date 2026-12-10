@@ -45,6 +45,17 @@ def g(u, tries=2, timeout=20):
 
 
 # ----------------------------------------------------------------- schedule (ESPN) ----
+def has_upcoming(sched, now=None):
+    """True when the ESPN schedule has an event from 12h ago through the horizon (+1 day). Unparseable starts count as upcoming (fail open:
+    a pricing job never skips a league it might need)."""
+    now = now or NOW; lo = now - dt.timedelta(hours=12); hi = now + dt.timedelta(days=CFG.get('horizon_days', 1) + 1)
+    for e in (sched or {}).values():
+        try: st = parse_ts(e.get('start'))
+        except Exception: return True
+        if st is None or lo <= st <= hi: return True
+    return False
+
+
 def espn_schedule():
     sched = json.load(open(SCHED)) if os.path.exists(SCHED) else {}
     for d in range(-1, CFG['horizon_days'] + 1):
@@ -593,6 +604,8 @@ def main():
         if over_budget(): break
         CFG.update({'code_fix': None, **lg}); CFG['league_key'] = None if lk == '_' else lk      # each league its own code_fix (was inherited from the previous league)
         sched = espn_schedule(); M = Matcher(sched)
+        if not has_upcoming(sched):    # 12/10: offseason (WNBA in December): nothing to match, so no venue calls. A 401/403 from Pinnacle on an
+            counts['skipped_no_events'] += 1; continue   # empty league read as 'Pinnacle data stale' on the board audit (false alarm, 16:23 UTC)
         for name, fn in (('pinnacle', pinnacle), ('kalshi', kalshi), ('action_network', action_network), ('novig', novig), ('polymarket', polymarket)):
             if name != 'polymarket' and CFG.get({'pinnacle': 'pinnacle', 'kalshi': 'kalshi', 'action_network': 'an', 'novig': 'novig'}[name]) is None: continue
             t = time.time()
