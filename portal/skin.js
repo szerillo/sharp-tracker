@@ -4,7 +4,7 @@
   const hdr = document.querySelector('header.hdr');
   PK.mount(hdr, PK.mast({
     word: 'Winners', em: ' Circle', href: './', tagline: 'Sharp tracker · fair prices from the sharpest books',
-    icon: window.pkIcon ? pkIcon('flag', 'x2') : '',
+    icon: '<img class="wc-badge" src="portal/wc-badge.svg" width="48" height="48" alt="">',
     util: [['Today', '?tab=today'], ['Bet tracker', '?tab=tracker'], ['Systems', '?tab=systems'], ['Market moves', '?tab=moves']],
   }), 'before');
   const tb = document.getElementById('theme'), ud = document.querySelector('.pk-util .pk-wrap');
@@ -89,4 +89,23 @@
   if (t) new MutationObserver(sync).observe(t, { subtree: true, attributes: true, attributeFilter: ['class'], childList: true });
   const v = document.getElementById('view');   // the tracker re-renders #view on every filter change: re-place the desk each time
   if (v) new MutationObserver(sync).observe(v, { childList: true });
+})();
+
+/* Flair (Dec 10): pixel sprites on the folder tabs, the black title bars and the lane-box headers. Hand-placed sprites from
+   pk-icons.js + wc-art.js; decoration only (aria-hidden), the labels stay text. Re-applied after every board redraw. */
+(function () {
+  if (!window.pkIcon) return;
+  const TAB = { 'today': 'ticket', 'bet tracker': 'checker', 'games': 'target', 'systems': 'star', 'bet labs': 'trophy', 'market moves': 'watch', 'more': 'chip' };
+  const SEC = [[/result|record|graded|ledger|lane/i, 'checker'], [/move|steam|flow|tape/i, 'watch'], [/price|odds|offer|edge|fair/i, 'chip'], [/bet|card|slip|signal|not betting/i, 'ticket']];
+  const put = (el, name, cls) => { if (!el || el.querySelector(':scope > svg.wc-spr')) return; const t = document.createElement('span');
+    t.innerHTML = pkIcon(name, 'wc-spr' + (cls ? ' ' + cls : '')); el.insertBefore(t.firstChild, el.firstChild); };
+  function deck() {
+    document.querySelectorAll('#tabs button').forEach(b => { const k = (b.textContent || '').trim().toLowerCase().replace(/\s*\(.*$/, ''); if (TAB[k]) put(b, TAB[k]); });
+    document.querySelectorAll('.pk-mod > h2, .sec-h > .name').forEach(h => { const hit = SEC.find(([re]) => re.test(h.textContent || '')); if (hit) put(h, hit[1]); });
+    document.querySelectorAll('.pk-cb-head').forEach(h => put(h, 'chip'));
+  }
+  let busy = false;
+  const run = () => { if (busy) return; busy = true; requestAnimationFrame(() => { deck(); busy = false; }); };
+  new MutationObserver(run).observe(document.body, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', run); run();
 })();
