@@ -3,8 +3,10 @@ name: flashscore tennis results (all levels)
 # Read-only page/text reads (loggers/flashscore_tennis.mjs): the /tennis/ listing (allowed by robots.txt) + at most 40 match pages a run,
 # 2 s apart, nothing clicked. Parsing + logs: loggers/flashscore_tennis.py -> data/tennis/flashscore_results.jsonl, graded by
 # sharp/tennis_watch.py after ESPN and Kalshi. A failed run is red and sends one phone alert.
-# Manual runs only until 3 verified-correct runs (process rule 11); then the schedule below is switched on.
+# Scheduled every 2 hours from 12/10 after 3 verified-correct manual runs (48485100072, 48565577830, 48566004893; process rule 11).
 on:
+  schedule:
+    - cron: '25 */2 * * *'
   workflow_dispatch: {}
   push:                       # manual trigger without an actions-scoped token: a commit to this marker file starts one run
     branches: [main]
