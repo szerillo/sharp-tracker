@@ -1,13 +1,13 @@
 # Props search 12/10: results
 
-Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `dd83b77526`. Research only. Rerun: see the bottom.
+Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `1e3fd8f8d4`. Research only. Rerun: see the bottom.
 
-- Cells in the universe m = 22,260 (with at least one bet 11,819; test n >= 100: 2,425).
+- Cells in the universe m = 22,944 (with at least one bet 11,918; test n >= 100: 2,494).
 - Discover-family survivors (bars 1-3, BH q <= 0.10): **0**. Best test t among cells with n >= 100: 2.80.
-- Control N1 (50 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.50, 95th pct 3.20. Gate PASS.
-- Control N2 (20 runs): survivors mean 407.90, 95th pct 509, max 510; best test t mean 9.16, 95th pct 10.66. Gate FAIL.
-- Control N2b (20 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.60, 95th pct 3.15. Not a gate.
-- Control N3 (10 runs): survivors mean 50.80, 95th pct 130, max 134; best test t mean 4.48, 95th pct 5.17. Not a gate.
+- Control N1 (50 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.51, 95th pct 3.20. Gate PASS.
+- Control N2 (20 runs): survivors mean 412.55, 95th pct 505, max 517; best test t mean 9.33, 95th pct 10.73. Gate FAIL.
+- Control N2b (20 runs): survivors mean 0.00, 95th pct 0, max 0; best test t mean 2.59, 95th pct 3.15. Not a gate.
+- Control N3 (10 runs): survivors mean 49.50, 95th pct 129, max 134; best test t mean 4.48, 95th pct 5.17. Not a gate.
 - Controls gate overall: FAIL (nothing can be promoted).
 
 ## Confirm family (Holm across 4; T-10, Pinnacle fair, best of FD / DK / Caesars, main line)
@@ -28,41 +28,41 @@ Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `dd83b77526`
 | 3 | nba | ALL | under | 5 | FD | T60 | PIN | 163 | -3.0% | 206 | +17.9% | +19.7% | [4.0, 31.8] | 2.53 | +1.10, 73% (T60) | n | n | y | 9 | 22.9 | 1.02 | PAPER |
 | 4 | nba | threes | under | 4 | best3 | T10 | PIN | 535 | +6.9% | 257 | +15.5% | +17.3% | [3.1, 27.8] | 2.45 | +1.44, 81% (T60) | n | n | y | 10 | 25.7 | 0.99 | PAPER |
 | 5 | nba | points_rebounds_assists | both | 3 | best3 | T60 | PIN | 139 | -13.3% | 111 | +21.6% | +23.3% | [3.9, 39.2] | 2.40 | +0.56, 67% (T60) | n | n | y | 10 | 11.1 | 0.6 | PAPER |
-| 6 | nba | threes | under | 4 | best3 | T60 | PIN | 395 | +6.0% | 214 | +16.3% | +18.1% | [2.5, 30.0] | 2.32 | +1.44, 81% (T60) | n | n | y | 10 | 21.4 | 0.87 | PAPER |
-| 7 | nba | ALL | under | 8 | best3 | T10 | PIN | 280 | +11.8% | 102 | +23.9% | +25.8% | [3.4, 44.3] | 2.29 | n/a | n | n | y | 9 | 11.3 | 0.68 | PAPER |
-| 8 | nba | ALL | under | 3 | DK | T60 | PIN | 562 | +1.3% | 558 | +9.7% | +11.3% | [1.3, 18.0] | 2.25 | +0.94, 75% (T60) | n | n | y | 12 | 46.5 | 1.12 | PAPER |
-| 9 | nba | ALL | under | 4 | DK | T60 | PIN | 329 | +7.8% | 321 | +12.8% | +14.4% | [1.4, 24.1] | 2.20 | +1.16, 78% (T60) | n | n | y | 11 | 29.2 | 0.93 | PAPER |
-| 10 | nhl | goal_scorer_anytime | over | 10 | DK | T10 | PIN | 72 | -0.2% | 221 | +62.5% | +66.8% | [6.2, 118.7] | 2.18 | +6.63, 100% (T60) | n | n | y | 12 | 18.4 | 2.88 | PAPER |
-| 11 | nhl | goal_scorer_anytime | both | 10 | DK | T10 | PIN | 72 | -0.2% | 221 | +62.5% | +66.8% | [6.2, 118.7] | 2.18 | +6.63, 100% (T60) | n | n | y | 12 | 18.4 | 2.88 | PAPER |
-| 12 | nhl | ALL | over | 10 | DK | T10 | PIN | 99 | +7.7% | 225 | +61.1% | +65.4% | [5.9, 116.3] | 2.17 | +6.58, 100% (T60) | n | n | y | 12 | 18.8 | 2.86 | PAPER |
-| 13 | mlb | ALL | under | 2 | DK | T60 | PIN | 0 | n/a | 168 | +16.2% | +17.9% | [1.5, 30.8] | 2.17 | +1.34, 88% (T60) | n | n | y | 4 | 42.0 | 1.7 | PAPER |
-| 14 | mlb | B home_runs | over | 4 | CZR | T60 | PIN | 0 | n/a | 110 | +52.8% | +56.6% | [5.1, 100.6] | 2.17 | +1.25, 96% (T60) | n | n | y | 4 | 27.5 | 3.63 | PAPER |
-| 15 | mlb | B home_runs | both | 4 | CZR | T60 | PIN | 0 | n/a | 110 | +52.8% | +56.6% | [5.1, 100.6] | 2.17 | +1.25, 96% (T60) | n | n | y | 4 | 27.5 | 3.63 | PAPER |
-| 16 | nhl | ALL | both | 10 | DK | T10 | PIN | 107 | +8.2% | 226 | +60.4% | +64.6% | [5.4, 115.3] | 2.15 | +6.58, 100% (T60) | n | n | y | 12 | 18.8 | 2.84 | PAPER |
-| 17 | mlb | ALL | both | 4 | CZR | T60 | PIN | 0 | n/a | 113 | +50.6% | +54.3% | [4.0, 97.2] | 2.13 | +1.25, 95% (T60) | n | n | y | 4 | 28.2 | 3.57 | PAPER |
-| 18 | mlb | ALL | under | 1 | DK | T60 | PIN | 0 | n/a | 279 | +12.5% | +14.2% | [0.8, 24.3] | 2.09 | +1.07, 89% (T60) | n | n | y | 4 | 69.8 | 2.18 | PAPER |
-| 19 | mlb | ALL | over | 4 | CZR | T60 | PIN | 0 | n/a | 112 | +50.1% | +53.8% | [3.1, 97.1] | 2.09 | +1.27, 96% (T60) | n | n | y | 4 | 28.0 | 3.51 | PAPER |
-| 20 | nba | threes | under | 2 | best3 | T10 | PIN | 1416 | +5.3% | 600 | +8.1% | +9.7% | [0.2, 16.1] | 2.00 | +1.14, 78% (T60) | n | n | y | 10 | 60.0 | 1.22 | PAPER |
-| 21 | mlb | B home_runs | over | 4 | CZR | T10 | PIN | 2738 | -5.7% | 265 | +34.0% | +37.4% | [0.4, 67.6] | 1.98 | +1.25, 96% (T60) | n | n | y | 11 | 24.1 | 2.05 | PAPER |
-| 22 | mlb | B home_runs | both | 4 | CZR | T10 | PIN | 2738 | -5.7% | 265 | +34.0% | +37.4% | [0.4, 67.6] | 1.98 | +1.25, 96% (T60) | n | n | y | 11 | 24.1 | 2.05 | PAPER |
-| 23 | mlb | ALL | both | 4 | CZR | T10 | PIN | 2986 | -6.1% | 287 | +31.6% | +34.9% | [0.3, 62.9] | 1.98 | +1.25, 95% (T60) | n | n | y | 11 | 26.1 | 2.06 | PAPER |
-| 24 | mlb | ALL | over | 4 | CZR | T10 | PIN | 2845 | -5.7% | 271 | +33.2% | +36.6% | [0.3, 66.1] | 1.98 | +1.27, 96% (T60) | n | n | y | 11 | 24.6 | 2.04 | PAPER |
-| 25 | nba | ALL | both | 1 | CZR | T60 | CONS | 180 | +1.9% | 158 | +16.9% | +18.8% | [0.1, 33.8] | 1.97 | n/a | n | n | y | 10 | 15.8 | 0.67 | PAPER |
-| 26 | nba | threes | under | 5 | best3 | T10 | PIN | 323 | +10.3% | 166 | +16.0% | +17.8% | [-0.1, 32.1] | 1.95 | +1.40, 80% (T60) | n | n | y | 10 | 16.6 | 0.66 | PAPER |
-| 27 | mlb | B home_runs | over | 3 | CZR | T60 | PIN | 0 | n/a | 142 | +39.4% | +42.8% | [-0.7, 79.4] | 1.93 | +1.08, 95% (T60) | n | n | y | 4 | 35.5 | 3.49 | PAPER |
-| 28 | mlb | B home_runs | both | 3 | CZR | T60 | PIN | 0 | n/a | 142 | +39.4% | +42.8% | [-0.7, 79.4] | 1.93 | +1.08, 95% (T60) | n | n | y | 4 | 35.5 | 3.49 | PAPER |
-| 29 | mlb | ALL | both | 3 | CZR | T60 | PIN | 0 | n/a | 146 | +38.3% | +41.7% | [-0.7, 77.4] | 1.92 | +1.08, 94% (T60) | n | n | y | 4 | 36.5 | 3.5 | PAPER |
-| 30 | nba | threes | under | 5 | best3 | T60 | PIN | 223 | +2.4% | 129 | +18.1% | +20.0% | [-0.4, 36.5] | 1.92 | +1.40, 80% (T60) | n | n | y | 10 | 12.9 | 0.58 | PAPER |
-| 31 | mlb | P outs | under | 3 | best3 | T10 | PIN | 198 | -5.0% | 115 | +17.3% | +19.1% | [-0.7, 35.3] | 1.89 | n/a | n | n | y | 11 | 10.5 | 0.45 | PAPER |
-| 32 | nhl | ALL | over | 10 | DK | T60 | PIN | 43 | +24.3% | 223 | +53.1% | +57.2% | [-2.0, 108.2] | 1.89 | +6.58, 100% (T60) | n | n | y | 12 | 18.6 | 2.47 | PAPER |
-| 33 | nhl | ALL | both | 10 | DK | T60 | PIN | 44 | +21.5% | 223 | +53.1% | +57.2% | [-2.0, 108.2] | 1.89 | +6.58, 100% (T60) | n | n | y | 12 | 18.6 | 2.47 | PAPER |
-| 34 | mlb | ALL | over | 3 | CZR | T60 | PIN | 0 | n/a | 145 | +37.8% | +41.2% | [-1.5, 77.1] | 1.89 | +1.10, 95% (T60) | n | n | y | 4 | 36.2 | 3.43 | PAPER |
-| 35 | nhl | goal_scorer_anytime | over | 10 | DK | T60 | PIN | 41 | +23.4% | 220 | +53.6% | +57.7% | [-2.2, 109.4] | 1.88 | +6.63, 100% (T60) | n | n | y | 12 | 18.3 | 2.46 | PAPER |
-| 36 | nhl | goal_scorer_anytime | both | 10 | DK | T60 | PIN | 41 | +23.4% | 220 | +53.6% | +57.7% | [-2.2, 109.4] | 1.88 | +6.63, 100% (T60) | n | n | y | 12 | 18.3 | 2.46 | PAPER |
-| 37 | nba | ALL | under | 5 | best3 | T60 | PIN | 396 | +2.3% | 389 | +9.5% | +11.2% | [-0.4, 19.4] | 1.88 | +1.29, 77% (T60) | n | n | y | 12 | 32.4 | 0.77 | PAPER |
-| 38 | mlb | ALL | under | 2 | best3 | T60 | PIN | 0 | n/a | 209 | +12.6% | +14.2% | [-0.6, 25.8] | 1.86 | +1.36, 91% (T60) | n | n | y | 4 | 52.2 | 1.64 | PAPER |
-| 39 | nba | ALL | under | 3 | best3 | T60 | PIN | 1188 | +2.5% | 1176 | +5.2% | +6.8% | [-0.3, 10.8] | 1.85 | +1.03, 76% (T60) | n | n | y | 12 | 98.0 | 1.29 | PAPER |
-| 40 | nba | threes | both | 4 | FD | T10 | PIN | 493 | +4.2% | 485 | +9.7% | +11.5% | [-0.6, 20.1] | 1.84 | +1.55, 84% (T60) | n | n | y | 10 | 48.5 | 1.18 | PAPER |
+| 6 | mlb | B home_runs | over | 4 | CZR | T60 | PIN | 0 | n/a | 276 | +37.6% | +41.1% | [6.4, 68.8] | 2.37 | +1.43, 98% (T60) | n | n | y | 10 | 27.6 | 2.59 | PAPER |
+| 7 | mlb | B home_runs | both | 4 | CZR | T60 | PIN | 0 | n/a | 276 | +37.6% | +41.1% | [6.4, 68.8] | 2.37 | +1.43, 98% (T60) | n | n | y | 10 | 27.6 | 2.59 | PAPER |
+| 8 | mlb | ALL | both | 4 | CZR | T60 | PIN | 0 | n/a | 292 | +35.5% | +39.0% | [5.9, 65.2] | 2.35 | +1.45, 97% (T60) | n | n | y | 10 | 29.2 | 2.59 | PAPER |
+| 9 | nba | threes | under | 4 | best3 | T60 | PIN | 395 | +6.0% | 214 | +16.3% | +18.1% | [2.5, 30.0] | 2.32 | +1.44, 81% (T60) | n | n | y | 10 | 21.4 | 0.87 | PAPER |
+| 10 | nba | ALL | under | 8 | best3 | T10 | PIN | 280 | +11.8% | 102 | +23.9% | +25.8% | [3.4, 44.3] | 2.29 | n/a | n | n | y | 9 | 11.3 | 0.68 | PAPER |
+| 11 | mlb | ALL | over | 4 | CZR | T60 | PIN | 0 | n/a | 280 | +35.6% | +39.1% | [4.8, 66.5] | 2.27 | +1.42, 98% (T60) | n | n | y | 10 | 28.0 | 2.49 | PAPER |
+| 12 | nba | ALL | under | 3 | DK | T60 | PIN | 562 | +1.3% | 558 | +9.7% | +11.3% | [1.3, 18.0] | 2.25 | +0.94, 75% (T60) | n | n | y | 12 | 46.5 | 1.12 | PAPER |
+| 13 | mlb | B home_runs | over | 3 | CZR | T60 | PIN | 0 | n/a | 321 | +32.1% | +35.5% | [3.5, 60.6] | 2.20 | +1.29, 96% (T60) | n | n | y | 10 | 32.1 | 2.57 | PAPER |
+| 14 | mlb | B home_runs | both | 3 | CZR | T60 | PIN | 0 | n/a | 321 | +32.1% | +35.5% | [3.5, 60.6] | 2.20 | +1.29, 96% (T60) | n | n | y | 10 | 32.1 | 2.57 | PAPER |
+| 15 | nba | ALL | under | 4 | DK | T60 | PIN | 329 | +7.8% | 321 | +12.8% | +14.4% | [1.4, 24.1] | 2.20 | +1.16, 78% (T60) | n | n | y | 11 | 29.2 | 0.93 | PAPER |
+| 16 | nhl | goal_scorer_anytime | over | 10 | DK | T10 | PIN | 72 | -0.2% | 221 | +62.5% | +66.8% | [6.2, 118.7] | 2.18 | +6.63, 100% (T60) | n | n | y | 12 | 18.4 | 2.88 | PAPER |
+| 17 | nhl | goal_scorer_anytime | both | 10 | DK | T10 | PIN | 72 | -0.2% | 221 | +62.5% | +66.8% | [6.2, 118.7] | 2.18 | +6.63, 100% (T60) | n | n | y | 12 | 18.4 | 2.88 | PAPER |
+| 18 | mlb | ALL | both | 3 | CZR | T60 | PIN | 0 | n/a | 345 | +29.7% | +32.9% | [2.9, 56.4] | 2.17 | +1.31, 96% (T60) | n | n | y | 10 | 34.5 | 2.56 | PAPER |
+| 19 | mlb | B home_runs | over | 5 | CZR | T60 | PIN | 0 | n/a | 243 | +38.1% | +41.6% | [3.7, 72.5] | 2.17 | +1.52, 99% (T60) | n | n | y | 10 | 24.3 | 2.31 | PAPER |
+| 20 | mlb | B home_runs | both | 5 | CZR | T60 | PIN | 0 | n/a | 243 | +38.1% | +41.6% | [3.7, 72.5] | 2.17 | +1.52, 99% (T60) | n | n | y | 10 | 24.3 | 2.31 | PAPER |
+| 21 | nhl | ALL | over | 10 | DK | T10 | PIN | 99 | +7.7% | 225 | +61.1% | +65.4% | [5.9, 116.3] | 2.17 | +6.58, 100% (T60) | n | n | y | 12 | 18.8 | 2.86 | PAPER |
+| 22 | nhl | ALL | both | 10 | DK | T10 | PIN | 107 | +8.2% | 226 | +60.4% | +64.6% | [5.4, 115.3] | 2.15 | +6.58, 100% (T60) | n | n | y | 12 | 18.8 | 2.84 | PAPER |
+| 23 | mlb | ALL | over | 3 | CZR | T60 | PIN | 0 | n/a | 327 | +30.3% | +33.6% | [2.1, 58.4] | 2.11 | +1.29, 96% (T60) | n | n | y | 10 | 32.7 | 2.47 | PAPER |
+| 24 | mlb | ALL | over | 5 | CZR | T60 | PIN | 0 | n/a | 247 | +35.8% | +39.4% | [1.9, 69.8] | 2.07 | +1.51, 99% (T60) | n | n | y | 10 | 24.7 | 2.21 | PAPER |
+| 25 | mlb | ALL | both | 5 | CZR | T60 | PIN | 0 | n/a | 255 | +34.6% | +38.0% | [1.6, 67.6] | 2.05 | +1.55, 98% (T60) | n | n | y | 10 | 25.5 | 2.21 | PAPER |
+| 26 | mlb | B home_runs | over | 2 | CZR | T60 | PIN | 0 | n/a | 371 | +25.9% | +29.2% | [0.8, 51.1] | 2.02 | +1.17, 96% (T60) | n | n | y | 10 | 37.1 | 2.41 | PAPER |
+| 27 | mlb | B home_runs | both | 2 | CZR | T60 | PIN | 0 | n/a | 371 | +25.9% | +29.2% | [0.8, 51.1] | 2.02 | +1.17, 96% (T60) | n | n | y | 10 | 37.1 | 2.41 | PAPER |
+| 28 | nba | threes | under | 2 | best3 | T10 | PIN | 1416 | +5.3% | 600 | +8.1% | +9.7% | [0.2, 16.1] | 2.00 | +1.14, 78% (T60) | n | n | y | 10 | 60.0 | 1.22 | PAPER |
+| 29 | mlb | B home_runs | over | 4 | CZR | T10 | PIN | 2738 | -5.7% | 265 | +34.0% | +37.4% | [0.4, 67.6] | 1.98 | +1.43, 98% (T60) | n | n | y | 11 | 24.1 | 2.05 | PAPER |
+| 30 | mlb | B home_runs | both | 4 | CZR | T10 | PIN | 2738 | -5.7% | 265 | +34.0% | +37.4% | [0.4, 67.6] | 1.98 | +1.43, 98% (T60) | n | n | y | 11 | 24.1 | 2.05 | PAPER |
+| 31 | mlb | ALL | both | 4 | CZR | T10 | PIN | 2986 | -6.1% | 287 | +31.6% | +34.9% | [0.3, 62.9] | 1.98 | +1.45, 97% (T60) | n | n | y | 11 | 26.1 | 2.06 | PAPER |
+| 32 | mlb | ALL | over | 4 | CZR | T10 | PIN | 2845 | -5.7% | 271 | +33.2% | +36.6% | [0.3, 66.1] | 1.98 | +1.42, 98% (T60) | n | n | y | 11 | 24.6 | 2.04 | PAPER |
+| 33 | nba | ALL | both | 1 | CZR | T60 | CONS | 180 | +1.9% | 158 | +16.9% | +18.8% | [0.1, 33.8] | 1.97 | n/a | n | n | y | 10 | 15.8 | 0.67 | PAPER |
+| 34 | nba | threes | under | 5 | best3 | T10 | PIN | 323 | +10.3% | 166 | +16.0% | +17.8% | [-0.1, 32.1] | 1.95 | +1.40, 80% (T60) | n | n | y | 10 | 16.6 | 0.66 | PAPER |
+| 35 | nba | threes | under | 5 | best3 | T60 | PIN | 223 | +2.4% | 129 | +18.1% | +20.0% | [-0.4, 36.5] | 1.92 | +1.40, 80% (T60) | n | n | y | 10 | 12.9 | 0.58 | PAPER |
+| 36 | mlb | P outs | under | 3 | best3 | T10 | PIN | 198 | -5.0% | 115 | +17.3% | +19.1% | [-0.7, 35.3] | 1.89 | +1.61, 91% (T60) | n | n | y | 11 | 10.5 | 0.45 | PAPER |
+| 37 | nhl | ALL | over | 10 | DK | T60 | PIN | 43 | +24.3% | 223 | +53.1% | +57.2% | [-2.0, 108.2] | 1.89 | +6.58, 100% (T60) | n | n | y | 12 | 18.6 | 2.47 | PAPER |
+| 38 | nhl | ALL | both | 10 | DK | T60 | PIN | 44 | +21.5% | 223 | +53.1% | +57.2% | [-2.0, 108.2] | 1.89 | +6.58, 100% (T60) | n | n | y | 12 | 18.6 | 2.47 | PAPER |
+| 39 | nhl | goal_scorer_anytime | over | 10 | DK | T60 | PIN | 41 | +23.4% | 220 | +53.6% | +57.7% | [-2.2, 109.4] | 1.88 | +6.63, 100% (T60) | n | n | y | 12 | 18.3 | 2.46 | PAPER |
+| 40 | nhl | goal_scorer_anytime | both | 10 | DK | T60 | PIN | 41 | +23.4% | 220 | +53.6% | +57.7% | [-2.2, 109.4] | 1.88 | +6.63, 100% (T60) | n | n | y | 12 | 18.3 | 2.46 | PAPER |
 
 ## Candidate list (best cell per sport x market x side x timing x fair that is not DEAD; cells whose train span also passes come first)
 
@@ -90,10 +90,10 @@ Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `dd83b77526`
 | PAPER | nba ALL both EV>=8% FD T10 PIN | 177 | +10.8% (+12.6%) | [-5.8, 27.3] | +3.4% (n 259) | +1.52 pts, 75% | 7, +24.8% | +7.2% (n 180) | fails the correction, control failed |
 | PAPER | nhl ALL under EV>=1% DK T60 PIN | 104 | +12.7% (+14.5%) | [-7.2, 32.7] | +3.7% (n 677) | +0.73 pts, 90% | 249, -8.6% | -1.8% (n 363) | fails the correction, control failed |
 | PAPER | nba ALL both EV>=5% FD T10 CONS | 355 | +7.0% (+8.9%) | [-4.3, 18.4] | +1.2% (n 912) | n/a | 36, +19.4% | n/a (n 0) | fails the correction, CLV n/a, control failed |
-| PAPER | mlb ALL under EV>=3% best3 T10 PIN | 344 | +6.4% (+8.0%) | [-4.2, 16.9] | +1.7% (n 843) | +1.59 pts, 90% | 116, -14.5% | -1.0% (n 539) | fails the correction, control failed |
+| PAPER | mlb ALL under EV>=3% best3 T10 PIN | 344 | +6.4% (+8.0%) | [-4.2, 16.9] | +1.7% (n 843) | +1.69 pts, 91% | 116, -14.5% | -1.0% (n 539) | fails the correction, control failed |
 | PAPER | nba player_rebounds under EV>=3% best3 T10 CONS | 131 | +9.9% (+11.6%) | [-8.4, 28.2] | +7.9% (n 416) | n/a | 17, -13.6% | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | nba player_threes over EV>=6% best3 T60 PIN | 175 | +8.2% (+10.1%) | [-9.3, 25.8] | +18.9% (n 138) | +2.13 pts, 87% | 11, -15.0% | +5.8% (n 126) | fails the correction, control failed |
-| PAPER | mlb pitcher_strikeouts under EV>=1% DK T10 PIN | 280 | +4.8% (+6.3%) | [-6.5, 16.1] | +0.9% (n 390) | +1.04 pts, 89% | 189, -4.2% | +0.3% (n 386) | fails the correction, control failed |
+| PAPER | mlb pitcher_strikeouts under EV>=1% DK T10 PIN | 280 | +4.8% (+6.3%) | [-6.5, 16.1] | +0.9% (n 390) | +1.03 pts, 88% | 189, -4.2% | +0.3% (n 386) | fails the correction, control failed |
 | PAPER | nba player_rebounds under EV>=3% DK T10 PIN | 147 | +4.9% (+6.4%) | [-11.0, 20.8] | +0.2% (n 339) | +1.27 pts, 79% | 42, +10.2% | +4.4% (n 212) | fails the correction, control failed |
 | PAPER | nba player_rebounds under line gap 0.5-1 DK T10 PIN | 680 | +1.9% (+3.2%) |  | +1.3% (n 682) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | nba ALL both EV>=5% DK T60 PIN | 332 | +3.3% (+4.9%) | [-8.4, 15.1] | +6.7% (n 377) | +1.38 pts, 78% | 63, +9.8% | +2.0% (n 473) | fails the correction, control failed |
@@ -104,17 +104,17 @@ Bar: docs/research/PROPS_SEARCH_PREREG_1210.md. Data snapshot: main `dd83b77526`
 | PAPER | mlb batter_hits over EV>=5% best3 T10 CONS | 117 | +0.2% (+2.3%) | [-26.0, 26.4] | +2.2% (n 523) | n/a | 0, n/a | n/a (n 0) | fails the correction, CLV n/a, control failed |
 | PAPER | nba ALL under EV>=5% FD T60 PIN | 206 | +17.9% (+19.7%) | [4.0, 31.8] | -3.0% (n 163) | +1.10 pts, 73% | 29, +7.7% | +8.9% (n 315) | train fails, fails the correction, control failed |
 | PAPER | nba player_points_rebounds_assists both EV>=3% best3 T60 PIN | 111 | +21.6% (+23.3%) | [3.9, 39.2] | -13.3% (n 139) | +0.56 pts, 67% | 20, +19.8% | +8.8% (n 188) | train fails, fails the correction, control failed |
+| PAPER | mlb batter_home_runs over EV>=4% CZR T60 PIN | 276 | +37.6% (+41.1%) | [6.4, 68.8] | n/a (n 0) | +1.43 pts, 98% | 485, -27.8% | n/a (n 0) | train fails, fails the correction, control failed |
+| PAPER | mlb batter_home_runs both EV>=4% CZR T60 PIN | 276 | +37.6% (+41.1%) | [6.4, 68.8] | n/a (n 0) | +1.43 pts, 98% | 485, -27.8% | n/a (n 0) | train fails, fails the correction, control failed |
+| PAPER | mlb ALL both EV>=4% CZR T60 PIN | 292 | +35.5% (+39.0%) | [5.9, 65.2] | n/a (n 0) | +1.45 pts, 97% | 487, -27.7% | -8.9% (n 24) | train fails, fails the correction, control failed |
+| PAPER | mlb ALL over EV>=4% CZR T60 PIN | 280 | +35.6% (+39.1%) | [4.8, 66.5] | n/a (n 0) | +1.42 pts, 98% | 487, -27.7% | -100.0% (n 5) | train fails, fails the correction, control failed |
 | PAPER | nhl player_goal_scorer_anytime over EV>=10% DK T10 PIN | 221 | +62.5% (+66.8%) | [6.2, 118.7] | -0.2% (n 72) | +6.63 pts, 100% | 104, +42.2% | +276.1% (n 53) | train fails, fails the correction, control failed |
 | PAPER | nhl player_goal_scorer_anytime both EV>=10% DK T10 PIN | 221 | +62.5% (+66.8%) | [6.2, 118.7] | -0.2% (n 72) | +6.63 pts, 100% | 104, +42.2% | +276.1% (n 53) | train fails, fails the correction, control failed |
 | PAPER | nhl ALL over EV>=10% DK T10 PIN | 225 | +61.1% (+65.4%) | [5.9, 116.3] | +7.7% (n 99) | +6.58 pts, 100% | 149, +28.9% | +269.1% (n 54) | train fails, fails the correction, control failed |
-| PAPER | mlb ALL under EV>=2% DK T60 PIN | 168 | +16.2% (+17.9%) | [1.5, 30.8] | n/a (n 0) | +1.34 pts, 88% | 153, -2.2% | +13.1% (n 227) | train fails, fails the correction, control failed |
-| PAPER | mlb batter_home_runs over EV>=4% CZR T60 PIN | 110 | +52.8% (+56.6%) | [5.1, 100.6] | n/a (n 0) | +1.25 pts, 96% | 485, -27.8% | n/a (n 0) | train fails, fails the correction, control failed |
-| PAPER | mlb batter_home_runs both EV>=4% CZR T60 PIN | 110 | +52.8% (+56.6%) | [5.1, 100.6] | n/a (n 0) | +1.25 pts, 96% | 485, -27.8% | n/a (n 0) | train fails, fails the correction, control failed |
-| PAPER | mlb ALL both EV>=4% CZR T60 PIN | 113 | +50.6% (+54.3%) | [4.0, 97.2] | n/a (n 0) | +1.25 pts, 95% | 487, -27.7% | -31.1% (n 3) | train fails, fails the correction, control failed |
-| PAPER | mlb ALL over EV>=4% CZR T60 PIN | 112 | +50.1% (+53.8%) | [3.1, 97.1] | n/a (n 0) | +1.27 pts, 96% | 487, -27.7% | -100.0% (n 2) | train fails, fails the correction, control failed |
-| PAPER | mlb batter_home_runs over EV>=4% CZR T10 PIN | 265 | +34.0% (+37.4%) | [0.4, 67.6] | -5.7% (n 2738) | +1.25 pts, 96% | 504, -21.2% | n/a (n 0) | train fails, fails the correction, control failed |
+| PAPER | mlb batter_home_runs over EV>=4% CZR T10 PIN | 265 | +34.0% (+37.4%) | [0.4, 67.6] | -5.7% (n 2738) | +1.43 pts, 98% | 504, -21.2% | n/a (n 0) | train fails, fails the correction, control failed |
+| PAPER | mlb batter_home_runs both EV>=4% CZR T10 PIN | 265 | +34.0% (+37.4%) | [0.4, 67.6] | -5.7% (n 2738) | +1.43 pts, 98% | 504, -21.2% | n/a (n 0) | train fails, fails the correction, control failed |
 
-Calls across all cells with test n >= 100: {'DEAD': 1819, 'PAPER': 606}.
+Calls across all cells with test n >= 100: {'DEAD': 1914, 'PAPER': 580}.
 
 ## Forward check: the 3 lanes live from 12/10 (live rule unit: every Pinnacle line, best of FD / DK / Caesars, net of the Novig fee)
 
@@ -175,12 +175,12 @@ Reconcile vs sharp/props_paper_lanes.flag() replayed on the same T-10 snapshots:
 ## Rerun
 
 ```
-git checkout dd83b77526 -- data/oddsapi/derivs data/boxscores          # the data snapshot
+git checkout 1e3fd8f8d4 -- data/oddsapi/derivs data/boxscores          # the data snapshot
 for s in nba nhl nfl mlb wnba; do python3 sharp/research/props_search_build.py $s . /tmp/ps; done
 python3 sharp/research/props_search_score.py /tmp/ps --count
 python3 sharp/research/props_search_score.py /tmp/ps --out /tmp/ps
 python3 sharp/research/props_search_score.py /tmp/ps --control N1 50 --out /tmp/ps      # also N2 20, N2b 20, N3 10
-python3 sharp/research/props_search_report.py /tmp/ps . dd83b77526
+python3 sharp/research/props_search_report.py /tmp/ps . 1e3fd8f8d4
 ```
 
 ## Coverage used
@@ -190,5 +190,5 @@ python3 sharp/research/props_search_report.py /tmp/ps . dd83b77526
 | nba | 2025-04-10 | 2026-06-15 | 4289 | {'T10': 647799, 'T60': 267818, 'T180': 74909} | {'T10': '2026-12-09', 'T60': '2026-12-09', 'T180': '2026-11-09'} |
 | nhl | 2025-04-02 | 2026-06-15 | 4704 | {'T10': 487697, 'T60': 340401} | {'T10': '2026-12-09', 'T60': '2026-12-09'} |
 | nfl | 2025-09-15 | 2026-11-09 | 978 | {'T10': 78168, 'T60': 32508, 'T180': 18562, 'T360': 41946} | {'T10': '2026-12-08', 'T60': '2026-12-08', 'T180': '2026-11-09', 'T360': '2026-11-09'} |
-| mlb | 2024-10-18 | 2026-06-15 | 8758 | {'T10': 1008402, 'T60': 40313} | {'T10': '2026-10-29', 'T60': '2026-10-29'} |
+| mlb | 2024-10-18 | 2026-06-15 | 8762 | {'T10': 1008402, 'T60': 83970} | {'T10': '2026-10-29', 'T60': '2026-10-29'} |
 | wnba | 2025-05-17 | 2026-06-15 | 814 | {'T10': 20623, 'T60': 10599} | {'T10': '2025-10-11', 'T60': '2025-10-11'} |
