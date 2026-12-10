@@ -1,0 +1,101 @@
+name: props archive (daily)
+# 12/9 props data audit (docs/research/PROPS_DATA_AUDIT_1209.md): the prop snapshot archive (oddsapi_derivs.yml --props) and the box scores
+# (box_scores.yml) were dispatch-only backfills, last run 11/6-11/9, so this NBA/NHL season, NFL after 11/9 and the 2026 MLB season were
+# never archived, and only threes/SOG/saves/rush/ATD had an early (CLV) snapshot. This job keeps them current every morning:
+#   box      ESPN box scores for every final in hist_schedule.json (free)
+#   t15      every prop market, 10 min before the start (the props_test / edge-hunt archive)           -> <sport>_props.jsonl.gz
+#   core60   Pinnacle-quoted prop markets 60 min before the start, from 2025-01-01 (CLV vs the T-15)    -> <sport>_props_core_t60m.jsonl.gz
+#   extra    alternates + markets never pulled (turnovers, goals, TDs, tackles), from 2026-09-01        -> <sport>_props_extra.jsonl.gz
+# Resumable: games already in a file are skipped, so the first run is the backfill and later runs pull only new finals.
+# Budget: --floor 12000000 stops every pull once Odds API credits fall under 12M (14.97M on 12/10: at most ~20% can go here).
+# Backfill estimate ~1.1M credits; steady state ~5-6k a day in season. The push trigger runs it once when this file lands on main.
+on:
+  schedule:
+    - cron: '37 10 * * *'      # 5:37 AM ET, after the late finals
+  push:
+    branches: [main]
+    paths: ['.github/workflows/props_archive.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: props-archive, cancel-in-progress: false}
+jobs:
+  box:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [nba, nhl, nfl, mlb, wnba]
+    steps:
+      - uses: actions/checkout@v4
+      - name: box scores
+        shell: bash {0}
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          push() {
+            git add data/boxscores/${{ matrix.sport }}.jsonl.gz
+            git commit -q -m "box scores (archive): ${{ matrix.sport }} $(date -u +%Y-%m-%dT%H:%M)" || return 0
+            for i in 1 2 3 4 5 6 7 8; do
+              if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then return 0; fi
+              git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+            done
+            echo "::error::box ${{ matrix.sport }}: push failed 8 times"; return 1
+          }
+          for pass in 1 2 3 4; do
+            out=$(python3 loggers/box_scores.py ${{ matrix.sport }} --max-s 1500 2>&1); echo "$out"
+            push || exit 1
+            echo "$out" | grep -qE " 0 to pull|wrote 0$" && break
+          done
+  props:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - sport: nba
+            core: player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists,player_double_double
+            extra: player_turnovers,player_blocks_steals,player_points_alternate,player_rebounds_alternate,player_assists_alternate,player_threes_alternate
+          - sport: nhl
+            core: player_points,player_goal_scorer_anytime,player_shots_on_goal,player_assists,player_total_saves
+            extra: player_goals,player_points_alternate,player_assists_alternate,player_shots_on_goal_alternate,player_total_saves_alternate
+          - sport: nfl
+            core: player_pass_yds,player_pass_tds,player_pass_completions,player_pass_attempts,player_pass_interceptions,player_rush_yds,player_rush_attempts,player_receptions,player_reception_yds,player_anytime_td
+            extra: player_rush_tds,player_reception_tds,player_tackles_assists,player_sacks,player_pass_yds_alternate,player_pass_tds_alternate,player_rush_yds_alternate,player_reception_yds_alternate,player_receptions_alternate
+          - sport: mlb
+            core: pitcher_strikeouts,pitcher_hits_allowed,pitcher_earned_runs,pitcher_outs,batter_home_runs
+            extra: batter_strikeouts,batter_singles,pitcher_strikeouts_alternate,pitcher_outs_alternate
+          - sport: wnba
+            core: player_points,player_rebounds,player_assists,player_threes
+            extra: ''
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull t15 / core60 / extra, committing every 30 minutes
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        shell: bash {0}
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          sp=${{ matrix.sport }}
+          push() {
+            git add -A -- "data/oddsapi/derivs/${sp}_props*.jsonl.gz"
+            git commit -q -m "props archive: $sp $1 $(date -u +%Y-%m-%dT%H:%M)" || return 0
+            for i in 1 2 3 4 5 6 7 8; do
+              if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then return 0; fi
+              git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+            done
+            echo "::error::props archive $sp $1: push failed 8 times"; return 1
+          }
+          pull() {      # $1 label, rest = oddsapi_derivs.py args; loops past the 30-minute checkpoint timeout until finished
+            label=$1; shift
+            while [ $(date +%s) -lt $END ]; do
+              rc=0; timeout 1800 python3 loggers/oddsapi_derivs.py $sp --props "$@" --newest-first --floor 12000000 || rc=$?
+              push "$label" || return 1
+              [ $rc -eq 124 ] || return $rc
+            done
+          }
+          END=$(( $(date +%s) + 20400 )); fail=0
+          pull t15 || fail=1
+          pull core60 --early 60 --tag core --since 2025-01-01 --markets "${{ matrix.core }}" || fail=1
+          if [ -n "${{ matrix.extra }}" ]; then pull extra --tag extra --since 2026-09-01 --markets "${{ matrix.extra }}" || fail=1; fi
+          exit $fail

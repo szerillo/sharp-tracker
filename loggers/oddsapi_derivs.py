@@ -49,6 +49,17 @@ if '--props' in sys.argv: PLAN = PROPS
 # 11/8: --markets a,b pulls only those markets (an early props snapshot for the rules that fire, without paying for every prop market)
 if '--markets' in sys.argv: PLAN = {k: sys.argv[sys.argv.index('--markets') + 1] for k in PLAN}
 SINCE = '2023-05-03'
+# 12/9 (props data audit): --since D pulls only games from D on (cheap backfills); --tag T writes <sport>_props_<tag>[_tNm].jsonl.gz so a new
+# market list never shares a file (and a done set) with an old one: a game already in a file is skipped, so adding markets to an existing
+# file would silently never pull them.
+if '--since' in sys.argv: SINCE = sys.argv[sys.argv.index('--since') + 1]
+
+
+def out_suffix(argv, early=None):
+    s = '_full' if '--full' in argv else '_props' if '--props' in argv else '_curve' if '--curve' in argv else '_quarters' if '--quarters' in argv else ''
+    if '--tag' in argv: s = s + '_' + argv[argv.index('--tag') + 1]
+    if early: s = f'_early{early}' if s == '_full' else s + f'_t{early}m'
+    return s
 
 
 def arg(name, default):
@@ -92,9 +103,8 @@ def get(url):
 
 def main():
     if not KEY: raise SystemExit('ODDS_API_KEY not set')
-    floor = int(arg('--floor', '12000')); sports = [a for a in sys.argv[1:] if a in PLAN]; suffix = '_full' if '--full' in sys.argv else '_props' if '--props' in sys.argv else '_curve' if '--curve' in sys.argv else '_quarters' if '--quarters' in sys.argv else ''
+    floor = int(arg('--floor', '12000')); sports = [a for a in sys.argv[1:] if a in PLAN]; suffix = out_suffix(sys.argv, EARLY)
     if EARLY:      # 11/6: an early snapshot also carries the full-game total and spread of that moment (the curve is built from them)
-        suffix = f'_early{EARLY}' if suffix == '_full' else suffix + f'_t{EARLY}m'
         if '--full' in sys.argv: PLAN.update({k: 'totals,spreads,' + v for k, v in PLAN.items() if not v.startswith('totals,spreads')})
     os.makedirs(OUTD, exist_ok=True); conn = sqlite3.connect(DB) if os.path.exists(DB) else None
     now = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
