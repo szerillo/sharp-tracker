@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T00:52:43Z",
+ "built": "2026-12-11T01:00:48Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -170,6 +170,56 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0xe629dd80d1b1dec48977193342f18153290d5e65994a4091c3dcc8e08e0c811e",
+   "slug": "nfl-min-ne-2026-12-11",
+   "title": "Vikings vs. Patriots",
+   "mtype": "ml",
+   "start": "2026-12-11T01:15:00Z",
+   "bet": "Patriots ML",
+   "side": "Patriots",
+   "flagged": "2026-12-11T00:58:34Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 132,
+   "usd": 2378,
+   "paid": 0.32,
+   "ask": 0.32,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-min-ne-2026-12-11",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873109",
+   "sport": "nfl",
+   "league": null,
+   "away": "MIN",
+   "home": "NE",
+   "away_name": "Minnesota Vikings",
+   "home_name": "New England Patriots",
+   "game_start": "2026-12-11T01:15Z",
+   "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.3126,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-11T00:04:07Z",
+    "fair": 0.3126,
+    "q": {
+     "Novig": 0.3215,
+     "DK": 0.3279,
+     "FD": 0.3333,
+     "Caesars": 0.3413
+    }
+   }
   },
   {
    "cond": "0x01c555d38cdcad67713e78e254c8c84732000000000000000000000000000000",
@@ -621,7 +671,7 @@
    "best_rank": 104,
    "usd": 227,
    "paid": 0.55,
-   "ask": 0.59,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -662,7 +712,7 @@
    "best_rank": 104,
    "usd": 146,
    "paid": 0.41,
-   "ask": 0.45,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -1140,7 +1190,7 @@
    "best_rank": 104,
    "usd": 109,
    "paid": 0.48,
-   "ask": 0.54,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-por-dal-2026-12-10",
    "other": {
@@ -1149,7 +1199,7 @@
     "usd": 5979,
     "first": "2026-12-10T17:51:11Z"
    },
-   "exit_bid": 0.53,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401938765",
@@ -1168,7 +1218,7 @@
    "money_with": true,
    "grade": "watch",
    "fair_board": 0.4986,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1187,7 +1237,7 @@
    "best_rank": 43,
    "usd": 7327,
    "paid": 0.717,
-   "ask": 0.73,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-tor-mil-2026-12-10",
    "other": {
@@ -1196,7 +1246,7 @@
     "usd": 5573,
     "first": "2026-12-10T23:40:01Z"
    },
-   "exit_bid": 0.72,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937112",
@@ -1464,18 +1514,6 @@
     "usd": 2382
    }
   },
-  "401938765:nba_roadtrip_over": {
-   "with": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 109
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 5979
-   }
-  },
   "401873121:nfl_road_dog_7510": {
    "with": null,
    "against": {
@@ -1484,36 +1522,12 @@
     "usd": 500
    }
   },
-  "401937112:xch_homedog_fade:ml": {
-   "with": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 7327
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 5573
-   }
-  },
   "401873109:xch_homedog_fade:ml": {
    "with": null,
    "against": {
-    "n": 1,
+    "n": 2,
     "best_rank": 132,
-    "usd": 1978
-   }
-  },
-  "401938765:nba_momentum:total": {
-   "with": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 109
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 5979
+    "usd": 2378
    }
   }
  },
@@ -1527,9 +1541,9 @@
   },
   "401873109|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 132,
-    "usd": 1978
+    "usd": 2378
    }
   },
   "401873110|spread": {
@@ -1601,30 +1615,6 @@
     "n": 1,
     "best_rank": 57,
     "usd": 257
-   }
-  },
-  "401937112|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 7327
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 5573
-   }
-  },
-  "401938765|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 109
-   },
-   "under": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 5979
    }
   },
   "401937113|ml": {
