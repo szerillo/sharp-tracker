@@ -1,11 +1,11 @@
 {
- "built": "2026-12-11T04:07:15Z",
+ "built": "2026-12-11T04:36:53Z",
  "record": {
-  "n": 464,
-  "won": 207,
+  "n": 465,
+  "won": 208,
   "lost": 257,
-  "units": -2.06,
-  "roi": -1.8
+  "units": -1.81,
+  "roi": -1.6
  },
  "record_sb4": {
   "n": 11,
@@ -19,11 +19,11 @@
   "rule": "kill if the first 100 graded checkable rows are not positive in both halves",
   "n": 100,
   "all_checkable": {
-   "n": 190,
-   "won": 84,
+   "n": 191,
+   "won": 85,
    "lost": 106,
-   "units": -1.39,
-   "roi": -2.9
+   "units": -1.14,
+   "roi": -2.4
   },
   "half1": {
    "n": 50,
@@ -41,31 +41,5 @@
   },
   "verdict": "KILL (a half is not positive): ask Sean to confirm"
  },
- "rows": [
-  {
-   "key": "401873109|total|under",
-   "sport": "nfl",
-   "event_id": "401873109",
-   "game": "MIN @ NE",
-   "start": "2026-12-11T01:15Z",
-   "market": "total",
-   "side": "under",
-   "line": 39.5,
-   "venue": "Novig",
-   "price": 0.5025,
-   "fair": 0.5211,
-   "fair_power": 0.5223,
-   "venue_fair": 0.4926,
-   "fair_gap": 2.8,
-   "ev": 3.7,
-   "move": 1.9,
-   "flagged": "2026-12-09T16:20:22Z",
-   "venue_ts": "2026-12-09T16:04:45Z",
-   "pin_ts": "2026-12-09T16:04:45Z",
-   "qty_best": 415700,
-   "wide": false,
-   "team": null,
-   "checkable": true
-  }
- ]
+ "rows": []
 }
