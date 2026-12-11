@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T19:34:18Z",
+ "built": "2026-12-11T19:41:31Z",
  "rows": [
   {
    "cond": "0x019bed96fbfbdbb9752e0820ec9625de8e000000000000000000000000000000",
@@ -398,6 +398,44 @@
      "Kalshi": 0.6168
     }
    }
+  },
+  {
+   "cond": "0xa8a3b6c13dca20bf242028d7ea4912012e1e4d9de655e7cc5db632f6ca0e5edf",
+   "slug": "nba-orl-phi-2026-12-12",
+   "title": "Magic vs. 76ers",
+   "mtype": "total",
+   "start": "2026-12-13T00:30:00Z",
+   "bet": "Under 219.5",
+   "side": "Under",
+   "flagged": "2026-12-11T19:40:01Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 184,
+   "paid": 0.63,
+   "ask": 0.63,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910092",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "PHI",
+   "away_name": "Orlando Magic",
+   "home_name": "Philadelphia 76ers",
+   "game_start": "2026-12-13T00:30Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0xc8b07e4c101de4a6f7611a26ef94f0f37d1160b5faa46865d03b10187cb0f64c",
@@ -892,6 +930,48 @@
    "books": null
   },
   {
+   "cond": "0x39b3ff51ae03f9588031210f0c110ebfa9cad838413cb3491e85377e1676ba0a",
+   "slug": "nfl-la-sf-2026-12-13",
+   "title": "Rams vs. 49ers",
+   "mtype": "spread",
+   "start": "2026-12-13T21:25:00Z",
+   "bet": "49ers -9.5",
+   "side": "49ers",
+   "flagged": "2026-12-11T19:39:57Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 3,
+   "usd": 109,
+   "paid": 0.401,
+   "ask": 0.4,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401873120",
+   "sport": "nfl",
+   "league": null,
+   "away": "LAR",
+   "home": "SF",
+   "away_name": "Los Angeles Rams",
+   "home_name": "San Francisco 49ers",
+   "game_start": "2026-12-13T21:25Z",
+   "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0209e22f7f87afebfaef7de660e9260b18000300000000000000000000000000",
    "slug": "epl-lee-ful-2026-12-19",
    "title": "Leeds United FC vs. Fulham FC",
@@ -1066,9 +1146,9 @@
   },
   "401873120:nfl_fade_fav_bye": {
    "with": {
-    "n": 1,
-    "best_rank": 12,
-    "usd": 650
+    "n": 2,
+    "best_rank": 3,
+    "usd": 759
    },
    "against": {
     "n": 1,
@@ -1140,9 +1220,9 @@
   },
   "401873120|spread": {
    "home": {
-    "n": 1,
-    "best_rank": 12,
-    "usd": 650
+    "n": 2,
+    "best_rank": 3,
+    "usd": 759
    },
    "away": {
     "n": 1,
@@ -1193,6 +1273,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 1192
+   }
+  },
+  "401910092|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 184
    }
   },
   "401910093|ml": {
