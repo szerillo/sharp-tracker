@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T16:06:38Z",
+ "built": "2026-12-11T16:15:08Z",
  "rows": [
   {
    "cond": "0x019bed96fbfbdbb9752e0820ec9625de8e000000000000000000000000000000",
@@ -709,6 +709,56 @@
    "books": null
   },
   {
+   "cond": "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18",
+   "slug": "nfl-ten-det-2026-12-13",
+   "title": "Titans vs. Lions",
+   "mtype": "ml",
+   "start": "2026-12-13T18:00:00Z",
+   "bet": "Lions ML",
+   "side": "Lions",
+   "flagged": "2026-12-08T16:14:18Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 12,
+   "usd": 323,
+   "paid": 0.8,
+   "ask": 0.82,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-ten-det-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873117",
+   "sport": "nfl",
+   "league": null,
+   "away": "TEN",
+   "home": "DET",
+   "away_name": "Tennessee Titans",
+   "home_name": "Detroit Lions",
+   "game_start": "2026-12-13T18:00Z",
+   "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "inside_fair": false,
+   "fair_board": 0.8088,
+   "books": {
+    "at": "2026-12-11T15:06:35Z",
+    "fair": 0.824,
+    "q": {
+     "Kalshi": 0.8208,
+     "Novig": 0.8244,
+     "Caesars": 0.8333,
+     "FD": 0.8485
+    }
+   }
+  },
+  {
    "cond": "0x54e77f688b5a279641b7b0abc9599dfb649156dd5cb35f59a45eec3fb12f8673",
    "slug": "nba-tor-okc-2026-12-13",
    "title": "Raptors vs. Thunder",
@@ -878,63 +928,6 @@
    "inside_fair": false,
    "fair_board": 0.4481,
    "books": null
-  },
-  {
-   "cond": "0x5ff20b6ea51a62cc0e8775b36d704e392f115f86748c5b83789e4a6cb1d99a18",
-   "slug": "nfl-ten-det-2026-12-13",
-   "title": "Titans vs. Lions",
-   "mtype": "ml",
-   "start": "2026-12-13T18:00:00Z",
-   "bet": "Lions ML",
-   "side": "Lions",
-   "flagged": "2026-12-08T16:14:18Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 12,
-   "usd": 323,
-   "paid": 0.8,
-   "ask": 0.82,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-ten-det-2026-12-13",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.5,
-    "now": 19.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401873117",
-   "sport": "nfl",
-   "league": null,
-   "away": "TEN",
-   "home": "DET",
-   "away_name": "Tennessee Titans",
-   "home_name": "Detroit Lions",
-   "game_start": "2026-12-13T18:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move",
-    "big money"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.8088,
-   "books": {
-    "at": "2026-12-11T15:06:35Z",
-    "fair": 0.824,
-    "q": {
-     "Kalshi": 0.8208,
-     "Novig": 0.8244,
-     "Caesars": 0.8333,
-     "FD": 0.8485
-    }
-   }
   },
   {
    "cond": "0x8cdc6211f055dc11e8cb92d8c41c70fe05ed4cd0b517c91c7b45378aefa97f2c",
@@ -1239,6 +1232,13 @@
     "n": 1,
     "best_rank": 143,
     "usd": 591
+   }
+  },
+  "401926231|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 142
    }
   },
   "401911710|spread": {
