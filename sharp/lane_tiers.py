@@ -65,7 +65,8 @@ PROPS_LIVE_FROM = '2026-12-10T05:00:00Z'
 # nfl_pass_td_gap stays live at 0.25u: PROPS_LANE_SIZE overrides the 0.5u props default for that lane only; the auto-bettor reads it from the
 # props_live row (size_u) via tools/betting/props_scan.py (unit_dollars).
 PROPS_TO_PAPER_1210 = {'nba_points_under_gap': 'paper 12/10 (Sean)'}
-PROPS_LANE_SIZE = {'nfl_pass_td_gap': 0.25}
+# 12/10 ~18:56 ET (Sean): nhl_assists_gap starts at 0.25u too (was the 0.5u props default).
+PROPS_LANE_SIZE = {'nfl_pass_td_gap': 0.25, 'nhl_assists_gap': 0.25}
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210))
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
@@ -222,7 +223,7 @@ PROPS_HALF_FROM = '2026-12-10T06:00:00Z'
 
 
 def prop_size_u(lane):
-    """Live props size in units: the lane's override (PROPS_LANE_SIZE, 12/10: nfl_pass_td_gap 0.25u) or the 0.5u props default."""
+    """Live props size in units: the lane's override (PROPS_LANE_SIZE, 12/10: nfl_pass_td_gap + nhl_assists_gap 0.25u) or the 0.5u props default."""
     return PROPS_LANE_SIZE.get(lane, PROPS_LIVE_SIZE)
 
 

@@ -25,9 +25,9 @@ class Lanes1210(unittest.TestCase):
 
     def test_pass_td_quarter_unit_others_half(self):
         self.assertEqual(LT.prop_size_u('nfl_pass_td_gap'), 0.25)
-        self.assertEqual(LT.prop_size_u('nhl_assists_gap'), 0.5); self.assertEqual(LT.prop_size_u('nba_threes_under_gap'), 0.5)
+        self.assertEqual(LT.prop_size_u('nhl_assists_gap'), 0.25); self.assertEqual(LT.prop_size_u('nba_threes_under_gap'), 0.5)
         self.assertEqual(LT.size(LT.apply(prop()), 0.25), 0.25)
-        self.assertEqual(LT.size(LT.apply(prop(id='pl:e|player_assists|Y|0.5|over', rule='nhl_assists_gap', sport='nhl')), 0.25), 0.5)
+        self.assertEqual(LT.size(LT.apply(prop(id='pl:e|player_assists|Y|0.5|over', rule='nhl_assists_gap', sport='nhl')), 0.25), 0.25)
 
     def test_board_rows_carry_size_u(self):
         src = open(os.path.join(ROOT, 'sharp', 'props_live.py')).read()
