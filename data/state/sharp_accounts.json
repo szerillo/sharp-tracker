@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T00:37:21Z",
+ "built": "2026-12-11T00:45:08Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -393,6 +393,9 @@
    "home_name": "LA Clippers",
    "game_start": "2026-12-11T03:30Z",
    "side_std": "under",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -659,7 +662,7 @@
    "best_rank": 104,
    "usd": 146,
    "paid": 0.41,
-   "ask": 0.46,
+   "ask": 0.45,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -1111,6 +1114,9 @@
    "home_name": "Miami Heat",
    "game_start": "2026-12-11T00:30Z",
    "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -1497,6 +1503,18 @@
     "best_rank": 132,
     "usd": 1978
    }
+  },
+  "401938765:nba_momentum:total": {
+   "with": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 109
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 5979
+   }
   }
  },
  "by_event": {
@@ -1722,6 +1740,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 174
+   }
+  },
+  "401919011|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 135
    }
   },
   "401909701|ml": {
