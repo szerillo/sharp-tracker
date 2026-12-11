@@ -1,6 +1,6 @@
 {
  "job": "prices-soccer",
- "built": "2026-12-11T11:05:07Z",
+ "built": "2026-12-11T11:27:04Z",
  "sources": {
   "ESPN": {
    "requests": 45,
@@ -10,18 +10,19 @@
    "outcomes": {
     "ok": 45
    },
-   "last_ok": "2026-12-11T11:05:07Z",
+   "last_ok": "2026-12-11T11:27:04Z",
    "stale_since": null
   },
   "Pinnacle": {
-   "requests": 18,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 19,
+   "failed": 1,
+   "share": 0.053,
    "failing": false,
    "outcomes": {
-    "ok": 18
+    "ok": 18,
+    "blocked": 1
    },
-   "last_ok": "2026-12-11T11:05:07Z",
+   "last_ok": "2026-12-11T11:27:04Z",
    "stale_since": null
   },
   "Action Network": {
@@ -32,7 +33,7 @@
    "outcomes": {
     "ok": 24
    },
-   "last_ok": "2026-12-11T11:05:07Z",
+   "last_ok": "2026-12-11T11:27:04Z",
    "stale_since": null
   }
  },
