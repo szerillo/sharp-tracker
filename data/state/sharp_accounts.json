@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T03:22:48Z",
+ "built": "2026-12-11T03:37:25Z",
  "rows": [
   {
    "cond": "0x14c495f621539a7b547303386f55b5c272cd3a90682bd9e05dc1ad6c291c332f",
@@ -299,7 +299,7 @@
    "game_start": "2026-12-11T03:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.5427,
    "inside_fair": null,
@@ -532,7 +532,7 @@
    "best_rank": 104,
    "usd": 227,
    "paid": 0.55,
-   "ask": 0.57,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -1154,11 +1154,8 @@
    "home_name": "Los Angeles Lakers",
    "game_start": "2026-12-11T03:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "fair_board": 0.317,
    "inside_fair": null,
@@ -1201,9 +1198,6 @@
    "home_name": "Sacramento Kings",
    "game_start": "2026-12-11T03:00Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -1227,7 +1221,7 @@
    "best_rank": 43,
    "usd": 1807,
    "paid": 0.53,
-   "ask": 0.55,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-hou-lac-2026-12-10",
    "other": {
@@ -1236,7 +1230,7 @@
     "usd": 2193,
     "first": "2026-12-11T03:00:28Z"
    },
-   "exit_bid": 0.54,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401937117",
@@ -1378,15 +1372,15 @@
     "clv": -0.12
    }
   },
-  "n": 716,
-  "won": 345,
+  "n": 719,
+  "won": 347,
   "units": -16.84,
   "by_grade": {
    "A": {
-    "n": 479,
-    "won": 219,
+    "n": 481,
+    "won": 220,
     "units": -16.71,
-    "clv": -0.12
+    "clv": -0.14
    },
    "B": {
     "n": 155,
@@ -1395,18 +1389,18 @@
     "clv": -0.67
    },
    "watch": {
-    "n": 82,
-    "won": 34,
+    "n": 83,
+    "won": 35,
     "units": -2.09,
     "clv": -0.06
    }
   },
-  "units_1u": -29.76,
-  "clv": -0.24,
-  "n_venue": 403,
+  "units_1u": -28.95,
+  "clv": -0.25,
+  "n_venue": 404,
   "units_venue": -6.21,
-  "clv_venue": 1.03,
-  "clv_poly_same": -0.42
+  "clv_venue": 1.01,
+  "clv_poly_same": -0.45
  },
  "sys_tags": {
   "401873118:nfl_fade_fav_bye": {
@@ -1439,18 +1433,6 @@
     "n": 1,
     "best_rank": 58,
     "usd": 136
-   }
-  },
-  "401937117:nba_roadtrip_over": {
-   "with": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 2193
-   },
-   "against": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 2382
    }
   },
   "401873121:nfl_road_dog_7510": {
@@ -1532,25 +1514,6 @@
     "n": 1,
     "best_rank": 57,
     "usd": 257
-   }
-  },
-  "401937117|total": {
-   "under": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 2382
-   },
-   "over": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 2193
-   }
-  },
-  "401937117|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 1006
    }
   },
   "401909456|ml": {
