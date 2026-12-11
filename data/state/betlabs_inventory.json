@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T22:26:37Z",
+ "built": "2026-12-11T11:59:11Z",
  "source": "window.analyticsData.AllScreens on any Bet Labs screen page (Tested:/Tracked: only)",
  "total": 32,
  "screens": [
@@ -44,7 +44,7 @@
    "filters": "Home Team Game Number 9..82, Home Team Win % 0..40, Over / Under Under, SeasonType Regular, Visitor Team Win % 30..45",
    "grade": "D",
    "roi": -1.1,
-   "record": "982-951",
+   "record": "983-952",
    "rule": "nba_badteams_under",
    "status": "DIFFERENT FILTERS",
    "note": "fixed: was visitor margin -7 to -2 and home win% at home",
@@ -107,8 +107,8 @@
    "bet": "total over",
    "filters": "Over / Under Over, SeasonType Regular, Visitor Prev Game Home/AwayStreak 3..30",
    "grade": "D",
-   "roi": -2.9,
-   "record": "1699-1698",
+   "roi": -3,
+   "record": "1700-1701",
    "rule": "nba_roadtrip_over",
    "status": "DIFFERENT FILTERS",
    "note": "fixed: Bet Labs' filter is the visitor's previous-game HOME streak 3+ (off a 3+ game homestand), not a road trip as the name says; the tool now fires on the filter",
