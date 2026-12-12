@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T17:28:07Z",
+ "built": "2026-12-12T17:36:57Z",
  "rows": [
   {
    "cond": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
@@ -131,7 +131,7 @@
    "best_rank": 149,
    "usd": 14327,
    "paid": 0.56,
-   "ask": 0.58,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/epl-mac-che-2026-12-12-more-markets",
    "other": null,
@@ -215,7 +215,7 @@
    "best_rank": 49,
    "usd": 1219,
    "paid": 0.539,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-smu-minnst-2026-12-12",
    "other": null,
@@ -231,7 +231,7 @@
    "game_start": "2026-12-12T18:30Z",
    "side_std": "under",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "fair_board": null,
    "inside_fair": null,
@@ -651,7 +651,7 @@
    "best_rank": 104,
    "usd": 196,
    "paid": 0.45,
-   "ask": 0.46,
+   "ask": 0.44,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -1258,6 +1258,9 @@
    "home_name": "San Francisco 49ers",
    "game_start": "2026-12-13T21:25Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -1297,6 +1300,9 @@
    "home_name": "San Francisco 49ers",
    "game_start": "2026-12-13T21:25Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -1729,20 +1735,20 @@
     "clv": -0.35
    },
    "outside": {
-    "n": 241,
-    "won": 119,
-    "units": -1.98,
-    "clv": -0.12
+    "n": 242,
+    "won": 120,
+    "units": -1.73,
+    "clv": -0.11
    }
   },
-  "n": 730,
-  "won": 350,
-  "units": -16.84,
+  "n": 731,
+  "won": 351,
+  "units": -16.59,
   "by_grade": {
    "A": {
-    "n": 486,
-    "won": 221,
-    "units": -16.71,
+    "n": 487,
+    "won": 222,
+    "units": -16.46,
     "clv": -0.16
    },
    "B": {
@@ -1758,10 +1764,10 @@
     "clv": 0.07
    }
   },
-  "units_1u": -32.28,
+  "units_1u": -31.28,
   "clv": -0.25,
-  "n_venue": 410,
-  "units_venue": -6.21,
+  "n_venue": 411,
+  "units_venue": -5.95,
   "clv_venue": 1.01,
   "clv_poly_same": -0.43
  },
@@ -1983,6 +1989,13 @@
     "usd": 511
    }
   },
+  "401892910|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 355
+   }
+  },
   "401892912|ml": {
    "away": {
     "n": 1,
@@ -2128,13 +2141,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 5370
-   }
-  },
-  "401878742|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 149,
-    "usd": 14327
    }
   }
  },
