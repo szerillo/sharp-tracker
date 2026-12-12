@@ -14045,5 +14045,57 @@
 "fair": 0.68542,
 "edge_pts": -0.6,
 "why": "Novig home side mid 0.318 inside T-1.1h; audit band 20-35c"
+},
+"401892916:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "bf21c12aea14",
+"ts": "2026-12-12T08:07:37Z",
+"market": "total",
+"side": "over",
+"line": 5.5,
+"venue": "DK",
+"price": -125,
+"fair": 0.53774,
+"edge_pts": -1.78,
+"why": "home DET has lost 6 straight, season over rate 42%: over (mined angle)"
+},
+"401892916:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "e95fdd3ccbef",
+"ts": "2026-12-12T08:07:37Z",
+"market": "spread",
+"side": "away",
+"line": -1.5,
+"venue": "Novig",
+"price": 131,
+"fair": 0.42076,
+"edge_pts": -1.16,
+"why": "FLA off a win, home DET has lost 6 straight: road puck line (mined angle)"
+},
+"401892928:nhl_pl_fav_gap": {
+"tag": "nhl_pl_fav_gap",
+"fill_id": "01fca3028ea5",
+"ts": "2026-12-12T08:07:37Z",
+"market": "spread",
+"side": "home",
+"line": -1.5,
+"venue": "Kalshi",
+"price": 159,
+"fair": null,
+"edge_pts": null,
+"why": "favorite MTL is 45% (15-18) but opponent EDM is 67% (23-11): opponent's win% higher by 22 pts"
+},
+"401892928:nhl_pl_fav_strong_opp": {
+"tag": "nhl_pl_fav_strong_opp",
+"fill_id": "2769c41f0e3d",
+"ts": "2026-12-12T08:07:37Z",
+"market": "spread",
+"side": "home",
+"line": -1.5,
+"venue": "Kalshi",
+"price": 159,
+"fair": null,
+"edge_pts": null,
+"why": "opponent EDM wins 67% (23-11); favorite MTL -1.5 against a strong team"
 }
 }
