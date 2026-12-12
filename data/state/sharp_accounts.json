@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:52:53Z",
+ "built": "2026-12-12T14:06:36Z",
  "rows": [
   {
    "cond": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 132,
    "usd": 279,
    "paid": 0.49,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/bun-dor-aug-2026-12-12-more-markets",
    "other": null,
@@ -102,7 +102,7 @@
    "best_rank": 132,
    "usd": 663,
    "paid": 0.56,
-   "ask": 0.59,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-new-2026-12-12-more-markets",
    "other": null,
@@ -453,6 +453,56 @@
    }
   },
   {
+   "cond": "0xa251be071de8f3b1c79fb5858a738fe58c5c5b7ceac28f313d78b938a5b61940",
+   "slug": "nba-orl-phi-2026-12-12",
+   "title": "Magic vs. 76ers",
+   "mtype": "ml",
+   "start": "2026-12-13T00:30:00Z",
+   "bet": "76ers ML",
+   "side": "76ers",
+   "flagged": "2026-12-11T04:07:21Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 1192,
+   "paid": 0.58,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910092",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "PHI",
+   "away_name": "Orlando Magic",
+   "home_name": "Philadelphia 76ers",
+   "game_start": "2026-12-13T00:30Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.5791,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-12T08:18:45Z",
+    "fair": 0.5791,
+    "q": {
+     "Novig": 0.5873,
+     "Kalshi": 0.5971,
+     "Caesars": 0.6032,
+     "DK": 0.6078
+    }
+   }
+  },
+  {
    "cond": "0xa8a3b6c13dca20bf242028d7ea4912012e1e4d9de655e7cc5db632f6ca0e5edf",
    "slug": "nba-orl-phi-2026-12-12",
    "title": "Magic vs. 76ers",
@@ -468,7 +518,7 @@
    "best_rank": 104,
    "usd": 184,
    "paid": 0.63,
-   "ask": 0.61,
+   "ask": 0.62,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
    "other": null,
@@ -806,8 +856,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.4815,
    "inside_fair": false,
+   "fair_board": 0.4815,
    "books": {
     "at": "2026-12-12T07:25:55Z",
     "fair": 0.4815,
@@ -1058,7 +1108,7 @@
    "best_rank": 43,
    "usd": 703,
    "paid": 0.61,
-   "ask": 0.66,
+   "ask": 0.65,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-okc-2026-12-13",
    "other": null,
@@ -1338,16 +1388,16 @@
    "best_rank": 43,
    "usd": 279,
    "paid": 0.29,
-   "ask": 0.37,
+   "ask": 0.36,
    "status": "other side",
    "link": "https://polymarket.us/event/bun-stu-uni-2026-12-12",
    "other": {
     "n_accounts": 1,
     "best_rank": 43,
-    "usd": 408,
+    "usd": 2411,
     "first": "2026-12-12T13:09:45Z"
    },
-   "exit_bid": 0.36,
+   "exit_bid": 0.35,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401884708",
@@ -1409,63 +1459,6 @@
    "fair_board": 0.4319,
    "inside_fair": true,
    "books": null
-  },
-  {
-   "cond": "0xa251be071de8f3b1c79fb5858a738fe58c5c5b7ceac28f313d78b938a5b61940",
-   "slug": "nba-orl-phi-2026-12-12",
-   "title": "Magic vs. 76ers",
-   "mtype": "ml",
-   "start": "2026-12-13T00:30:00Z",
-   "bet": "76ers ML",
-   "side": "76ers",
-   "flagged": "2026-12-11T04:07:21Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 1192,
-   "paid": 0.58,
-   "ask": 0.58,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.0,
-    "now": 42.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401910092",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "PHI",
-   "away_name": "Orlando Magic",
-   "home_name": "Philadelphia 76ers",
-   "game_start": "2026-12-13T00:30Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.5791,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-12T08:18:45Z",
-    "fair": 0.5791,
-    "q": {
-     "Novig": 0.5873,
-     "Kalshi": 0.5971,
-     "Caesars": 0.6032,
-     "DK": 0.6078
-    }
-   }
   },
   {
    "cond": "0x8cdc6211f055dc11e8cb92d8c41c70fe05ed4cd0b517c91c7b45378aefa97f2c",
@@ -1690,9 +1683,9 @@
   },
   "401910092|total": {
    "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 184
+    "n": 2,
+    "best_rank": 58,
+    "usd": 654
    }
   },
   "401910093|ml": {
