@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T14:52:03Z",
+ "built": "2026-12-12T15:07:21Z",
  "rows": [
   {
    "cond": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
@@ -64,7 +64,7 @@
    "best_rank": 43,
    "usd": 238,
    "paid": 0.55,
-   "ask": 0.52,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-new-2026-12-12",
    "other": null,
@@ -102,7 +102,7 @@
    "best_rank": 132,
    "usd": 663,
    "paid": 0.56,
-   "ask": 0.55,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-new-2026-12-12-more-markets",
    "other": null,
@@ -195,7 +195,7 @@
    "best_rank": 49,
    "usd": 416,
    "paid": 0.528,
-   "ask": 0.55,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-camp-gardwb-2026-12-12",
    "other": null,
@@ -337,6 +337,44 @@
      "DK": 0.5349
     }
    }
+  },
+  {
+   "cond": "0xf5858ad99228331967181c34d0a7f8a28ac378f581494b46a2ebdc64b9d2adf3",
+   "slug": "nba-mil-mem-2026-12-12",
+   "title": "Bucks vs. Grizzlies",
+   "mtype": "total",
+   "start": "2026-12-12T22:00:00Z",
+   "bet": "Over 225.5",
+   "side": "Over",
+   "flagged": "2026-12-12T14:57:16Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 58,
+   "usd": 535,
+   "paid": 0.51,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mil-mem-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910090",
+   "sport": "nba",
+   "league": null,
+   "away": "MIL",
+   "home": "MEM",
+   "away_name": "Milwaukee Bucks",
+   "home_name": "Memphis Grizzlies",
+   "game_start": "2026-12-12T22:00Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x57e659e9661f7f5336db59a83b8a6aa244e6543ec74743c79239d72c2d740bc2",
@@ -673,7 +711,7 @@
    "best_rank": 43,
    "usd": 444,
    "paid": 0.404,
-   "ask": 0.46,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -695,7 +733,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.4602,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": {
     "at": "2026-12-12T08:18:45Z",
     "fair": 0.4602,
@@ -1352,7 +1390,7 @@
    "best_rank": 104,
    "usd": 316,
    "paid": 0.47,
-   "ask": 0.47,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-orl-2026-12-14",
    "other": null,
@@ -1461,7 +1499,7 @@
    "best_rank": 43,
    "usd": 236,
    "paid": 0.39,
-   "ask": 0.42,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/epl-ful-bre-2026-12-12",
    "other": {
@@ -1470,7 +1508,7 @@
     "usd": 261,
     "first": "2026-12-12T09:32:21Z"
    },
-   "exit_bid": 0.41,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401879206",
@@ -1486,7 +1524,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.4319,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1754,9 +1792,9 @@
   },
   "401910090|total": {
    "over": {
-    "n": 1,
+    "n": 2,
     "best_rank": 58,
-    "usd": 285
+    "usd": 535
    }
   },
   "401910091|ml": {
@@ -1986,13 +2024,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 5370
-   }
-  },
-  "401878744|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 663
    }
   },
   "401878742|total": {
