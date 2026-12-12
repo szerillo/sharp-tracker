@@ -1,39 +1,39 @@
 {
-"updated": "2026-12-12T12:34:19Z",
-"logged": 68354,
-"settled": 69442,
+"updated": "2026-12-12T12:49:29Z",
+"logged": 68381,
+"settled": 69447,
 "rows": {
 "2 legs": {
-"n": 33693,
-"stake": 3815488,
-"maker_pnl": -12393,
+"n": 33697,
+"stake": 3815574,
+"maker_pnl": -12307,
 "pct_of_stakes": -0.3,
 "expected_from_legs": 4.4,
 "hit": 33.5,
 "days": 31
 },
 "3 legs": {
-"n": 29912,
-"stake": 2406661,
-"maker_pnl": 132869,
+"n": 29913,
+"stake": 2406690,
+"maker_pnl": 132897,
 "pct_of_stakes": 5.5,
 "expected_from_legs": 5.6,
 "hit": 25.6,
 "days": 31
 },
 "all": {
-"n": 63605,
-"stake": 6222149,
-"maker_pnl": 120476,
+"n": 63610,
+"stake": 6222263,
+"maker_pnl": 120590,
 "pct_of_stakes": 1.9,
 "expected_from_legs": 4.9,
 "hit": 29.8,
 "days": 31
 },
 "different games": {
-"n": 39882,
-"stake": 4246556,
-"maker_pnl": 12533,
+"n": 39885,
+"stake": 4246628,
+"maker_pnl": 12605,
 "pct_of_stakes": 0.3,
 "expected_from_legs": 3.0,
 "hit": 30.3,
@@ -49,9 +49,9 @@
 "days": 31
 },
 "different games | 3-8% over": {
-"n": 11433,
-"stake": 1482233,
-"maker_pnl": -26230,
+"n": 11434,
+"stake": 1482262,
+"maker_pnl": -26202,
 "pct_of_stakes": -1.8,
 "expected_from_legs": 4.3,
 "hit": 23.8,
@@ -67,28 +67,28 @@
 "days": 31
 },
 "different games | under legs": {
-"n": 7038,
-"stake": 448191,
-"maker_pnl": 11507,
+"n": 7040,
+"stake": 448235,
+"maker_pnl": 11551,
 "pct_of_stakes": 2.6,
 "expected_from_legs": -3.7,
-"hit": 31.5,
+"hit": 31.4,
 "days": 31
 },
 "same game": {
-"n": 23723,
-"stake": 1975593,
-"maker_pnl": 107943,
+"n": 23725,
+"stake": 1975636,
+"maker_pnl": 107986,
 "pct_of_stakes": 5.5,
 "expected_from_legs": 8.9,
 "hit": 28.8,
 "days": 31
 },
 "same game | 0-3% over": {
-"n": 3061,
-"stake": 255960,
-"maker_pnl": 14460,
-"pct_of_stakes": 5.6,
+"n": 3062,
+"stake": 255975,
+"maker_pnl": 14474,
+"pct_of_stakes": 5.7,
 "expected_from_legs": 1.6,
 "hit": 36.1,
 "days": 31
@@ -103,9 +103,9 @@
 "days": 31
 },
 "same game | 8%+ over": {
-"n": 10463,
-"stake": 945888,
-"maker_pnl": 55233,
+"n": 10464,
+"stake": 945916,
+"maker_pnl": 55261,
 "pct_of_stakes": 5.8,
 "expected_from_legs": 23.9,
 "hit": 27.0,
