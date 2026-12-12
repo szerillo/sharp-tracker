@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T23:56:59Z",
+ "built": "2026-12-12T00:04:01Z",
  "rows": [
   {
    "cond": "0x019bed96fbfbdbb9752e0820ec9625de8e000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 100,
    "paid": 0.29,
-   "ask": 0.3,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-nyi-car-2026-12-11",
    "other": null,
@@ -272,7 +272,7 @@
    "best_rank": 104,
    "usd": 169,
    "paid": 0.43,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-was-2026-12-12",
    "other": null,
@@ -369,7 +369,7 @@
    "best_rank": 104,
    "usd": 184,
    "paid": 0.63,
-   "ask": 0.61,
+   "ask": 0.62,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
    "other": null,
@@ -879,6 +879,47 @@
    "books": null
   },
   {
+   "cond": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
+   "slug": "nba-lac-sas-2026-12-13",
+   "title": "Clippers vs. Spurs",
+   "mtype": "ml",
+   "start": "2026-12-14T00:00:00Z",
+   "bet": "Clippers ML",
+   "side": "Clippers",
+   "flagged": "2026-12-12T00:03:43Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 203,
+   "paid": 0.21,
+   "ask": 0.21,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lac-sas-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910102",
+   "sport": "nba",
+   "league": null,
+   "away": "LAC",
+   "home": "SA",
+   "away_name": "LA Clippers",
+   "home_name": "San Antonio Spurs",
+   "game_start": "2026-12-14T00:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0209e22f7f87afebfaef7de660e9260b18000300000000000000000000000000",
    "slug": "epl-lee-ful-2026-12-19",
    "title": "Leeds United FC vs. Fulham FC",
@@ -1336,18 +1377,11 @@
     "usd": 703
    }
   },
-  "401892906|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 948
-   }
-  },
-  "401892907|total": {
-   "over": {
+  "401910102|ml": {
+   "away": {
     "n": 1,
     "best_rank": 104,
-    "usd": 100
+    "usd": 203
    }
   },
   "401892909|ml": {
@@ -1369,13 +1403,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 478
-   }
-  },
-  "401911710|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 105
    }
   },
   "401924923|ml": {
