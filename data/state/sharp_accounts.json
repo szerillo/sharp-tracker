@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T23:34:26Z",
+ "built": "2026-12-12T23:41:43Z",
  "rows": [
   {
    "cond": "0x1a7b001812978cfeb11390e75f5dbba2dabd912ad930fe69f02943f079cf77ac",
@@ -436,14 +436,14 @@
    "bet": "Suns ML",
    "side": "Suns",
    "flagged": "2026-12-10T07:49:07Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 43,
-   "usd": 444,
-   "paid": 0.404,
-   "ask": 0.47,
+   "usd": 6164,
+   "paid": 0.465,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -1308,7 +1308,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "watch",
    "fair_board": 0.5209,
    "inside_fair": false,
@@ -1335,8 +1335,8 @@
    "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
    "other": null,
    "kalshi_against": {
-    "move": 6.0,
-    "now": 44.5,
+    "move": 7.0,
+    "now": 45.5,
     "state": "reversed"
    },
    "logged": true,
@@ -1387,7 +1387,7 @@
    "best_rank": 43,
    "usd": 163,
    "paid": 0.22,
-   "ask": 0.26,
+   "ask": 0.27,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-bkn-2026-12-13",
    "other": {
@@ -1611,6 +1611,18 @@
     "best_rank": 115,
     "usd": 3177
    }
+  },
+  "401910091:nba_momentum:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 169
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 142,
+    "usd": 1000
+   }
   }
  },
  "by_event": {
@@ -1755,9 +1767,9 @@
   },
   "401910095|ml": {
    "home": {
-    "n": 2,
+    "n": 3,
     "best_rank": 43,
-    "usd": 444
+    "usd": 6164
    }
   },
   "401910098|ml": {
