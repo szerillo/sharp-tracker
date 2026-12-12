@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:44:39Z",
+ "built": "2026-12-12T21:52:02Z",
  "rows": [
   {
    "cond": "0x01a738ac6761746a3d4123c92b8858aaba000000000000000000000000000000",
@@ -196,7 +196,7 @@
    "best_rank": 49,
    "usd": 112,
    "paid": 0.55,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-ncw-gas-2026-12-12",
    "other": null,
@@ -240,7 +240,7 @@
    "best_rank": 58,
    "usd": 535,
    "paid": 0.51,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-mem-2026-12-12",
    "other": null,
@@ -309,56 +309,6 @@
      "Kalshi": 0.2631,
      "DK": 0.266,
      "Caesars": 0.2667
-    }
-   }
-  },
-  {
-   "cond": "0x57e659e9661f7f5336db59a83b8a6aa244e6543ec74743c79239d72c2d740bc2",
-   "slug": "nba-cha-was-2026-12-12",
-   "title": "Hornets vs. Wizards",
-   "mtype": "ml",
-   "start": "2026-12-13T00:00:00Z",
-   "bet": "Hornets ML",
-   "side": "Hornets",
-   "flagged": "2026-12-10T07:44:10Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 169,
-   "paid": 0.43,
-   "ask": 0.52,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cha-was-2026-12-12",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910091",
-   "sport": "nba",
-   "league": null,
-   "away": "CHA",
-   "home": "WSH",
-   "away_name": "Charlotte Hornets",
-   "home_name": "Washington Wizards",
-   "game_start": "2026-12-13T00:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": true,
-   "grade": "watch",
-   "fair_board": 0.5167,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-12T21:00:38Z",
-    "fair": 0.5167,
-    "q": {
-     "Novig": 0.5275,
-     "Caesars": 0.5349,
-     "DK": 0.537,
-     "Kalshi": 0.5375
     }
    }
   },
@@ -529,7 +479,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": 0.5666,
    "inside_fair": false,
@@ -1468,6 +1418,53 @@
    "books": null
   },
   {
+   "cond": "0x57e659e9661f7f5336db59a83b8a6aa244e6543ec74743c79239d72c2d740bc2",
+   "slug": "nba-cha-was-2026-12-12",
+   "title": "Hornets vs. Wizards",
+   "mtype": "ml",
+   "start": "2026-12-13T00:00:00Z",
+   "bet": "Hornets ML",
+   "side": "Hornets",
+   "flagged": "2026-12-10T07:44:10Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 169,
+   "paid": 0.43,
+   "ask": 0.52,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-cha-was-2026-12-12",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 142,
+    "usd": 1000,
+    "first": "2026-12-12T21:45:43Z"
+   },
+   "exit_bid": 0.51,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910091",
+   "sport": "nba",
+   "league": null,
+   "away": "CHA",
+   "home": "WSH",
+   "away_name": "Charlotte Hornets",
+   "home_name": "Washington Wizards",
+   "game_start": "2026-12-13T00:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "watch",
+   "fair_board": 0.5167,
+   "inside_fair": false,
+   "books": null
+  },
+  {
    "cond": "0xa251be071de8f3b1c79fb5858a738fe58c5c5b7ceac28f313d78b938a5b61940",
    "slug": "nba-orl-phi-2026-12-12",
    "title": "Magic vs. 76ers",
@@ -1826,6 +1823,11 @@
     "n": 1,
     "best_rank": 104,
     "usd": 169
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 142,
+    "usd": 1000
    }
   },
   "401910092|ml": {
@@ -1861,6 +1863,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 196
+   }
+  },
+  "401910094|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 576
    }
   },
   "401910095|ml": {
