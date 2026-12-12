@@ -1,0 +1,825 @@
+{
+ "readings": [
+  "Spec 1 'non-watch fire': rows whose cat or src contains 'watch' are out (this also drops 'sharp watch').",
+  "Spec 1 thresholds follow the unit bet_log stores with the move: unit 'pts' (no-vig probability points, moneylines and the puck/run lines whose move bet_log measures in price) uses -1.0 / +1.0; line units (points, goals, runs) use -0.5 / +0.5.",
+  "Spec 1 span: game start converted to New York time, dates 2026-10-31 through 2026-12-11 inclusive.",
+  "Spec 1 standard errors: game-clustered (event_id) linearised SE of each ROI ratio and of the AGAINST minus (WITH + FLAT) difference, covariance between groups in the same game included. Pushes: 0 units, stake still counted at risk.",
+  "Spec 3 bar 1 lower bound: the registered tool computes it from per-game means; the text says the bound of the contract-weighted edge. Both are computed and a group passes bar 1 only if both lower bounds are above 0 (stricter).",
+  "Spec 3 bar 3: per game, settled P&L minus close-expected P&L over fills that have both a settled result and a close mark; pass if the mean over games is above -2 standard errors.",
+  "Spec 3 dollars a day: expected-at-close dollars over the 14 calendar days of the test period.",
+  "Spec 3 totals diagnostic: the registration names no window, so it is run on the test period and on 11/13 to 12/10; totals are flagged if either window flags (stricter for any pilot)."
+ ],
+ "registration": "6e7e3133eb",
+ "spec1": {
+  "bars": [
+   {
+    "bar": "AGAINST ROI minus (WITH + FLAT) ROI <= -5 pts",
+    "passed": false,
+    "value": "-4.11 pts"
+   },
+   {
+    "bar": "one-sided p < 0.05 (game-clustered)",
+    "passed": false,
+    "value": "p = 0.2192"
+   },
+   {
+    "bar": "AGAINST ROI < 0",
+    "passed": true,
+    "value": "-1.44%"
+   },
+   {
+    "bar": "AGAINST n >= 300",
+    "passed": true,
+    "value": "n = 379"
+   }
+  ],
+  "bet_log_built": "2026-12-12T10:46:18Z",
+  "counts": {
+   "graded AGAINST": 379,
+   "graded FLAT": 936,
+   "graded WITH": 674,
+   "graded, no move_at_flag (reported, not tested)": 1191,
+   "non-watch fires in span": 3538,
+   "not counted / excluded": 302,
+   "not graded": 56
+  },
+  "difference": {
+   "ci95": [
+    -14.52,
+    6.29
+   ],
+   "games": 1220,
+   "p_one_sided": 0.2192,
+   "pts": -4.11,
+   "se": 5.31
+  },
+  "groups": {
+   "AGAINST": {
+    "ci95": [
+     -10.7,
+     7.81
+    ],
+    "games": 324,
+    "l": 176,
+    "n": 379,
+    "p": 0,
+    "roi": -1.44,
+    "units": -7.91,
+    "w": 203
+   },
+   "FLAT": {
+    "ci95": [
+     -7.28,
+     3.77
+    ],
+    "games": 711,
+    "l": 427,
+    "n": 936,
+    "p": 0,
+    "roi": -1.76,
+    "units": -26.03,
+    "w": 509
+   },
+   "WITH": {
+    "ci95": [
+     2.08,
+     16.73
+    ],
+    "games": 511,
+    "l": 273,
+    "n": 674,
+    "p": 1,
+    "roi": 9.41,
+    "units": 91.65,
+    "w": 400
+   },
+   "WITH + FLAT": {
+    "ci95": [
+     -1.78,
+     7.12
+    ],
+    "games": 1069,
+    "n": 1610,
+    "roi": 2.67,
+    "units": 65.62
+   }
+  },
+  "span": "primary",
+  "span_result": "FAIL"
+ },
+ "spec3": {
+  "second_window_reported_only": {
+   "days": 14,
+   "decision": "NO-GO",
+   "fills": 2229,
+   "first": "2026-11-27",
+   "go_checks": [
+    {
+     "check": "at least 2 groups pass",
+     "passed": true,
+     "value": "5 pass: ['game spread', 'game total', 'team totals', 'period lines', 'game ml']"
+    },
+    {
+     "check": "pooled close edge >= 0.40c with 90% lower bound > 0",
+     "passed": true,
+     "value": "0.71c, LB 0.6c / 0.67c"
+    },
+    {
+     "check": "pooled >= $10 a day expected at the close",
+     "passed": true,
+     "value": "$40.2/day"
+    },
+    {
+     "check": "side fill rate >= 10% in the passing groups",
+     "passed": false,
+     "value": "0.071"
+    }
+   ],
+   "groups": {
+    "game ml": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.56,
+     "close_lb90_gamemeans_c": 0.54,
+     "close_lb90_weighted_c": 0.24,
+     "dollars_filled": 7673,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 140.28,
+     "fills": 389,
+     "games": 114,
+     "next_reading_c": 1.0,
+     "result": "PASS",
+     "settled_pnl": 563.1,
+     "settled_roi": 7.34,
+     "settled_vs_close": {
+      "fills": 389,
+      "games": 114,
+      "mean": 3.71,
+      "passed": true,
+      "se": 12.48,
+      "t": 0.3
+     },
+     "side_fill_rate": 0.092,
+     "sides_filled": 114,
+     "sides_quoted": 1238,
+     "usd_day_at_close": 10.02
+    },
+    "game spread": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.84,
+     "close_lb90_gamemeans_c": 0.61,
+     "close_lb90_weighted_c": 0.68,
+     "dollars_filled": 6396,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 112.18,
+     "fills": 217,
+     "games": 89,
+     "next_reading_c": 1.02,
+     "result": "PASS",
+     "settled_pnl": -562.85,
+     "settled_roi": -8.8,
+     "settled_vs_close": {
+      "fills": 217,
+      "games": 89,
+      "mean": -7.58,
+      "passed": true,
+      "se": 9.83,
+      "t": -0.77
+     },
+     "side_fill_rate": 0.095,
+     "sides_filled": 92,
+     "sides_quoted": 966,
+     "usd_day_at_close": 8.01
+    },
+    "game total": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.66,
+     "close_lb90_gamemeans_c": 0.56,
+     "close_lb90_weighted_c": 0.49,
+     "dollars_filled": 10608,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 142.18,
+     "fills": 390,
+     "games": 145,
+     "next_reading_c": 1.06,
+     "result": "PASS",
+     "settled_pnl": -1065.14,
+     "settled_roi": -10.04,
+     "settled_vs_close": {
+      "fills": 390,
+      "games": 145,
+      "mean": -8.33,
+      "passed": true,
+      "se": 8.09,
+      "t": -1.03
+     },
+     "side_fill_rate": 0.139,
+     "sides_filled": 156,
+     "sides_quoted": 1126,
+     "usd_day_at_close": 10.16
+    },
+    "period lines": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 1.04,
+     "close_lb90_gamemeans_c": 0.69,
+     "close_lb90_weighted_c": 0.87,
+     "dollars_filled": 5653,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 120.25,
+     "fills": 234,
+     "games": 90,
+     "next_reading_c": 1.07,
+     "result": "PASS",
+     "settled_pnl": 448.49,
+     "settled_roi": 7.93,
+     "settled_vs_close": {
+      "fills": 234,
+      "games": 90,
+      "mean": 3.65,
+      "passed": true,
+      "se": 8.02,
+      "t": 0.45
+     },
+     "side_fill_rate": 0.088,
+     "sides_filled": 110,
+     "sides_quoted": 1254,
+     "usd_day_at_close": 8.59
+    },
+    "team totals": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.7,
+     "close_lb90_gamemeans_c": 0.69,
+     "close_lb90_weighted_c": 0.43,
+     "dollars_filled": 3406,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 47.9,
+     "fills": 189,
+     "games": 86,
+     "next_reading_c": 0.94,
+     "result": "PASS",
+     "settled_pnl": 234.95,
+     "settled_roi": 6.9,
+     "settled_vs_close": {
+      "fills": 189,
+      "games": 86,
+      "mean": 2.18,
+      "passed": true,
+      "se": 5.82,
+      "t": 0.37
+     },
+     "side_fill_rate": 0.028,
+     "sides_filled": 98,
+     "sides_quoted": 3470,
+     "usd_day_at_close": 3.42
+    }
+   },
+   "last": "2026-12-10",
+   "passing": [
+    "game spread",
+    "game total",
+    "team totals",
+    "period lines",
+    "game ml"
+   ],
+   "player_props_reported": {
+    "bars": {
+     "bar1_close_edge": true,
+     "bar2_next_reading": true,
+     "bar3_settled_vs_close": false
+    },
+    "close_edge_c": 0.73,
+    "close_lb90_gamemeans_c": 0.62,
+    "close_lb90_weighted_c": 0.54,
+    "dollars_filled": 12892,
+    "enough": true,
+    "excluded_flag": false,
+    "expected_at_close": 196.59,
+    "fills": 810,
+    "games": 114,
+    "next_reading_c": 0.88,
+    "result": "FAIL",
+    "settled_pnl": -1998.4,
+    "settled_roi": -15.57,
+    "settled_vs_close": {
+     "fills": 805,
+     "games": 114,
+     "mean": -19.24,
+     "passed": false,
+     "se": 8.17,
+     "t": -2.36
+    },
+    "side_fill_rate": 0.034,
+    "sides_filled": 504,
+    "sides_quoted": 14685,
+    "usd_day_at_close": 14.04
+   },
+   "pooled": {
+    "bars": {
+     "bar1_close_edge": true,
+     "bar2_next_reading": true,
+     "bar3_settled_vs_close": true
+    },
+    "close_edge_c": 0.71,
+    "close_lb90_gamemeans_c": 0.67,
+    "close_lb90_weighted_c": 0.6,
+    "dollars_filled": 33736,
+    "enough": true,
+    "excluded_flag": false,
+    "expected_at_close": 562.8,
+    "fills": 1419,
+    "games": 330,
+    "next_reading_c": 1.03,
+    "result": "PASS",
+    "settled_pnl": -381.45,
+    "settled_roi": -1.13,
+    "settled_vs_close": {
+     "fills": 1419,
+     "games": 330,
+     "mean": -2.86,
+     "passed": true,
+     "se": 7.06,
+     "t": -0.41
+    },
+    "side_fill_rate": 0.071,
+    "sides_filled": 570,
+    "sides_quoted": 8054,
+    "usd_day_at_close": 40.2
+   },
+   "quotes": 57674,
+   "totals_diagnostic": {
+    "by_sport": {
+     "cbb": {
+      "fills": 270,
+      "games": 102,
+      "mean": -2.88,
+      "passed": true,
+      "se": 8.9,
+      "t": -0.32
+     },
+     "cfb": {
+      "fills": 56,
+      "games": 12,
+      "mean": -39.01,
+      "passed": true,
+      "se": 44.68,
+      "t": -0.87
+     },
+     "mma": {
+      "fills": 5,
+      "games": 3,
+      "mean": 20.71,
+      "passed": true,
+      "se": 18.11,
+      "t": 1.14
+     },
+     "nba": {
+      "fills": 12,
+      "games": 6,
+      "mean": -78.24,
+      "passed": false,
+      "se": 24.28,
+      "t": -3.22
+     },
+     "nfl": {
+      "fills": 2,
+      "games": 2,
+      "mean": 15.91,
+      "passed": true,
+      "se": 17.89,
+      "t": 0.89
+     },
+     "nhl": {
+      "fills": 23,
+      "games": 10,
+      "mean": -43.06,
+      "passed": true,
+      "se": 33.93,
+      "t": -1.27
+     },
+     "soccer": {
+      "fills": 22,
+      "games": 10,
+      "mean": 36.11,
+      "passed": true,
+      "se": 30.24,
+      "t": 1.19
+     }
+    },
+    "sports_under_minus_2se": [
+     "nba"
+    ],
+    "totals_close_invalid": false
+   }
+  },
+  "test_period": {
+   "days": 14,
+   "decision": "GO",
+   "fills": 2345,
+   "first": "2026-11-13",
+   "go_checks": [
+    {
+     "check": "at least 2 groups pass",
+     "passed": true,
+     "value": "4 pass: ['game spread', 'game total', 'period lines', 'game ml']"
+    },
+    {
+     "check": "pooled close edge >= 0.40c with 90% lower bound > 0",
+     "passed": true,
+     "value": "0.76c, LB 0.67c / 0.57c"
+    },
+    {
+     "check": "pooled >= $10 a day expected at the close",
+     "passed": true,
+     "value": "$51.54/day"
+    },
+    {
+     "check": "side fill rate >= 10% in the passing groups",
+     "passed": true,
+     "value": "0.107"
+    }
+   ],
+   "groups": {
+    "game ml": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.69,
+     "close_lb90_gamemeans_c": 0.17,
+     "close_lb90_weighted_c": 0.49,
+     "dollars_filled": 10956,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 252.35,
+     "fills": 480,
+     "games": 140,
+     "next_reading_c": 1.01,
+     "result": "PASS",
+     "settled_pnl": 145.0,
+     "settled_roi": 1.32,
+     "settled_vs_close": {
+      "fills": 480,
+      "games": 140,
+      "mean": -0.77,
+      "passed": true,
+      "se": 13.83,
+      "t": -0.06
+     },
+     "side_fill_rate": 0.098,
+     "sides_filled": 141,
+     "sides_quoted": 1438,
+     "usd_day_at_close": 18.02
+    },
+    "game spread": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.84,
+     "close_lb90_gamemeans_c": 0.67,
+     "close_lb90_weighted_c": 0.69,
+     "dollars_filled": 8818,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 154.33,
+     "fills": 309,
+     "games": 121,
+     "next_reading_c": 1.0,
+     "result": "PASS",
+     "settled_pnl": 1028.59,
+     "settled_roi": 11.66,
+     "settled_vs_close": {
+      "fills": 309,
+      "games": 121,
+      "mean": 7.23,
+      "passed": true,
+      "se": 8.92,
+      "t": 0.81
+     },
+     "side_fill_rate": 0.113,
+     "sides_filled": 127,
+     "sides_quoted": 1122,
+     "usd_day_at_close": 11.02
+    },
+    "game total": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.78,
+     "close_lb90_gamemeans_c": 0.66,
+     "close_lb90_weighted_c": 0.64,
+     "dollars_filled": 11294,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 179.88,
+     "fills": 562,
+     "games": 160,
+     "next_reading_c": 1.08,
+     "result": "PASS",
+     "settled_pnl": -1188.57,
+     "settled_roi": -10.52,
+     "settled_vs_close": {
+      "fills": 562,
+      "games": 160,
+      "mean": -8.55,
+      "passed": true,
+      "se": 7.52,
+      "t": -1.14
+     },
+     "side_fill_rate": 0.134,
+     "sides_filled": 169,
+     "sides_quoted": 1262,
+     "usd_day_at_close": 12.85
+    },
+    "period lines": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.83,
+     "close_lb90_gamemeans_c": 0.72,
+     "close_lb90_weighted_c": 0.69,
+     "dollars_filled": 7930,
+     "enough": true,
+     "excluded_flag": false,
+     "expected_at_close": 135.04,
+     "fills": 212,
+     "games": 94,
+     "next_reading_c": 1.01,
+     "result": "PASS",
+     "settled_pnl": -67.1,
+     "settled_roi": -0.85,
+     "settled_vs_close": {
+      "fills": 212,
+      "games": 94,
+      "mean": -2.15,
+      "passed": true,
+      "se": 9.04,
+      "t": -0.24
+     },
+     "side_fill_rate": 0.088,
+     "sides_filled": 126,
+     "sides_quoted": 1430,
+     "usd_day_at_close": 9.65
+    },
+    "team totals": {
+     "bars": {
+      "bar1_close_edge": true,
+      "bar2_next_reading": true,
+      "bar3_settled_vs_close": true
+     },
+     "close_edge_c": 0.62,
+     "close_lb90_gamemeans_c": 0.63,
+     "close_lb90_weighted_c": 0.28,
+     "dollars_filled": 3094,
+     "enough": false,
+     "excluded_flag": false,
+     "expected_at_close": 39.26,
+     "fills": 131,
+     "games": 78,
+     "next_reading_c": 0.39,
+     "result": "INSUFFICIENT",
+     "settled_pnl": 162.38,
+     "settled_roi": 5.25,
+     "settled_vs_close": {
+      "fills": 131,
+      "games": 78,
+      "mean": 1.58,
+      "passed": true,
+      "se": 5.67,
+      "t": 0.28
+     },
+     "side_fill_rate": 0.026,
+     "sides_filled": 85,
+     "sides_quoted": 3304,
+     "usd_day_at_close": 2.8
+    }
+   },
+   "last": "2026-11-26",
+   "passing": [
+    "game spread",
+    "game total",
+    "period lines",
+    "game ml"
+   ],
+   "player_props_reported": {
+    "bars": {
+     "bar1_close_edge": true,
+     "bar2_next_reading": true,
+     "bar3_settled_vs_close": true
+    },
+    "close_edge_c": 0.78,
+    "close_lb90_gamemeans_c": 0.76,
+    "close_lb90_weighted_c": 0.61,
+    "dollars_filled": 12359,
+    "enough": true,
+    "excluded_flag": false,
+    "expected_at_close": 203.86,
+    "fills": 651,
+    "games": 112,
+    "next_reading_c": 0.95,
+    "result": "PASS",
+    "settled_pnl": 1222.93,
+    "settled_roi": 9.9,
+    "settled_vs_close": {
+     "fills": 647,
+     "games": 112,
+     "mean": 9.1,
+     "passed": true,
+     "se": 8.8,
+     "t": 1.03
+    },
+    "side_fill_rate": 0.029,
+    "sides_filled": 494,
+    "sides_quoted": 16830,
+    "usd_day_at_close": 14.56
+   },
+   "pooled": {
+    "bars": {
+     "bar1_close_edge": true,
+     "bar2_next_reading": true,
+     "bar3_settled_vs_close": true
+    },
+    "close_edge_c": 0.76,
+    "close_lb90_gamemeans_c": 0.57,
+    "close_lb90_weighted_c": 0.67,
+    "dollars_filled": 38998,
+    "enough": true,
+    "excluded_flag": false,
+    "expected_at_close": 721.59,
+    "fills": 1563,
+    "games": 357,
+    "next_reading_c": 1.03,
+    "result": "PASS",
+    "settled_pnl": -82.08,
+    "settled_roi": -0.21,
+    "settled_vs_close": {
+     "fills": 1563,
+     "games": 357,
+     "mean": -2.25,
+     "passed": true,
+     "se": 7.43,
+     "t": -0.3
+    },
+    "side_fill_rate": 0.107,
+    "sides_filled": 563,
+    "sides_quoted": 5252,
+    "usd_day_at_close": 51.54
+   },
+   "quotes": 66224,
+   "totals_diagnostic": {
+    "by_sport": {
+     "cbb": {
+      "fills": 452,
+      "games": 110,
+      "mean": -7.91,
+      "passed": true,
+      "se": 9.15,
+      "t": -0.86
+     },
+     "cfb": {
+      "fills": 20,
+      "games": 14,
+      "mean": 26.51,
+      "passed": true,
+      "se": 21.16,
+      "t": 1.25
+     },
+     "mma": {
+      "fills": 27,
+      "games": 6,
+      "mean": 57.35,
+      "passed": true,
+      "se": 60.38,
+      "t": 0.95
+     },
+     "nba": {
+      "fills": 26,
+      "games": 11,
+      "mean": -45.12,
+      "passed": true,
+      "se": 25.71,
+      "t": -1.75
+     },
+     "nfl": null,
+     "nhl": {
+      "fills": 10,
+      "games": 7,
+      "mean": -34.48,
+      "passed": true,
+      "se": 18.56,
+      "t": -1.86
+     },
+     "soccer": {
+      "fills": 25,
+      "games": 11,
+      "mean": -49.84,
+      "passed": false,
+      "se": 24.72,
+      "t": -2.02
+     }
+    },
+    "sports_under_minus_2se": [
+     "soccer"
+    ],
+    "totals_close_invalid": false
+   }
+  },
+  "totals_diag_11_13_to_12_10": {
+   "totals_diagnostic": {
+    "by_sport": {
+     "cbb": {
+      "fills": 722,
+      "games": 212,
+      "mean": -5.49,
+      "passed": true,
+      "se": 6.38,
+      "t": -0.86
+     },
+     "cfb": {
+      "fills": 76,
+      "games": 26,
+      "mean": -3.73,
+      "passed": true,
+      "se": 23.95,
+      "t": -0.16
+     },
+     "mma": {
+      "fills": 32,
+      "games": 9,
+      "mean": 45.14,
+      "passed": true,
+      "se": 39.8,
+      "t": 1.13
+     },
+     "nba": {
+      "fills": 38,
+      "games": 17,
+      "mean": -56.81,
+      "passed": false,
+      "se": 18.66,
+      "t": -3.05
+     },
+     "nfl": {
+      "fills": 4,
+      "games": 3,
+      "mean": 34.73,
+      "passed": true,
+      "se": 21.47,
+      "t": 1.62
+     },
+     "nhl": {
+      "fills": 33,
+      "games": 17,
+      "mean": -39.53,
+      "passed": true,
+      "se": 20.86,
+      "t": -1.89
+     },
+     "soccer": {
+      "fills": 47,
+      "games": 21,
+      "mean": -8.91,
+      "passed": true,
+      "se": 21.17,
+      "t": -0.42
+     }
+    },
+    "sports_under_minus_2se": [
+     "nba"
+    ],
+    "totals_close_invalid": false
+   }
+  },
+  "totals_keep_out_of_pilot": false
+ }
+}
