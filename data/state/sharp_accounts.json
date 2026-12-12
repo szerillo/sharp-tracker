@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T21:30:27Z",
+ "built": "2026-12-12T21:37:32Z",
  "rows": [
   {
    "cond": "0x01a738ac6761746a3d4123c92b8858aaba000000000000000000000000000000",
@@ -299,8 +299,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.2441,
    "inside_fair": false,
+   "fair_board": 0.2441,
    "books": {
     "at": "2026-12-12T21:00:38Z",
     "fair": 0.2441,
@@ -1123,9 +1123,6 @@
    "home_name": "Miami Dolphins",
    "game_start": "2026-12-13T18:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -1307,50 +1304,47 @@
    "books": null
   },
   {
-   "cond": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
-   "slug": "nba-lac-sas-2026-12-13",
-   "title": "Clippers vs. Spurs",
+   "cond": "0xf131604b7e3ad7504178d36ef9b2b5d80d549e8fe121f08134cc9331507b431a",
+   "slug": "nba-det-ind-2026-12-13",
+   "title": "Pistons vs. Pacers",
    "mtype": "ml",
-   "start": "2026-12-14T00:00:00Z",
-   "bet": "Clippers ML",
-   "side": "Clippers",
-   "flagged": "2026-12-12T00:03:43Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 104,
-   "usd": 433,
-   "paid": 0.21,
-   "ask": 0.22,
+   "start": "2026-12-13T22:00:00Z",
+   "bet": "Pacers ML",
+   "side": "Pacers",
+   "flagged": "2026-12-12T21:30:47Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 204,
+   "paid": 0.54,
+   "ask": 0.55,
    "status": "live",
-   "link": "https://polymarket.us/event/nba-lac-sas-2026-12-13",
+   "link": "https://polymarket.us/event/nba-det-ind-2026-12-13",
    "other": null,
    "kalshi_against": null,
    "logged": true,
-   "event_id": "401910102",
+   "event_id": "401910100",
    "sport": "nba",
    "league": null,
-   "away": "LAC",
-   "home": "SA",
-   "away_name": "LA Clippers",
-   "home_name": "San Antonio Spurs",
-   "game_start": "2026-12-14T00:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
+   "away": "DET",
+   "home": "IND",
+   "away_name": "Detroit Pistons",
+   "home_name": "Indiana Pacers",
+   "game_start": "2026-12-13T22:00Z",
+   "side_std": "home",
    "cancel": null,
    "money_with": false,
-   "grade": "A",
+   "grade": "watch",
    "fair_board": null,
    "inside_fair": null,
    "books": {
     "at": "2026-12-12T21:00:38Z",
     "fair": null,
     "q": {
-     "Novig": 0.1895,
-     "Kalshi": 0.2112
+     "Novig": 0.5325,
+     "Kalshi": 0.5574
     }
    }
   },
@@ -1573,6 +1567,53 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x39801c351648b08ba814d709d6651212b174520f8f3a2bb6d379ddf1e281ae15",
+   "slug": "nba-lac-sas-2026-12-13",
+   "title": "Clippers vs. Spurs",
+   "mtype": "ml",
+   "start": "2026-12-14T00:00:00Z",
+   "bet": "Clippers ML",
+   "side": "Clippers",
+   "flagged": "2026-12-12T00:03:43Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 104,
+   "usd": 433,
+   "paid": 0.21,
+   "ask": 0.21,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-lac-sas-2026-12-13",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 4,
+    "usd": 210,
+    "first": "2026-12-12T21:30:47Z"
+   },
+   "exit_bid": 0.2,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910102",
+   "sport": "nba",
+   "league": null,
+   "away": "LAC",
+   "home": "SA",
+   "away_name": "LA Clippers",
+   "home_name": "San Antonio Spurs",
+   "game_start": "2026-12-14T00:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1848,11 +1889,23 @@
     "usd": 703
    }
   },
+  "401910100|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 204
+   }
+  },
   "401910102|ml": {
    "away": {
     "n": 2,
     "best_rank": 104,
     "usd": 433
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 4,
+    "usd": 210
    }
   },
   "401910106|ml": {
