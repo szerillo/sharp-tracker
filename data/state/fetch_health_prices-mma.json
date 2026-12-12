@@ -1,6 +1,6 @@
 {
  "job": "prices-mma",
- "built": "2026-12-12T03:02:46Z",
+ "built": "2026-12-12T03:25:25Z",
  "sources": {
   "ESPN": {
    "requests": 11,
@@ -10,18 +10,19 @@
    "outcomes": {
     "ok": 11
    },
-   "last_ok": "2026-12-12T03:02:46Z",
+   "last_ok": "2026-12-12T03:25:25Z",
    "stale_since": null
   },
   "Pinnacle": {
-   "requests": 2,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 3,
+   "failed": 2,
+   "share": 0.667,
    "failing": false,
    "outcomes": {
-    "ok": 2
+    "blocked": 2,
+    "ok": 1
    },
-   "last_ok": "2026-12-12T03:02:46Z",
+   "last_ok": "2026-12-12T03:25:25Z",
    "stale_since": null
   }
  },
