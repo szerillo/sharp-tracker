@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T16:35:23Z",
+ "built": "2026-12-12T16:42:43Z",
  "rows": [
   {
    "cond": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
@@ -162,53 +162,6 @@
    }
   },
   {
-   "cond": "0x01a738ac6761746a3d4123c92b8858aaba000000000000000000000000000000",
-   "slug": "nhl-nj-bos-2026-12-12",
-   "title": "Devils vs. Bruins",
-   "mtype": "ml",
-   "start": "2026-12-12T18:00:00Z",
-   "bet": "Bruins ML",
-   "side": "Bruins",
-   "flagged": "2026-12-11T11:21:36Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 197,
-   "usd": 511,
-   "paid": 0.43,
-   "ask": 0.41,
-   "status": "live",
-   "link": "https://polymarket.us/event/nhl-nj-bos-2026-12-12",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401892909",
-   "sport": "nhl",
-   "league": null,
-   "away": "NJ",
-   "home": "BOS",
-   "away_name": "New Jersey Devils",
-   "home_name": "Boston Bruins",
-   "game_start": "2026-12-12T18:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.4072,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-12T16:06:03Z",
-    "fair": 0.4072,
-    "q": {
-     "Novig": 0.4173,
-     "Kalshi": 0.4269,
-     "Caesars": 0.4292,
-     "DK": 0.4348
-    }
-   }
-  },
-  {
    "cond": "0x139c5365a531beb8f7e3c658b9624d8321aed13610af138f56b2000fe3b4c761",
    "slug": "cbb-camp-gardwb-2026-12-12",
    "title": "Campbell Fighting Camels vs. Gardner-Webb Runnin' Bulldogs",
@@ -338,7 +291,7 @@
    "best_rank": 49,
    "usd": 235,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-txs-gast-2026-12-12",
    "other": null,
@@ -420,7 +373,7 @@
    "best_rank": 58,
    "usd": 535,
    "paid": 0.51,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-mem-2026-12-12",
    "other": null,
@@ -1598,6 +1551,62 @@
    "books": null
   },
   {
+   "cond": "0x01a738ac6761746a3d4123c92b8858aaba000000000000000000000000000000",
+   "slug": "nhl-nj-bos-2026-12-12",
+   "title": "Devils vs. Bruins",
+   "mtype": "ml",
+   "start": "2026-12-12T18:00:00Z",
+   "bet": "Bruins ML",
+   "side": "Bruins",
+   "flagged": "2026-12-11T11:21:36Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 511,
+   "paid": 0.43,
+   "ask": 0.41,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-nj-bos-2026-12-12",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 59.5,
+    "state": "drift"
+   },
+   "logged": true,
+   "event_id": "401892909",
+   "sport": "nhl",
+   "league": null,
+   "away": "NJ",
+   "home": "BOS",
+   "away_name": "New Jersey Devils",
+   "home_name": "Boston Bruins",
+   "game_start": "2026-12-12T18:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4072,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-12T16:06:03Z",
+    "fair": 0.4072,
+    "q": {
+     "Novig": 0.4173,
+     "Kalshi": 0.4269,
+     "Caesars": 0.4292,
+     "DK": 0.4348
+    }
+   }
+  },
+  {
    "cond": "0xa251be071de8f3b1c79fb5858a738fe58c5c5b7ceac28f313d78b938a5b61940",
    "slug": "nba-orl-phi-2026-12-12",
    "title": "Magic vs. 76ers",
@@ -1613,7 +1622,7 @@
    "best_rank": 43,
    "usd": 1192,
    "paid": 0.58,
-   "ask": 0.57,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-phi-2026-12-12",
    "other": null,
@@ -1642,7 +1651,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.5667,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-12T16:06:03Z",
     "fair": 0.5667,
