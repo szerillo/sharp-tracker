@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T20:59:02Z",
+ "built": "2026-12-12T21:06:44Z",
  "rows": [
   {
    "cond": "0x01acd31fbd8c7923724cda926cd9395386000000000000000000000000000000",
@@ -1035,6 +1035,47 @@
    }
   },
   {
+   "cond": "0xb01555b7cde6c2c54834958edd98c8e39f84383f2ade3243cb78a64f7adce91b",
+   "slug": "nfl-chi-mia-2026-12-13",
+   "title": "Bears vs. Dolphins",
+   "mtype": "spread",
+   "start": "2026-12-13T18:00:00Z",
+   "bet": "Bears -14.5",
+   "side": "Bears",
+   "flagged": "2026-12-12T21:00:59Z",
+   "why": "3 top-200 accounts",
+   "proven": true,
+   "trigger": "two",
+   "n_accounts": 3,
+   "best_rank": 49,
+   "usd": 690,
+   "paid": 0.528,
+   "ask": 0.55,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-chi-mia-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873111",
+   "sport": "nfl",
+   "league": null,
+   "away": "CHI",
+   "home": "MIA",
+   "away_name": "Chicago Bears",
+   "home_name": "Miami Dolphins",
+   "game_start": "2026-12-13T18:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x54e77f688b5a279641b7b0abc9599dfb649156dd5cb35f59a45eec3fb12f8673",
    "slug": "nba-tor-okc-2026-12-13",
    "title": "Raptors vs. Thunder",
@@ -1447,7 +1488,7 @@
    "best_rank": 43,
    "usd": 163,
    "paid": 0.22,
-   "ask": 0.27,
+   "ask": 0.28,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-bkn-2026-12-13",
    "other": {
@@ -1494,14 +1535,14 @@
     "clv": -0.12
    }
   },
-  "n": 735,
-  "won": 352,
-  "units": -17.24,
+  "n": 737,
+  "won": 353,
+  "units": -16.85,
   "by_grade": {
    "A": {
-    "n": 491,
-    "won": 223,
-    "units": -17.11,
+    "n": 493,
+    "won": 224,
+    "units": -16.72,
     "clv": -0.16
    },
    "B": {
@@ -1517,14 +1558,22 @@
     "clv": 0.07
    }
   },
-  "units_1u": -33.53,
+  "units_1u": -32.96,
   "clv": -0.25,
-  "n_venue": 413,
+  "n_venue": 414,
   "units_venue": -6.03,
-  "clv_venue": 1.0,
-  "clv_poly_same": -0.43
+  "clv_venue": 0.99,
+  "clv_poly_same": -0.44
  },
  "sys_tags": {
+  "401873111:nfl_home_dog_7510": {
+   "with": null,
+   "against": {
+    "n": 3,
+    "best_rank": 49,
+    "usd": 690
+   }
+  },
   "401873118:nfl_fade_fav_bye": {
    "with": {
     "n": 1,
@@ -1591,6 +1640,13 @@
     "n": 1,
     "best_rank": 12,
     "usd": 323
+   }
+  },
+  "401873111|spread": {
+   "away": {
+    "n": 3,
+    "best_rank": 49,
+    "usd": 690
    }
   },
   "401873114|spread": {
@@ -1774,20 +1830,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
-   }
-  },
-  "401918952|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 384
-   }
-  },
-  "401921162|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 499
    }
   },
   "401920162|total": {
