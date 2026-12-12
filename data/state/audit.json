@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T04:45:12Z",
+ "built": "2026-12-12T05:15:25Z",
  "ok": true,
  "checks": [
   {
@@ -30,13 +30,13 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 110 min ago (allowed 300)"
+   "detail": "last built 140 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.4 h ago"
+   "detail": "newest sharp fill 0.5 h ago"
   },
   {
    "name": "open system bets all on the board",
@@ -64,9 +64,9 @@
   },
   {
    "name": "Bet Labs list games on the board",
-   "ok": false,
+   "ok": true,
    "level": "warn",
-   "detail": "1 of today's list-bet listings not on the board: cbb_under_good_over_drop NC Greensboro @ NC State (not on the board: no tool game matched (names, or the game is missing from the schedule))"
+   "detail": "0 of today's list-bet listings not on the board"
   },
   {
    "name": "paper ledgers kept every row",
