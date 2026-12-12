@@ -1,6 +1,6 @@
 {
- "built": "2026-12-12T08:25:17Z",
- "ok": false,
+ "built": "2026-12-12T08:49:09Z",
+ "ok": true,
  "checks": [
   {
    "name": "open system bets all on the board",
@@ -18,13 +18,13 @@
    "name": "open tennis picks on the tennis watch",
    "ok": true,
    "level": "warn",
-   "detail": "0 open, 0 not on the watch"
+   "detail": "1 open, 0 not on the watch"
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": false,
-   "level": "error",
-   "detail": "1480 in the records, 4 missing from the tracker"
+   "ok": true,
+   "level": "warn",
+   "detail": "1480 in the records, 0 missing from the tracker"
   },
   {
    "name": "Bet Labs list games on the board",
