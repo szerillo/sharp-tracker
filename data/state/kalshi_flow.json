@@ -1,5 +1,5 @@
 {
-"built": "2026-12-12T01:51:02Z",
+"built": "2026-12-12T01:58:13Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -19,13 +19,33 @@
 "away": "Los Angeles Kings",
 "game": "Los Angeles Kings @ San Jose Sharks",
 "bet": "Over 6.5",
-"share": 0.577,
-"usd": 5622,
-"trades": 138,
-"price": 0.5,
-"mins_to_start": 69,
+"share": 0.632,
+"usd": 7043,
+"trades": 147,
+"price": 0.51,
+"mins_to_start": 62,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC11LASJ-7",
+"window_h": 6
+},
+{
+"event_id": "401892908",
+"market": "spread",
+"line": -1.5,
+"start": "2026-12-12T03:00Z",
+"side": "away",
+"yes_side": "home",
+"home": "San Jose Sharks",
+"away": "Los Angeles Kings",
+"game": "Los Angeles Kings @ San Jose Sharks",
+"bet": "Los Angeles Kings -1.5",
+"share": -0.323,
+"usd": 1214,
+"trades": 66,
+"price": 0.34,
+"mins_to_start": 62,
+"flag": true,
+"ticker": "KXNHLSPREAD-26DEC11LASJ-LA2",
 "window_h": 6
 },
 {
@@ -43,7 +63,7 @@
 "usd": 35038,
 "trades": 684,
 "price": 0.8,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC11NYICAR-CAR",
 "window_h": 6
@@ -63,7 +83,7 @@
 "usd": 26493,
 "trades": 553,
 "price": 0.66,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC11CGYPHI-CGY",
 "window_h": 6
@@ -83,7 +103,7 @@
 "usd": 79418,
 "trades": 279,
 "price": 0.61,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC11NYICAR-CAR2",
 "window_h": 6
@@ -103,7 +123,7 @@
 "usd": 30798,
 "trades": 706,
 "price": 0.55,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC11NYRDET-NYR",
 "window_h": 6
@@ -123,7 +143,7 @@
 "usd": 31905,
 "trades": 98,
 "price": 0.55,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC11CGYPHI-7",
 "window_h": 6
@@ -143,7 +163,7 @@
 "usd": 18165,
 "trades": 95,
 "price": 0.55,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC11NYRDET-7",
 "window_h": 6
@@ -163,7 +183,7 @@
 "usd": 13299,
 "trades": 160,
 "price": 0.56,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC11CGYPHI-PHI2",
 "window_h": 6
@@ -183,7 +203,7 @@
 "usd": 2501,
 "trades": 41,
 "price": 0.68,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC11NYRDET-DET2",
 "window_h": 6
@@ -203,7 +223,7 @@
 "usd": 13851,
 "trades": 123,
 "price": 0.51,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC11NYICAR-7",
 "window_h": 6
@@ -219,33 +239,13 @@
 "away": "Los Angeles Kings",
 "game": "Los Angeles Kings @ San Jose Sharks",
 "bet": "Los Angeles Kings moneyline",
-"share": -0.251,
-"usd": 31826,
-"trades": 757,
+"share": -0.247,
+"usd": 32075,
+"trades": 770,
 "price": 0.55,
-"mins_to_start": 69,
+"mins_to_start": 62,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC11LASJ-SJ",
-"window_h": 6
-},
-{
-"event_id": "401892908",
-"market": "spread",
-"line": -1.5,
-"start": "2026-12-12T03:00Z",
-"side": "away",
-"yes_side": "home",
-"home": "San Jose Sharks",
-"away": "Los Angeles Kings",
-"game": "Los Angeles Kings @ San Jose Sharks",
-"bet": "Los Angeles Kings -1.5",
-"share": -0.29,
-"usd": 1157,
-"trades": 64,
-"price": 0.74,
-"mins_to_start": 69,
-"flag": false,
-"ticker": "KXNHLSPREAD-26DEC11LASJ-SJ2",
 "window_h": 6
 }
 ],
@@ -254,5 +254,5 @@
 "won": 359,
 "units": 9.44
 },
-"n_flagged": 1
+"n_flagged": 2
 }
