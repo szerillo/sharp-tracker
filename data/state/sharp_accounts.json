@@ -1,44 +1,6 @@
 {
- "built": "2026-12-12T21:23:04Z",
+ "built": "2026-12-12T21:30:27Z",
  "rows": [
-  {
-   "cond": "0x01acd31fbd8c7923724cda926cd9395386000000000000000000000000000000",
-   "slug": "epl-mac-che-2026-12-12-more-markets",
-   "title": "Manchester City FC vs. Chelsea FC - More Markets",
-   "mtype": "total",
-   "start": "2026-12-12T17:30:00Z",
-   "bet": "Under 3.5",
-   "side": "Under",
-   "flagged": "2026-12-12T06:38:44Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 149,
-   "usd": 14327,
-   "paid": 0.56,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/epl-mac-che-2026-12-12-more-markets",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401878742",
-   "sport": "soccer",
-   "league": "epl",
-   "away": "CHE",
-   "home": "MNC",
-   "away_name": "Chelsea",
-   "home_name": "Manchester City",
-   "game_start": "2026-12-12T17:30Z",
-   "side_std": "under",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.5573,
-   "books": null
-  },
   {
    "cond": "0x01a738ac6761746a3d4123c92b8858aaba000000000000000000000000000000",
    "slug": "nhl-nj-bos-2026-12-12",
@@ -278,7 +240,7 @@
    "best_rank": 58,
    "usd": 535,
    "paid": 0.51,
-   "ask": 0.54,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-mem-2026-12-12",
    "other": null,
@@ -299,6 +261,56 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x34d01c0aed6f40ff09b01d44ab67c16abf39a5959f0b8b1cdc8818ce1bcd17cb",
+   "slug": "nba-mil-mem-2026-12-12",
+   "title": "Bucks vs. Grizzlies",
+   "mtype": "ml",
+   "start": "2026-12-12T22:00:00Z",
+   "bet": "Bucks ML",
+   "side": "Bucks",
+   "flagged": "2026-12-12T21:24:11Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 119,
+   "usd": 1386,
+   "paid": 0.253,
+   "ask": 0.26,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mil-mem-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910090",
+   "sport": "nba",
+   "league": null,
+   "away": "MIL",
+   "home": "MEM",
+   "away_name": "Milwaukee Bucks",
+   "home_name": "Memphis Grizzlies",
+   "game_start": "2026-12-12T22:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.2441,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-12T21:00:38Z",
+    "fair": 0.2441,
+    "q": {
+     "Novig": 0.2556,
+     "Kalshi": 0.2631,
+     "DK": 0.266,
+     "Caesars": 0.2667
+    }
+   }
   },
   {
    "cond": "0x57e659e9661f7f5336db59a83b8a6aa244e6543ec74743c79239d72c2d740bc2",
@@ -498,7 +510,7 @@
    "best_rank": 42,
    "usd": 666,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -520,7 +532,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5666,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": {
     "at": "2026-12-12T21:00:38Z",
     "fair": 0.5666,
@@ -1763,9 +1775,9 @@
   },
   "401910090|ml": {
    "away": {
-    "n": 1,
+    "n": 2,
     "best_rank": 119,
-    "usd": 1002
+    "usd": 1386
    }
   },
   "401910091|ml": {
@@ -1883,46 +1895,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
-   }
-  },
-  "401920162|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 93,
-    "usd": 150
-   },
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 700
-   }
-  },
-  "401921014|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 611
-   }
-  },
-  "401920891|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 150
-   }
-  },
-  "401920891|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 192
-   }
-  },
-  "401918079|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 331
    }
   },
   "401921035|spread": {
