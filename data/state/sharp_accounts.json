@@ -1,5 +1,5 @@
 {
- "built": "2026-12-12T13:36:33Z",
+ "built": "2026-12-12T13:52:53Z",
  "rows": [
   {
    "cond": "0x01979038a873ddb2344eaf92c19a3bbf46000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 132,
    "usd": 279,
    "paid": 0.49,
-   "ask": 0.49,
+   "ask": 0.5,
    "status": "live",
    "link": "https://polymarket.us/event/bun-dor-aug-2026-12-12-more-markets",
    "other": null,
@@ -64,7 +64,7 @@
    "best_rank": 43,
    "usd": 238,
    "paid": 0.55,
-   "ask": 0.53,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-new-2026-12-12",
    "other": null,
@@ -102,7 +102,7 @@
    "best_rank": 132,
    "usd": 663,
    "paid": 0.56,
-   "ask": 0.6,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-new-2026-12-12-more-markets",
    "other": null,
@@ -263,6 +263,51 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x2c14cd0e1682e9e48bc49be76c1055dda85d5f6d9dbcc1c64c53d464d52bae39",
+   "slug": "cbb-ncw-gas-2026-12-12",
+   "title": "UNCW Seahawks vs. Georgia Southern Eagles",
+   "mtype": "spread",
+   "start": "2026-12-12T22:00:00Z",
+   "bet": "Georgia Southern Eagles +7.5",
+   "side": "Georgia Southern Eagles",
+   "flagged": "2026-12-12T13:43:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 112,
+   "paid": 0.55,
+   "ask": 0.56,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-ncw-gas-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401921035",
+   "sport": "cbb",
+   "league": null,
+   "away": "UNCW",
+   "home": "GASO",
+   "away_name": "UNC Wilmington Seahawks",
+   "home_name": "Georgia Southern Eagles",
+   "game_start": "2026-12-12T22:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-12T07:25:55Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.5275,
+     "DK": 0.5349
+    }
+   }
   },
   {
    "cond": "0x57e659e9661f7f5336db59a83b8a6aa244e6543ec74743c79239d72c2d740bc2",
@@ -549,7 +594,7 @@
    "best_rank": 43,
    "usd": 444,
    "paid": 0.404,
-   "ask": 0.49,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
    "other": null,
@@ -728,6 +773,53 @@
    }
   },
   {
+   "cond": "0xb693310e25b6c5492a8f18d0ba7c8ba1b3140c871658863ec06edd5432282df8",
+   "slug": "cbb-gnzg-creigh-2026-12-12",
+   "title": "Gonzaga Bulldogs vs. Creighton Bluejays",
+   "mtype": "ml",
+   "start": "2026-12-13T03:00:00Z",
+   "bet": "Creighton Bluejays ML",
+   "side": "Creighton Bluejays",
+   "flagged": "2026-12-12T13:50:46Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 5370,
+   "paid": 0.512,
+   "ask": 0.51,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-gnzg-creigh-2026-12-12",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401909498",
+   "sport": "cbb",
+   "league": null,
+   "away": "GONZ",
+   "home": "CREI",
+   "away_name": "Gonzaga Bulldogs",
+   "home_name": "Creighton Bluejays",
+   "game_start": "2026-12-13T03:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4815,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-12T07:25:55Z",
+    "fair": 0.4815,
+    "q": {
+     "Novig": 0.4925,
+     "DK": 0.495,
+     "Caesars": 0.5,
+     "Kalshi": 0.5075
+    }
+   }
+  },
+  {
    "cond": "0x02bc6f042b9394b0058c9e6678fb7e3641000300000000000000000000000200",
    "slug": "epl-sun-not-2026-12-13",
    "title": "Sunderland AFC vs. Nottingham Forest FC",
@@ -845,8 +937,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.2449,
    "inside_fair": true,
+   "fair_board": 0.2449,
    "books": {
     "at": "2026-12-12T08:18:45Z",
     "fair": 0.2449,
@@ -966,7 +1058,7 @@
    "best_rank": 43,
    "usd": 703,
    "paid": 0.61,
-   "ask": 0.65,
+   "ask": 0.66,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-okc-2026-12-13",
    "other": null,
@@ -1692,6 +1784,13 @@
     "usd": 624
    }
   },
+  "401862844|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 1232
+   }
+  },
   "401916309|total": {
    "under": {
     "n": 1,
@@ -1734,6 +1833,13 @@
     "usd": 150
    }
   },
+  "401921035|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 112
+   }
+  },
   "401922266|total": {
    "over": {
     "n": 1,
@@ -1746,6 +1852,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 127
+   }
+  },
+  "401909498|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 5370
    }
   },
   "401878744|total": {
