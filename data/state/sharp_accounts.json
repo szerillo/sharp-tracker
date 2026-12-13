@@ -1,44 +1,6 @@
 {
- "built": "2026-12-13T17:58:49Z",
+ "built": "2026-12-13T18:08:32Z",
  "rows": [
-  {
-   "cond": "0x02bc6f042b9394b0058c9e6678fb7e3641000300000000000000000000000200",
-   "slug": "epl-sun-not-2026-12-13",
-   "title": "Sunderland AFC vs. Nottingham Forest FC",
-   "mtype": "ml",
-   "start": "2026-12-13T14:00:00Z",
-   "bet": "Will Nottingham Forest FC win on 2026-12-13: Yes",
-   "side": "Yes",
-   "flagged": "2026-12-10T20:19:47Z",
-   "why": "a top-50 account",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 4126,
-   "paid": 0.41,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/epl-sun-not-2026-12-13",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401878741",
-   "sport": "soccer",
-   "league": "epl",
-   "away": "NFO",
-   "home": "SUN",
-   "away_name": "Nottingham Forest",
-   "home_name": "Sunderland",
-   "game_start": "2026-12-13T14:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.399,
-   "books": null
-  },
   {
    "cond": "0x011c0ef262e73c67789cb518e898c0acd9000000000000000000000000000000",
    "slug": "bun-mai-fre-2026-12-13-more-markets",
@@ -308,7 +270,7 @@
    "best_rank": 49,
    "usd": 389,
    "paid": 0.5,
-   "ask": 0.55,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-ten-det-2026-12-13",
    "other": null,
@@ -346,7 +308,7 @@
    "best_rank": 49,
    "usd": 690,
    "paid": 0.528,
-   "ask": 0.55,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-chi-mia-2026-12-13",
    "other": null,
@@ -387,7 +349,7 @@
    "best_rank": 143,
    "usd": 2965,
    "paid": 0.7,
-   "ask": 0.72,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-no-car-2026-12-13",
    "other": null,
@@ -437,7 +399,7 @@
    "best_rank": 58,
    "usd": 3621,
    "paid": 0.511,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-no-car-2026-12-13",
    "other": null,
@@ -484,7 +446,7 @@
    "best_rank": 143,
    "usd": 20131,
    "paid": 0.5,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-kc-cin-2026-12-13",
    "other": null,
@@ -516,6 +478,58 @@
    }
   },
   {
+   "cond": "0xbc336057f84b4c6c9f586698d03285eb963d059afc83e6fbe78934245cb1fcf6",
+   "slug": "nfl-chi-mia-2026-12-13",
+   "title": "Bears vs. Dolphins",
+   "mtype": "spread",
+   "start": "2026-12-13T18:00:00Z",
+   "bet": "Dolphins +16.5",
+   "side": "Dolphins",
+   "flagged": "2026-12-13T17:58:58Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 58,
+   "usd": 345,
+   "paid": 0.493,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-chi-mia-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401873111",
+   "sport": "nfl",
+   "league": null,
+   "away": "CHI",
+   "home": "MIA",
+   "away_name": "Chicago Bears",
+   "home_name": "Miami Dolphins",
+   "game_start": "2026-12-13T18:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4839,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-13T17:04:50Z",
+    "fair": 0.4839,
+    "q": {
+     "Novig": 0.4975,
+     "DK": 0.5025,
+     "Kalshi": 0.5075
+    }
+   }
+  },
+  {
    "cond": "0x6cacd3ad2581f5de9effd691bb9483d74bf3a59829dcb6648d981a67917102b4",
    "slug": "nfl-chi-mia-2026-12-13",
    "title": "Bears vs. Dolphins",
@@ -531,7 +545,7 @@
    "best_rank": 143,
    "usd": 2477,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-chi-mia-2026-12-13",
    "other": null,
@@ -574,7 +588,7 @@
    "best_rank": 143,
    "usd": 11827,
    "paid": 0.47,
-   "ask": 0.49,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-no-car-2026-12-13",
    "other": null,
@@ -613,7 +627,7 @@
    "best_rank": 143,
    "usd": 10451,
    "paid": 0.55,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-no-car-2026-12-13",
    "other": null,
@@ -870,7 +884,7 @@
    "best_rank": 143,
    "usd": 12352,
    "paid": 0.43,
-   "ask": 0.46,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-kc-cin-2026-12-13",
    "other": null,
@@ -1198,7 +1212,7 @@
    "best_rank": 43,
    "usd": 224,
    "paid": 0.56,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/bun-lei-dor-2026-12-19",
    "other": null,
@@ -1225,7 +1239,7 @@
    "best_rank": 12,
    "usd": 323,
    "paid": 0.8,
-   "ask": 0.82,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nfl-ten-det-2026-12-13",
    "other": {
@@ -1234,7 +1248,7 @@
     "usd": 5035,
     "first": "2026-12-13T15:33:44Z"
    },
-   "exit_bid": 0.81,
+   "exit_bid": null,
    "kalshi_against": {
     "move": 4.5,
     "now": 19.5,
@@ -1541,18 +1555,6 @@
   "clv_poly_same": -0.38
  },
  "sys_tags": {
-  "401873111:nfl_home_dog_7510": {
-   "with": {
-    "n": 2,
-    "best_rank": 58,
-    "usd": 2722
-   },
-   "against": {
-    "n": 3,
-    "best_rank": 49,
-    "usd": 690
-   }
-  },
   "401873118:nfl_fade_fav_bye": {
    "with": {
     "n": 1,
@@ -1572,42 +1574,6 @@
     "best_rank": 58,
     "usd": 141
    }
-  },
-  "401873119:vrest8_1h": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 95,
-    "usd": 244
-   }
-  },
-  "401873117:nfl_road_dog_7510": {
-   "with": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 389
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 136
-   }
-  },
-  "401873119:nfl_fade_fav_bye": {
-   "with": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 20131
-   },
-   "against": null
-  },
-  "401873119:bounce15_1h": {
-   "with": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 20131
-   },
-   "against": null
   },
   "401873121:nfl_road_dog_7510": {
    "with": null,
@@ -1631,98 +1597,6 @@
   }
  },
  "by_event": {
-  "401873119|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 95,
-    "usd": 244
-   }
-  },
-  "401873119|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 20131
-   }
-  },
-  "401873110|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 460
-   }
-  },
-  "401873117|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 389
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 136
-   }
-  },
-  "401873117|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 12,
-    "usd": 323
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 5035
-   }
-  },
-  "401873111|spread": {
-   "away": {
-    "n": 3,
-    "best_rank": 49,
-    "usd": 690
-   },
-   "home": {
-    "n": 2,
-    "best_rank": 58,
-    "usd": 2722
-   }
-  },
-  "401873112|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 470
-   }
-  },
-  "401873114|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 490
-   }
-  },
-  "401873113|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 460
-   }
-  },
-  "401873115|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 2965
-   }
-  },
-  "401873115|spread": {
-   "home": {
-    "n": 2,
-    "best_rank": 58,
-    "usd": 3621
-   }
-  },
   "401873118|spread": {
    "away": {
     "n": 1,
@@ -1901,13 +1775,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
-   }
-  },
-  "401920386|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 498
    }
   },
   "401921136|ml": {
