@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T13:22:10Z",
+ "built": "2026-12-13T13:47:32Z",
  "rows": [
   {
    "cond": "0x02bc6f042b9394b0058c9e6678fb7e3641000300000000000000000000000200",
@@ -63,7 +63,7 @@
    "best_rank": 132,
    "usd": 506,
    "paid": 0.45,
-   "ask": 0.5,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/bun-mai-fre-2026-12-13-more-markets",
    "other": null,
@@ -772,8 +772,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5698,
    "inside_fair": false,
+   "fair_board": 0.5698,
    "books": {
     "at": "2026-12-13T06:22:47Z",
     "fair": 0.5698,
@@ -801,7 +801,7 @@
    "best_rank": 42,
    "usd": 327,
    "paid": 0.403,
-   "ask": 0.41,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nop-sac-2026-12-13",
    "other": null,
@@ -823,7 +823,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.4029,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-13T06:22:47Z",
     "fair": 0.4029,
@@ -844,14 +844,14 @@
    "bet": "Pelicans -3.5",
    "side": "Pelicans",
    "flagged": "2026-12-13T13:21:44Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 58,
-   "usd": 695,
-   "paid": 0.52,
-   "ask": 0.53,
+   "usd": 829,
+   "paid": 0.523,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nop-sac-2026-12-13",
    "other": null,
@@ -1092,7 +1092,7 @@
    "best_rank": 43,
    "usd": 163,
    "paid": 0.22,
-   "ask": 0.28,
+   "ask": 0.26,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-bkn-2026-12-13",
    "other": {
@@ -1101,7 +1101,7 @@
     "usd": 725,
     "first": "2026-12-11T07:14:10Z"
    },
-   "exit_bid": 0.27,
+   "exit_bid": 0.25,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910098",
@@ -1357,7 +1357,11 @@
    }
   },
   "401892925:nhl_bounce_home_ml": {
-   "with": null,
+   "with": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 281
+   },
    "against": {
     "n": 1,
     "best_rank": 132,
@@ -1531,9 +1535,9 @@
   },
   "401910103|spread": {
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 58,
-    "usd": 695
+    "usd": 829
    }
   },
   "401910106|ml": {
@@ -1574,6 +1578,11 @@
     "n": 1,
     "best_rank": 132,
     "usd": 586
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 281
    }
   },
   "401892929|ml": {
