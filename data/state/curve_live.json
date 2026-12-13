@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T02:50:29Z",
+ "built": "2026-12-13T03:07:12Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 17,
@@ -53,17 +53,17 @@
    }
   },
   "nhl_p3_under_curve": {
-   "n": 74,
-   "won": 21,
+   "n": 75,
+   "won": 22,
    "lost": 35,
-   "units": -4.92,
+   "units": -4.75,
    "clv": {
-    "n": 52,
-    "avg": -2.09,
+    "n": 53,
+    "avg": -2.06,
     "beat": 0
    },
    "line_value": {
-    "n": 54,
+    "n": 55,
     "avg": -0.02,
     "better": 0,
     "worse": 2
@@ -88,41 +88,6 @@
   }
  },
  "rows": [
-  {
-   "key": "nhl_p3_under_curve|1b921c60ae6a78a7f450f633028c2b4d||under",
-   "rule": "nhl_p3_under_curve",
-   "tier": "P",
-   "stake": 0.25,
-   "sport": "nhl",
-   "odds_id": "1b921c60ae6a78a7f450f633028c2b4d",
-   "espn": "401892913",
-   "game": "Anaheim Ducks @ Buffalo Sabres",
-   "start": "2026-12-13T00:10:00Z",
-   "market": "totals_p3",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 2.5,
-   "curve": 0.615,
-   "pin_fair": 0.542,
-   "gap": 7.2,
-   "full_total": 7.0,
-   "full_spread": -1.5,
-   "pin_price": 1.78,
-   "book": "DK",
-   "price": 1.71,
-   "pin_fair_power": 0.5447,
-   "book_fair": 0.5512,
-   "fair_gap": -0.9,
-   "ev_curve": 5.1,
-   "flagged": "2026-12-12T21:58:32Z",
-   "close_ts": "2026-12-13T00:09:04Z",
-   "close_line": 2.5,
-   "line_value": 0.0,
-   "close_fair": 0.5424,
-   "clv": -4.24,
-   "beat_fair": 0.04
-  },
   {
    "key": "nhl_p3_under_curve|2487a8e959551ef4e5f6ebdffddcf493||under",
    "rule": "nhl_p3_under_curve",
@@ -212,7 +177,13 @@
    "pin_price": 2.21,
    "book": null,
    "price": null,
-   "flagged": "2026-12-13T00:27:38Z"
+   "flagged": "2026-12-13T00:27:38Z",
+   "close_ts": "2026-12-13T03:07:12Z",
+   "close_line": 2.0,
+   "line_value": 0.0,
+   "close_fair": 0.4462,
+   "clv": -0.63,
+   "beat_fair": 1.02
   }
  ]
 }
