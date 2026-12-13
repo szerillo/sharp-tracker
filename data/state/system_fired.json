@@ -14246,5 +14246,31 @@
 "void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
 "void_at": "2026-12-13T00:38:23Z",
 "untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
+},
+"401910095:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "a6a644321eee",
+"ts": "2026-12-13T01:04:19Z",
+"market": "total",
+"side": "under",
+"line": 215.5,
+"venue": "Novig",
+"price": -103,
+"fair": 0.49661,
+"edge_pts": -1.09,
+"why": "Novig total mid 0.532 at T-6h -> 0.502 now (-3.0c); continuation (audit section 3, NBA only)"
+},
+"401910096:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "a24b4a2bd256",
+"ts": "2026-12-13T01:04:19Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -214,
+"fair": 0.67122,
+"edge_pts": -1.04,
+"why": "Novig home side mid 0.330 inside T-1.4h; audit band 20-35c"
 }
 }
