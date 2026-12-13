@@ -6,6 +6,9 @@ on:
     workflows: ["tracker (fold, grade, export)"]
     types: [completed]
   workflow_dispatch: {}
+  push:      # 12/13 (Sean): a page change publishes right away (data files load from raw main; only the page itself needs a deploy)
+    branches: [main]
+    paths: ['index.html', 'record_card.html', 'portal/**', '.github/workflows/pages.yml']
 permissions:
   contents: read
   actions: read
