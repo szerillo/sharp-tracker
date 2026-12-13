@@ -44,3 +44,7 @@ jobs:
             git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 15 + 5))
           done
           exit 1
+      - name: "rebuild the board now (12/13, Sean wants the board as fast as possible; board.yml takes about 25 s)"
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/board.yml/dispatches" -f ref=main >/dev/null 2>&1 || true

@@ -34,9 +34,7 @@ jobs:
             /data/tennis/fs_paper.jsonl
             /data/tennis/fs_graded.json
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
-        with: {python-version: '3.12'}
-      - run: pip install -q numpy pandas
+      # 12/13: no setup-python / pip (bet_log.py is stdlib only; the runner's python3 is 3.12): saves ~12 s a run
       - name: bet tracker (board call only)
         env: {PYTHONPATH: '${{ github.workspace }}/tools/fetch_health'}
         run: |

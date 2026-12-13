@@ -1842,16 +1842,24 @@ async function load() {
     // 11/25 (Kirk: Pages stopped publishing for 3+ hours and the board went stale): data files load straight from the repo's main branch
     // (raw.githubusercontent.com, at most about 5 minutes behind a commit), so the board stays current even when a Pages deploy fails.
     // The copy published with the page is the fallback. Only the page itself still needs a Pages deploy.
-    const RAW = 'https://raw.githubusercontent.com/szerillo/sharp-tracker/main/';
+    // 12/13 (Sean: board as fast as possible): raw '/main/' URLs sit in a CDN cache for up to 5 minutes. Read the files at main's latest
+    // commit instead (a commit URL is never stale): one tiny API call for the commit id, cached 60 s (well under GitHub's 60/hour per viewer);
+    // if that call fails or is rate-limited, fall back to '/main/' as before.
+    if (!window._MAIN || Date.now() - window._MAIN.t > 75000) {
+      const sha = await fetch('https://api.github.com/repos/szerillo/sharp-tracker/commits/main', {headers: {Accept: 'application/vnd.github.sha'}, cache: 'no-store'})
+        .then(r => r.ok ? r.text() : null).catch(() => null);
+      window._MAIN = {t: Date.now(), sha: sha && /^[0-9a-f]{40}$/.test(sha.trim()) ? sha.trim() : (window._MAIN && window._MAIN.sha) || null};
+    }
+    const RAW = 'https://raw.githubusercontent.com/szerillo/sharp-tracker/' + (window._MAIN.sha || 'main') + '/';
     const J1 = p => fetch(p, {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
     const J = p => /^data\//.test(p) && !new URLSearchParams(location.search).get('data') ? J1(RAW + p).then(v => v || J1(p)) : J1(p);
     window._J = J;
     const SIDE = ['data/state/edges.json', 'data/state/moves.json', 'data/state/system_fires.json', 'data/state/flow_live.json', 'data/state/tennis_watch.json',
       'data/state/mma_steam.json', 'data/state/kalshi_flow.json', 'data/state/stale_live.json', 'data/state/props_live.json', 'data/state/curve_live.json',
       'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json'];
-    const fresh = window._SIDE && Date.now() - window._SIDE.t < 120000;
+    const fresh = window._SIDE && window._SIDE.sha === window._MAIN.sha && Date.now() - window._SIDE.t < 120000;
     const [d0, side] = await Promise.all([J(u), fresh ? Promise.resolve(window._SIDE.v) : Promise.all(SIDE.map(J))]);
-    if (!fresh) window._SIDE = {t: Date.now(), v: side};
+    if (!fresh) window._SIDE = {t: Date.now(), v: side, sha: window._MAIN.sha};
     if (!d0) throw new Error('no data');
     D = d0;
     [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP] = side;
@@ -1887,7 +1895,7 @@ load();
 // keep an open tab current: redraw every minute (rolling 24h window, countdowns), re-fetch the data every 5 minutes (the tracker
 // publishes about every 20). Filters, sort and open rows live on window.* and survive both.
 setInterval(() => { try { if (!document.hidden) draw(); } catch (e) {} }, 60 * 1000);
-setInterval(() => { if (!document.hidden) load(); }, 5 * 60 * 1000);
+setInterval(() => { if (!document.hidden) load(); }, 60 * 1000);   // 12/13: every minute (data refetches only when main has a new commit)
 document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });   // coming back to the tab: fresh data at once
 
 (function(){ const b = document.getElementById('theme'); if (!b) return;
