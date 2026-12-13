@@ -50,6 +50,8 @@ jobs:
             # 12/4: props fast path. Every tick 11 AM to 1 AM ET; the job exits in seconds unless an NBA / NHL / NFL game starts within
             # 65 minutes, and a dispatch while its 55-minute loop runs just waits (concurrency group 'props').
             if [ $hh -ge 11 ] || [ $hh -le 0 ] || [ $mm -lt 5 ]; then fire props.yml; fi     # overnight: hourly idle pass (grading, heartbeat)
+            # 12/13 (Sean: board in 4 min, not 40): fast board rebuild every tick 8 AM-1 AM ET (overnight hourly)
+            if [ $hh -ge 8 ] || [ $hh -le 0 ] || [ $mm -lt 5 ]; then fire board.yml; fi
             sleep 300
           done
           fire pulse.yml

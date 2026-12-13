@@ -1,0 +1,58 @@
+name: board (fast bet-log rebuild, every 5 minutes)
+# 12/13 (Sean: "rebuild in 4 mins not 40"). The board call (sharp/bet_log.py -> data/state/bet_log.json) only ran at the END of the
+# 20-30 minute signals job, and queued signals runs were cancelled, so a rule fix or a new fill took 20-40 min to show. This job rebuilds
+# ONLY the bet log from the latest committed inputs (system fires, fills, placed.jsonl, sharp accounts, props/curve/stale papers) every
+# 5 minutes. The page reads data/state/bet_log.json from raw.githubusercontent.com, so a commit here shows on the board in ~5 min.
+# It never runs the feeds (signals.yml still does); last writer wins on bet_log.json and both build from the same committed inputs.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['data/state/placed.jsonl', 'sharp/bet_log.py']     # a recorded fill or a rule change rebuilds the board right away
+permissions:
+  contents: write
+concurrency:
+  group: board
+  cancel-in-progress: false
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            /sharp/
+            /tools/fetch_health/
+            /data/state/
+            /data/research/poly_pinnacle.json
+            /data/research/signal_log.jsonl
+            /data/tennis/fs_paper.jsonl
+            /data/tennis/fs_graded.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy pandas
+      - name: bet tracker (board call only)
+        env: {PYTHONPATH: '${{ github.workspace }}/tools/fetch_health'}
+        run: |
+          T0=$SECONDS; python3 sharp/bet_log.py; echo "bet_log.py took $((SECONDS - T0)) s"
+      - name: commit (only if main's bet log is older than this build)
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
+          F="data/state/bet_log.json data/state/against_panel.json data/state/bet_paths.json data/state/lapsed_fills.json"
+          mkdir -p /tmp/out && for f in $F; do [ -e "$f" ] && cp "$f" /tmp/out/; done
+          mine=$(python3 -c "import json;print(json.load(open('/tmp/out/bet_log.json'))['built'])")
+          for i in 1 2 3 4 5; do
+            git fetch -q --depth 1 origin main && git reset -q --hard origin/main      # always commit on top of main as it is now
+            theirs=$(python3 -c "import json;print(json.load(open('data/state/bet_log.json'))['built'])")
+            if [[ "$theirs" > "$mine" || "$theirs" == "$mine" ]]; then echo "main already has board $theirs (mine $mine)"; exit 0; fi
+            for f in $F; do [ -e "/tmp/out/$(basename $f)" ] && cp "/tmp/out/$(basename $f)" "$f"; done
+            git add $F; git commit -q -m "board $mine" || exit 0
+            git push -q origin HEAD:main && { echo "pushed board $mine"; exit 0; }
+            sleep 3
+          done
+          echo "::warning::board push lost 5 races"
