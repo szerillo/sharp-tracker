@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T21:20:05Z",
+ "built": "2026-12-13T21:27:24Z",
  "rows": [
   {
    "cond": "0xa9f641d660c1f8a411cbe0a50c232f1778f798e342d2b0aadd40694d601c986f",
@@ -493,7 +493,7 @@
    "best_rank": 12,
    "usd": 650,
    "paid": 0.52,
-   "ask": 0.55,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
    "other": null,
@@ -534,7 +534,7 @@
    "best_rank": 3,
    "usd": 109,
    "paid": 0.401,
-   "ask": 0.36,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-la-sf-2026-12-13",
    "other": null,
@@ -1001,7 +1001,7 @@
     "usd": 620,
     "first": "2026-12-13T19:02:02Z"
    },
-   "exit_bid": 0.999,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "grade": "A",
@@ -1163,16 +1163,16 @@
    "best_rank": 104,
    "usd": 316,
    "paid": 0.47,
-   "ask": 0.49,
+   "ask": 0.47,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-orl-2026-12-14",
    "other": {
-    "n_accounts": 2,
-    "best_rank": 43,
-    "usd": 676,
+    "n_accounts": 3,
+    "best_rank": 42,
+    "usd": 2048,
     "first": "2026-12-13T05:13:47Z"
    },
-   "exit_bid": 0.48,
+   "exit_bid": 0.46,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910106",
@@ -1237,27 +1237,27 @@
     "clv": -0.36
    },
    "outside": {
-    "n": 252,
-    "won": 124,
+    "n": 253,
+    "won": 125,
     "units": -2.06,
-    "clv": -0.06
+    "clv": -0.05
    }
   },
-  "n": 764,
-  "won": 366,
+  "n": 766,
+  "won": 368,
   "units": -15.8,
   "by_grade": {
    "A": {
-    "n": 506,
-    "won": 229,
+    "n": 507,
+    "won": 230,
     "units": -15.91,
     "clv": -0.06
    },
    "B": {
-    "n": 167,
-    "won": 98,
+    "n": 168,
+    "won": 99,
     "units": 2.21,
-    "clv": -0.67
+    "clv": -0.66
    },
    "watch": {
     "n": 91,
@@ -1266,34 +1266,14 @@
     "clv": 0.06
    }
   },
-  "units_1u": -33.71,
+  "units_1u": -32.58,
   "clv": -0.18,
-  "n_venue": 426,
+  "n_venue": 427,
   "units_venue": -5.86,
   "clv_venue": 1.0,
-  "clv_poly_same": -0.38
+  "clv_poly_same": -0.37
  },
  "sys_tags": {
-  "401873120:nfl_fade_fav_bye": {
-   "with": {
-    "n": 2,
-    "best_rank": 3,
-    "usd": 759
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 141
-   }
-  },
-  "401873121:nfl_road_dog_7510": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 500
-   }
-  },
   "401892925:nhl_bounce_home_ml": {
    "with": {
     "n": 1,
@@ -1340,32 +1320,6 @@
   }
  },
  "by_event": {
-  "401873120|spread": {
-   "home": {
-    "n": 2,
-    "best_rank": 3,
-    "usd": 759
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 141
-   }
-  },
-  "401873121|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 500
-   }
-  },
-  "401873121|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 1532
-   }
-  },
   "401873122|spread": {
    "home": {
     "n": 1,
@@ -1454,9 +1408,9 @@
     "usd": 316
    },
    "away": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 354
+    "n": 3,
+    "best_rank": 42,
+    "usd": 469
    }
   },
   "401910107|ml": {
@@ -1504,6 +1458,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
+   }
+  },
+  "401920729|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 205
    }
   }
  },
