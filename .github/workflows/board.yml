@@ -26,6 +26,7 @@ jobs:
           filter: blob:none
           sparse-checkout: |
             /sharp/
+            /loggers/
             /tools/fetch_health/
             /data/state/
             /data/research/poly_pinnacle.json
