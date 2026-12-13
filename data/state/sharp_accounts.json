@@ -1,82 +1,6 @@
 {
- "built": "2026-12-13T05:47:51Z",
+ "built": "2026-12-13T06:03:05Z",
  "rows": [
-  {
-   "cond": "0xb17f4c1673e9dd04fa39134c8dc133ea37f378feb6ff750c76abedd2c70ab7ca",
-   "slug": "nba-min-phx-2026-12-12",
-   "title": "Timberwolves vs. Suns",
-   "mtype": "ml",
-   "start": "2026-12-13T02:00:00Z",
-   "bet": "Suns ML",
-   "side": "Suns",
-   "flagged": "2026-12-10T07:49:07Z",
-   "why": "3 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 3,
-   "best_rank": 43,
-   "usd": 6164,
-   "paid": 0.465,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-phx-2026-12-12",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910095",
-   "sport": "nba",
-   "league": null,
-   "away": "MIN",
-   "home": "PHX",
-   "away_name": "Minnesota Timberwolves",
-   "home_name": "Phoenix Suns",
-   "game_start": "2026-12-13T02:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
-  {
-   "cond": "0x02a8156ceb411b992b334f918a3798bb1c000300000000000000000000000000",
-   "slug": "mls-vwh-stl-2026-12-12",
-   "title": "Vancouver Whitecaps FC vs. St. Louis City SC",
-   "mtype": "ml",
-   "start": "2026-12-13T02:00:00Z",
-   "bet": "Will Vancouver Whitecaps FC win on 2026-12-12: Yes",
-   "side": "Yes",
-   "flagged": "2026-12-11T13:01:06Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 57,
-   "usd": 512,
-   "paid": 0.63,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/mls-vwh-stl-2026-12-12",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401938810",
-   "sport": "soccer",
-   "league": "mls",
-   "away": "STL",
-   "home": "VAN",
-   "away_name": "St. Louis CITY SC",
-   "home_name": "Vancouver Whitecaps",
-   "game_start": "2026-12-13T02:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.614,
-   "books": null
-  },
   {
    "cond": "0x0105a082282cdc570dd979f8ac168e2239000000000000000000000000000000",
    "slug": "nhl-nsh-sea-2026-12-12",
@@ -1228,7 +1152,7 @@
    "best_rank": 104,
    "usd": 316,
    "paid": 0.47,
-   "ask": 0.57,
+   "ask": 0.55,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-orl-2026-12-14",
    "other": {
@@ -1258,6 +1182,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x65fc5733d1b7b41a249a7e17dd6a35e6007182ace5530424ce58324f33675928",
+   "slug": "nba-min-uta-2026-12-14",
+   "title": "Timberwolves vs. Jazz",
+   "mtype": "ml",
+   "start": "2026-12-15T02:00:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-12-13T05:52:47Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 330,
+   "paid": 0.298,
+   "ask": 0.33,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-min-uta-2026-12-14",
+   "other": null,
+   "kalshi_against": {
+    "move": 7.5,
+    "now": 73.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910113",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "UTAH",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "Utah Jazz",
+   "game_start": "2026-12-15T02:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   }
  ],
  "record": {
@@ -1269,21 +1240,21 @@
     "clv": -0.35
    },
    "outside": {
-    "n": 247,
+    "n": 248,
     "won": 122,
     "units": -1.81,
-    "clv": -0.11
+    "clv": -0.12
    }
   },
-  "n": 754,
-  "won": 361,
+  "n": 756,
+  "won": 362,
   "units": -16.35,
   "by_grade": {
    "A": {
-    "n": 498,
-    "won": 225,
+    "n": 500,
+    "won": 226,
     "units": -16.47,
-    "clv": -0.14
+    "clv": -0.13
    },
    "B": {
     "n": 165,
@@ -1298,11 +1269,11 @@
     "clv": 0.06
    }
   },
-  "units_1u": -35.42,
-  "clv": -0.24,
-  "n_venue": 419,
+  "units_1u": -35.72,
+  "clv": -0.23,
+  "n_venue": 420,
   "units_venue": -6.03,
-  "clv_venue": 0.99,
+  "clv_venue": 0.98,
   "clv_poly_same": -0.42
  },
  "sys_tags": {
@@ -1524,6 +1495,13 @@
     "usd": 194
    }
   },
+  "401910113|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 330
+   }
+  },
   "401892925|ml": {
    "away": {
     "n": 1,
@@ -1536,6 +1514,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
+   }
+  },
+  "401920386|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 498
    }
   },
   "401879208|spread": {
