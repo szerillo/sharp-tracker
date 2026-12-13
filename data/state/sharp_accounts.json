@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T16:47:17Z",
+ "built": "2026-12-13T16:55:59Z",
  "rows": [
   {
    "cond": "0x02bc6f042b9394b0058c9e6678fb7e3641000300000000000000000000000200",
@@ -261,6 +261,44 @@
      "FD": 0.6
     }
    }
+  },
+  {
+   "cond": "0xabb2ded33f6bec355e6069abb2db5f0ea45fe92db32cdc4d919c1afdd6f66a75",
+   "slug": "cbb-wcar-vir-2026-12-13",
+   "title": "Western Carolina Catamounts vs. Virginia Cavaliers",
+   "mtype": "spread",
+   "start": "2026-12-13T17:00:00Z",
+   "bet": "Western Carolina Catamounts +26.5",
+   "side": "Western Carolina Catamounts",
+   "flagged": "2026-12-13T16:47:35Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 122,
+   "paid": 0.51,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-wcar-vir-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401920432",
+   "sport": "cbb",
+   "league": null,
+   "away": "WCU",
+   "home": "UVA",
+   "away_name": "Western Carolina Catamounts",
+   "home_name": "Virginia Cavaliers",
+   "game_start": "2026-12-13T17:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0xa9f641d660c1f8a411cbe0a50c232f1778f798e342d2b0aadd40694d601c986f",
@@ -1003,6 +1041,33 @@
    "books": null
   },
   {
+   "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
+   "slug": "bun-bay-wer-2026-12-18",
+   "title": "FC Bayern M\u00fcnchen vs. SV Werder Bremen",
+   "mtype": "ml",
+   "start": "2026-12-18T19:30:00Z",
+   "bet": "Will FC Bayern M\u00fcnchen win on 2026-12-18: No",
+   "side": "No",
+   "flagged": "2026-12-13T16:51:04Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 133,
+   "paid": 0.27,
+   "ask": 0.28,
+   "status": "live",
+   "link": "https://polymarket.us/event/bun-bay-wer-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x024b6ea96f2b04a86e658970ec4fb359f3000300000000000000000000000000",
    "slug": "bun-aug-scp-2026-12-19",
    "title": "FC Augsburg vs. SC Paderborn 07",
@@ -1705,6 +1770,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
+   }
+  },
+  "401920432|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 122
    }
   },
   "401920386|total": {
