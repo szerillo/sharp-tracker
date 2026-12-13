@@ -297,7 +297,10 @@ def board_status(bets):
     for b in bets:
         st_ = b.get('start') or ''
         f = HELD.get(b['id'])
-        if f is not None and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or b.get('excluded')) and (b.get('size') or 0) > 0:
+        # 12/13 (Sean: held bets must not move around): a held fill keeps the row 'bet' at the fill's size even when the trigger later lapsed
+        # (lapse zeroes the row size: ATL@CLE u35.5 / 1H u17.5 and CHI@MIA u40.5 flipped to 'dropped' after we placed them).
+        _lapsed_held = bool(b.get('lapsed')) and (f or {}).get('size')        # only a trigger LAPSE (forecast/line moved) keeps a held fill; other exclusions still drop
+        if f is not None and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or (b.get('excluded') and not _lapsed_held)) and ((b.get('size') or 0) > 0 or _lapsed_held):
             b['board_status'], b['board_why'] = 'bet', None
             if f.get('size') and f['size'] != b.get('size'): b['size'] = f['size']; b['units'] = units(b.get('price'), b.get('won'), b['size'])
             b['holding'] = dict(venue=f.get('venue'), price=f.get('price'), size=f.get('size'), placed=f.get('placed'), fill=f.get('id'))
