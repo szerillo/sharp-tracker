@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T23:41:08Z",
+ "built": "2026-12-13T23:48:13Z",
  "rows": [
   {
    "cond": "0x54e77f688b5a279641b7b0abc9599dfb649156dd5cb35f59a45eec3fb12f8673",
@@ -461,51 +461,6 @@
    }
   },
   {
-   "cond": "0x65fc5733d1b7b41a249a7e17dd6a35e6007182ace5530424ce58324f33675928",
-   "slug": "nba-min-uta-2026-12-14",
-   "title": "Timberwolves vs. Jazz",
-   "mtype": "ml",
-   "start": "2026-12-15T02:00:00Z",
-   "bet": "Jazz ML",
-   "side": "Jazz",
-   "flagged": "2026-12-13T05:52:47Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 616,
-   "paid": 0.318,
-   "ask": 0.36,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-min-uta-2026-12-14",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910113",
-   "sport": "nba",
-   "league": null,
-   "away": "MIN",
-   "home": "UTAH",
-   "away_name": "Minnesota Timberwolves",
-   "home_name": "Utah Jazz",
-   "game_start": "2026-12-15T02:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-13T22:25:21Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.3619,
-     "Kalshi": 0.3761
-    }
-   }
-  },
-  {
    "cond": "0x6c4147a4e23b69b1e16b246950eb02a86d9fd5ae90fc7631b1f39768287d2517",
    "slug": "nba-den-por-2026-12-15",
    "title": "Nuggets vs. Trail Blazers",
@@ -914,6 +869,50 @@
    "books": null
   },
   {
+   "cond": "0x65fc5733d1b7b41a249a7e17dd6a35e6007182ace5530424ce58324f33675928",
+   "slug": "nba-min-uta-2026-12-14",
+   "title": "Timberwolves vs. Jazz",
+   "mtype": "ml",
+   "start": "2026-12-15T02:00:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-12-13T05:52:47Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 616,
+   "paid": 0.318,
+   "ask": 0.33,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-min-uta-2026-12-14",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 40,
+    "usd": 516,
+    "first": "2026-12-13T23:47:24Z"
+   },
+   "exit_bid": 0.32,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910113",
+   "sport": "nba",
+   "league": null,
+   "away": "MIN",
+   "home": "UTAH",
+   "away_name": "Minnesota Timberwolves",
+   "home_name": "Utah Jazz",
+   "game_start": "2026-12-15T02:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
    "slug": "bun-bay-wer-2026-12-18",
    "title": "FC Bayern M\u00fcnchen vs. SV Werder Bremen",
@@ -1003,14 +1002,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 586
-   }
-  },
-  "401910102:nba_momentum:spread": {
-   "with": null,
-   "against": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 32054
    }
   }
  },
@@ -1117,6 +1108,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 616
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 516
    }
   },
   "401910114|ml": {
