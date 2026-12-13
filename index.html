@@ -574,7 +574,10 @@ function sysRow({g, f, tag}) {
   const sa = (t && t.against) || sharpAgainst(g.event_id, f.market, f.side);
   // 11/7 (Sean): market signals around the bet from the tracker's tags (big money, Kalshi move, bet back, sharp move), with or against;
   // a Kalshi move against has been the worst tag in every group so far (7-26 combined)
-  if (!window._BLT || window._BLT_built !== (BL && BL.built)) { window._BLT = Object.fromEntries(((BL && BL.rows) || []).map(b => [b.id, b.tags || []])); window._BLT_built = BL && BL.built; }
+  if (!window._BLT || window._BLT_built !== (BL && BL.built)) { window._BLT = Object.fromEntries(((BL && BL.rows) || []).map(b => [b.id, b.tags || []])); window._BLR = Object.fromEntries(((BL && BL.rows) || []).map(b => [b.id, b])); window._BLT_built = BL && BL.built; }
+  // 12/13 (Sean: one call per row): the bet log's board_status (sharp/bet_log.py, same signals the pre-bet gate reads) decides held vs bet;
+  // a fill we hold always shows as a bet even if its trigger lapsed later.
+  const blr = (window._BLR || {})[`s:${f.fill_id}`], bHeld = !!(blr && blr.board_status === 'held'), bHold = !!(blr && blr.holding);
   const mk = (window._BLT[`s:${f.fill_id}`] || []).filter(x => /^(big money|Kalshi move|bet back|sharp move|sharp flag|system) /.test(x));
   // 11/7 (Sean: "we want systems & leans without a signal against it. And sharp action without signals against it"): any market signal
   // against (big money, Kalshi move, bet back, sharp move) holds the bet too, like sharp accounts against already did. Shown, graded, no size.
@@ -583,8 +586,8 @@ function sysRow({g, f, tag}) {
   // systems and paper). Sharp accounts, bet back, big money, sharp move and sharp flags against are shown and graded, not held.
   const kAg0 = mkAgainst.includes('Kalshi move'), kAg = kAg0 && kBlocks(g.start_utc), kWarn = kAg0 && !kAg;   // 11/24: a warning for games from KALSHI_WARN_FROM
   const untr = f._untr || f._conf;      // 11/18 (Sean): two rules on opposite sides of a game: both untracked, no bet, not graded
-  const held = !!untr || kAg;
-  const per = /^(1h|1q|1p)_/.test(f.market) ? '1st half' : 'Full game', gone = f.lapsed || f.now === null || held;     // 11/5 (Sean): held bets stay on the board, greyed, with the Held note
+  const held = !bHold && (!!untr || kAg || bHeld);
+  const per = /^(1h|1q|1p)_/.test(f.market) ? '1st half' : 'Full game', gone = !bHold && (f.lapsed || f.now === null || held);     // 11/5 (Sean): held bets stay on the board, greyed, with the Held note
   // 11/5 (Sean): a system bet that a graded sharp signal also landed on is annotated here (and the sharp row says "with your system bet")
   const sm = (window._strongMap || {})[`${g.event_id}|${(f.market || '').replace(/^(1h|1q|1p)_/, '')}|${f.side}`];
   const bla = /wind/.test(tag) ? blAgree(tag, g) : null;
@@ -597,10 +600,12 @@ function sysRow({g, f, tag}) {
     bet: esc(betText(f, g)) + (kWarn ? KWARN : '') + (mk.includes('big money with') ? CAUTION_BM : ''), sub: `${per} · tier ${e.tier || '?'}${(() => { const ag = [...(t && t.against ? [`${t.against.n} sharp acct${t.against.n === 1 ? '' : 's'}`] : []), ...mk.filter(x => x.endsWith('against')).map(x => x.replace(/ against$/, ''))];
       return ag.length ? ` <span class="stat stat-held" style="margin:2px 0 0 6px;white-space:nowrap" title="Signals on the other side of this bet; open the row for detail">Against: ${esc(ag.join(', '))}</span>` : ''; })()}`,
     action: untr ? ['untracked', `Untracked: systems conflict (${untr})`] : undefined,
-    status: untr ? ['held', `Untracked: systems conflict (${esc(untr)})`]
+    status: bHold ? ['bet', `We hold this (${esc(blr.holding.venue || '')} @ ${esc(String(blr.holding.price ?? ''))})`]
+      : untr ? ['held', `Untracked: systems conflict (${esc(untr)})`]
       : kAg ? ['held', 'Held: Kalshi moved the other way']
+      : bHeld ? ['held', 'Held: ' + esc(blr.board_why || 'Kalshi moved the other way')]
       : f.lapsed ? ['lapsed', 'Trigger no longer met'] : windWait(tag, g.start_utc) ? ['wait', WIND_WAIT] : f.now === null ? ['gone', 'Price gone: no bettable price'] : e.tier === 'P' ? ['gone', `Paper: ${e.paper_why || 'thin or untested forward'}`] : null,
-    size: held || e.tier === 'P' || f.lapsed ? '' : unitText(SLIP.small, amProb(f.now ? f.now.price : f.price)),
+    size: !bHold && (held || e.tier === 'P' || f.lapsed) ? '' : unitText(SLIP.small, amProb(f.now ? f.now.price : f.price)),
     price: priceOf(f, g), link: gone || e.tier === 'P' || windWait(tag, g.start_utc) ? '' : betLink((f.now && f.now.venue) || f.venue, g.event_id, f.market),
     why: `${esc(r.desc || tag)}${sp ? `<div>${sp}</div>` : ''}`,
     rec: ruleRec(tag), gone,
