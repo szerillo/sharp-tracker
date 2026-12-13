@@ -14241,7 +14241,11 @@
 "price": -196,
 "fair": 0.65224,
 "edge_pts": -0.95,
-"why": "Novig home side mid 0.347 inside T-1.0h; audit band 20-35c"
+"why": "Novig home side mid 0.347 inside T-1.0h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-13T01:23:19Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 },
 "401910096:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -14268,5 +14272,18 @@
 "fair": 0.49661,
 "edge_pts": -1.09,
 "why": "Novig total mid 0.532 at T-6h -> 0.502 now (-3.0c); continuation (audit section 3, NBA only)"
+},
+"401910094:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "8ede66f533e1",
+"ts": "2026-12-13T01:19:49Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -103,
+"fair": 0.49304,
+"edge_pts": -1.45,
+"why": "Novig spread mid 0.535 at T-6h -> 0.505 now (-3.0c); continuation (audit section 3, NBA only)"
 }
 }
