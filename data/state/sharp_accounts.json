@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T00:55:23Z",
+ "built": "2026-12-13T01:03:06Z",
  "rows": [
   {
    "cond": "0x2c14cd0e1682e9e48bc49be76c1055dda85d5f6d9dbcc1c64c53d464d52bae39",
@@ -337,7 +337,7 @@
    "best_rank": 42,
    "usd": 666,
    "paid": 0.54,
-   "ask": 0.57,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -359,7 +359,7 @@
    "money_with": true,
    "grade": "A",
    "fair_board": 0.5653,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-13T00:08:18Z",
     "fair": 0.5653,
@@ -387,7 +387,7 @@
    "best_rank": 104,
    "usd": 196,
    "paid": 0.45,
-   "ask": 0.42,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-cle-2026-12-12",
    "other": null,
@@ -619,7 +619,7 @@
    "best_rank": 49,
    "usd": 5370,
    "paid": 0.512,
-   "ask": 0.52,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-gnzg-creigh-2026-12-12",
    "other": null,
@@ -1077,6 +1077,9 @@
    "home_name": "Oklahoma City Thunder",
    "game_start": "2026-12-13T20:30Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -1220,6 +1223,54 @@
    "books": null
   },
   {
+   "cond": "0x83b027b6ef94f3b05ee5967fbc06a633607e122c10f765068eb00a1121864630",
+   "slug": "nba-nop-sac-2026-12-13",
+   "title": "Pelicans vs. Kings",
+   "mtype": "ml",
+   "start": "2026-12-14T02:00:00Z",
+   "bet": "Kings ML",
+   "side": "Kings",
+   "flagged": "2026-12-13T01:00:50Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 42,
+   "usd": 109,
+   "paid": 0.41,
+   "ask": 0.42,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nop-sac-2026-12-13",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910103",
+   "sport": "nba",
+   "league": null,
+   "away": "NO",
+   "home": "SAC",
+   "away_name": "New Orleans Pelicans",
+   "home_name": "Sacramento Kings",
+   "game_start": "2026-12-14T02:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-13T00:08:18Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.4022,
+     "Kalshi": 0.4168
+    }
+   }
+  },
+  {
    "cond": "0x9f4b6dbb77e70634d5f16539c3616d642e665102823c4c3d9a5ac0c77b32f2e9",
    "slug": "nba-phi-orl-2026-12-14",
    "title": "76ers vs. Magic",
@@ -1250,6 +1301,9 @@
    "home_name": "Orlando Magic",
    "game_start": "2026-12-15T00:00Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -1445,7 +1499,7 @@
    "best_rank": 49,
    "usd": 204,
    "paid": 0.54,
-   "ask": 0.51,
+   "ask": 0.52,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-det-ind-2026-12-13",
    "other": {
@@ -1454,7 +1508,7 @@
     "usd": 8810,
     "first": "2026-12-12T22:00:04Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.51,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910100",
@@ -1530,14 +1584,14 @@
     "clv": -0.35
    },
    "outside": {
-    "n": 244,
+    "n": 245,
     "won": 121,
-    "units": -1.81,
+    "units": -2.06,
     "clv": -0.12
    }
   },
-  "n": 741,
-  "won": 355,
+  "n": 743,
+  "won": 356,
   "units": -16.85,
   "by_grade": {
    "A": {
@@ -1547,8 +1601,8 @@
     "clv": -0.16
    },
    "B": {
-    "n": 161,
-    "won": 95,
+    "n": 163,
+    "won": 96,
     "units": 1.96,
     "clv": -0.68
    },
@@ -1559,10 +1613,10 @@
     "clv": 0.07
    }
   },
-  "units_1u": -33.36,
+  "units_1u": -33.44,
   "clv": -0.25,
-  "n_venue": 414,
-  "units_venue": -6.03,
+  "n_venue": 415,
+  "units_venue": -6.28,
   "clv_venue": 0.99,
   "clv_poly_same": -0.44
  },
@@ -1702,20 +1756,6 @@
     "usd": 257
    }
   },
-  "401910093|ml": {
-   "home": {
-    "n": 3,
-    "best_rank": 42,
-    "usd": 666
-   }
-  },
-  "401910093|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 196
-   }
-  },
   "401910094|ml": {
    "away": {
     "n": 1,
@@ -1771,6 +1811,13 @@
     "n": 1,
     "best_rank": 4,
     "usd": 210
+   }
+  },
+  "401910103|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 42,
+    "usd": 109
    }
   },
   "401910106|ml": {
