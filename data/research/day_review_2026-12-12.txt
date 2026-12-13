@@ -1,0 +1,72 @@
+Signal review for 2026-12-12 (ET): 148 games, 112 final
+
+Results (flat 1u at the signal mid; systems at the fill price, stake as flagged)
+family         sport     n graded     W-L-P   units  CLV pts
+moves_notable  nba       8      2     1-1-0   -0.09    +0.71
+moves_notable  nhl       3      2     1-1-0   -0.11    +1.83
+moves_notable  cbb      47     39   18-21-0   -4.36    +0.16
+moves_notable  soccer   21     21    10-7-4   +2.36    -0.23
+moves_notable  all      79     64   30-30-4   -2.20    +0.17
+moves_other    nba      17      3     2-1-0   +0.39    +0.66
+moves_other    nhl      17      5     4-1-0   +3.55    +0.56
+moves_other    cfb       3      3     1-2-0   +1.76    -2.08
+moves_other    cbb      93     82   41-41-0   -1.61    +0.50
+moves_other    soccer    6      6     3-3-0   -0.61    -1.21
+moves_other    all     136     99   51-48-0   +3.48    +0.39
+bigsmall       nba      14      6     4-2-0   +1.38    +1.61
+bigsmall       nhl       9      6     2-4-0   -1.87    +0.56
+bigsmall       cfb       3      3     1-2-0   -0.94    +3.67
+bigsmall       cbb      42     36   11-25-0  -13.84    -0.46
+bigsmall       soccer    5      5     2-3-0   -0.00    +3.75
+bigsmall       all      73     56   20-36-0  -15.27    +0.53
+kmove4         nba      16      2     1-1-0   +0.06    +1.19
+kmove4         nhl      12      7     5-2-0   +2.43    -0.14
+kmove4         cfb       6      6     2-4-0   -2.39    +1.17
+kmove4         cbb      97     80   37-43-0   -7.60    +0.34
+kmove4         soccer    8      8     6-2-0   +1.82    -1.36
+kmove4         all     139    103   51-52-0   -5.67    +0.35
+systems        nba       6      2     2-0-0   +0.44    -0.55
+systems        nhl      12      7     5-2-0   +0.40    -0.67
+systems        cbb       1      1     0-1-0   -0.25     +nan
+systems        all      19     10     7-3-0   +0.59    -0.63
+
+Timing: side probability change after the signal, in points (positive = price got worse, tailing at once was better)
+family         sport          +15m         +1h         +3h        T-1h       close
+moves_notable  nba        +0.2 2/0    +0.0 2/1    -0.0 1/2    +0.2 3/2    +0.7 4/2
+moves_notable  nhl        +0.3 1/0    +0.8 2/0    +0.8 2/0    +1.2 2/1    +1.8 3/0
+moves_notable  cbb        -0.1 2/5    +0.1 6/5  +0.1 11/10   +0.3 10/6   +0.2 12/9
+moves_notable  soccer     +0.1 3/1    +0.1 2/2    -0.5 3/5    -0.9 1/7    -0.2 8/6
+moves_notable  all        +0.0 8/6   +0.1 12/8  -0.0 17/17  +0.1 16/16  +0.2 27/17
+moves_other    nba        +0.0 2/1    -0.3 3/5    -0.6 3/6    +0.5 9/5    +0.7 9/7
+moves_other    nhl        +0.1 3/1    -0.1 3/2    -0.6 3/8    +0.5 9/6    +0.6 8/6
+moves_other    cfb        +0.0 0/0    -1.2 0/2    -1.0 1/2    -1.5 1/2    -2.1 1/2
+moves_other    cbb      +0.0 15/14  +0.3 30/18  +0.2 28/28  +0.6 33/34  +0.5 36/46
+moves_other    soccer     +0.1 1/0    +0.1 1/1    +0.0 1/1    +0.7 1/1    -1.2 1/3
+moves_other    all      +0.0 21/16  +0.1 37/28  -0.1 36/45  +0.5 53/48  +0.4 55/64
+bigsmall       nba        +0.4 5/0    +0.4 4/2    +0.3 4/1    +1.5 7/1   +1.6 10/4
+bigsmall       nhl        +0.2 1/0    +1.0 2/0    +0.0 0/0    +0.5 1/0    +0.6 4/0
+bigsmall       cfb        -0.2 0/1    -0.5 0/2    -0.5 0/2    +3.0 2/1    +3.7 2/1
+bigsmall       cbb        +0.2 4/2    +0.1 5/5    -0.5 3/4    -0.2 6/6  -0.5 19/12
+bigsmall       soccer     +1.0 2/0    +0.0 0/0    +1.0 1/0    +1.5 2/0    +3.8 3/0
+bigsmall       all       +0.3 12/3   +0.2 11/9    -0.2 8/7   +0.7 18/8  +0.5 38/17
+kmove4         nba        -0.4 0/4   -0.9 3/10    -0.4 6/8    +0.6 9/6    +1.2 9/6
+kmove4         nhl        -0.0 1/3    -0.0 2/2    -0.7 3/3    -0.5 3/4    -0.1 6/3
+kmove4         cfb        +0.1 1/1    +0.7 2/1    +0.5 2/2    -0.8 3/2    +1.2 5/1
+kmove4         cbb      -0.7 10/12  -0.2 18/25  -0.0 24/27  +0.2 32/32  +0.3 47/34
+kmove4         soccer     +0.1 1/1    -0.2 0/1    -0.4 0/2    -1.9 0/4    -1.4 1/5
+kmove4         all      -0.5 13/21  -0.2 25/39  -0.1 35/42  +0.1 47/48  +0.3 68/49
+systems        nba        -0.2 0/1    -1.0 0/1           —    -0.5 0/1    -0.5 0/2
+systems        nhl        +0.1 1/0    -0.1 0/2    +0.0 1/2    -0.2 3/3    -0.7 3/4
+systems        cbb        +0.0 0/0    +0.0 0/0           —           —           —
+systems        all        +0.0 1/1    -0.2 0/3    +0.0 1/2    -0.3 3/4    -0.6 3/6
+  (cells: mean change, then count worse/better by more than half a point)
+
+By lead time (all families but systems): signal more than 6h before start vs inside 6h
+  moves_notable  >6h   n  24  units  +6.64  CLV -0.47
+  moves_notable  <=6h  n  38  units  -8.84  CLV +0.22
+  moves_other    >6h   n  71  units  +0.09  CLV +0.29
+  moves_other    <=6h  n  26  units  +3.39  CLV +0.99
+  bigsmall       >6h   n  12  units  -3.74  CLV +2.04
+  bigsmall       <=6h  n  39  units -11.53  CLV -0.19
+  kmove4         >6h   n  67  units  +2.31  CLV -0.14
+  kmove4         <=6h  n  32  units  -7.98  CLV +0.47
