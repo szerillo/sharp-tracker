@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T23:04:32Z",
+ "built": "2026-12-13T23:12:03Z",
  "rows": [
   {
    "cond": "0x54e77f688b5a279641b7b0abc9599dfb649156dd5cb35f59a45eec3fb12f8673",
@@ -383,7 +383,7 @@
    "best_rank": 43,
    "usd": 547,
    "paid": 0.72,
-   "ask": 0.73,
+   "ask": 0.75,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-chi-2026-12-14",
    "other": null,
@@ -788,16 +788,16 @@
    "best_rank": 42,
    "usd": 619,
    "paid": 0.21,
-   "ask": 0.32,
+   "ask": 0.25,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lac-sas-2026-12-13",
    "other": {
-    "n_accounts": 2,
+    "n_accounts": 5,
     "best_rank": 4,
-    "usd": 2756,
+    "usd": 23780,
     "first": "2026-12-12T21:30:47Z"
    },
-   "exit_bid": 0.31,
+   "exit_bid": 0.24,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910102",
@@ -816,7 +816,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.2895,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -882,7 +882,7 @@
    "best_rank": 104,
    "usd": 316,
    "paid": 0.47,
-   "ask": 0.44,
+   "ask": 0.43,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-orl-2026-12-14",
    "other": {
@@ -891,7 +891,7 @@
     "usd": 2048,
     "first": "2026-12-13T05:13:47Z"
    },
-   "exit_bid": 0.43,
+   "exit_bid": 0.42,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910106",
@@ -1004,6 +1004,14 @@
     "best_rank": 132,
     "usd": 586
    }
+  },
+  "401910102:nba_momentum:spread": {
+   "with": null,
+   "against": {
+    "n": 2,
+    "best_rank": 112,
+    "usd": 32054
+   }
   }
  },
  "by_event": {
@@ -1040,9 +1048,16 @@
     "usd": 619
    },
    "home": {
-    "n": 2,
+    "n": 5,
     "best_rank": 4,
-    "usd": 2756
+    "usd": 13279
+   }
+  },
+  "401910102|spread": {
+   "home": {
+    "n": 2,
+    "best_rank": 112,
+    "usd": 32054
    }
   },
   "401910103|ml": {
