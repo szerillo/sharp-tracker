@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T20:18:31Z",
+ "built": "2026-12-13T20:26:57Z",
  "rows": [
   {
    "cond": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
@@ -1139,7 +1139,7 @@
    "best_rank": 43,
    "usd": 703,
    "paid": 0.61,
-   "ask": 0.6,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-okc-2026-12-13",
    "other": null,
@@ -1168,7 +1168,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.5978,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-13T20:05:55Z",
     "fair": 0.5978,
@@ -1196,7 +1196,7 @@
    "best_rank": 143,
    "usd": 12352,
    "paid": 0.43,
-   "ask": 0.55,
+   "ask": 0.6,
    "status": "other side",
    "link": "https://polymarket.us/event/nfl-kc-cin-2026-12-13",
    "other": {
@@ -1205,7 +1205,7 @@
     "usd": 620,
     "first": "2026-12-13T19:02:02Z"
    },
-   "exit_bid": 0.54,
+   "exit_bid": 0.59,
    "kalshi_against": null,
    "logged": true,
    "grade": "A",
@@ -1233,9 +1233,9 @@
    "status": "other side",
    "link": "https://polymarket.us/event/nba-det-ind-2026-12-13",
    "other": {
-    "n_accounts": 1,
+    "n_accounts": 3,
     "best_rank": 40,
-    "usd": 8810,
+    "usd": 30417,
     "first": "2026-12-12T22:00:04Z"
    },
    "exit_bid": 0.5,
@@ -1625,9 +1625,28 @@
     "usd": 204
    },
    "away": {
-    "n": 1,
+    "n": 3,
     "best_rank": 40,
-    "usd": 8810
+    "usd": 30417
+   }
+  },
+  "401910100|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 435
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 144
+   }
+  },
+  "401910100|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 991
    }
   },
   "401910102|ml": {
