@@ -1,6 +1,6 @@
 {
  "job": "prices-cfb",
- "built": "2026-12-13T08:07:40Z",
+ "built": "2026-12-13T08:26:29Z",
  "sources": {
   "ESPN": {
    "requests": 10,
@@ -10,18 +10,19 @@
    "outcomes": {
     "ok": 10
    },
-   "last_ok": "2026-12-13T08:07:40Z",
+   "last_ok": "2026-12-13T08:26:29Z",
    "stale_since": null
   },
   "Pinnacle": {
-   "requests": 2,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 3,
+   "failed": 1,
+   "share": 0.333,
    "failing": false,
    "outcomes": {
+    "blocked": 1,
     "ok": 2
    },
-   "last_ok": "2026-12-13T08:07:40Z",
+   "last_ok": "2026-12-13T08:26:29Z",
    "stale_since": null
   },
   "Action Network": {
@@ -32,7 +33,7 @@
    "outcomes": {
     "ok": 9
    },
-   "last_ok": "2026-12-13T08:07:40Z",
+   "last_ok": "2026-12-13T08:26:29Z",
    "stale_since": null
   }
  },
