@@ -323,6 +323,9 @@ def board_status(bets):
                 st, why = 'pass', f"bought out: ask {round(100 * r['ask'])}c vs the sharps' {round(100 * r['paid'])}c"
             if st == 'bet' and shown: why = 'shown, not a hold: ' + ', '.join(shown) + ' against'
         elif b.get('held'): st, why = 'held', 'a rule on the other side' if 'system against' in tg else 'Kalshi moved the other way'
+        # 12/13 (Sean via Kirk): the pre-bet gate (block_check) scratches a row when ctx.kalshi_move is against, but the board only read the tags,
+        # so system rows the gate refused still showed as 'bet' (IND@PHI 1H u21.5, KC@CIN 1H u23.5). Same signal now holds the row here.
+        elif str((b.get('ctx') or {}).get('kalshi_move', '')).lower() in ('against', 'opp', 'opposed') and kalshi_blocks(st_): st, why = 'held', 'Kalshi moved the other way'
         elif b.get('rule') in WIND_TAGS and st_ and (dt.datetime.fromisoformat(st_.replace('Z', '+00:00')) - NOW).total_seconds() > 12 * 3600: st, why = 'wait', 'wind rules wait until 12h before kickoff'
         if b.pop('_held_note', None):
             h = b['holding']; base = f"we hold this ({h.get('venue')} @ {h.get('price')}, {h.get('size')}u)"
