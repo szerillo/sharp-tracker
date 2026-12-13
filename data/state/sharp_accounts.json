@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T19:47:51Z",
+ "built": "2026-12-13T19:55:30Z",
  "rows": [
   {
    "cond": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000200",
@@ -1017,7 +1017,7 @@
    "best_rank": 43,
    "usd": 220,
    "paid": 0.56,
-   "ask": 0.57,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/bun-aug-scp-2026-12-19",
    "other": null,
@@ -1225,7 +1225,7 @@
     "usd": 620,
     "first": "2026-12-13T19:02:02Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": 0.49,
    "kalshi_against": null,
    "logged": true,
    "grade": "A",
@@ -1249,7 +1249,7 @@
    "best_rank": 49,
    "usd": 204,
    "paid": 0.54,
-   "ask": 0.54,
+   "ask": 0.55,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-det-ind-2026-12-13",
    "other": {
@@ -1258,7 +1258,7 @@
     "usd": 8810,
     "first": "2026-12-12T22:00:04Z"
    },
-   "exit_bid": 0.53,
+   "exit_bid": 0.54,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910100",
@@ -1509,32 +1509,20 @@
     "usd": 586
    }
   },
-  "401910098:xch_homedog_fade:ml": {
-   "with": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 725
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 163
-   }
-  },
-  "401910098:nba_momentum:spread": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 5676
-   }
-  },
   "401910099:nba_momentum:spread": {
    "with": null,
    "against": {
     "n": 2,
     "best_rank": 58,
     "usd": 861
+   }
+  },
+  "401910099:nba_momentum:ml": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 703
    }
   }
  },
