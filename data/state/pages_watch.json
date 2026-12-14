@@ -1,19 +1,21 @@
 {
- "checked": "2026-12-14T06:44:26Z",
- "live_built": "2026-12-14T06:37:56Z",
- "main_built": "2026-12-14T06:43:23Z",
- "lag_min": 5,
+ "checked": "2026-12-14T07:20:16Z",
+ "live_built": "2026-12-14T07:12:37Z",
+ "main_built": "2026-12-14T07:18:54Z",
+ "lag_min": 6,
  "stale": false,
  "files": {
   "data/state/tennis_watch.json": {
-   "built": "2026-12-14T06:36:59Z",
-   "lag_min": 6,
+   "built": "2026-12-14T07:11:04Z",
+   "lag_min": 8,
    "stale": false
   },
   "data/state/props_live.json": {
    "built": "2026-12-14T06:03:09Z",
-   "lag_min": 40,
-   "stale": false
+   "lag_min": 76,
+   "stale": true,
+   "alerted": null,
+   "alert_unsent": "NTFY_TOPIC is not set in this job: the phone alert was NOT sent"
   }
  }
 }
