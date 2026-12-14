@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T22:36:46Z",
+ "built": "2026-12-14T22:46:13Z",
  "rows": [
   {
    "cond": "0x02daab52419e48a8806118f6f475d85420000300000000000000000000000200",
@@ -135,6 +135,44 @@
      "Kalshi": 0.7631
     }
    }
+  },
+  {
+   "cond": "0xe1206b3a4b6df1593fdfc1f05b7e1da620da0e331eb1d4b156e6669128c661bc",
+   "slug": "nfl-pit-jax-2026-12-15",
+   "title": "Steelers vs. Jaguars",
+   "mtype": "spread",
+   "start": "2026-12-15T01:15:00Z",
+   "bet": "Steelers +14.5",
+   "side": "Steelers",
+   "flagged": "2026-12-14T22:41:20Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3458,
+   "paid": 0.77,
+   "ask": 0.78,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-pit-jax-2026-12-15",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873123",
+   "sport": "nfl",
+   "league": null,
+   "away": "PIT",
+   "home": "JAX",
+   "away_name": "Pittsburgh Steelers",
+   "home_name": "Jacksonville Jaguars",
+   "game_start": "2026-12-15T01:15Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x40d297935a7458cb8c0517e9c50436a1ccf09e3a7f7fa56b73077fc15a6e642b",
@@ -524,7 +562,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.55,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -970,6 +1008,14 @@
     "usd": 69471
    }
   },
+  "401873123:nfl_fade_fav_bye": {
+   "with": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 3458
+   },
+   "against": null
+  },
   "401873136:bounce15_1h": {
    "with": {
     "n": 1,
@@ -1010,6 +1056,13 @@
     "n": 1,
     "best_rank": 143,
     "usd": 69471
+   }
+  },
+  "401873123|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 3458
    }
   },
   "401873124|spread": {
@@ -1171,6 +1224,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 385
+   }
+  },
+  "401910123|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 185
    }
   },
   "401892928|ml": {
