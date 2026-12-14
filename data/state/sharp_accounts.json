@@ -1,6 +1,53 @@
 {
- "built": "2026-12-14T18:56:30Z",
+ "built": "2026-12-14T19:04:06Z",
  "rows": [
+  {
+   "cond": "0x02daab52419e48a8806118f6f475d85420000300000000000000000000000200",
+   "slug": "epl-hul-tot-2026-12-14",
+   "title": "Hull City AFC vs. Tottenham Hotspur FC",
+   "mtype": "ml",
+   "start": "2026-12-14T20:00:00Z",
+   "bet": "Will Tottenham Hotspur FC win on 2026-12-14: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-14T18:57:46Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 149,
+   "usd": 7678,
+   "paid": 0.51,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-hul-tot-2026-12-14",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401879205",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "TOT",
+   "home": "HUL",
+   "away_name": "Tottenham Hotspur",
+   "home_name": "Hull City",
+   "game_start": "2026-12-14T20:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5142,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-14T17:25:39Z",
+    "fair": 0.5142,
+    "q": {
+     "Novig": 0.5275,
+     "DK": 0.5349,
+     "FD": 0.5349,
+     "Kalshi": 0.5375
+    }
+   }
+  },
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
    "slug": "nhl-edm-mon-2026-12-14",
@@ -95,53 +142,6 @@
      "Caesars": 0.7468,
      "DK": 0.75,
      "Kalshi": 0.7631
-    }
-   }
-  },
-  {
-   "cond": "0x707560d7f159dca9b12aaa9d60ed20923a9c72c331f09ee197a9ddb9b10c51e9",
-   "slug": "nba-nyk-hou-2026-12-14",
-   "title": "Knicks vs. Rockets",
-   "mtype": "ml",
-   "start": "2026-12-15T01:30:00Z",
-   "bet": "Rockets ML",
-   "side": "Rockets",
-   "flagged": "2026-12-14T02:45:05Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 474,
-   "paid": 0.59,
-   "ask": 0.6,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-hou-2026-12-14",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910111",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "HOU",
-   "away_name": "New York Knicks",
-   "home_name": "Houston Rockets",
-   "game_start": "2026-12-15T01:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.6088,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-14T17:25:20Z",
-    "fair": 0.6088,
-    "q": {
-     "Novig": 0.6171,
-     "Kalshi": 0.6267,
-     "FD": 0.6324,
-     "Caesars": 0.6377
     }
    }
   },
@@ -791,6 +791,50 @@
    "books": null
   },
   {
+   "cond": "0x707560d7f159dca9b12aaa9d60ed20923a9c72c331f09ee197a9ddb9b10c51e9",
+   "slug": "nba-nyk-hou-2026-12-14",
+   "title": "Knicks vs. Rockets",
+   "mtype": "ml",
+   "start": "2026-12-15T01:30:00Z",
+   "bet": "Rockets ML",
+   "side": "Rockets",
+   "flagged": "2026-12-14T02:45:05Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 40,
+   "usd": 4222,
+   "paid": 0.563,
+   "ask": 0.6,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-nyk-hou-2026-12-14",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 75,
+    "usd": 18406,
+    "first": "2026-12-14T19:00:04Z"
+   },
+   "exit_bid": 0.59,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910111",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "HOU",
+   "away_name": "New York Knicks",
+   "home_name": "Houston Rockets",
+   "game_start": "2026-12-15T01:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.6088,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0x65fc5733d1b7b41a249a7e17dd6a35e6007182ace5530424ce58324f33675928",
    "slug": "nba-min-uta-2026-12-14",
    "title": "Timberwolves vs. Jazz",
@@ -1060,9 +1104,21 @@
   },
   "401910111|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 40,
-    "usd": 474
+    "usd": 4222
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 75,
+    "usd": 7718
+   }
+  },
+  "401910111|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 527
    }
   },
   "401910112|ml": {
@@ -1110,13 +1166,6 @@
     "n": 1,
     "best_rank": 43,
     "usd": 385
-   }
-  },
-  "401892926|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 4384
    }
   },
   "401892928|ml": {
