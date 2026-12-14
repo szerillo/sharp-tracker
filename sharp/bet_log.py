@@ -816,6 +816,10 @@ def main():
         for i, b in enumerate(L_):
             for k in L_[:i]:
                 if k.get('counted') is False or k['side'] == b['side']: continue
+                # 12/13 (Sean): player props only conflict for the SAME player and line (Allen o1.5 pass TDs vs Love u1.5 are not opposite bets)
+                if str(k.get('market', '')).startswith('prop') or str(b.get('market', '')).startswith('prop') or str(k.get('id', '')).startswith('pr:') or str(b.get('id', '')).startswith('pr:'):
+                    pk = lambda x: (str(x.get('player') or x.get('bet') or '').lower().split(' over ')[0].split(' under ')[0].strip(), x.get('line'))
+                    if pk(k) != pk(b): continue
                 if lean_(k) and lean_(k) == lean_(b): continue          # soccer: "X: No" and "Y: Yes" point the same way
                 if k['market'] == b['market'] and {k['side'], b['side']} == {'not_home', 'not_away'}:
                     g = gap_(k, b)      # both "not to win" bets win on a draw
