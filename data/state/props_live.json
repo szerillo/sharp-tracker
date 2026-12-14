@@ -1,19 +1,19 @@
 {
- "built": "2026-12-14T00:56:26Z",
+ "built": "2026-12-14T01:04:26Z",
  "record": {
   "n": 145,
   "won": 69,
   "lost": 76,
   "units": 1.98,
   "line_value": {
-   "n": 63,
+   "n": 64,
    "avg": 0.0,
    "positive": 0
   },
   "clv": {
-   "n": 95,
-   "avg": 1.5,
-   "beat": 88,
+   "n": 96,
+   "avg": 1.49,
+   "beat": 89,
    "by_rule": {
     "anytime td": {
      "n": 32,
@@ -21,9 +21,9 @@
      "beat": 31
     },
     "nhl under": {
-     "n": 38,
+     "n": 39,
      "avg": 1.47,
-     "beat": 35
+     "beat": 36
     },
     "threes under": {
      "n": 25,
@@ -131,6 +131,12 @@
    "pin_ts": "2026-12-14T00:12:11Z",
    "book_ts": "2026-12-14T00:12:01Z",
    "flagged": "2026-12-14T00:12:14Z",
+   "close_ts": "2026-12-14T01:00:26Z",
+   "close_line": 1.5,
+   "close_fair": 0.5253,
+   "clv": 1.25,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "lane": "nhl_sog_under_gap",
    "tier": "live",
    "live": true,
@@ -161,6 +167,29 @@
    "flagged": "2026-12-14T00:36:26Z"
   },
   {
+   "key": "c4877c048defcb80e0ab37c0688f37f6|player_rush_yds|James Cook|98.5|under",
+   "sport": "nfl",
+   "odds_id": "c4877c048defcb80e0ab37c0688f37f6",
+   "espn": "401873122",
+   "game": "Buffalo Bills @ Green Bay Packers",
+   "start": "2026-12-14T01:20:00Z",
+   "market": "player_rush_yds",
+   "player": "James Cook",
+   "line": 98.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.88,
+   "rule": "outlier book",
+   "pin_line": 93.5,
+   "gap": 5.0,
+   "agree": 3,
+   "pin_over": 1.9,
+   "pin_under": 1.92,
+   "pin_ts": "2026-12-14T01:03:29Z",
+   "book_ts": "2026-12-14T01:03:31Z",
+   "flagged": "2026-12-14T01:04:26Z"
+  },
+  {
    "key": "pl:276ad6717232798cfd35865859193bef|player_assists|Jake Neighbours|0.5|over",
    "lane": "nhl_assists_gap",
    "tier": "live",
@@ -187,6 +216,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892925",
+   "close_ts": "2026-12-14T01:00:26Z",
+   "close_line": 0.5,
+   "close_fair": 0.3883,
+   "clv": 0.37,
+   "beat_fair": -1.27,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -216,6 +251,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892925",
+   "close_ts": "2026-12-14T01:00:26Z",
+   "close_line": 0.5,
+   "close_fair": 0.3462,
+   "clv": 1.83,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -303,6 +344,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892925",
+   "close_ts": "2026-12-14T01:00:26Z",
+   "close_line": 0.5,
+   "close_fair": 0.4021,
+   "clv": 2.47,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "size_u": 0.25
   }
  ],
