@@ -1,5 +1,5 @@
 {
-"built": "2026-12-13T23:52:51Z",
+"built": "2026-12-14T00:00:41Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,26 +8,6 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
-{
-"event_id": "401892924",
-"market": "total",
-"line": 6.5,
-"start": "2026-12-14T00:00Z",
-"side": "over",
-"yes_side": "over",
-"home": "Toronto Maple Leafs",
-"away": "Anaheim Ducks",
-"game": "Anaheim Ducks @ Toronto Maple Leafs",
-"bet": "Over 6.5",
-"share": 0.988,
-"usd": 6796,
-"trades": 52,
-"price": 0.57,
-"mins_to_start": 7,
-"flag": true,
-"ticker": "KXNHLTOTAL-26DEC13ANATOR-7",
-"window_h": 6
-},
 {
 "event_id": "401892925",
 "market": "ml",
@@ -39,13 +19,13 @@
 "away": "Tampa Bay Lightning",
 "game": "Tampa Bay Lightning @ St. Louis Blues",
 "bet": "St. Louis Blues moneyline",
-"share": 0.551,
-"usd": 3854,
-"trades": 168,
-"price": 0.46,
-"mins_to_start": 67,
+"share": 0.478,
+"usd": 4216,
+"trades": 201,
+"price": 0.48,
+"mins_to_start": 59,
 "flag": true,
-"ticker": "KXNHLGAME-26DEC13TBSTL-TB",
+"ticker": "KXNHLGAME-26DEC13TBSTL-STL",
 "window_h": 6
 },
 {
@@ -63,7 +43,7 @@
 "usd": 825,
 "trades": 23,
 "price": 0.57,
-"mins_to_start": 67,
+"mins_to_start": 59,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC13TBSTL-7",
 "window_h": 6
@@ -83,7 +63,7 @@
 "usd": 13792,
 "trades": 338,
 "price": 0.53,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC13CBJNYR-CBJ",
 "window_h": 6
@@ -103,7 +83,7 @@
 "usd": 2809,
 "trades": 46,
 "price": 0.27,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC13CBJNYR-CBJ2",
 "window_h": 6
@@ -123,7 +103,7 @@
 "usd": 2039,
 "trades": 38,
 "price": 0.46,
-"mins_to_start": -53,
+"mins_to_start": -61,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC13CBJNYR-7",
 "window_h": 6
@@ -139,13 +119,33 @@
 "away": "Anaheim Ducks",
 "game": "Anaheim Ducks @ Toronto Maple Leafs",
 "bet": "Toronto Maple Leafs moneyline",
-"share": 0.126,
-"usd": 18159,
-"trades": 323,
-"price": 0.55,
-"mins_to_start": 7,
+"share": 0.159,
+"usd": 19457,
+"trades": 344,
+"price": 0.56,
+"mins_to_start": -1,
 "flag": false,
-"ticker": "KXNHLGAME-26DEC13ANATOR-ANA",
+"ticker": "KXNHLGAME-26DEC13ANATOR-TOR",
+"window_h": 6
+},
+{
+"event_id": "401892924",
+"market": "total",
+"line": 6.5,
+"start": "2026-12-14T00:00Z",
+"side": "over",
+"yes_side": "over",
+"home": "Toronto Maple Leafs",
+"away": "Anaheim Ducks",
+"game": "Anaheim Ducks @ Toronto Maple Leafs",
+"bet": "Over 6.5",
+"share": 0.991,
+"usd": 10832,
+"trades": 60,
+"price": 0.57,
+"mins_to_start": -1,
+"flag": false,
+"ticker": "KXNHLTOTAL-26DEC13ANATOR-7",
 "window_h": 6
 },
 {
@@ -159,13 +159,13 @@
 "away": "Anaheim Ducks",
 "game": "Anaheim Ducks @ Toronto Maple Leafs",
 "bet": "Anaheim Ducks -1.5",
-"share": -0.463,
-"usd": 235,
-"trades": 13,
-"price": 0.66,
-"mins_to_start": 7,
+"share": -0.502,
+"usd": 356,
+"trades": 15,
+"price": 0.27,
+"mins_to_start": -1,
 "flag": false,
-"ticker": "KXNHLSPREAD-26DEC13ANATOR-TOR2",
+"ticker": "KXNHLSPREAD-26DEC13ANATOR-ANA2",
 "window_h": 6
 },
 {
@@ -183,7 +183,7 @@
 "usd": 126,
 "trades": 11,
 "price": 0.27,
-"mins_to_start": 67,
+"mins_to_start": 59,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC13TBSTL-STL2",
 "window_h": 6
@@ -194,5 +194,5 @@
 "won": 381,
 "units": 10.94
 },
-"n_flagged": 3
+"n_flagged": 2
 }

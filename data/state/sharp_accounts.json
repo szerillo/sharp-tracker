@@ -1,5 +1,5 @@
 {
- "built": "2026-12-13T23:48:13Z",
+ "built": "2026-12-13T23:56:03Z",
  "rows": [
   {
    "cond": "0x54e77f688b5a279641b7b0abc9599dfb649156dd5cb35f59a45eec3fb12f8673",
@@ -238,44 +238,6 @@
      "Caesars": 0.5968
     }
    }
-  },
-  {
-   "cond": "0x21e918276fb493517e59013934bc386049c163b4fbce875161a4e9d00b3cfa6d",
-   "slug": "nfl-buf-gb-2026-12-14",
-   "title": "Bills vs. Packers",
-   "mtype": "total",
-   "start": "2026-12-14T01:20:00Z",
-   "bet": "Over 50.5",
-   "side": "Over",
-   "flagged": "2026-12-13T22:47:26Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 143,
-   "usd": 96478,
-   "paid": 0.54,
-   "ask": 0.55,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-buf-gb-2026-12-14",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401873122",
-   "sport": "nfl",
-   "league": null,
-   "away": "BUF",
-   "home": "GB",
-   "away_name": "Buffalo Bills",
-   "home_name": "Green Bay Packers",
-   "game_start": "2026-12-14T01:20Z",
-   "side_std": "over",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
   },
   {
    "cond": "0x42cb8e7d599c7f2190beec0dc0925fd11aac4e6127cbde4c1ccf24c553b4f2f5",
@@ -775,6 +737,50 @@
    "books": null
   },
   {
+   "cond": "0x21e918276fb493517e59013934bc386049c163b4fbce875161a4e9d00b3cfa6d",
+   "slug": "nfl-buf-gb-2026-12-14",
+   "title": "Bills vs. Packers",
+   "mtype": "total",
+   "start": "2026-12-14T01:20:00Z",
+   "bet": "Over 50.5",
+   "side": "Over",
+   "flagged": "2026-12-13T22:47:26Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 96478,
+   "paid": 0.54,
+   "ask": 0.55,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-buf-gb-2026-12-14",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 193,
+    "usd": 300,
+    "first": "2026-12-13T23:53:40Z"
+   },
+   "exit_bid": 0.54,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873122",
+   "sport": "nfl",
+   "league": null,
+   "away": "BUF",
+   "home": "GB",
+   "away_name": "Buffalo Bills",
+   "home_name": "Green Bay Packers",
+   "game_start": "2026-12-14T01:20Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x83b027b6ef94f3b05ee5967fbc06a633607e122c10f765068eb00a1121864630",
    "slug": "nba-nop-sac-2026-12-13",
    "title": "Pelicans vs. Kings",
@@ -884,7 +890,7 @@
    "best_rank": 43,
    "usd": 616,
    "paid": 0.318,
-   "ask": 0.33,
+   "ask": 0.34,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-min-uta-2026-12-14",
    "other": {
@@ -893,7 +899,7 @@
     "usd": 516,
     "first": "2026-12-13T23:47:24Z"
    },
-   "exit_bid": 0.32,
+   "exit_bid": 0.33,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910113",
@@ -1013,9 +1019,9 @@
     "usd": 105
    },
    "away": {
-    "n": 1,
+    "n": 2,
     "best_rank": 57,
-    "usd": 257
+    "usd": 878
    }
   },
   "401873122|ml": {
@@ -1030,6 +1036,11 @@
     "n": 1,
     "best_rank": 143,
     "usd": 96478
+   },
+   "under": {
+    "n": 1,
+    "best_rank": 193,
+    "usd": 300
    }
   },
   "401910102|ml": {
