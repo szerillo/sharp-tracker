@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T17:37:10Z",
+ "built": "2026-12-14T17:45:27Z",
  "rows": [
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
@@ -663,13 +663,13 @@
    "bet": "Celtics ML",
    "side": "Celtics",
    "flagged": "2026-12-13T05:38:40Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 43,
-   "usd": 194,
-   "paid": 0.77,
+   "usd": 1362,
+   "paid": 0.727,
    "ask": 0.72,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-was-bos-2026-12-14",
@@ -693,7 +693,7 @@
    "side_std": "home",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "fair_board": 0.7659,
    "inside_fair": true,
    "books": null
@@ -934,6 +934,14 @@
    },
    "against": null
   },
+  "401910104:nba_badteams_under": {
+   "with": {
+    "n": 1,
+    "best_rank": 61,
+    "usd": 205
+   },
+   "against": null
+  },
   "401873123:wind1014": {
    "with": {
     "n": 1,
@@ -988,6 +996,13 @@
     "usd": 123
    }
   },
+  "401910104|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 61,
+    "usd": 205
+   }
+  },
   "401910106|ml": {
    "home": {
     "n": 2,
@@ -1002,9 +1017,9 @@
   },
   "401910107|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 43,
-    "usd": 194
+    "usd": 1362
    },
    "away": {
     "n": 3,
@@ -1017,6 +1032,11 @@
     "n": 1,
     "best_rank": 112,
     "usd": 21640
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 184
    }
   },
   "401910108|ml": {

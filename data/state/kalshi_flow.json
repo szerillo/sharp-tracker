@@ -1,5 +1,5 @@
 {
-"built": "2026-12-14T17:41:49Z",
+"built": "2026-12-14T17:50:06Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,26 +8,6 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
-{
-"event_id": "401892926",
-"market": "total",
-"line": 6.5,
-"start": "2026-12-14T19:00Z",
-"side": "over",
-"yes_side": "over",
-"home": "Ottawa Senators",
-"away": "Buffalo Sabres",
-"game": "Buffalo Sabres @ Ottawa Senators",
-"bet": "Over 6.5",
-"share": 0.39,
-"usd": 1741,
-"trades": 38,
-"price": 0.46,
-"mins_to_start": 78,
-"flag": true,
-"ticker": "KXNHLTOTAL-26DEC14BUFOTT-7",
-"window_h": 6
-},
 {
 "event_id": "401892926",
 "market": "spread",
@@ -39,11 +19,11 @@
 "away": "Buffalo Sabres",
 "game": "Buffalo Sabres @ Ottawa Senators",
 "bet": "Ottawa Senators -1.5",
-"share": 0.447,
-"usd": 1831,
-"trades": 52,
+"share": 0.475,
+"usd": 1927,
+"trades": 53,
 "price": 0.38,
-"mins_to_start": 78,
+"mins_to_start": 70,
 "flag": true,
 "ticker": "KXNHLSPREAD-26DEC14BUFOTT-OTT2",
 "window_h": 6
@@ -59,13 +39,33 @@
 "away": "Buffalo Sabres",
 "game": "Buffalo Sabres @ Ottawa Senators",
 "bet": "Ottawa Senators moneyline",
-"share": 0.062,
-"usd": 50538,
-"trades": 413,
+"share": 0.11,
+"usd": 53408,
+"trades": 442,
 "price": 0.6,
-"mins_to_start": 78,
+"mins_to_start": 70,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14BUFOTT-OTT",
+"window_h": 6
+},
+{
+"event_id": "401892926",
+"market": "total",
+"line": 6.5,
+"start": "2026-12-14T19:00Z",
+"side": "over",
+"yes_side": "over",
+"home": "Ottawa Senators",
+"away": "Buffalo Sabres",
+"game": "Buffalo Sabres @ Ottawa Senators",
+"bet": "Over 6.5",
+"share": 0.273,
+"usd": 1903,
+"trades": 45,
+"price": 0.46,
+"mins_to_start": 70,
+"flag": false,
+"ticker": "KXNHLTOTAL-26DEC14BUFOTT-7",
 "window_h": 6
 }
 ],
@@ -74,5 +74,5 @@
 "won": 397,
 "units": 10.11
 },
-"n_flagged": 2
+"n_flagged": 1
 }
