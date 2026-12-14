@@ -1,53 +1,6 @@
 {
- "built": "2026-12-14T14:36:05Z",
+ "built": "2026-12-14T14:51:44Z",
  "rows": [
-  {
-   "cond": "0xe1ee6ce5990b21a804fac4cb5af747c7ba3d1c1180eed0352fa16523ffa0c187",
-   "slug": "nba-was-bos-2026-12-14",
-   "title": "Wizards vs. Celtics",
-   "mtype": "ml",
-   "start": "2026-12-15T00:30:00Z",
-   "bet": "Celtics ML",
-   "side": "Celtics",
-   "flagged": "2026-12-13T05:38:40Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 194,
-   "paid": 0.77,
-   "ask": 0.78,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-was-bos-2026-12-14",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910107",
-   "sport": "nba",
-   "league": null,
-   "away": "WSH",
-   "home": "BOS",
-   "away_name": "Washington Wizards",
-   "home_name": "Boston Celtics",
-   "game_start": "2026-12-15T00:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.7966,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-14T06:16:27Z",
-    "fair": 0.7966,
-    "q": {
-     "Kalshi": 0.8016,
-     "Novig": 0.8048,
-     "DK": 0.8188,
-     "Caesars": 0.8333
-    }
-   }
-  },
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
    "slug": "nhl-edm-mon-2026-12-14",
@@ -688,6 +641,50 @@
    "books": null
   },
   {
+   "cond": "0xe1ee6ce5990b21a804fac4cb5af747c7ba3d1c1180eed0352fa16523ffa0c187",
+   "slug": "nba-was-bos-2026-12-14",
+   "title": "Wizards vs. Celtics",
+   "mtype": "ml",
+   "start": "2026-12-15T00:30:00Z",
+   "bet": "Celtics ML",
+   "side": "Celtics",
+   "flagged": "2026-12-13T05:38:40Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 194,
+   "paid": 0.77,
+   "ask": 0.78,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-was-bos-2026-12-14",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 433,
+    "first": "2026-12-14T14:36:58Z"
+   },
+   "exit_bid": 0.77,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910107",
+   "sport": "nba",
+   "league": null,
+   "away": "WSH",
+   "home": "BOS",
+   "away_name": "Washington Wizards",
+   "home_name": "Boston Celtics",
+   "game_start": "2026-12-15T00:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.7966,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0x3f3db8a9ecb6443de9aa10f91573b19badeccb3d8f286e82b3f4720633c6226d",
    "slug": "nba-mil-dal-2026-12-14",
    "title": "Bucks vs. Mavericks",
@@ -703,7 +700,7 @@
    "best_rank": 49,
    "usd": 589,
    "paid": 0.3,
-   "ask": 0.28,
+   "ask": 0.27,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-mil-dal-2026-12-14",
    "other": {
@@ -712,7 +709,7 @@
     "usd": 1299,
     "first": "2026-12-14T12:45:39Z"
    },
-   "exit_bid": 0.27,
+   "exit_bid": 0.26,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910109",
@@ -732,7 +729,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.2772,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -914,6 +911,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 194
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 433
    }
   },
   "401910108|ml": {
