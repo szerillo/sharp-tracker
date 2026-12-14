@@ -1,5 +1,5 @@
 {
-"built": "2026-12-14T00:22:36Z",
+"built": "2026-12-14T00:30:09Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,6 +8,26 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
+{
+"event_id": "401892925",
+"market": "ml",
+"line": null,
+"start": "2026-12-14T01:00Z",
+"side": "home",
+"yes_side": "home",
+"home": "St. Louis Blues",
+"away": "Tampa Bay Lightning",
+"game": "Tampa Bay Lightning @ St. Louis Blues",
+"bet": "St. Louis Blues moneyline",
+"share": 0.313,
+"usd": 7260,
+"trades": 278,
+"price": 0.48,
+"mins_to_start": 30,
+"flag": true,
+"ticker": "KXNHLGAME-26DEC13TBSTL-STL",
+"window_h": 6
+},
 {
 "event_id": "401892925",
 "market": "total",
@@ -23,7 +43,7 @@
 "usd": 862,
 "trades": 25,
 "price": 0.57,
-"mins_to_start": 37,
+"mins_to_start": 30,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC13TBSTL-7",
 "window_h": 6
@@ -43,7 +63,7 @@
 "usd": 13792,
 "trades": 338,
 "price": 0.53,
-"mins_to_start": -83,
+"mins_to_start": -90,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC13CBJNYR-CBJ",
 "window_h": 6
@@ -63,7 +83,7 @@
 "usd": 2809,
 "trades": 46,
 "price": 0.27,
-"mins_to_start": -83,
+"mins_to_start": -90,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC13CBJNYR-CBJ2",
 "window_h": 6
@@ -71,21 +91,21 @@
 {
 "event_id": "401892923",
 "market": "total",
-"line": 6.5,
+"line": 5.5,
 "start": "2026-12-13T23:00Z",
 "side": "over",
 "yes_side": "over",
 "home": "New York Rangers",
 "away": "Columbus Blue Jackets",
 "game": "Columbus Blue Jackets @ New York Rangers",
-"bet": "Over 6.5",
-"share": 0.528,
-"usd": 2039,
-"trades": 38,
-"price": 0.46,
-"mins_to_start": -83,
+"bet": "Over 5.5",
+"share": 0.902,
+"usd": 1178,
+"trades": 28,
+"price": 0.57,
+"mins_to_start": -90,
 "flag": false,
-"ticker": "KXNHLTOTAL-26DEC13CBJNYR-7",
+"ticker": "KXNHLTOTAL-26DEC13CBJNYR-6",
 "window_h": 6
 },
 {
@@ -103,7 +123,7 @@
 "usd": 19457,
 "trades": 344,
 "price": 0.56,
-"mins_to_start": -23,
+"mins_to_start": -30,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC13ANATOR-TOR",
 "window_h": 6
@@ -123,7 +143,7 @@
 "usd": 10832,
 "trades": 60,
 "price": 0.57,
-"mins_to_start": -23,
+"mins_to_start": -30,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC13ANATOR-7",
 "window_h": 6
@@ -143,29 +163,9 @@
 "usd": 356,
 "trades": 15,
 "price": 0.27,
-"mins_to_start": -23,
+"mins_to_start": -30,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC13ANATOR-ANA2",
-"window_h": 6
-},
-{
-"event_id": "401892925",
-"market": "ml",
-"line": null,
-"start": "2026-12-14T01:00Z",
-"side": "home",
-"yes_side": "home",
-"home": "St. Louis Blues",
-"away": "Tampa Bay Lightning",
-"game": "Tampa Bay Lightning @ St. Louis Blues",
-"bet": "St. Louis Blues moneyline",
-"share": 0.286,
-"usd": 6429,
-"trades": 256,
-"price": 0.47,
-"mins_to_start": 37,
-"flag": false,
-"ticker": "KXNHLGAME-26DEC13TBSTL-STL",
 "window_h": 6
 },
 {
@@ -179,11 +179,11 @@
 "away": "Tampa Bay Lightning",
 "game": "Tampa Bay Lightning @ St. Louis Blues",
 "bet": "St. Louis Blues -1.5",
-"share": 0.87,
-"usd": 182,
-"trades": 17,
+"share": 0.143,
+"usd": 298,
+"trades": 20,
 "price": 0.68,
-"mins_to_start": 37,
+"mins_to_start": 30,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC13TBSTL-TB2",
 "window_h": 6
@@ -194,5 +194,5 @@
 "won": 381,
 "units": 10.94
 },
-"n_flagged": 1
+"n_flagged": 2
 }
