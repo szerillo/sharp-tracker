@@ -14691,5 +14691,44 @@
 "fair": 0.49467,
 "edge_pts": -0.78,
 "why": "MySportsWeather 10 mph, gusts 16 (Open-Meteo 8.0 at T-11h) (FALLBACK: no fresh Bet Labs pull), gust 10.1, 67.8F"
+},
+"401892933:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "6bd98ca4aaeb",
+"ts": "2026-12-14T18:02:37Z",
+"market": "total",
+"side": "over",
+"line": 5.5,
+"venue": "DK",
+"price": -118,
+"fair": 0.51858,
+"edge_pts": -2.27,
+"why": "home DET has lost 7 straight, season over rate 44%: over (mined angle)"
+},
+"401892937:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "06169e000bd7",
+"ts": "2026-12-14T18:02:37Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "DK",
+"price": -100,
+"fair": 0.47677,
+"edge_pts": -2.32,
+"why": "home STL has lost 3 straight, season over rate 53%: over (mined angle)"
+},
+"401892937:nhl_bounce_home_ml": {
+"tag": "nhl_bounce_home_ml",
+"fill_id": "2f4577527ad4",
+"ts": "2026-12-14T18:02:37Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "DK",
+"price": -125,
+"fair": 0.53459,
+"edge_pts": -2.1,
+"why": "home STL lost its last game by 5, record 17-17 (50%): home moneyline (mined angle)"
 }
 }
