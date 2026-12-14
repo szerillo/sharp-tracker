@@ -1,5 +1,5 @@
 {
- "built": "2026-12-14T17:00:02Z",
+ "built": "2026-12-14T17:08:01Z",
  "rows": [
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
@@ -97,6 +97,44 @@
      "Kalshi": 0.7535
     }
    }
+  },
+  {
+   "cond": "0x3daf7438b22e6a29c2fbec4b41bc8fa101454b169f95bb0f312c76a8a37bb383",
+   "slug": "nfl-pit-jax-2026-12-15",
+   "title": "Steelers vs. Jaguars",
+   "mtype": "total",
+   "start": "2026-12-15T01:15:00Z",
+   "bet": "Under 36.5",
+   "side": "Under",
+   "flagged": "2026-12-14T17:07:01Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 232,
+   "paid": 0.46,
+   "ask": 0.45,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-pit-jax-2026-12-15",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873123",
+   "sport": "nfl",
+   "league": null,
+   "away": "PIT",
+   "home": "JAX",
+   "away_name": "Pittsburgh Steelers",
+   "home_name": "Jacksonville Jaguars",
+   "game_start": "2026-12-15T01:15Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x707560d7f159dca9b12aaa9d60ed20923a9c72c331f09ee197a9ddb9b10c51e9",
@@ -870,6 +908,14 @@
   "clv_poly_same": -0.37
  },
  "sys_tags": {
+  "401873123:vrest8_1h": {
+   "with": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 232
+   },
+   "against": null
+  },
   "401873136:bounce15_1h": {
    "with": {
     "n": 1,
@@ -877,9 +923,24 @@
     "usd": 123
    },
    "against": null
+  },
+  "401873123:wind1014": {
+   "with": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 232
+   },
+   "against": null
   }
  },
  "by_event": {
+  "401873123|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 232
+   }
+  },
   "401873124|spread": {
    "home": {
     "n": 1,
