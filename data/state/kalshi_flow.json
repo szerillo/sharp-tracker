@@ -1,5 +1,5 @@
 {
-"built": "2026-12-15T02:21:19Z",
+"built": "2026-12-15T02:28:27Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -19,13 +19,13 @@
 "away": "Vancouver Canucks",
 "game": "Vancouver Canucks @ San Jose Sharks",
 "bet": "San Jose Sharks moneyline",
-"share": 0.853,
-"usd": 8474,
-"trades": 256,
-"price": 0.65,
-"mins_to_start": 39,
+"share": 0.848,
+"usd": 8531,
+"trades": 266,
+"price": 0.66,
+"mins_to_start": 32,
 "flag": true,
-"ticker": "KXNHLGAME-26DEC14VANSJ-VAN",
+"ticker": "KXNHLGAME-26DEC14VANSJ-SJ",
 "window_h": 6
 },
 {
@@ -39,13 +39,33 @@
 "away": "Vancouver Canucks",
 "game": "Vancouver Canucks @ San Jose Sharks",
 "bet": "San Jose Sharks -1.5",
-"share": 0.52,
-"usd": 2130,
-"trades": 68,
+"share": 0.531,
+"usd": 2187,
+"trades": 72,
 "price": 0.44,
-"mins_to_start": 39,
+"mins_to_start": 32,
 "flag": true,
 "ticker": "KXNHLSPREAD-26DEC14VANSJ-SJ2",
+"window_h": 6
+},
+{
+"event_id": "401892930",
+"market": "total",
+"line": 6.5,
+"start": "2026-12-15T03:00Z",
+"side": "under",
+"yes_side": "over",
+"home": "San Jose Sharks",
+"away": "Vancouver Canucks",
+"game": "Vancouver Canucks @ San Jose Sharks",
+"bet": "Under 6.5",
+"share": -0.553,
+"usd": 19133,
+"trades": 115,
+"price": 0.42,
+"mins_to_start": 32,
+"flag": true,
+"ticker": "KXNHLTOTAL-26DEC14VANSJ-7",
 "window_h": 6
 },
 {
@@ -63,7 +83,7 @@
 "usd": 48974,
 "trades": 799,
 "price": 0.54,
-"mins_to_start": -141,
+"mins_to_start": -148,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14FLAPHI-FLA",
 "window_h": 6
@@ -83,7 +103,7 @@
 "usd": 8529,
 "trades": 56,
 "price": 0.33,
-"mins_to_start": -141,
+"mins_to_start": -148,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14FLAPHI-FLA2",
 "window_h": 6
@@ -103,7 +123,7 @@
 "usd": 5520,
 "trades": 77,
 "price": 0.55,
-"mins_to_start": -141,
+"mins_to_start": -148,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14FLAPHI-6",
 "window_h": 6
@@ -123,7 +143,7 @@
 "usd": 93279,
 "trades": 1052,
 "price": 0.48,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14EDMMTL-MTL",
 "window_h": 6
@@ -143,7 +163,7 @@
 "usd": 1251,
 "trades": 63,
 "price": 0.69,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14EDMMTL-MTL2",
 "window_h": 6
@@ -163,7 +183,7 @@
 "usd": 6121,
 "trades": 48,
 "price": 0.48,
-"mins_to_start": -111,
+"mins_to_start": -118,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14EDMMTL-6",
 "window_h": 6
@@ -183,7 +203,7 @@
 "usd": 17364,
 "trades": 410,
 "price": 0.6,
-"mins_to_start": -21,
+"mins_to_start": -28,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14UTACOL-COL",
 "window_h": 6
@@ -203,7 +223,7 @@
 "usd": 1940,
 "trades": 61,
 "price": 0.38,
-"mins_to_start": -21,
+"mins_to_start": -28,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14UTACOL-COL2",
 "window_h": 6
@@ -223,29 +243,9 @@
 "usd": 3925,
 "trades": 76,
 "price": 0.5,
-"mins_to_start": -21,
+"mins_to_start": -28,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14UTACOL-7",
-"window_h": 6
-},
-{
-"event_id": "401892930",
-"market": "total",
-"line": 6.5,
-"start": "2026-12-15T03:00Z",
-"side": "over",
-"yes_side": "over",
-"home": "San Jose Sharks",
-"away": "Vancouver Canucks",
-"game": "Vancouver Canucks @ San Jose Sharks",
-"bet": "Over 6.5",
-"share": 0.2,
-"usd": 6872,
-"trades": 63,
-"price": 0.58,
-"mins_to_start": 39,
-"flag": false,
-"ticker": "KXNHLTOTAL-26DEC14VANSJ-7",
 "window_h": 6
 }
 ],
@@ -254,5 +254,5 @@
 "won": 397,
 "units": 10.11
 },
-"n_flagged": 2
+"n_flagged": 3
 }
