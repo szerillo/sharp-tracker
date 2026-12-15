@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T01:29:41Z",
+ "built": "2026-12-15T01:38:01Z",
  "rows": [
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
@@ -79,11 +79,8 @@
    "home_name": "Chicago Bulls",
    "game_start": "2026-12-15T01:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "watch",
    "fair_board": 0.7497,
    "inside_fair": null,
@@ -680,9 +677,6 @@
    "home_name": "Dallas Mavericks",
    "game_start": "2026-12-15T01:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -794,7 +788,7 @@
    "best_rank": 40,
    "usd": 4222,
    "paid": 0.563,
-   "ask": 0.51,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-nyk-hou-2026-12-14",
    "other": {
@@ -803,10 +797,10 @@
     "usd": 29282,
     "first": "2026-12-14T19:00:04Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": null,
    "kalshi_against": {
-    "move": 11.0,
-    "now": 48.5,
+    "move": 11.5,
+    "now": 49.0,
     "state": "reversed"
    },
    "logged": true,
@@ -829,7 +823,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5826,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1011,30 +1005,6 @@
    },
    "against": null
   },
-  "401910111:nba_momentum:spread": {
-   "with": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 677
-   },
-   "against": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 568
-   }
-  },
-  "401910111:nba_momentum:ml": {
-   "with": {
-    "n": 2,
-    "best_rank": 75,
-    "usd": 9154
-   },
-   "against": {
-    "n": 2,
-    "best_rank": 40,
-    "usd": 4222
-   }
-  },
   "401910113:nba_momentum:ml": {
    "with": {
     "n": 3,
@@ -1094,30 +1064,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 123
-   }
-  },
-  "401910111|ml": {
-   "home": {
-    "n": 2,
-    "best_rank": 40,
-    "usd": 4222
-   },
-   "away": {
-    "n": 2,
-    "best_rank": 75,
-    "usd": 9154
-   }
-  },
-  "401910111|spread": {
-   "away": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 677
-   },
-   "home": {
-    "n": 2,
-    "best_rank": 112,
-    "usd": 568
    }
   },
   "401910112|ml": {
