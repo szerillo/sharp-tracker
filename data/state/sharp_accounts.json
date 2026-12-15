@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T01:45:38Z",
+ "built": "2026-12-15T01:53:18Z",
  "rows": [
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
@@ -766,7 +766,7 @@
    "game_start": "2026-12-15T01:15Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -798,11 +798,7 @@
     "first": "2026-12-14T19:00:04Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 11.5,
-    "now": 49.0,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910111",
    "sport": "nba",
@@ -813,13 +809,7 @@
    "home_name": "Houston Rockets",
    "game_start": "2026-12-15T01:30Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi move",
-    "big money"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5826,
