@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T06:07:31Z",
+ "built": "2026-12-15T06:21:14Z",
  "rows": [
   {
    "cond": "0xcfaa352a2fa15a51ba8f6cbe3b08d1ba5f520cec395b18c3836ca650cb60b303",
@@ -110,7 +110,7 @@
    "best_rank": 43,
    "usd": 385,
    "paid": 0.37,
-   "ask": 0.39,
+   "ask": 0.38,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-bkn-2026-12-16",
    "other": null,
@@ -465,6 +465,53 @@
    }
   },
   {
+   "cond": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
+   "slug": "nba-lal-min-2026-12-16",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "ml",
+   "start": "2026-12-17T02:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-15T06:20:36Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 325,
+   "paid": 0.55,
+   "ask": 0.56,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 44.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910129",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-17T02:30Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
    "slug": "bun-bay-wer-2026-12-18",
    "title": "FC Bayern M\u00fcnchen vs. SV Werder Bremen",
@@ -699,11 +746,25 @@
     "usd": 185
    }
   },
+  "401910129|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 325
+   }
+  },
   "401924885|spread": {
    "home": {
     "n": 1,
     "best_rank": 143,
     "usd": 502
+   }
+  },
+  "401920754|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 406
    }
   },
   "401918080|spread": {
