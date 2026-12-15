@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T00:42:27Z",
+ "built": "2026-12-15T00:50:41Z",
  "rows": [
   {
    "cond": "0x017c43ed0024014b1fd2227c0afd17addd000000000000000000000000000000",
@@ -99,44 +99,6 @@
    }
   },
   {
-   "cond": "0xe1206b3a4b6df1593fdfc1f05b7e1da620da0e331eb1d4b156e6669128c661bc",
-   "slug": "nfl-pit-jax-2026-12-15",
-   "title": "Steelers vs. Jaguars",
-   "mtype": "spread",
-   "start": "2026-12-15T01:15:00Z",
-   "bet": "Steelers +14.5",
-   "side": "Steelers",
-   "flagged": "2026-12-14T22:41:20Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 143,
-   "usd": 3458,
-   "paid": 0.77,
-   "ask": 0.78,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-pit-jax-2026-12-15",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401873123",
-   "sport": "nfl",
-   "league": null,
-   "away": "PIT",
-   "home": "JAX",
-   "away_name": "Pittsburgh Steelers",
-   "home_name": "Jacksonville Jaguars",
-   "game_start": "2026-12-15T01:15Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": true,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
-  {
    "cond": "0xcfaa352a2fa15a51ba8f6cbe3b08d1ba5f520cec395b18c3836ca650cb60b303",
    "slug": "nba-sas-cle-2026-12-15",
    "title": "Spurs vs. Cavaliers",
@@ -152,7 +114,7 @@
    "best_rank": 43,
    "usd": 1921,
    "paid": 0.33,
-   "ask": 0.35,
+   "ask": 0.34,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-cle-2026-12-15",
    "other": null,
@@ -519,7 +481,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.54,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -773,6 +735,50 @@
    "books": null
   },
   {
+   "cond": "0xe1206b3a4b6df1593fdfc1f05b7e1da620da0e331eb1d4b156e6669128c661bc",
+   "slug": "nfl-pit-jax-2026-12-15",
+   "title": "Steelers vs. Jaguars",
+   "mtype": "spread",
+   "start": "2026-12-15T01:15:00Z",
+   "bet": "Steelers +14.5",
+   "side": "Steelers",
+   "flagged": "2026-12-14T22:41:20Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3458,
+   "paid": 0.77,
+   "ask": 0.77,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-pit-jax-2026-12-15",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 143,
+    "usd": 5894,
+    "first": "2026-12-15T00:50:05Z"
+   },
+   "exit_bid": 0.76,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873123",
+   "sport": "nfl",
+   "league": null,
+   "away": "PIT",
+   "home": "JAX",
+   "away_name": "Pittsburgh Steelers",
+   "home_name": "Jacksonville Jaguars",
+   "game_start": "2026-12-15T01:15Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x707560d7f159dca9b12aaa9d60ed20923a9c72c331f09ee197a9ddb9b10c51e9",
    "slug": "nba-nyk-hou-2026-12-14",
    "title": "Knicks vs. Rockets",
@@ -1015,7 +1021,11 @@
     "best_rank": 143,
     "usd": 3458
    },
-   "against": null
+   "against": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 4600
+   }
   },
   "401873136:bounce15_1h": {
    "with": {
@@ -1088,6 +1098,11 @@
     "n": 1,
     "best_rank": 143,
     "usd": 3458
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 4600
    }
   },
   "401873124|spread": {
