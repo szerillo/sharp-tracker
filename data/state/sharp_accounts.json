@@ -1,5 +1,5 @@
 {
- "built": "2026-12-15T14:38:06Z",
+ "built": "2026-12-15T15:03:18Z",
  "rows": [
   {
    "cond": "0x01b98e5b87bfda70a5708ff269602fe2f4000000000000000000000000000000",
@@ -45,56 +45,6 @@
      "FD": 0.4854,
      "DK": 0.4878,
      "Novig": 0.4925
-    }
-   }
-  },
-  {
-   "cond": "0x6c4147a4e23b69b1e16b246950eb02a86d9fd5ae90fc7631b1f39768287d2517",
-   "slug": "nba-den-por-2026-12-15",
-   "title": "Nuggets vs. Trail Blazers",
-   "mtype": "ml",
-   "start": "2026-12-16T04:00:00Z",
-   "bet": "Nuggets ML",
-   "side": "Nuggets",
-   "flagged": "2026-12-13T11:21:49Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 2080,
-   "paid": 0.534,
-   "ask": 0.55,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-den-por-2026-12-15",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910116",
-   "sport": "nba",
-   "league": null,
-   "away": "DEN",
-   "home": "POR",
-   "away_name": "Denver Nuggets",
-   "home_name": "Portland Trail Blazers",
-   "game_start": "2026-12-16T04:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.5404,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-15T12:32:04Z",
-    "fair": 0.5404,
-    "q": {
-     "DK": 0.5475,
-     "Caesars": 0.5495,
-     "Novig": 0.5524,
-     "FD": 0.5575
     }
    }
   },
@@ -476,7 +426,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.32,
+   "ask": 0.31,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -601,6 +551,53 @@
    "books": null
   },
   {
+   "cond": "0x6c4147a4e23b69b1e16b246950eb02a86d9fd5ae90fc7631b1f39768287d2517",
+   "slug": "nba-den-por-2026-12-15",
+   "title": "Nuggets vs. Trail Blazers",
+   "mtype": "ml",
+   "start": "2026-12-16T04:00:00Z",
+   "bet": "Nuggets ML",
+   "side": "Nuggets",
+   "flagged": "2026-12-13T11:21:49Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 2080,
+   "paid": 0.534,
+   "ask": 0.55,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-den-por-2026-12-15",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 172,
+    "first": "2026-12-15T14:58:54Z"
+   },
+   "exit_bid": 0.54,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910116",
+   "sport": "nba",
+   "league": null,
+   "away": "DEN",
+   "home": "POR",
+   "away_name": "Denver Nuggets",
+   "home_name": "Portland Trail Blazers",
+   "game_start": "2026-12-16T04:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.5404,
+   "inside_fair": false,
+   "books": null
+  },
+  {
    "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
    "slug": "bun-bay-wer-2026-12-18",
    "title": "FC Bayern M\u00fcnchen vs. SV Werder Bremen",
@@ -616,7 +613,7 @@
    "best_rank": 43,
    "usd": 133,
    "paid": 0.27,
-   "ask": 0.28,
+   "ask": 0.27,
    "status": "other side",
    "link": "https://polymarket.us/event/bun-bay-wer-2026-12-18",
    "other": {
@@ -625,7 +622,7 @@
     "usd": 278,
     "first": "2026-12-13T20:13:13Z"
    },
-   "exit_bid": 0.27,
+   "exit_bid": 0.26,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401884700",
@@ -665,8 +662,8 @@
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
    "kalshi_against": {
-    "move": 5.5,
-    "now": 53.5,
+    "move": 8.5,
+    "now": 56.5,
     "state": "reversed"
    },
    "logged": true,
@@ -826,6 +823,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 2080
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 172
    }
   },
   "401910122|ml": {
