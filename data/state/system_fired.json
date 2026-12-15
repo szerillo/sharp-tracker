@@ -14729,7 +14729,11 @@
 "price": -125,
 "fair": 0.53459,
 "edge_pts": -2.1,
-"why": "home STL lost its last game by 5, record 17-17 (50%): home moneyline (mined angle)"
+"why": "home STL lost its last game by 5, record 17-17 (50%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+"void_at": "2026-12-15T23:33:16Z",
+"untracked": "nhl_bounce_home_ml vs xch_homedog_fade"
 },
 "401910105:nba_momentum:spread": {
 "tag": "nba_momentum",
@@ -15046,5 +15050,39 @@
 "fair": 0.4884,
 "edge_pts": -2.38,
 "why": "on the Bet Labs list (pull Tue 5:31 PM ET): O/U Change Open to Close -1, Day Of Week Tuesday, Home Over Win % 62, Visitor Over Win % 71, Home OU Streak 2; ours: home STMN over 77% (15 games), visitor UCSD over 75% (10); total 156.5 -> 155.5"
+},
+"401910115:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "487ca4678875",
+"ts": "2026-12-15T23:33:16Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -224,
+"fair": 0.6798,
+"edge_pts": -1.17,
+"why": "Novig home side mid 0.318 inside T-1.4h; audit band 20-35c",
+"now": {
+"venue": "DK",
+"price": -220
+}
+},
+"401892937:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "866961e5a183",
+"ts": "2026-12-15T23:33:16Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -229,
+"fair": 0.69178,
+"edge_pts": -0.46,
+"why": "Novig home side mid 0.312 inside T-1.4h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-15T23:33:16Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 }
 }
