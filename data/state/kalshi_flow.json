@@ -1,5 +1,5 @@
 {
-"built": "2026-12-15T01:11:01Z",
+"built": "2026-12-15T01:19:05Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,6 +8,26 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
+{
+"event_id": "401892929",
+"market": "ml",
+"line": null,
+"start": "2026-12-15T02:00Z",
+"side": "home",
+"yes_side": "home",
+"home": "Colorado Avalanche",
+"away": "Utah Mammoth",
+"game": "Utah Mammoth @ Colorado Avalanche",
+"bet": "Colorado Avalanche moneyline",
+"share": 0.31,
+"usd": 9307,
+"trades": 279,
+"price": 0.6,
+"mins_to_start": 41,
+"flag": true,
+"ticker": "KXNHLGAME-26DEC14UTACOL-COL",
+"window_h": 6
+},
 {
 "event_id": "401892929",
 "market": "spread",
@@ -19,11 +39,11 @@
 "away": "Utah Mammoth",
 "game": "Utah Mammoth @ Colorado Avalanche",
 "bet": "Colorado Avalanche -1.5",
-"share": 0.345,
-"usd": 1207,
-"trades": 38,
+"share": 0.344,
+"usd": 1208,
+"trades": 39,
 "price": 0.77,
-"mins_to_start": 49,
+"mins_to_start": 41,
 "flag": true,
 "ticker": "KXNHLSPREAD-26DEC14UTACOL-UTA2",
 "window_h": 6
@@ -43,7 +63,7 @@
 "usd": 2599,
 "trades": 57,
 "price": 0.51,
-"mins_to_start": 49,
+"mins_to_start": 41,
 "flag": true,
 "ticker": "KXNHLTOTAL-26DEC14UTACOL-7",
 "window_h": 6
@@ -63,7 +83,7 @@
 "usd": 48974,
 "trades": 799,
 "price": 0.54,
-"mins_to_start": -71,
+"mins_to_start": -79,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14FLAPHI-FLA",
 "window_h": 6
@@ -83,7 +103,7 @@
 "usd": 8529,
 "trades": 56,
 "price": 0.33,
-"mins_to_start": -71,
+"mins_to_start": -79,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14FLAPHI-FLA2",
 "window_h": 6
@@ -103,7 +123,7 @@
 "usd": 5520,
 "trades": 77,
 "price": 0.55,
-"mins_to_start": -71,
+"mins_to_start": -79,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14FLAPHI-6",
 "window_h": 6
@@ -123,7 +143,7 @@
 "usd": 93279,
 "trades": 1052,
 "price": 0.48,
-"mins_to_start": -41,
+"mins_to_start": -49,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14EDMMTL-MTL",
 "window_h": 6
@@ -143,7 +163,7 @@
 "usd": 1251,
 "trades": 63,
 "price": 0.69,
-"mins_to_start": -41,
+"mins_to_start": -49,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14EDMMTL-MTL2",
 "window_h": 6
@@ -163,29 +183,9 @@
 "usd": 6121,
 "trades": 48,
 "price": 0.48,
-"mins_to_start": -41,
+"mins_to_start": -49,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14EDMMTL-6",
-"window_h": 6
-},
-{
-"event_id": "401892929",
-"market": "ml",
-"line": null,
-"start": "2026-12-15T02:00Z",
-"side": "home",
-"yes_side": "home",
-"home": "Colorado Avalanche",
-"away": "Utah Mammoth",
-"game": "Utah Mammoth @ Colorado Avalanche",
-"bet": "Colorado Avalanche moneyline",
-"share": 0.272,
-"usd": 8823,
-"trades": 274,
-"price": 0.6,
-"mins_to_start": 49,
-"flag": false,
-"ticker": "KXNHLGAME-26DEC14UTACOL-COL",
 "window_h": 6
 },
 {
@@ -200,10 +200,10 @@
 "game": "Vancouver Canucks @ San Jose Sharks",
 "bet": "San Jose Sharks moneyline",
 "share": 0.856,
-"usd": 6349,
-"trades": 191,
+"usd": 6354,
+"trades": 192,
 "price": 0.66,
-"mins_to_start": 109,
+"mins_to_start": 101,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC14VANSJ-SJ",
 "window_h": 6
@@ -219,11 +219,11 @@
 "away": "Vancouver Canucks",
 "game": "Vancouver Canucks @ San Jose Sharks",
 "bet": "San Jose Sharks -1.5",
-"share": 0.308,
-"usd": 1215,
-"trades": 54,
-"price": 0.44,
-"mins_to_start": 109,
+"share": 0.303,
+"usd": 1220,
+"trades": 55,
+"price": 0.43,
+"mins_to_start": 101,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC14VANSJ-SJ2",
 "window_h": 6
@@ -243,7 +243,7 @@
 "usd": 6434,
 "trades": 58,
 "price": 0.58,
-"mins_to_start": 109,
+"mins_to_start": 101,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC14VANSJ-7",
 "window_h": 6
@@ -254,5 +254,5 @@
 "won": 397,
 "units": 10.11
 },
-"n_flagged": 2
+"n_flagged": 3
 }
