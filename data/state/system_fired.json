@@ -15186,7 +15186,11 @@
 "price": 101,
 "fair": 0.49006,
 "edge_pts": -0.74,
-"why": "home HOU over rate 61%, days since last game: home 2, visitor 2; total 229.5 -> 228.5"
+"why": "home HOU over rate 61%, days since last game: home 2, visitor 2; total 229.5 -> 228.5",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_under_good_home_over_small vs nba_bigfav_over)",
+"void_at": "2026-12-16T08:11:33Z",
+"untracked": "nba_under_good_home_over_small vs nba_bigfav_over"
 },
 "401910129:nba_ats_hot_home": {
 "tag": "nba_ats_hot_home",
@@ -15251,7 +15255,11 @@
 "price": -103,
 "fair": 0.48579,
 "edge_pts": -2.17,
-"why": "HOU is 88% on the moneyline: over (mined angle)"
+"why": "HOU is 88% on the moneyline: over (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_bigfav_over vs nba_under_good_home_over_small)",
+"void_at": "2026-12-16T08:11:33Z",
+"untracked": "nba_bigfav_over vs nba_under_good_home_over_small"
 },
 "401892947:nhl_bounce_home_ml": {
 "tag": "nhl_bounce_home_ml",
