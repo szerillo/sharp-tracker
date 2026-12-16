@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T21:26:52Z",
+ "built": "2026-12-16T21:34:18Z",
  "rows": [
   {
    "cond": "0x83ae496d380a4c95f0aad515e3a5090b32a462e726c251fa62ada48bd3c18152",
@@ -17,7 +17,7 @@
    "best_rank": 115,
    "usd": 1983,
    "paid": 0.501,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-det-2026-12-16",
    "other": null,
@@ -64,7 +64,7 @@
    "best_rank": 49,
    "usd": 222,
    "paid": 0.52,
-   "ask": 0.53,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-ala-sfl-2026-12-16",
    "other": null,
@@ -1089,14 +1089,14 @@
    "bet": "Pacers ML",
    "side": "Pacers",
    "flagged": "2026-12-16T14:30:22Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 40,
-   "usd": 32758,
-   "paid": 0.566,
-   "ask": 0.61,
+   "usd": 36402,
+   "paid": 0.571,
+   "ask": 0.66,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-ind-2026-12-16",
    "other": {
@@ -1105,7 +1105,7 @@
     "usd": 13677,
     "first": "2026-12-16T14:31:25Z"
    },
-   "exit_bid": 0.6,
+   "exit_bid": 0.65,
    "kalshi_against": null,
    "logged": false,
    "event_id": "401910120",
@@ -1121,7 +1121,7 @@
    "money_with": true,
    "grade": "B",
    "fair_board": 0.6134,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -1560,14 +1560,21 @@
   },
   "401910120|ml": {
    "home": {
-    "n": 2,
+    "n": 3,
     "best_rank": 40,
-    "usd": 32758
+    "usd": 36402
    },
    "away": {
     "n": 1,
     "best_rank": 49,
     "usd": 6603
+   }
+  },
+  "401910120|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 877
    }
   },
   "401910121|ml": {
