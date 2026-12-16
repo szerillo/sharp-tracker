@@ -15237,19 +15237,17 @@
 },
 "401910127:nba_bigfav_over": {
 "tag": "nba_bigfav_over",
-"fill_id": "11772c6e6753",
-"ts": "2026-12-16T14:56:22Z",
+"fill_id": "c6d358d8ca0d",
+"ts": "2026-12-16T23:00:49Z",
 "market": "total",
 "side": "over",
 "line": 224.5,
-"venue": "Kalshi",
+"venue": "Novig",
 "price": -107,
-"fair": 0.4981,
-"edge_pts": -1.94,
+"fair": 0.50804,
+"edge_pts": -0.95,
 "why": "OKC is 86% on the moneyline: over (mined angle)",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-12-16T15:18:00Z)",
-"void_at": "2026-12-16T15:18:00Z"
+"restored": true
 },
 "401910128:nba_bigfav_over": {
 "tag": "nba_bigfav_over",
@@ -15440,5 +15438,47 @@
 "fair": 0.50709,
 "edge_pts": -2.04,
 "why": "Kalshi total mid 0.475 at T-6h -> 0.505 now (+3.0c); continuation (audit section 3, NBA only)"
+},
+"401910123:nba_momentum:ml": {
+"tag": "nba_momentum",
+"fill_id": "01d516e6fb80",
+"ts": "2026-12-16T23:00:49Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "Novig",
+"price": -165,
+"fair": 0.61195,
+"edge_pts": -1.01,
+"why": "Novig ml mid 0.583 at T-6h -> 0.613 now (+3.0c); continuation (audit section 3, NBA only)",
+"restored": true
+},
+"401910123:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "c04c90e212a7",
+"ts": "2026-12-16T23:00:49Z",
+"market": "spread",
+"side": "home",
+"line": -4.5,
+"venue": "Kalshi",
+"price": -107,
+"fair": 0.49228,
+"edge_pts": -2.52,
+"why": "Kalshi spread mid 0.455 at T-6h -> 0.490 now (+3.5c); continuation (audit section 3, NBA only)",
+"restored": true
+},
+"401906873:cbb_under_good_over_drop": {
+"tag": "cbb_under_good_over_drop",
+"fill_id": "d84c0b145ec3",
+"ts": "2026-12-16T23:00:49Z",
+"market": "total",
+"side": "under",
+"line": 159.5,
+"venue": "Novig",
+"price": 103,
+"fair": 0.48161,
+"edge_pts": -1.09,
+"why": "on the Bet Labs list (pull Wed 5:46 PM ET): O/U Change Open to Close -1, Day Of Week Wednesday, Home Over Win % 57, Visitor Over Win % 60, Home OU Streak 1; ours: home TEX over 45% (11 games), visitor MEM over 55% (11); total 160.5 -> 159.5",
+"restored": true
 }
 }

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T23:08:22Z",
+ "built": "2026-12-16T23:28:25Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 18,
@@ -12,10 +12,10 @@
     "beat": 0
    },
    "line_value": {
-    "n": 16,
+    "n": 18,
     "avg": 0.06,
-    "better": 4,
-    "worse": 5
+    "better": 5,
+    "worse": 6
    }
   },
   "cfb_q1_under_curve": {
@@ -140,7 +140,10 @@
    "book_fair": 0.4815,
    "fair_gap": 0.5,
    "ev_curve": 12.0,
-   "flagged": "2026-12-16T22:35:15Z"
+   "flagged": "2026-12-16T22:35:15Z",
+   "close_ts": "2026-12-16T23:28:25Z",
+   "close_line": 63.0,
+   "line_value": -0.5
   },
   {
    "key": "cbb_1h_total_curve|770069fe11019e352e1d0e73da77840c||over",
@@ -169,7 +172,10 @@
    "book_fair": 0.5146,
    "fair_gap": -2.1,
    "ev_curve": 9.0,
-   "flagged": "2026-12-16T22:53:00Z"
+   "flagged": "2026-12-16T22:53:00Z",
+   "close_ts": "2026-12-16T23:28:25Z",
+   "close_line": 66.0,
+   "line_value": 0.5
   }
  ]
 }
