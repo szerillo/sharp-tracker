@@ -15177,19 +15177,16 @@
 },
 "401910128:nba_under_good_home_over_small": {
 "tag": "nba_under_good_home_over_small",
-"fill_id": "567e24e67e10",
-"ts": "2026-12-16T02:00:38Z",
+"fill_id": "b9a355872e98",
+"ts": "2026-12-16T07:40:11Z",
 "market": "total",
 "side": "under",
 "line": 228.5,
-"venue": "Kalshi",
-"price": -148,
-"fair": null,
-"edge_pts": null,
-"why": "home HOU over rate 61%, days since last game: home 2, visitor 2; total 229.5 -> 228.5",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-12-16T02:58:49Z)",
-"void_at": "2026-12-16T02:58:49Z"
+"venue": "Novig",
+"price": 101,
+"fair": 0.49006,
+"edge_pts": -0.74,
+"why": "home HOU over rate 61%, days since last game: home 2, visitor 2; total 229.5 -> 228.5"
 },
 "401910129:nba_ats_hot_home": {
 "tag": "nba_ats_hot_home",
@@ -15268,5 +15265,57 @@
 "fair": 0.705,
 "edge_pts": -0.13,
 "why": "home TB lost its last game by 4, record 18-15 (55%): home moneyline (mined angle)"
+},
+"401892943:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "c8c18349dc6b",
+"ts": "2026-12-16T07:40:11Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Novig",
+"price": 105,
+"fair": 0.47466,
+"edge_pts": -1.28,
+"why": "home COL has lost 3 straight, season over rate 58%: over (mined angle)"
+},
+"401892943:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "9d7cf695b8aa",
+"ts": "2026-12-16T07:40:11Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -112,
+"fair": 0.51871,
+"edge_pts": -0.88,
+"why": "NYI off a win, home COL has lost 3 straight: road puck line (mined angle)"
+},
+"401892951:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "26aaadb8adaf",
+"ts": "2026-12-16T07:40:11Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Novig",
+"price": 101,
+"fair": 0.475,
+"edge_pts": -2.25,
+"why": "home CBJ has lost 3 straight, season over rate 44%: over (mined angle)"
+},
+"401892951:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "a0e9bd45a361",
+"ts": "2026-12-16T07:40:11Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Kalshi",
+"price": -175,
+"fair": 0.605,
+"edge_pts": -3.15,
+"why": "SEA off a win, home CBJ has lost 3 straight: road puck line (mined angle)"
 }
 }
