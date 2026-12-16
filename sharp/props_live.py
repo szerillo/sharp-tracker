@@ -249,6 +249,13 @@ def main():
         print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
+    # 12/16 (Sean, Dec 15 decision 10): NBA threes unders at a 3-hour window, PAPER ONLY, own file (sharp/props_threes_3h.py). Runs after the
+    # board is written; any failure is printed and swallowed, so the live board, record and lanes above cannot change.
+    try:
+        from sharp import props_threes_3h
+        props_threes_3h.run(KEY, get, API, NOW, espn_event)
+    except Exception as ex:
+        print(f'[props_live] threes 3h paper failed (live board unaffected): {ex!r}')
 
 if __name__ == '__main__':
     main()

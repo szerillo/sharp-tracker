@@ -16,7 +16,8 @@ import datetime as dt, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 SD = os.path.join(ROOT, 'data', 'state')
-FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl']   # 12/9: + paper lanes log
+FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl',   # 12/9: + paper lanes log
+         'data/state/props_threes_3h.jsonl']   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl')
 
