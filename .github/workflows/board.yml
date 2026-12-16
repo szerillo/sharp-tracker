@@ -8,7 +8,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['data/state/placed.jsonl', 'sharp/bet_log.py', '.github/workflows/board.yml']     # a recorded fill or a rule change rebuilds the board right away
+    paths: ['data/state/placed.jsonl', 'data/state/action_logged.jsonl', 'sharp/bet_log.py', '.github/workflows/board.yml']     # a recorded fill or a rule change rebuilds the board right away
 permissions:
   contents: write
 concurrency:
@@ -33,7 +33,10 @@ jobs:
             /data/research/signal_log.jsonl
             /data/tennis/fs_paper.jsonl
             /data/tennis/fs_graded.json
+            /data/*/schedule.json
+            /data/tennis/events.json
           sparse-checkout-cone-mode: false
+      # 12/16: schedule files added above: without them bet_log.py had no sport or game for system and sharp rows (it now refuses to build)
       # 12/13: no setup-python / pip (bet_log.py is stdlib only; the runner's python3 is 3.12): saves ~12 s a run
       - name: bet tracker (board call only)
         env: {PYTHONPATH: '${{ github.workspace }}/tools/fetch_health'}

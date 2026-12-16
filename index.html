@@ -131,6 +131,12 @@
   .tiergrp{padding:10px 6px 4px!important;font-weight:700;border-top:1px solid var(--line)}
   .cardgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start} @media (max-width:1150px){.cardgrid{grid-template-columns:1fr}}
   .cardcol{font-weight:700;font-size:15px;margin:2px 0 6px}
+  .fl{display:inline-flex;align-items:center;gap:3px;vertical-align:middle;white-space:nowrap}
+  .fl-ico{display:block;flex:0 0 auto;color:var(--ink,#111)} .fl-lbl{font-weight:700;font-size:11px;letter-spacing:.04em}
+  .fl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .fl-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;padding:6px 8px;border:1px solid var(--line);font-size:12px}
+  .fl-key{display:inline-flex;align-items:center;gap:5px} .fl-txt{color:var(--ink2,#555)}
+  .fl-chk{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:5px;border:1.5px solid #1f5fbf;color:#1f5fbf;font-weight:900;font-size:11px;line-height:1;vertical-align:middle}
   .act{display:inline-block;margin-top:4px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
   .act-bet{background:var(--green,#16a34a);color:#fff} .act-hold{background:var(--badbg);color:var(--badink);box-shadow:inset 0 0 0 1px var(--badbd)}
   .act-pass{background:var(--line);color:var(--ink2,#555)} .act-watch{background:transparent;color:var(--ink2,#666);box-shadow:inset 0 0 0 1px var(--line)}
@@ -507,6 +513,22 @@ function restLine(o, started) {
 // 11/18 (Sean): NFL and CFB wind bets do not lock until 12 hours before kickoff; before that the forecast can still move. Shown as WAIT.
 const WIND_LOCK_H = 12, WIND_WAIT = `Wait: wind locks ${WIND_LOCK_H}h before kickoff`;
 const windWait = (tag, start) => /wind/.test(tag || '') && (new Date(start) - Date.now()) / 3.6e6 > WIND_LOCK_H;
+// 12/16 (Sean, colorblind): one flag set for the board and the graded results. Shape first, then blue / orange / black / grey, and always a
+// text label, so nothing depends on telling green from red. bet = solid blue flag, no = black flag with a white slash, paper = outline flag,
+// w = checkered flag with a check, l = orange X, p = grey dash.
+const FLAGS = {
+  bet: ['BET', 'Bet', '<path d="M3 1v14" stroke="currentColor" stroke-width="1.6"/><path d="M4 2h9l-2.2 3.2L13 8.5H4z" fill="#1f5fbf" stroke="#1f5fbf"/>'],
+  no: ['NO', "Don't bet: dropped or a signal against", '<path d="M3 1v14" stroke="currentColor" stroke-width="1.6"/><path d="M4 2h9l-2.2 3.2L13 8.5H4z" fill="currentColor"/><path d="M5.6 7.4l5.6-4.6" stroke="var(--fl-cut,#fff)" stroke-width="1.6"/>'],
+  paper: ['PAPER', 'Paper or watch only: no stake', '<path d="M3 1v14" stroke="currentColor" stroke-width="1.6"/><path d="M4.6 2.6h7.2l-1.8 2.6 1.8 2.7H4.6z" fill="none" stroke="currentColor" stroke-width="1.3"/>'],
+  w: ['W', 'Win', '<path d="M2 1v14" stroke="currentColor" stroke-width="1.4"/><path d="M3 2h8v6H3z" fill="#fff" stroke="currentColor" stroke-width=".8"/><path d="M3 2h2v2H3zM7 2h2v2H7zM5 4h2v2H5zM9 4h2v2H9zM3 6h2v2H3zM7 6h2v2H7z" fill="currentColor"/><path d="M8.5 11.5l2 2 4-4.5" fill="none" stroke="#1f5fbf" stroke-width="2"/>'],
+  l: ['L', 'Loss', '<path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="#d9730d" stroke-width="2.6" stroke-linecap="square"/>'],
+  p: ['P', 'Push', '<path d="M3 8h10" stroke="#8a8a8a" stroke-width="2.6"/>']
+};
+const flagTag = (k, why) => { const f = FLAGS[k]; if (!f) return ''; const t = why ? `${f[1]}: ${String(why).replace(/<[^>]+>/g, '')}` : f[1];
+  return `<span class="fl fl-${k}" title="${esc(t)}"><svg class="fl-ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">${f[2]}</svg><span class="fl-lbl">${f[0]}</span><span class="fl-sr">${esc(t)}</span></span>`; };
+const flagLegend = () => `<div class="fl-legend" role="note" aria-label="Flag legend">${['bet', 'no', 'paper', 'w', 'l', 'p'].map(k => `<span class="fl-key">${flagTag(k)}<span class="fl-txt">${esc(FLAGS[k][1])}</span></span>`).join('')}<span class="fl-key"><span class="fl-chk" aria-hidden="true">✓</span><span class="fl-txt">Logged in Action</span></span></div>`;
+const loggedTag = a => a ? `<span class="fl-chk" title="Logged in Action${a.at ? ' ' + esc(String(a.at).slice(0, 16).replace('T', ' ')) : ''}" aria-label="Logged in Action">✓</span>` : '';
+const statusFlag = b => ({bet: 'bet', held: 'no', dropped: 'no', pass: 'no', paper: 'paper'})[b && b.board_status] || '';
 function sRow(o) {
   // 11/6 (Sean): main table is Start / Bet / Size / Price; why it flagged, the record and the rule details open on click
   const id = String(o.id).replace(/['"\\]/g, ''), open = window._wo[id];
@@ -522,7 +544,8 @@ function sRow(o) {
   const st0 = o.status && o.status[0];
   const act = o.action || (st0 === 'wait' ? ['wait', o.status[1]] : st0 === 'held' ? ['hold', o.status[1]] : (st0 === 'gone' || st0 === 'lapsed' || (o.gone && !o.size)) ? ['pass', o.status ? o.status[1] : 'no bettable price'] : o.size ? ['bet', ''] : ['watch', '']);
   const rank = {bet: 0, wait: 1, watch: 1, hold: 2, pass: 3, untracked: 3}[act[0]];
-  const actHtml = `<div><span class="act act-${act[0]}" title="${esc(String(act[1] || '').replace(/<[^>]+>/g, ''))}">${act[0].toUpperCase()}</span></div>`;
+  const fk = {bet: 'bet', hold: 'no', pass: 'no', untracked: 'no', watch: 'paper'}[act[0]];      // 12/16: the flag set (wait keeps its own pill)
+  const actHtml = `<div><span class="act act-${act[0]}" title="${esc(String(act[1] || '').replace(/<[^>]+>/g, ''))}">${fk ? flagTag(fk, act[1] || act[0]) : act[0].toUpperCase()}</span>${loggedTag(o.logged)}</div>`;
   const tierA = (o.tier ? ` data-tier="${esc(String(o.tier))}"` : '') + ` data-f="${o.flagged ? Date.parse(o.flagged) || 0 : 0}"`
     // 11/7 (Sean: "one bet should be in one spot"): market, a short label and units, so rows on the same game, market and side merge into one
     + (o.mk ? ` data-mk="${esc(mkN(o.mk))}"` : '') + ` data-u="${(/([\d.]+)u/.exec(String(o.size || '').replace(/<[^>]+>/g, '')) || [])[1] || 0}"`
@@ -596,7 +619,7 @@ function sysRow({g, f, tag}) {
     sm ? `<span class="tag-with">also a Grade ${sm.grade} sharp signal (${esc(sm.parts)})</span>` : '',
     ...mk.filter(x => x !== 'big money with').map(x => `<span class="${x.endsWith('against') ? 'tag-against' : 'tag-with'}">${esc(x)}</span>`)].filter(Boolean).join(' · ');   // 12/6: big money with shows as a caution on the bet line
   const trk = fmtRec(x) || `none graded${x && x.n ? ` (${x.n} open)` : ''}`;
-  return sRow({id: `s|${g.event_id}|${tag}|${f.market}`, tier: e.tier, flagged: f.ts, mk: f.market, ev: g.event_id, side: f.side, start: g.start_utc, sportLabel: SPORT_LABEL[g.sport] || g.sport, game: `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}`,
+  return sRow({id: `s|${g.event_id}|${tag}|${f.market}`, logged: blr && blr.action_logged, tier: e.tier, flagged: f.ts, mk: f.market, ev: g.event_id, side: f.side, start: g.start_utc, sportLabel: SPORT_LABEL[g.sport] || g.sport, game: `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}`,
     bet: esc(betText(f, g)) + (kWarn ? KWARN : '') + (mk.includes('big money with') ? CAUTION_BM : ''), sub: `${per} · tier ${e.tier || '?'}${(() => { const ag = [...(t && t.against ? [`${t.against.n} sharp acct${t.against.n === 1 ? '' : 's'}`] : []), ...mk.filter(x => x.endsWith('against')).map(x => x.replace(/ against$/, ''))];
       return ag.length ? ` <span class="stat stat-held" style="margin:2px 0 0 6px;white-space:nowrap" title="Signals on the other side of this bet; open the row for detail">Against: ${esc(ag.join(', '))}</span>` : ''; })()}`,
     action: untr ? ['untracked', `Untracked: systems conflict (${untr})`] : undefined,
@@ -1714,9 +1737,9 @@ function renderBetLog() {
     </div>`;
   // ---- 11/21 (Sean): his actual fills (data/state/placed.jsonl), at his own price and line; separate from the rule records below
   const PL = BL.placed, plH = PL && PL.rows && PL.rows.length ? (() => { const s = PL.summary, f = x => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
-    const res = x => x.won === 1 ? '<span class="pos">W</span>' : x.won === 0 ? '<span class="neg">L</span>' : x.won === 0.5 ? 'P' : '<span class="dim">open</span>';
+    const res = x => x.won === 1 ? flagTag('w') : x.won === 0 ? flagTag('l') : x.won === 0.5 ? flagTag('p') : '<span class="dim">open</span>';
     return `<details class="sec"><summary class="sec-h"><span class="name">Your fills</span><span class="meta">${s.w}-${s.l}${s.p ? '-' + s.p : ''} · <span class="${s.units > 0 ? 'pos' : s.units < 0 ? 'neg' : ''}">${f(s.units)}</span> · ${s.n} placed, ${s.graded} graded · your price and line, 0.25u</span></summary>
-      <table class="rtab"><thead><tr><th>Start</th><th>Bet</th><th class="num">Price</th><th class="num">Result</th><th class="num">Units</th></tr></thead><tbody>${PL.rows.map(x => `<tr><td class="small">${DAYT(x.start)}</td><td>${esc(x.bet)}${x.tracker ? `<div class="small dim">tracker: ${esc(x.tracker.cat || '')}${x.tracker.line != null ? ' at ' + x.tracker.line : ''}${x.tracker.price ? ' ' + toAm(x.tracker.price) : ''}</div>` : ''}</td><td class="num">${toAm(x.price)} ${esc(x.venue)}</td><td class="num">${res(x)}</td><td class="num">${x.units == null ? '—' : f(x.units)}</td></tr>`).join('')}</tbody></table></details>`; })() : '';
+      <table class="rtab"><thead><tr><th>Start</th><th>Bet</th><th class="num">Price</th><th class="num">Result</th><th class="num">Units</th></tr></thead><tbody>${PL.rows.map(x => `<tr><td class="small">${DAYT(x.start)}</td><td>${esc(x.bet)}${loggedTag(x.action_logged)}${x.tracker ? `<div class="small dim">tracker: ${esc(x.tracker.cat || '')}${x.tracker.line != null ? ' at ' + x.tracker.line : ''}${x.tracker.price ? ' ' + toAm(x.tracker.price) : ''}</div>` : ''}</td><td class="num">${toAm(x.price)} ${esc(x.venue)}</td><td class="num">${res(x)}</td><td class="num">${x.units == null ? '—' : f(x.units)}</td></tr>`).join('')}</tbody></table></details>`; })() : '';
   // ---- record line
   const S = blSumm(cnt(rows)), roi = blRoi(S);
   const money = (x, t) => x == null ? '—' : `<span class="${x > 0.004 ? 'pos' : x < -0.004 ? 'neg' : ''}">${t}</span>`;
@@ -1738,14 +1761,14 @@ function renderBetLog() {
     const K = Object.keys(G).sort((a, b) => score(G[b]) - score(G[a]));
     return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">${_lg === 'sharp' ? 'By grade' : 'By rule'}</span><span class="meta">best first · click to filter</span></div><table class="rtab">${head(_lg === 'sharp' ? 'Grade' : 'Rule')}<tbody>${K.map(k => { const t = _lg === 'sharp' ? '' : tierLetter(G[k][0]);
       return `<tr class="click" onclick="setTF('_lsub','${esc(k)}')"><td>${esc(ruleLbl(k))}${t && t !== 'P' ? ` <span class="tierl">${t}</span>` : ''}</td>${line(G[k])}</tr>`; }).join('')}</tbody></table></div>` : ''; })() : '';
-  const bySport = _ls === 'all' ? (() => { const G = {}; for (const b of cnt(base.filter(b => (_lsub === 'all' || ruleKey(b) === _lsub) && rOk(b)))) (G[b.sport] = G[b.sport] || []).push(b);
-    const K = Object.keys(G).sort((a, b) => score(G[b]) - score(G[a]));
-    return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">By sport</span><span class="meta">click to filter</span></div><table class="rtab">${head('Sport')}<tbody>${K.map(k => `<tr class="click" onclick="setTF('_ls','${esc(k)}')"><td>${esc((SPORT_LABEL[k] || k).toString())}</td>${line(G[k])}</tr>`).join('')}</tbody></table></div>` : ''; })() : '';
+  const bySport = _ls === 'all' ? (() => { const G = {}; for (const b of cnt(base.filter(b => (_lsub === 'all' || ruleKey(b) === _lsub) && rOk(b)))) (G[b.sport || 'other'] = G[b.sport || 'other'] || []).push(b);     // 12/16: no "null" bucket; true unknowns go under Other
+    const K = Object.keys(G).sort((a, b) => a === 'other' ? 1 : b === 'other' ? -1 : score(G[b]) - score(G[a]));
+    return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">By sport</span><span class="meta">click to filter</span></div><table class="rtab">${head('Sport')}<tbody>${K.map(k => k === 'other' ? `<tr><td>Other (${G[k].length})</td>${line(G[k])}</tr>` : `<tr class="click" onclick="setTF('_ls','${esc(k)}')"><td>${esc((SPORT_LABEL[k] || k).toString())}</td>${line(G[k])}</tr>`).join('')}</tbody></table></div>` : ''; })() : '';
   // ---- bets
-  const res = b => { const st = blState(b); return b.won === 1 ? '<b class="pos">W</b>' : b.won === 0 ? '<b class="neg">L</b>' : b.won === 0.5 ? 'P' : st === 'upcoming' ? '<span class="dim">open</span>' : st === 'live' ? '<span class="dim">in play</span>' : '<span class="dim">awaiting</span>'; };
+  const res = b => { const st = blState(b); return b.won === 1 ? flagTag('w') : b.won === 0 ? flagTag('l') : b.won === 0.5 ? flagTag('p') : st === 'upcoming' ? '<span class="dim">open</span>' : st === 'live' ? '<span class="dim">in play</span>' : '<span class="dim">awaiting</span>'; };
   const cRow = b => { const t = tierLetter(b), nc = b.counted === false;
     return `<tr${nc ? ' class="notcounted" title="Not counted: the other side of an earlier bet on this game"' : ''}><td class="small nowrap">${DAYT(b.start)}</td><td class="small"><span class="badge b-sport">${esc((SPORT_LABEL[b.sport] || b.sport || '?').toString())}</span> ${esc(b.game || '')}</td>
-      <td><b>${esc(blSide(b))}</b><div class="small dim">${esc(_lg === 'sharp' ? ruleKey(b) : ruleName(blRule(b) || ''))}${t && t !== 'P' && _lg !== 'sharp' ? ` · tier ${t}` : ''}${nc ? ' · not counted' : ''}${(b.opp || tg(b).includes('any signal against')) ? ' · <span class="tag-against">signal against</span>' : ''}</div></td>
+      <td>${statusFlag(b) ? flagTag(statusFlag(b)) + ' ' : ''}<b>${esc(blSide(b))}</b>${loggedTag(b.action_logged)}<div class="small dim">${esc(_lg === 'sharp' ? ruleKey(b) : ruleName(blRule(b) || ''))}${t && t !== 'P' && _lg !== 'sharp' ? ` · tier ${t}` : ''}${nc ? ' · not counted' : ''}${(b.opp || tg(b).includes('any signal against')) ? ' · <span class="tag-against">signal against</span>' : ''}</div></td>
       <td class="small nowrap"><b>${toAm(b.price)}</b> ${esc(b.venue || '')}</td><td class="small nowrap">${b.close != null ? toAm(b.close) : '—'}${b.clv_nv != null ? ` <span class="${b.clv_nv >= 0 ? 'pos' : 'neg'}">${sgn(b.clv_nv)}</span>` : ''}</td>
       <td class="num">${res(b)}</td><td class="num">${units && b.units != null ? money(b.units, `${b.units > 0 ? '+' : ''}${b.units.toFixed(2)}`) : b.won == null ? '' : units ? '—' : `<span class="dim">${b.won === 1 ? '+' + (1 / b.price - 1).toFixed(2) : b.won === 0 ? '-1.00' : '0'}</span>`}</td></tr>`; };
   const cHead = `<thead><tr><th>Start</th><th>Game</th><th>Bet</th><th>Price</th><th>Close, CLV</th><th class="num">Result</th><th class="num">${units ? 'Units' : 'Flat'}</th></tr></thead>`;
@@ -1810,7 +1833,9 @@ function draw() {
   const R2 = {...R, board: renderBoard};
   const bad = AU ? (AU.checks || []).filter(c => !c.ok) : [];
   const audit = bad.length ? `<div class="banner ${bad.some(c => c.level === 'error') ? 'red' : ''}"><b>Board check (${ET(AU.built)} ET):</b> ${bad.map(c => `${esc(c.name)}: ${esc(c.detail)}`).join(' · ')}</div>` : '';
-  $('#view').innerHTML = audit + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
+  const blw = (BL && BL.warnings) || [];
+  const warn = blw.length && (tab === 'today' || tab === 'tracker') ? `<div class="banner"><b>Bet log:</b> ${blw.map(w => esc(w.text || w.kind)).join(' · ')}</div>` : '';
+  $('#view').innerHTML = audit + warn + (tab === 'today' || tab === 'tracker' ? flagLegend() : '') + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
 }
 // Offers to rest (sharp/offers_live.py, 11/10): paper. Kalshi and Novig sides where the best bid is 3c+ under Pinnacle's no-vig fair;
 // the offer is a resting bid 2c under fair. Not bets: nothing here is sized or placed. docs/maker_2026-11-10.md.
@@ -1908,6 +1933,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 
 
 
-<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/wc-art.js?v=1210"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1210b"></script><script src="portal/fit.js?v=1210"></script><!-- /portal-kit -->
+<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/wc-art.js?v=1210"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1216"></script><script src="portal/fit.js?v=1210"></script><!-- /portal-kit -->
 </body>
 </html>

@@ -165,3 +165,7 @@ details>summary.sec-h{min-height:44px;align-items:center}
 @media (max-width:760px){.slipt tr.erow td{min-width:0}.slipt tr.erow{grid-template-columns:minmax(0,1fr) auto!important}.slipt .c-price{width:auto!important;max-width:46vw}}
 .tscroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 .scroll-hint{font:400 9.5px/1 var(--pk-pixel);text-transform:uppercase;letter-spacing:.04em;color:var(--pk-ink2);padding:8px 10px 6px}
+/* 12/16 flag set: ink follows the theme; the slash on the NO flag is the paper colour */
+.fl-ico{color:var(--pk-ink)} .fl{--fl-cut:var(--pk-white)}
+.fl-legend{border:2px solid var(--pk-ink)!important;background:var(--pk-white);font-family:var(--pk-body)}
+.fl-legend .fl-lbl{font-family:var(--pk-head)}

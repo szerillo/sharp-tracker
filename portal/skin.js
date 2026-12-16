@@ -55,7 +55,8 @@
     const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
     const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
     const recent = rows.filter(r => r.flagged).sort((a, b) => b.flagged.localeCompare(a.flagged)).slice(0, 12);
-    const res = r => r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
+    // 12/16: the board's flag set (index.html flagTag): checkered W, orange X L, grey dash P, never green vs red alone
+    const res = r => typeof flagTag !== 'function' || r.won == null ? '<span class="pk-stamp lean">Open</span>' : flagTag(r.won === 1 ? 'w' : r.won === 0 ? 'l' : 'p');
     const lanesHtml = `<div id="rd-desk" class="rd-desk">
   <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
   <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together</small></h2>
@@ -65,7 +66,7 @@
     const recHtml = `<div id="rd-rec" class="rd-desk">
   <section class="pk-mod"><h2>Recorded bets <small>newest first · price, venue and time as recorded</small></h2>
     <div class="pk-tw"><table class="pk-table rd-rec"><thead><tr><th>Bet</th><th>Lane</th><th>Recorded price</th><th>Result</th><th>Units</th><th>CLV</th></tr></thead><tbody>
-    ${recent.map(r => `<tr><td class="rd-bet">${E(r.bet || r.game)}${r.game && !(r.bet || '').includes(r.game) ? `<span>${E(r.game)} · ${E((r.sport || '').toUpperCase())}</span>` : ''}</td><td>${E(lane(r))}</td>
+    ${recent.map(r => `<tr><td class="rd-bet">${E(r.bet || r.game)}${typeof loggedTag === 'function' ? loggedTag(r.action_logged) : ''}${r.game && !(r.bet || '').includes(r.game) ? `<span>${E(r.game)} · ${E((r.sport || '').toUpperCase())}</span>` : ''}</td><td>${E(lane(r))}</td>
       <td class="rd-price"><b>${am(r.price)}</b> · ${E(r.venue || '?')}<span>${E(fmt(r.flagged))}</span></td><td>${res(r)}</td>
       <td class="${cls(r.units)}">${r.won == null ? '—' : sg(r.units) + 'u'}</td><td class="${cls(r.clv_nv)}">${typeof r.clv_nv === 'number' ? sg(r.clv_nv) + ' pts' : '—'}</td></tr>`).join('')}
     </tbody></table></div></section>

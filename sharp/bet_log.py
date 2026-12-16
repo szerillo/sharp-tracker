@@ -156,13 +156,52 @@ def cost(r):
     return None
 
 
+OPTIONAL_SCHEDULES = ('mlb',)      # no committed schedule file in the off-season
+
+
 def schedules():
-    S = {}
+    """Every sport's ESPN schedule (tennis: events.json), keyed by event id. 12/16: fails loud. The 5-minute board job checked out no
+    schedule files, so this returned {} silently and every system and grade C sharp row lost its sport and showed "? @ ?" (922 rows on
+    12/16). A missing schedule file, or no events at all, now stops the build instead of publishing rows without a sport."""
+    S = {}; missing = []
     for sp in SPORTS:
         p = os.path.join(ROOT, 'data', sp, 'schedule.json' if sp != 'tennis' else 'events.json')
         if os.path.exists(p):
             for k, v in json.load(open(p)).items(): S[k] = dict(v, sport=sp)
+        elif sp not in OPTIONAL_SCHEDULES: missing.append(os.path.relpath(p, ROOT))
+    if missing or not S:
+        msg = f"schedule files missing: {', '.join(missing) or 'none'}; events loaded: {len(S)}. Refusing to build rows without a sport."
+        print(f'::error::[bet_log] {msg}', file=sys.stderr)
+        raise SystemExit(3)
     return S
+
+
+def action_logged(path=None):
+    """order -> {pick_id, at} from data/state/action_logged.jsonl (written by tools/export_action_logged.py); {} if the file is absent."""
+    out = {}
+    p = path or os.path.join(SD, 'action_logged.jsonl')
+    if not os.path.exists(p): return out
+    for l in open(p):
+        try: r = json.loads(l)
+        except Exception: continue
+        if r.get('order') and r.get('action_pick_id'): out[str(r['order'])] = dict(pick_id=r['action_pick_id'], at=r.get('action_logged_at'))
+    return out
+
+
+def mark_action_logged(placed, BI, AL):
+    """12/16: action_logged on each placed row whose order is in AL, and on the board row it matched (placed.match = bet_log row id)."""
+    for x in placed:
+        a_ = AL.get(str(x.get('order'))) if x.get('order') else None
+        if not a_: continue
+        x['action_logged'] = a_
+        mb = BI.get(x.get('match'))
+        if mb is not None: mb['action_logged'] = a_
+
+
+def game_of(e):
+    """sport and "AWAY @ HOME" for a schedule entry; ('?' only when the event id is not in any schedule file)"""
+    e = e or {}
+    return e.get('sport'), f"{e.get('away', '?')} @ {e.get('home', '?')}"
 
 
 class Tape:
@@ -412,7 +451,7 @@ def main():
         if (r.get('start_utc') or '') > NOW.strftime('%Y-%m-%dT%H:%M:%SZ'):
             if r['fill_id'] in lap_now: LAPSED[r['fill_id']] = dict(rule=tag, event_id=r['event_id'], start=r['start_utc'], seen=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'))
             elif r['fill_id'] in live_now: LAPSED.pop(r['fill_id'], None)
-        bets.append(dict(id='s:' + r['fill_id'], src='system', cat=cat, rule=tag, sport=e.get('sport'), event_id=r['event_id'], game=f"{e.get('away', '?')} @ {e.get('home', '?')}",
+        bets.append(dict(id='s:' + r['fill_id'], src='system', cat=cat, rule=tag, sport=game_of(e)[0], event_id=r['event_id'], game=game_of(e)[1],
                          start=r['start_utc'], market=r['market'], side=r['side'], line=r.get('line'), flagged=r['ts_utc'], venue=r['venue'], price=r['implied'], won=won, fair_at_flag=r.get('fair_at_fill')))
     # ---- Polymarket sharp-account flags
     import sharp.sharp_live as SL
@@ -440,8 +479,8 @@ def main():
             except Exception: continue
             if not c.get('price'): continue
             e = S.get(c['event_id']) or S.get(str(c['event_id'])) or {}
-            bets.append(dict(id='c:' + c['key'], src='sharp', cat='sharp C', rule='sharps + market move, no flag', sport=e.get('sport'), event_id=c['event_id'],
-                             game=f"{e.get('away', '?')} @ {e.get('home', '?')}", start=c['start'], market=c['market'], side=c['side'], line=c.get('line'),
+            bets.append(dict(id='c:' + c['key'], src='sharp', cat='sharp C', rule='sharps + market move, no flag', sport=game_of(e)[0], event_id=c['event_id'],
+                             game=game_of(e)[1], start=c['start'], market=c['market'], side=c['side'], line=c.get('line'),
                              flagged=c['logged'], venue=(c.get('price_text') or '').split(' ')[-1][:20] or None, price=c['price'], won=None, bet=c.get('bet')))
     # ---- tennis set 1
     tp = os.path.join(ROOT, 'data', 'tennis', 'fs_paper.jsonl'); tg = os.path.join(ROOT, 'data', 'tennis', 'fs_graded.json')
@@ -475,7 +514,7 @@ def main():
             pr = (sg.get('ask') if kind == 'kmove' else sg.get('cost') if kind == 'back' else None)
             pr = pr / 100 if pr else None
             bets.append(dict(id=f"w:{ev}|{mk}|{kind}", src='watch', cat='watch', rule=WK[kind], sport=r.get('sport') or e.get('sport'), event_id=ev,
-                             game=f"{e.get('away', '?')} @ {e.get('home', '?')}", start=r['start'].replace('Z', ':00Z') if len(r['start']) == 17 else r['start'], market=mk, side=side, line=ln,
+                             game=game_of(e)[1], start=r['start'].replace('Z', ':00Z') if len(r['start']) == 17 else r['start'], market=mk, side=side, line=ln,
                              flagged=sg.get('first') or r.get('ts'), venue='Kalshi' if kind in ('kmove', 'back') else 'no-vig', price=pr, won=None))
     # ---- tennis hot favourite (tour level = lean C, 0.25u; Challenger = paper) and hot dog (paper), from tennis_watch's paper logs
     TOUR = ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5')
@@ -784,9 +823,9 @@ def main():
     groups = collections.defaultdict(list)
     for b in bets:
         if b['cat'] == 'watch':
-            for k in (('watch', 'all', 'all'), ('watch', b['sport'] or '?', 'all'), ('watch', b['sport'] or '?', b['bet_type'])): groups['|'.join(k)].append(b)
+            for k in (('watch', 'all', 'all'), ('watch', b['sport'] or 'other', 'all'), ('watch', b['sport'] or 'other', b['bet_type'])): groups['|'.join(k)].append(b)
             continue
-        for k in ((b['cat'], 'all', 'all'), (b['cat'], b['sport'] or '?', 'all'), (b['cat'], b['sport'] or '?', b['bet_type']), ('all', b['sport'] or '?', b['bet_type']), ('all', b['sport'] or '?', 'all'), ('all', 'all', 'all')):
+        for k in ((b['cat'], 'all', 'all'), (b['cat'], b['sport'] or 'other', 'all'), (b['cat'], b['sport'] or 'other', b['bet_type']), ('all', b['sport'] or 'other', b['bet_type']), ('all', b['sport'] or 'other', 'all'), ('all', 'all', 'all')):
             groups['|'.join(k)].append(b)
     opp_summ = {k: summ([b for b in bets if (b.get('opp') or {}).get('when') == k and b['src'] != 'paper']) for k in ('at_flag', 'after')}
     opp_summ['none'] = summ([b for b in bets if b['event_id'] and b['side'] and not b.get('opp') and b['src'] in ('system', 'sharp')])
@@ -874,6 +913,9 @@ def main():
         for l in open(pp):
             try: f = json.loads(l)
             except Exception: continue
+            if not f.get('sport') or f.get('game') == '? @ ?':      # 12/16: fills recorded while the board had no schedules; display backfill
+                sp_, gm_ = game_of(S.get(str(f.get('event_id'))))
+                if sp_: f = dict(f, sport=f.get('sport') or sp_, game=gm_)
             won = None; mb = BI.get(f.get('match')) or {}
             if mb and mb.get('market') == f['market'] and mb.get('side') in (f['side'], None) and (mb.get('line') == f.get('line') or f['market'].endswith('ml')): won = mb.get('won')
             r = RES.get(f.get('event_id')) if f.get('event_id') else None
@@ -884,6 +926,10 @@ def main():
                     mg = ((L - (h_ + a_)) if f['side'] == 'under' else ((h_ + a_) - L)) if base == 'total' else (((h_ - a_) if f['side'] == 'home' else (a_ - h_)) + L) if base == 'spread' else ((h_ - a_) if f['side'] == 'home' else (a_ - h_))
                     won = 1 if mg > 0 else 0 if mg < 0 else 0.5
             placed.append(dict(f, won=won, units=units(f['price'], won, f.get('size', 0.25)), tracker=dict(id=mb.get('id'), cat=mb.get('cat'), rule=mb.get('rule'), price=mb.get('price'), line=mb.get('line')) if mb else None))
+    # 12/16 (Sean): a check mark on rows he logged in Action. data/state/action_logged.jsonl holds only {order, action_pick_id,
+    # action_logged_at} for queue rows with logged exactly true, a pick id and no expert tail (tools/export_action_logged.py applies that rule);
+    # an order joins to placed.jsonl's order, whose match is the board row id. Display only.
+    mark_action_logged(placed, BI, action_logged())
     G_ = [x for x in placed if x['won'] in (0, 1, 0.5)]
     placed_summ = dict(n=len(placed), graded=len(G_), w=sum(x['won'] == 1 for x in G_), l=sum(x['won'] == 0 for x in G_), p=sum(x['won'] == 0.5 for x in G_), units=round(sum(x['units'] or 0 for x in G_), 2))
     out = dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venues=list(VENUES), opposed=opp_summ, watch_kinds=wk, tag_stats=tag_stats, rest=rest,
@@ -897,6 +943,11 @@ def main():
         u_ = round(sum(b.get('units') or 0 for b in g_), 2)
         WR.append(dict(rule=rule_, graded=len(g_), needed=25, w=sum(b['won'] == 1 for b in g_), l=sum(b['won'] == 0 for b in g_), units=u_, due=len(g_) >= 25))
     out['watch_rereads'] = WR
+    # 12/16: a row whose event id is in no schedule file keeps no sport; say so on the board instead of a silent blank
+    nos = [b['id'] for b in bets if b['src'] in ('system', 'sharp') and b.get('event_id') and not b.get('sport')]
+    out['warnings'] = [dict(kind='no_schedule_match', n=len(nos), ids=nos[:20],
+                            text=f"{len(nos)} system or sharp row{'' if len(nos) == 1 else 's'} matched no schedule file; listed under Other")] if nos else []
+    if nos: print(f'::warning::[bet_log] {len(nos)} system/sharp rows matched no schedule file (first: {nos[:5]})')
     try: out['sharp_a_tiers'] = sharp_a_promote_check(bets)        # 12/8: flag-only re-promotion check for paper sharp A sports
     except Exception as e: out['sharp_a_tiers'] = dict(error=f'{type(e).__name__}: {e}')
     # 12/9 23:40 ET (Sean): records at 1u FLAT for every lane (to win 1u on favourites, risk 1u on plus money), apart from the real stake.
