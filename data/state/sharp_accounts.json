@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T17:31:50Z",
+ "built": "2026-12-16T17:40:27Z",
  "rows": [
   {
    "cond": "0x83ae496d380a4c95f0aad515e3a5090b32a462e726c251fa62ada48bd3c18152",
@@ -492,6 +492,49 @@
      "Kalshi": 0.1694
     }
    }
+  },
+  {
+   "cond": "0x01670129a2e4dfc82bbf4aeba72b954fe6000000000000000000000000000000",
+   "slug": "nfl-sf-lac-2026-12-18",
+   "title": "49ers vs. Chargers",
+   "mtype": "spread",
+   "start": "2026-12-18T01:15:00Z",
+   "bet": "49ers -3.5",
+   "side": "49ers",
+   "flagged": "2026-12-16T17:38:06Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 209,
+   "paid": 0.76,
+   "ask": 0.77,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-sf-lac-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873124",
+   "sport": "nfl",
+   "league": null,
+   "away": "SF",
+   "home": "LAC",
+   "away_name": "San Francisco 49ers",
+   "home_name": "Los Angeles Chargers",
+   "game_start": "2026-12-18T01:15Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x01cb4d089a1fa2514fea3e6ee970f68c6b000000000000000000000000000000",
@@ -1102,7 +1145,7 @@
    "best_rank": 43,
    "usd": 1800,
    "paid": 0.36,
-   "ask": 0.36,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-det-2026-12-16",
    "other": null,
@@ -1151,13 +1194,13 @@
    "bet": "Nets ML",
    "side": "Nets",
    "flagged": "2026-12-14T13:24:19Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 43,
-   "usd": 385,
-   "paid": 0.37,
+   "usd": 575,
+   "paid": 0.373,
    "ask": 0.38,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-dal-bkn-2026-12-16",
@@ -1181,7 +1224,7 @@
    "side_std": "home",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "fair_board": 0.4035,
    "inside_fair": true,
    "books": null
@@ -1366,6 +1409,11 @@
     "n": 1,
     "best_rank": 49,
     "usd": 5081
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 209
    }
   },
   "401873124|ml": {
@@ -1459,9 +1507,9 @@
   },
   "401910122|ml": {
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 43,
-    "usd": 385
+    "usd": 575
    },
    "away": {
     "n": 2,
