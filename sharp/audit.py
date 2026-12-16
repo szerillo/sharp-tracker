@@ -92,6 +92,9 @@ def main():
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
     nosp = [r.get('id') for r in bl.get('rows') or [] if not r.get('sport')]
     check('every bet-tracker row has a sport', not nosp, f"{len(nosp)} rows with no sport" + (': ' + ', '.join(str(i) for i in nosp[:5]) if nosp else ''))
+    # 12/16 (wind roof fix review): a broken data/<sport>/roof_status.json makes listed-open games count as unknown (no wind play): say so
+    rse = (load('data/state/system_fires.json') or {}).get('roof_status_errors') or []
+    check('roof status file readable', not rse, 'no problems' if not rse else ' | '.join(str(x) for x in rse[:3]))
     # ---- 11/27: every listing on a screen the tool bets straight from (wind, CBB under) reached the tool
     try:
         sys.path.insert(0, HERE); import labs_match as LM

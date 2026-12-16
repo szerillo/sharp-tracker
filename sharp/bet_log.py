@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
+from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
 VENUES = ('Novig', 'Kalshi', 'FD', 'Caesars', 'DK'); REF = ('Pinnacle', 'AN_Consensus')
@@ -260,6 +261,20 @@ def path(T, key, t0, st):
 # system; a Kalshi move only for games before KALSHI_WARN_FROM); PASS when the ask is 5c+ above what the sharps paid (bought out);
 # DROPPED when the flag is no longer live or conflicts. Calls freeze at the start: a started game keeps its last pre-start call.
 WIND_TAGS = {'wind1014', 'wind1014_1h', 'cfb_wind14', 'wind1014_cold'}
+ROOF_FROM = '2026-12-16T00:00:00Z'   # 12/16: wind fills flagged from here were already roof-checked by sharp/roofs.py when they fired
+def _wind_roofed(b, S):
+    """(skip, label) for a wind row's game (schedule record from S). Records never follow later edits of roof_status.json (review 12/16):
+    a fill flagged before ROOF_FROM on any roof is out (no game-day status was checked then); a fill flagged from ROOF_FROM on a
+    retractable roof stays in (the engine only fires one when that game was listed open); a dome or canopy is always out."""
+    r = S.get(str(b.get('event_id'))) or S.get(b.get('event_id')) or {}
+    if not r: return False, ''
+    home = r.get('home') if b['sport'] == 'nfl' else None
+    t = RF.roof_type(b['sport'], r, home)
+    if t is None: return False, ''
+    v = RF.venue_name(r) or 'stadium'
+    if (b.get('flagged') or '') < ROOF_FROM: return True, f"{v}: {t} roof, fired before the roof check covered it"
+    if t == 'retractable': return False, ''
+    return True, f"{v}: {t} roof"
 HOLD_TAGS = ('system against',)
 # 11/24 7:10 PM (Sean via Kirk): a sharp flag is cancelled only by a Kalshi move against (outside the 11/24 2:00-4:45 PM warning window) or a
 # system on the other side, the same as systems. Big money, bet back, sharp move, sharp accounts, a sharp flag and a sharp taking the other
@@ -758,6 +773,11 @@ def main():
         b['size'] = LT.size(b, size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with'))); b['units'] = units(b['price'], b['won'], b['size'])
         if b['src'] == 'system' and b['id'][2:] in LAPSED:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
+            b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
+        elif b['src'] == 'system' and b.get('rule') in WIND_TAGS and b.get('sport') in ('nfl', 'cfb') and _wind_roofed(b, S)[0]:
+            # 12/16 (Duet 12.3): wind under a roof is not wind. wind1014 + wind1014_1h fired on DAL @ IND (Lucas Oil, roof closed, 11/8),
+            # cfb_wind14 on CMU @ EMU (Ford Field, 11/5) and wind1014 on LAC @ LAR (SoFi canopy, 11/1), all before the 11/14 roof check.
+            b['excluded'] = f"roofed stadium ({_wind_roofed(b, S)[1]}): the wind rules do not apply under a roof, so not a bet"
             b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
         elif bad_price(b['price'], b.get('rule')):
             b['excluded'] = f"price {b['price']} out of range (above 0.95, or above 0.90 for an underdog rule): not graded"
