@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T02:27:03Z",
+ "built": "2026-12-16T02:57:50Z",
  "ok": true,
  "checks": [
   {
@@ -12,37 +12,37 @@
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 11 min ago (allowed 60)"
+   "detail": "last built 9 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 11 min ago (allowed 60)"
+   "detail": "last built 9 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 2 min ago (allowed 60)"
+   "detail": "last built 1 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 26 min ago (allowed 300)"
+   "detail": "last built 57 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.6 h ago"
+   "detail": "newest sharp fill 0.5 h ago"
   },
   {
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "19 open, 0 missing"
+   "detail": "18 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -58,7 +58,7 @@
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": false,
+   "ok": true,
    "level": "warn",
    "detail": "1600 in the records, 0 missing from the tracker"
   },
