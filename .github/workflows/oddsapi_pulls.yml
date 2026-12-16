@@ -1,0 +1,162 @@
+name: odds api pulls 1-6 (historical, Dec 2026)
+# Sean OK'd Dec 14 (brief: research/data_audit/ODDSAPI_PULL_BRIEF.md in the workspace). Spends the credits left before the plan renews
+# (~Jan 3-4) on six archives, in priority order, never below 1,500,000 credits (--floor, enforced in loggers/oddsapi_pulls.py).
+#   pull 0  game schedule (gap fill from the events list, ~1 credit a day per league) + the estimate and trims -> data/archive/_estimate.json
+#   pull 1..6  one matrix job per sport-season shard; each commits every 30 min and stops at 5.6 h; the `next` job then re-dispatches the
+#           same pull (unfinished), or the next pull (all shards done), or stops (floor reached / no progress in a pass) with an alert.
+#   After pull 6, pull 1 runs again with upgrade=1: the seasons trimmed to a thinner grid get the full hourly grid with whatever is left.
+# Output: data/archive/<sport>/p<N>_*.jsonl.gz; done keys data/archive/_done/; status data/archive/_status/. Resumable and idempotent.
+# Launch: the push trigger runs pull 0 once when this file lands on main (then the chain dispatches itself with the workflow token).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/oddsapi_pulls.yml']
+  workflow_dispatch:
+    inputs:
+      pull: {description: '0 = schedule + estimate, 1-6 = pull', required: true, default: '0'}
+      chain: {description: '1 = start the next pull when this one finishes', required: false, default: '1'}
+      upgrade: {description: '1 = pull 1 at the full grid for trimmed seasons', required: false, default: '0'}
+      done_before: {description: 'done count at the start of this pass (stall check; set by the chain)', required: false, default: '-1'}
+permissions:
+  contents: write
+  actions: write
+  issues: write
+concurrency: {group: oddsapi-pulls, cancel-in-progress: false}
+env:
+  FLOOR: '1500000'
+jobs:
+  prep:
+    if: (inputs.pull || '0') == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/archive/_*
+          sparse-checkout-cone-mode: false
+      - name: schedule fill + estimate
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: |
+          python3 loggers/oddsapi_pulls.py credits | sed 's/^/credits left before: /'
+          python3 loggers/oddsapi_pulls.py schedule --fill --floor $FLOOR
+          # budget = credits left now - the 1.5M floor - ~150k for the live jobs until the plan renews (~7.5k/day to ~Jan 3)
+          left=$(python3 loggers/oddsapi_pulls.py credits); B=$(( left - FLOOR - 150000 )); echo "budget for pulls 1-6: $B"
+          python3 loggers/oddsapi_pulls.py estimate --write --budget $B | tee /tmp/est.txt
+          python3 loggers/oddsapi_pulls.py credits | sed 's/^/credits left after the fill: /'
+      - name: commit
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
+          git add --sparse data/archive/_schedule.json.gz data/archive/_trim.json data/archive/_estimate.json
+          git commit -q -m "odds api pulls: schedule + estimate $(date -u +%Y-%m-%dT%H:%M)" || true
+          for i in 1 2 3 4 5 6 7 8; do
+            if git pull -q --rebase -X theirs --no-tags origin main && git push -q; then break; fi
+            git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5)); [ $i = 8 ] && exit 1
+          done
+      - name: start pull 1
+        if: (inputs.chain || '1') == '1'
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=1 -f chain=1
+  plan:
+    if: (inputs.pull || '0') != '0'
+    runs-on: ubuntu-latest
+    outputs: {shards: '${{ steps.s.outputs.shards }}', done: '${{ steps.s.outputs.done }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/archive/_*
+          sparse-checkout-cone-mode: false
+      - id: s
+        run: |
+          s=$(python3 loggers/oddsapi_pulls.py shards --pull ${{ inputs.pull }})
+          if [ "${{ inputs.upgrade || '0' }}" = "1" ]; then s=$(python3 -c "import json,sys; t=json.load(open('data/archive/_trim.json')); print(json.dumps([x for x in json.loads(sys.argv[1]) if 'p1:'+x in t]))" "$s"); fi
+          echo "shards=$s" >> $GITHUB_OUTPUT; echo "shards: $s"
+          echo "done=$(python3 loggers/oddsapi_pulls.py done-count --pull ${{ inputs.pull }})" >> $GITHUB_OUTPUT
+  pull:
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/archive/_*
+            /data/archive/*/p${{ inputs.pull }}_*_${{ matrix.shard }}*
+          sparse-checkout-cone-mode: false
+      - name: pull, committing every 30 minutes
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        shell: bash {0}
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          P=${{ inputs.pull }}; SH=${{ matrix.shard }}; UP=""; [ "${{ inputs.upgrade || '0' }}" = "1" ] && UP="--upgrade"
+          push() {
+            git add --sparse -A -- data/archive/_done/p${P}_${SH}.txt data/archive/_status/p${P}_${SH}.json "data/archive/*/p${P}_*_${SH}*"
+            git commit -q -m "odds api pull $P: $SH $(date -u +%Y-%m-%dT%H:%M)" || return 0
+            for i in 1 2 3 4 5 6 7 8; do
+              if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then return 0; fi
+              git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+            done
+            echo "::error::odds api pull $P $SH: push failed 8 times"; return 1
+          }
+          END=$(( $(date +%s) + 20000 )); rc=124
+          while [ $(date +%s) -lt $END ]; do
+            rc=0; timeout 1800 python3 loggers/oddsapi_pulls.py run --pull $P --shard $SH --floor $FLOOR $UP || rc=$?
+            push || exit 1
+            [ $rc -eq 124 ] || break
+          done
+          echo "shard $SH exit $rc (0 done, 2 retry needed, 3 floor, 124 time)"
+          [ $rc -eq 0 ] || [ $rc -eq 2 ] || [ $rc -eq 3 ] || [ $rc -eq 124 ]
+  next:
+    needs: [plan, pull]
+    if: always() && (inputs.pull || '0') != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/archive/_*
+          sparse-checkout-cone-mode: false
+      - name: decide and chain
+        env: {GH_TOKEN: '${{ github.token }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        shell: bash {0}
+        run: |
+          git pull -q --no-tags origin main || true
+          P=${{ inputs.pull }}; UP=${{ inputs.upgrade || '0' }}
+          left=$(python3 loggers/oddsapi_pulls.py credits); echo "credits left: $left"
+          d=$(python3 loggers/oddsapi_pulls.py next --pull $P --done-before ${{ needs.plan.outputs.done || '-1' }})
+          [ "$UP" = "1" ] && d=$(python3 -c "
+          import json,os; t=json.load(open('data/archive/_trim.json')); S=[json.load(open('data/archive/_status/'+f)) for f in os.listdir('data/archive/_status') if f.startswith('p1_')]
+          st={s['shard']:s.get('state') for s in S}; sh=[k[3:] for k in t if k.startswith('p1:')]
+          print('floor' if any(st.get(x)=='floor' for x in sh) else 'next' if all(st.get(x)=='done' for x in sh) else '$d')")
+          echo "pull $P upgrade=$UP pass result: $d (pull job: ${{ needs.pull.result }})"
+          alert() { echo "::error::$1"
+            gh issue create -R "$GITHUB_REPOSITORY" --title "ODDS API PULLS: $1" --body "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Credits left: $left" || true
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Odds API pulls" -H "Priority: high" -d "$1 (credits left $left) ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true; }
+          go() { gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=$1 -f chain=1 -f upgrade=$2 -f done_before=-1; }
+          if [ "${{ inputs.chain || '1' }}" != "1" ]; then echo "chain off"; exit 0; fi
+          case "$d" in
+            floor) alert "pull $P stopped at the 1.5M credit floor; later pulls not started"; exit 0 ;;
+            stall) alert "pull $P made no progress in a pass; stopped (needs a look)"; exit 1 ;;
+            again) go $P $UP ;;
+            next)
+              if [ "$UP" = "1" ]; then echo "all pulls and the pull-1 upgrade finished"; exit 0; fi
+              if [ $P -lt 6 ]; then go $((P + 1)) 0; else go 1 1; fi ;;
+          esac
+          [ "${{ needs.pull.result }}" = "failure" ] && { alert "pull $P had a failed shard job (re-dispatched; check the run)"; exit 1; }
+          exit 0
