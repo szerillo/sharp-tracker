@@ -51,6 +51,7 @@ class BoardInputs(unittest.TestCase):
         commit = WF.split('name: commit', 1)[1]
         F = re.search(r'F="([^"]+)"', commit).group(1)
         self.assertNotIn('bet_paths.json', F)
+        self.assertIn('path=sharp/bet_log.py', WF)       # ROWS-DROP-OK also read from the last rule commit (dispatched runs)
         self.assertIn('bet_log.json', F)
 
 

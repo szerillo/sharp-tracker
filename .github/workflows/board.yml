@@ -64,7 +64,7 @@ jobs:
           python3 -c "import json,collections;R=json.load(open('data/state/bet_log.json'))['rows'];json.dump(dict(collections.Counter(r.get('src') or '?' for r in R)),open('/tmp/rows_before.json','w'))" 2>/dev/null || echo '{}' > /tmp/rows_before.json   # 12/16: row-drop guard
           T0=$SECONDS; python3 sharp/bet_log.py; echo "bet_log.py took $((SECONDS - T0)) s"
       - name: every row has a sport and no rows were dropped (fail loud, never publish a degraded board)
-        env: {TRIGGER_MSG: '${{ github.event.head_commit.message }}'}     # the pushed commit's message (empty for dispatched runs)
+        env: {TRIGGER_MSG: '${{ github.event.head_commit.message }}', GH_TOKEN: '${{ github.token }}'}     # the pushed commit's message (empty for dispatched runs)
         run: |
           python3 - <<'PY'
           import json, sys
@@ -81,6 +81,17 @@ jobs:
           lost = {k: (n, now.get(k, 0)) for k, n in before.items() if n >= 20 and now.get(k, 0) < n * 0.7}
           import os
           msg = os.environ.get('TRIGGER_MSG', '') + subprocess.run(['git', 'log', '-1', '--format=%B'], capture_output=True, text=True).stdout
+          # 12/16 review: feed jobs dispatch this workflow every ~30 s, so the push run of a rule change is often replaced in the queue
+          # (cancelled) and the dispatched runs only see main's newest (feed) commit. Also read the newest sharp/bet_log.py commit, if
+          # it landed in the last 90 minutes. API error = no override (same as before).
+          if lost and 'ROWS-DROP-OK' not in msg:
+              try:
+                  import urllib.request, datetime as dt
+                  u = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/commits?sha=main&path=sharp/bet_log.py&per_page=1"
+                  c = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'Authorization': 'Bearer ' + os.environ.get('GH_TOKEN', '')}), timeout=20))[0]['commit']
+                  age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(c['committer']['date'].replace('Z', '+00:00'))
+                  if age.total_seconds() < 5400: msg += c['message']
+              except Exception as e: print(f"::warning::could not read the last bet_log.py commit for ROWS-DROP-OK: {e}")
           # a rule change that drops rows on purpose: put ROWS-DROP-OK in its commit message (seen by the push-triggered run), or wait for
           # the 20-minute job to publish the new count (it becomes the baseline)
           if lost and 'ROWS-DROP-OK' not in msg:
