@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T03:48:21Z",
+ "built": "2026-12-16T04:04:04Z",
  "rows": [
   {
    "cond": "0x01b98e5b87bfda70a5708ff269602fe2f4000000000000000000000000000000",
@@ -55,7 +55,7 @@
    "best_rank": 43,
    "usd": 385,
    "paid": 0.37,
-   "ask": 0.41,
+   "ask": 0.42,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-bkn-2026-12-16",
    "other": null,
@@ -217,6 +217,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
+   "slug": "nba-lal-min-2026-12-16",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "ml",
+   "start": "2026-12-17T02:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-15T06:20:36Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 970,
+   "paid": 0.563,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910129",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-17T02:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5547,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-16T03:07:11Z",
+    "fair": 0.5547,
+    "q": {
+     "FD": 0.5575,
+     "DK": 0.5614,
+     "Caesars": 0.5633,
+     "Novig": 0.5674
+    }
+   }
   },
   {
    "cond": "0x01ea969fc4bd82f4180bd6cab729b29fa5000000000000000000000000000000",
@@ -678,7 +725,7 @@
    "best_rank": 43,
    "usd": 2080,
    "paid": 0.534,
-   "ask": 0.54,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-por-2026-12-15",
    "other": {
@@ -687,7 +734,7 @@
     "usd": 172,
     "first": "2026-12-15T14:58:54Z"
    },
-   "exit_bid": 0.53,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910116",
@@ -706,64 +753,8 @@
    "money_with": true,
    "grade": "B",
    "fair_board": 0.5666,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
-   "slug": "nba-lal-min-2026-12-16",
-   "title": "Lakers vs. Timberwolves",
-   "mtype": "ml",
-   "start": "2026-12-17T02:30:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-12-15T06:20:36Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 970,
-   "paid": 0.563,
-   "ask": 0.57,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.5,
-    "now": 44.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401910129",
-   "sport": "nba",
-   "league": null,
-   "away": "LAL",
-   "home": "MIN",
-   "away_name": "Los Angeles Lakers",
-   "home_name": "Minnesota Timberwolves",
-   "game_start": "2026-12-17T02:30Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.5547,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-16T03:07:11Z",
-    "fair": 0.5547,
-    "q": {
-     "FD": 0.5575,
-     "DK": 0.5614,
-     "Caesars": 0.5633,
-     "Novig": 0.5674
-    }
-   }
   },
   {
    "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
@@ -979,25 +970,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 123
-   }
-  },
-  "401910116|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 2080
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 43,
-    "usd": 172
-   }
-  },
-  "401910116|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 699
    }
   },
   "401910122|ml": {
