@@ -1,30 +1,30 @@
-Signal review for 2026-12-15 (ET): 60 games, 25 final
+Signal review for 2026-12-15 (ET): 60 games, 51 final
 
 Results (flat 1u at the signal mid; systems at the fill price, stake as flagged)
 family         sport     n graded     W-L-P   units  CLV pts
-moves_notable  nba       1      0     0-0-0   +0.00    +1.00
-moves_notable  nhl       8      2     0-2-0   -2.00    +0.31
+moves_notable  nba       1      1     1-0-0   +1.02    +1.00
+moves_notable  nhl       8      8     3-5-0   -2.29    +0.31
 moves_notable  cfb       2      2     1-1-0   -0.43    +0.50
-moves_notable  cbb      22      8     4-4-0   +2.14    +0.02
-moves_notable  all      33     12     5-7-0   -0.29    +0.18
-moves_other    nba       9      0     0-0-0   +0.00    +0.22
-moves_other    nhl       1      0     0-0-0   +0.00    +3.00
+moves_notable  cbb      22     22    13-9-0   +4.85    +0.02
+moves_notable  all      33     33   18-15-0   +3.15    +0.18
+moves_other    nba       9      9     4-5-0   -1.58    +0.22
+moves_other    nhl       1      1     1-0-0   +1.20    +3.00
 moves_other    cfb       1      1     0-1-0   -1.00    +7.50
-moves_other    cbb      29     13     7-6-0   +0.21    -0.38
-moves_other    all      40     14     7-7-0   -0.79    +0.04
-bigsmall       nba       6      0     0-0-0   +0.00    -1.00
-bigsmall       nhl       5      2     0-2-0   -2.00    +0.20
-bigsmall       cfb       5      3     3-0-0   +2.42    -2.60
-bigsmall       cbb       9      5     2-3-0   -0.96    -0.69
-bigsmall       all      25     10     5-5-0   -0.54    -0.98
-kmove4         nba       5      0     0-0-0   +0.00    -3.40
-kmove4         nhl       1      0     0-0-0   +0.00    +0.00
+moves_other    cbb      29     29   14-15-0   -1.20    -0.38
+moves_other    all      40     40   19-21-0   -2.58    +0.04
+bigsmall       nba       6      6     2-4-0   -1.10    -1.00
+bigsmall       nhl       5      5     1-4-0   -2.01    +0.20
+bigsmall       cfb       5      5     5-0-0   +3.61    -2.60
+bigsmall       cbb       9      9     3-6-0   -1.78    -0.69
+bigsmall       all      25     25   11-14-0   -1.30    -0.98
+kmove4         nba       5      5     3-2-0   +0.14    -3.40
+kmove4         nhl       1      1     1-0-0   +0.68    +0.00
 kmove4         cfb       3      3     1-2-0   -1.26    +5.33
-kmove4         cbb      29     18    11-7-0   +1.06    +1.52
-kmove4         all      38     21    12-9-0   -0.20    +1.13
-systems        nhl       7      2     2-0-0   +0.34    -0.75
-systems        cbb       1      0     0-0-0   +0.00     +nan
-systems        all       8      2     2-0-0   +0.34    -0.75
+kmove4         cbb      29     29   16-13-0   -0.78    +1.52
+kmove4         all      38     38   21-17-0   -1.22    +1.13
+systems        nhl       7      7     4-3-0   -0.20    -0.75
+systems        cbb       1      1     1-0-0   +0.24     +nan
+systems        all       8      8     5-3-0   +0.04    -0.75
 
 Timing: side probability change after the signal, in points (positive = price got worse, tailing at once was better)
 family         sport          +15m         +1h         +3h        T-1h       close
@@ -53,11 +53,11 @@ systems        all        +0.0 0/0    +0.1 1/0    -2.5 0/1    -0.9 0/1    -0.8 1
   (cells: mean change, then count worse/better by more than half a point)
 
 By lead time (all families but systems): signal more than 6h before start vs inside 6h
-  moves_notable  >6h   n   7  units  +2.75  CLV -0.54
-  moves_notable  <=6h  n   5  units  -3.04  CLV -0.68
-  moves_other    >6h   n  12  units  -2.56  CLV +1.06
-  moves_other    <=6h  n   2  units  +1.76  CLV +2.00
-  bigsmall       >6h   n   4  units  +3.52  CLV -3.75
-  bigsmall       <=6h  n   6  units  -4.06  CLV -0.00
-  kmove4         >6h   n  17  units  +2.03  CLV +1.88
-  kmove4         <=6h  n   4  units  -2.23  CLV +1.87
+  moves_notable  >6h   n  20  units  +7.15  CLV +0.73
+  moves_notable  <=6h  n  13  units  -4.00  CLV -0.36
+  moves_other    >6h   n  30  units  -4.30  CLV -0.47
+  moves_other    <=6h  n  10  units  +1.72  CLV +1.55
+  bigsmall       >6h   n   7  units  +4.30  CLV -2.86
+  bigsmall       <=6h  n  16  units  -5.60  CLV -0.16
+  kmove4         >6h   n  29  units  +0.66  CLV +1.07
+  kmove4         <=6h  n   9  units  -1.88  CLV +1.33
