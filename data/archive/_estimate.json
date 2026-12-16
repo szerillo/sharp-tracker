@@ -1,18 +1,18 @@
 {
- "made": "2026-12-16T16:09:58Z",
- "budget": 12400000,
- "total": 12311265,
+ "made": "2026-12-16T16:15:54Z",
+ "budget": 12356758,
+ "total": 12290058,
  "pulls": [
   {
    "pull": 1,
    "name": "lines",
-   "calls": 163407,
-   "credits_ceiling": 4902210,
-   "credits_expected": 4902210,
+   "calls": 174090,
+   "credits_ceiling": 5222700,
+   "credits_expected": 5222700,
    "shards": {
     "nfl_2020": {
-     "calls": 987,
-     "credits": 29610,
+     "calls": 996,
+     "credits": 29880,
      "level": 3
     },
     "nfl_2021": {
@@ -40,9 +40,14 @@
      "credits": 31260,
      "level": 3
     },
+    "nfl_2026": {
+     "calls": 717,
+     "credits": 21510,
+     "level": 3
+    },
     "nba_2020": {
-     "calls": 4428,
-     "credits": 132840,
+     "calls": 5682,
+     "credits": 170460,
      "level": 3
     },
     "nba_2021": {
@@ -70,9 +75,14 @@
      "credits": 158520,
      "level": 3
     },
+    "nba_2026": {
+     "calls": 1444,
+     "credits": 43320,
+     "level": 3
+    },
     "nhl_2020": {
-     "calls": 3680,
-     "credits": 110400,
+     "calls": 4726,
+     "credits": 141780,
      "level": 3
     },
     "nhl_2021": {
@@ -100,9 +110,14 @@
      "credits": 154950,
      "level": 3
     },
+    "nhl_2026": {
+     "calls": 1991,
+     "credits": 59730,
+     "level": 3
+    },
     "cfb_2020": {
-     "calls": 1642,
-     "credits": 49260,
+     "calls": 1663,
+     "credits": 49890,
      "level": 3
     },
     "cfb_2021": {
@@ -130,9 +145,14 @@
      "credits": 63960,
      "level": 3
     },
+    "cfb_2026": {
+     "calls": 1722,
+     "credits": 51660,
+     "level": 3
+    },
     "cbb_2020": {
-     "calls": 6217,
-     "credits": 186510,
+     "calls": 6224,
+     "credits": 186720,
      "level": 3
     },
     "cbb_2021": {
@@ -156,13 +176,18 @@
      "level": 3
     },
     "cbb_2025": {
-     "calls": 6834,
-     "credits": 205020,
+     "calls": 6835,
+     "credits": 205050,
+     "level": 3
+    },
+    "cbb_2026": {
+     "calls": 2369,
+     "credits": 71070,
      "level": 3
     },
     "mlb_2020": {
-     "calls": 2816,
-     "credits": 84480,
+     "calls": 2917,
+     "credits": 87510,
      "level": 3
     },
     "mlb_2021": {
@@ -191,8 +216,8 @@
      "level": 3
     },
     "mlb_2026": {
-     "calls": 5568,
-     "credits": 167040,
+     "calls": 5569,
+     "credits": 167070,
      "level": 3
     }
    }
@@ -200,13 +225,13 @@
   {
    "pull": 2,
    "name": "eu",
-   "calls": 85500,
-   "credits_ceiling": 2565000,
-   "credits_expected": 2565000,
+   "calls": 79923,
+   "credits_ceiling": 2397690,
+   "credits_expected": 2397690,
    "shards": {
     "nfl_2020": {
-     "calls": 375,
-     "credits": 11250,
+     "calls": 378,
+     "credits": 11340,
      "level": 1
     },
     "nfl_2021": {
@@ -225,18 +250,23 @@
      "level": 1
     },
     "nfl_2024": {
-     "calls": 547,
-     "credits": 16410,
-     "level": 0
+     "calls": 427,
+     "credits": 12810,
+     "level": 1
     },
     "nfl_2025": {
-     "calls": 519,
-     "credits": 15570,
-     "level": 0
+     "calls": 399,
+     "credits": 11970,
+     "level": 1
+    },
+    "nfl_2026": {
+     "calls": 269,
+     "credits": 8070,
+     "level": 1
     },
     "nba_2020": {
-     "calls": 1797,
-     "credits": 53910,
+     "calls": 2259,
+     "credits": 67770,
      "level": 1
     },
     "nba_2021": {
@@ -255,18 +285,23 @@
      "level": 1
     },
     "nba_2024": {
-     "calls": 2989,
-     "credits": 89670,
-     "level": 0
+     "calls": 2156,
+     "credits": 64680,
+     "level": 1
     },
     "nba_2025": {
-     "calls": 3070,
-     "credits": 92100,
-     "level": 0
+     "calls": 2184,
+     "credits": 65520,
+     "level": 1
+    },
+    "nba_2026": {
+     "calls": 603,
+     "credits": 18090,
+     "level": 1
     },
     "nhl_2020": {
-     "calls": 1517,
-     "credits": 45510,
+     "calls": 1938,
+     "credits": 58140,
      "level": 1
     },
     "nhl_2021": {
@@ -285,18 +320,23 @@
      "level": 1
     },
     "nhl_2024": {
-     "calls": 2962,
-     "credits": 88860,
-     "level": 0
+     "calls": 2152,
+     "credits": 64560,
+     "level": 1
     },
     "nhl_2025": {
-     "calls": 2877,
-     "credits": 86310,
-     "level": 0
+     "calls": 2109,
+     "credits": 63270,
+     "level": 1
+    },
+    "nhl_2026": {
+     "calls": 800,
+     "credits": 24000,
+     "level": 1
     },
     "cfb_2020": {
-     "calls": 768,
-     "credits": 23040,
+     "calls": 774,
+     "credits": 23220,
      "level": 1
     },
     "cfb_2021": {
@@ -315,14 +355,19 @@
      "level": 1
     },
     "cfb_2024": {
-     "calls": 1374,
-     "credits": 41220,
-     "level": 0
+     "calls": 1084,
+     "credits": 32520,
+     "level": 1
     },
     "cfb_2025": {
-     "calls": 1449,
-     "credits": 43470,
-     "level": 0
+     "calls": 1129,
+     "credits": 33870,
+     "level": 1
+    },
+    "cfb_2026": {
+     "calls": 914,
+     "credits": 27420,
+     "level": 1
     },
     "cbb_2020": {
      "calls": 3057,
@@ -345,18 +390,23 @@
      "level": 1
     },
     "cbb_2024": {
-     "calls": 4807,
-     "credits": 144210,
-     "level": 0
+     "calls": 3327,
+     "credits": 99810,
+     "level": 1
     },
     "cbb_2025": {
-     "calls": 4875,
-     "credits": 146250,
-     "level": 0
+     "calls": 3527,
+     "credits": 105810,
+     "level": 1
+    },
+    "cbb_2026": {
+     "calls": 1240,
+     "credits": 37200,
+     "level": 1
     },
     "mlb_2020": {
-     "calls": 1262,
-     "credits": 37860,
+     "calls": 1300,
+     "credits": 39000,
      "level": 1
     },
     "mlb_2021": {
@@ -375,82 +425,97 @@
      "level": 1
     },
     "mlb_2024": {
-     "calls": 4839,
-     "credits": 145170,
-     "level": 0
+     "calls": 3673,
+     "credits": 110190,
+     "level": 1
     },
     "mlb_2025": {
-     "calls": 4901,
-     "credits": 147030,
-     "level": 0
+     "calls": 3650,
+     "credits": 109500,
+     "level": 1
     },
     "mlb_2026": {
-     "calls": 3562,
-     "credits": 106860,
-     "level": 0
+     "calls": 2621,
+     "credits": 78630,
+     "level": 1
     }
    }
   },
   {
    "pull": 3,
    "name": "props",
-   "calls": 37572,
-   "credits_ceiling": 3907750,
-   "credits_expected": 2735425,
+   "calls": 32727,
+   "credits_ceiling": 3278940,
+   "credits_expected": 2295258,
    "shards": {
     "nba_2022": {
-     "calls": 148,
-     "credits": 15540,
-     "level": 0
+     "calls": 111,
+     "credits": 11100,
+     "level": 1
     },
     "nba_2023": {
-     "calls": 5424,
-     "credits": 569520,
-     "level": 0
+     "calls": 4068,
+     "credits": 406800,
+     "level": 1
     },
     "nba_2024": {
-     "calls": 5328,
-     "credits": 559440,
-     "level": 0
+     "calls": 3996,
+     "credits": 399600,
+     "level": 1
     },
     "nba_2025": {
-     "calls": 5320,
-     "credits": 558600,
+     "calls": 3990,
+     "credits": 399000,
+     "level": 1
+    },
+    "nba_2026": {
+     "calls": 1532,
+     "credits": 160860,
      "level": 0
     },
     "nhl_2022": {
-     "calls": 164,
-     "credits": 14350,
-     "level": 0
+     "calls": 123,
+     "credits": 10250,
+     "level": 1
     },
     "nhl_2023": {
-     "calls": 5624,
-     "credits": 492100,
-     "level": 0
+     "calls": 4218,
+     "credits": 351500,
+     "level": 1
     },
     "nhl_2024": {
-     "calls": 5612,
-     "credits": 491050,
-     "level": 0
+     "calls": 4209,
+     "credits": 350750,
+     "level": 1
     },
     "nhl_2025": {
-     "calls": 5612,
-     "credits": 491050,
+     "calls": 4209,
+     "credits": 350750,
+     "level": 1
+    },
+    "nhl_2026": {
+     "calls": 2184,
+     "credits": 191100,
      "level": 0
     },
     "nfl_2023": {
-     "calls": 1968,
-     "credits": 324720,
-     "level": 0
+     "calls": 1476,
+     "credits": 231240,
+     "level": 1
     },
     "nfl_2024": {
-     "calls": 1232,
-     "credits": 203280,
-     "level": 0
+     "calls": 924,
+     "credits": 144760,
+     "level": 1
     },
     "nfl_2025": {
-     "calls": 1140,
-     "credits": 188100,
+     "calls": 855,
+     "credits": 133950,
+     "level": 1
+    },
+    "nfl_2026": {
+     "calls": 832,
+     "credits": 137280,
      "level": 0
     }
    }
@@ -458,13 +523,18 @@
   {
    "pull": 4,
    "name": "soccer",
-   "calls": 33579,
-   "credits_ceiling": 1007370,
-   "credits_expected": 1007370,
+   "calls": 37865,
+   "credits_ceiling": 1135950,
+   "credits_expected": 1135950,
    "shards": {
+    "epl_2019": {
+     "calls": 85,
+     "credits": 2550,
+     "level": 0
+    },
     "epl_2020": {
-     "calls": 1418,
-     "credits": 42540,
+     "calls": 1590,
+     "credits": 47700,
      "level": 0
     },
     "epl_2021": {
@@ -492,9 +562,19 @@
      "credits": 27510,
      "level": 0
     },
+    "epl_2026": {
+     "calls": 358,
+     "credits": 10740,
+     "level": 0
+    },
+    "laliga_2019": {
+     "calls": 191,
+     "credits": 5730,
+     "level": 0
+    },
     "laliga_2020": {
-     "calls": 1421,
-     "credits": 42630,
+     "calls": 1564,
+     "credits": 46920,
      "level": 0
     },
     "laliga_2021": {
@@ -522,9 +602,19 @@
      "credits": 42570,
      "level": 0
     },
+    "laliga_2026": {
+     "calls": 634,
+     "credits": 19020,
+     "level": 0
+    },
+    "seriea_2019": {
+     "calls": 76,
+     "credits": 2280,
+     "level": 0
+    },
     "seriea_2020": {
-     "calls": 1158,
-     "credits": 34740,
+     "calls": 1378,
+     "credits": 41340,
      "level": 0
     },
     "seriea_2021": {
@@ -552,9 +642,19 @@
      "credits": 40260,
      "level": 0
     },
+    "seriea_2026": {
+     "calls": 516,
+     "credits": 15480,
+     "level": 0
+    },
+    "bundesliga_2019": {
+     "calls": 65,
+     "credits": 1950,
+     "level": 0
+    },
     "bundesliga_2020": {
-     "calls": 729,
-     "credits": 21870,
+     "calls": 727,
+     "credits": 21810,
      "level": 0
     },
     "bundesliga_2021": {
@@ -582,9 +682,14 @@
      "credits": 22170,
      "level": 0
     },
+    "bundesliga_2026": {
+     "calls": 276,
+     "credits": 8280,
+     "level": 0
+    },
     "ligue1_2020": {
-     "calls": 979,
-     "credits": 29370,
+     "calls": 1044,
+     "credits": 31320,
      "level": 0
     },
     "ligue1_2021": {
@@ -612,19 +717,49 @@
      "credits": 28050,
      "level": 0
     },
+    "ligue1_2026": {
+     "calls": 350,
+     "credits": 10500,
+     "level": 0
+    },
     "ucl_2020": {
+     "calls": 201,
+     "credits": 6030,
+     "level": 0
+    },
+    "ucl_2021": {
+     "calls": 165,
+     "credits": 4950,
+     "level": 0
+    },
+    "ucl_2022": {
      "calls": 169,
      "credits": 5070,
      "level": 0
     },
-    "ucl_2021": {
-     "calls": 60,
-     "credits": 1800,
+    "ucl_2023": {
+     "calls": 169,
+     "credits": 5070,
+     "level": 0
+    },
+    "ucl_2024": {
+     "calls": 225,
+     "credits": 6750,
+     "level": 0
+    },
+    "ucl_2025": {
+     "calls": 241,
+     "credits": 7230,
+     "level": 0
+    },
+    "ucl_2026": {
+     "calls": 104,
+     "credits": 3120,
      "level": 0
     },
     "uel_2020": {
-     "calls": 115,
-     "credits": 3450,
+     "calls": 147,
+     "credits": 4410,
      "level": 0
     },
     "uel_2021": {
@@ -651,19 +786,34 @@
      "calls": 142,
      "credits": 4260,
      "level": 0
+    },
+    "uel_2026": {
+     "calls": 60,
+     "credits": 1800,
+     "level": 0
     }
    }
   },
   {
    "pull": 5,
    "name": "mma",
-   "calls": 7069,
-   "credits_ceiling": 353450,
-   "credits_expected": 353450,
+   "calls": 9813,
+   "credits_ceiling": 490650,
+   "credits_expected": 490650,
    "shards": {
+    "mma_2020": {
+     "calls": 796,
+     "credits": 39800,
+     "level": 0
+    },
+    "mma_2021": {
+     "calls": 1293,
+     "credits": 64650,
+     "level": 0
+    },
     "mma_2022": {
-     "calls": 1447,
-     "credits": 72350,
+     "calls": 1438,
+     "credits": 71900,
      "level": 0
     },
     "mma_2023": {
@@ -682,8 +832,8 @@
      "level": 0
     },
     "mma_2026": {
-     "calls": 385,
-     "credits": 19250,
+     "calls": 1049,
+     "credits": 52450,
      "level": 0
     }
    }
