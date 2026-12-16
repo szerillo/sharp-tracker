@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T01:42:56Z",
+ "built": "2026-12-16T01:50:16Z",
  "rows": [
   {
    "cond": "0x01d99ffca4d3bcc9ddfc26efe7d55e752f000000000000000000000000000000",
@@ -460,6 +460,56 @@
    "books": null
   },
   {
+   "cond": "0x019228b0a1bae263360ce29de0c1a11f06000000000000000000000000000000",
+   "slug": "nfl-chi-buf-2026-12-20",
+   "title": "Bears vs. Bills",
+   "mtype": "ml",
+   "start": "2026-12-20T01:20:00Z",
+   "bet": "Bills ML",
+   "side": "Bills",
+   "flagged": "2026-12-16T01:44:47Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 113,
+   "paid": 0.58,
+   "ask": 0.59,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-chi-buf-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873126",
+   "sport": "nfl",
+   "league": null,
+   "away": "CHI",
+   "home": "BUF",
+   "away_name": "Chicago Bears",
+   "home_name": "Buffalo Bills",
+   "game_start": "2026-12-20T01:20Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": 0.5845,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-16T01:07:46Z",
+    "fair": 0.5845,
+    "q": {
+     "DK": 0.5951,
+     "Caesars": 0.5968,
+     "FD": 0.5968,
+     "Novig": 0.5973
+    }
+   }
+  },
+  {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
    "slug": "bun-uni-hof-2026-12-20",
    "title": "1. FC Union Berlin vs. TSG 1899 Hoffenheim",
@@ -720,7 +770,7 @@
    "best_rank": 43,
    "usd": 970,
    "paid": 0.563,
-   "ask": 0.54,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
    "other": null,
@@ -937,6 +987,13 @@
     "n": 1,
     "best_rank": 143,
     "usd": 702
+   }
+  },
+  "401873126|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 113
    }
   },
   "401873131|total": {
