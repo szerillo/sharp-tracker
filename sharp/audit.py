@@ -89,6 +89,9 @@ def main():
         if k not in _seen: _seen.add(k); want.add('p:' + p['cond'])
     gap = want - ids
     check('bet tracker has every flagged bet', not gap, f"{len(want)} in the records, {len(gap)} missing from the tracker", level='warn' if len(gap) <= 3 else 'error')
+    # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
+    nosp = [r.get('id') for r in bl.get('rows') or [] if not r.get('sport')]
+    check('every bet-tracker row has a sport', not nosp, f"{len(nosp)} rows with no sport" + (': ' + ', '.join(str(i) for i in nosp[:5]) if nosp else ''))
     # ---- 11/27: every listing on a screen the tool bets straight from (wind, CBB under) reached the tool
     try:
         sys.path.insert(0, HERE); import labs_match as LM

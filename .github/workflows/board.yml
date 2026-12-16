@@ -11,6 +11,7 @@ on:
     paths: ['data/state/placed.jsonl', 'sharp/bet_log.py', '.github/workflows/board.yml']     # a recorded fill or a rule change rebuilds the board right away
 permissions:
   contents: write
+  actions: read      # 12/16: the failure alert reads the last run's result so it pings once, not every 5 minutes
 concurrency:
   group: board
   cancel-in-progress: false
@@ -27,22 +28,72 @@ jobs:
           sparse-checkout: |
             /sharp/
             /loggers/
+            /tools/board/
             /tools/fetch_health/
             /data/state/
             /data/research/poly_pinnacle.json
             /data/research/signal_log.jsonl
             /data/tennis/fs_paper.jsonl
             /data/tennis/fs_graded.json
+            # 12/16 (Kirk, Duet 9.5d): every other file sharp/bet_log.py reads (ticks excluded: too big; prices carry over from the last
+            # build for graded rows; upcoming watch rows' no-vig prices, lines and venue labels come from ticks, so they can differ from the 20-minute job's until it rebuilds). Without the schedules 796 system rows and 127 sharp C rows had no sport ("Other" tab) and no team names, and
+            # without the rest the board dropped 1,217 rows (Kalshi NHL flow, tennis, MMA steam), the sharp-account tags, and the
+            # game link on Polymarket sharp flags, so its output differed from the 20-minute job's every other build.
+            /data/*/schedule.json
+            /data/tennis/events.json
+            /data/tennis/hot_paper.jsonl
+            /data/tennis/hot_graded.json
+            /data/tennis/hotdog_paper.jsonl
+            /data/tennis/hotdog_graded.json
+            /data/tennis/serve_paper.jsonl
+            /data/tennis/serve_graded.json
+            /data/mma/steam_paper.jsonl
+            /data/mma/steam_graded.json
+            /data/kalshi/flow_paper.jsonl
+            /data/kalshi/fast_meta_tennis.json
+            /data/research/day_review_*.json
+            /data/research/tennis_levels_1209_rows.json
+            /data/polymarket/sharp_fills.jsonl
+            /data/polymarket/_sharp_meta.json
           sparse-checkout-cone-mode: false
       # 12/13: no setup-python / pip (bet_log.py is stdlib only; the runner's python3 is 3.12): saves ~12 s a run
       - name: bet tracker (board call only)
         env: {PYTHONPATH: '${{ github.workspace }}/tools/fetch_health'}
+        timeout-minutes: 6      # 12/16 review: a hang fails this step (normal failure, alert sends) before the 8-minute job limit
         run: |
+          python3 -c "import json,collections;R=json.load(open('data/state/bet_log.json'))['rows'];json.dump(dict(collections.Counter(r.get('src') or '?' for r in R)),open('/tmp/rows_before.json','w'))" 2>/dev/null || echo '{}' > /tmp/rows_before.json   # 12/16: row-drop guard
           T0=$SECONDS; python3 sharp/bet_log.py; echo "bet_log.py took $((SECONDS - T0)) s"
+      - name: every row has a sport and no rows were dropped (fail loud, never publish a degraded board)
+        env: {TRIGGER_MSG: '${{ github.event.head_commit.message }}'}     # the pushed commit's message (empty for dispatched runs)
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          R = json.load(open('data/state/bet_log.json'))['rows']
+          bad = [r['id'] for r in R if not r.get('sport')]
+          if bad:
+              print(f"::error::{len(bad)} bet-log rows have no sport (they would show as Other), e.g. {bad[:5]}; not committing this build")
+              sys.exit(1)
+          import collections, subprocess
+          try: before = json.load(open('/tmp/rows_before.json'))
+          except Exception: before = {}
+          now = collections.Counter(r.get('src') or '?' for r in R)
+          # a missing input file empties a whole source (tennis, props, sharp C ...); voids and clean-ups move a few rows
+          lost = {k: (n, now.get(k, 0)) for k, n in before.items() if n >= 20 and now.get(k, 0) < n * 0.7}
+          import os
+          msg = os.environ.get('TRIGGER_MSG', '') + subprocess.run(['git', 'log', '-1', '--format=%B'], capture_output=True, text=True).stdout
+          # a rule change that drops rows on purpose: put ROWS-DROP-OK in its commit message (seen by the push-triggered run), or wait for
+          # the 20-minute job to publish the new count (it becomes the baseline)
+          if lost and 'ROWS-DROP-OK' not in msg:
+              print(f"::error::rows dropped by source (main -> this build): {lost}; an input file is probably missing; not committing this build")
+              sys.exit(1)
+          print(f"all {len(R)} rows have a sport; rows by source {dict(now)}" + (f"; drop allowed by ROWS-DROP-OK: {lost}" if lost else ''))
+          PY
       - name: commit (only if main's bet log is older than this build)
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
-          F="data/state/bet_log.json data/state/against_panel.json data/state/bet_paths.json data/state/lapsed_fills.json"
+          # 12/16: bet_paths.json (the frozen price-path cache) is left to the 20-minute job: this job has no tick files, so it could
+          # only freeze empty paths, and copying its older cache over main could drop entries the 20-minute job just froze.
+          F="data/state/bet_log.json data/state/against_panel.json data/state/lapsed_fills.json"
           mkdir -p /tmp/out && for f in $F; do [ -e "$f" ] && cp "$f" /tmp/out/; done
           mine=$(python3 -c "import json;print(json.load(open('/tmp/out/bet_log.json'))['built'])")
           for i in 1 2 3 4 5; do
@@ -55,3 +106,11 @@ jobs:
             sleep 3
           done
           echo "::warning::board push lost 5 races"
+      - name: phone alert on a failure
+        if: failure() || cancelled()      # 12/16 review: a run that hits the time limit is cancelled, not failed
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', GH_TOKEN: '${{ github.token }}'}
+        run: |
+          # one ping per outage (tools/board/alert_gate.py: queue-cancelled runs ignored, time-outs count as failures; API error = ping)
+          gate=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/board.yml/runs?status=completed&per_page=30" | python3 tools/board/alert_gate.py "$GITHUB_RUN_ID" 2>/dev/null || echo ping)
+          [ "$gate" = "skip" ] && { echo "this outage already pinged; no second ping"; exit 0; }
+          [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Sharp tracker board build failed" -H "Priority: high" -d "Board rebuild failed (rows with no sport, rows dropped, a crash, or a time-out): ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true
