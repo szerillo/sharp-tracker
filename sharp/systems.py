@@ -9,6 +9,7 @@ CLV is reported, never a deciding factor (Sean, 11/24)."""
 import os, re, sys, json, uuid, sqlite3, datetime as dt, collections, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from sharp import norm as N, fair as F, constants as C, season as SEA, fills as FI
+from sharp import roofs as RF   # 12/16: stadium roof table for the wind rules (Duet 12.3)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..')); SD = os.path.join(ROOT, 'data', 'state'); DB = os.path.join(SD, 'sharp.sqlite')
 FIRED = os.path.join(SD, 'system_fired.json'); VIEW = os.path.join(SD, 'system_fires.json'); WX = os.path.join(ROOT, 'data', 'nfl', 'weather', 'weather.jsonl')
@@ -274,6 +275,18 @@ def roofed_betlabs(sport, ev, home=None):
 def roofed(sport, ev, home=None):
     r = sched_rec(sport, ev); v = r.get('venue'); v = (v.get('fullName') if isinstance(v, dict) else v) or ''
     return bool(r.get('indoor')) or any(k in v.lower() for k in ROOF_VENUES) or (sport == 'nfl' and home in ROOF_NFL)
+# 12/16 (Duet 12.3): the wind rules ask sharp/roofs.py (roof table + per-game status). It can only skip MORE games than roofed() above,
+# except a retractable roof listed open for that game in data/<sport>/roof_status.json. Every roofed game a wind rule looks at is logged in
+# system_fires.json roof_skips (with whether Bet Labs or the forecast would otherwise have fired it).
+ROOF_SKIPS = []
+def wind_roofed(sport, ev, home=None):
+    """(skip, label) for the wind rules."""
+    skip, lab, t, st = RF.wind_roof(sport, ev, sched_rec(sport, ev), home, ROOT)
+    if not skip and roofed(sport, ev, home) and not (t == 'retractable' and st == 'open'): skip, lab = True, 'roofed stadium (11/14 check), no wind play'
+    return skip, lab
+def log_roof_skip(sport, ev, away, home, lab, would):
+    ROOF_SKIPS.append(dict(sport=sport, event_id=ev, game=f"{away} @ {home}", venue=RF.venue_name(sched_rec(sport, ev)), why=lab, would_fire=would))
+    print(f"[wind roof] {sport} {away} @ {home}: {lab}" + (f" (would have fired: {would})" if would else ''))
 _INDOOR = {}
 def is_indoor(event_id, path=None):
     path = path or WX
@@ -665,6 +678,7 @@ def alt_lines(eq, f, part):
 
 
 def main():
+    for sp_ in ('nfl', 'cfb'): RF.game_status(sp_, '', ROOT)      # 12/16: read (and check) the roof status files every run, in season or not
     conn = sqlite3.connect(DB)
     fired = json.load(open(FIRED)) if os.path.exists(FIRED) else {}
     # the fills ledger is the record (11/4): a bet in the ledger that the state file lost (an older checkout's commit overwrote it) is
@@ -699,14 +713,18 @@ def main():
         pending = {t for t, pg in ((away, v_prev), (home, h_prev)) if pg and pg[0] > NOW}
         # --- rules
         msw = msw_latest('nfl', ev)
-        roof_w = roofed('nfl', ev, home)
+        roof_w, roof_lab = wind_roofed('nfl', ev, home)       # 12/16: roof table + game status (sharp/roofs.py); was roofed('nfl', ev, home)
         wv, wlab = rule_wind(wx, msw, indoor=roof_w)     # MySportsWeather (Open-Meteo fallback): the fallback and the cross-check
         wr = round(wv) if wv is not None else None     # Bet Labs' wind is whole mph (checked on its 2026 picks 10/31)
         cold = wx is not None and wx.get('temp_f') is not None and wx['temp_f'] <= 35      # 11/5 replay: the cold band is 27-27, mild weather 133-76
         rs_ = sched_rec('nfl', ev); an_ = (rs_.get('away_team') or {}).get('displayName') or away; hn_ = (rs_.get('home_team') or {}).get('displayName') or home
         lf, lfp = labs_pick(WIND_SCREENS['wind1014'], an_, hn_); lh, lhp = labs_pick(WIND_SCREENS['wind1014_1h'], an_, hn_)
         xchk = f"cross-check {wlab}" if wv is not None else 'cross-check: no MySportsWeather or Open-Meteo reading'
-        if roof_w: pass
+        if roof_w:
+            m0 = (msw or {}).get('wind_mph'); o0 = (wx or {}).get('wind_mph'); w0 = m0 if m0 is not None else o0
+            wr0 = round(w0) if isinstance(w0, (int, float)) else None
+            would = ', '.join(x for x, y in (('Bet Labs wind screen', lf), ('Bet Labs 1H wind screen', lh), (f'forecast {wr0} mph', wr0 is not None and 10 <= wr0 <= 14)) if y)
+            log_roof_skip('nfl', ev, away, home, roof_lab, would)
         elif lf is not None:      # 11/24 (Sean): a fresh Bet Labs pull decides
             if lf:
                 trig['wind1014_cold' if cold else 'wind1014'] = f"{labs_label(lfp)}; {xchk}" + (f", {wx.get('temp_f')}F" if wx and wx.get('temp_f') is not None else '')
@@ -782,11 +800,14 @@ def main():
         if not (0 < ttk <= VIEW_H): continue      # triggers visible up to a week out (like Bet Labs); fills only inside WINDOW_H (paper_fill checks)
         if not regular_season('cfb', ev): continue      # 11/27: the saved screens are regular season only (no bowls / playoffs)
         wx = weather_t24(ev, WX_CFB); msw = msw_latest('cfb', ev)
-        wv, wlab = rule_wind(wx, msw, indoor=roofed('cfb', ev))      # MySportsWeather wind, Open-Meteo fallback: the fallback and the cross-check
+        roof_c, roof_lab = wind_roofed('cfb', ev)       # 12/16: roof table + game status (sharp/roofs.py); was roofed('cfb', ev)
+        wv, wlab = rule_wind(wx, msw, indoor=roof_c)      # MySportsWeather wind, Open-Meteo fallback: the fallback and the cross-check
         rcw = sched_rec('cfb', ev)
         lw, lwp = labs_pick(WIND_SCREENS['cfb_wind14'], (rcw.get('away_team') or {}).get('displayName') or away, (rcw.get('home_team') or {}).get('displayName') or home)
         msw_only = False
-        if roofed('cfb', ev): windy = False
+        if roof_c:
+            windy = False
+            log_roof_skip('cfb', ev, away, home, roof_lab, 'Bet Labs wind screen' if lw else '')
         elif lw is not None:      # 11/24 (Sean): a fresh Bet Labs pull decides
             windy = bool(lw); msw_only = (not lw) and wv is not None and round(wv) >= 14
             wlab = (f"{labs_label(lwp)}; cross-check {wlab}" if lw else wlab)
@@ -799,7 +820,10 @@ def main():
         sp_line, _n = main_line(eq, 'spread', home); tl, _n2 = main_line(eq, 'total', None); rec_s = sched_rec('cfb', ev)
         rdlt = sp_line is not None and sp_line <= -7 and tl is not None and tl <= 48 and rec_s.get('conf')
         temp = (wx or {}).get('temp_f')
-        hot = (not rec_s.get('conf')) and temp is not None and temp >= 85 and wv is not None and round(wv) <= 10 and tl is not None and tl <= 55
+        # 12/16 review: the hot-weather rule keeps its 11/14 roof check and wind reading (the roof table is for the wind rules only)
+        wv_hot, wlab_hot = rule_wind(wx, msw, indoor=roofed('cfb', ev))
+        if lw and not roofed('cfb', ev): wlab_hot = f"{labs_label(lwp)}; cross-check {wlab_hot}"     # same text as before 12/16
+        hot = (not rec_s.get('conf')) and temp is not None and temp >= 85 and wv_hot is not None and round(wv_hot) <= 10 and tl is not None and tl <= 55
         rs = None
         if rec_s.get('conf') and sp_line is not None and sp_line < 0 and tl is not None and tl <= 54:
             k_, n_ = road_streak('cfb', away, st)
@@ -830,7 +854,7 @@ def main():
                     fired[key2] = rec_; game['fills'].append(rec_); fires_now.append(dict(game=f"{away}@{home}", **rec_))
         if hot:
             take(conn, eq, fired, fires_now, game, ev, start, away, home, 'cfb_hot_over_low_total', 'total', tl, 'over', None, 0.5,
-                 f"non-conference, forecast {temp:.0f}F, wind {wlab}, total {tl}")
+                 f"non-conference, forecast {temp:.0f}F, wind {wlab_hot}, total {tl}")
         if rs:
             take(conn, eq, fired, fires_now, game, ev, start, away, home, 'cfb_road_streak_dog', 'spread', -sp_line, 'away', away, 0.5,
                  f"conference game, {away} on road game {rs} in a row, +{-sp_line}, total {tl}")
@@ -1106,7 +1130,7 @@ def main():
         view_games.append(g); byev[ev_] = g
     attach_untracked(fired, view_games)
     view_games = [g for g in view_games if g['triggers'] or g.get('untracked') or any(f.get('fill_id') for f in g.get('fills', []))]      # a lapsed bet keeps its game on the board
-    json.dump(dict(built=NOW_S, window_h=WINDOW_H, rules={k: dict(v, tag=k, max_h=max_h(k), desc=DESC.get(k, ''), evidence=EVIDENCE.get(k), labs=(dict(id=LABS[k][0], name=LABS[k][1]) if k in LABS else None), wc=(dict(zip(('years', 'w', 'l', 'roi', 'note'), WC[k])) if k in WC else None), labsw=LABW.get(k)) for k, v in RULES.items()}, games=view_games, fired_now=fires_now, record=dict(rec)),
+    json.dump(dict(built=NOW_S, window_h=WINDOW_H, rules={k: dict(v, tag=k, max_h=max_h(k), desc=DESC.get(k, ''), evidence=EVIDENCE.get(k), labs=(dict(id=LABS[k][0], name=LABS[k][1]) if k in LABS else None), wc=(dict(zip(('years', 'w', 'l', 'roi', 'note'), WC[k])) if k in WC else None), labsw=LABW.get(k)) for k, v in RULES.items()}, games=view_games, fired_now=fires_now, record=dict(rec), roof_skips=ROOF_SKIPS, roof_status_errors=RF.ERRORS),
               open(VIEW, 'w'), default=str, separators=(',', ':'))
     print(f"[systems] {len(view_games)} games with triggers (shown up to {VIEW_H}h out, filled {WINDOW_H[0]}-{WINDOW_H[1]}h); {len(fires_now)} new paper fills; tags on file {dict((k, v['n']) for k, v in rec.items())}")
     conn.close()
