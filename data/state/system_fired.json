@@ -15229,7 +15229,11 @@
 "price": -103,
 "fair": 0.49686,
 "edge_pts": -1.06,
-"why": "DAL off 5 straight home games, first road game: over (Bet Labs filter)"
+"why": "DAL off 5 straight home games, first road game: over (Bet Labs filter)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_roadtrip_over vs nba_under_good_home_over_small)",
+"void_at": "2026-12-16T12:38:47Z",
+"untracked": "nba_roadtrip_over vs nba_under_good_home_over_small"
 },
 "401910127:nba_bigfav_over": {
 "tag": "nba_bigfav_over",
@@ -15325,5 +15329,22 @@
 "fair": 0.605,
 "edge_pts": -3.15,
 "why": "SEA off a win, home CBJ has lost 3 straight: road puck line (mined angle)"
+},
+"401910122:nba_under_good_home_over_small": {
+"tag": "nba_under_good_home_over_small",
+"fill_id": "a1bd33e0db7f",
+"ts": "2026-12-16T12:35:04Z",
+"market": "total",
+"side": "under",
+"line": 224.5,
+"venue": "Novig",
+"price": -101,
+"fair": 0.49461,
+"edge_pts": -0.79,
+"why": "home BKN over rate 64%, days since last game: home 2, visitor 2; total 225.5 -> 224.5",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_under_good_home_over_small vs nba_roadtrip_over)",
+"void_at": "2026-12-16T12:38:47Z",
+"untracked": "nba_under_good_home_over_small vs nba_roadtrip_over"
 }
 }
