@@ -8,7 +8,7 @@ from loggers import wncaab_live as W
 class Floor(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.mkdtemp(); self.state = os.path.join(self.d, 'state.json')
-        json.dump(dict(last_pull='2026-11-21T17:21:57Z', remaining=2949682, last_cost=1), open(self.state, 'w'))
+        json.dump(dict(last_pull='2026-11-21T17:21:57Z', remaining=900_000, last_cost=1), open(self.state, 'w'))
 
     def run_pull(self, live):
         calls = []

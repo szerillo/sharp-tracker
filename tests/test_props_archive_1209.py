@@ -31,7 +31,7 @@ class Workflow(unittest.TestCase):
         self.y = open(os.path.join(ROOT, '.github', 'workflows', 'props_archive.yml')).read()
 
     def test_floor_and_tags(self):
-        self.assertIn('oddsapi_derivs.py $sp --props "$@" --newest-first --floor 12000000', self.y)      # every pull goes through one line
+        self.assertIn('oddsapi_derivs.py $sp --props "$@" --newest-first --floor 1000000', self.y)      # every pull goes through one line
         self.assertIn('--tag core', self.y); self.assertIn('--tag extra', self.y)
         self.assertNotIn('--tag core --early', self.y.replace('--early 60 --tag core', ''))
 
