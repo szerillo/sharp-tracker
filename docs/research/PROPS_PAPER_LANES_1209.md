@@ -30,3 +30,22 @@ Odds API cost: one event-odds call per game per run in the 9-60 minute window (1
 at the close. About 15M credits left on 12/10.
 
 Promotion: none from this file. Each lane needs its own forward record (and the lane gate) before anyone proposes live.
+
+## Promotion bar (12/17, Sean, on research/process/ASSISTS_PASSTD_DIVE_2026-12-17.md in the workspace)
+
+Code: `sharp/promotion_bar.py` (`python3 -m sharp.promotion_bar` prints it). Advice only: it never changes a tier; Sean edits
+`sharp/lane_tiers.py`. Tests: `tests/test_promotion_bar_1217.py`.
+
+- **Every prop lane: closing value counts only moved closes.** Pinnacle's assists and passing-TD prices barely move (assists: the close
+  equalled the flag-time fair on 23 of 26 live rows), so on an unmoved row "closing value" is just the flag-time edge read back and
+  "closing value > 0" passed almost by default. A promotion bar now reads `clv_moved`: the mean `clv` over rows where Pinnacle's closing
+  no-vig differs from the fair we flagged at (|close_fair - fair| >= 0.0001) or Pinnacle closed at another line. Unchanged closes are
+  counted (`clv_flat_n`) and never averaged. Fewer than 15 moved closes = not judged = does not pass. `clv_avg` (all rows) stays for display.
+  The same split is on the live props board record (`props_live.json` record `clv.moved_n / moved_avg / moved_ok`, overall and by rule).
+- **nhl_assists_gap (paper since 12/17) is promoted only if all three hold:**
+  a. paper ROI > 0 on 150+ NEW one-look rows (flagged from 2026-12-18 00:00 ET; one look = flagged 50+ minutes before the start, the
+     first look of the 60-minute window, matching the one-snapshot backtest; later-look rows are counted separately, never used);
+  b. results beat the stricter POWER no-vig fair: wins > the sum of `fair_power` on those rows (150+ rows with `fair_power`);
+  c. closing value > 0 on moved closes only (the rule above).
+- nfl_pass_td_gap: stays paper and is off the promotion list (dive recommendation 4); its logging continues.
+

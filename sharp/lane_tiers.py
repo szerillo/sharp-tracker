@@ -88,6 +88,9 @@ MOVED_TO_PAPER_1217 = {
     'nfl_pass_td_gap': 'paper 12/17 (Sean): replay train -13.8%, holdout +0.7% on 122, live 4-5 (TRACKER_REEVAL_2026-12-16)',
     'nhl_assists_gap': 'paper 12/17 (Sean): replay holdout -5.2% on 213 (both sides, as the lane bets), live 7-19 (TRACKER_REEVAL_2026-12-16)',
 }
+# 14. 12/17 (Sean, on research/process/ASSISTS_PASSTD_DIVE_2026-12-17.md): nhl_assists_gap's promotion bar = sharp/promotion_bar.nhl_assists_bar:
+# paper ROI > 0 on 150+ new one-look rows (flagged from 12/18 ET), wins above the power no-vig fair, closing value > 0 on moved Pinnacle closes
+# only. Every prop lane's "closing value > 0" ignores rows whose Pinnacle close equals the flag (promotion_bar.closing_value). Advice only.
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - set(MOVED_TO_PAPER_1217))
 
 

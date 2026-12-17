@@ -123,7 +123,11 @@ def grade(r, box_player, stat):
 
 
 def record(rows):
-    """Per-lane paper record + CLV (what the record card / accumulation check read)."""
+    """Per-lane paper record + CLV (what the record card / accumulation check read).
+    12/17 (Sean): clv_avg keeps every closed row for display; a promotion bar reads clv_moved (moved Pinnacle closes only,
+    sharp/promotion_bar.closing_value). 'bar' = the lane's own promotion bar where one exists (advice only, never a tier change)."""
+    try: from sharp.promotion_bar import closing_value, BARS
+    except Exception: closing_value = BARS = None
     out = {}
     for lane in RULES:
         L = [r for r in rows if r.get('lane') == lane]; g = [r for r in L if r.get('won') in (0, 0.5, 1)]
@@ -131,6 +135,11 @@ def record(rows):
         out[lane] = dict(rows=len(L), graded=len(g), won=sum(1 for r in g if r['won'] == 1), lost=sum(1 for r in g if r['won'] == 0),
                          units=round(sum(r['units'] for r in g), 2), clv_n=len(c), clv_avg=round(sum(c) / len(c), 2) if c else None,
                          clv_beat=sum(1 for x in c if x > 0), last_flag=max((r['flagged'] for r in L), default=None))
+        try:     # advice only: a failure here must never stop run() (props_live adds live lane rows to the board after it)
+            cv = closing_value(L)
+            out[lane].update(clv_flat_n=cv['flat_n'], clv_moved_n=cv['moved_n'], clv_moved=cv['clv_moved'], clv_ok=cv['ok'])
+            if lane in BARS: out[lane]['bar'] = BARS[lane](rows)
+        except Exception as e: out[lane]['bar_error'] = str(e)[:200]
     return out
 
 
@@ -190,5 +199,5 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
     with open(path, 'w') as f:
         for r in rows: f.write(json.dumps(r) + '\n')
     rec = record(rows)
-    print(f'[props_paper_lanes] {new} new paper rows; ' + '; '.join(f"{k} {v['rows']} rows {v['won']}-{v['lost']} {v['units']:+}u clv {v['clv_avg']} (n {v['clv_n']})" for k, v in rec.items()))
+    print(f'[props_paper_lanes] {new} new paper rows; ' + '; '.join(f"{k} {v['rows']} rows {v['won']}-{v['lost']} {v['units']:+}u clv {v['clv_avg']} (n {v['clv_n']}; moved closes {v.get('clv_moved_n')}, clv {v.get('clv_moved')})" for k, v in rec.items()))
     return new, rec

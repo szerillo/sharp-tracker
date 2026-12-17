@@ -225,6 +225,12 @@ def main():
         rec['clv'] = dict(n=len(c_), avg=round(sum(r['clv'] for r in c_) / len(c_), 2), beat=sum(1 for r in c_ if r['clv'] > 0),
                           by_rule={k: dict(n=len(v), avg=round(sum(r['clv'] for r in v) / len(v), 2), beat=sum(1 for r in v if r['clv'] > 0))
                                    for k in sorted({rule_(r) for r in c_}) for v in [[r for r in c_ if rule_(r) == k]]})
+        try:    # 12/17 (Sean): a promotion bar's "closing value > 0" counts only moved Pinnacle closes (sharp/promotion_bar.py)
+            from sharp.promotion_bar import closing_value
+            cv = closing_value(c_); rec['clv'].update(moved_n=cv['moved_n'], flat_n=cv['flat_n'], moved_avg=cv['clv_moved'], moved_ok=cv['ok'])
+            for k, v in rec['clv']['by_rule'].items():
+                cv = closing_value([r for r in c_ if rule_(r) == k]); v.update(moved_n=cv['moved_n'], moved_avg=cv['clv_moved'], moved_ok=cv['ok'])
+        except Exception as e: print(f'[props_live] moved-close CLV skipped: {e}')
     open_ = [r for r in rows if r.get('won') is None and ts(r['start']) > NOW - dt.timedelta(hours=4)]
     # 12/9 (Sean via Kirk, lane reset, corrected 20:04 ET; sharp/lane_tiers.py): NHL props are two live lanes (saves under, SOG under) and
     # NBA threes unders stays live. Their open rows in this board copy carry lane / tier / live true, the flag the auto-bettor reads.
