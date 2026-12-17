@@ -1,5 +1,5 @@
 {
- "built": "2026-12-16T23:48:36Z",
+ "built": "2026-12-17T00:06:27Z",
  "ok": false,
  "checks": [
   {
@@ -12,13 +12,13 @@
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 12 min ago (allowed 60)"
+   "detail": "last built 11 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 12 min ago (allowed 60)"
+   "detail": "last built 11 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 52 min ago (allowed 300)"
+   "detail": "last built 44 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -40,9 +40,9 @@
   },
   {
    "name": "open system bets all on the board",
-   "ok": true,
+   "ok": false,
    "level": "error",
-   "detail": "35 open, 0 missing"
+   "detail": "28 open, 1 missing: cbb_under_good_over_drop 401906873"
   },
   {
    "name": "no duplicate bets in the records",
@@ -60,7 +60,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1630 in the records, 0 missing from the tracker"
+   "detail": "1631 in the records, 0 missing from the tracker"
   },
   {
    "name": "every bet-tracker row has a sport",
@@ -82,9 +82,9 @@
   },
   {
    "name": "outside data feeds",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "Pinnacle data stale since 2026-12-16 23:27 UTC (36 of 36 requests failed in the prices-soccer job: blocked 36); fair prices and the sharp/stale signals stop"
+   "detail": "ESPN, Pinnacle and Action Network answered"
   }
  ]
 }
