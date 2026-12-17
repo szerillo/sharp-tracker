@@ -1,19 +1,19 @@
 {
- "built": "2026-12-17T23:54:52Z",
+ "built": "2026-12-17T23:58:52Z",
  "record": {
   "n": 160,
   "won": 77,
   "lost": 83,
   "units": 2.8,
   "line_value": {
-   "n": 73,
+   "n": 74,
    "avg": 0.0,
    "positive": 0
   },
   "clv": {
-   "n": 106,
-   "avg": 1.5,
-   "beat": 98,
+   "n": 107,
+   "avg": 1.52,
+   "beat": 99,
    "by_rule": {
     "anytime td": {
      "n": 34,
@@ -24,9 +24,9 @@
      "moved_ok": false
     },
     "nhl under": {
-     "n": 40,
-     "avg": 1.46,
-     "beat": 37,
+     "n": 41,
+     "avg": 1.51,
+     "beat": 38,
      "moved_n": 9,
      "moved_avg": 0.56,
      "moved_ok": false
@@ -41,12 +41,48 @@
     }
    },
    "moved_n": 26,
-   "flat_n": 80,
+   "flat_n": 81,
    "moved_avg": 0.59,
    "moved_ok": true
   }
  },
  "rows": [
+  {
+   "key": "f36d84cfb242735cb3fb2b8cdf3befea|player_shots_on_goal|Charlie Coyle|1.5",
+   "sport": "nhl",
+   "odds_id": "f36d84cfb242735cb3fb2b8cdf3befea",
+   "espn": "401892951",
+   "game": "Seattle Kraken @ Columbus Blue Jackets",
+   "start": "2026-12-18T00:10:00Z",
+   "market": "player_shots_on_goal",
+   "player": "Charlie Coyle",
+   "line": 1.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.54,
+   "fair": 0.4293,
+   "ev": 9.0,
+   "pin_under": 2.18,
+   "pin_over": 1.64,
+   "book_over": 1.49,
+   "fair_power": 0.4218,
+   "book_fair": 0.3697,
+   "fair_gap": 6.0,
+   "ev_strict": 7.1,
+   "pin_ts": "2026-12-17T23:55:25Z",
+   "book_ts": "2026-12-17T23:57:55Z",
+   "flagged": "2026-12-17T23:58:52Z",
+   "close_ts": "2026-12-17T23:58:52Z",
+   "close_line": 1.5,
+   "close_fair": 0.4293,
+   "clv": 3.56,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
+   "lane": "nhl_sog_under_gap",
+   "tier": "live",
+   "live": true,
+   "size_u": 0.5
+  },
   {
    "key": "pl:f36d84cfb242735cb3fb2b8cdf3befea|player_assists|Jordan Eberle|0.5|over",
    "lane": "nhl_assists_gap",
@@ -75,6 +111,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892951",
+   "close_ts": "2026-12-17T23:58:52Z",
+   "close_line": 0.5,
+   "close_fair": 0.375,
+   "clv": 3.02,
+   "beat_fair": -0.09,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -105,6 +147,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892946",
+   "close_ts": "2026-12-17T23:58:52Z",
+   "close_line": 0.5,
+   "close_fair": 0.3648,
+   "clv": 4.73,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -135,6 +183,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892951",
+   "close_ts": "2026-12-17T23:58:52Z",
+   "close_line": 0.5,
+   "close_fair": 0.3893,
+   "clv": 2.57,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -165,6 +219,12 @@
    "fresh": true,
    "stale_why": null,
    "espn": "401892951",
+   "close_ts": "2026-12-17T23:58:52Z",
+   "close_line": 0.5,
+   "close_fair": 0.4036,
+   "clv": 2.62,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "size_u": 0.25
   },
   {
@@ -294,13 +354,20 @@
      "fair": 0.5346,
      "price": 1.77,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.5346,
+     "price": 1.77,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 1 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910131",
    "close_fair": 0.5346,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": 1.91,
    "beat_fair": 5.87,
    "size_u": 0.5
@@ -430,13 +497,20 @@
      "fair": 0.6521,
      "price": 1.38,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.6521,
+     "price": 1.38,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 2 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910131",
    "close_fair": 0.6521,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -4.23,
    "beat_fair": 0.0,
    "size_u": 0.5
@@ -568,13 +642,20 @@
      "fair": 0.6026,
      "price": 1.64,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.6026,
+     "price": 1.62,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 3 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910131",
    "close_fair": 0.6026,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -2.24,
    "beat_fair": -0.81,
    "size_u": 0.5
@@ -706,13 +787,20 @@
      "fair": 0.6222,
      "price": 1.55,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.6222,
+     "price": 1.57,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 4 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910130",
    "close_fair": 0.6222,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -2.72,
    "beat_fair": -0.09,
    "size_u": 0.5
@@ -844,13 +932,20 @@
      "fair": 0.4444,
      "price": 2.12,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.4444,
+     "price": 2.12,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 5 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910130",
    "close_fair": 0.4444,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -2.73,
    "beat_fair": 0.0,
    "size_u": 0.5
@@ -982,13 +1077,20 @@
      "fair": 0.5,
      "price": 1.88,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.5,
+     "price": 1.87,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 6 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910130",
    "close_fair": 0.5,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -3.19,
    "beat_fair": 0.0,
    "size_u": 0.5
@@ -1119,13 +1221,20 @@
      "fair": 0.5632,
      "price": 1.65,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.5632,
+     "price": 1.65,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 7 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910130",
    "close_fair": 0.5632,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -4.29,
    "beat_fair": 0.0,
    "size_u": 0.5
@@ -1257,13 +1366,20 @@
      "fair": 0.4536,
      "price": 2.08,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-17T23:54:52Z",
+     "mb": 15.1,
+     "fair": 0.4536,
+     "price": 2.1,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 8 of 100 (lane +0.00u at 1u flat so far)",
    "espn": "401910130",
    "close_fair": 0.4536,
-   "close_mb": 19.1,
+   "close_mb": 15.1,
    "clv": -2.26,
    "beat_fair": 0.0,
    "size_u": 0.5
