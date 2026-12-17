@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T10:03:07Z",
+ "built": "2026-12-17T10:18:00Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -384,7 +384,7 @@
    "best_rank": 104,
    "usd": 361,
    "paid": 0.38,
-   "ask": 0.39,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-cha-2026-12-18",
    "other": null,
@@ -717,7 +717,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.39,
+   "ask": 0.38,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -903,11 +903,7 @@
     "first": "2026-12-17T02:34:26Z"
    },
    "exit_bid": 0.5,
-   "kalshi_against": {
-    "move": 6.0,
-    "now": 52.5,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
    "sport": "nba",
@@ -918,13 +914,7 @@
    "home_name": "Toronto Raptors",
    "game_start": "2026-12-19T00:00Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "B",
    "fair_board": null,
