@@ -5,21 +5,12 @@ book, not Pinnacle. One snapshot per game; graded on ESPN box scores; one bet pe
 Usage: python3 sharp/prop_outlier.py <sport> <snapshot.jsonl.gz> [out.json]"""
 import sys, os, json, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
-from sharp.props_test import stat, nm
+from sharp.props_test import stat, nm, box_index, find_box as _find_box
 from sharp.gzlines import lines
 sp, path = sys.argv[1], sys.argv[2]
 ts = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if len(s) > 17 else dt.datetime.fromisoformat(s.replace('Z', ':00+00:00'))
-BOX = collections.defaultdict(list)
-for l in lines(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz')):
-    d = json.loads(l); BOX[d['start'][:10]].append(({nm(k): dict(v, _name=k) for k, v in d['players'].items()}, ts(d['start'])))
-def find_box(d, names):
-    st = ts(d['start']); best = None
-    for day in {st.date().isoformat(), (st - dt.timedelta(days=1)).date().isoformat(), (st + dt.timedelta(days=1)).date().isoformat()}:
-        for box, bst in BOX.get(day, []):
-            if abs((bst - st).total_seconds()) > 3600: continue
-            hit = sum(1 for n in names if n in box)
-            if hit >= 3 and (best is None or hit > best[0]): best = (hit, box)
-    return best[1] if best else None
+_, BOX = box_index(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz'))
+def find_box(d, names): return _find_box(BOX, d['start'], names)      # 12/17: shared same-game matcher (sharp/props_test.find_box)
 BIG = lambda ln: ln >= 15                      # yards / points / outs-type markets vs count markets
 def bucket(gap, ln):
     if BIG(ln): return '1-2.5' if gap < 3 else '3-4' if gap < 4.5 else '4.5-7' if gap < 7.5 else '7.5+'

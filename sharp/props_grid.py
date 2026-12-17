@@ -1,26 +1,16 @@
 """Props price-gap rules (NBA threes unders, NHL saves / shots unders): does a higher EV threshold, the power devig, or a fresher Pinnacle
 quote raise ROI? One snapshot per game (about T-10 min), graded on ESPN box scores. Flat 1u at the book price; pushes void."""
-import sys, json, gzip, collections, datetime as dt
-sys.path.insert(0, '/home/claude/sharp-tracker')
-from sharp.props_test import stat, nm, fuzzy
+import sys, os, json, gzip, collections, datetime as dt
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp.props_test import stat, nm, fuzzy, box_index, find_box as _find_box
 from sharp.devig import devig_pair
 from sharp.gzlines import lines
 
 sp = sys.argv[1]; MKS = {'nba': ('player_threes',), 'nhl': ('player_total_saves', 'player_shots_on_goal')}[sp]
 BOOKS = {'fanduel': 'FD', 'williamhill_us': 'Caesars', 'draftkings': 'DK'}
 ts = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if len(s) > 17 else dt.datetime.fromisoformat(s.replace('Z', ':00+00:00'))
-BOX = collections.defaultdict(list)
-for l in lines(f'/home/claude/sharp-tracker/data/boxscores/{sp}.jsonl.gz'):
-    d = json.loads(l); BOX[d['start'][:10]].append(({nm(k): dict(v, _name=k) for k, v in d['players'].items()}, ts(d['start'])))
-
-def find_box(d, names):
-    st = ts(d['start']); best = None
-    for day in {st.date().isoformat(), (st - dt.timedelta(days=1)).date().isoformat(), (st + dt.timedelta(days=1)).date().isoformat()}:
-        for box, bst in BOX.get(day, []):
-            if abs((bst - st).total_seconds()) > 3600: continue
-            hit = sum(1 for n in names if n in box)
-            if hit >= 3 and (best is None or hit > best[0]): best = (hit, box)
-    return best[1] if best else None
+_, BOX = box_index(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz'))
+def find_box(d, names): return _find_box(BOX, d['start'], names)      # 12/17: shared same-game matcher (sharp/props_test.find_box)
 
 bets = []
 for l in lines(f'/home/claude/sharp-tracker/data/oddsapi/derivs/{sp}_props.jsonl.gz' if len(sys.argv) < 3 else sys.argv[2]):

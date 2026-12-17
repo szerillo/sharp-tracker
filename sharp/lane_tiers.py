@@ -91,7 +91,20 @@ MOVED_TO_PAPER_1217 = {
 # 14. 12/17 (Sean, on research/process/ASSISTS_PASSTD_DIVE_2026-12-17.md): nhl_assists_gap's promotion bar = sharp/promotion_bar.nhl_assists_bar:
 # paper ROI > 0 on 150+ new one-look rows (flagged from 12/18 ET), wins above the power no-vig fair, closing value > 0 on moved Pinnacle closes
 # only. Every prop lane's "closing value > 0" ignores rows whose Pinnacle close equals the flag (promotion_bar.closing_value). Advice only.
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - set(MOVED_TO_PAPER_1217))
+# 15. 12/17 (Sean, PROPS_FOLLOWUPS_2026-12-17): nine prop PAPER lanes (sharp/props_paper_1217.py), logging only, no money. Every row is
+# 'paper P' on the board, history included; they are subtracted from LIVE_LANES so no later edit can make them live by accident.
+PAPER_LANES_1217 = {
+    'nba_threes_under_late': 'paper 12/17 (Sean): P1, NBA threes unders T-30 to T-9, best DK/FD/Caesars, gap 2%+',
+    'nba_threes_tags': 'paper 12/17 (Sean): tags on the live NBA threes lane rows (no bets)',
+    'nba_reb_under_star_home_or_dog': 'paper 12/17 (Sean): NBA rebounds unders, gap 2%+, star at home or underdog',
+    'nba_ast_under_b2b': 'paper 12/17 (Sean): NBA assists unders, gap 2%+, team on a back-to-back',
+    'nba_reb_under_highline_lowtotal': 'paper 12/17 (Sean): NBA rebounds unders, line 7.5+, game total under 222, every line',
+    'mlb_k_gap': 'paper 12/17 (Sean): MLB pitcher strikeouts, gap 2%+, both sides (from opening day)',
+    'nba_pra_under_betrivers_ref': 'paper 12/17 (Sean): NBA PRA unders 27.5+ at BetRivers, REFERENCE ONLY (no BetRivers account)',
+    'nfl_rec_under_top_away': 'paper 12/17 (Sean): NFL receptions unders, receiving-yards line 60.5+, away team, every line',
+    'nba_threes_under_dog_b2b': 'paper 12/17 (Sean): NBA threes unders, underdog on a back-to-back, every line',
+}
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - set(MOVED_TO_PAPER_1217) - set(PAPER_LANES_1217))
 
 
 def live_at(lane, start):
@@ -227,6 +240,9 @@ def apply(b, tennis_events=None, levels=None):
         return b
     if lane in PAPER_ALWAYS:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
+        return b
+    if lane in PAPER_LANES_1217:      # 12/17: the nine paper lanes, every row
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_LANES_1217[lane]; b['cat'] = 'paper P'
         return b
     if lane in TENNIS_MAIN_ONLY or (str(lane).startswith('tennis') and (b.get('start') or '') >= TENNIS_RESUME_FROM):   # 12/9 23:40 (Sean): below ATP/WTA main draw = paper; 12/10: every tennis lane from the resume, Unknown = paper (history of other lanes untouched)
         lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src

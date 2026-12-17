@@ -5,24 +5,15 @@ Graded on the ESPN box score (double-double: 10+ in two of points, rebounds, ass
 anytime TD: rushing + receiving TDs 1+). Usage: python3 sharp/props_binary.py nba|nhl|nfl <snapshot.jsonl.gz>"""
 import sys, os, json, re, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
-from sharp.props_test import nm, num
+from sharp.props_test import nm, num, nfl_tds, box_index, find_box as _find_box
 from sharp.gzlines import lines
 from sharp.devig import devig_pair
 sp, path = sys.argv[1], sys.argv[2]
 MK = {'nba': 'player_double_double', 'nhl': 'player_goal_scorer_anytime', 'nfl': 'player_anytime_td'}[sp]
 NICE = dict(draftkings='DK', fanduel='FD', williamhill_us='Caesars', betrivers='BetRivers', betonlineag='BetOnline', bovada='Bovada', betmgm='BetMGM', lowvig='LowVig', circasports='Circa')
 ts = lambda s: dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if len(s) > 17 else dt.datetime.fromisoformat(s.replace('Z', ':00+00:00'))
-BOX = collections.defaultdict(list)
-for l in lines(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz')):
-    d = json.loads(l); BOX[d['start'][:10]].append(({nm(k): dict(v, _name=k) for k, v in d['players'].items()}, ts(d['start'])))
-def find_box(d, names):
-    st = ts(d['start']); best = None
-    for day in {st.date().isoformat(), (st - dt.timedelta(days=1)).date().isoformat(), (st + dt.timedelta(days=1)).date().isoformat()}:
-        for box, bst in BOX.get(day, []):
-            if abs((bst - st).total_seconds()) > 3600: continue
-            hit = sum(1 for n in names if n in box)
-            if hit >= 3 and (best is None or hit > best[0]): best = (hit, box)
-    return best[1] if best else None
+_, BOX = box_index(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz'))
+def find_box(d, names): return _find_box(BOX, d['start'], names)      # 12/17: shared same-game matcher (sharp/props_test.find_box)
 def yes(p):
     g = lambda *ks: next((num(p[k]) for k in ks if k in p and num(p[k]) is not None), None)
     if sp == 'nba':
@@ -32,9 +23,8 @@ def yes(p):
     if sp == 'nhl':
         gl = g('forwards.goals', 'defenses.goals'); return None if gl is None else gl >= 1
     if sp == 'nfl':
-        r, c = g('rushing.rushingTouchdowns'), g('receiving.receivingTouchdowns')
-        if r is None and c is None: return None
-        return (r or 0) + (c or 0) >= 1
+        t = nfl_tds(p)      # 12/17: rushing + receiving + return + defensive TDs; in the box with none = 0 (was void)
+        return None if t is None else t >= 1
 bets = []; skip = collections.Counter()
 for l in lines(path):
     try: d = json.loads(l)

@@ -5,16 +5,49 @@ data/oddsapi/derivs/<sport>_props.jsonl.gz, graded on ESPN box scores (data/boxs
   B. Soft books vs Pinnacle at the same line: a book price 2%+ better than Pinnacle's no-vig fair.
   C. Line gaps: a book's line differs from Pinnacle's on the same player and market; bet the side the gap favours at that book.
   D. Off the main line: Pinnacle's no-vig on a line vs the book's alternate price.
-Players who did not play (no box line) are void. Writes data/research/props_<sport>.json. Usage: python3 sharp/props_test.py nba [path]"""
+Players who did not play (no box line) are void. Writes data/research/props_<sport>.json. Usage: python3 sharp/props_test.py nba [path]
+12/17 (Sean, PROPS_FOLLOWUPS_2026-12-17): num() reads negative numbers ('-1' rushing yards was None), and an NFL player who is in the box
+score but has no line for a stat category recorded 0 in it (ESPN lists only the categories a player recorded), so those rows grade as 0
+instead of void. This also grades the LIVE props rows (props_live / props_paper_lanes import stat())."""
 import os, sys, json, re, sqlite3, collections, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp.gzlines import lines
 NICE = dict(pinnacle='Pinnacle', draftkings='DK', fanduel='FD', williamhill_us='Caesars', betrivers='BetRivers', betonlineag='BetOnline', lowvig='LowVig', circasports='Circa', bovada='Bovada', betmgm='BetMGM')
 
 
+_NUM = re.compile(r'\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*(?:$|[-/])')      # a number, then the end or a '-' / '/' separator
+
+
 def num(v):
-    try: return float(str(v).split('-')[0].split('/')[0])
-    except Exception: return None
+    """First number in an ESPN box cell: '12' -> 12.0, '-1' -> -1.0 (12/17: was None), '3-7' (made-attempted) -> 3.0, '-2-5' -> -2.0,
+    '16/26' -> 16.0, '+13' -> 13.0, '.938' -> 0.938; '', '--', '17:15' (time on ice), None -> None (the same as before 12/17 apart
+    from negatives)."""
+    if v is None or isinstance(v, bool): return None
+    if isinstance(v, (int, float)): return float(v)
+    m = _NUM.match(str(v))
+    return float(m.group(1)) if m else None
+
+
+def nfl_played(p):
+    """12/17: an NFL box line exists only for players who recorded something; any category stat means the player was in the game."""
+    return any('.' in k for k in p)
+
+
+OFF_TD_KEYS = ('rushing.rushingTouchdowns', 'receiving.receivingTouchdowns')
+RET_TD_KEYS = ('kickReturns.kickReturnTouchdowns', 'puntReturns.puntReturnTouchdowns', 'interceptions.interceptionTouchdowns')
+DEF_TD_KEY = 'defensive.defensiveTouchdowns'
+
+
+def nfl_tds(p):
+    """Anytime-TD count: rushing + receiving + every non-offensive TD (kick/punt return, interception, fumble/defensive), which books pay
+    Yes on; passing TDs do not count. ESPN's defensive-touchdowns cell already includes return TDs (review r2, 12/17: 34 players, e.g.
+    Xavier Gipson 2023-09-11 punt return = defensive 1 + punt return 1), so non-offensive = max(defensive, kick + punt + interception).
+    A player in the box with none of these cells has 0; None when the player has no category line at all (did not play)."""
+    g = lambda k: num(p[k]) if k in p else None
+    off = [x for x in (g(k) for k in OFF_TD_KEYS) if x is not None]
+    ret = [x for x in (g(k) for k in RET_TD_KEYS) if x is not None]; dfn = g(DEF_TD_KEY)
+    if not off and not ret and dfn is None: return 0.0 if nfl_played(p) else None
+    return sum(off) + max(dfn or 0.0, sum(ret))
 
 
 def stat(sp, mk, p):
@@ -49,20 +82,67 @@ def stat(sp, mk, p):
         if not p.get('appearances'): return None          # did not play: void
         return {'player_goal_scorer_anytime': g('totalGoals'), 'player_shots_on_target': g('shotsOnTarget'), 'player_shots': g('totalShots'), 'player_assists': g('goalAssists')}.get(mk)
     if sp == 'nfl':
+        if nfl_played(p):      # 12/17: in the box with no line for a category = 0 in it (was None -> void / never graded)
+            z = lambda *ks: next((num(p[k]) for k in ks if k in p and num(p[k]) is not None), 0.0)
+            if 'passing.completions/passingAttempts' not in p: p = dict(p, **{'passing.completions/passingAttempts': '0/0'})
+        else: z = g
+        g = z
         cmp_ = str(p.get('passing.completions/passingAttempts', '')).split('/')
         M = {'player_pass_yds': g('passing.passingYards'), 'player_pass_tds': g('passing.passingTouchdowns'), 'player_pass_interceptions': g('passing.interceptions'),
              'player_pass_completions': num(cmp_[0]) if len(cmp_) == 2 else None, 'player_pass_attempts': num(cmp_[1]) if len(cmp_) == 2 else None,
              'player_rush_yds': g('rushing.rushingYards'), 'player_rush_attempts': g('rushing.rushingAttempts'), 'player_receptions': g('receiving.receptions'),
              'player_reception_yds': g('receiving.receivingYards')}
         if mk in M: return M[mk]
-        if mk == 'player_anytime_td':      # 11/8: rushing + receiving touchdowns (passing TDs do not count)
-            rt, ct = g('rushing.rushingTouchdowns'), g('receiving.receivingTouchdowns')
-            return None if rt is None and ct is None else (rt or 0) + (ct or 0)
+        if mk == 'player_anytime_td': return nfl_tds(p)
         ry, rcy = g('rushing.rushingYards'), g('receiving.receivingYards')
         if mk == 'player_rush_reception_yds': return (ry or 0) + (rcy or 0) if (ry is not None or rcy is not None) else None
         if mk == 'player_pass_rush_yds':
             py = g('passing.passingYards'); return None if py is None else py + (ry or 0)
     return None
+
+
+def _bts(t):
+    import datetime as _dt
+    return _dt.datetime.fromisoformat(t.replace('Z', '+00:00') if len(t) > 17 else t.replace('Z', ':00+00:00'))
+
+
+SAME_GAME_S = 3600      # a box score belongs to the bet's game only if it starts within this many seconds of the prop's start
+
+
+def box_index(path):
+    """(by event id, by UTC day) from data/boxscores/<sport>.jsonl.gz; every box carries _start so a match can be checked."""
+    from sharp.gzlines import lines as _lines
+    BOX = {}; BYDAY = collections.defaultdict(list)
+    for l in _lines(path):
+        try: d = json.loads(l); st = _bts(d['start'])
+        except Exception: continue
+        b = {nm(k): dict(v, _name=k) for k, v in d['players'].items()}
+        BOX[str(d['event_id'])] = (b, st); BYDAY[st.date().isoformat()].append((b, st))
+    return BOX, BYDAY
+
+
+def find_box(byday, start, names, max_s=SAME_GAME_S, min_hits=3):
+    """The box score of THIS game: among boxes starting within max_s of `start` (12/17: never a neighbouring day's game, never a
+    same-named player's other game), the one sharing the most player names (min_hits+). None when no box qualifies (the bet is void)."""
+    import datetime as _dt
+    st = _bts(start) if isinstance(start, str) else start; best = None
+    for day in {(st + _dt.timedelta(days=x)).date().isoformat() for x in (-1, 0, 1)}:
+        for box, bst in byday.get(day, []):
+            if abs((bst - st).total_seconds()) > max_s: continue
+            hit = sum(1 for n in names if n in box)
+            if hit >= min_hits and (best is None or hit > best[0]): best = (hit, box)
+    return best[1] if best else None
+
+
+def summary_same_game(d, start, max_s=3 * 3600):
+    """12/17: live grading guard. True only when an ESPN summary's game date is within max_s of the row's start. A wrong or
+    neighbouring-day event id, or a missing / unreadable date, returns False (fail closed): the row is left ungraded with a note.
+    3 hours, not less: the Odds API start and ESPN's scheduled start agree to minutes; a same-day MLB doubleheader would need a tighter check."""
+    try:
+        t = (((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('date')
+        if not t: return False
+        return abs((_bts(t) - (_bts(start) if isinstance(start, str) else start)).total_seconds()) <= max_s
+    except Exception: return False
 
 
 def nm(s):
@@ -92,28 +172,16 @@ def main():
     dbp = os.path.join(ROOT, 'data', 'oddsapi', 'odds.sqlite'); ESPN = {}
     if os.path.exists(dbp):
         conn = sqlite3.connect(dbp); ESPN = {r[0]: str(r[1]) for r in conn.execute("SELECT game_id, espn_id FROM results WHERE espn_id IS NOT NULL")}
-    BOX = {}; BYDAY = collections.defaultdict(list)      # 11/8: without odds.sqlite, match the box score by start time (within 1h) and 3+ player names
-    import datetime as _dt
-    _ts = lambda t: _dt.datetime.fromisoformat(t.replace('Z', '+00:00') if len(t) > 17 else t.replace('Z', ':00+00:00'))
-    for l in lines(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz')):
-        try: d = json.loads(l)
-        except Exception: continue
-        BOX[str(d['event_id'])] = {nm(k): dict(v, _name=k) for k, v in d['players'].items()}
-        BYDAY[d['start'][:10]].append((BOX[str(d['event_id'])], _ts(d['start'])))
-    def find_box(d):
-        st = _ts(d['start']); best = None
-        names = {nm(o.get('description')) for b in d.get('bookmakers') or [] for m in b['markets'] for o in m['outcomes'] if o.get('description')}
-        for day in {st.date().isoformat(), (st - _dt.timedelta(days=1)).date().isoformat(), (st + _dt.timedelta(days=1)).date().isoformat()}:
-            for box, bst in BYDAY.get(day, []):
-                if abs((bst - st).total_seconds()) > 3600: continue
-                hit = sum(1 for n in names if n in box)
-                if hit >= 3 and (best is None or hit > best[0]): best = (hit, box)
-        return best[1] if best else None
+    # 11/8: without odds.sqlite, match the box score by start time (within 1h) and 3+ player names; 12/17: shared find_box, and an
+    # odds.sqlite ESPN id is used only when that box starts within SAME_GAME_S of the prop's game
+    BOX, BYDAY = box_index(os.path.join(ROOT, 'data', 'boxscores', f'{sp}.jsonl.gz'))
     H = collections.defaultdict(list); nb = collections.Counter()
     for l in lines(path):
         try: d = json.loads(l)
         except Exception: continue
-        box = BOX.get(ESPN.get(d['game_id'], '')) or find_box(d)
+        names = {nm(o.get('description')) for b in d.get('bookmakers') or [] for m in b['markets'] for o in m['outcomes'] if o.get('description')}
+        bx = BOX.get(ESPN.get(d['game_id'], ''))
+        box = bx[0] if bx and abs((bx[1] - _bts(d['start'])).total_seconds()) <= SAME_GAME_S else find_box(BYDAY, d['start'], names)
         if not box or not d.get('bookmakers'): nb['no box'] += 1; continue
         season = d['start'][:4]
         Q = collections.defaultdict(dict); desc = {}          # (market, player) -> book -> {(side, line): price}

@@ -203,8 +203,12 @@ def main():
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{PLAN[r['sport']][2]}/summary?event={r['espn']}")
             done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
             if not done_: box[k] = None; continue
-            from loggers.box_scores import parse
-            box[k] = {nm(n): v for n, v in parse(d).items()}
+            from sharp.props_test import summary_same_game
+            if not summary_same_game(d, r['start']): box[k] = 'WRONG'      # 12/17: another day's game or no date -> ungraded, every row noted
+            else:
+                from loggers.box_scores import parse
+                box[k] = {nm(n): v for n, v in parse(d).items()}
+        if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         B = box[k]
         if B is None: continue
         p = B.get(nm(r['player']))
@@ -262,6 +266,13 @@ def main():
         props_threes_3h.run(KEY, get, API, NOW, espn_event)
     except Exception as ex:
         print(f'[props_live] threes 3h paper failed (live board unaffected): {ex!r}')
+    # 12/17 (Sean, PROPS_FOLLOWUPS_2026-12-17): nine prop PAPER lanes (sharp/props_paper_1217.py), logging only. Runs after the board is
+    # written; any failure is printed and swallowed, so the live board, record and lanes above cannot change.
+    try:
+        from sharp import props_paper_1217
+        props_paper_1217.run(KEY, get, API, NOW, espn_event)
+    except Exception as ex:
+        print(f'[props_live] paper lanes 1217 failed (live board unaffected): {ex!r}')
 
 if __name__ == '__main__':
     main()

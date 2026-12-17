@@ -109,7 +109,9 @@ def run(key, get, api, now, espn_event, path=LOG, budget_s=BUDGET_S):
         if r['espn'] not in box:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={r['espn']}")
             done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
-            box[r['espn']] = {nm(n): v for n, v in parse(d).items()} if done_ else None
+            from sharp.props_test import summary_same_game      # 12/17: never grade on another day's game
+            box[r['espn']] = None if not done_ else 'WRONG' if not summary_same_game(d, r['start']) else {nm(n): v for n, v in parse(d).items()}
+        if box[r['espn']] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         B = box[r['espn']]
         if B is None: continue
         p = B.get(nm(r['player']))

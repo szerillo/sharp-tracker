@@ -573,6 +573,17 @@ def main():
                              event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side=p['side'],
                              line=p['line'], flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
                              bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
+    # 12/17 (Sean, PROPS_FOLLOWUPS_2026-12-17): nine prop PAPER lanes (sharp/props_paper_1217.py). Always 'paper P' (lane_tiers.PAPER_LANES_1217).
+    p17_ = os.path.join(SD, 'props_paper_1217.jsonl')
+    if os.path.exists(p17_):
+        for l in open(p17_):
+            try: p = json.loads(l)
+            except Exception: continue
+            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='paper P', rule=p['lane'], sport=p['sport'], paper_only=True,
+                             reference_only=bool(p.get('reference_only')), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'],
+                             market='prop_' + p['market'].replace('player_', ''), side=p['side'], line=p['line'],
+                             flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
+                             bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}" + (' (reference only: BetRivers)' if p.get('reference_only') else '')))
     sp_ = os.path.join(SD, 'stale_paper.jsonl')
     if os.path.exists(sp_):
         for l in open(sp_):

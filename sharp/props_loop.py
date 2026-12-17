@@ -17,9 +17,10 @@ import datetime as dt, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 SD = os.path.join(ROOT, 'data', 'state')
 FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl',   # 12/9: + paper lanes log
-         'data/state/props_threes_3h.jsonl']   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
+         'data/state/props_threes_3h.jsonl',   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
+         'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl']   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
-SPORTS = ('nba', 'nhl', 'nfl')
+SPORTS = ('nba', 'nhl', 'nfl', 'mlb')      # 12/17: + mlb for the paper strikeouts lane (skipped while data/mlb/schedule.json is absent)
 
 
 def utc(): return dt.datetime.now(dt.timezone.utc)
@@ -53,6 +54,13 @@ def open_rows(root=ROOT):
     return {r.get('key') or json.dumps(r, sort_keys=True) for r in d.get('rows') or []}
 
 
+def paper_keys(root=ROOT):
+    """12/17: keys of the nine paper lanes' log (sharp/props_paper_1217.py); a new key pushes at once so the local fill-reality check
+    (tools/betting/paper_fill_reality.py) sees the row minutes after its flag, not at the 10-minute heartbeat."""
+    try: return {json.loads(l).get('key') for l in open(os.path.join(root, 'data', 'state', 'props_paper_1217.jsonl')) if l.strip()}
+    except Exception: return set()
+
+
 def git(*a, check=False): return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True, check=check)
 
 
@@ -79,13 +87,13 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
             if not cycles:
                 ok = run_props(); push_fn(f'props {iso(now_fn())} (idle pass)'); cycles.append(dict(start=iso(t0), idle=True, ok=bool(ok)))
             print(f'[props_loop] {iso(t0)} no NBA/NHL/NFL start within {lookahead} min: done'); break
-        before = open_rows(root)
+        before = open_rows(root); before_p = paper_keys(root)
         ok = run_props()
         after = open_rows(root); t1 = now_fn()
-        new, gone = len(after - before), len(before - after)
-        rec = dict(start=iso(t0), end=iso(t1), games_soon=soon, ok=bool(ok), new_rows=new, gone_rows=gone, open_rows=len(after))
+        new, gone = len(after - before), len(before - after); new_p = len(paper_keys(root) - before_p)
+        rec = dict(start=iso(t0), end=iso(t1), games_soon=soon, ok=bool(ok), new_rows=new, gone_rows=gone, open_rows=len(after), new_paper_1217=new_p)
         with open(os.path.join(root, 'data', 'state', 'props_cycle.jsonl'), 'a') as f: f.write(json.dumps(rec) + '\n')
-        due = new or gone or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
+        due = new or gone or new_p or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
         pushed = push_fn(f'props {iso(t1)}') if due else False
         if pushed: last_push = now_fn()
         rec['pushed'] = iso(last_push) if pushed else None

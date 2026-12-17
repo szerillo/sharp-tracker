@@ -33,6 +33,8 @@ KEYS = {
     'data/state/stale_paper.jsonl': ('key',),                       # sharp/stale_live.py
     'data/state/props_paper.jsonl': ('key',),                       # sharp/props_live.py
     'data/state/props_paper_lanes.jsonl': ('key',),
+    'data/state/props_paper_1217.jsonl': ('key',),                   # sharp/props_paper_1217.py (12/17 nine paper lanes)
+    'data/state/props_threes_tags_1217.jsonl': ('key',),
     'data/state/props_threes_3h.jsonl': ('key',),                 # sharp/props_threes_3h.py (12/16 paper, NBA threes 3-hour window)
     'data/tennis/flashscore_results.jsonl': ('mid',),                # loggers/flashscore_tennis.py (12/10)                 # sharp/props_paper_lanes.py (12/9 paper lanes)
     'data/state/curve_paper.jsonl': ('key',),                       # sharp/curve_live.py

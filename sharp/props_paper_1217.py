@@ -1,0 +1,416 @@
+#!/usr/bin/env python3
+"""Nine prop PAPER lanes (Sean, Dec 17; research/process/PROP_EDGE_HUNT_2026-12-17.md P1 and PROP_SEGMENTS_2026-12-17.md proposals 1-9).
+
+PAPER ONLY, logging only, no money. No lane here is in sharp/lane_tiers.LIVE_LANES (asserted at import and in tests), rows carry
+tier 'paper', live False, paper_only True, and they never reach data/state/props_live.json (the auto-bettor's board). sharp/bet_log.py
+shows them under 'Paper rules' (cat 'paper P'). Log: data/state/props_paper_1217.jsonl; live threes-lane tags: props_threes_tags_1217.jsonl.
+
+Shared rules (the research's): Pinnacle proportional no-vig fair at the same line; 'gap' lanes need the best US price to beat it by 2%+ and
+Pinnacle's quote to be at most 10 minutes old; 'main' lanes bet every line that matches the filter at Pinnacle's main line (fair closest to
+0.5) with no gap required. Prices: best of DK / FD / Caesars only (Sean: no MGM / BetRivers), except the one reference-only BetRivers lane.
+One row per game / player / market / side, the first time it qualifies; 0.25u flat paper stake. Every later look until the start is appended
+to the row's 'looks' (minutes before, Pinnacle fair, best price), and the last look is the close (close_fair, clv).
+Tags (research definitions): homeaway and rest (team played the day before = b2b) from data/<sport>/schedule.json + ESPN rosters;
+favdog and the game total from Pinnacle's own game lines (h2h + totals, one call per sport per pass); total tercile cut points from the
+research training seasons; NBA tier from the player's points line (star >= 20.5, starter >= 12.5); NFL tier from the receiving-yards line.
+Read at 150 graded rows or Jan 31 (MLB: June 1). Kill: ROI and closing value both < 0 at the read, or ROI <= -15% after 75 rows.
+Fill reality (Sean, Dec 17): every row is checked against Novig / Kalshi / Polymarket / ProphetX by a read-only local script
+(tools/betting/paper_fill_reality.py in the OpenClaw workspace; ProphetX needs Sean's local key), and a weekly report compares.
+Called from sharp/props_live.main() AFTER the live board is written, inside try/except, so a failure here cannot change the board."""
+import json, os, re, tempfile, datetime as dt
+
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+LOG = os.path.join(ROOT, 'data', 'state', 'props_paper_1217.jsonl')
+TAGS = os.path.join(ROOT, 'data', 'state', 'props_threes_tags_1217.jsonl')
+LIVE_LOG = os.path.join(ROOT, 'data', 'state', 'props_paper.jsonl')      # the live threes lane's rows (props_live)
+BOOKS = {'fanduel': 'FD', 'williamhill_us': 'Caesars', 'draftkings': 'DK'}
+REF_BOOKS = {'betrivers': 'BetRivers'}      # reference only: Sean has no BetRivers account
+STAKE = 0.25
+SPORTS = {'nba': ('basketball_nba', 'basketball/nba'), 'nfl': ('americanfootball_nfl', 'football/nfl'), 'mlb': ('baseball_mlb', 'baseball/mlb')}
+TOTAL_CUT = {'nba': (222.0, 230.5), 'nfl': (42.0, 46.0), 'mlb': (8.0, 9.0)}       # research training terciles (prop_seg_1217 add_*.json tcut)
+PIN_MAX_AGE_MIN = 10
+WIN = (9, 60)          # minutes before the start: same window as props_live (0.15 h to 1 h)
+
+LANES = {
+    # 1. P1: NBA threes unders, late look (T-30 to T-9), best DK/FD/Caesars, gap 2%+
+    'nba_threes_under_late': dict(n=1, sport='nba', market='player_threes', sides=('under',), mode='gap', win=(9, 30)),
+    # 3. NBA rebounds unders, gap: star at home, or the underdog
+    'nba_reb_under_star_home_or_dog': dict(n=3, sport='nba', market='player_rebounds', sides=('under',), mode='gap', need_team=True,
+                                           when=lambda t, ln: (t.get('tier') == 'star' and t.get('homeaway') == 'home') or t.get('favdog') == 'dog'),
+    # 4. NBA assists unders on back-to-backs, gap
+    'nba_ast_under_b2b': dict(n=4, sport='nba', market='player_assists', sides=('under',), mode='gap', need_team=True,
+                              when=lambda t, ln: t.get('rest') == 'b2b'),
+    # 5. NBA rebounds unders, line >= 7.5 in a low-total game (< 222), every line
+    'nba_reb_under_highline_lowtotal': dict(n=5, sport='nba', market='player_rebounds', sides=('under',), mode='main',
+                                            when=lambda t, ln: ln >= 7.5 and t.get('total_tier') == 'low'),
+    # 6. MLB pitcher strikeouts, both sides, gap (activates in season: no MLB events before then, so no calls)
+    'mlb_k_gap': dict(n=6, sport='mlb', market='pitcher_strikeouts', sides=('over', 'under'), mode='gap'),
+    # 7. NBA PRA unders at BetRivers, line >= 27.5, gap: REFERENCE ONLY (no BetRivers account)
+    'nba_pra_under_betrivers_ref': dict(n=7, sport='nba', market='player_points_rebounds_assists', sides=('under',), mode='gap', books=REF_BOOKS,
+                                        reference_only=True, when=lambda t, ln: ln >= 27.5),
+    # 8. NFL receptions unders, top receivers (receiving-yards line >= 60.5), away team, every line
+    'nfl_rec_under_top_away': dict(n=8, sport='nfl', market='player_receptions', sides=('under',), mode='main', need_team=True,
+                                   when=lambda t, ln: (t.get('rec_yds_line') or 0) >= 60.5 and t.get('homeaway') == 'away'),
+    # 9. NBA threes unders, underdog on a back-to-back, every line
+    'nba_threes_under_dog_b2b': dict(n=9, sport='nba', market='player_threes', sides=('under',), mode='main', need_team=True,
+                                     when=lambda t, ln: t.get('favdog') == 'dog' and t.get('rest') == 'b2b'),
+}
+TAG_LANE = 'nba_threes_tags'      # 2. tags on the live threes lane's rows (no bets; own file)
+EXTRA = {'nba': ('player_points',), 'nfl': ('player_reception_yds',), 'mlb': ()}      # fetched for tags only
+
+
+def _assert_paper():
+    from sharp.lane_tiers import LIVE_LANES
+    bad = (set(LANES) | {TAG_LANE}) & set(LIVE_LANES)
+    if bad: raise RuntimeError(f'props_paper_1217 lanes must stay paper; in LIVE_LANES: {sorted(bad)}')
+
+
+_assert_paper()
+
+
+def iso(t): return t.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def ts(s):
+    s = s.replace('Z', '+00:00')
+    if re.match(r'^\d{4}-\d\d-\d\dT\d\d:\d\d\+', s): s = s[:16] + ':00' + s[16:]
+    return dt.datetime.fromisoformat(s)
+
+
+TEAM_ALIAS = {'laclippers': 'losangelesclippers'}      # review 12/17: Odds API 'Los Angeles Clippers' vs ESPN 'LA Clippers'
+
+
+def _nm(s):
+    from sharp.props_test import nm
+    return nm(s)
+
+
+def team_nm(s):
+    n = _nm(s); return TEAM_ALIAS.get(n, n)
+
+
+def markets_for(sp):
+    return sorted({R['market'] for R in LANES.values() if R['sport'] == sp} | set(EXTRA.get(sp, ())) | ({'player_threes'} if sp == 'nba' else set()))
+
+
+def books_for(sp):
+    return sorted(set(BOOKS) | {b for R in LANES.values() if R['sport'] == sp for b in R.get('books', {})})
+
+
+def quotes(d):
+    """(market, player) -> book -> {(side, line): price, 'ts': ..} from one Odds API event-odds response"""
+    Q = {}
+    for b in (d or {}).get('bookmakers') or []:
+        for m in b.get('markets') or []:
+            for o in m.get('outcomes') or []:
+                if o.get('point') is None or o.get('name') not in ('Over', 'Under'): continue
+                q = Q.setdefault((m['key'], o.get('description')), {}).setdefault(b['key'], {})
+                q[(o['name'].lower(), o['point'])] = o['price']; q['ts'] = m.get('last_update') or b.get('last_update')
+    return Q
+
+
+def two_way(B):
+    return sorted({ln for k in B if isinstance(k, tuple) for ln in [k[1]] if ('over', ln) in B and ('under', ln) in B})
+
+
+def pin_main(P):
+    """Pinnacle's main line: the two-way line whose no-vig over fair is closest to 0.5 -> (line, fair_over) or None"""
+    best = None
+    for ln in two_way(P):
+        fo = (1 / P[('over', ln)]) / (1 / P[('over', ln)] + 1 / P[('under', ln)])
+        if best is None or abs(fo - 0.5) < abs(best[1] - 0.5): best = (ln, fo)
+    return best
+
+
+def age_min(t, now):
+    try: return round((now - ts(t)).total_seconds() / 60, 1)
+    except Exception: return None
+
+
+def total_tier(sp, total):
+    if total is None or sp not in TOTAL_CUT: return None
+    a, b = TOTAL_CUT[sp]; return 'low' if total < a else 'mid' if total < b else 'high'
+
+
+def price_bucket(p): return '<1.67' if p < 1.67 else '1.67-1.99' if p < 2.0 else '2.00-2.49' if p < 2.5 else '>=2.50'
+
+
+def ref_line(Q, mk, player):
+    P = (Q.get((mk, player)) or {}).get('pinnacle') or {}
+    m = pin_main(P)
+    if m: return m[0]
+    ls = sorted({k[1] for bk, B in (Q.get((mk, player)) or {}).items() for k in B if isinstance(k, tuple)})
+    return ls[len(ls) // 2] if ls else None
+
+
+def player_tags(sp, Q, player, ctx):
+    """Tags for one player in one game. ctx: home/away team names, team_of(player) -> 'home'/'away'/None, b2b {'home','away'},
+    favorite ('home'/'away'/None), total."""
+    side = ctx['team_of'](player) if ctx.get('team_of') else None
+    t = dict(homeaway=side, total=ctx.get('total'), total_tier=total_tier(sp, ctx.get('total')))
+    if side: t['rest'] = 'b2b' if (ctx.get('b2b') or {}).get(side) else 'rested'
+    if side and ctx.get('favorite'): t['favdog'] = 'fav' if ctx['favorite'] == side else 'dog'
+    if sp == 'nba':
+        v = ref_line(Q, 'player_points', player); t['points_line'] = v
+        t['tier'] = None if v is None else 'star' if v >= 20.5 else 'starter' if v >= 12.5 else 'bench'
+    if sp == 'nfl':
+        v = ref_line(Q, 'player_reception_yds', player); t['rec_yds_line'] = v
+        t['tier'] = None if v is None else 'top' if v >= 60.5 else 'mid' if v >= 35.5 else 'low'
+    if sp == 'mlb':
+        v = ref_line(Q, 'pitcher_strikeouts', player); t['k_line'] = v
+        t['tier'] = None if v is None else 'K top' if v >= 6.5 else 'K mid' if v >= 4.5 else 'K low'
+    return t
+
+
+def flag(sp, d, now, seen, ctx):
+    """New paper rows for one event's odds response d (pure; ctx carries the game context). seen = keys already logged."""
+    out = []
+    if not d: return out
+    Q = quotes(d); st = ts(d['commence_time']); mb = round((st - now).total_seconds() / 60, 1)
+    for lane, R in LANES.items():
+        if R['sport'] != sp or not (R.get('win', WIN)[0] <= mb <= R.get('win', WIN)[1]): continue
+        books = R.get('books', BOOKS)
+        for (mk, player), BB in sorted(Q.items(), key=lambda x: (x[0][0], str(x[0][1]))):
+            if mk != R['market']: continue
+            P = BB.get('pinnacle') or {}
+            main = pin_main(P)
+            if not main: continue
+            lines = two_way(P) if R['mode'] == 'gap' else [main[0]]
+            tags = None
+            for ln in lines:
+                fo = (1 / P[('over', ln)]) / (1 / P[('over', ln)] + 1 / P[('under', ln)])
+                for side in R['sides']:
+                    key = f"p17:{lane}:{d.get('id')}|{mk}|{player}|{side}"
+                    if key in seen: continue
+                    f = fo if side == 'over' else 1 - fo
+                    best = max(((bk, B[(side, ln)]) for bk, B in BB.items() if bk in books and (side, ln) in B), key=lambda x: x[1], default=None)
+                    if not best: continue
+                    ev = f * best[1] - 1; pin_age = age_min(P.get('ts'), now)
+                    if R['mode'] == 'gap' and (ev < 0.02 or pin_age is None or pin_age > PIN_MAX_AGE_MIN): continue
+                    if tags is None: tags = player_tags(sp, Q, player, ctx)
+                    if R.get('need_team') and not tags.get('homeaway'): continue      # team unknown: cannot apply the filter (counted)
+                    if R.get('when') and not R['when'](tags, ln): continue
+                    tg = dict(tags, line=ln, price_bucket=price_bucket(best[1]))
+                    row = dict(key=key, lane=lane, lane_n=R['n'], tier='paper', live=False, paper_only=True, reference_only=bool(R.get('reference_only')),
+                               sport=sp, odds_id=d.get('id'), game=f"{d.get('away_team')} @ {d.get('home_team')}", start=d.get('commence_time'),
+                               market=mk, player=player, line=ln, side=side, book=books[best[0]], price=best[1], fair=round(f, 4),
+                               ev=round(100 * ev, 1), pin_over=P[('over', ln)], pin_under=P[('under', ln)], pin_ts=P.get('ts'), pin_age_min=pin_age,
+                               book_ts=BB[best[0]].get('ts'), minutes_before=mb, flagged=iso(now), tags=tg,
+                               book_prices={books[bk]: B[(side, ln)] for bk, B in BB.items() if bk in books and (side, ln) in B},
+                               looks=[dict(t=iso(now), mb=mb, fair=round(f, 4), price=best[1], book=books[best[0]])])
+                    seen.add(key); out.append(row)
+    return out
+
+
+def look(rows, d, now):
+    """Append this pass's Pinnacle fair + best price to open rows of this game; the latest look is the close (mutates rows)."""
+    if not d: return
+    Q = quotes(d); mb = round((ts(d['commence_time']) - now).total_seconds() / 60, 1)
+    for r in rows:
+        if r.get('odds_id') != d.get('id') or mb <= 0: continue
+        if r['looks'] and r['looks'][-1]['t'] == iso(now): continue
+        BB = Q.get((r['market'], r['player'])) or {}; P = BB.get('pinnacle') or {}
+        lk = dict(t=iso(now), mb=mb)
+        if ('over', r['line']) in P and ('under', r['line']) in P:
+            fo = (1 / P[('over', r['line'])]) / (1 / P[('over', r['line'])] + 1 / P[('under', r['line'])])
+            lk['fair'] = round(fo if r['side'] == 'over' else 1 - fo, 4)
+        books = LANES.get(r['lane'], {}).get('books', BOOKS)
+        best = max(((bk, B[(r['side'], r['line'])]) for bk, B in BB.items() if bk in books and (r['side'], r['line']) in B), key=lambda x: x[1], default=None)
+        if best: lk.update(price=best[1], book=books[best[0]])
+        r['looks'].append(lk)
+        if lk.get('fair') is not None:
+            r['close_fair'] = lk['fair']; r['close_mb'] = mb
+            r['clv'] = round(100 * (lk['fair'] - 1 / r['price']), 2); r['beat_fair'] = round(100 * (lk['fair'] - r['fair']), 2)
+
+
+def grade(r, box_player, stat):
+    if box_player is None: r['won'] = 'void'; r['units'] = 0.0; return
+    v = stat(r['sport'], r['market'], box_player)
+    if v is None: return
+    won = 0.5 if v == r['line'] else 1 if (v < r['line']) == (r['side'] == 'under') else 0
+    r.pop('grade_note', None); r['won'] = won; r['actual'] = v; r['units'] = round(STAKE * ((r['price'] - 1) if won == 1 else -1 if won == 0 else 0), 3)
+
+
+def record(rows):
+    """Per-lane paper record and closing value (what a read uses). ROI on stakes; clv in points of probability."""
+    out = {}
+    for lane in LANES:
+        L = [r for r in rows if r.get('lane') == lane]; g = [r for r in L if r.get('won') in (0, 0.5, 1)]
+        c = [r['clv'] for r in L if r.get('clv') is not None]; u = round(sum(r['units'] for r in g), 3)
+        out[lane] = dict(n=LANES[lane]['n'], rows=len(L), graded=len(g), won=sum(r['won'] == 1 for r in g), lost=sum(r['won'] == 0 for r in g),
+                         units=u, roi=round(100 * u / (STAKE * len(g)), 1) if g else None, clv_n=len(c), clv_avg=round(sum(c) / len(c), 2) if c else None,
+                         reference_only=bool(LANES[lane].get('reference_only')), last_flag=max((r['flagged'] for r in L), default=None))
+    return out
+
+
+# ---- game context (schedule, rosters, Pinnacle game lines) ----
+def _sched(sp, root=ROOT):
+    try: return json.load(open(os.path.join(root, 'data', sp, 'schedule.json')))
+    except Exception: return {}
+
+
+def sched_game(S, home, away, start):
+    """The schedule entry for this game (team names match, start within 90 minutes) or None"""
+    best = None
+    for k, e in S.items():
+        try: dd = abs((ts(e['start']) - start).total_seconds())
+        except Exception: continue
+        if dd > 5400: continue
+        ht, at = (e.get('home_team') or {}), (e.get('away_team') or {})
+        if team_nm(ht.get('displayName')) == team_nm(home) and team_nm(at.get('displayName')) == team_nm(away) and (best is None or dd < best[0]): best = (dd, e)
+    return best[1] if best else None
+
+
+def played_day_before(S, team_id, start):
+    """True when the team has a game whose local day (start minus 10 h) is the day before this game's local day."""
+    day = (start - dt.timedelta(hours=10)).date() - dt.timedelta(days=1)
+    for e in S.values():
+        ids = {str((e.get('home_team') or {}).get('id')), str((e.get('away_team') or {}).get('id'))}
+        if str(team_id) not in ids: continue
+        try:
+            if (ts(e['start']) - dt.timedelta(hours=10)).date() == day: return True
+        except Exception: continue
+    return False
+
+
+def _cache_path(): return os.path.join(tempfile.gettempdir(), f'props_paper_1217_rosters_{dt.date.today().isoformat()}.json')
+
+
+def roster(get, sp, team_id, cache):
+    k = f'{sp}:{team_id}'
+    if k not in cache:
+        d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[sp][1]}/teams/{team_id}/roster") or {}
+        A = d.get('athletes') or []
+        if A and isinstance(A[0], dict) and 'items' in A[0]: A = [x for g in A for x in g.get('items') or []]
+        cache[k] = sorted({_nm(a.get('displayName') or a.get('fullName')) for a in A if isinstance(a, dict)} - {''})
+        try: json.dump(cache, open(_cache_path(), 'w'))
+        except Exception: pass
+    return set(cache[k])
+
+
+def game_lines(get, api, key, sk):
+    """Pinnacle h2h + totals for every event of a sport (one call): odds_id -> {'favorite': 'home'|'away'|None, 'total': x}"""
+    out = {}
+    for e in get(f"{api}/sports/{sk}/odds?apiKey={key}&bookmakers=pinnacle&markets=h2h,totals&oddsFormat=decimal") or []:
+        g = {}
+        for b in e.get('bookmakers') or []:
+            for m in b.get('markets') or []:
+                if m['key'] == 'h2h':
+                    p = {o['name']: o['price'] for o in m.get('outcomes') or []}
+                    h, a = p.get(e.get('home_team')), p.get(e.get('away_team'))
+                    if h and a and h != a: g['favorite'] = 'home' if h < a else 'away'
+                if m['key'] == 'totals':
+                    pts = [o.get('point') for o in m.get('outcomes') or [] if o.get('point') is not None]
+                    if pts: g['total'] = pts[0]
+        out[e.get('id')] = g
+    return out
+
+
+def context(get, sp, e, start, lines_, cache, root=ROOT):
+    S = _sched(sp, root); g = sched_game(S, e['home_team'], e['away_team'], start); ctx = dict(lines_.get(e['id']) or {})
+    if g:
+        hid, aid = (g.get('home_team') or {}).get('id'), (g.get('away_team') or {}).get('id')
+        ctx['b2b'] = dict(home=played_day_before(S, hid, start), away=played_day_before(S, aid, start))
+        R = {}
+        def team_of(player):
+            if not R:
+                R['home'] = roster(get, sp, hid, cache) if hid else set(); R['away'] = roster(get, sp, aid, cache) if aid else set()
+            n = _nm(player); inh, ina = n in R['home'], n in R['away']
+            return 'home' if inh and not ina else 'away' if ina and not inh else None
+        ctx['team_of'] = team_of
+    return ctx
+
+
+def tag_live_threes(live_rows, tagged, d, now, ctx):
+    """2. Tags for the live threes lane's rows of this game (no bets). Returns new tag entries."""
+    out = []
+    if not d: return out
+    Q = quotes(d)
+    for r in live_rows:
+        if r.get('odds_id') != d.get('id') or r.get('market') != 'player_threes' or r['key'] in tagged: continue
+        t = player_tags('nba', Q, r['player'], ctx)
+        out.append(dict(key=r['key'], lane=TAG_LANE, live_lane='nba_threes_under_gap', t=iso(now), player=r['player'], start=r.get('start'),
+                        tags=dict(t, line=r.get('line'), price_bucket=price_bucket(r['price']) if r.get('price') else None)))
+        tagged.add(r['key'])
+    return out
+
+
+def espn_lookup(get, sp, home, away, start):
+    """ESPN event id from the ESPN scoreboard (teams match, start within 90 minutes): the fallback when data/<sport>/schedule.json has no
+    entry (MLB has no schedule file yet)."""
+    best = None
+    for day in sorted({(start + dt.timedelta(hours=h)).strftime('%Y%m%d') for h in (-10, 0)}):
+        for e in (get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[sp][1]}/scoreboard?dates={day}") or {}).get('events') or []:
+            try: dd = abs((ts(e['date']) - start).total_seconds())
+            except Exception: continue
+            c = {x.get('homeAway'): team_nm((x.get('team') or {}).get('displayName')) for x in ((e.get('competitions') or [{}])[0].get('competitors') or [])}
+            if dd <= 5400 and c.get('home') == team_nm(home) and c.get('away') == team_nm(away) and (best is None or dd < best[0]): best = (dd, e['id'])
+    return best[1] if best else None
+
+
+def load(path):
+    rows = []
+    if os.path.exists(path):
+        for l in open(path):
+            try: rows.append(json.loads(l))
+            except Exception: pass
+    return rows
+
+
+def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE_LOG, root=ROOT):
+    """One pass from props_live.main() after the board is written: flag, look, tag, grade, write. Returns (new, record)."""
+    from sharp.props_test import stat, nm, summary_same_game
+    rows = load(path); seen = {r['key'] for r in rows}; new = 0
+    tag_rows = load(tags_path); tagged = {t['key'] for t in tag_rows}; new_tags = []
+    try: cache = json.load(open(_cache_path()))
+    except Exception: cache = {}
+    if key:
+        live_rows = [r for r in load(live_path) if r.get('won') is None]
+        for sp, (sk, _) in SPORTS.items():
+            evs = [e for e in (get(f"{api}/sports/{sk}/events?apiKey={key}") or []) if 0.15 < (ts(e['commence_time']) - now).total_seconds() / 3600 <= 1.0]
+            if not evs: continue
+            lines_ = game_lines(get, api, key, sk)
+            for e in evs:
+                st = ts(e['commence_time'])
+                d = get(f"{api}/sports/{sk}/events/{e['id']}/odds?apiKey={key}&markets={','.join(markets_for(sp))}"
+                        f"&bookmakers=pinnacle,{','.join(books_for(sp))}&oddsFormat=decimal")
+                if not d: continue
+                look([r for r in rows if r.get('won') is None], d, now)
+                ctx = context(get, sp, e, st, lines_, cache, root)
+                nr = flag(sp, d, now, seen, ctx)
+                eid = None
+                if nr:
+                    g_ = sched_game(_sched(sp, root), e['home_team'], e['away_team'], st)
+                    eid = (g_ or {}).get('event_id')
+                    if not eid:
+                        try: eid = espn_event(sp, e['home_team'], e['away_team'], st)
+                        except Exception: eid = None
+                    if not eid: eid = espn_lookup(get, sp, e['home_team'], e['away_team'], st)
+                for r in nr: r['espn'] = eid
+                rows += nr; new += len(nr)
+                if sp == 'nba': new_tags += tag_live_threes(live_rows, tagged, d, now, ctx)
+    box = {}
+    for r in rows:
+        if r.get('won') is not None or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
+        k = (r['sport'], r['espn'])
+        if k not in box:
+            d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[r['sport']][1]}/summary?event={r['espn']}")
+            done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
+            if not done_: box[k] = None; continue
+            if not summary_same_game(d, r['start']): box[k] = 'WRONG'
+            else:
+                from loggers.box_scores import parse
+                box[k] = {nm(n): v for n, v in parse(d).items()}
+        if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
+        if box[k] is None: continue
+        grade(r, box[k].get(nm(r['player'])), stat)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, 'w') as f:
+        for r in rows: f.write(json.dumps(r) + '\n')
+    if new_tags:
+        with open(tags_path, 'a') as f:
+            for t in new_tags: f.write(json.dumps(t) + '\n')
+    rec = record(rows)
+    print(f'[props_paper_1217] {new} new paper rows, {len(new_tags)} threes tags; ' +
+          '; '.join(f"{k} {v['rows']} rows {v['won']}-{v['lost']} {v['units']:+}u" for k, v in rec.items() if v['rows']))
+    return new, rec

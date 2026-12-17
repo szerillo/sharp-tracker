@@ -191,8 +191,12 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{plan[r['sport']][2]}/summary?event={r['espn']}")
             done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
             if not done_: box[k] = None; continue
-            from loggers.box_scores import parse
-            box[k] = {nm(n): v for n, v in parse(d).items()}
+            from sharp.props_test import summary_same_game
+            if not summary_same_game(d, r['start']): box[k] = 'WRONG'      # 12/17: another day's game or no date -> ungraded, every row noted
+            else:
+                from loggers.box_scores import parse
+                box[k] = {nm(n): v for n, v in parse(d).items()}
+        if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         if box[k] is None: continue
         grade(r, box[k].get(nm(r['player'])), stat)
     os.makedirs(os.path.dirname(path), exist_ok=True)
