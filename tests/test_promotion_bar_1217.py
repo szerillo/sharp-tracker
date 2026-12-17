@@ -106,7 +106,8 @@ class AssistsBar(unittest.TestCase):
         self.assertTrue(res['a']['ok']); self.assertTrue(res['b']['ok']); self.assertFalse(res['c']['ok']); self.assertFalse(res['promote'])
 
     def test_no_tier_change(self):
-        self.assertNotIn('nhl_assists_gap', LT.LIVE_LANES); self.assertIn('nhl_assists_gap', LT.MOVED_TO_PAPER_1217)
+        # 12/17 later (Sean): re-promoted by lane_tiers.RELIVE_1217 (not by the bar); the bar itself still changes nothing
+        self.assertIn('nhl_assists_gap', LT.LIVE_LANES); self.assertIn('nhl_assists_gap', LT.RELIVE_1217); self.assertIn('nhl_assists_gap', LT.MOVED_TO_PAPER_1217)
 
 
 class CloseArchive(unittest.TestCase):

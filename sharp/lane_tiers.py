@@ -104,12 +104,41 @@ PAPER_LANES_1217 = {
     'nfl_rec_under_top_away': 'paper 12/17 (Sean): NFL receptions unders, receiving-yards line 60.5+, away team, every line',
     'nba_threes_under_dog_b2b': 'paper 12/17 (Sean): NBA threes unders, underdog on a back-to-back, every line',
 }
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - set(MOVED_TO_PAPER_1217) - set(PAPER_LANES_1217))
+# 16. 12/17 ~11:00 ET (Sean, "re-promote NHL assists using the new method; if the other prop lanes SHOULD be profitable, promote them too";
+# research/process/PROP_PROMOTE_2026-12-17.md in the workspace).
+#  a. nhl_assists_gap back to LIVE at its 0.25u (PROPS_LANE_SIZE) for games starting from RELIVE_1217[lane]. New, stricter rule: a row is a
+#     bet only when its EV on Pinnacle's SHIN no-vig fair is 4%+ (props_paper_lanes.is_live / shin_ev), on top of the old checks (fresh
+#     Pinnacle, strict power-fair edge > 0). Games between PAPER_1217_FROM and the re-live time stay paper; earlier games keep their call.
+#  b. Three of the 12/17 paper lanes go LIVE as PILOTS at 0.1u (PILOT_1217), rows flagged from PILOT_1217_FROM for games starting from it.
+#     Each pilot stops itself (later rows stay paper) after 100 live rows or once its live rows are down 5u at the 1u-flat record scale
+#     (sharp/props_paper_1217.pilot_decide; the decision is stamped on the row once, pilot_live true/false). Then Sean re-reviews.
+#     A pilot row never stacks on a player/stat/side we already hold a live row on (same game).
+RELIVE_1217 = {'nhl_assists_gap': '2026-12-17T21:00:00Z'}     # 4 PM ET Thu 12/17 (tonight's NHL slate starts 7 PM ET)
+ASSISTS_SHIN_EV_MIN = 0.04
+PILOT_1217_FROM = '2026-12-17T21:00:00Z'
+PILOT_SIZE = 0.1
+PILOT_MAX_ROWS = 100
+PILOT_STOP_UNITS = -5.0       # 1u-flat record units (= -0.5u of real money at 0.1u)
+PILOT_1217 = {
+    'nba_reb_under_star_home_or_dog': 'pilot 12/17 (Sean): 0.1u; train +7.6% / holdout +32.6% (star home), underdog +3.4% / +23.4%',
+    'nba_ast_under_b2b': 'pilot 12/17 (Sean): 0.1u; train +14.7% / holdout +32.0% (68)',
+    'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.1u; train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
+}
+PROPS_LANE_SIZE.update({k: PILOT_SIZE for k in PILOT_1217})
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)))
+
+
+def relive_gap(lane, start):
+    """True for a game in a re-promoted lane's paper window: from PAPER_1217_FROM up to (not incl.) its re-live time."""
+    return lane in RELIVE_1217 and PAPER_1217_FROM <= (start or '') < RELIVE_1217[lane]
 
 
 def live_at(lane, start):
     """True when `lane` was a live lane for a game starting at `start` (ISO): in LIVE_LANES, or moved to paper 12/17 and the game started
-    before PAPER_1217_FROM. Props rows are re-checked against the lane list on every build, so this keeps their pre-move live record."""
+    before PAPER_1217_FROM. Props rows are re-checked against the lane list on every build, so this keeps their pre-move live record.
+    12/17: a re-promoted lane (RELIVE_1217) is paper for games in its paper window. Pilot lanes are live only from PILOT_1217_FROM."""
+    if relive_gap(lane, start): return False
+    if lane in PILOT_1217 and (start or '') < PILOT_1217_FROM: return False
     return lane in LIVE_LANES or (lane in MOVED_TO_PAPER_1217 and (start or '') < PAPER_1217_FROM)
 
 
@@ -241,7 +270,7 @@ def apply(b, tennis_events=None, levels=None):
     if lane in PAPER_ALWAYS:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
         return b
-    if lane in PAPER_LANES_1217:      # 12/17: the nine paper lanes, every row
+    if lane in PAPER_LANES_1217 and not (lane in PILOT_1217 and b.get('pilot_live') is True):      # 12/17: the nine paper lanes, every row (pilot rows stamped live excepted)
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_LANES_1217[lane]; b['cat'] = 'paper P'
         return b
     if lane in TENNIS_MAIN_ONLY or (str(lane).startswith('tennis') and (b.get('start') or '') >= TENNIS_RESUME_FROM):   # 12/9 23:40 (Sean): below ATP/WTA main draw = paper; 12/10: every tennis lane from the resume, Unknown = paper (history of other lanes untouched)
@@ -256,7 +285,7 @@ def apply(b, tennis_events=None, levels=None):
         if b.get('src') != 'sharp': b['cat'] = 'paper P'
         return b
     # 12/17 (Sean, TRACKER_REEVAL_2026-12-16): games from PAPER_1217_FROM -> paper; earlier games keep their call
-    if (b.get('start') or '') >= PAPER_1217_FROM and lane in MOVED_TO_PAPER_1217:
+    if (b.get('start') or '') >= PAPER_1217_FROM and lane in MOVED_TO_PAPER_1217 and not (lane in RELIVE_1217 and (b.get('start') or '') >= RELIVE_1217[lane]):
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1217[lane]; b['cat'] = 'paper P'
         return b
     if lane in MOVED_TO_PAPER:

@@ -60,9 +60,12 @@ EXTRA = {'nba': ('player_points',), 'nfl': ('player_reception_yds',), 'mlb': ()}
 
 
 def _assert_paper():
-    from sharp.lane_tiers import LIVE_LANES
-    bad = (set(LANES) | {TAG_LANE}) & set(LIVE_LANES)
+    """12/17 (Sean): only the PILOT_1217 lanes may be live (0.1u pilots); every other lane here must stay paper."""
+    from sharp.lane_tiers import LIVE_LANES, PILOT_1217
+    bad = ((set(LANES) | {TAG_LANE}) - set(PILOT_1217)) & set(LIVE_LANES)
     if bad: raise RuntimeError(f'props_paper_1217 lanes must stay paper; in LIVE_LANES: {sorted(bad)}')
+    if set(PILOT_1217) - set(LANES): raise RuntimeError(f'unknown pilot lanes: {sorted(set(PILOT_1217) - set(LANES))}')
+    if any(LANES[k].get('reference_only') for k in PILOT_1217): raise RuntimeError('a reference-only lane cannot be a pilot')
 
 
 _assert_paper()
@@ -201,6 +204,70 @@ def flag(sp, d, now, seen, ctx):
     return out
 
 
+# ---- 12/17 (Sean): 0.1u live pilots (sharp/lane_tiers.PILOT_1217). Decided ONCE per row when it is flagged and stamped on the row
+# (pilot_live true/false + pilot_why), so later rebuilds, log rotation elsewhere or new grades never flip an old row's call.
+MIN_PRICE = 1.2        # -500 floor, same as tools/betting/props_scan.py
+
+
+def _held_key(r):
+    return (str(r.get('start') or '')[:13], r.get('game'), _nm(r.get('player')), r.get('market'), r.get('side') or 'under')   # start hour: rematches differ
+
+
+def units_1u(r):
+    """Graded row's result per 1u risked (the 1u-flat record scale), else None."""
+    if r.get('won') not in (0, 0.5, 1): return None
+    return (r['price'] - 1) if r['won'] == 1 else -1.0 if r['won'] == 0 else 0.0
+
+
+def pilot_decide(rows, new_rows, held_rows=()):
+    """Stamp pilot_live / pilot_why on each new row of a PILOT_1217 lane (mutates new_rows). rows = rows already in the log (earlier
+    passes, incl. their stamps and grades); held_rows = live rows of other lanes (props_paper.jsonl) so a pilot never stacks on a held bet.
+    Live only when: lane in LIVE_LANES; flagged and starting from PILOT_1217_FROM; not reference-only; Pinnacle quote <= 10 min old;
+    price >= 1.2; fewer than PILOT_MAX_ROWS earlier live rows in the lane; the lane's graded live rows above PILOT_STOP_UNITS (1u flat);
+    no live row (any lane) already on the same game / player / stat / side."""
+    from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_1217_FROM, PILOT_MAX_ROWS, PILOT_STOP_UNITS
+    held = {_held_key(r) for r in held_rows if r.get('sport') == 'nba'}
+    prior = [r for r in rows if r.get('pilot_live') is True]
+    held |= {_held_key(r) for r in prior}
+    for r in new_rows:
+        lane = r.get('lane')
+        if lane not in PILOT_1217: continue
+        L = [x for x in prior if x.get('lane') == lane]
+        u = round(sum(units_1u(x) or 0 for x in L), 3)
+        why = None
+        if lane not in LIVE_LANES: why = 'lane not in LIVE_LANES'
+        elif r.get('reference_only'): why = 'reference-only lane'
+        elif (r.get('flagged') or '') < PILOT_1217_FROM or (r.get('start') or '') < PILOT_1217_FROM: why = 'before the pilot start'
+        elif r.get('pin_age_min') is None or r['pin_age_min'] > PIN_MAX_AGE_MIN: why = f"Pinnacle quote age {r.get('pin_age_min')} min (needs <= {PIN_MAX_AGE_MIN})"
+        elif not isinstance(r.get('price'), (int, float)) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
+        elif len(L) >= PILOT_MAX_ROWS: why = f'pilot stopped: {len(L)} live rows (re-review at {PILOT_MAX_ROWS})'
+        elif u <= PILOT_STOP_UNITS: why = f'pilot stopped: live rows {u:+.2f}u at 1u flat (stop at {PILOT_STOP_UNITS:+.0f}u)'
+        elif _held_key(r) in held: why = 'already a live bet on this player / stat / side in this game'
+        r['pilot_live'] = why is None
+        r['pilot_why'] = why or f'live pilot row {len(L) + 1} of {PILOT_MAX_ROWS} (lane {u:+.2f}u at 1u flat so far)'
+        if r['pilot_live']:
+            r['tier'] = 'live'; r['paper_only'] = False
+            prior.append(r); held.add(_held_key(r))
+    return new_rows
+
+
+def is_live(r):
+    """A row of this log is a real-money bet: stamped pilot_live at flag time and its lane is still live for that game."""
+    from sharp.lane_tiers import PILOT_1217, live_at
+    return r.get('pilot_live') is True and r.get('lane') in PILOT_1217 and live_at(r.get('lane'), r.get('start'))
+
+
+def board_rows(now, path=LOG):
+    """Open live pilot rows for data/state/props_live.json (the auto-bettor's board), each with live true and size_u from the lane."""
+    from sharp.lane_tiers import prop_size_u
+    out = []
+    for r in load(path):
+        try: open_ = r.get('won') is None and ts(r['start']) > now - dt.timedelta(hours=4)
+        except Exception: open_ = False
+        if open_ and is_live(r): out.append(dict(r, tier='live', live=True, size_u=prop_size_u(r['lane'])))
+    return out
+
+
 def look(rows, d, now):
     """Append this pass's Pinnacle fair + best price to open rows of this game; the latest look is the close (mutates rows)."""
     if not d: return
@@ -239,6 +306,11 @@ def record(rows):
         out[lane] = dict(n=LANES[lane]['n'], rows=len(L), graded=len(g), won=sum(r['won'] == 1 for r in g), lost=sum(r['won'] == 0 for r in g),
                          units=u, roi=round(100 * u / (STAKE * len(g)), 1) if g else None, clv_n=len(c), clv_avg=round(sum(c) / len(c), 2) if c else None,
                          reference_only=bool(LANES[lane].get('reference_only')), last_flag=max((r['flagged'] for r in L), default=None))
+        lv = [r for r in L if r.get('pilot_live') is True]
+        if lv:      # 12/17 pilot: live rows only, 1u-flat units
+            lg = [units_1u(r) for r in lv if units_1u(r) is not None]
+            out[lane]['pilot'] = dict(live_rows=len(lv), graded=len(lg), units_1u=round(sum(lg), 2),
+                                      stopped=any(str(r.get('pilot_why') or '').startswith('pilot stopped') for r in L))
     return out
 
 
@@ -364,7 +436,8 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
     try: cache = json.load(open(_cache_path()))
     except Exception: cache = {}
     if key:
-        live_rows = [r for r in load(live_path) if r.get('won') is None]
+        all_live = load(live_path)
+        live_rows = [r for r in all_live if r.get('won') is None]
         for sp, (sk, _) in SPORTS.items():
             evs = [e for e in (get(f"{api}/sports/{sk}/events?apiKey={key}") or []) if 0.15 < (ts(e['commence_time']) - now).total_seconds() / 3600 <= 1.0]
             if not evs: continue
@@ -377,6 +450,7 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
                 look([r for r in rows if r.get('won') is None], d, now)
                 ctx = context(get, sp, e, st, lines_, cache, root)
                 nr = flag(sp, d, now, seen, ctx)
+                pilot_decide(rows, nr, all_live)      # 12/17: stamp the 0.1u pilots' live / paper call once
                 eid = None
                 if nr:
                     g_ = sched_game(_sched(sp, root), e['home_team'], e['away_team'], st, sp)

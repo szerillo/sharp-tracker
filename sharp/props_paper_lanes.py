@@ -35,9 +35,28 @@ def iso(t): return t.strftime('%Y-%m-%dT%H:%M:%SZ')
 def is_live(r):
     """12/9 23:25 ET (Sean): a row is a real-money bet when its lane is in LIVE_LANES, it was flagged from PROPS_LIVE_FROM on, and it passed the
     same Pinnacle check the live props lanes use (fresh quote, positive edge on the strict fair; props_live's fc['ok'])."""
-    from sharp.lane_tiers import live_at, PROPS_LIVE_FROM      # 12/17: live_at keeps rows of lanes moved to paper live for earlier games
-    return (live_at(r.get('lane'), r.get('start')) and (r.get('flagged') or '') >= PROPS_LIVE_FROM and r.get('fresh') is True
-            and (r.get('ev_strict') or 0) > 0)
+    from sharp.lane_tiers import live_at, PROPS_LIVE_FROM, RELIVE_1217, ASSISTS_SHIN_EV_MIN      # 12/17: live_at keeps rows of lanes moved to paper live for earlier games
+    if not (live_at(r.get('lane'), r.get('start')) and (r.get('flagged') or '') >= PROPS_LIVE_FROM and r.get('fresh') is True
+            and (r.get('ev_strict') or 0) > 0): return False
+    # 12/17 (Sean): a re-promoted lane's rows from its re-live time also need 4%+ EV on Pinnacle's Shin no-vig fair (stricter on long shots).
+    # Missing / unreadable Pinnacle prices -> not live (fail closed). Rows for earlier games keep the rule they were bet under.
+    if r.get('lane') in RELIVE_1217 and (r.get('start') or '') >= RELIVE_1217[r['lane']]:
+        e = shin_ev(r)
+        return e is not None and e >= ASSISTS_SHIN_EV_MIN
+    return True
+
+
+def shin_ev(r):
+    """EV of the row's price on Pinnacle's Shin no-vig fair for its side (pin_over / pin_under at the row's line), or None."""
+    try:
+        from sharp.devig import devig_pair
+        po, pu, p = float(r['pin_over']), float(r['pin_under']), float(r['price'])
+        if po <= 1 or pu <= 1 or p <= 1: return None
+        fo = devig_pair(1 / po, 1 / pu, 'shin')
+        f = fo if r.get('side') == 'over' else 1 - fo if r.get('side') == 'under' else None
+        return None if f is None else f * p - 1
+    except Exception:
+        return None
 
 
 def ts(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00'))
@@ -81,6 +100,8 @@ def flag(sp, d, now, seen, fair_check=None):
                            game=f"{d.get('away_team')} @ {d.get('home_team')}", start=d.get('commence_time'), market=mk, player=player,
                            line=ln, side=side, book=BOOKS[best[0]], price=best[1], fair=round(f, 4), ev=round(100 * (f * best[1] - 1), 1),
                            pin_over=P['over'], pin_under=P['under'], pin_ts=P.get('ts'), book_ts=bv.get('ts'), flagged=iso(now))
+                se = shin_ev(row)
+                if se is not None: row['ev_shin'] = round(100 * se, 1)      # 12/17: shown on the row (is_live recomputes it)
                 if fair_check:
                     try:
                         fc = fair_check(P[side], P[other], best[1], bv.get(side), bv.get(other), P.get('ts'), bv.get('ts'), now, max_age=5)

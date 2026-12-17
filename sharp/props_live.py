@@ -262,6 +262,8 @@ def main():
                 open_.append(dict(r, tier='live', live=True, size_u=prop_size_u(r.get('lane'))))
     except Exception as ex:
         print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
+    # 12/17 (Sean): 0.1u pilot rows from sharp/props_paper_1217.py already stamped live in earlier passes go on the board too
+    _add_pilots(open_)
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
     # 12/16 (Sean, Dec 15 decision 10): NBA threes unders at a 3-hour window, PAPER ONLY, own file (sharp/props_threes_3h.py). Runs after the
@@ -278,6 +280,28 @@ def main():
         props_paper_1217.run(KEY, get, API, NOW, espn_event)
     except Exception as ex:
         print(f'[props_live] paper lanes 1217 failed (live board unaffected): {ex!r}')
+    # 12/17 (Sean): pilot rows stamped live in THIS pass are added and the board rewritten (same rows + the new pilots), so they don't
+    # wait for the next pass. Any failure leaves the board written above as it is.
+    try:
+        if _add_pilots(open_):
+            json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
+            print(f'[props_live] board rewritten with new pilot rows: {len(open_)} open')
+    except Exception as ex:
+        print(f'[props_live] pilot board rewrite failed (board above unaffected): {ex!r}')
+
+
+def _add_pilots(open_):
+    """Append open live 0.1u pilot rows (sharp/props_paper_1217.board_rows) whose key isn't on the board yet. Returns how many were added.
+    Never raises: a failure prints and adds nothing."""
+    try:
+        from sharp import props_paper_1217
+        have = {r.get('key') for r in open_}
+        add = [r for r in props_paper_1217.board_rows(NOW) if r.get('key') not in have]
+        open_.extend(add)
+        return len(add)
+    except Exception as ex:
+        print(f'[props_live] pilot rows skipped (board unaffected): {ex!r}')
+        return 0
 
 if __name__ == '__main__':
     main()

@@ -11,6 +11,7 @@ sys.path.insert(0, ROOT)
 from sharp import lane_tiers as LT, props_paper_lanes as PPL
 
 AFTER, BEFORE = '2026-12-18T00:00:00Z', '2026-12-16T00:10:00Z'
+GAP = '2026-12-17T12:00:00Z'      # 12/17 later (Sean): assists games between PAPER_1217_FROM and its re-live time stay paper
 MOVED = ('nhl_pl_dog_bigml', 'nfl_pass_td_gap', 'nhl_assists_gap')
 
 
@@ -29,14 +30,15 @@ PROW = dict(key='pl:e|player_assists|Y|0.5|over', lane='nhl_assists_gap', sport=
 class Paper1217(unittest.TestCase):
     def test_sets(self):
         self.assertEqual(set(LT.MOVED_TO_PAPER_1217), set(MOVED))
-        for lane in MOVED: self.assertNotIn(lane, LT.LIVE_LANES, lane)
+        for lane in MOVED: self.assertEqual(lane in LT.LIVE_LANES, lane in LT.RELIVE_1217, lane)     # 12/17 later: assists re-promoted
+        self.assertEqual(set(LT.RELIVE_1217), {'nhl_assists_gap'})
         for lane in ('nhl_sog_under_gap', 'nba_threes_under_gap', 'cbb_under_good_over_drop'): self.assertIn(lane, LT.LIVE_LANES, lane)
 
     def test_new_games_paper(self):
-        for b in (sysrow(), proprow(), proprow(rule='nfl_pass_td_gap', sport='nfl', id='pr:pl:e|player_pass_tds|Q|1.5|over')):
+        for b in (sysrow(), proprow(start=GAP), proprow(rule='nfl_pass_td_gap', sport='nfl', id='pr:pl:e|player_pass_tds|Q|1.5|over')):
             out = LT.apply(dict(b))
             self.assertEqual((out['cat'], out['lane_tier']), ('paper P', 'paper'), b['rule'])
-        self.assertFalse(PPL.is_live(PROW))
+        self.assertFalse(PPL.is_live(dict(PROW, start=GAP, flagged=GAP)))
         self.assertFalse(LT.live_at('nhl_assists_gap', LT.PAPER_1217_FROM))      # the cutoff itself is paper
 
     def test_earlier_games_keep_call_and_size(self):
