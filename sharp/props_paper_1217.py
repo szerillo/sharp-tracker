@@ -17,7 +17,7 @@ Read at 150 graded rows or Jan 31 (MLB: June 1). Kill: ROI and closing value bot
 Fill reality (Sean, Dec 17): every row is checked against Novig / Kalshi / Polymarket / ProphetX by a read-only local script
 (tools/betting/paper_fill_reality.py in the OpenClaw workspace; ProphetX needs Sean's local key), and a weekly report compares.
 Called from sharp/props_live.main() AFTER the live board is written, inside try/except, so a failure here cannot change the board."""
-import json, os, re, tempfile, datetime as dt
+import json, math, os, re, tempfile, datetime as dt
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 LOG = os.path.join(ROOT, 'data', 'state', 'props_paper_1217.jsonl')
@@ -124,15 +124,26 @@ def us_main(BB):
     return ln, sum(C[ln]) / len(C[ln]), len(C[ln])
 
 
-def quotes(d):
-    """(market, player) -> book -> {(side, line): price, 'ts': ..} from one Odds API event-odds response"""
+def good_price(x):
+    """12/17 F12: a usable decimal price: a real finite number above 1 (None / text / numeric text / bool / NaN / inf / <= 1 are not)."""
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 1
+
+
+def quotes(d, warn=False):
+    """(market, player) -> book -> {(side, line): price, 'ts': ..} from one Odds API event-odds response.
+    12/17 F12: a bad price (missing / text, see good_price) skips only that quote, never coerced; warn=True prints one line per skipped quote."""
     Q = {}
     for b in (d or {}).get('bookmakers') or []:
         for m in b.get('markets') or []:
             for o in m.get('outcomes') or []:
                 if o.get('point') is None or o.get('name') not in ('Over', 'Under'): continue
                 q = Q.setdefault((m['key'], o.get('description')), {}).setdefault(b['key'], {})
-                q[(o['name'].lower(), o['point'])] = o['price']; q['ts'] = m.get('last_update') or b.get('last_update')
+                q['ts'] = m.get('last_update') or b.get('last_update')
+                if not good_price(o.get('price')):
+                    if warn: print(f"[props_paper_1217] WARNING bad price skipped: {d.get('id')} {b['key']} {m['key']} {o.get('description')} "
+                                   f"{o['name'].lower()} {o['point']} price={o.get('price')!r}")
+                    continue
+                q[(o['name'].lower(), o['point'])] = o['price']
     return Q
 
 
@@ -215,7 +226,7 @@ def flag(sp, d, now, seen, ctx):
     """New paper rows for one event's odds response d (pure; ctx carries the game context). seen = keys already logged."""
     out = []
     if not d: return out
-    Q = quotes(d); st = ts(d['commence_time']); mb = round((st - now).total_seconds() / 60, 1)
+    Q = quotes(d, warn=True); st = ts(d['commence_time']); mb = round((st - now).total_seconds() / 60, 1)
     for lane, R in LANES.items():
         if R['sport'] != sp or not (R.get('win', WIN)[0] <= mb <= R.get('win', WIN)[1]): continue
         books = R.get('books', BOOKS)
