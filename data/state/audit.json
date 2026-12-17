@@ -1,12 +1,12 @@
 {
- "built": "2026-12-17T12:50:46Z",
+ "built": "2026-12-17T13:15:28Z",
  "ok": true,
  "checks": [
   {
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "15 open, 0 missing"
+   "detail": "16 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -24,7 +24,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1635 in the records, 0 missing from the tracker"
+   "detail": "1637 in the records, 0 missing from the tracker"
   },
   {
    "name": "every bet-tracker row has a sport",
