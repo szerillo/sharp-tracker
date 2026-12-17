@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T13:35:22Z",
+ "built": "2026-12-17T13:50:54Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -633,6 +633,55 @@
    }
   },
   {
+   "cond": "0x01ac4cda1ad089c3c78043b9188e64883f000000000000000000000000000000",
+   "slug": "nfl-chi-buf-2026-12-20",
+   "title": "Bears vs. Bills",
+   "mtype": "spread",
+   "start": "2026-12-20T01:20:00Z",
+   "bet": "Bills -2.5",
+   "side": "Bills",
+   "flagged": "2026-12-17T13:44:14Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3193,
+   "paid": 0.55,
+   "ask": 0.56,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-chi-buf-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873126",
+   "sport": "nfl",
+   "league": null,
+   "away": "CHI",
+   "home": "BUF",
+   "away_name": "Chicago Bears",
+   "home_name": "Buffalo Bills",
+   "game_start": "2026-12-20T01:20Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5298,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-17T02:57:57Z",
+    "fair": 0.5298,
+    "q": {
+     "Novig": 0.5425,
+     "FD": 0.5455,
+     "Kalshi": 0.5474
+    }
+   }
+  },
+  {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
    "slug": "bun-uni-hof-2026-12-20",
    "title": "1. FC Union Berlin vs. TSG 1899 Hoffenheim",
@@ -859,7 +908,7 @@
    "best_rank": 43,
    "usd": 133,
    "paid": 0.27,
-   "ask": 0.27,
+   "ask": 0.3,
    "status": "other side",
    "link": "https://polymarket.us/event/bun-bay-wer-2026-12-18",
    "other": {
@@ -868,7 +917,7 @@
     "usd": 278,
     "first": "2026-12-13T20:13:13Z"
    },
-   "exit_bid": 0.26,
+   "exit_bid": 0.29,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401884700",
@@ -1183,6 +1232,13 @@
     "n": 1,
     "best_rank": 143,
     "usd": 113
+   }
+  },
+  "401873126|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 3193
    }
   },
   "401873131|total": {
