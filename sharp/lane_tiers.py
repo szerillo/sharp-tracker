@@ -67,7 +67,19 @@ PROPS_LIVE_FROM = '2026-12-10T05:00:00Z'
 PROPS_TO_PAPER_1210 = {'nba_points_under_gap': 'paper 12/10 (Sean)'}
 # 12/10 ~18:56 ET (Sean): nhl_assists_gap starts at 0.25u too (was the 0.5u props default).
 PROPS_LANE_SIZE = {'nfl_pass_td_gap': 0.25, 'nhl_assists_gap': 0.25}
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210))
+# 11. 12/16 ~22:10 ET (Sean, "go 1-3" on research/process/TRACKER_BACKTEST_2026-12-16.md): kalshi_nhl_flow -> PAPER for games starting from
+# PAPER_1216_FROM (pooled -0.3% at our price on 758, Dec 10+ live 59-66 -14.5%). Rows for earlier games keep their call (live record intact).
+# Logging continues: rows are still written, graded and shown under 'Paper rules'.
+PAPER_1216_FROM = '2026-12-17T03:30:00Z'      # 10:30 PM ET Wed 12/16
+MOVED_TO_PAPER_1216 = {'kalshi_nhl_flow': 'paper 12/16 (Sean): pooled -0.3% at our price on 758, Dec 10+ 59-66 -14.5% (TRACKER_BACKTEST_2026-12-16)'}
+# 12. 12/16 (Sean, same "go 1-3"): STOP ALERTING on these lanes (already paper / off LIVE_LANES; every one is n >= 30 with the ROI 90% range
+# all below 0 at our price). Logging and grading continue. No phone push, no Telegram alert, never placeable. Rows carry alert_off.
+NO_ALERT_LANES = {
+    'sharp A nhl': 'alerts off 12/16 (Sean): 33-52, -27.4% at our price, 90% range -44 to -11',
+    'nba_momentum': 'alerts off 12/16 (Sean): 48-62, -15.9% at our price, 90% range -32 to -0',
+    'tennis_hot_fav': 'alerts off 12/16 (Sean): 40-25, -16.8% at our price, 90% range -30 to -3',
+}
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES))
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
 
@@ -188,6 +200,7 @@ def apply(b, tennis_events=None, levels=None):
     Marks b['lane'], b['lane_tier'] ('live' / 'paper' / 'retired'), b['lane_why'] on the rows it touches."""
     lane = lane_of(b)
     if lane is None: return b
+    if lane in NO_ALERT_LANES: b['alert_off'] = True                # 12/16: every row (history too) is flagged no-alert; its call is untouched
     if lane in PROPS_SPLIT.values(): b['lane'] = lane
     if lane in RETIRED:
         b['lane'] = lane; b['lane_tier'] = 'retired'; b['lane_why'] = RETIRED[lane]; b['retired'] = True; b['cat'] = 'paper P'
@@ -201,6 +214,11 @@ def apply(b, tennis_events=None, levels=None):
             b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'
             return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
+    # 12/16 (Sean, go 1-3): games from PAPER_1216_FROM. Sharp flags keep cat (it names the lane: '<grade> <sport>'); everything else -> 'paper P'
+    if (b.get('start') or '') >= PAPER_1216_FROM and (lane in MOVED_TO_PAPER_1216 or lane in NO_ALERT_LANES):
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1216.get(lane) or NO_ALERT_LANES[lane]
+        if b.get('src') != 'sharp': b['cat'] = 'paper P'
+        return b
     if lane in MOVED_TO_PAPER:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER[lane]; b['cat'] = 'paper P'
         return b

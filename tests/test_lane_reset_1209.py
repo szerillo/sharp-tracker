@@ -39,7 +39,7 @@ class Gate(unittest.TestCase):
 
     def test_live_lanes_match_the_committed_decision_table(self):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
-        self.assertEqual(sorted(LT.LIVE_LANES), sorted((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | (set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210)) | {'tennis_serve_fav'}))   # 12/9 23:40: + serve fav (ATP/WTA main)   # 12/9: Sean's move-to-paper call + 3 prop lanes live
+        self.assertEqual(sorted(LT.LIVE_LANES), sorted(((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | (set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210)) | {'tennis_serve_fav'}) - set(LT.MOVED_TO_PAPER_1216)))   # 12/16 go 1-3: flow -> paper   # 12/9 23:40: + serve fav (ATP/WTA main)   # 12/9: Sean's move-to-paper call + 3 prop lanes live
 
     def test_live_set_is_pre_reset_live_plus_two_promotions_minus_the_two_curves(self):
         """Check (b), 12/9 correction: LIVE_LANES = the lanes live before the reset (read off main's board, recorded in the decision table)
@@ -48,6 +48,7 @@ class Gate(unittest.TestCase):
         pre = (set(D['pre_reset_live']) - {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) | {'nhl_prop_under_gap'}   # the table lists the split lanes
         self.assertEqual(set(LT.PRE_RESET_LIVE), pre)
         want = (((pre | {'kalshi_nhl_flow', 'tennis_fs_fav'}) - {'cfb_q1_under_curve', 'nhl_p3_under_curve', 'nhl_prop_under_gap'} | {'nhl_saves_under_gap', 'nhl_sog_under_gap'}) - set(LT.MOVED_TO_PAPER)) | (set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210)) | {'tennis_serve_fav'}
+        want -= set(LT.MOVED_TO_PAPER_1216)                         # 12/16 (Sean, go 1-3): kalshi_nhl_flow -> paper
         self.assertEqual(set(LT.LIVE_LANES), want)
         self.assertNotIn('nhl_p3_under_curve', LT.LIVE_LANES); self.assertNotIn('stale_book', LT.LIVE_LANES)
         for lane in LT.LIVE_LANES:                                  # tennis: ATP/WTA main draw only (12/9 23:40 ET)
@@ -57,7 +58,7 @@ class Gate(unittest.TestCase):
 
 class Tiers(unittest.TestCase):
     def test_promoted_lane_is_live_at_quarter_unit_from_the_reset(self):
-        b = LT.apply(row(src='paper', cat='paper P', rule='kalshi_nhl_flow'))
+        b = LT.apply(row(src='paper', cat='paper P', rule='kalshi_nhl_flow', start='2026-12-12T00:00:00Z'))   # 12/16: games from PAPER_1216_FROM are paper
         self.assertEqual((b['lane_tier'], b['cat']), ('live', 'lean C')); self.assertEqual(LT.size(b, 0.25), 0.25)
 
     def test_earlier_games_keep_their_call(self):
@@ -118,12 +119,12 @@ class Tiers(unittest.TestCase):
 class MovedToPaper1209(unittest.TestCase):
     """12/9 21:40 ET (Sean on the 16 move-to-paper candidates: "some yes, not all, not soccer"; Kirk's pick)."""
     LIVE = {'awfuldog', 'bounce15_1h', 'cbb_1h_total_curve', 'cbb_bigloss_vs_top5', 'cbb_under_good_over_drop', 'cfb_homefav_7510_under',
-            'cfb_hot_over_low_total', 'cfb_road_streak_dog', 'cfb_wind14', 'kalshi_nhl_flow', 'mma_steam_fav', 'mnf_1h', 'nba_1h_under_hot_over',
+            'cfb_hot_over_low_total', 'cfb_road_streak_dog', 'cfb_wind14', 'mma_steam_fav', 'mnf_1h', 'nba_1h_under_hot_over',
             'nba_threes_under_gap', 'nba_under_good_home_over', 'nba_under_good_home_over_small', 'nfl_home_dog_7510', 'nhl_early_home_fav_qual',
             'nhl_p1_spread_curve', 'nhl_pl_dog_bigml', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_saves_under_gap', 'nhl_sog_under_gap',
             'sharp A soccer', 'sharp B nba', 'sharp B soccer', 'tennis_fs_fav', 'vrest8_1h', 'wind1014', 'wind1014_1h', 'wind1014_cold', 'xch_homedog_fade',
             'nhl_assists_gap', 'nfl_pass_td_gap',           # 12/9 23:25 ET (Sean): prop lanes live; 12/10 (Sean): nba_points_under_gap -> paper
-            'tennis_serve_fav'}                                                    # 12/9 23:40 ET (Sean): live at ATP/WTA main draw
+            'tennis_serve_fav'}                                                    # 12/9 23:40 ET (Sean): live at ATP/WTA main draw; 12/16: kalshi_nhl_flow -> paper
 
     def test_live_lanes_exact_set(self):
         self.assertEqual(set(LT.LIVE_LANES), self.LIVE)

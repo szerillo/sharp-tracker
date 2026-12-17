@@ -85,6 +85,12 @@ def ntfy(title, msg, click, tags, prio='high'):
     except Exception as e: print(f"[sharp_live] ntfy failed: {e}"); return False
 
 
+try:
+    from sharp.lane_tiers import NO_ALERT_LANES as _NO_ALERT    # 12/16: lanes that log but never push (sharp A nhl, nba_momentum, tennis_hot_fav)
+except Exception:
+    _NO_ALERT = {'sharp A nhl', 'nba_momentum', 'tennis_hot_fav'}
+
+
 def alerts(rows):
     """Phone push (ntfy, topic in the NTFY_TOPIC repo secret) when a flag first appears, and when a sharp later takes the other side of
     a flag already pushed. Not pushed: when the ask is already 5c+ above what the sharps paid (edge gone). 11/24 (Sean): a Kalshi 4+ move
@@ -97,6 +103,7 @@ def alerts(rows):
         if epoch(r['start']) <= NOW: continue
         s = st.setdefault(r['cond'], {})
         when = dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00')).astimezone(__import__('zoneinfo').ZoneInfo('America/New_York')).strftime('%a %-I:%M %p ET')
+        if f"sharp {r.get('grade')} {(r.get('sport') or '').lower()}" in _NO_ALERT: continue   # 12/16 (Sean, go 1-3): e.g. sharp A NHL logs, never pushes
         if 'flag' not in s:
             ok = r['status'] in ('live', 'other side') and not r.get('kalshi_against') and not r.get('cancel') and r.get('ask') is not None and r['ask'] - r['paid'] <= 0.05   # 11/24 4:40 PM: Kalshi against cancels again, so no push
             if ok and not first:
@@ -182,6 +189,7 @@ def sys_tags(BE):
         if not ag or f.get('void'): continue
         key = 'sys:' + f['fill_id']
         if key in st: continue
+        if k.split(':')[1] in _NO_ALERT: continue                  # 12/16 (Sean, go 1-3): e.g. nba_momentum logs, never pushes
         st[key] = dict(flag=int(NOW), other=int(NOW))
         if os.path.exists(ALERTS):          # not on the very first run (would push everything already on the board)
             ev = k.split(':')[0]; ttl = f"{f.get('side', '')} {f['market']} {f.get('line') if f.get('line') is not None else ''}".strip()
