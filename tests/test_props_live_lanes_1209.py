@@ -11,7 +11,7 @@ ROW = dict(key='pl:ev1|player_assists|Kyle Connor|0.5|over', lane='nhl_assists_g
 
 class LiveLanes(unittest.TestCase):
     def test_three_lanes_live(self):
-        self.assertTrue(set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210) <= LT.LIVE_LANES)   # 12/10: nba_points_under_gap paper
+        self.assertTrue(set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210) - set(LT.MOVED_TO_PAPER_1217) <= LT.LIVE_LANES)   # 12/10: nba_points_under_gap paper; 12/17: the other two
         self.assertEqual(LT.PAPER_CANDIDATES, ())
 
     def test_is_live_needs_reset_fresh_and_edge(self):

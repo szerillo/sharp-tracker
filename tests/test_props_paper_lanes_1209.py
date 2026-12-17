@@ -23,7 +23,7 @@ class T(unittest.TestCase):
     def test_ids_are_the_live_prop_lanes(self):
         # 12/9 23:25 ET (Sean): the three lanes went live (were paper candidates); flagged rows still log to their own file
         from sharp.lane_tiers import PROPS_LIVE_1209, PROPS_TO_PAPER_1210   # 12/10 (Sean): nba_points_under_gap paper
-        self.assertEqual(set(PPL.RULES), set(PROPS_LIVE_1209)); self.assertTrue(set(PPL.RULES) - set(PROPS_TO_PAPER_1210) <= set(LIVE_LANES))
+        self.assertEqual(set(PPL.RULES), set(PROPS_LIVE_1209)); self.assertTrue(set(PPL.RULES) - set(PROPS_TO_PAPER_1210) - set(__import__('sharp.lane_tiers', fromlist=['x']).MOVED_TO_PAPER_1217) <= set(LIVE_LANES))   # 12/17: assists + pass TDs paper
 
     def test_nhl_assists_needs_4pct_either_side(self):
         # Pinnacle 2.00/2.00 -> fair 0.5 each side. 2.06 = +3% (no), 2.10 = +5% (yes)

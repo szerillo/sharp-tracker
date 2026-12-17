@@ -1074,21 +1074,6 @@ def main():
     except Exception as e: print(f"[systems] MLB rule skipped: {e}")
     late_rules(conn, fired, fires_now, view_games)
     json.dump(fired, open(FIRED, 'w'), indent=0)
-    # per-tag forward record from the ledger
-    rec = collections.defaultdict(lambda: dict(n=0, graded=0, w=0, l=0, p=0, pnl=0.0, clv=[], gate=100))
-    for f in FI.load():
-        t = (f.get('rule_tag') or '')
-        if not t.startswith('paper:'): continue
-        if t[6:] in RF.WIND_TAGS:      # 12/16 (Sean): a wind fill on a roofed game is out of the rule card's record too (same rule as bet_log)
-            sp_ = 'cfb' if t[6:].startswith('cfb') else 'nfl'
-            if RF.record_roofed(sp_, sched_rec(sp_, str(f.get('event_id'))), f.get('ts_utc'))[0]: continue
-        s = rec[t[6:]]; s['n'] += 1
-        if f.get('result') in ('W', 'L', 'P'):
-            s['graded'] += 1; s[{'W': 'w', 'L': 'l', 'P': 'p'}[f['result']]] += 1; s['pnl'] += f.get('pnl_units') or 0
-            if f.get('fair_at_close') is not None: s['clv'].append(100 * (f['fair_at_close'] - f['implied']))
-    for s in rec.values():
-        s['clv_avg'] = round(sum(s['clv']) / len(s['clv']), 2) if s['clv'] else None; s['n_clv'] = len(s['clv']); del s['clv']; s['pnl'] = round(s['pnl'], 3)
-        s['published'] = bool(s['graded'] >= s['gate'] and (s['clv_avg'] or 0) > 0)
     # a placed bet stays on the board until its game starts (Sean, 11/4: the NBA unders vanished twice). A rule that is re-checked and
     # no longer holds voids its fill explicitly above; anything else that fired and is not void is shown, even if this run did not
     # re-evaluate its trigger (missing season data, the open line outside the 4-day price window, a skipped sport loop).
@@ -1133,10 +1118,50 @@ def main():
         view_games.append(g); byev[ev_] = g
     attach_untracked(fired, view_games)
     view_games = [g for g in view_games if g['triggers'] or g.get('untracked') or any(f.get('fill_id') for f in g.get('fills', []))]      # a lapsed bet keeps its game on the board
+    # per-tag forward record from the ledger (built after the board so this run's lapsed fills are known)
+    rec = tag_record(view_games)
     json.dump(dict(built=NOW_S, window_h=WINDOW_H, rules={k: dict(v, tag=k, max_h=max_h(k), desc=DESC.get(k, ''), evidence=EVIDENCE.get(k), labs=(dict(id=LABS[k][0], name=LABS[k][1]) if k in LABS else None), wc=(dict(zip(('years', 'w', 'l', 'roi', 'note'), WC[k])) if k in WC else None), labsw=LABW.get(k)) for k, v in RULES.items()}, games=view_games, fired_now=fires_now, record=dict(rec), roof_skips=ROOF_SKIPS, roof_status_errors=RF.ERRORS),
               open(VIEW, 'w'), default=str, separators=(',', ':'))
     print(f"[systems] {len(view_games)} games with triggers (shown up to {VIEW_H}h out, filled {WINDOW_H[0]}-{WINDOW_H[1]}h); {len(fires_now)} new paper fills; tags on file {dict((k, v['n']) for k, v in rec.items())}")
     conn.close()
+
+
+def lapsed_ids(view_games, path=None):
+    """12/17 (Sean): the rule cards' "On this tracker" record drops LAPSED fills (trigger stopped holding before the start), the same
+    set sharp/bet_log.py takes out of the bet log: fill ids in data/state/lapsed_fills.json, minus pre-start fills this run shows live
+    again, plus pre-start fills this run shows lapsed (bet_log writes the file after this script runs; this mirrors its update, read-only)."""
+    try: L = set(json.load(open(path or os.path.join(SD, 'lapsed_fills.json'))))
+    except Exception: L = set()
+    for g in view_games:
+        try: pre = N.parse_ts(g['start_utc']) > NOW
+        except Exception: pre = False
+        if not pre: continue
+        for f in g.get('fills', []):
+            if not f.get('fill_id'): continue
+            if f.get('lapsed'): L.add(f['fill_id'])
+            else: L.discard(f['fill_id'])
+    return L
+
+
+def tag_record(view_games, lapsed=None):
+    """Per-tag forward record from the fills ledger (paper:<tag> rows). Excludes roofed wind fills (12/16) and lapsed fills (12/17)."""
+    lap = lapsed_ids(view_games) if lapsed is None else lapsed
+    rec = collections.defaultdict(lambda: dict(n=0, graded=0, w=0, l=0, p=0, pnl=0.0, clv=[], gate=100))
+    for f in FI.load():
+        t = (f.get('rule_tag') or '')
+        if not t.startswith('paper:'): continue
+        if f.get('fill_id') in lap: continue      # 12/17 (Sean): lapsed = not a bet, out of the card record (same as bet_log)
+        if t[6:] in RF.WIND_TAGS:      # 12/16 (Sean): a wind fill on a roofed game is out of the rule card's record too (same rule as bet_log)
+            sp_ = 'cfb' if t[6:].startswith('cfb') else 'nfl'
+            if RF.record_roofed(sp_, sched_rec(sp_, str(f.get('event_id'))), f.get('ts_utc'))[0]: continue
+        s = rec[t[6:]]; s['n'] += 1
+        if f.get('result') in ('W', 'L', 'P'):
+            s['graded'] += 1; s[{'W': 'w', 'L': 'l', 'P': 'p'}[f['result']]] += 1; s['pnl'] += f.get('pnl_units') or 0
+            if f.get('fair_at_close') is not None: s['clv'].append(100 * (f['fair_at_close'] - f['implied']))
+    for s in rec.values():
+        s['clv_avg'] = round(sum(s['clv']) / len(s['clv']), 2) if s['clv'] else None; s['n_clv'] = len(s['clv']); del s['clv']; s['pnl'] = round(s['pnl'], 3)
+        s['published'] = bool(s['graded'] >= s['gate'] and (s['clv_avg'] or 0) > 0)
+    return rec
 
 
 def late_rules(conn, fired, fires_now, view_games):

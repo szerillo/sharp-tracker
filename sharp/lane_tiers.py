@@ -79,7 +79,24 @@ NO_ALERT_LANES = {
     'nba_momentum': 'alerts off 12/16 (Sean): 48-62, -15.9% at our price, 90% range -32 to -0',
     'tennis_hot_fav': 'alerts off 12/16 (Sean): 40-25, -16.8% at our price, 90% range -30 to -3',
 }
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES))
+# 13. 12/17 (Sean, on research/process/TRACKER_REEVAL_2026-12-16.md): nhl_pl_dog_bigml, nfl_pass_td_gap and nhl_assists_gap -> PAPER for
+# games starting from PAPER_1217_FROM. Earlier games keep their call (the live record is intact). Logging and grading continue (rows still
+# written, graded and shown under 'Paper rules'). Kept live: nhl_sog_under_gap, nba_threes_under_gap, cbb_under_good_over_drop.
+PAPER_1217_FROM = '2026-12-17T09:00:00Z'      # 4 AM ET Thu 12/17
+MOVED_TO_PAPER_1217 = {
+    'nhl_pl_dog_bigml': 'paper 12/17 (Sean): replay holdout -2.7% on 168, live 6-7 (TRACKER_REEVAL_2026-12-16)',
+    'nfl_pass_td_gap': 'paper 12/17 (Sean): replay train -13.8%, holdout +0.7% on 122, live 4-5 (TRACKER_REEVAL_2026-12-16)',
+    'nhl_assists_gap': 'paper 12/17 (Sean): replay holdout -5.2% on 213 (both sides, as the lane bets), live 7-19 (TRACKER_REEVAL_2026-12-16)',
+}
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - set(MOVED_TO_PAPER_1217))
+
+
+def live_at(lane, start):
+    """True when `lane` was a live lane for a game starting at `start` (ISO): in LIVE_LANES, or moved to paper 12/17 and the game started
+    before PAPER_1217_FROM. Props rows are re-checked against the lane list on every build, so this keeps their pre-move live record."""
+    return lane in LIVE_LANES or (lane in MOVED_TO_PAPER_1217 and (start or '') < PAPER_1217_FROM)
+
+
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
 
 
@@ -219,6 +236,10 @@ def apply(b, tennis_events=None, levels=None):
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1216.get(lane) or NO_ALERT_LANES[lane]
         if b.get('src') != 'sharp': b['cat'] = 'paper P'
         return b
+    # 12/17 (Sean, TRACKER_REEVAL_2026-12-16): games from PAPER_1217_FROM -> paper; earlier games keep their call
+    if (b.get('start') or '') >= PAPER_1217_FROM and lane in MOVED_TO_PAPER_1217:
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1217[lane]; b['cat'] = 'paper P'
+        return b
     if lane in MOVED_TO_PAPER:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER[lane]; b['cat'] = 'paper P'
         return b
@@ -248,6 +269,6 @@ def prop_size_u(lane):
 def size(b, size_now):
     """The row's size after the reset: 0.5u for a live props row flagged from PROPS_HALF_FROM, the live size for a promoted lane row, else unchanged."""
     if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
-            and lane_of(b) in LIVE_LANES and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b))
+            and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b))
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now

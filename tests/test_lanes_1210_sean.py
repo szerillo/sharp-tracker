@@ -20,8 +20,9 @@ class Lanes1210(unittest.TestCase):
         self.assertFalse(PPL.is_live(ROW))                      # never reaches the board / auto-bettor as live
 
     def test_assists_and_pass_tds_stay_live(self):
-        self.assertIn('nhl_assists_gap', LT.LIVE_LANES); self.assertIn('nfl_pass_td_gap', LT.LIVE_LANES)
-        self.assertTrue(PPL.is_live(dict(ROW, lane='nhl_assists_gap', market='player_assists', sport='nhl')))
+        # 12/17 (Sean): both lanes -> paper for games from PAPER_1217_FROM; earlier games keep their live call (test_paper_1217)
+        self.assertTrue(LT.live_at('nhl_assists_gap', '2026-12-16T00:00:00Z')); self.assertTrue(LT.live_at('nfl_pass_td_gap', '2026-12-16T00:00:00Z'))
+        self.assertTrue(PPL.is_live(dict(ROW, lane='nhl_assists_gap', market='player_assists', sport='nhl', start='2026-12-16T00:00:00Z')))
 
     def test_pass_td_quarter_unit_others_half(self):
         self.assertEqual(LT.prop_size_u('nfl_pass_td_gap'), 0.25)
