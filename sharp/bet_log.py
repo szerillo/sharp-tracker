@@ -554,10 +554,15 @@ def main():
                              price=round(1 / (p.get('price') or p['pin_price']), 4), won=W_(p.get('won')),
                              bet=f"{p['side'].title()} {p['line']} {({'1h_total': '1H total', '1q_total': '1Q total'}.get(mk) or ((p.get('team_name') or '') + ' team total'))}"))
     pp_ = os.path.join(SD, 'props_paper.jsonl')
+    try:      # 12/17 r2 (Sean): threes-lane rows that yielded to a live threes pilot (same player / stat / side) are not live bets
+        from sharp import props_paper_1217 as P17_; PK_ = P17_.pilot_held_keys()
+    except Exception as ex_: P17_ = None; PK_ = set(); print(f'[bet_log] pilot log unreadable; threes-lane yield not applied to the record: {ex_!r}')
     if os.path.exists(pp_):
         for l in open(pp_):
             p = json.loads(l); live = (p['sport'] == 'nba' and p['market'] == 'player_threes') or (p['sport'] == 'nhl' and p.get('flagged', '') >= '2026-11-06T23:00')   # 11/6 (Sean): NHL saves / shots unders to tier C
-            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=f"{p['sport']}_prop_under_gap" if p['sport'] != 'nba' else ('nba_threes_under_gap' if live else 'nba_prop_under_gap'), sport=p['sport'],
+            yld = bool(live and P17_ and p['sport'] == 'nba' and p['market'] == 'player_threes' and P17_.threes_blocked(p, PK_))
+            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live and not yld else 'paper P', rule=f"{p['sport']}_prop_under_gap" if p['sport'] != 'nba' else ('nba_threes_under_gap' if live else 'nba_prop_under_gap'), sport=p['sport'],
+                             **(dict(yielded_to_pilot=True, yield_note='paper: yielded to the live threes pilot on the same player / stat / side (Sean 12/17: never both)') if yld else {}),
                              event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side='under', line=p['line'],
                              flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')), bet=f"{p['player']} under {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
     # 12/9 23:25 ET (Sean): prop lanes from sharp/props_paper_lanes.py (nhl_assists_gap, nba_points_under_gap, nfl_pass_td_gap). Live rows

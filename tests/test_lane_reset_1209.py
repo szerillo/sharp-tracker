@@ -128,7 +128,7 @@ class MovedToPaper1209(unittest.TestCase):
             # 12/9 23:25 ET (Sean): nhl_assists_gap / nfl_pass_td_gap live; 12/10: nba_points_under_gap -> paper; 12/17 (Sean): assists, pass TDs, nhl_pl_dog_bigml -> paper
             'tennis_serve_fav',                                                    # 12/9 23:40 ET (Sean): live at ATP/WTA main draw; 12/16: kalshi_nhl_flow -> paper
             # 12/17 ~11:00 ET (Sean): nhl_assists_gap back live (Shin rule); three 0.1u pilots
-            'nhl_assists_gap', 'nba_reb_under_star_home_or_dog', 'nba_ast_under_b2b', 'nba_threes_under_dog_b2b'}
+            'nhl_assists_gap', 'nba_threes_under_dog_b2b'}      # 12/17 r2: reb/ast pilots back to paper
 
     def test_live_lanes_exact_set(self):
         self.assertEqual(set(LT.LIVE_LANES), self.LIVE)

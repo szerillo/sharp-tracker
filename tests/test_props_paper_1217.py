@@ -29,7 +29,7 @@ class Paper(unittest.TestCase):
         self.assertEqual(len(lanes), 9)
         # 12/17 later (Sean): only the three 0.1u pilots may be live; the other six stay paper
         self.assertEqual(lanes & set(LT.LIVE_LANES), set(LT.PILOT_1217))
-        self.assertEqual(set(LT.PILOT_1217), {'nba_reb_under_star_home_or_dog', 'nba_ast_under_b2b', 'nba_threes_under_dog_b2b'})
+        self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b'})      # 12/17 r2: reb/ast back to paper
         self.assertEqual(lanes, set(LT.PAPER_LANES_1217))
         for lane in lanes:      # a row NOT stamped pilot_live is paper in every lane, pilots included
             b = dict(rule=lane, src='props', cat='lean C', start='2027-01-05T00:00:00Z')

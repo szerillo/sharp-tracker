@@ -210,7 +210,31 @@ MIN_PRICE = 1.2        # -500 floor, same as tools/betting/props_scan.py
 
 
 def _held_key(r):
-    return (str(r.get('start') or '')[:13], r.get('game'), _nm(r.get('player')), r.get('market'), r.get('side') or 'under')   # start hour: rematches differ
+    return (r.get('game'), _nm(r.get('player')), r.get('market'), r.get('side') or 'under')
+
+
+SAME_GAME_H = 6       # 12/17 r2 review: two rows are the same bet when game / player / stat / side match and starts are within 6 h
+                      # (a start listing that moves across an hour still matches; a rematch days later does not)
+
+
+class Held:
+    """Set of held bets keyed by game / player / stat / side, matched with a start-time tolerance (not an exact start hour)."""
+    def __init__(self, rows=()):
+        self.d = {}
+        for r in rows: self.add(r)
+
+    def add(self, r):
+        self.d.setdefault(_held_key(r), []).append(str(r.get('start') or ''))
+
+    def __contains__(self, r):
+        for s0 in self.d.get(_held_key(r), ()):
+            try:
+                if abs((ts(s0) - ts(str(r.get('start') or ''))).total_seconds()) <= SAME_GAME_H * 3600: return True
+            except Exception:
+                return True          # unparseable start: treat as the same bet (fail closed: no second bet)
+        return False
+
+    def __len__(self): return sum(len(v) for v in self.d.values())
 
 
 def units_1u(r):
@@ -226,9 +250,9 @@ def pilot_decide(rows, new_rows, held_rows=()):
     price >= 1.2; fewer than PILOT_MAX_ROWS earlier live rows in the lane; the lane's graded live rows above PILOT_STOP_UNITS (1u flat);
     no live row (any lane) already on the same game / player / stat / side."""
     from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_1217_FROM, PILOT_MAX_ROWS, PILOT_STOP_UNITS
-    held = {_held_key(r) for r in held_rows if r.get('sport') == 'nba'}
+    held = Held(r for r in held_rows if r.get('sport') == 'nba')
     prior = [r for r in rows if r.get('pilot_live') is True]
-    held |= {_held_key(r) for r in prior}
+    for x in prior: held.add(x)
     for r in new_rows:
         lane = r.get('lane')
         if lane not in PILOT_1217: continue
@@ -242,12 +266,12 @@ def pilot_decide(rows, new_rows, held_rows=()):
         elif not isinstance(r.get('price'), (int, float)) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
         elif len(L) >= PILOT_MAX_ROWS: why = f'pilot stopped: {len(L)} live rows (re-review at {PILOT_MAX_ROWS})'
         elif u <= PILOT_STOP_UNITS: why = f'pilot stopped: live rows {u:+.2f}u at 1u flat (stop at {PILOT_STOP_UNITS:+.0f}u)'
-        elif _held_key(r) in held: why = 'already a live bet on this player / stat / side in this game'
+        elif r in held: why = 'already a live bet on this player / stat / side in this game'
         r['pilot_live'] = why is None
         r['pilot_why'] = why or f'live pilot row {len(L) + 1} of {PILOT_MAX_ROWS} (lane {u:+.2f}u at 1u flat so far)'
         if r['pilot_live']:
             r['tier'] = 'live'; r['paper_only'] = False
-            prior.append(r); held.add(_held_key(r))
+            prior.append(r); held.add(r)
     return new_rows
 
 
@@ -255,6 +279,19 @@ def is_live(r):
     """A row of this log is a real-money bet: stamped pilot_live at flag time and its lane is still live for that game."""
     from sharp.lane_tiers import PILOT_1217, live_at
     return r.get('pilot_live') is True and r.get('lane') in PILOT_1217 and live_at(r.get('lane'), r.get('start'))
+
+
+def pilot_held_keys(path=LOG):
+    """12/17 r2 (Sean): (start hour, game, player, market, side) of every row stamped pilot_live (any grade). A row of the 0.5u threes lane on
+    one of these keys yields: it is not live (props_live board, bet_log), so the two lanes never both bet one player / stat / side.
+    Raises on an unreadable log; callers fail CLOSED (treat every threes-lane row as blocked) rather than open."""
+    # 12/17 r2 review: every row ever stamped pilot_live keeps its player / stat / side, even if its lane is later taken off the pilot list
+    return Held(r for r in load(path) if r.get('pilot_live') is True)
+
+
+def threes_blocked(r, keys):
+    """True when a threes-lane row (props_paper.jsonl) shares a key with a live pilot row."""
+    return dict(r, side=r.get('side') or 'under') in keys
 
 
 def board_rows(now, path=LOG):

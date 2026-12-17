@@ -119,12 +119,14 @@ PILOT_1217_FROM = '2026-12-17T21:00:00Z'
 PILOT_SIZE = 0.1
 PILOT_MAX_ROWS = 100
 PILOT_STOP_UNITS = -5.0       # 1u-flat record units (= -0.5u of real money at 0.1u)
+# 12/17 ~2:25 PM ET (Sean, round 2): nba_reb_under_star_home_or_dog and nba_ast_under_b2b back to PAPER until they improve (no row had been
+# stamped live: the pilot start was still ahead); nba_threes_under_dog_b2b raised to 0.25u. It never shares a player / stat / side with the
+# 0.5u nba_threes_under_gap lane in either direction (props_paper_1217.pilot_decide + props_live threes_blocked + props_scan).
 PILOT_1217 = {
-    'nba_reb_under_star_home_or_dog': 'pilot 12/17 (Sean): 0.1u; train +7.6% / holdout +32.6% (star home), underdog +3.4% / +23.4%',
-    'nba_ast_under_b2b': 'pilot 12/17 (Sean): 0.1u; train +14.7% / holdout +32.0% (68)',
-    'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.1u; train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
+    'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.25u; train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
 }
-PROPS_LANE_SIZE.update({k: PILOT_SIZE for k in PILOT_1217})
+PILOT_LANE_SIZE = {'nba_threes_under_dog_b2b': 0.25}
+PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)))
 
 

@@ -250,7 +250,18 @@ def main():
         if r['sport'] == 'nhl': return PROPS_SPLIT.get(r['market'], 'nhl_prop_under_gap')
         return f"{r['sport']}_prop_under_gap"
     # 12/10 (Sean): live rows carry size_u (units; 1u = $500): 0.5 props default, nfl_pass_td_gap 0.25 (lane_tiers.PROPS_LANE_SIZE).
-    open_ = [dict(r, lane=lane_(r), tier='live', live=True, size_u=prop_size_u(lane_(r))) if lane_(r) in LIVE_LANES else r for r in open_]
+    # 12/17 r2 (Sean): a threes-lane row on the same player / stat / side as a live 0.25u threes pilot (stamped earlier) is NOT live: the two
+    # lanes never both bet it. Unreadable pilot log -> every threes-lane row held off the board this pass (fail closed, printed).
+    try:
+        from sharp import props_paper_1217 as _P17
+        _pk = _P17.pilot_held_keys(); _tb = lambda r: _P17.threes_blocked(r, _pk)
+    except Exception as ex:
+        print(f'[props_live] pilot keys unreadable, threes-lane rows held off the live board this pass: {ex!r}')
+        _tb = lambda r: True
+    def _yield(r):
+        return lane_(r) == 'nba_threes_under_gap' and _tb(r)
+    open_ = [dict(r, lane=lane_(r), tier='live', live=True, size_u=prop_size_u(lane_(r))) if lane_(r) in LIVE_LANES and not _yield(r)
+             else (dict(r, lane=lane_(r), yielded_to_pilot=True) if lane_(r) in LIVE_LANES else r) for r in open_]
     # 12/9 (Kirk bet-sprint): prop lanes from sharp/props_paper_lanes.py log to their own file (CLV log kept there). Run BEFORE the board is
     # written; any failure is printed and swallowed, so the board above cannot change. 12/9 23:25 ET (Sean): their rows that pass
     # props_paper_lanes.is_live (lane in LIVE_LANES, fresh Pinnacle, positive strict-fair edge) go on the board with live true; others stay off it.
