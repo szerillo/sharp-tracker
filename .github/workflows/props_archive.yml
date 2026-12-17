@@ -8,6 +8,8 @@ name: props archive (daily)
 #   extra    alternates + markets never pulled (turnovers, goals, TDs, tackles), from 2026-09-01        -> <sport>_props_extra.jsonl.gz
 # Resumable: games already in a file are skipped, so the first run is the backfill and later runs pull only new finals.
 # Budget: --floor 12000000 stops every pull once Odds API credits fall under 12M (14.97M on 12/10: at most ~20% can go here).
+# Dec 16 (Kirk, odds api H1): floor now 1,000,000 so this keeps running after the history pulls (they left ~1.34M that expires at the
+# Jan 3-4 renewal) and still works if the plan drops to 5M. The backfill is done; steady state is a few thousand credits a day.
 # Backfill estimate ~1.1M credits; steady state ~5-6k a day in season. The push trigger runs it once when this file lands on main.
 on:
   schedule:
@@ -89,7 +91,7 @@ jobs:
           pull() {      # $1 label, rest = oddsapi_derivs.py args; loops past the 30-minute checkpoint timeout until finished
             label=$1; shift
             while [ $(date +%s) -lt $END ]; do
-              rc=0; timeout 1800 python3 loggers/oddsapi_derivs.py $sp --props "$@" --newest-first --floor 12000000 || rc=$?
+              rc=0; timeout 1800 python3 loggers/oddsapi_derivs.py $sp --props "$@" --newest-first --floor 1000000 || rc=$?
               push "$label" || return 1
               [ $rc -eq 124 ] || return $rc
             done

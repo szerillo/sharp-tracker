@@ -22,7 +22,7 @@ API = 'https://api.the-odds-api.com/v4/sports/basketball_wncaab/odds'
 BOOKS = 'draftkings,fanduel,williamhill_us,betrivers,fanatics,espnbet,betonlineag,lowvig'      # eight books = one credit
 SEAN = {'draftkings': 'DK', 'fanduel': 'FD', 'williamhill_us': 'Caesars', 'betrivers': 'BetRivers', 'fanatics': 'Fanatics', 'espnbet': 'theScore'}
 SKIP = ('betmgm',)                                                                                 # never bettable, never in the median
-FIRE_MIN, THROTTLE_MIN, FLOOR = 40, 18, 2_950_000
+FIRE_MIN, THROTTLE_MIN, FLOOR = 40, 18, 1_000_000   # Dec 16: was 2.95M; 1M keeps it running after the history pulls and on a 5M plan
 NOW = dt.datetime.now(dt.timezone.utc)
 
 
