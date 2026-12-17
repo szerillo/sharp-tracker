@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T15:18:36Z",
+ "built": "2026-12-17T15:34:41Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -38,16 +38,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.6782,
-   "inside_fair": false,
+   "fair_board": 0.7317,
+   "inside_fair": true,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.6782,
+    "at": "2026-12-17T14:26:12Z",
+    "fair": 0.7317,
     "q": {
-     "Novig": 0.6865,
-     "DK": 0.6904,
-     "Caesars": 0.697,
-     "Kalshi": 0.705
+     "Novig": 0.7408,
+     "DK": 0.7494,
+     "Kalshi": 0.7535,
+     "Caesars": 0.7561
     }
    }
   },
@@ -85,16 +85,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5376,
+   "fair_board": 0.5391,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.5376,
+    "at": "2026-12-17T14:27:27Z",
+    "fair": 0.5391,
     "q": {
      "Novig": 0.5475,
      "Kalshi": 0.5574,
-     "FD": 0.5614,
-     "DK": 0.5652
+     "DK": 0.5652,
+     "Caesars": 0.5652
     }
    }
   },
@@ -132,14 +132,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.5502,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": null,
+    "at": "2026-12-17T14:26:12Z",
+    "fair": 0.5502,
     "q": {
-     "Kalshi": 0.5772,
-     "Novig": 0.5823
+     "Novig": 0.5624,
+     "DK": 0.5633,
+     "Caesars": 0.5745,
+     "Kalshi": 0.5772
     }
    }
   },
@@ -177,16 +179,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5016,
-   "inside_fair": true,
+   "fair_board": 0.4871,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.5016,
+    "at": "2026-12-17T14:27:27Z",
+    "fair": 0.4871,
     "q": {
-     "Novig": 0.5125,
-     "FD": 0.5238,
-     "Kalshi": 0.5275,
-     "DK": 0.5349
+     "Novig": 0.4925,
+     "Kalshi": 0.5075,
+     "DK": 0.5238,
+     "Caesars": 0.5238
     }
    }
   },
@@ -227,12 +229,11 @@
    "inside_fair": false,
    "fair_board": 0.2823,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.2823,
+    "at": "2026-12-17T14:27:27Z",
+    "fair": 0.2898,
     "q": {
-     "Kalshi": 0.2941,
-     "Novig": 0.2962,
-     "DK": 0.3077
+     "Novig": 0.3012,
+     "Kalshi": 0.3147
     }
    }
   },
@@ -314,13 +315,13 @@
    "inside_fair": false,
    "fair_board": 0.1301,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.1483,
+    "at": "2026-12-17T14:26:29Z",
+    "fair": 0.1532,
     "q": {
-     "Novig": 0.1589,
-     "FD": 0.1613,
-     "Caesars": 0.1667,
-     "Kalshi": 0.1694
+     "FD": 0.1587,
+     "Novig": 0.164,
+     "Kalshi": 0.1694,
+     "Caesars": 0.1739
     }
    }
   },
@@ -403,7 +404,14 @@
    "grade": "watch",
    "fair_board": null,
    "inside_fair": null,
-   "books": null
+   "books": {
+    "at": "2026-12-17T14:26:12Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.4223,
+     "Kalshi": 0.4472
+    }
+   }
   },
   {
    "cond": "0x024b6ea96f2b04a86e658970ec4fb359f3000300000000000000000000000000",
@@ -421,7 +429,7 @@
    "best_rank": 43,
    "usd": 220,
    "paid": 0.56,
-   "ask": 0.61,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/bun-aug-scp-2026-12-19",
    "other": null,
@@ -442,7 +450,7 @@
    "fair_board": 0.5869,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
+    "at": "2026-12-17T14:26:24Z",
     "fair": 0.5869,
     "q": {
      "Novig": 0.6122,
@@ -450,6 +458,33 @@
      "FD": 0.6296
     }
    }
+  },
+  {
+   "cond": "0x02c5487648bbb6e8155fdd420b9c27ab0e000300000000000000000000000000",
+   "slug": "bun-elv-hsv-2026-12-19",
+   "title": "SV 07 Elversberg vs. Hamburger SV",
+   "mtype": "ml",
+   "start": "2026-12-19T14:30:00Z",
+   "bet": "Will SV 07 Elversberg win on 2026-12-19: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-17T15:21:04Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 71,
+   "usd": 258,
+   "paid": 0.54,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/bun-elv-hsv-2026-12-19",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x0209e22f7f87afebfaef7de660e9260b18000300000000000000000000000000",
@@ -485,15 +520,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.5368,
+   "fair_board": 0.5343,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.5368,
+    "at": "2026-12-17T14:26:24Z",
+    "fair": 0.5343,
     "q": {
-     "Novig": 0.5524,
+     "Novig": 0.5475,
      "DK": 0.5556,
-     "Kalshi": 0.5673,
+     "Kalshi": 0.5574,
      "FD": 0.5833
     }
    }
@@ -576,13 +611,13 @@
    "inside_fair": false,
    "fair_board": 0.5845,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.5864,
+    "at": "2026-12-17T14:26:29Z",
+    "fair": 0.5942,
     "q": {
-     "Novig": 0.5973,
-     "DK": 0.5984,
-     "FD": 0.6032,
-     "Caesars": 0.6063
+     "Novig": 0.6022,
+     "FD": 0.6063,
+     "Caesars": 0.6139,
+     "DK": 0.6154
     }
    }
   },
@@ -626,12 +661,12 @@
    "inside_fair": false,
    "fair_board": 0.5298,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.5298,
+    "at": "2026-12-17T14:26:29Z",
+    "fair": 0.5446,
     "q": {
-     "Novig": 0.5425,
-     "FD": 0.5455,
-     "Kalshi": 0.5474
+     "FD": 0.5495,
+     "Novig": 0.5624,
+     "Kalshi": 0.5673
     }
    }
   },
@@ -791,11 +826,11 @@
    "inside_fair": false,
    "fair_board": 0.4991,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
+    "at": "2026-12-17T14:26:29Z",
     "fair": null,
     "q": {
-     "Kalshi": 0.5872,
-     "Novig": 0.5873
+     "Novig": 0.5823,
+     "Kalshi": 0.5872
     }
    }
   },
@@ -842,8 +877,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.6877,
-   "inside_fair": true,
+   "fair_board": 0.6186,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -950,7 +985,7 @@
    "best_rank": 24,
    "usd": 800,
    "paid": 0.55,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
@@ -959,7 +994,7 @@
     "usd": 855,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.51,
+   "exit_bid": 0.52,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
@@ -1113,16 +1148,16 @@
    ],
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.4231,
+   "fair_board": 0.4281,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-17T02:57:57Z",
-    "fair": 0.4231,
+    "at": "2026-12-17T14:26:29Z",
+    "fair": 0.4281,
     "q": {
-     "Caesars": 0.431,
-     "FD": 0.4348,
-     "Novig": 0.4374,
-     "DK": 0.4425
+     "DK": 0.4367,
+     "Caesars": 0.4386,
+     "Novig": 0.4424,
+     "FD": 0.4464
     }
    }
   }
