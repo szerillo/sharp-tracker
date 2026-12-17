@@ -165,19 +165,21 @@
 .rb-title{font-weight:600}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.rtab td,.rtab th{padding:4px 8px}.rtab tr.click{cursor:pointer}
 .badge.b-tier{background:var(--panel2);border:1px solid var(--line);font-weight:600}.notcounted{opacity:.55}
   /* 12/17 racing-flag motif (Sean, SEAN_DECISIONS_2026-12-15.md, colorblind update). Display only. Every state has its own SHAPE and a
-     text label; colour is only a second cue and uses blue / orange / black / grey, never green against red or yellow. */
-  :root{--rf-blue:#1d5fd1;--rf-blue-ink:#123f8f;--rf-orange:#c2410c;--rf-grey:#6b6b6b;--rf-black:#111}
-  [data-theme=dark]{--rf-blue:#5b9bff;--rf-blue-ink:#8fbaff;--rf-orange:#ff9a52;--rf-grey:#a3a3a3;--rf-black:#000}
+     text label; colour is only a second cue. v2 (Sean 12/17 evening): BET = dark GREEN flag + check, PAPER / WATCH / WAIT = light BLUE
+     flag + pause bars (no more hollow/dashed), NO = black flag + white slash. Green is dark and blue is light so they also differ in
+     brightness for red-green colourblind eyes; check vs pause vs slash and the words carry the meaning. */
+  :root{--rf-blue:#1d5fd1;--rf-blue-ink:#123f8f;--rf-orange:#c2410c;--rf-grey:#6b6b6b;--rf-black:#111;--rf-green:#1a7f37;--rf-green-ink:#11602a;--rf-pause:#6aaaf4;--rf-pause-ink:#1d5fd1;--rf-pause-bar:#0b2f66}
+  [data-theme=dark]{--rf-blue:#5b9bff;--rf-blue-ink:#8fbaff;--rf-orange:#ff9a52;--rf-grey:#a3a3a3;--rf-black:#000;--rf-green:#1f8a3e;--rf-green-ink:#6fd08c;--rf-pause:#9ccaff;--rf-pause-ink:#9ccaff;--rf-pause-bar:#0b2f66}
   .pos,.pk-up{color:var(--rf-blue-ink)!important} .neg,.pk-down{color:var(--rf-orange)!important}
   .rf{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:700;vertical-align:middle;line-height:1}
   .rf-ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle} .rf-ic.rf-w2{width:26px}
   .rf-win .rf-t{color:var(--rf-blue-ink)} .rf-loss .rf-t{color:var(--rf-orange)} .rf-push .rf-t{color:var(--rf-grey)}
-  .rf-bet .rf-t{color:var(--rf-blue-ink)} .rf-paper .rf-t{color:var(--rf-grey)} .rf-no .rf-t{color:var(--text,#111)}
+  .rf-bet .rf-t{color:var(--rf-green-ink)} .rf-paper .rf-t{color:var(--rf-pause-ink)} .rf-no .rf-t{color:var(--text,#111)}
   .rf-nol{white-space:nowrap} .rf-nol::before{content:attr(data-l);font-weight:700}
-  /* board action chips: solid blue flag BET · hollow flag (dashed box) PAPER / WATCH / WAIT · black flag with a white slash, black box, NO */
+  /* board action chips: green flag + check BET · blue flag + pause bars PAPER / WATCH / WAIT · black flag with a white slash, black box, NO */
   .act.rf-on,.slipt .c-when span.act.rf-on,.slipt .c-when span.rf-nol{display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;max-width:none!important}
-  .act.rf-on.rf-k-bet{color:var(--rf-blue-ink)!important;border:2px solid var(--rf-blue)!important;background:transparent!important}
-  .act.rf-on.rf-k-paper{color:var(--rf-grey)!important;border:2px dashed var(--rf-grey)!important;background:transparent!important}
+  .act.rf-on.rf-k-bet{color:var(--rf-green-ink)!important;border:2px solid var(--rf-green)!important;background:transparent!important}
+  .act.rf-on.rf-k-paper{color:var(--rf-pause-ink)!important;border:2px solid var(--rf-pause)!important;background:transparent!important}
   .act.rf-on.rf-k-no{color:#fff!important;border:2px solid var(--rf-black)!important;background:var(--rf-black)!important}
   [data-theme=dark] .act.rf-on.rf-k-no{border-color:#e6e6e6!important}
   .tag-with{color:var(--rf-blue-ink)!important}
@@ -189,8 +191,7 @@
   .rf-legend b.rf-lh{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
   .rf-legend .rf small{font-weight:400;color:var(--muted,#666);margin-left:2px}
   .gcard .ghead .rf{margin-right:4px;padding:2px 6px;color:#111;background:#fff;border:1.5px solid #fff} .gcard .ghead .rf-t{font-size:11px;letter-spacing:.04em}
-  .gcard .ghead .rf-bet .rf-t{color:var(--rf-blue-ink)} .gcard .ghead .rf-paper{background:transparent;color:#e6e6e6;border:1.5px dashed #e6e6e6} .gcard .ghead .rf-paper .rf-t{color:#e6e6e6}
-  [data-theme=dark] .gcard .ghead .rf-bet .rf-t{color:#123f8f}
+  .gcard .ghead .rf-bet .rf-t{color:#11602a} .gcard .ghead .rf-paper .rf-t{color:#1d5fd1}
   @media (max-width:760px){.slipt .c-when{flex-wrap:wrap} .rf-legend{gap:5px 12px;font-size:12px;padding:6px 9px}}
 </style>
 
@@ -230,18 +231,19 @@ const ET = iso => new Date(iso).toLocaleString('en-US', {timeZone: 'America/New_
 let D = null, E = null, MV = null, SY = null, FL = null, TW = null, SN = null, SA = null, BL = null, AU = null, tab = new URLSearchParams(location.search).get('tab') || 'today';
 // 12/17 (Sean, research/process/SEAN_DECISIONS_2026-12-15.md, colorblind update): racing-flag motif. DISPLAY ONLY: nothing here reads or
 // changes a bet, a size, a lane or the bet log. Shape first, label always, colour last (blue / orange / black / grey):
-//   BET = solid blue flag · PAPER / WATCH / WAIT = hollow flag (outline only) · NO (don't, dropped, held, signal against) = black flag
-//   with a white slash · W = checkered flag + check mark · L = an X · P (push) = grey dash.
+//   v2 (Sean 12/17 evening: "should be green; hollow is weird; blue means pause"): BET = dark green flag + white check mark ·
+//   PAPER / WATCH / WAIT = light blue flag + two pause bars · NO (don't, dropped, held, signal against) = black flag with a white slash ·
+//   W = checkered flag + check mark · L = an X · P (push) = grey dash. Every state = its own shape + its word.
 const RF_POLE = '<rect x="2" y="1" width="1.6" height="14" rx=".4" fill="currentColor"/>';
 const RF_SVG = {
-  bet: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M3.6 2H14.5l-2.8 3.5 2.8 3.5H3.6z" fill="var(--rf-blue)" stroke="var(--rf-blue-ink)" stroke-width=".9"/></svg>`,
-  paper: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M4.3 2.6H13.3l-2.4 2.9 2.4 2.9H4.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  bet: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M3.6 1.4H15v8.4H3.6z" fill="var(--rf-green)" stroke="var(--rf-green-ink)" stroke-width=".7"/><path d="M6 5.7l2 2 4.2-4.6" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  paper: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M3.6 1.4H15v8.4H3.6z" fill="var(--rf-pause)" stroke="var(--rf-pause-bar)" stroke-width=".7"/><path d="M7.4 3.3v4.6M11.2 3.3v4.6" stroke="var(--rf-pause-bar)" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   no: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<rect x="3.6" y="1.6" width="11" height="7.8" fill="#111" stroke="currentColor" stroke-width=".8"/><path d="M5.2 8.3 13 2.7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>`,
   win: `<svg class="rf-ic rf-w2" viewBox="0 0 26 16" aria-hidden="true">${RF_POLE}<rect x="3.6" y="1.6" width="10.4" height="7.8" fill="#fff"/><path d="M3.6 1.6h2.6v3.9H3.6zM8.8 1.6h2.6v3.9H8.8zM6.2 5.5h2.6v3.9H6.2zM11.4 5.5H14v3.9h-2.6z" fill="#111"/><rect x="3.6" y="1.6" width="10.4" height="7.8" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M16.5 8.6l2.8 3 5.4-7.4" fill="none" stroke="var(--rf-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   loss: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="var(--rf-orange)" stroke-width="3" stroke-linecap="round"/></svg>`,
   push: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="6.6" width="11" height="2.8" rx="1" fill="var(--rf-grey)"/></svg>`,
 };
-const RF_TITLE = {bet: 'Bet: solid flag', paper: 'Paper / watch: hollow flag, no units', no: "Don't bet: dropped, held or a signal against", win: 'Win', loss: 'Loss', push: 'Push'};
+const RF_TITLE = {bet: 'Bet: green flag with a check mark', paper: 'Paper / watch / wait: blue flag with pause bars, no units', no: "Don't bet: dropped, held or a signal against", win: 'Win', loss: 'Loss', push: 'Push'};
 const RF = (k, label, title) => `<span class="rf rf-${k}" title="${title || RF_TITLE[k]}">${RF_SVG[k]}<span class="rf-t">${label}</span></span>`;
 const RFres = won => won === 1 ? RF('win', 'W') : won === 0 ? RF('loss', 'L') : won === 0.5 ? RF('push', 'P') : '';
 const RF_LEGEND = () => `<div class="rf-legend" role="note" aria-label="Flag key"><b class="rf-lh">Flags</b>${RF('bet', 'BET', ' ')}${RF('paper', 'PAPER', ' ')}<span class="rf rf-no">${RF_SVG.no}<span class="rf-t">NO</span><small>don't · dropped · against</small></span>${RF('win', 'W', ' ')}${RF('loss', 'L', ' ')}${RF('push', 'P', ' ')}<small class="dim">shape + label carry the meaning, colour is extra</small></div>`;
@@ -256,11 +258,11 @@ function rfDecorate(root) {
     el.insertAdjacentHTML('afterbegin', RF_SVG[k] + (k === 'no' ? '<span class="rf-nol" data-l="NO&nbsp;·" aria-hidden="true"></span>' : ''));
     if (k === 'no') el.setAttribute('aria-label', 'NO, ' + el.textContent.trim());
   });
-  // in-row alerts: held / against / dropped = black slashed flag; price gone, lapsed, waiting, caution = hollow flag; fits = solid flag ("was there" price notes stay plain text, recoloured blue)
+  // in-row alerts: held / against / dropped = black slashed flag; price gone, lapsed, waiting, caution = blue pause flag; fits = green check flag ("was there" price notes stay plain text, recoloured blue)
   (root || document).querySelectorAll('.stat:not(.rf-on), .tag-against:not(.rf-on)').forEach(el => {
     const c = el.classList, t = (el.textContent || '').toLowerCase();
     if (/^(in progress|awaiting result|awaiting score|awaiting|open|in play)$/.test(t.trim())) return;   // bet-tracker state words, not flags
-    const k = c.contains('stat-fit') ? 'bet' : c.contains('stat-held') || /held|dropped|no size|not a bet|conflict|against:|against,|against your|sharps against|signal against|other side/.test(t) ? 'no' : 'paper';   // price moves, caution, checks = hollow (watch)
+    const k = c.contains('stat-fit') ? 'bet' : c.contains('stat-held') || /held|dropped|no size|not a bet|conflict|against:|against,|against your|sharps against|signal against|other side/.test(t) ? 'no' : 'paper';   // price moves, caution, checks = blue pause flag (watch)
     el.classList.add('rf-on', 'rf-k-' + k); el.insertAdjacentHTML('afterbegin', RF_SVG[k]);
   });
 }
