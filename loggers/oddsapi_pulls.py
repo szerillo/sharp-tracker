@@ -304,7 +304,9 @@ def cmd_run():
     from sharp.log_rotate import rotate_gz
     if not KEY: raise SystemExit('ODDS_API_KEY not set')
     pull = int(arg('--pull')); sh = arg('--shard'); floor = int(arg('--floor'))
-    if floor < 1500000: raise SystemExit('[pulls] --floor must be at least 1,500,000 (brief hard rule)')
+    # Dec 16 (Sean OK'd spending the room to finish pull 6): pull 6 alone may go down to 1,300,000 (needed ~160k + 10% buffer); every
+    # other pull keeps the brief's 1,500,000 hard rule.
+    if floor < (1300000 if pull == 6 else 1500000): raise SystemExit('[pulls] --floor too low: 1,500,000 minimum (pull 6 only: 1,300,000)')
     name, kind, sports, mk, rg, bk = PULLS[pull]; S = load_sched(); now = dt.datetime.now(UTC)
     sp, G = shard_games(pull, sh, S, now); key = sports[sp]
     lv = 0 if '--upgrade' in sys.argv else trim_levels().get(f'p{pull}:{sh}', 0)

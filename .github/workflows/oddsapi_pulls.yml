@@ -6,27 +6,42 @@ name: odds api pulls 1-6 (historical, Dec 2026)
 #           same pull (unfinished), or the next pull (all shards done), or stops (floor reached / no progress in a pass) with an alert.
 #   After pull 6, pull 1 runs again with upgrade=1: the seasons trimmed to a thinner grid get the full hourly grid with whatever is left.
 # Output: data/archive/<sport>/p<N>_*.jsonl.gz; done keys data/archive/_done/; status data/archive/_status/. Resumable and idempotent.
-# Launch: the push trigger runs pull 0 once when this file lands on main (then the chain dispatches itself with the workflow token).
+# Launch (Dec 16 launch done): editing this file no longer starts anything. To start or resume a pull without the Actions UI, push
+# .github/oddsapi_resume.json ({"pull": "6", "chain": "0", "floor": "1325000", "upgrade": "0"}): the `resume` job dispatches it.
+# chain 0 = finish this pull only (unfinished passes still re-dispatch themselves); chain 1 = then start the next pull.
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/oddsapi_pulls.yml']
+    paths: ['.github/oddsapi_resume.json']
   workflow_dispatch:
     inputs:
       pull: {description: '0 = schedule + estimate, 1-6 = pull', required: true, default: '0'}
       chain: {description: '1 = start the next pull when this one finishes', required: false, default: '1'}
       upgrade: {description: '1 = pull 1 at the full grid for trimmed seasons', required: false, default: '0'}
       done_before: {description: 'done count at the start of this pass (stall check; set by the chain)', required: false, default: '-1'}
+      floor: {description: 'credit floor (1,500,000; pull 6 only may go to 1,300,000)', required: false, default: '1500000'}
 permissions:
   contents: write
   actions: write
   issues: write
 concurrency: {group: oddsapi-pulls, cancel-in-progress: false}
 env:
-  FLOOR: '1500000'
+  FLOOR: ${{ inputs.floor || '1500000' }}
 jobs:
+  resume:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: .github, sparse-checkout-cone-mode: false}
+      - name: dispatch the pull named in .github/oddsapi_resume.json
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          r=.github/oddsapi_resume.json; cat $r
+          v() { python3 -c "import json,sys; print(json.load(open('$r')).get(sys.argv[1], sys.argv[2]))" "$1" "$2"; }
+          gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=$(v pull 6) -f chain=$(v chain 0) -f upgrade=$(v upgrade 0) -f floor=$(v floor 1500000) -f done_before=-1
   prep:
-    if: (inputs.pull || '0') == '0'
+    if: github.event_name == 'workflow_dispatch' && (inputs.pull || '0') == '0'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
@@ -60,7 +75,7 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=1 -f chain=1
   plan:
-    if: (inputs.pull || '0') != '0'
+    if: github.event_name == 'workflow_dispatch' && (inputs.pull || '0') != '0'
     runs-on: ubuntu-latest
     outputs: {shards: '${{ steps.s.outputs.shards }}', done: '${{ steps.s.outputs.done }}'}
     steps:
@@ -121,7 +136,7 @@ jobs:
           [ $rc -eq 0 ] || [ $rc -eq 2 ] || [ $rc -eq 3 ] || [ $rc -eq 124 ]
   next:
     needs: [plan, pull]
-    if: always() && (inputs.pull || '0') != '0'
+    if: always() && github.event_name == 'workflow_dispatch' && (inputs.pull || '0') != '0'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -148,13 +163,15 @@ jobs:
           alert() { echo "::error::$1"
             gh issue create -R "$GITHUB_REPOSITORY" --title "ODDS API PULLS: $1" --body "Run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Credits left: $left" || true
             [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Odds API pulls" -H "Priority: high" -d "$1 (credits left $left) ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true; }
-          go() { gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=$1 -f chain=1 -f upgrade=$2 -f done_before=-1; }
-          if [ "${{ inputs.chain || '1' }}" != "1" ]; then echo "chain off"; exit 0; fi
+          CH=${{ inputs.chain || '1' }}
+          go() { F=$FLOOR; [ "$1" != "$P" ] && F=1500000     # a lowered floor only carries to re-runs of the same pull
+            gh workflow run oddsapi_pulls.yml -R "$GITHUB_REPOSITORY" --ref main -f pull=$1 -f chain=$CH -f upgrade=$2 -f floor=$F -f done_before=-1; }
           case "$d" in
-            floor) alert "pull $P stopped at the 1.5M credit floor; later pulls not started"; exit 0 ;;
+            floor) alert "pull $P stopped at the $FLOOR credit floor; later pulls not started"; exit 0 ;;
             stall) alert "pull $P made no progress in a pass; stopped (needs a look)"; exit 1 ;;
             again) go $P $UP ;;
             next)
+              if [ "$CH" != "1" ]; then echo "pull $P finished; chain off, nothing else started"; exit 0; fi
               if [ "$UP" = "1" ]; then echo "all pulls and the pull-1 upgrade finished"; exit 0; fi
               if [ $P -lt 6 ]; then go $((P + 1)) 0; else go 1 1; fi ;;
           esac
