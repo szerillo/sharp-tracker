@@ -75,6 +75,20 @@ class PriceGuard(unittest.TestCase):
             P.look([r], game({'Hal Bad': None}, {'Hal Bad': 1.93}), NOW)
         self.assertEqual(r['looks'][-1].get('price'), 1.93)
 
+    def test_bad_pinnacle_quote_skips_player_not_line_shift(self):
+        # review r1: Pinnacle 1.5 under bad, 2.5 two-way -> must NOT bet the 2.5 alt line, and must not log a no-Pinnacle paper row
+        d = ev({('player_threes', 'Ida Alt'): {'pinnacle': {('over', 1.5): 1.9, ('under', 1.5): None, ('over', 2.5): 3.0, ('under', 2.5): 1.4},
+                                               'draftkings': {('over', 2.5): 2.8, ('under', 2.5): 1.42}},
+                ('player_threes', 'Jo Ok'): {'pinnacle': dict(PIN), 'draftkings': {('over', 1.5): 1.7, ('under', 1.5): 1.9}}})
+        with contextlib.redirect_stdout(io.StringIO()): rows = P.flag('nba', d, NOW, set(), ctx(**DOG_B2B))
+        self.assertNotIn('Ida Alt', {r['player'] for r in rows if r['lane'] in (LANE, LANE + '_nopin')})
+        self.assertIn('Jo Ok', pilot(rows))
+
+    def test_pilot_decide_floor_fails_safe(self):
+        from test_prop_promote_1217 import prow
+        for bad in (float('inf'), float('nan'), '1.9', None, True):
+            r = prow(lane=LANE, price=bad); P.pilot_decide([], [r]); self.assertIs(r['pilot_live'], False, bad)
+
 
 if __name__ == '__main__':
     unittest.main()

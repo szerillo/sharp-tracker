@@ -142,6 +142,7 @@ def quotes(d, warn=False):
                 if not good_price(o.get('price')):
                     if warn: print(f"[props_paper_1217] WARNING bad price skipped: {d.get('id')} {b['key']} {m['key']} {o.get('description')} "
                                    f"{o['name'].lower()} {o['point']} price={o.get('price')!r}")
+                    q['bad'] = True       # review r1: marks the book; main / nopin lanes skip a player whose Pinnacle had a bad quote
                     continue
                 q[(o['name'].lower(), o['point'])] = o['price']
     return Q
@@ -233,6 +234,7 @@ def flag(sp, d, now, seen, ctx):
         for (mk, player), BB in sorted(Q.items(), key=lambda x: (x[0][0], str(x[0][1]))):
             if mk != R['market']: continue
             P = BB.get('pinnacle') or {}
+            if P.get('bad') and R['mode'] in ('main', 'nopin'): continue      # review r1: a bad Pinnacle quote can't shift the main line or fake 'no Pinnacle'
             if R['mode'] == 'nopin':          # 12/17: only players Pinnacle does NOT price
                 try: _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, out)
                 except Exception as ex: print(f'[props_paper_1217] nopin row skipped ({player}): {ex!r}')      # paper lane: never stops the pass
@@ -325,7 +327,7 @@ def pilot_decide(rows, new_rows, held_rows=()):
         elif r.get('reference_only'): why = 'reference-only lane'
         elif (r.get('flagged') or '') < PILOT_1217_FROM or (r.get('start') or '') < PILOT_1217_FROM: why = 'before the pilot start'
         elif r.get('pin_age_min') is None or r['pin_age_min'] > PIN_MAX_AGE_MIN: why = f"Pinnacle quote age {r.get('pin_age_min')} min (needs <= {PIN_MAX_AGE_MIN})"
-        elif not isinstance(r.get('price'), (int, float)) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
+        elif not good_price(r.get('price')) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
         elif len(L) >= PILOT_MAX_ROWS: why = f'pilot stopped: {len(L)} live rows (re-review at {PILOT_MAX_ROWS})'
         elif u <= PILOT_STOP_UNITS: why = f'pilot stopped: live rows {u:+.2f}u at 1u flat (stop at {PILOT_STOP_UNITS:+.0f}u)'
         elif r in held: why = 'already a live bet on this player / stat / side in this game'
