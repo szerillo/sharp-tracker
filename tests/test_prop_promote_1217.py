@@ -196,5 +196,43 @@ class Round2(unittest.TestCase):
         self.assertIn("cat='lean C' if live and not yld else 'paper P'", bl)
 
 
+
+class NoPinnacle(unittest.TestCase):
+    """12/17 (Sean): threes unders for players Pinnacle doesn't price, dog on a b2b: PAPER sub-lane (backtest failed the pilot bar)."""
+    def _d(self, pin=False):
+        def ou(desc, ln, o, u): return [dict(name='Over', description=desc, point=ln, price=o), dict(name='Under', description=desc, point=ln, price=u)]
+        bm = [dict(key='draftkings', markets=[dict(key='player_threes', outcomes=ou('Bob Bench', 0.5, 1.80, 2.00))]),
+              dict(key='fanduel', markets=[dict(key='player_threes', outcomes=ou('Bob Bench', 0.5, 1.83, 1.95))]),
+              dict(key='betmgm', markets=[dict(key='player_threes', outcomes=ou('Bob Bench', 0.5, 1.85, 1.95))])]
+        if pin: bm.append(dict(key='pinnacle', markets=[dict(key='player_threes', outcomes=ou('Bob Bench', 0.5, 1.90, 1.92))]))
+        return dict(id='e', home_team='H', away_team='A', commence_time='2026-12-18T01:00:00Z', bookmakers=bm)
+
+    def test_paper_only(self):
+        lane = 'nba_threes_under_dog_b2b_nopin'
+        self.assertIn(lane, P.LANES); self.assertIn(lane, LT.PAPER_LANES_1217); self.assertNotIn(lane, LT.LIVE_LANES)
+        self.assertNotIn(lane, LT.PILOT_1217)
+        b = LT.apply(dict(rule=lane, src='props', cat='lean C', start=AFTER, pilot_live=True)); self.assertEqual(b['cat'], 'paper P')
+
+    def test_flags_only_without_pinnacle(self):
+        now = dt.datetime(2026, 12, 18, 0, 30, tzinfo=dt.timezone.utc)
+        ctx = dict(team_of=lambda p: 'away', favorite='home', b2b=dict(away=True, home=False), total=220)
+        rows = [r for r in P.flag('nba', self._d(), now, set(), ctx) if r['lane'] == 'nba_threes_under_dog_b2b_nopin']
+        self.assertEqual(len(rows), 1); r = rows[0]
+        self.assertEqual((r['line'], r['side'], r['book'], r['price'], r['cons_books']), (0.5, 'under', 'DK', 2.00, 3))
+        self.assertFalse(r['live']); self.assertTrue(r['paper_only']); P.pilot_decide([], [r]); self.assertNotIn('pilot_live', r)
+        self.assertEqual([r for r in P.flag('nba', self._d(pin=True), now, set(), ctx) if r['lane'] == 'nba_threes_under_dog_b2b_nopin'], [])
+        # review: a bad consensus-only quote (0 / None) must not raise or stop the pass, and the pilot still flags
+        bad = self._d(); bad['bookmakers'][2]['markets'][0]['outcomes'][0]['price'] = 0
+        r2 = [r for r in P.flag('nba', bad, now, set(), ctx) if r['lane'] == 'nba_threes_under_dog_b2b_nopin']
+        self.assertEqual(len(r2), 1); self.assertEqual(r2[0]['cons_books'], 2)
+        bad['bookmakers'][0]['markets'][0]['outcomes'][1]['price'] = None
+        P.flag('nba', bad, now, set(), ctx)        # no exception
+        pd = self._d(pin=True)
+        pd['bookmakers'][2]['markets'][0]['outcomes'][0]['price'] = 0
+        self.assertTrue(any(r['lane'] == 'nba_threes_under_dog_b2b' for r in P.flag('nba', pd, now, set(), ctx)))
+        fav = dict(ctx, favorite='away')
+        self.assertEqual([r for r in P.flag('nba', self._d(), now, set(), fav) if r['lane'] == 'nba_threes_under_dog_b2b_nopin'], [])
+
+
 if __name__ == '__main__':
     unittest.main()

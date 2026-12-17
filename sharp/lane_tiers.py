@@ -103,6 +103,7 @@ PAPER_LANES_1217 = {
     'nba_pra_under_betrivers_ref': 'paper 12/17 (Sean): NBA PRA unders 27.5+ at BetRivers, REFERENCE ONLY (no BetRivers account)',
     'nfl_rec_under_top_away': 'paper 12/17 (Sean): NFL receptions unders, receiving-yards line 60.5+, away team, every line',
     'nba_threes_under_dog_b2b': 'paper 12/17 (Sean): NBA threes unders, underdog on a back-to-back, every line',
+    'nba_threes_under_dog_b2b_nopin': 'paper 12/17 (Sean): NBA threes unders, underdog on a back-to-back, players Pinnacle does not price (US consensus fair); backtest failed the pilot bar',
 }
 # 16. 12/17 ~11:00 ET (Sean, "re-promote NHL assists using the new method; if the other prop lanes SHOULD be profitable, promote them too";
 # research/process/PROP_PROMOTE_2026-12-17.md in the workspace).

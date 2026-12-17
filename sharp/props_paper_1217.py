@@ -25,6 +25,7 @@ TAGS = os.path.join(ROOT, 'data', 'state', 'props_threes_tags_1217.jsonl')
 LIVE_LOG = os.path.join(ROOT, 'data', 'state', 'props_paper.jsonl')      # the live threes lane's rows (props_live)
 BOOKS = {'fanduel': 'FD', 'williamhill_us': 'Caesars', 'draftkings': 'DK'}
 REF_BOOKS = {'betrivers': 'BetRivers'}      # reference only: Sean has no BetRivers account
+CONS_BOOKS = {'fanduel': 'FD', 'williamhill_us': 'Caesars', 'draftkings': 'DK', 'betmgm': 'MGM', 'betrivers': 'BetRivers'}   # 12/17 nopin lane: consensus only (prices from BOOKS)
 STAKE = 0.25
 SPORTS = {'nba': ('basketball_nba', 'basketball/nba'), 'nfl': ('americanfootball_nfl', 'football/nfl'), 'mlb': ('baseball_mlb', 'baseball/mlb')}
 TOTAL_CUT = {'nba': (222.0, 230.5), 'nfl': (42.0, 46.0), 'mlb': (8.0, 9.0)}       # research training terciles (prop_seg_1217 add_*.json tcut)
@@ -54,6 +55,12 @@ LANES = {
     # 9. NBA threes unders, underdog on a back-to-back, every line
     'nba_threes_under_dog_b2b': dict(n=9, sport='nba', market='player_threes', sides=('under',), mode='main', need_team=True,
                                      when=lambda t, ln: t.get('favdog') == 'dog' and t.get('rest') == 'b2b'),
+    # 10. 12/17 (Sean): NBA threes unders WITHOUT a Pinnacle line, underdog on a back-to-back (pre-reg research/process/THREES_NONPIN_PREREG_2026-12-17.md).
+    # Backtest failed the pilot bar (train -10.5% on 658, holdout +1.1% on 456, this season -8.0% on 131): PAPER only, forward record.
+    # Line = US main line (both sides at the most of DK/FD/Caesars/MGM/BetRivers); fair = their average proportional no-vig (2+ books);
+    # price = best DK/FD/Caesars under; Pinnacle must have NO two-way threes price for the player.
+    'nba_threes_under_dog_b2b_nopin': dict(n=10, sport='nba', market='player_threes', sides=('under',), mode='nopin', need_team=True,
+                                           when=lambda t, ln: t.get('favdog') == 'dog' and t.get('rest') == 'b2b'),
 }
 TAG_LANE = 'nba_threes_tags'      # 2. tags on the live threes lane's rows (no bets; own file)
 EXTRA = {'nba': ('player_points',), 'nfl': ('player_reception_yds',), 'mlb': ()}      # fetched for tags only
@@ -96,7 +103,25 @@ def markets_for(sp):
 
 
 def books_for(sp):
-    return sorted(set(BOOKS) | {b for R in LANES.values() if R['sport'] == sp for b in R.get('books', {})})
+    return sorted(set(BOOKS) | {b for R in LANES.values() if R['sport'] == sp for b in R.get('books', {})}
+                  | (set(CONS_BOOKS) if any(R['mode'] == 'nopin' and R['sport'] == sp for R in LANES.values()) else set()))
+
+
+def us_main(BB):
+    """12/17 nopin lane: (line, consensus under fair, n books) from DK/FD/Caesars/MGM/BetRivers two-way quotes, or None.
+    Line = quoted both ways at the most books; tie -> consensus over fair closest to 0.5. Needs 2+ books."""
+    C = {}
+    ok = lambda x: isinstance(x, (int, float)) and not isinstance(x, bool) and x > 1      # review: a 0 / None / text quote is skipped, never divided
+    for bk in CONS_BOOKS:
+        B = BB.get(bk) or {}
+        for ln in two_way(B):
+            o, u = B[('over', ln)], B[('under', ln)]
+            if ok(o) and ok(u): C.setdefault(ln, []).append((1 / u) / (1 / o + 1 / u))
+    if not C: return None
+    top = max(len(v) for v in C.values())
+    ln = min((x for x, v in C.items() if len(v) == top), key=lambda x: abs((1 - sum(C[x]) / len(C[x])) - 0.5))
+    if len(C[ln]) < 2: return None
+    return ln, sum(C[ln]) / len(C[ln]), len(C[ln])
 
 
 def quotes(d):
@@ -164,6 +189,28 @@ def player_tags(sp, Q, player, ctx):
     return t
 
 
+def _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, out):
+    """12/17: one no-Pinnacle paper row (appended to out). Called inside try/except: any failure skips this row only."""
+    if two_way(P): return           # Pinnacle prices this player: not this lane
+    um = us_main(BB)
+    if not um: return
+    ln, fu, nb = um; key = f"p17:{lane}:{d.get('id')}|{mk}|{player}|under"
+    if key in seen: return
+    best = max(((bk, B[('under', ln)]) for bk, B in BB.items() if bk in books and ('under', ln) in B), key=lambda x: x[1], default=None)
+    if not best or not best[1] >= 1.2: return
+    tags = player_tags(sp, Q, player, ctx)
+    if R.get('need_team') and not tags.get('homeaway'): return
+    if R.get('when') and not R['when'](tags, ln): return
+    out.append(dict(key=key, lane=lane, lane_n=R['n'], tier='paper', live=False, paper_only=True, reference_only=False, no_pinnacle=True,
+                    sport=sp, odds_id=d.get('id'), game=f"{d.get('away_team')} @ {d.get('home_team')}", start=d.get('commence_time'),
+                    market=mk, player=player, line=ln, side='under', book=books[best[0]], price=best[1], fair=round(fu, 4), fair_src='us_consensus',
+                    cons_books=nb, ev=round(100 * (fu * best[1] - 1), 1), pin_over=None, pin_under=None, pin_ts=None, pin_age_min=None,
+                    book_ts=BB[best[0]].get('ts'), minutes_before=mb, flagged=iso(now), tags=dict(tags, line=ln, price_bucket=price_bucket(best[1])),
+                    book_prices={books[bk]: B[('under', ln)] for bk, B in BB.items() if bk in books and ('under', ln) in B},
+                    looks=[dict(t=iso(now), mb=mb, fair=round(fu, 4), price=best[1], book=books[best[0]])]))
+    seen.add(key)
+
+
 def flag(sp, d, now, seen, ctx):
     """New paper rows for one event's odds response d (pure; ctx carries the game context). seen = keys already logged."""
     out = []
@@ -175,6 +222,10 @@ def flag(sp, d, now, seen, ctx):
         for (mk, player), BB in sorted(Q.items(), key=lambda x: (x[0][0], str(x[0][1]))):
             if mk != R['market']: continue
             P = BB.get('pinnacle') or {}
+            if R['mode'] == 'nopin':          # 12/17: only players Pinnacle does NOT price
+                try: _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, out)
+                except Exception as ex: print(f'[props_paper_1217] nopin row skipped ({player}): {ex!r}')      # paper lane: never stops the pass
+                continue
             main = pin_main(P)
             if not main: continue
             lines = two_way(P) if R['mode'] == 'gap' else [main[0]]

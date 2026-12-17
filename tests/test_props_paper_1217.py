@@ -26,7 +26,7 @@ def ctx(side='home', fav='home', total=225.0, b2b=None):
 class Paper(unittest.TestCase):
     def test_never_live(self):
         lanes = set(P.LANES) | {P.TAG_LANE}
-        self.assertEqual(len(lanes), 9)
+        self.assertEqual(len(lanes), 10)      # 12/17: + nba_threes_under_dog_b2b_nopin (paper)
         # 12/17 later (Sean): only the three 0.1u pilots may be live; the other six stay paper
         self.assertEqual(lanes & set(LT.LIVE_LANES), set(LT.PILOT_1217))
         self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b'})      # 12/17 r2: reb/ast back to paper
@@ -40,7 +40,9 @@ class Paper(unittest.TestCase):
             bk = set(R.get('books', P.BOOKS))
             if R.get('reference_only'): self.assertEqual(bk, {'betrivers'})
             else: self.assertEqual(bk, {'fanduel', 'williamhill_us', 'draftkings'}, lane)
-        self.assertNotIn('betmgm', P.books_for('nba'))
+        # 12/17: MGM is fetched for the no-Pinnacle lane's consensus fair ONLY; it is never a price book for any lane
+        self.assertNotIn('betmgm', P.BOOKS); self.assertTrue(all('betmgm' not in R.get('books', P.BOOKS) for R in P.LANES.values()))
+        self.assertEqual(set(P.books_for('nba')) - set(P.BOOKS) - set(P.REF_BOOKS), {'betmgm'})
 
     def test_threes_late_window_and_gap(self):
         m = {('player_threes', 'X'): {'pinnacle': {('over', 2.5): 2.0, ('under', 2.5): 2.0}, 'fanduel': {('under', 2.5): 2.06}, 'betmgm': {('under', 2.5): 2.5}}}
