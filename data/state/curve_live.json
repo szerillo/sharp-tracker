@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T00:05:17Z",
+ "built": "2026-12-17T00:23:46Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 18,
@@ -24,12 +24,12 @@
    "lost": 32,
    "units": -4.09,
    "clv": {
-    "n": 32,
+    "n": 33,
     "avg": -2.38,
     "beat": 3
    },
    "line_value": {
-    "n": 32,
+    "n": 33,
     "avg": 0.0,
     "better": 0,
     "worse": 0
@@ -111,7 +111,13 @@
    "pin_price": 2.02,
    "book": null,
    "price": null,
-   "flagged": "2026-12-16T21:38:22Z"
+   "flagged": "2026-12-16T21:38:22Z",
+   "close_ts": "2026-12-17T00:23:46Z",
+   "close_line": 12.5,
+   "line_value": 0.0,
+   "close_fair": 0.47,
+   "clv": -2.5,
+   "beat_fair": -0.3
   },
   {
    "key": "cbb_1h_total_curve|a0650968feefaf4b43f6c466c7a44050||over",
@@ -176,6 +182,35 @@
    "close_ts": "2026-12-16T23:28:25Z",
    "close_line": 66.0,
    "line_value": 0.5
+  },
+  {
+   "key": "nhl_p3_under_curve|8c681e403be2a64a5d683474c05c3487||under",
+   "rule": "nhl_p3_under_curve",
+   "tier": "P",
+   "stake": 0.25,
+   "sport": "nhl",
+   "odds_id": "8c681e403be2a64a5d683474c05c3487",
+   "espn": "401892945",
+   "game": "San Jose Sharks @ Vegas Golden Knights",
+   "start": "2026-12-17T03:10:00Z",
+   "market": "totals_p3",
+   "team": null,
+   "team_name": null,
+   "side": "under",
+   "line": 2.5,
+   "curve": 0.663,
+   "pin_fair": 0.559,
+   "gap": 10.4,
+   "full_total": 6.5,
+   "full_spread": -1.5,
+   "pin_price": 1.72,
+   "book": "DK",
+   "price": 1.74,
+   "pin_fair_power": 0.5625,
+   "book_fair": 0.5409,
+   "fair_gap": 1.8,
+   "ev_curve": 15.3,
+   "flagged": "2026-12-17T00:23:46Z"
   }
  ]
 }

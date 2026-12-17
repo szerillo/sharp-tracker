@@ -1,6 +1,6 @@
 {
- "built": "2026-12-17T00:17:51Z",
- "ok": false,
+ "built": "2026-12-17T00:25:32Z",
+ "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
@@ -12,25 +12,25 @@
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 22 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 22 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 1 min ago (allowed 60)"
+   "detail": "last built 2 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 17 min ago (allowed 300)"
+   "detail": "last built 63 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -40,9 +40,9 @@
   },
   {
    "name": "open system bets all on the board",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "28 open, 1 missing: cbb_under_good_over_drop 401906873"
+   "detail": "28 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
