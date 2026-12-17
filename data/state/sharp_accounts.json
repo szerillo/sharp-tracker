@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T00:24:38Z",
+ "built": "2026-12-17T00:32:05Z",
  "rows": [
   {
    "cond": "0x83ae496d380a4c95f0aad515e3a5090b32a462e726c251fa62ada48bd3c18152",
@@ -32,9 +32,6 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-17T00:00Z",
    "side_std": "under",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -74,7 +71,7 @@
    "game_start": "2026-12-17T00:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "inside_fair": false,
    "fair_board": 0.4893,
@@ -84,6 +81,53 @@
     "q": {
      "Novig": 0.5275,
      "Kalshi": 0.5375
+    }
+   }
+  },
+  {
+   "cond": "0xe6fc14e568c05a00cffd3ecdc505d0128a65420df66f078368b7d51a5b0bc784",
+   "slug": "nba-was-bos-2026-12-16",
+   "title": "Wizards vs. Celtics",
+   "mtype": "ml",
+   "start": "2026-12-17T00:00:00Z",
+   "bet": "Wizards ML",
+   "side": "Wizards",
+   "flagged": "2026-12-16T16:38:25Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 1121,
+   "paid": 0.18,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-was-bos-2026-12-16",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910117",
+   "sport": "nba",
+   "league": null,
+   "away": "WSH",
+   "home": "BOS",
+   "away_name": "Washington Wizards",
+   "home_name": "Boston Celtics",
+   "game_start": "2026-12-17T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "inside_fair": false,
+   "fair_board": 0.1714,
+   "books": {
+    "at": "2026-12-16T23:26:48Z",
+    "fair": 0.1742,
+    "q": {
+     "Novig": 0.1844,
+     "Kalshi": 0.1903,
+     "Caesars": 0.1923,
+     "FD": 0.1923
     }
    }
   },
@@ -118,9 +162,6 @@
    "home_name": "Orlando Magic",
    "game_start": "2026-12-17T00:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -168,9 +209,6 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-17T00:00Z",
    "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -645,7 +683,7 @@
    "best_rank": 104,
    "usd": 101,
    "paid": 0.27,
-   "ask": 0.28,
+   "ask": 0.27,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-chi-ott-2026-12-18",
    "other": null,
@@ -721,7 +759,7 @@
    "best_rank": 43,
    "usd": 321,
    "paid": 0.773,
-   "ask": 0.81,
+   "ask": 0.82,
    "status": "live",
    "link": "https://polymarket.us/event/nba-uta-bos-2026-12-18",
    "other": null,
@@ -1153,67 +1191,11 @@
    "game_start": "2026-12-17T00:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "fair_board": 0.6933,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0xe6fc14e568c05a00cffd3ecdc505d0128a65420df66f078368b7d51a5b0bc784",
-   "slug": "nba-was-bos-2026-12-16",
-   "title": "Wizards vs. Celtics",
-   "mtype": "ml",
-   "start": "2026-12-17T00:00:00Z",
-   "bet": "Wizards ML",
-   "side": "Wizards",
-   "flagged": "2026-12-16T16:38:25Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 42,
-   "usd": 1121,
-   "paid": 0.18,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-was-bos-2026-12-16",
-   "other": null,
-   "kalshi_against": {
-    "move": 5.0,
-    "now": 80.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401910117",
-   "sport": "nba",
-   "league": null,
-   "away": "WSH",
-   "home": "BOS",
-   "away_name": "Washington Wizards",
-   "home_name": "Boston Celtics",
-   "game_start": "2026-12-17T00:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.1714,
-   "books": {
-    "at": "2026-12-16T23:26:48Z",
-    "fair": 0.1742,
-    "q": {
-     "Novig": 0.1844,
-     "Kalshi": 0.1903,
-     "Caesars": 0.1923,
-     "FD": 0.1923
-    }
-   }
   },
   {
    "cond": "0x974a38b4f93084db370f509e0ffb80d2cf254fad9d16ad92a00b658f16f037a4",
@@ -1275,7 +1257,7 @@
    "best_rank": 43,
    "usd": 575,
    "paid": 0.373,
-   "ask": 0.38,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-dal-bkn-2026-12-16",
    "other": {
@@ -1284,7 +1266,7 @@
     "usd": 684,
     "first": "2026-12-16T08:29:49Z"
    },
-   "exit_bid": 0.37,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910122",
@@ -1300,7 +1282,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.3707,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1319,17 +1301,21 @@
    "best_rank": 43,
    "usd": 970,
    "paid": 0.563,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
    "other": {
     "n_accounts": 1,
     "best_rank": 43,
-    "usd": 360,
+    "usd": 1428,
     "first": "2026-12-17T00:00:30Z"
    },
-   "exit_bid": 0.53,
-   "kalshi_against": null,
+   "exit_bid": 0.52,
+   "kalshi_against": {
+    "move": 6.5,
+    "now": 46.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910129",
    "sport": "nba",
@@ -1340,7 +1326,12 @@
    "home_name": "Minnesota Timberwolves",
    "game_start": "2026-12-17T02:30Z",
    "side_std": "home",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5749,
@@ -1511,13 +1502,13 @@
    },
    "against": null
   },
-  "401910122:nba_ats_hot_home": {
-   "with": null,
-   "against": {
+  "401910124:nba_ats_hot_home": {
+   "with": {
     "n": 1,
-    "best_rank": 115,
-    "usd": 594
-   }
+    "best_rank": 119,
+    "usd": 1871
+   },
+   "against": null
   },
   "401910127:nba_bigfav_over": {
    "with": null,
@@ -1526,26 +1517,6 @@
     "best_rank": 58,
     "usd": 450
    }
-  },
-  "401910123:nba_momentum:ml": {
-   "with": {
-    "n": 4,
-    "best_rank": 23,
-    "usd": 18976
-   },
-   "against": {
-    "n": 3,
-    "best_rank": 23,
-    "usd": 3640
-   }
-  },
-  "401910123:nba_momentum:spread": {
-   "with": {
-    "n": 1,
-    "best_rank": 112,
-    "usd": 5573
-   },
-   "against": null
   },
   "401910125:nba_momentum:total": {
    "with": null,
@@ -1618,42 +1589,11 @@
     "usd": 123
    }
   },
-  "401910122|ml": {
-   "home": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 575
-   },
-   "away": {
-    "n": 2,
-    "best_rank": 43,
-    "usd": 684
-   }
-  },
-  "401910122|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 594
-   }
-  },
-  "401910123|ml": {
-   "away": {
-    "n": 3,
-    "best_rank": 23,
-    "usd": 3640
-   },
-   "home": {
-    "n": 4,
-    "best_rank": 23,
-    "usd": 18976
-   }
-  },
-  "401910123|spread": {
+  "401910124|spread": {
    "home": {
     "n": 1,
-    "best_rank": 112,
-    "usd": 5573
+    "best_rank": 119,
+    "usd": 1871
    }
   },
   "401910125|total": {
@@ -1764,13 +1704,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 101
-   }
-  },
-  "401920713|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 65,
-    "usd": 294
    }
   },
   "401921111|spread": {
