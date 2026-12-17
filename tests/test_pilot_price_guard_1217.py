@@ -89,6 +89,35 @@ class PriceGuard(unittest.TestCase):
         for bad in (float('inf'), float('nan'), '1.9', None, True):
             r = prow(lane=LANE, price=bad); P.pilot_decide([], [r]); self.assertIs(r['pilot_live'], False, bad)
 
+    def test_price_cap_rejects_absurd_prices(self):
+        # r2 (Sean): American |odds| > 2000 or an unsigned American-looking number (150) is not a valid decimal prop price
+        for bad in (150, 1000000, 21.5, 1.04, 100, -150):
+            rows, warn = self.run_flag(dk={'Kim Cap': bad, 'Lou Ok': 1.90}, fd={'Kim Cap': bad, 'Lou Ok': 1.88})
+            R = pilot(rows)
+            self.assertNotIn('Kim Cap', R, f'absurd price {bad!r} produced a row')
+            self.assertEqual((R['Lou Ok']['book'], R['Lou Ok']['price']), ('DK', 1.90))
+            self.assertEqual(len(warn), 2, bad)
+        for edge in (1.05, 21.0):
+            self.assertTrue(P.good_price(edge), edge)
+        from test_prop_promote_1217 import prow
+        for bad in (150, 21.5):
+            r = prow(lane=LANE, price=bad); P.pilot_decide([], [r]); self.assertIs(r['pilot_live'], False, bad)
+
+    def test_unreadable_game_price_sets_no_underdog(self):
+        # r2 (Sean): a garbled / missing Pinnacle moneyline must never pick the favourite; no favourite -> no fav/dog tag -> no pilot bet
+        def lines(h, a):
+            e = dict(id='g1', home_team='H', away_team='A', bookmakers=[dict(key='pinnacle', markets=[
+                dict(key='h2h', outcomes=[dict(name='H', price=h), dict(name='A', price=a)])])])
+            return P.game_lines(lambda url: [e], 'api', 'k', 'basketball_nba')['g1']
+        for h, a in (('+150', '-170'), (1.5, float('nan')), (float('inf'), 1.5), (True, 1.5), (None, 1.5), ('1.5', 2.6), (1.0, 2.0), ([], 1.5)):
+            self.assertNotIn('favorite', lines(h, a), (h, a))
+        self.assertEqual(lines(1.5, 2.6)['favorite'], 'home')
+        self.assertEqual(lines(2.6, 1.5)['favorite'], 'away')
+        self.assertEqual(lines(1.02, 26.0)['favorite'], 'home')          # a real huge moneyline still reads (cap is for props only)
+        with contextlib.redirect_stdout(io.StringIO()):
+            rows = P.flag('nba', game({'Max Dog': 1.95}, {'Max Dog': 1.9}), NOW, set(), ctx(side='away', fav=None, b2b=dict(home=False, away=True)))
+        self.assertNotIn('Max Dog', pilot(rows))
+
 
 if __name__ == '__main__':
     unittest.main()

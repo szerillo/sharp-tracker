@@ -124,9 +124,18 @@ def us_main(BB):
     return ln, sum(C[ln]) / len(C[ln]), len(C[ln])
 
 
-def good_price(x):
-    """12/17 F12: a usable decimal price: a real finite number above 1 (None / text / numeric text / bool / NaN / inf / <= 1 are not)."""
+PRICE_MIN, PRICE_MAX = 1.05, 21.0   # r2 (Sean 12/17): decimal for American -2000 .. +2000; outside is a glitch for these props
+
+
+def readable_price(x):
+    """12/17 F12: a real finite decimal number above 1 (None / text / numeric text / bool / NaN / inf / <= 1 are not)."""
     return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) and x > 1
+
+
+def good_price(x):
+    """12/17 F12 r2: a usable prop price: readable_price AND inside the sanity cap (American |odds| <= 2000;
+    |odds| < 100 can't exist in a decimal feed; an unsigned American-looking value like 150 is above the cap)."""
+    return readable_price(x) and PRICE_MIN <= x <= PRICE_MAX
 
 
 def quotes(d, warn=False):
@@ -470,7 +479,7 @@ def game_lines(get, api, key, sk):
                 if m['key'] == 'h2h':
                     p = {o['name']: o['price'] for o in m.get('outcomes') or []}
                     h, a = p.get(e.get('home_team')), p.get(e.get('away_team'))
-                    if h and a and h != a: g['favorite'] = 'home' if h < a else 'away'
+                    if readable_price(h) and readable_price(a) and h != a: g['favorite'] = 'home' if h < a else 'away'   # r2: unreadable game price -> no favorite, so no fav/dog tag (pilot can't fire)
                 if m['key'] == 'totals':
                     pts = [o.get('point') for o in m.get('outcomes') or [] if o.get('point') is not None]
                     if pts: g['total'] = pts[0]
