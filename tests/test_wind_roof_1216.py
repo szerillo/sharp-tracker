@@ -109,5 +109,22 @@ class NeverFewerSkips(unittest.TestCase):
         if not n: self.skipTest('no schedules checked out')
 
 
+class CardRecordMatchesBetLog(unittest.TestCase):
+    """12/16 (Sean): the rule cards' "On this tracker" record drops the same roofed wind fills as the bet log (one function for both)."""
+    def test_same_four_fills_drop(self):
+        try:
+            from sharp import systems as SYS, fills as FI
+        except Exception as e:
+            self.skipTest(f'sharp.systems not importable here: {e}')
+        out = set()
+        for f in FI.load():
+            t = (f.get('rule_tag') or '')[6:]
+            if t not in RF.WIND_TAGS or f.get('result') not in ('W', 'L', 'P'): continue      # graded fills (a void one is never counted)
+            sp = 'cfb' if t.startswith('cfb') else 'nfl'
+            if RF.record_roofed(sp, SYS.sched_rec(sp, str(f.get('event_id'))), f.get('ts_utc'))[0]: out.add((t, str(f['event_id'])))
+        if not out: self.skipTest('no fills ledger checked out')
+        self.assertEqual(out, {('wind1014', '401873032'), ('cfb_wind14', '401866456'), ('wind1014_1h', '401873040'), ('wind1014', '401873040')})
+
+
 if __name__ == '__main__':
     unittest.main()

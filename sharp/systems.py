@@ -1079,6 +1079,9 @@ def main():
     for f in FI.load():
         t = (f.get('rule_tag') or '')
         if not t.startswith('paper:'): continue
+        if t[6:] in RF.WIND_TAGS:      # 12/16 (Sean): a wind fill on a roofed game is out of the rule card's record too (same rule as bet_log)
+            sp_ = 'cfb' if t[6:].startswith('cfb') else 'nfl'
+            if RF.record_roofed(sp_, sched_rec(sp_, str(f.get('event_id'))), f.get('ts_utc'))[0]: continue
         s = rec[t[6:]]; s['n'] += 1
         if f.get('result') in ('W', 'L', 'P'):
             s['graded'] += 1; s[{'W': 'w', 'L': 'l', 'P': 'p'}[f['result']]] += 1; s['pnl'] += f.get('pnl_units') or 0

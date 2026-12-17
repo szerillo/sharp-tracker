@@ -260,21 +260,12 @@ def path(T, key, t0, st):
 # accounts sit on the other side, or a market signal against is tagged (big money, bet back, sharp move, sharp accounts, sharp flag,
 # system; a Kalshi move only for games before KALSHI_WARN_FROM); PASS when the ask is 5c+ above what the sharps paid (bought out);
 # DROPPED when the flag is no longer live or conflicts. Calls freeze at the start: a started game keeps its last pre-start call.
-WIND_TAGS = {'wind1014', 'wind1014_1h', 'cfb_wind14', 'wind1014_cold'}
-ROOF_FROM = '2026-12-16T00:00:00Z'   # 12/16: wind fills flagged from here were already roof-checked by sharp/roofs.py when they fired
+WIND_TAGS = RF.WIND_TAGS
+ROOF_FROM = RF.ROOF_FROM   # 12/16: wind fills flagged from here were already roof-checked by sharp/roofs.py when they fired
 def _wind_roofed(b, S):
-    """(skip, label) for a wind row's game (schedule record from S). Records never follow later edits of roof_status.json (review 12/16):
-    a fill flagged before ROOF_FROM on any roof is out (no game-day status was checked then); a fill flagged from ROOF_FROM on a
-    retractable roof stays in (the engine only fires one when that game was listed open); a dome or canopy is always out."""
+    """(skip, label) for a wind row's game (schedule record from S); same rule as the rule cards' records (sharp/roofs.record_roofed)."""
     r = S.get(str(b.get('event_id'))) or S.get(b.get('event_id')) or {}
-    if not r: return False, ''
-    home = r.get('home') if b['sport'] == 'nfl' else None
-    t = RF.roof_type(b['sport'], r, home)
-    if t is None: return False, ''
-    v = RF.venue_name(r) or 'stadium'
-    if (b.get('flagged') or '') < ROOF_FROM: return True, f"{v}: {t} roof, fired before the roof check covered it"
-    if t == 'retractable': return False, ''
-    return True, f"{v}: {t} roof"
+    return RF.record_roofed(b['sport'], r, b.get('flagged'))
 HOLD_TAGS = ('system against',)
 # 11/24 7:10 PM (Sean via Kirk): a sharp flag is cancelled only by a Kalshi move against (outside the 11/24 2:00-4:45 PM warning window) or a
 # system on the other side, the same as systems. Big money, bet back, sharp move, sharp accounts, a sharp flag and a sharp taking the other

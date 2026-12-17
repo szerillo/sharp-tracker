@@ -102,3 +102,24 @@ def wind_roof(sport, event_id, rec, home=None, root=None):
     if st == 'open': return False, f"{v}: retractable roof listed OPEN for this game (data/{sport}/roof_status.json)", t, st
     if st == 'closed': return True, f"{v}: retractable roof listed closed for this game, no wind play", t, st
     return True, f"{v}: retractable roof, game-day status unknown, skipped (no wind play)", t, st
+
+
+# 12/16 (Sean): wind fills on roofed games are out of BOTH records: the bet log (sharp/bet_log.py) and each rule card's "On this tracker"
+# record (sharp/systems.py, from the fills ledger). One function so the two can never disagree. Records never follow later edits of
+# roof_status.json (review 12/16): a fill flagged before ROOF_FROM on any roof is out (no game-day status was checked then); a fill
+# flagged from ROOF_FROM on a retractable roof stays in (the engine only fires one when that game was listed open); a dome or canopy is
+# always out.
+WIND_TAGS = {'wind1014', 'wind1014_1h', 'cfb_wind14', 'wind1014_cold'}
+ROOF_FROM = '2026-12-16T00:00:00Z'   # wind fills flagged from here were already roof-checked when they fired
+
+
+def record_roofed(sport, rec, flagged):
+    """(out, label) for a past wind fill on the game with schedule record rec, flagged at ISO time `flagged`."""
+    if not rec: return False, ''
+    home = rec.get('home') if sport == 'nfl' else None
+    t = roof_type(sport, rec, home)
+    if t is None: return False, ''
+    v = venue_name(rec) or 'stadium'
+    if (flagged or '') < ROOF_FROM: return True, f"{v}: {t} roof, fired before the roof check covered it"
+    if t == 'retractable': return False, ''
+    return True, f"{v}: {t} roof"
