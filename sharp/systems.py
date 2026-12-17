@@ -619,6 +619,11 @@ def paper_fill(conn, eq, ev, start, market, line, side, part, tag, stake, note, 
                fair_at_fill_detail={k: (round(v['p'], 4) if v['p'] is not None else v['why']) for k, v in fr['detail'].items()},
                fair_weights={k: round(v, 3) for k, v in fr['weights'].items()}, late=0, note=note + (' | backfill: replayed after a missed run' if os.environ.get('SYSTEMS_BACKFILL') else ''), paper=1, **({'backfill': 1} if os.environ.get('SYSTEMS_BACKFILL') else {}))
     rows = FI.load(); rows.append(row); FI.save(rows)
+    try:                               # 12/17 (Sean, signal hunt T2 / G1): Pinnacle at fire time to data/state/price_path; logging only
+        from sharp import price_path as PP
+        PP.log_sys_fire(eq, row, NOW_S)
+    except Exception as e:
+        print(f"::warning::price path (fire) failed: {e} (logging only)")
     return row
 
 

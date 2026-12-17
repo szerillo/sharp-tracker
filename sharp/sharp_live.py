@@ -307,6 +307,23 @@ def map_rows(rows):
             break
 
 
+def log_price_path(paper, rows):
+    """12/17 (Sean, signal hunt S5): best venue price at alert +0 / 5 / 15 / 30 / 60 min to data/state/price_path (sharp/price_path.py).
+    Reads only the board files venue_prices already loads and this run's asks; no network. Logging only: any failure warns once."""
+    try:
+        from sharp import price_path as PP
+        boards = {}
+        for sp in {r.get('sport') for r in rows if r.get('sport')}:
+            if sp not in _BOARD:
+                try: _BOARD[sp] = json.load(open(os.path.join(ROOT, 'data', 'state', f'dashboard_{sp}.json')))
+                except Exception: _BOARD[sp] = {}
+            boards[sp] = _BOARD[sp]
+        n = PP.log_alerts(paper, rows, boards, dt.datetime.fromtimestamp(NOW, dt.timezone.utc))
+        if n: print(f"[sharp_live] price path: {n} rows")
+    except Exception as e:
+        print(f"::warning::price path logging failed: {e} (logging only)")
+
+
 def main():
     if not os.path.exists(FILLS): print('[sharp_live] no fills yet'); return
     F = collections.defaultdict(list)
@@ -442,6 +459,7 @@ def main():
     rows.sort(key=lambda r: (r['status'] != 'live' or bool(r.get('kalshi_against')), r['start']))
     json.dump(dict(built=dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), rows=[r for r in rows if epoch(r['start']) > NOW - 4 * 3600],     # 11/5 (Sean): started games stay on the board 4h, marked In progress
                    record=rec, sys_tags=sys_tags(BE), by_event=BE, rule=f'top-{TOP_RANK} account, a top-200 account that is also in the sport top 50, or {TWO}+ top-200 accounts on one side, none on the other'), open(OUT, 'w'), indent=1)
+    log_price_path(paper, rows)        # 12/17: logging only, after the pushes and the board file; never raises
     print(f"[sharp_live] {sum(epoch(r['start']) > NOW for r in rows)} upcoming flagged markets ({sum(r['status'] == 'other side' for r in rows)} with a sharp on the other side since); paper {rec}")
 
 

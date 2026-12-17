@@ -22,6 +22,12 @@ def main():
     fired = json.load(open(S.FIRED)) if os.path.exists(S.FIRED) else {}
     view = json.load(open(S.VIEW)) if os.path.exists(S.VIEW) else {}
     before = json.dumps(fired, sort_keys=True)
+    try:                               # 12/17 (Sean, signal hunt T2 / G1): Pinnacle about 60 min before the start; logging only
+        from sharp import price_path as PP
+        n = PP.log_sys_t60(conn, fired, S.NOW)
+        if n: print(f"[late] price path: {n} T-60 rows")
+    except Exception as e:
+        print(f"::warning::price path (T-60) failed: {e} (logging only)")
     games = {g['event_id']: g for g in view.get('games', [])}
     fires_now, new_games = [], []
     S.late_rules(conn, fired, fires_now, new_games)
