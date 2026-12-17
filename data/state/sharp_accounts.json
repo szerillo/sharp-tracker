@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T22:57:26Z",
+ "built": "2026-12-17T23:05:16Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -993,7 +993,7 @@
    "best_rank": 24,
    "usd": 925,
    "paid": 0.526,
-   "ask": 0.45,
+   "ask": 0.46,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
@@ -1002,7 +1002,7 @@
     "usd": 1953,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.44,
+   "exit_bid": 0.45,
    "kalshi_against": {
     "move": 10.0,
     "now": 56.5,
@@ -1118,6 +1118,63 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x013240fca095b731eecc23d5a2e23f364f000000000000000000000000000000",
+   "slug": "nba-lal-min-2026-12-18",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "ml",
+   "start": "2026-12-19T01:00:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-17T23:00:04Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 2556,
+   "paid": 0.53,
+   "ask": 0.55,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
+   "other": null,
+   "kalshi_against": {
+    "move": 7.5,
+    "now": 50.0,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910142",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-19T01:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back",
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.5005,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-17T21:26:26Z",
+    "fair": 0.5005,
+    "q": {
+     "FD": 0.5098,
+     "Novig": 0.5125,
+     "Caesars": 0.5169,
+     "DK": 0.5238
+    }
+   }
   },
   {
    "cond": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
@@ -1424,6 +1481,18 @@
     "n": 1,
     "best_rank": 116,
     "usd": 483
+   },
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 182
+   }
+  },
+  "401910142|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 2556
    }
   },
   "401892946|ml": {
