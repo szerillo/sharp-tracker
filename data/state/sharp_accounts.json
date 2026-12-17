@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T00:00:35Z",
+ "built": "2026-12-17T00:08:25Z",
  "rows": [
   {
    "cond": "0x83ae496d380a4c95f0aad515e3a5090b32a462e726c251fa62ada48bd3c18152",
@@ -311,53 +311,6 @@
    "books": null
   },
   {
-   "cond": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
-   "slug": "nba-lal-min-2026-12-16",
-   "title": "Lakers vs. Timberwolves",
-   "mtype": "ml",
-   "start": "2026-12-17T02:30:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-12-15T06:20:36Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 43,
-   "usd": 970,
-   "paid": 0.563,
-   "ask": 0.54,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910129",
-   "sport": "nba",
-   "league": null,
-   "away": "LAL",
-   "home": "MIN",
-   "away_name": "Los Angeles Lakers",
-   "home_name": "Minnesota Timberwolves",
-   "game_start": "2026-12-17T02:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.5749,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-16T23:30:43Z",
-    "fair": 0.5749,
-    "q": {
-     "Novig": 0.5823,
-     "FD": 0.5902,
-     "Kalshi": 0.5971,
-     "Caesars": 0.6032
-    }
-   }
-  },
-  {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
    "slug": "nba-dal-phi-2026-12-17",
    "title": "Mavericks vs. 76ers",
@@ -373,7 +326,7 @@
    "best_rank": 43,
    "usd": 415,
    "paid": 0.654,
-   "ask": 0.68,
+   "ask": 0.69,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-phi-2026-12-17",
    "other": null,
@@ -692,7 +645,7 @@
    "best_rank": 104,
    "usd": 101,
    "paid": 0.27,
-   "ask": 0.28,
+   "ask": 0.27,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-chi-ott-2026-12-18",
    "other": null,
@@ -1360,6 +1313,50 @@
    "books": null
   },
   {
+   "cond": "0xf74fbfa2220eb377e6c001015f5ef249941bc3ab4254757fbfdcec06ffecb779",
+   "slug": "nba-lal-min-2026-12-16",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "ml",
+   "start": "2026-12-17T02:30:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-15T06:20:36Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 43,
+   "usd": 970,
+   "paid": 0.563,
+   "ask": 0.54,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-16",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 360,
+    "first": "2026-12-17T00:00:30Z"
+   },
+   "exit_bid": 0.53,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910129",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-17T02:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5749,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0x0293a12ffcbab19a51be24edbe7e01f916000300000000000000000000000000",
    "slug": "bun-bay-wer-2026-12-18",
    "title": "FC Bayern M\u00fcnchen vs. SV Werder Bremen",
@@ -1541,9 +1538,9 @@
   },
   "401910123:nba_momentum:ml": {
    "with": {
-    "n": 3,
-    "best_rank": 40,
-    "usd": 11682
+    "n": 4,
+    "best_rank": 23,
+    "usd": 18976
    },
    "against": {
     "n": 3,
@@ -1648,9 +1645,9 @@
     "usd": 3640
    },
    "home": {
-    "n": 3,
-    "best_rank": 40,
-    "usd": 11682
+    "n": 4,
+    "best_rank": 23,
+    "usd": 18976
    }
   },
   "401910123|spread": {
@@ -1693,6 +1690,11 @@
     "n": 2,
     "best_rank": 43,
     "usd": 970
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 360
    }
   },
   "401910131|ml": {
