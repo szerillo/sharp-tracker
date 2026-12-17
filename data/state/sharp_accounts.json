@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T00:08:25Z",
+ "built": "2026-12-17T00:16:57Z",
  "rows": [
   {
    "cond": "0x83ae496d380a4c95f0aad515e3a5090b32a462e726c251fa62ada48bd3c18152",
@@ -74,7 +74,7 @@
    "game_start": "2026-12-17T00:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "B",
    "inside_fair": false,
    "fair_board": 0.4893,
@@ -203,7 +203,7 @@
    "best_rank": 104,
    "usd": 115,
    "paid": 0.48,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mia-mem-2026-12-16",
    "other": null,
@@ -645,7 +645,7 @@
    "best_rank": 104,
    "usd": 101,
    "paid": 0.27,
-   "ask": 0.27,
+   "ask": 0.28,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-chi-ott-2026-12-18",
    "other": null,
@@ -1043,7 +1043,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.38,
+   "ask": 0.37,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -1180,8 +1180,8 @@
    "link": "https://polymarket.us/event/nba-was-bos-2026-12-16",
    "other": null,
    "kalshi_against": {
-    "move": 7.0,
-    "now": 82.5,
+    "move": 5.0,
+    "now": 80.5,
     "state": "reversed"
    },
    "logged": true,
@@ -1241,11 +1241,7 @@
     "first": "2026-12-16T22:36:09Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 4.5,
-    "now": 64.5,
-    "state": "drift"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910119",
    "sport": "nba",
@@ -1256,12 +1252,7 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-17T00:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "inside_fair": false,
@@ -1555,6 +1546,14 @@
     "usd": 5573
    },
    "against": null
+  },
+  "401910125:nba_momentum:total": {
+   "with": null,
+   "against": {
+    "n": 2,
+    "best_rank": 58,
+    "usd": 585
+   }
   }
  },
  "by_event": {
