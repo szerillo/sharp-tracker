@@ -61,7 +61,7 @@ def _done(kind, now, keyf, d=None):
     seen = set()
     for p in _paths(kind, now, d):
         if not os.path.exists(p): continue
-        with open(p) as fh:
+        with open(p, errors='replace') as fh:
             for l in fh:
                 try: seen.add(keyf(json.loads(l)))
                 except Exception: continue
@@ -75,8 +75,9 @@ def _append(kind, now, rows, d=None):
     if os.path.exists(p) and os.path.getsize(p) > MAX_BYTES:
         warn(f'{kind} file over {MAX_BYTES} bytes, not writing', None); return 0
     rows = rows[:MAX_ROWS_RUN]
+    blob = ''.join(json.dumps(r, separators=(',', ':'), default=str) + '\n' for r in rows)
     with open(p, 'a') as fh:
-        for r in rows: fh.write(json.dumps(r, separators=(',', ':'), default=str) + '\n')
+        fh.write(blob)
     return len(rows)
 
 
@@ -126,10 +127,10 @@ def log_alerts(paper, rows, boards, now, d=None):
             if mk is None: continue
             cand.append((p, t0, age, mk))
         if not cand: return 0
-        seen = _done('alerts', now, lambda r: (r['cond'], r['side'], r['mark']), d)
+        seen = _done('alerts', now, lambda r: (r.get('cond'), r.get('side'), r.get('mark')), d)
         out = []
         for p, t0, age, mk in cand:
-            if (p['cond'], p['side'], mk) in seen: continue
+            if (p['cond'], p.get('side'), mk) in seen: continue
             r = R.get(p['cond']) or {}
             try: start = _ts(p['start'])
             except Exception: start = None
@@ -138,7 +139,7 @@ def log_alerts(paper, rows, boards, now, d=None):
             if r.get('sport') and r.get('event_id') and r.get('side_std'):
                 try: snap = alert_snapshot(boards.get(r['sport']) if boards else None, r)
                 except Exception as e: warn('alert snapshot', e)
-            out.append(dict(kind='alert', cond=p['cond'], side=p['side'], slug=p.get('slug'), bet=p.get('bet'), mtype=p.get('mtype'), grade=p.get('grade'),
+            out.append(dict(kind='alert', cond=p['cond'], side=p.get('side'), slug=p.get('slug'), bet=p.get('bet'), mtype=p.get('mtype'), grade=p.get('grade'),
                             event_id=p.get('event_id') or r.get('event_id'), sport=r.get('sport'), alert_at=t0, mark=mk, at=_iso(now), age_min=round(age, 1),
                             min_to_start=round((start - now).total_seconds() / 60, 1) if start else None, alert_price=p.get('price'),
                             poly_ask=r.get('ask'), status=r.get('status'), venues=snap))
@@ -168,8 +169,8 @@ def pinnacle_quotes(eq, market, line, side, ts_iso, part, max_age=240):
     for (v, m, l, s, p), L in eq.idx.items():
         if v != 'Pinnacle' or m != market or s != side or p != part: continue
         r = eq.latest(v, m, l, s, ts_iso, max_age, p)
-        if not r: continue
-        k = (r[0], -abs((r[5] or 0.5) - 0.5))
+        if not r or r[5] is None: continue
+        k = (r[0], -abs(r[5] - 0.5))
         if best is None or k > best[0]: best = (k, r)
     return dict(this=_q(this), other=_q(other), main=_q(best[1]) if best else None)
 
@@ -208,7 +209,7 @@ def log_sys_t60(conn, fired, now, d=None):
             ev = str(k).split(':')[0]; st, m, away, home = ev_start[ev]
             try:
                 eq = EQ.get(ev) or EQ.setdefault(ev, F.EventQuotes(conn, ev))
-                part = None if f['market'].endswith('total') else (home if f['side'] == 'home' else away)
+                part = None if f['market'].endswith('total') else (home if f['side'] == 'home' else away if f['side'] == 'away' else None)
                 pin = pinnacle_quotes(eq, f['market'], f.get('line'), f['side'], now_iso, part)
             except Exception as e:
                 warn('t60 quotes', e); pin = None
