@@ -55,7 +55,8 @@
     const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
     const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
     const recent = rows.filter(r => r.flagged).sort((a, b) => b.flagged.localeCompare(a.flagged)).slice(0, 12);
-    const res = r => r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
+    // 12/17 racing flags: checkered flag + check W, X L, grey dash P (index.html RFres); the old stamps stay as the fallback
+    const res = r => typeof RFres === 'function' && [0, 0.5, 1].includes(r.won) ? RFres(r.won) : r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
     const lanesHtml = `<div id="rd-desk" class="rd-desk">
   <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
   <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together</small></h2>

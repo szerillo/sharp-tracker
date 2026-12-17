@@ -164,6 +164,34 @@
 .recpill.big{font-size:18px;padding:4px 12px;margin:4px 0}.recbanner{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:8px 0;background:var(--panel)}
 .rb-title{font-weight:600}.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.rtab td,.rtab th{padding:4px 8px}.rtab tr.click{cursor:pointer}
 .badge.b-tier{background:var(--panel2);border:1px solid var(--line);font-weight:600}.notcounted{opacity:.55}
+  /* 12/17 racing-flag motif (Sean, SEAN_DECISIONS_2026-12-15.md, colorblind update). Display only. Every state has its own SHAPE and a
+     text label; colour is only a second cue and uses blue / orange / black / grey, never green against red or yellow. */
+  :root{--rf-blue:#1d5fd1;--rf-blue-ink:#123f8f;--rf-orange:#c2410c;--rf-grey:#6b6b6b;--rf-black:#111}
+  [data-theme=dark]{--rf-blue:#5b9bff;--rf-blue-ink:#8fbaff;--rf-orange:#ff9a52;--rf-grey:#a3a3a3;--rf-black:#000}
+  .pos,.pk-up{color:var(--rf-blue-ink)!important} .neg,.pk-down{color:var(--rf-orange)!important}
+  .rf{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;font-weight:700;vertical-align:middle;line-height:1}
+  .rf-ic{width:16px;height:16px;flex:none;display:inline-block;vertical-align:middle} .rf-ic.rf-w2{width:26px}
+  .rf-win .rf-t{color:var(--rf-blue-ink)} .rf-loss .rf-t{color:var(--rf-orange)} .rf-push .rf-t{color:var(--rf-grey)}
+  .rf-bet .rf-t{color:var(--rf-blue-ink)} .rf-paper .rf-t{color:var(--rf-grey)} .rf-no .rf-t{color:var(--text,#111)}
+  .rf-nol{white-space:nowrap} .rf-nol::before{content:attr(data-l);font-weight:700}
+  /* board action chips: solid blue flag BET · hollow flag (dashed box) PAPER / WATCH / WAIT · black flag with a white slash, black box, NO */
+  .act.rf-on,.slipt .c-when span.act.rf-on,.slipt .c-when span.rf-nol{display:inline-flex!important;align-items:center;gap:4px;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;max-width:none!important}
+  .act.rf-on.rf-k-bet{color:var(--rf-blue-ink)!important;border:2px solid var(--rf-blue)!important;background:transparent!important}
+  .act.rf-on.rf-k-paper{color:var(--rf-grey)!important;border:2px dashed var(--rf-grey)!important;background:transparent!important}
+  .act.rf-on.rf-k-no{color:#fff!important;border:2px solid var(--rf-black)!important;background:var(--rf-black)!important}
+  [data-theme=dark] .act.rf-on.rf-k-no{border-color:#e6e6e6!important}
+  .tag-with{color:var(--rf-blue-ink)!important}
+  /* alert tags keep their own display (inline / inline-block): an inline icon only, so the row text the board check reads is unchanged */
+  .stat.rf-on .rf-ic,.tag-against.rf-on .rf-ic{vertical-align:-2px;margin-right:4px}
+  .stat.rf-on.rf-k-no,.tag-against.rf-on{color:var(--rf-orange)!important}
+  .stat.rf-on .rf-ic,.tag-against.rf-on .rf-ic{width:13px;height:13px}
+  .rf-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:0 0 12px;padding:7px 12px;border:2px solid var(--text,#111);background:var(--panel,#fff);font-size:12.5px}
+  .rf-legend b.rf-lh{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .rf-legend .rf small{font-weight:400;color:var(--muted,#666);margin-left:2px}
+  .gcard .ghead .rf{margin-right:4px;padding:2px 6px;color:#111;background:#fff;border:1.5px solid #fff} .gcard .ghead .rf-t{font-size:11px;letter-spacing:.04em}
+  .gcard .ghead .rf-bet .rf-t{color:var(--rf-blue-ink)} .gcard .ghead .rf-paper{background:transparent;color:#e6e6e6;border:1.5px dashed #e6e6e6} .gcard .ghead .rf-paper .rf-t{color:#e6e6e6}
+  [data-theme=dark] .gcard .ghead .rf-bet .rf-t{color:#123f8f}
+  @media (max-width:760px){.slipt .c-when{flex-wrap:wrap} .rf-legend{gap:5px 12px;font-size:12px;padding:6px 9px}}
 </style>
 
 
@@ -200,6 +228,44 @@ let SPORT = new URLSearchParams(location.search).get('sport') || null;
 const XV = new Set(['Kalshi', 'Novig', 'Polymarket']), SHARP = new Set(['Pinnacle', 'Circa']);
 const ET = iso => new Date(iso).toLocaleString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'});
 let D = null, E = null, MV = null, SY = null, FL = null, TW = null, SN = null, SA = null, BL = null, AU = null, tab = new URLSearchParams(location.search).get('tab') || 'today';
+// 12/17 (Sean, research/process/SEAN_DECISIONS_2026-12-15.md, colorblind update): racing-flag motif. DISPLAY ONLY: nothing here reads or
+// changes a bet, a size, a lane or the bet log. Shape first, label always, colour last (blue / orange / black / grey):
+//   BET = solid blue flag · PAPER / WATCH / WAIT = hollow flag (outline only) · NO (don't, dropped, held, signal against) = black flag
+//   with a white slash · W = checkered flag + check mark · L = an X · P (push) = grey dash.
+const RF_POLE = '<rect x="2" y="1" width="1.6" height="14" rx=".4" fill="currentColor"/>';
+const RF_SVG = {
+  bet: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M3.6 2H14.5l-2.8 3.5 2.8 3.5H3.6z" fill="var(--rf-blue)" stroke="var(--rf-blue-ink)" stroke-width=".9"/></svg>`,
+  paper: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<path d="M4.3 2.6H13.3l-2.4 2.9 2.4 2.9H4.3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`,
+  no: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true">${RF_POLE}<rect x="3.6" y="1.6" width="11" height="7.8" fill="#111" stroke="currentColor" stroke-width=".8"/><path d="M5.2 8.3 13 2.7" stroke="#fff" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+  win: `<svg class="rf-ic rf-w2" viewBox="0 0 26 16" aria-hidden="true">${RF_POLE}<rect x="3.6" y="1.6" width="10.4" height="7.8" fill="#fff"/><path d="M3.6 1.6h2.6v3.9H3.6zM8.8 1.6h2.6v3.9H8.8zM6.2 5.5h2.6v3.9H6.2zM11.4 5.5H14v3.9h-2.6z" fill="#111"/><rect x="3.6" y="1.6" width="10.4" height="7.8" fill="none" stroke="currentColor" stroke-width=".8"/><path d="M16.5 8.6l2.8 3 5.4-7.4" fill="none" stroke="var(--rf-blue)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  loss: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="var(--rf-orange)" stroke-width="3" stroke-linecap="round"/></svg>`,
+  push: `<svg class="rf-ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="6.6" width="11" height="2.8" rx="1" fill="var(--rf-grey)"/></svg>`,
+};
+const RF_TITLE = {bet: 'Bet: solid flag', paper: 'Paper / watch: hollow flag, no units', no: "Don't bet: dropped, held or a signal against", win: 'Win', loss: 'Loss', push: 'Push'};
+const RF = (k, label, title) => `<span class="rf rf-${k}" title="${title || RF_TITLE[k]}">${RF_SVG[k]}<span class="rf-t">${label}</span></span>`;
+const RFres = won => won === 1 ? RF('win', 'W') : won === 0 ? RF('loss', 'L') : won === 0.5 ? RF('push', 'P') : '';
+const RF_LEGEND = () => `<div class="rf-legend" role="note" aria-label="Flag key"><b class="rf-lh">Flags</b>${RF('bet', 'BET', ' ')}${RF('paper', 'PAPER', ' ')}<span class="rf rf-no">${RF_SVG.no}<span class="rf-t">NO</span><small>don't · dropped · against</small></span>${RF('win', 'W', ' ')}${RF('loss', 'L', ' ')}${RF('push', 'P', ' ')}<small class="dim">shape + label carry the meaning, colour is extra</small></div>`;
+// Board chips (BET / WAIT / WATCH / PAPER / HOLD / DROPPED / PASS / UNTRACKED) are built and relabelled as strings in several places, so
+// they are left exactly as they are and dressed after they reach the page: an icon (no text) and, on the don't-bet ones, a CSS "NO"
+// prefix. Neither adds text to the row, so the board check (sharp/board_check.js reads row text) sees the same rows as before.
+const RF_ACT = {BET: 'bet', WAIT: 'paper', WATCH: 'paper', PAPER: 'paper', HOLD: 'no', DROPPED: 'no', PASS: 'no', UNTRACKED: 'no'};
+function rfDecorate(root) {
+  (root || document).querySelectorAll('.act:not(.rf-on)').forEach(el => {
+    const k = RF_ACT[(el.textContent || '').trim().toUpperCase()]; if (!k) return;
+    el.classList.add('rf-on', 'rf-k-' + k);
+    el.insertAdjacentHTML('afterbegin', RF_SVG[k] + (k === 'no' ? '<span class="rf-nol" data-l="NO&nbsp;·" aria-hidden="true"></span>' : ''));
+    if (k === 'no') el.setAttribute('aria-label', 'NO, ' + el.textContent.trim());
+  });
+  // in-row alerts: held / against / dropped = black slashed flag; price gone, lapsed, waiting, caution = hollow flag; fits = solid flag ("was there" price notes stay plain text, recoloured blue)
+  (root || document).querySelectorAll('.stat:not(.rf-on), .tag-against:not(.rf-on)').forEach(el => {
+    const c = el.classList, t = (el.textContent || '').toLowerCase();
+    if (/^(in progress|awaiting result|awaiting score|awaiting|open|in play)$/.test(t.trim())) return;   // bet-tracker state words, not flags
+    const k = c.contains('stat-fit') ? 'bet' : c.contains('stat-held') || /held|dropped|no size|not a bet|conflict|against:|against,|against your|sharps against|signal against|other side/.test(t) ? 'no' : 'paper';   // price moves, caution, checks = hollow (watch)
+    el.classList.add('rf-on', 'rf-k-' + k); el.insertAdjacentHTML('afterbegin', RF_SVG[k]);
+  });
+}
+{ let rfBusy = false; const rfRun = () => { if (rfBusy) return; rfBusy = true; requestAnimationFrame(() => { rfBusy = false; rfDecorate(document.getElementById('view')); }); };
+  document.addEventListener('DOMContentLoaded', () => { const v = document.getElementById('view'); if (v) new MutationObserver(rfRun).observe(v, {childList: true, subtree: true}); rfRun(); }); }
 const TABS = [['today', 'Today'], ['tracker', 'Bet tracker'], ['games', 'Games'], ['systems', 'Systems'], ['betlabs', 'Bet Labs'], ['moves', 'Market moves'], ['more', 'More']];
 const RTABS = [['edges', 'Off-market prices'], ['ledger', 'Bet ledger'], ['weekly', 'Weekly report'], ['venues', 'Which books lead'], ['board', 'Full odds board'], ['props', 'Prop list'], ['health', 'Data health'], ['constants', 'Settings']];
 let rtab = new URLSearchParams(location.search).get('r') || 'edges';
@@ -1158,7 +1224,7 @@ function renderToday() {
               paper: ['Paper', 'rules logged and graded with no units'], notmet: ['Not met', 'a rule hit part of its trigger; coming weather bets']};
   if (!NL[window._nb]) window._nb = 'hold';
   const nAll = Object.values(NOT).reduce((a, L) => a + L.length, 0);
-  const nbChips = `<span class="tabs inline">${Object.keys(NL).map(k => `<button class="${_nb === k ? 'on' : ''}" onclick="_nb='${k}';draw()">${NL[k][0]} ${NOT[k].length}</button>`).join('')}</span>`;
+  const nbChips = `<span class="tabs inline">${Object.keys(NL).map(k => `<button class="${_nb === k ? 'on' : ''}" onclick="_nb='${k}';draw()">${RF_SVG[k === 'hold' || k === 'notmet' ? 'no' : 'paper']} ${NL[k][0]} ${NOT[k].length}</button>`).join('')}</span>`;
   const notHtml = `${H('Not betting right now', `${nAll} rows · each game and side once · the reason is on every row`)}
     <div class="controls" style="margin:0 0 6px">${nbChips} <span class="small dim">${NL[_nb][1]}</span></div>
     ${NOT[_nb].length ? sTable(NOT[_nb]) : `<div class="small dim">Nothing here right now.</div>`}`;
@@ -1294,7 +1360,7 @@ function renderMoves() {
     const k = !m.kalshi ? '<span class="dim">no trades</span>' : (m.kalshi.big_n ? `<span class="mono ${m.kalshi.big_net > 0 ? 'pos' : 'neg'}">${m.kalshi.big_net > 0 ? '+' : ''}$${m.kalshi.big_net.toLocaleString()}</span> <span class="small">${m.kalshi.big_net > 0 ? 'with' : 'against'} the move</span><br><span class="dim small">${m.kalshi.big_n} fill${m.kalshi.big_n > 1 ? 's' : ''} of $1k+ (${m.kalshi.big_with || 0} with, ${m.kalshi.big_against || 0} against)</span>` : `<span class="dim small">only small fills ($${m.kalshi.usd.toLocaleString()} in ${m.kalshi.n}, largest $${m.kalshi.big.toLocaleString()})</span>`);
     const nv = m.novig ? `<br><span class="dim small">Novig $${m.novig.usd.toLocaleString()} · ${m.novig.n} fills</span>` : '';
     const clv = m.clv_pts == null ? (m.started ? '<span class="dim small">grading</span>' : '<span class="dim small">open</span>') : `<b class="${m.clv_pts > 0 ? 'pos' : 'neg'}">${m.clv_pts > 0 ? '+' : ''}${m.clv_pts}</b>${m.stuck_clv_pts != null ? `<br><span class="dim small">stuck books ${m.stuck_clv_pts > 0 ? '+' : ''}${m.stuck_clv_pts}</span>` : ''}`;
-    const res = m.outcome == null ? '' : (m.push ? 'push' : (m.outcome ? '<span class="pos">W</span>' : '<span class="neg">L</span>'));
+    const res = m.outcome == null ? '' : RFres(m.push ? 0.5 : m.outcome ? 1 : 0);
     return `<tr><td class="small"><span class="badge b-sport">${SPORT_LABEL[m.sport] || m.sport}</span><br>${ET(m.ts)}<br><span class="dim">T-${m.ttk_h}h</span></td>
       <td class="small"><b>${esc(m.away_name || m.away)} @ ${esc(m.home_name || m.home)}</b><br><span class="dim">game ${ET(m.start)} ET</span><br><span class="dim">${MKT[m.market] || m.market}</span> · ${bet}</td>
       <td><b class="${SHARP.has(m.origin) ? '' : (XV.has(m.origin) ? '' : '')}">${m.origin}</b>${m.limit ? `<br><span class="dim small">limit $${m.limit.toLocaleString()}</span>` : ''}${withv}</td>
@@ -1482,11 +1548,11 @@ function renderSystems() {
         ${T('Bets now', C.map(({g, f}) => row(DAYT(g.start_utc), `<span class="badge b-sport">${SPORT_LABEL[g.sport] || g.sport}</span> ${name(g)}`, esc(betTxt(f, g)), `${am(f.price)} ${esc(f.venue)}${f.now ? ` · now ${f.now.line != null && f.now.alt ? f.now.line + ' ' : ''}${f.now.price} ${esc(f.now.venue)}` : ' · price gone'}`, esc(f.why || ''))))}
         ${T(`Coming: a weather rule, it bets inside ${W[1]} hours of the start when the forecast is firm`, Lt.map(({g, why, h}) => row(DAYT(g.start_utc), `<span class="badge b-sport">${SPORT_LABEL[g.sport] || g.sport}</span> ${name(g)}`, '', `${Math.round(h)}h out`, esc(why))))}
         ${T('Triggered, no bet', N.map(({g, why, f, late, skip}) => row(DAYT(g.start_utc), `<span class="badge b-sport">${SPORT_LABEL[g.sport] || g.sport}</span> ${name(g)}`, '', '', (late ? `triggered inside ${W[0]}h of the start (rules only bet ${W[0]}-${W[1]}h out)` : f && f.stacked ? 'same bet already taken by a stronger rule' : skip ? esc(skip) : 'no bettable price when it triggered') + ' · ' + esc(why))))}
-        ${T('Recent graded and in-progress plays', Pp.map(b => row(DAYT(b.start), esc(b.game || ''), esc(blSide(b)), `${toAm(b.price)} ${esc(b.venue)}${b.clv_nv != null ? ` · CLV ${sgn(b.clv_nv)}%` : ''}`, b.won == null ? 'in progress' : (b.won === 1 ? '<b class="pos">W</b>' : b.won === 0 ? '<b class="neg">L</b>' : 'P') + ' ' + blU(b.units))))}
+        ${T('Recent graded and in-progress plays', Pp.map(b => row(DAYT(b.start), esc(b.game || ''), esc(blSide(b)), `${toAm(b.price)} ${esc(b.venue)}${b.clv_nv != null ? ` · CLV ${sgn(b.clv_nv)}%` : ''}`, b.won == null ? 'in progress' : (RFres(b.won) || 'P') + ' ' + blU(b.units))))}
         ${!C.length && !Lt.length && !N.length && !Pp.length ? '<div class="small dim">No plays yet.</div>' : ''}</div>`;
     }
     return `<div class="gcard"><div class="ghead click" onclick="_sf.open['${tag}']=!_sf.open['${tag}'];draw()" style="cursor:pointer">
-        <span class="chev">${open ? '▾' : '▸'}</span><span class="badge b-sport">${esc((SPORT_LABEL[sportOf(r)] || (sportOf(r) === 'multi' ? 'Exchanges' : sportOf(r))).toString())}</span>
+        <span class="chev">${open ? '▾' : '▸'}</span>${tierOf(tag) === 'P' ? RF('paper', 'PAPER', 'Paper rule: logged and graded, no units') : ['A', 'B', 'C'].includes(tierOf(tag)) ? RF('bet', 'BET ' + ({A: '0.5u', B: '0.5u', C: '0.25u'})[tierOf(tag)], 'Live rule: bets when it triggers') : RF('paper', 'UNTIERED', 'No tier: not bet')}<span class="badge b-sport">${esc((SPORT_LABEL[sportOf(r)] || (sportOf(r) === 'multi' ? 'Exchanges' : sportOf(r))).toString())}</span>
         <span class="gname">${esc(ruleName(tag))}</span>
         <span class="small" style="margin-left:auto">${counts}</span></div>
       <div class="small dim" style="padding:4px 14px 0">${esc(r.desc || '')}</div>
@@ -1714,7 +1780,7 @@ function renderBetLog() {
     </div>`;
   // ---- 11/21 (Sean): his actual fills (data/state/placed.jsonl), at his own price and line; separate from the rule records below
   const PL = BL.placed, plH = PL && PL.rows && PL.rows.length ? (() => { const s = PL.summary, f = x => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
-    const res = x => x.won === 1 ? '<span class="pos">W</span>' : x.won === 0 ? '<span class="neg">L</span>' : x.won === 0.5 ? 'P' : '<span class="dim">open</span>';
+    const res = x => RFres(x.won) || '<span class="dim">open</span>';
     return `<details class="sec"><summary class="sec-h"><span class="name">Your fills</span><span class="meta">${s.w}-${s.l}${s.p ? '-' + s.p : ''} · <span class="${s.units > 0 ? 'pos' : s.units < 0 ? 'neg' : ''}">${f(s.units)}</span> · ${s.n} placed, ${s.graded} graded · your price and line, 0.25u</span></summary>
       <table class="rtab"><thead><tr><th>Start</th><th>Bet</th><th class="num">Price</th><th class="num">Result</th><th class="num">Units</th></tr></thead><tbody>${PL.rows.map(x => `<tr><td class="small">${DAYT(x.start)}</td><td>${esc(x.bet)}${x.tracker ? `<div class="small dim">tracker: ${esc(x.tracker.cat || '')}${x.tracker.line != null ? ' at ' + x.tracker.line : ''}${x.tracker.price ? ' ' + toAm(x.tracker.price) : ''}</div>` : ''}</td><td class="num">${toAm(x.price)} ${esc(x.venue)}</td><td class="num">${res(x)}</td><td class="num">${x.units == null ? '—' : f(x.units)}</td></tr>`).join('')}</tbody></table></details>`; })() : '';
   // ---- record line
@@ -1742,10 +1808,10 @@ function renderBetLog() {
     const K = Object.keys(G).sort((a, b) => score(G[b]) - score(G[a]));
     return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">By sport</span><span class="meta">click to filter</span></div><table class="rtab">${head('Sport')}<tbody>${K.map(k => `<tr class="click" onclick="setTF('_ls','${esc(k)}')"><td>${esc((SPORT_LABEL[k] || k).toString())}</td>${line(G[k])}</tr>`).join('')}</tbody></table></div>` : ''; })() : '';
   // ---- bets
-  const res = b => { const st = blState(b); return b.won === 1 ? '<b class="pos">W</b>' : b.won === 0 ? '<b class="neg">L</b>' : b.won === 0.5 ? 'P' : st === 'upcoming' ? '<span class="dim">open</span>' : st === 'live' ? '<span class="dim">in play</span>' : '<span class="dim">awaiting</span>'; };
+  const res = b => { const st = blState(b); return [0, 0.5, 1].includes(b.won) ? RFres(b.won) : st === 'upcoming' ? '<span class="dim">open</span>' : st === 'live' ? '<span class="dim">in play</span>' : '<span class="dim">awaiting</span>'; };
   const cRow = b => { const t = tierLetter(b), nc = b.counted === false;
     return `<tr${nc ? ' class="notcounted" title="Not counted: the other side of an earlier bet on this game"' : ''}><td class="small nowrap">${DAYT(b.start)}</td><td class="small"><span class="badge b-sport">${esc((SPORT_LABEL[b.sport] || b.sport || '?').toString())}</span> ${esc(b.game || '')}</td>
-      <td><b>${esc(blSide(b))}</b><div class="small dim">${esc(_lg === 'sharp' ? ruleKey(b) : ruleName(blRule(b) || ''))}${t && t !== 'P' && _lg !== 'sharp' ? ` · tier ${t}` : ''}${nc ? ' · not counted' : ''}${(b.opp || tg(b).includes('any signal against')) ? ' · <span class="tag-against">signal against</span>' : ''}</div></td>
+      <td><b>${esc(blSide(b))}</b><div class="small dim">${esc(_lg === 'sharp' ? ruleKey(b) : ruleName(blRule(b) || ''))}${t && t !== 'P' && _lg !== 'sharp' ? ` · tier ${t}` : ''}${nc ? ' · not counted' : ''}${(b.opp || tg(b).includes('any signal against')) ? ' · <span class="tag-against">NO · signal against</span>' : ''}</div></td>
       <td class="small nowrap"><b>${toAm(b.price)}</b> ${esc(b.venue || '')}</td><td class="small nowrap">${b.close != null ? toAm(b.close) : '—'}${b.clv_nv != null ? ` <span class="${b.clv_nv >= 0 ? 'pos' : 'neg'}">${sgn(b.clv_nv)}</span>` : ''}</td>
       <td class="num">${res(b)}</td><td class="num">${units && b.units != null ? money(b.units, `${b.units > 0 ? '+' : ''}${b.units.toFixed(2)}`) : b.won == null ? '' : units ? '—' : `<span class="dim">${b.won === 1 ? '+' + (1 / b.price - 1).toFixed(2) : b.won === 0 ? '-1.00' : '0'}</span>`}</td></tr>`; };
   const cHead = `<thead><tr><th>Start</th><th>Game</th><th>Bet</th><th>Price</th><th>Close, CLV</th><th class="num">Result</th><th class="num">${units ? 'Units' : 'Flat'}</th></tr></thead>`;
@@ -1810,7 +1876,7 @@ function draw() {
   const R2 = {...R, board: renderBoard};
   const bad = AU ? (AU.checks || []).filter(c => !c.ok) : [];
   const audit = bad.length ? `<div class="banner ${bad.some(c => c.level === 'error') ? 'red' : ''}"><b>Board check (${ET(AU.built)} ET):</b> ${bad.map(c => `${esc(c.name)}: ${esc(c.detail)}`).join(' · ')}</div>` : '';
-  $('#view').innerHTML = audit + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
+  $('#view').innerHTML = audit + (['today', 'tracker', 'systems'].includes(tab) ? RF_LEGEND() : '') + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
 }
 // Offers to rest (sharp/offers_live.py, 11/10): paper. Kalshi and Novig sides where the best bid is 3c+ under Pinnacle's no-vig fair;
 // the offer is a resting bid 2c under fair. Not bets: nothing here is sized or placed. docs/maker_2026-11-10.md.
@@ -1908,6 +1974,6 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) load
 
 
 
-<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/wc-art.js?v=1210"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1210b"></script><script src="portal/fit.js?v=1210"></script><!-- /portal-kit -->
+<!-- portal-kit --><script src="portal/pk-icons.js?v=1209"></script><script src="portal/wc-art.js?v=1210"></script><script src="portal/portal-kit.js?v=1209"></script><script src="portal/skin.js?v=1217f"></script><script src="portal/fit.js?v=1210"></script><!-- /portal-kit -->
 </body>
 </html>
