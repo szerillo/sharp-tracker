@@ -1,5 +1,5 @@
 {
- "built": "2026-12-17T12:34:30Z",
+ "built": "2026-12-17T12:49:33Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -187,6 +187,52 @@
      "FD": 0.5238,
      "Kalshi": 0.5275,
      "DK": 0.5349
+    }
+   }
+  },
+  {
+   "cond": "0x01449b40124d7eb6beb3a75e7099946e46000000000000000000000000000000",
+   "slug": "nhl-dal-edm-2026-12-17",
+   "title": "Stars vs. Oilers",
+   "mtype": "spread",
+   "start": "2026-12-18T01:00:00Z",
+   "bet": "Dallas Stars -1.5",
+   "side": "Dallas Stars",
+   "flagged": "2026-12-17T12:37:00Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 3,
+   "usd": 280,
+   "paid": 0.28,
+   "ask": 0.3,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-dal-edm-2026-12-17",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892952",
+   "sport": "nhl",
+   "league": null,
+   "away": "DAL",
+   "home": "EDM",
+   "away_name": "Dallas Stars",
+   "home_name": "Edmonton Oilers",
+   "game_start": "2026-12-18T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.2823,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-17T02:57:57Z",
+    "fair": 0.2823,
+    "q": {
+     "Kalshi": 0.2941,
+     "Novig": 0.2962,
+     "DK": 0.3077
     }
    }
   },
@@ -384,7 +430,7 @@
    "best_rank": 104,
    "usd": 361,
    "paid": 0.38,
-   "ask": 0.39,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-cha-2026-12-18",
    "other": null,
@@ -826,9 +872,6 @@
    "home_name": "Denver Nuggets",
    "game_start": "2026-12-18T02:00Z",
    "side_std": "home",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -905,7 +948,7 @@
     "usd": 855,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.51,
+   "exit_bid": 0.52,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
@@ -1230,6 +1273,13 @@
     "n": 1,
     "best_rank": 197,
     "usd": 695
+   }
+  },
+  "401892952|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 3,
+    "usd": 280
    }
   },
   "401891810|ml": {
