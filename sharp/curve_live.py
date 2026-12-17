@@ -13,6 +13,7 @@ Writes data/state/curve_live.json (board) and data/state/curve_paper.jsonl (ever
 Usage: ODDS_API_KEY=... python3 sharp/curve_live.py"""
 import os, sys, json, gzip, bisect, re, time, urllib.request, urllib.error, unicodedata, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
+from sharp.team_names import espn_name      # 12/17: Odds API -> ESPN team spelling
 from sharp.fairprice import check as fair_check   # 11/7: Pinnacle freshness + the book's own fair next to Pinnacle's
 KEY = os.environ.get('ODDS_API_KEY'); API = 'https://api.the-odds-api.com/v4'
 NOW = dt.datetime.fromisoformat(os.environ['CURVE_NOW']) if os.environ.get('CURVE_NOW') else dt.datetime.now(dt.timezone.utc)
@@ -96,7 +97,8 @@ def espn_event(sp, home, away, start):
         except Exception: continue
         if d > 5400: continue
         hn, an = nm((e.get('home_team') or {}).get('displayName')), nm((e.get('away_team') or {}).get('displayName'))
-        if (hn == nm(home) and an == nm(away)) or (hn and an and (hn in nm(home) or nm(home) in hn) and (an in nm(away) or nm(away) in an)):
+        H_, A_ = espn_name(sp, home, nm), espn_name(sp, away, nm)      # 12/17: Odds API -> ESPN spelling (sharp/team_names.py)
+        if (hn == H_ and an == A_) or (hn and an and (hn in H_ or H_ in hn) and (an in A_ or A_ in an)):
             if best is None or d < best[0]: best = (d, k)
     return best[1] if best else None
 
@@ -239,6 +241,11 @@ def main():
     # grade on ESPN period scores (schedule.json linescores) or the final
     S_ = {}
     for r in rows:
+        if r.get('won') is None and not r.get('espn') and ' @ ' in (r.get('game') or ''):
+            try:      # 12/17: rows logged before the team-name fix (no ESPN id) retry the lookup once the game has started
+                if ts(r['start']) <= NOW:
+                    a_, _, h_ = r['game'].partition(' @ '); r['espn'] = espn_event(r['sport'], h_, a_, ts(r['start']))
+            except Exception: pass
         if r.get('won') is not None or not r.get('espn'): continue
         sp = r['sport']
         if sp not in S_:

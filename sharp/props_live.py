@@ -9,6 +9,7 @@ Writes data/state/props_live.json (board) and data/state/props_paper.jsonl (reco
 import os, sys, json, re, time, urllib.request, datetime as dt, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp.props_test import stat, nm
+from sharp.team_names import espn_name
 from sharp.fairprice import check as fair_check   # 11/7: power + proportional Pinnacle fair, the book's own fair, Pinnacle freshness
 KEY = os.environ.get('ODDS_API_KEY'); API = 'https://api.the-odds-api.com/v4'
 PLAN = {'nba': ('basketball_nba', 'player_threes', 'basketball/nba'), 'nhl': ('icehockey_nhl', 'player_total_saves,player_shots_on_goal', 'hockey/nhl'),
@@ -47,7 +48,8 @@ def espn_event(sp, home, away, start):
         try:
             if abs((ts(e['start'].replace('Z', ':00Z') if len(e['start']) == 17 else e['start']) - start).total_seconds()) > 5400: continue
         except Exception: continue
-        if nm((e.get('home_team') or {}).get('displayName')) == nm(home) and nm((e.get('away_team') or {}).get('displayName')) == nm(away): return k
+        # 12/17: Odds API names mapped to ESPN's spelling ('Los Angeles Clippers' -> 'LA Clippers'; sharp/team_names.py)
+        if nm((e.get('home_team') or {}).get('displayName')) == espn_name(sp, home) and nm((e.get('away_team') or {}).get('displayName')) == espn_name(sp, away): return k
     return None
 
 
@@ -197,6 +199,9 @@ def main():
     # grade on the ESPN box score
     box = {}
     for r in rows:
+        if r.get('won') is None and not r.get('espn') and ' @ ' in (r.get('game') or '') and ts(r['start']) <= NOW - dt.timedelta(hours=3.5):
+            a_, _, h_ = r['game'].partition(' @ ')      # 12/17: rows logged before the team-name fix (no ESPN id) retry the lookup
+            r['espn'] = espn_event(r['sport'], h_, a_, ts(r['start']))
         if r.get('won') is not None or not r.get('espn') or ts(r['start']) > NOW - dt.timedelta(hours=3.5): continue
         k = (r['sport'], r['espn'])
         if k not in box:

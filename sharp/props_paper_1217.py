@@ -77,16 +77,15 @@ def ts(s):
     return dt.datetime.fromisoformat(s)
 
 
-TEAM_ALIAS = {'laclippers': 'losangelesclippers'}      # review 12/17: Odds API 'Los Angeles Clippers' vs ESPN 'LA Clippers'
-
-
 def _nm(s):
     from sharp.props_test import nm
     return nm(s)
 
 
-def team_nm(s):
-    n = _nm(s); return TEAM_ALIAS.get(n, n)
+def team_nm(s, sp='nba'):
+    """Odds API or ESPN team name -> ESPN's normalised spelling (sharp/team_names.py; 12/17 'Los Angeles Clippers' -> 'LA Clippers')."""
+    from sharp.team_names import espn_name
+    return espn_name(sp, s)
 
 
 def markets_for(sp):
@@ -249,7 +248,7 @@ def _sched(sp, root=ROOT):
     except Exception: return {}
 
 
-def sched_game(S, home, away, start):
+def sched_game(S, home, away, start, sp='nba'):
     """The schedule entry for this game (team names match, start within 90 minutes) or None"""
     best = None
     for k, e in S.items():
@@ -257,7 +256,7 @@ def sched_game(S, home, away, start):
         except Exception: continue
         if dd > 5400: continue
         ht, at = (e.get('home_team') or {}), (e.get('away_team') or {})
-        if team_nm(ht.get('displayName')) == team_nm(home) and team_nm(at.get('displayName')) == team_nm(away) and (best is None or dd < best[0]): best = (dd, e)
+        if team_nm(ht.get('displayName'), sp) == team_nm(home, sp) and team_nm(at.get('displayName'), sp) == team_nm(away, sp) and (best is None or dd < best[0]): best = (dd, e)
     return best[1] if best else None
 
 
@@ -307,7 +306,7 @@ def game_lines(get, api, key, sk):
 
 
 def context(get, sp, e, start, lines_, cache, root=ROOT):
-    S = _sched(sp, root); g = sched_game(S, e['home_team'], e['away_team'], start); ctx = dict(lines_.get(e['id']) or {})
+    S = _sched(sp, root); g = sched_game(S, e['home_team'], e['away_team'], start, sp); ctx = dict(lines_.get(e['id']) or {})
     if g:
         hid, aid = (g.get('home_team') or {}).get('id'), (g.get('away_team') or {}).get('id')
         ctx['b2b'] = dict(home=played_day_before(S, hid, start), away=played_day_before(S, aid, start))
@@ -343,8 +342,8 @@ def espn_lookup(get, sp, home, away, start):
         for e in (get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[sp][1]}/scoreboard?dates={day}") or {}).get('events') or []:
             try: dd = abs((ts(e['date']) - start).total_seconds())
             except Exception: continue
-            c = {x.get('homeAway'): team_nm((x.get('team') or {}).get('displayName')) for x in ((e.get('competitions') or [{}])[0].get('competitors') or [])}
-            if dd <= 5400 and c.get('home') == team_nm(home) and c.get('away') == team_nm(away) and (best is None or dd < best[0]): best = (dd, e['id'])
+            c = {x.get('homeAway'): team_nm((x.get('team') or {}).get('displayName'), sp) for x in ((e.get('competitions') or [{}])[0].get('competitors') or [])}
+            if dd <= 5400 and c.get('home') == team_nm(home, sp) and c.get('away') == team_nm(away, sp) and (best is None or dd < best[0]): best = (dd, e['id'])
     return best[1] if best else None
 
 
@@ -380,7 +379,7 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
                 nr = flag(sp, d, now, seen, ctx)
                 eid = None
                 if nr:
-                    g_ = sched_game(_sched(sp, root), e['home_team'], e['away_team'], st)
+                    g_ = sched_game(_sched(sp, root), e['home_team'], e['away_team'], st, sp)
                     eid = (g_ or {}).get('event_id')
                     if not eid:
                         try: eid = espn_event(sp, e['home_team'], e['away_team'], st)

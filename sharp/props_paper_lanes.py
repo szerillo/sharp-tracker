@@ -185,6 +185,10 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
             close(R, get(f"{api}/sports/{plan[sp][0]}/events/{oid}/odds?apiKey={key}&regions=eu&markets={mks}&bookmakers=pinnacle&oddsFormat=decimal"), now)
     box = {}
     for r in rows:
+        if r.get('won') is None and not r.get('espn') and ' @ ' in (r.get('game') or '') and ts(r['start']) <= now - dt.timedelta(hours=3.5):
+            a_, _, h_ = r['game'].partition(' @ ')      # 12/17: rows logged before the team-name fix (no ESPN id) retry the lookup
+            try: r['espn'] = espn_event(r['sport'], h_, a_, ts(r['start']))
+            except Exception: pass
         if r.get('won') is not None or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
         k = (r['sport'], r['espn'])
         if k not in box:
