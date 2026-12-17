@@ -191,13 +191,41 @@ def ref_line(Q, mk, player):
     return ls[len(ls) // 2] if ls else None
 
 
+def team_favdog(ctx, player):
+    """'fav' / 'dog' for the player's team on Pinnacle's game moneyline (ctx['favorite'] from game_lines, which needs both game prices
+    readable and different), else None (unreadable / missing game price, or the player not placed on exactly one team). The one definition
+    used by the dog-B2B pilot (player_tags) and, from 12/17 4:30 PM (Sean), the live nba_threes_under_gap lane's underdog-only gate."""
+    side = ctx['team_of'](player) if ctx.get('team_of') else None
+    if side in ('home', 'away') and ctx.get('favorite') in ('home', 'away'): return 'fav' if ctx['favorite'] == side else 'dog'
+    return None
+
+
+def threes_favdog(get, api, key, e, start, player, state, root=ROOT):
+    """12/17 4:30 PM (Sean): (favdog, why) for one nba_threes_under_gap row at flag time, from props_live. state: a dict kept for one pass
+    (Pinnacle NBA game lines fetched once per pass, only when a threes row is flagged; ESPN roster cache). Never raises: any failure is
+    (None, reason), and None means no underdog, so the row is not a live bet (fail closed)."""
+    try:
+        if 'lines' not in state: state['lines'] = game_lines(get, api, key, SPORTS['nba'][0])
+        if 'cache' not in state:
+            try: state['cache'] = json.load(open(_cache_path()))
+            except Exception: state['cache'] = {}
+        ctx = context(get, 'nba', e, start, state['lines'], state['cache'], root)
+        fd = team_favdog(ctx, player)
+        if fd: return fd, None
+        if ctx.get('favorite') not in ('home', 'away'): return None, 'no readable Pinnacle game moneyline (no underdog: no bet)'
+        return None, "player's team unknown (schedule / ESPN roster): no bet"
+    except Exception as ex:
+        return None, f'underdog check failed: {ex!r}'
+
+
 def player_tags(sp, Q, player, ctx):
     """Tags for one player in one game. ctx: home/away team names, team_of(player) -> 'home'/'away'/None, b2b {'home','away'},
     favorite ('home'/'away'/None), total."""
     side = ctx['team_of'](player) if ctx.get('team_of') else None
     t = dict(homeaway=side, total=ctx.get('total'), total_tier=total_tier(sp, ctx.get('total')))
     if side: t['rest'] = 'b2b' if (ctx.get('b2b') or {}).get(side) else 'rested'
-    if side and ctx.get('favorite'): t['favdog'] = 'fav' if ctx['favorite'] == side else 'dog'
+    fd = team_favdog(ctx, player)
+    if fd: t['favdog'] = fd
     if sp == 'nba':
         v = ref_line(Q, 'player_points', player); t['points_line'] = v
         t['tier'] = None if v is None else 'star' if v >= 20.5 else 'starter' if v >= 12.5 else 'bench'

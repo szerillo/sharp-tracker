@@ -91,7 +91,7 @@ class Pilots(unittest.TestCase):
     def test_sets_and_sizes(self):
         self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b'})          # 12/17 r2 (Sean): reb / ast back to paper
         for lane in ('nba_reb_under_star_home_or_dog', 'nba_ast_under_b2b'): self.assertNotIn(lane, LT.LIVE_LANES)
-        self.assertEqual(LT.prop_size_u('nba_threes_under_dog_b2b'), 0.25)            # 12/17 r2: raised to 0.25u
+        self.assertEqual(LT.prop_size_u('nba_threes_under_dog_b2b'), 0.5)             # 12/17 4:30 PM (Sean): raised to 0.5u
         for lane in LT.PILOT_1217:
             self.assertIn(lane, LT.LIVE_LANES)
             self.assertFalse(P.LANES[lane].get('reference_only'))
@@ -146,9 +146,9 @@ class Pilots(unittest.TestCase):
                 for r in (live, paper, dict(live, key='g', won=1)): f.write(json.dumps(r) + '\n')
             B = P.board_rows(now, p)
         self.assertEqual([r['key'] for r in B], [live['key']])
-        self.assertEqual((B[0]['live'], B[0]['tier'], B[0]['size_u']), (True, 'live', 0.25))
+        self.assertEqual((B[0]['live'], B[0]['tier'], B[0]['size_u']), (True, 'live', 0.5))
         b = dict(id='pr:' + live['key'], src='props', cat='lean C', rule=live['lane'], sport='nba', pilot_live=True, start=live['start'], flagged=live['flagged'])
-        out = LT.apply(dict(b)); self.assertEqual(out['cat'], 'lean C'); self.assertEqual(LT.size(out, 0.25), 0.25)
+        out = LT.apply(dict(b)); self.assertEqual(out['cat'], 'lean C'); self.assertEqual(LT.size(out, 0.5), 0.5)
         nb = LT.apply(dict(b, pilot_live=False, cat='paper P')); self.assertEqual((nb['cat'], nb['lane_tier']), ('paper P', 'paper'))
 
     def test_props_live_adds_pilots_without_touching_other_rows(self):
@@ -193,7 +193,7 @@ class Round2(unittest.TestCase):
         src = open(os.path.join(ROOT, 'sharp', 'props_live.py')).read()
         self.assertIn("lane_(r) == 'nba_threes_under_gap' and _tb(r)", src); self.assertIn('_tb = lambda r: True', src)     # fail closed
         bl = open(os.path.join(ROOT, 'sharp', 'bet_log.py')).read()
-        self.assertIn("cat='lean C' if live and not yld else 'paper P'", bl)
+        self.assertIn("cat='lean C' if live and not yld and not fav_ and not dup_ else 'paper P'", bl)
 
 
 

@@ -557,12 +557,25 @@ def main():
     try:      # 12/17 r2 (Sean): threes-lane rows that yielded to a live threes pilot (same player / stat / side) are not live bets
         from sharp import props_paper_1217 as P17_; PK_ = P17_.pilot_held_keys()
     except Exception as ex_: P17_ = None; PK_ = set(); print(f'[bet_log] pilot log unreadable; threes-lane yield not applied to the record: {ex_!r}')
+    # 12/17 4:30 PM (Sean): threes-lane rows flagged from THREES_DOG_ONLY_FROM are bets only on an underdog (favdog 'dog' stamped at flag time);
+    # the rest are paper under nba_threes_under_gap_fav_paper. A second threes-lane row on one game / player / stat / side is paper (one bet each).
+    from sharp.lane_tiers import THREES_FAV_PAPER as TFP_, threes_dog_ok as TDOK_
+    try: from sharp.props_paper_1217 import Held as HeldT_; one_ = HeldT_()
+    except Exception: one_ = None
     if os.path.exists(pp_):
         for l in open(pp_):
             p = json.loads(l); live = (p['sport'] == 'nba' and p['market'] == 'player_threes') or (p['sport'] == 'nhl' and p.get('flagged', '') >= '2026-11-06T23:00')   # 11/6 (Sean): NHL saves / shots unders to tier C
-            yld = bool(live and P17_ and p['sport'] == 'nba' and p['market'] == 'player_threes' and P17_.threes_blocked(p, PK_))
-            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live and not yld else 'paper P', rule=f"{p['sport']}_prop_under_gap" if p['sport'] != 'nba' else ('nba_threes_under_gap' if live else 'nba_prop_under_gap'), sport=p['sport'],
+            th_ = p['sport'] == 'nba' and p['market'] == 'player_threes'
+            fav_ = bool(live and th_ and not TDOK_(p))
+            yld = bool(live and not fav_ and P17_ and th_ and P17_.threes_blocked(p, PK_))
+            dup_ = False
+            if live and th_ and not fav_ and not yld:      # review r1: same check as the board (every open threes row; history had no duplicates)
+                if one_ is None or p in one_: dup_ = True
+                else: one_.add(p)
+            bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live and not yld and not fav_ and not dup_ else 'paper P', rule=f"{p['sport']}_prop_under_gap" if p['sport'] != 'nba' else ((TFP_ if fav_ else 'nba_threes_under_gap') if live else 'nba_prop_under_gap'), sport=p['sport'],
                              **(dict(yielded_to_pilot=True, yield_note='paper: yielded to the live threes pilot on the same player / stat / side (Sean 12/17: never both)') if yld else {}),
+                             **(dict(favdog=p.get('favdog'), paper_note='paper: player\'s team not the underdog on Pinnacle (or unreadable); the threes lane bets underdogs only from 12/17 4:30 PM (Sean)') if fav_ else {}),
+                             **(dict(dup_player=True, paper_note='paper: a threes-lane row on this player / stat / side was already the bet (one bet each)') if dup_ else {}),
                              event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side='under', line=p['line'],
                              flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')), bet=f"{p['player']} under {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
     # 12/9 23:25 ET (Sean): prop lanes from sharp/props_paper_lanes.py (nhl_assists_gap, nba_points_under_gap, nfl_pass_td_gap). Live rows

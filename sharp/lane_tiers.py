@@ -119,16 +119,35 @@ ASSISTS_SHIN_EV_MIN = 0.04
 PILOT_1217_FROM = '2026-12-17T21:00:00Z'
 PILOT_SIZE = 0.1
 PILOT_MAX_ROWS = 100
-PILOT_STOP_UNITS = -5.0       # 1u-flat record units (= -0.5u of real money at 0.1u)
+PILOT_STOP_UNITS = -5.0       # 1u-flat record units (= -0.5u of real money at 0.1u; -2.5u = about -$1,250 at the threes pilot's 0.5u)
 # 12/17 ~2:25 PM ET (Sean, round 2): nba_reb_under_star_home_or_dog and nba_ast_under_b2b back to PAPER until they improve (no row had been
 # stamped live: the pilot start was still ahead); nba_threes_under_dog_b2b raised to 0.25u. It never shares a player / stat / side with the
 # 0.5u nba_threes_under_gap lane in either direction (props_paper_1217.pilot_decide + props_live threes_blocked + props_scan).
 PILOT_1217 = {
-    'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.25u; train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
+    'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.5u (4:30 PM; was 0.25u); train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
 }
-PILOT_LANE_SIZE = {'nba_threes_under_dog_b2b': 0.25}
+# 12/17 ~4:30 PM ET (Sean, "stick with the underdog B2B bets; size to 0.5u"; research/process/LANE_SLICE_2026-12-17.md): the pilot goes to 0.5u.
+# Its stop rule is unchanged: 100 live rows or -5u at the 1u-flat record scale (= -2.5u real at 0.5u = about -$1,250).
+PILOT_LANE_SIZE = {'nba_threes_under_dog_b2b': 0.5}
+# 12/17 ~4:30 PM ET (Sean, same call): the live 0.5u nba_threes_under_gap lane bets ONLY when the player's team is the UNDERDOG on Pinnacle's
+# game moneyline, the same definition and price guard as the dog-B2B pilot (props_paper_1217.game_lines / team_favdog: an unreadable or
+# missing game price, or a player not placed on one team, gives no underdog, so no bet). Stamped once on the row at flag time (favdog).
+# Rows flagged from THREES_DOG_ONLY_FROM that are not 'dog' are PAPER under the sub-lane below (record keeps building); earlier rows keep
+# their call. Slice: favourite side -2.3% train / -3.7% holdout; underdog side +5.2% / +21.4%; lane holdout +8.8% -> +22.2% without favs.
+THREES_LANE = 'nba_threes_under_gap'
+THREES_FAV_PAPER = 'nba_threes_under_gap_fav_paper'
+THREES_DOG_ONLY_FROM = '2026-12-17T21:00:00Z'
+SUBLANE_PAPER_1217 = {THREES_FAV_PAPER: 'paper 12/17 (Sean): nba_threes_under_gap rows where the player\'s team is the favourite or the game line is unreadable (the live lane bets underdogs only)'}
 PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)))
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
+
+
+def threes_dog_ok(r):
+    """12/17 4:30 PM (Sean): may a nba_threes_under_gap row be a live bet? Rows flagged before THREES_DOG_ONLY_FROM keep their call (True);
+    later rows (or rows with no readable flag time: fail closed) only when stamped favdog 'dog' at flag time."""
+    f = r.get('flagged')
+    if isinstance(f, str) and f and f < THREES_DOG_ONLY_FROM: return True
+    return r.get('favdog') == 'dog'
 
 
 def relive_gap(lane, start):
@@ -272,6 +291,9 @@ def apply(b, tennis_events=None, levels=None):
         return b
     if lane in PAPER_ALWAYS:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_ALWAYS[lane]; b['cat'] = 'paper P'
+        return b
+    if lane in SUBLANE_PAPER_1217:                                   # 12/17 4:30 PM: threes favourite-side rows, every row paper
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = SUBLANE_PAPER_1217[lane]; b['cat'] = 'paper P'
         return b
     if lane in PAPER_LANES_1217 and not (lane in PILOT_1217 and b.get('pilot_live') is True):      # 12/17: the nine paper lanes, every row (pilot rows stamped live excepted)
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_LANES_1217[lane]; b['cat'] = 'paper P'

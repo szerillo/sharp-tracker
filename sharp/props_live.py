@@ -60,6 +60,7 @@ def main():
             try: rows.append(json.loads(l))
             except Exception: pass
     seen = {r['key'] for r in rows}; new = 0
+    _fd_state = {}      # 12/17 4:30 PM: Pinnacle NBA game lines + roster cache for the threes underdog check, one fetch per pass
     if KEY:
         for sp, (sk, markets, _) in PLAN.items():
             evs = get(f"{API}/sports/{sk}/events?apiKey={KEY}") or []
@@ -148,7 +149,19 @@ def main():
                     if mk == 'player_threes' and fc['ev_strict'] < 4:
                         print(f"[props_live] skip {player} threes u{ln} {BOOKS[best[0]]} {best[1]}: only {fc['ev_strict']}% EV on the strict fair (threes need 4%)"); continue
                     seen.add(key); new += 1
+                    # 12/17 4:30 PM (Sean): the threes lane bets underdogs only. Stamp the player's team fav / dog on Pinnacle's game moneyline ONCE,
+                    # here (same definition and price guard as the dog-B2B pilot). None = unreadable / unknown = no underdog = not a live bet.
+                    fdx = {}
+                    if sp == 'nba' and mk == 'player_threes':
+                        try:
+                            from sharp import props_paper_1217 as _P17f
+                            fd_, why_ = _P17f.threes_favdog(get, API, KEY, e, st, player, _fd_state)
+                        except Exception as ex_:
+                            fd_, why_ = None, f'underdog check failed: {ex_!r}'
+                        fdx = dict(favdog=fd_, favdog_why=why_) if why_ else dict(favdog=fd_)
+                        print(f"[props_live] threes {player} u{ln}: team {fd_ or 'unknown'}{' (' + why_ + ')' if why_ else ''}")
                     rows.append(dict(key=key, sport=sp, odds_id=e['id'], espn=espn_event(sp, e['home_team'], e['away_team'], st), game=f"{e['away_team']} @ {e['home_team']}",
+                                     **fdx,
                                      start=e['commence_time'], market=mk, player=player, line=ln, side='under', book=BOOKS[best[0]], price=best[1], fair=round(fu, 4),
                                      ev=round(100 * (fu * best[1] - 1), 1), pin_under=P['under'], pin_over=P['over'], book_over=bv.get('over'),
                                      fair_power=fc['pin_fair_power'], book_fair=fc['book_fair'], fair_gap=fc['fair_gap'], ev_strict=fc['ev_strict'],
@@ -260,8 +273,26 @@ def main():
         _tb = lambda r: True
     def _yield(r):
         return lane_(r) == 'nba_threes_under_gap' and _tb(r)
-    open_ = [dict(r, lane=lane_(r), tier='live', live=True, size_u=prop_size_u(lane_(r))) if lane_(r) in LIVE_LANES and not _yield(r)
+    # 12/17 4:30 PM (Sean): threes-lane rows flagged from THREES_DOG_ONLY_FROM are live only when stamped favdog 'dog'; the others are PAPER
+    # under the sub-lane nba_threes_under_gap_fav_paper (live False, never actionable).
+    from sharp.lane_tiers import THREES_LANE, THREES_FAV_PAPER, threes_dog_ok
+    def _favpaper(r):
+        return lane_(r) == THREES_LANE and not threes_dog_ok(r)
+    open_ = [dict(r, lane=THREES_FAV_PAPER, tier='paper', live=False, paper_only=True) if _favpaper(r)
+             else dict(r, lane=lane_(r), tier='live', live=True, size_u=prop_size_u(lane_(r))) if lane_(r) in LIVE_LANES and not _yield(r)
              else (dict(r, lane=lane_(r), yielded_to_pilot=True) if lane_(r) in LIVE_LANES else r) for r in open_]
+    # 12/17 4:30 PM (Sean: one bet per player / stat / side, never 1.0u on one player): a second live threes-lane row on the same game / player /
+    # stat / side (another line) is not live; the first flagged keeps it. Any failure here holds every threes-lane row off this pass.
+    try:
+        from sharp.props_paper_1217 import Held as _Held
+        _one = _Held()
+        for i, r in enumerate(open_):
+            if r.get('live') is True and r.get('lane') == THREES_LANE:
+                if r in _one: open_[i] = dict(r, live=False, tier='paper', dup_player=True)
+                else: _one.add(r)
+    except Exception as ex:
+        print(f'[props_live] threes one-per-player check failed, threes-lane rows held off the live board this pass: {ex!r}')
+        open_ = [dict(r, live=False, tier='paper') if r.get('lane') == THREES_LANE else r for r in open_]
     # 12/9 (Kirk bet-sprint): prop lanes from sharp/props_paper_lanes.py log to their own file (CLV log kept there). Run BEFORE the board is
     # written; any failure is printed and swallowed, so the board above cannot change. 12/9 23:25 ET (Sean): their rows that pass
     # props_paper_lanes.is_live (lane in LIVE_LANES, fresh Pinnacle, positive strict-fair edge) go on the board with live true; others stay off it.
