@@ -43,7 +43,7 @@ class NflZeros(unittest.TestCase):
         self.assertEqual(PT.stat('nfl', 'player_rush_reception_yds', WR), -2.0)
         self.assertEqual(PT.stat('nfl', 'player_anytime_td', LAWRENCE), 0.0)      # passing TDs do not count
         self.assertEqual(PT.stat('nfl', 'player_anytime_td', WR), 1.0)
-        self.assertEqual(PT.stat('nfl', 'player_anytime_td', DEF_ONLY), 0.0)
+        self.assertIsNone(PT.stat('nfl', 'player_anytime_td', DEF_ONLY))      # defense-only, no TD cell: void (ESPN can miss fumble-return TDs)
         self.assertEqual(PT.stat('nfl', 'player_pass_completions', LAWRENCE), 16.0)
 
     def test_return_and_defensive_tds_count(self):

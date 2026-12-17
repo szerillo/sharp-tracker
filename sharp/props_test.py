@@ -46,7 +46,10 @@ def nfl_tds(p):
     g = lambda k: num(p[k]) if k in p else None
     off = [x for x in (g(k) for k in OFF_TD_KEYS) if x is not None]
     ret = [x for x in (g(k) for k in RET_TD_KEYS) if x is not None]; dfn = g(DEF_TD_KEY)
-    if not off and not ret and dfn is None: return 0.0 if nfl_played(p) else None
+    if not off and not ret and dfn is None:
+        # review r3 (12/17): ESPN's box can miss a fumble-return TD (9 team-games 2023-26 with more extra-point tries than box TDs), so a
+        # player with only a defensive / kicking line and no TD cell stays void (as before 12/17) instead of grading as no TD.
+        return 0.0 if any(k.split('.')[0] in ('rushing', 'receiving', 'passing', 'kickReturns', 'puntReturns') for k in p) else None
     return sum(off) + max(dfn or 0.0, sum(ret))
 
 
@@ -82,6 +85,7 @@ def stat(sp, mk, p):
         if not p.get('appearances'): return None          # did not play: void
         return {'player_goal_scorer_anytime': g('totalGoals'), 'player_shots_on_target': g('shotsOnTarget'), 'player_shots': g('totalShots'), 'player_assists': g('goalAssists')}.get(mk)
     if sp == 'nfl':
+        p0 = p      # the box line as ESPN sent it (the TD count reads this, not the zero-filled copy)
         if nfl_played(p):      # 12/17: in the box with no line for a category = 0 in it (was None -> void / never graded)
             z = lambda *ks: next((num(p[k]) for k in ks if k in p and num(p[k]) is not None), 0.0)
             if 'passing.completions/passingAttempts' not in p: p = dict(p, **{'passing.completions/passingAttempts': '0/0'})
@@ -93,7 +97,7 @@ def stat(sp, mk, p):
              'player_rush_yds': g('rushing.rushingYards'), 'player_rush_attempts': g('rushing.rushingAttempts'), 'player_receptions': g('receiving.receptions'),
              'player_reception_yds': g('receiving.receivingYards')}
         if mk in M: return M[mk]
-        if mk == 'player_anytime_td': return nfl_tds(p)
+        if mk == 'player_anytime_td': return nfl_tds(p0)
         ry, rcy = g('rushing.rushingYards'), g('receiving.receivingYards')
         if mk == 'player_rush_reception_yds': return (ry or 0) + (rcy or 0) if (ry is not None or rcy is not None) else None
         if mk == 'player_pass_rush_yds':
