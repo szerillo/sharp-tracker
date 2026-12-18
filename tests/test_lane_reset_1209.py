@@ -123,7 +123,7 @@ class MovedToPaper1209(unittest.TestCase):
     """12/9 21:40 ET (Sean on the 16 move-to-paper candidates: "some yes, not all, not soccer"; Kirk's pick)."""
     LIVE = {'awfuldog', 'bounce15_1h', 'cbb_1h_total_curve', 'cbb_bigloss_vs_top5', 'cbb_under_good_over_drop', 'cfb_homefav_7510_under',
             'cfb_hot_over_low_total', 'cfb_road_streak_dog', 'cfb_wind14', 'mma_steam_fav', 'mnf_1h', 'nba_1h_under_hot_over',
-            'nba_threes_under_gap', 'nba_under_good_home_over', 'nba_under_good_home_over_small', 'nfl_home_dog_7510', 'nhl_early_home_fav_qual',
+            'nba_threes_under_gap', 'nba_under_good_home_over', 'nfl_home_dog_7510', 'nhl_early_home_fav_qual',
             'nhl_p1_spread_curve', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'nhl_saves_under_gap', 'nhl_sog_under_gap',
             'sharp A soccer', 'sharp B nba', 'sharp B soccer', 'tennis_fs_fav', 'vrest8_1h', 'wind1014', 'wind1014_1h', 'wind1014_cold', 'xch_homedog_fade',
             # 12/9 23:25 ET (Sean): nhl_assists_gap / nfl_pass_td_gap live; 12/10: nba_points_under_gap -> paper; 12/17 (Sean): assists, pass TDs, nhl_pl_dog_bigml -> paper
@@ -131,7 +131,7 @@ class MovedToPaper1209(unittest.TestCase):
             # 12/17 ~11:00 ET (Sean): nhl_assists_gap back live (Shin rule); three 0.1u pilots
             'nhl_assists_gap', 'nba_threes_under_dog_b2b',      # 12/17 r2: reb/ast pilots back to paper
             'nba_reb_under_star_home_or_dog',                    # 12/18 (Sean, [b2b stack size]): rebounds unders LIVE pilot at 0.25u
-            'nfl_rain_under'}                                    # 12/18 (Sean, "NFL rain live at 0.25u yeah"): sharp/rain_under.py
+            'nfl_rain_under'}                                    # 12/18 (Sean, "NFL rain live at 0.25u yeah"): sharp/rain_under.py; 12/18 nba_under_good_home_over_small -> paper
 
     def test_live_lanes_exact_set(self):
         self.assertEqual(set(LT.LIVE_LANES), self.LIVE)

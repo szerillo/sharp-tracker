@@ -71,6 +71,11 @@ PROPS_LANE_SIZE = {'nfl_pass_td_gap': 0.25, 'nhl_assists_gap': 0.25}
 # PAPER_1216_FROM (pooled -0.3% at our price on 758, Dec 10+ live 59-66 -14.5%). Rows for earlier games keep their call (live record intact).
 # Logging continues: rows are still written, graded and shown under 'Paper rules'.
 PAPER_1216_FROM = '2026-12-17T03:30:00Z'      # 10:30 PM ET Wed 12/16
+# 12/18 (Sean): the NBA under small-drop slice (total down only 0.5-1.0) to paper for games from PAPER_1218_FROM; it was tier A only because its
+# parent Bet Labs screen passed on 11/25; our own test of the slice: 215-210 (-1.4%). The 1.5+ drop rule (nba_under_good_home_over) stays live.
+# Earlier games (incl. ORL @ BKN u213.5 12/18, already bet) keep their call.
+PAPER_1218_FROM = '2026-12-19T01:00:00Z'      # 8 PM ET Fri 12/18 (after tonight's 7:30 PM bet)
+MOVED_TO_PAPER_1218 = {'nba_under_good_home_over_small': 'paper 12/18 (Sean): own slice 215-210 (-1.4%); tier A only via the parent screen'}
 MOVED_TO_PAPER_1216 = {'kalshi_nhl_flow': 'paper 12/16 (Sean): pooled -0.3% at our price on 758, Dec 10+ 59-66 -14.5% (TRACKER_BACKTEST_2026-12-16)'}
 # 12. 12/16 (Sean, same "go 1-3"): STOP ALERTING on these lanes (already paper / off LIVE_LANES; every one is n >= 30 with the ROI 90% range
 # all below 0 at our price). Logging and grading continue. No phone push, no Telegram alert, never placeable. Rows carry alert_off.
@@ -185,7 +190,7 @@ def pilot_from(lane):
 
 
 PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
-LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
+LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(MOVED_TO_PAPER_1218) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
 # 12/18 (Sean: "NFL rain live at 0.25u yeah"): the NFL rain-forecast under system (sharp/rain_under.py, tier B, 0.25u) is a live lane. It stops
 # itself after 40 live bets (later fires log as nfl_rain_under_paper, never live) for Sean's review.
 LIVE_1218 = {'nfl_rain_under': 'live 12/18 (Sean): 0.25u; 2022-26 68-43-2, +17.4% at real closing prices (113); stop after 40 live bets'}
@@ -354,6 +359,9 @@ def apply(b, tennis_events=None, levels=None):
             b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'
             return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
+    if (b.get('start') or '') >= PAPER_1218_FROM and lane in MOVED_TO_PAPER_1218:
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1218[lane]; b['cat'] = 'paper P'
+        return b
     # 12/16 (Sean, go 1-3): games from PAPER_1216_FROM. Sharp flags keep cat (it names the lane: '<grade> <sport>'); everything else -> 'paper P'
     if (b.get('start') or '') >= PAPER_1216_FROM and (lane in MOVED_TO_PAPER_1216 or lane in NO_ALERT_LANES):
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1216.get(lane) or NO_ALERT_LANES[lane]
