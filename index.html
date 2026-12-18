@@ -493,19 +493,32 @@ const roiSpan = roi => roi == null ? '' : ` · <span class="${roi >= 0 ? 'pos' :
 const recLine = (label, w, l, roi, note) => `<div><span class="lbl">${label}</span>${w}-${l} · ${pctW(w, l)}${roiSpan(roi)}${note ? ` <span class="dim">(${esc(note)})</span>` : ''}</div>`;
 const trkLine = (L, label) => { const s = blSumm(blCounted(L)); if (!s.graded) return `<div><span class="lbl">${label || 'Tracker'}</span><span class="dim">no results yet${s.n ? ` (${s.n} open)` : ''}</span></div>`;
   return `<div><span class="lbl">${label || 'Tracker'}</span>${s.w}-${s.l}${s.p ? '-' + s.p : ''} · ${pctW(s.w, s.l)} · <span class="${s.units >= 0 ? 'pos' : 'neg'}">${s.units > 0 ? '+' : ''}${s.units.toFixed(2)}u</span>${roiSpan(blRoi(s))}</div>`; };
-const ruleRec = tag => { const r = ((SY && SY.rules) || {})[tag] || {}; let s = '';
+// 12/18 (Sean, tracker info audit): two rules are a split of one saved Bet Labs screen, so they have no screen record of their own. Show the
+// whole screen's record, labelled as the whole screen, instead of a blank backtest line.
+const SAME_SCREEN = {nba_under_good_home_over_small: ['nba_under_good_home_over', 'whole screen 1789285, every drop size; this rule is the 0.5-1.0 drop slice'], wind1014_cold: ['wind1014', 'whole screen 1772775, every temperature; this rule is the cold-game slice']};
+const ruleRec = tag => { const r = ((SY && SY.rules) || {})[tag] || {}, e = r.evidence || {}; let s = '';
   if (r.wc && r.wc.w != null) s += recLine(`WC backtest ${r.wc.years}`, r.wc.w, r.wc.l, r.wc.roi, r.wc.note);
   if (r.labsw) s += recLine('Bet Labs 2003-26', r.labsw.all.w, r.labsw.all.l, r.labsw.all.roi) + recLine('Bet Labs since 2021', r.labsw.since2021.w, r.labsw.since2021.l, r.labsw.since2021.roi);
-  if (!s) s = `<div><span class="lbl">Backtest</span>${esc(((r.evidence || {}).train) || '—')}</div>`;
-  return s + (BL ? trkLine(BL.rows.filter(b => blRule(b) === tag)) : ''); };
-const sharpRec = sport => { const C = window._PP && window._PP.combinations && window._PP.combinations.poly_top200, x = C && C['sport ' + ({mma: 'ufc'}[sport] || sport)];
+  const par = SAME_SCREEN[tag] && ((SY && SY.rules) || {})[SAME_SCREEN[tag][0]];
+  if (!r.labsw && par && par.labsw) s += recLine('Bet Labs 2003-26', par.labsw.all.w, par.labsw.all.l, par.labsw.all.roi, SAME_SCREEN[tag][1]) + (e.hold && !(r.wc && r.wc.w != null) ? `<div><span class="lbl">Our replay</span>${esc(String(e.hold).replace(/^our replay:\s*/i, ''))}</div>` : '');
+  // 12/18: with no WC or Bet Labs record, show the rule doc's own numbers (backtest and our replay), not just its first phrase or a dash
+  if (!s) s = `<div><span class="lbl">Backtest</span>${esc(e.train || '—')}</div>` + (e.hold ? `<div><span class="lbl">Our replay</span>${esc(String(e.hold).replace(/^our replay:\s*/i, ''))}</div>` : '');
+  return s + (BL ? ruleTrk(BL.rows.filter(b => blRule(b) === tag)) : ''); };
+// 12/18: a rule's tracker record mixes real-money rows and paper rows (before it went live, or while paper). Keep the total and split it.
+const LIVE_CATS = ['system A', 'system B', 'lean C', 'tennis'];
+const ruleTrk = L => { const C = blCounted(L), live = C.filter(b => LIVE_CATS.includes(b.cat)), paper = C.filter(b => !LIVE_CATS.includes(b.cat));
+  if (!live.length || !paper.length) return trkLine(L, live.length ? 'Tracker (real money)' : 'Tracker (paper)');
+  return trkLine(L, 'Tracker, all') + trkLine(live, 'Tracker, real money') + trkLine(paper, 'Tracker, paper'); };
+const sharpRec = (sport, grade, market, side) => { const C = window._PP && window._PP.combinations && window._PP.combinations.poly_top200, x = C && C['sport ' + ({mma: 'ufc'}[sport] || sport)];
   return (x && x.n ? `<div><span class="lbl">WC backtest Jun-Nov 2026</span>${x.n.toLocaleString()} sharp fills · ${x.win_rate}%${roiSpan(x.roi)} <span class="dim">(at their price)</span></div>` : '')
-    + (BL ? trkLine(BL.rows.filter(b => /^sharp [AB]$/.test(b.cat) && b.sport === sport), `Tracker, ${SPORT_LABEL[sport] || sport} sharp`) : ''); };
+    + (BL ? trkLine(BL.rows.filter(b => /^sharp [AB]$/.test(b.cat) && b.sport === sport), `Tracker, ${SPORT_LABEL[sport] || sport} sharp A+B, every market`) : '')
+    // 12/18 (Sean: 'only the second under?'): the same sport, grade and side of a total, so the count of earlier flags like this one is on the row
+    + (BL && grade && market === 'total' && (side === 'over' || side === 'under') ? trkLine(BL.rows.filter(b => b.cat === 'sharp ' + grade && b.sport === sport && b.market === 'total' && blSideOf(b) === side), `Tracker, ${SPORT_LABEL[sport] || sport} grade ${grade} ${side}s`) : ''); };
 const fmtRec = x => !x || !x.graded ? null : `${x.w}-${x.l}${x.p ? '-' + x.p : ''}, <span class="${x.pnl >= 0 ? 'pos' : 'neg'}">${x.pnl >= 0 ? '+' : ''}${(x.pnl || 0).toFixed(2)}u</span>`;
 function recordText(tag) {
   const r = (SY.rules || {})[tag] || {}, e = r.evidence || {}, x = (SY.record || {})[tag];
   const bt = e.train ? `<b>Backtest</b> (${esc(e.src && e.src.includes('betlabs') ? 'Bet Labs' : 'our audit')}): ${esc(e.train)}; since 2021: ${esc(e.hold || '—')}; ${esc(e.seasons || '—')} seasons positive.` : '<b>Backtest:</b> see the Systems tab.';
-  const fw = fmtRec(x) ? ` <b>On this tracker:</b> ${fmtRec(x)} (${x.graded} graded${x.clv_avg != null ? `, CLV ${x.clv_avg >= 0 ? '+' : ''}${x.clv_avg}%, a diagnostic for a system` : ''}).` : ` <b>On this tracker:</b> no graded bets yet${x && x.n ? ` (${x.n} open)` : ''}.`;
+  const fw = fmtRec(x) ? ` <b>On this tracker:</b> ${fmtRec(x)} (${x.graded} graded, units at the bet size; the bet tracker shows 1u flat${x.clv_avg != null ? `, CLV ${x.clv_avg >= 0 ? '+' : ''}${x.clv_avg}%, a diagnostic for a system` : ''}).` : ` <b>On this tracker:</b> no graded bets yet${x && x.n ? ` (${x.n} open)` : ''}.`;
   return bt + fw;
 }
 const TIER_TXT = {A: 'tier A', B: 'tier B', C: 'tier C (lean)', P: 'paper only'};
@@ -955,7 +968,7 @@ function renderToday() {
         const was = fl && fl.paid != null ? `<div class="small" title="What the flagging sharp accounts paid on Polymarket, and the Polymarket price now. Red: the market has moved the sharps' way since, so you pay more than they did. Green: it moved against them, so you get a better number.">sharps ${fl.market === 'total' || fl.market === 'spread' ? esc(fl.bet) + ' ' : ''}<b>${toAm(fl.paid)}</b> → ${pd == null ? '' : pd >= 2 ? `<span class="tag-against">${toAm(fl.ask)} (${pd.toFixed(0)}% their way${pd >= 5 ? ', edge mostly gone' : ''})</span>` : pd <= -2 ? `<span class="tag-with">${toAm(fl.ask)} (${(-pd).toFixed(0)}% against them)</span>` : `${toAm(fl.ask)}`}</div>` : '';
         return `<b>${toAm(q[bv])}</b> <span class="small dim">${VS(bv)}</span>${bv !== x.venue ? `<div class="small dim">${VS(x.venue)} ${toAm(x.p)}</div>` : ''}${was}`; })(), link,
       why: parts.join(' + ') + (r.tag ? `<div>${r.tag}</div>` : ''),
-      rec: sharpRec(g.sport),
+      rec: sharpRec(g.sport, r.grade, r.mixed ? null : (r.rest[0] || {}).market, r.mixed ? null : (r.rest[0] || {}).side),
       detail: `${r.rest.map(y => `<div><b>${KIND[y.kind]}${r.mixed ? ` → ${esc(y.bet)}` : ''}:</b> ${y.why}</div>`).join('')}
         ${r.folded.map(y => `<div class="dim">(earlier: ${esc(y.bet)}, ${y.why})</div>`).join('')}
         <div class="dim" style="margin-top:4px">${fs ? `First seen ${DAYT(fs)}. ` : ''}${r.vol ? `$${Math.round(r.vol).toLocaleString()} traded on the exchanges. ` : ''}${r.price ? r.price + '.' : ''}</div>
@@ -1056,7 +1069,7 @@ function renderToday() {
       bet: `${esc(r.player)} ${r.side} ${r.line} rushing yards`, sub: `Player prop · outlier line at ${VS(r.book)} · paper`, gone: true, status: ['gone', 'Paper: outlier-book lean, no units until it has a forward record'], size: '',
       price: `<b>${toAm(1 / r.price)}</b> <span class="small dim">${VS(r.book)}</span>`, link: '',
       why: `${VS(r.book)} hangs ${r.line}; Pinnacle ${r.pin_line} and ${r.agree} other books within a yard of it (${r.gap} yards apart)`,
-      rec: lbl('Backtest', 'NFL 2023-26, one snapshot per game: 65-35, +21.9%, every season positive; a 2.5-4 yard gap was flat (+3.5%)') + ' ' + lbl('Tracker', 'no graded picks yet'),
+      rec: lbl('Backtest', 'NFL 2023-26, one snapshot per game: 65-35, +21.9%, every season positive; a 2.5-4 yard gap was flat (+3.5%)') + ' ' + lbl('Tracker', 'not graded: these paper rows are not logged in the bet tracker yet'),
       detail: facts([['Rule', 'Outlier book (docs/nfl_props_2026-11-08.md): Pinnacle one rushing-yards line, FD / Caesars / DK one line 4.5+ yards away, 2+ other books within a yard of Pinnacle; bet the side the gap favours at the outlier, inside an hour of kickoff. Paper.']])});
   // 11/6: NBA threes unders are tier C (0.25u): 1087-938, +8.2% at the best of FD/Caesars/DK, every season positive, monotone in the
   // edge; the NHL ones stay paper (small samples)
@@ -1067,7 +1080,7 @@ function renderToday() {
       bet: `${esc(r.player)} anytime touchdown`, sub: `Player prop · price gap at ${VS(r.book)} · paper`, gone: true, status: ['gone', 'Paper: anytime-TD lean, no units until it has a forward record'], size: '',
       price: `<b>${toAm(1 / r.price)}</b> <span class="small dim">${VS(r.book)}</span>`, link: '',
       why: `${VS(r.book)} ${toAm(1 / r.price)} vs Pinnacle's no-vig ${(100 * r.fair).toFixed(1)}% (${r.ev > 0 ? '+' : ''}${r.ev}% EV); Pinnacle Yes ${toAm(1 / r.pin_yes)}`,
-      rec: lbl('Backtest', 'NFL 2023-26, scorers Pinnacle has at 25-50%, best of FD / Caesars / DK: 538-1033, +10.4%, every season positive; under 25% was -3.1%') + ' ' + lbl('Tracker', 'no graded picks yet'),
+      rec: lbl('Backtest', 'NFL 2023-26, scorers Pinnacle has at 25-50%, best of FD / Caesars / DK: 538-1033, +10.4%, every season positive; under 25% was -3.1%') + ' ' + lbl('Tracker', 'not graded: these paper rows are not logged in the bet tracker yet'),
       detail: facts([['Rule', 'Anytime TD (docs/nfl_props_2026-11-08.md): Pinnacle Yes/No no-vig 25-50%, FD / Caesars / DK Yes 2%+ over it, inside an hour of kickoff, first time per player. Paper.']])});
   const plRow = r => { const PLr = window._PL && window._PL.record;
     if (r.rule === 'outlier book') return plOutRow(r);
@@ -1660,6 +1673,9 @@ const BLW = {all: ['All dates', () => true], live: ['In progress', b => ['live',
 const BLG = {all: 'All bets', systems: 'Systems', sharp: 'Sharp', paper: 'Paper rules'};
 const blGroup = b => b.sport === 'tennis' ? (b.rule === 'tennis_serve_dog' && b.cat !== 'paper P' && b.cat !== 'paper' ? 'systems' : 'paper')   /* 11/24: serve-dog matches before the 11/17 policy stay paper */ : b.cat === 'paper P' ? 'paper' : /^sharp/.test(b.cat) ? 'sharp' : ['system A', 'system B', 'lean C', 'tennis'].includes(b.cat) ? 'systems' : 'watch';
 const blRule = b => b.rule ? String(b.rule).split(' | ')[0] : (b.cat === 'tennis' ? 'tennis_hot_fav' : null);
+// 12/18 (Sean, tracker info audit): 177 of 285 sharp total rows had no side (the Polymarket flag never matched a game on our schedule), so the
+// Over / Under filters skipped them. A total's side is in its own bet text ('Under 6.5'); use that when the side field is empty.
+const blSideOf = b => b.side || (/total/.test(b.market || '') ? (/^\s*under\b/i.test(b.bet || '') ? 'under' : /^\s*over\b/i.test(b.bet || '') ? 'over' : null) : null);
 // 11/14 (Sean): short, consistent rule names: sport first, then the bet in a few words. The long rule text stays on the Systems page.
 const RULE_NAME = {
   wind1014: 'NFL wind under (10-14 mph)', wind1014_1h: 'NFL wind 1H under', wind1014_cold: 'NFL cold wind under', cfb_wind14: 'CFB wind under (14+ mph)',
@@ -1740,7 +1756,7 @@ function renderBetLog() {
   if (!GRP[_lg]) window._lg = 'bets';
   const MF = {all: 'Any bet type', ml: 'Moneyline', fs: 'First set', spread: 'Spread', over: 'Over', under: 'Under', fh: 'First half / quarter / period', prop: 'Player props'};
   const mOk = b => { const t = b.bet_type || '', m = b.market || ''; return _lm === 'all' || (_lm === 'fs' && /1s_ml|set1_ml/.test(t + m)) || (_lm === 'ml' && /ml$/.test(t)) || (_lm === 'spread' && /spread$/.test(t)) ||
-    (_lm === 'over' && /total/.test(t + m) && b.side === 'over') || (_lm === 'under' && /total|prop/.test(t + m) && b.side === 'under') || (_lm === 'fh' && /^1[hqp]_/.test(t || m)) || (_lm === 'prop' && /^prop_/.test(t || m)); };
+    (_lm === 'over' && /total/.test(t + m) && blSideOf(b) === 'over') || (_lm === 'under' && /total|prop/.test(t + m) && blSideOf(b) === 'under') || (_lm === 'fh' && /^1[hqp]_/.test(t || m)) || (_lm === 'prop' && /^prop_/.test(t || m)); };
   const RES = {all: 'All', open: 'Open', won: 'Won', lost: 'Lost'};
   const rOk = b => _lr === 'all' || (_lr === 'open' && b.won == null) || (_lr === 'won' && b.won === 1) || (_lr === 'lost' && b.won === 0);
   const SIG = {all: 'Any signals', clean: 'Nothing against it', against: 'Something against it', agree: 'Sharps or another rule agree', conflict: 'Conflicts and middles', conflict1h: 'Conflicts and middles within an hour'};

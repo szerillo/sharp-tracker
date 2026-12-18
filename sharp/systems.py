@@ -1235,6 +1235,7 @@ def tag_record(view_games, lapsed=None):
     for f in FI.load():
         t = (f.get('rule_tag') or '')
         if not t.startswith('paper:'): continue
+        if f.get('result') == 'void': continue      # 12/18 (Sean, tracker info audit): a voided fill (trigger stopped holding, duplicate, systems conflict) is not a bet; it was counted as open
         if f.get('fill_id') in lap: continue      # 12/17 (Sean): lapsed = not a bet, out of the card record (same as bet_log)
         if t[6:] in RF.WIND_TAGS:      # 12/16 (Sean): a wind fill on a roofed game is out of the rule card's record too (same rule as bet_log)
             sp_ = 'cfb' if t[6:].startswith('cfb') else 'nfl'
