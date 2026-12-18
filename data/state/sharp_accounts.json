@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T16:53:27Z",
+ "built": "2026-12-18T17:03:35Z",
  "rows": [
   {
    "cond": "0x01bc0132bd8ac4a2a9fa91080a067b644a000000000000000000000000000000",
@@ -47,6 +47,44 @@
      "Kalshi": 0.5375
     }
    }
+  },
+  {
+   "cond": "0x016115a7f1fbac854fb072b12979b1374d000000000000000000000000000000",
+   "slug": "cfb-cin-ala-2026-12-18",
+   "title": "Cincinnati vs. Alabama",
+   "mtype": "spread",
+   "start": "2026-12-18T19:30:00Z",
+   "bet": "Cincinnati +14.5",
+   "side": "Cincinnati",
+   "flagged": "2026-12-18T17:01:07Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 58,
+   "usd": 230,
+   "paid": 0.54,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/cfb-cin-ala-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401874406",
+   "sport": "cfb",
+   "league": null,
+   "away": "CIN",
+   "home": "ALA",
+   "away_name": "Cincinnati Bearcats",
+   "home_name": "Alabama Crimson Tide",
+   "game_start": "2026-12-18T19:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -1028,16 +1066,16 @@
    "best_rank": 24,
    "usd": 925,
    "paid": 0.526,
-   "ask": 0.48,
+   "ask": 0.45,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
-    "n_accounts": 2,
+    "n_accounts": 3,
     "best_rank": 24,
-    "usd": 1953,
+    "usd": 2233,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.47,
+   "exit_bid": 0.44,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
@@ -1580,9 +1618,9 @@
     "usd": 925
    },
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 24,
-    "usd": 1570
+    "usd": 1850
    }
   },
   "401910136|ml": {
@@ -1705,25 +1743,18 @@
     "usd": 113
    }
   },
+  "401874406|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 230
+   }
+  },
   "401874295|spread": {
    "home": {
     "n": 1,
     "best_rank": 132,
     "usd": 222
-   }
-  },
-  "401925825|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 360
-   }
-  },
-  "401925825|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 1422
    }
   },
   "401911342|total": {
