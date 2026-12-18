@@ -62,6 +62,8 @@ class PriceGap(unittest.TestCase):
         self.assertEqual(r['pgap']['dom_main_line'], 0.5); self.assertIs(r['pgap']['lines_differ'], True); self.assertIsNone(r['pgap']['dom_fair'])
 
     def test_paper_log_never_changes_the_bet_call(self):
+        # 12/18: true for rows flagged before lane_tiers.THREES_TRIM_FROM (NOW here). From then on pgap.pin_minus_dom <= -2 DOES move a row
+        # to the 3 PT B2B Under Trim paper lane by design (tests/test_threes_trim_1218.py).
         m = threes(dk={('over', 1.5): 1.7, ('under', 1.5): 2.1})
         a = [r for r in P.flag('nba', ev(m, start='2026-12-18T00:50:00Z'), NOW, set(), ctx('away', 'home', **DOG_B2B)) if r['lane'] == LANE]
         b = copy.deepcopy(a); [x.pop('pgap') for x in b]

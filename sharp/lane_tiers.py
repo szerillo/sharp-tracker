@@ -149,6 +149,18 @@ THREES_LANE = 'nba_threes_under_gap'
 THREES_FAV_PAPER = 'nba_threes_under_gap_fav_paper'
 THREES_DOG_ONLY_FROM = '2026-12-17T21:00:00Z'
 SUBLANE_PAPER_1217 = {THREES_FAV_PAPER: 'paper 12/17 (Sean): nba_threes_under_gap rows where the player\'s team is the favourite or the game line is unreadable (the live lane bets underdogs only)'}
+# 12/18 ~1:15 AM ET (Sean: "If the backtest shows the lane does better without them then yeah trim. I don't want to be stacking that many bets
+# on a game. Run them still on paper (3 PT B2B Under Trim)"; research/process/THREES_SLICES_2026-12-17.md, pre-reg e88f191, ledger P-3PINDOM).
+# A dog-B2B pilot row flagged from THREES_TRIM_FROM whose price-gap stamp says Pinnacle's no-vig under is THREES_TRIM_PTS or more points BELOW
+# the US books' own no-vig under (pgap.pin_minus_dom <= -2.0) is never a bet: it is logged on PAPER under THREES_TRIM_PAPER at the price it
+# had (props_paper_1217.pilot_decide). No pin_minus_dom (no two-sided US quote at the line, or a stamp error) = no trim (the row keeps the
+# pilot's normal call). Backtest, 1u flat: train +3.7% -> +5.3% (1,720 -> 1,567 rows), holdout +5.8% -> +8.7% (707 -> 599).
+THREES_PILOT_LANE = 'nba_threes_under_dog_b2b'
+THREES_TRIM_PAPER = 'nba_threes_under_dog_b2b_trim'
+THREES_TRIM_FROM = '2026-12-18T07:00:00Z'      # 2 AM ET Fri 12/18 (no NBA game between the change and this time)
+THREES_TRIM_PTS = -2.0
+SUBLANE_PAPER_1217[THREES_TRIM_PAPER] = ('paper 12/18 (Sean): 3 PT B2B Under Trim, underdog back-to-back threes-under rows where Pinnacle rates the under '
+                                         '2+ pts less likely than the US books (pin_minus_dom <= -2); never bet, tracked at the price they had')
 PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
 

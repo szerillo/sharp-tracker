@@ -73,6 +73,8 @@ def _assert_paper():
     if bad: raise RuntimeError(f'props_paper_1217 lanes must stay paper; in LIVE_LANES: {sorted(bad)}')
     if set(PILOT_1217) - set(LANES): raise RuntimeError(f'unknown pilot lanes: {sorted(set(PILOT_1217) - set(LANES))}')
     if any(LANES[k].get('reference_only') for k in PILOT_1217): raise RuntimeError('a reference-only lane cannot be a pilot')
+    from sharp.lane_tiers import THREES_TRIM_PAPER
+    if THREES_TRIM_PAPER in LIVE_LANES or THREES_TRIM_PAPER in PILOT_1217: raise RuntimeError('the 3 PT B2B Under Trim lane must stay paper')
 
 
 _assert_paper()
@@ -242,7 +244,22 @@ def player_tags(sp, Q, player, ctx):
 # (the 0.5u pilot and the no-Pinnacle paper sub-lane) stamp, on paper only (no money, never read by any bet decision), Pinnacle's no-vig
 # fair, the best domestic price and book, the gap between them, the US books' own fair and main line, and how many teammates flagged.
 # It builds a clean forward sample for re-testing a price floor / Pinnacle-vs-domestic slices (P-3FLOOR said ~2,000 rows).
-PGAP_LANES = ('nba_threes_under_dog_b2b', 'nba_threes_under_dog_b2b_nopin')
+PGAP_LANES = ('nba_threes_under_dog_b2b', 'nba_threes_under_dog_b2b_nopin', 'nba_threes_under_dog_b2b_trim')
+# 12/18 (Sean): the paper lane of trimmed pilot rows (lane_tiers.THREES_TRIM_PAPER). Not in LANES (flag() never makes rows for it); a pilot row
+# moves there in pilot_decide. record() reports it like a lane.
+TRIM_LANE = 'nba_threes_under_dog_b2b_trim'
+TRIM_LANE_N = 11
+
+
+def trim_hit(r):
+    """12/18 (Sean): (True, pin_minus_dom) when a dog-B2B pilot row meets the trim rule: flagged from THREES_TRIM_FROM and its price-gap stamp
+    has pin_minus_dom <= THREES_TRIM_PTS (Pinnacle's no-vig under 2+ pts below the US books' own). No usable pin_minus_dom -> (False, None)."""
+    from sharp.lane_tiers import THREES_PILOT_LANE, THREES_TRIM_FROM, THREES_TRIM_PTS
+    if r.get('lane') != THREES_PILOT_LANE or not isinstance(r.get('flagged'), str) or r['flagged'] < THREES_TRIM_FROM: return False, None
+    g = r.get('pgap')
+    v = g.get('pin_minus_dom') if isinstance(g, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v: return False, None      # None / NaN / junk: no trim
+    return v <= THREES_TRIM_PTS, v
 
 
 def _dom_view(BB, ln, side='under'):
@@ -283,10 +300,11 @@ def pgap_teammates(rows):
     underdog-B2B lanes. Re-run every pass, so the count reaches its final value by the start (mutates rows)."""
     from collections import Counter
     key = lambda r: (r.get('odds_id'), (r.get('tags') or {}).get('homeaway'))
+    ln_ = lambda r: r.get('lane_origin') or r['lane']      # 12/18: a trimmed row still counts as a teammate in the lane it was flagged in
     G = [r for r in rows if r.get('lane') in PGAP_LANES and isinstance(r.get('pgap'), dict) and (r.get('tags') or {}).get('homeaway')]
-    one = Counter((r['lane'],) + key(r) for r in G); both = Counter(key(r) for r in G)
+    one = Counter((ln_(r),) + key(r) for r in G); both = Counter(key(r) for r in G)
     for r in G:
-        r['pgap']['teammates'] = one[(r['lane'],) + key(r)]; r['pgap']['teammates_both'] = both[key(r)]
+        r['pgap']['teammates'] = one[(ln_(r),) + key(r)]; r['pgap']['teammates_both'] = both[key(r)]
 
 
 def _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, out):
@@ -415,6 +433,15 @@ def pilot_decide(rows, new_rows, held_rows=()):
     for r in new_rows:
         lane = r.get('lane')
         if lane not in PILOT_1217: continue
+        # 12/18 (Sean): trim. Pinnacle rates the under 2+ pts less likely than the US books -> never a bet; the row moves to the paper lane
+        # 3 PT B2B Under Trim at the price it had (key unchanged, so it is never flagged twice). Checked first: no live call is ever made on it.
+        hit, pmd = trim_hit(r)
+        if hit:
+            from sharp.lane_tiers import THREES_TRIM_PTS
+            r.update(lane=TRIM_LANE, lane_origin=lane, lane_n=TRIM_LANE_N, tier='paper', live=False, paper_only=True, pilot_live=False,
+                     pilot_why=f'trim (paper): Pinnacle under {pmd:+.2f} pts vs the US books (skip at {THREES_TRIM_PTS:+g} or lower)',
+                     trim=dict(pin_minus_dom=pmd, at=THREES_TRIM_PTS))
+            continue
         L = [x for x in prior if x.get('lane') == lane]
         u = round(sum(units_1u(x) or 0 for x in L), 3)
         why = None
@@ -496,12 +523,15 @@ def grade(r, box_player, stat):
 def record(rows):
     """Per-lane paper record and closing value (what a read uses). ROI on stakes; clv in points of probability."""
     out = {}
-    for lane in LANES:
+    for lane in list(LANES) + [TRIM_LANE]:
+        R = LANES.get(lane) or dict(n=TRIM_LANE_N)
         L = [r for r in rows if r.get('lane') == lane]; g = [r for r in L if r.get('won') in (0, 0.5, 1)]
         c = [r['clv'] for r in L if r.get('clv') is not None]; u = round(sum(r['units'] for r in g), 3)
-        out[lane] = dict(n=LANES[lane]['n'], rows=len(L), graded=len(g), won=sum(r['won'] == 1 for r in g), lost=sum(r['won'] == 0 for r in g),
+        out[lane] = dict(n=R['n'], rows=len(L), graded=len(g), won=sum(r['won'] == 1 for r in g), lost=sum(r['won'] == 0 for r in g),
                          units=u, roi=round(100 * u / (STAKE * len(g)), 1) if g else None, clv_n=len(c), clv_avg=round(sum(c) / len(c), 2) if c else None,
-                         reference_only=bool(LANES[lane].get('reference_only')), last_flag=max((r['flagged'] for r in L), default=None))
+                         reference_only=bool(R.get('reference_only')), last_flag=max((r['flagged'] for r in L), default=None))
+        if lane == TRIM_LANE and g:      # 12/18: the trim lane's 1u-flat record (same scale as the pilot's)
+            out[lane]['units_1u'] = round(sum(units_1u(r) for r in g), 2)
         lv = [r for r in L if r.get('pilot_live') is True]
         if lv:      # 12/17 pilot: live rows only, 1u-flat units
             lg = [units_1u(r) for r in lv if units_1u(r) is not None]
