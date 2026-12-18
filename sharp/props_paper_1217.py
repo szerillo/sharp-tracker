@@ -472,7 +472,9 @@ def pilot_held_keys(path=LOG):
     one of these keys yields: it is not live (props_live board, bet_log), so the two lanes never both bet one player / stat / side.
     Raises on an unreadable log; callers fail CLOSED (treat every threes-lane row as blocked) rather than open."""
     # 12/17 r2 review: every row ever stamped pilot_live keeps its player / stat / side, even if its lane is later taken off the pilot list
-    return Held(r for r in load(path) if r.get('pilot_live') is True)
+    # 12/18 review (Sean: no stacking bets on one game): a trimmed pilot row (TRIM_LANE) also holds its key, so the 0.5u threes lane never bets
+    # a player / stat / side the pilot just skipped for the Pinnacle-vs-US gap. Backtest: 0 of 271 trimmed rows also met that lane's bar.
+    return Held(r for r in load(path) if r.get('pilot_live') is True or r.get('lane') == TRIM_LANE)
 
 
 def threes_blocked(r, keys):

@@ -73,7 +73,8 @@ class TrimmedNeverPlaced(unittest.TestCase):
             p = os.path.join(d, 'log.jsonl')
             with open(p, 'w') as f: f.write(json.dumps(r) + '\n')
             self.assertEqual(P.board_rows(NOW - dt.timedelta(minutes=5), p), [])
-            self.assertEqual(len(P.pilot_held_keys(p)), 0)
+            K = P.pilot_held_keys(p); self.assertEqual(len(K), 1)       # 12/18 review: a trimmed row still holds its key (no stacking)
+            self.assertTrue(P.threes_blocked(dict(r, lane='nba_threes_under_gap', side='under'), K))
 
     def test_written_to_paper_lane_log_and_graded(self):
         rows = flagged(threes(**US_SHADE)); P.pilot_decide([], rows); r = rows[0]
