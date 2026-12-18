@@ -380,8 +380,19 @@ PROPS_LIVE_SIZE = 0.5
 PROPS_HALF_FROM = '2026-12-10T06:00:00Z'
 
 
-def prop_size_u(lane):
-    """Live props size in units: the lane's override (PROPS_LANE_SIZE, 12/10: nfl_pass_td_gap + nhl_assists_gap 0.25u) or the 0.5u props default."""
+# 12/18 ~2:30 AM ET (Sean: "SOG 0.25u"; workspace memory [sog size]): NHL shots-on-goal unders go from the 0.5u props default to 0.25u for
+# rows flagged from SOG_QUARTER_FROM. Earlier rows keep the 0.5u they were bet at (PROPS_LANE_SIZE_BEFORE). Records stay 1u flat.
+SOG_LANE = 'nhl_sog_under_gap'
+SOG_QUARTER_FROM = '2026-12-18T07:30:00Z'      # 2:30 AM ET Fri 12/18 (no NHL game between the change and this time)
+PROPS_LANE_SIZE[SOG_LANE] = 0.25
+PROPS_LANE_SIZE_BEFORE = {SOG_LANE: (SOG_QUARTER_FROM, PROPS_LIVE_SIZE)}     # lane -> (from, size for rows flagged before it)
+
+
+def prop_size_u(lane, flagged=None):
+    """Live props size in units: the lane's override (PROPS_LANE_SIZE, 12/10: nfl_pass_td_gap + nhl_assists_gap 0.25u; 12/18: SOG 0.25u)
+    or the 0.5u props default. With a flag time before a lane's PROPS_LANE_SIZE_BEFORE cutoff, the size that row was bet at."""
+    b = PROPS_LANE_SIZE_BEFORE.get(lane)
+    if b and isinstance(flagged, str) and flagged and flagged < b[0]: return b[1]
     return PROPS_LANE_SIZE.get(lane, PROPS_LIVE_SIZE)
 
 
@@ -392,6 +403,6 @@ def size(b, size_now):
     if (b.get('src') == 'props' and b.get('pilot_live') is True and isinstance(su, (int, float)) and not isinstance(su, bool) and 0 < su <= PROPS_LIVE_SIZE
             and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')): return su
     if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
-            and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b))
+            and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b), b.get('flagged'))
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now
