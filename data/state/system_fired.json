@@ -15726,19 +15726,16 @@
 },
 "401910137:nba_under_good_home_over_small": {
 "tag": "nba_under_good_home_over_small",
-"fill_id": "e17ad7b56f36",
-"ts": "2026-12-18T14:09:20Z",
+"fill_id": "1a3f342dc6de",
+"ts": "2026-12-18T22:29:06Z",
 "market": "total",
 "side": "under",
 "line": 213.5,
-"venue": "Caesars",
+"venue": "DK",
 "price": -106,
-"fair": 0.50827,
-"edge_pts": -0.63,
-"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 213.5",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-12-18T20:39:21Z)",
-"void_at": "2026-12-18T20:39:21Z"
+"fair": 0.51121,
+"edge_pts": -0.33,
+"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 213.5"
 },
 "401892964:nhl_loss_streak_over": {
 "tag": "nhl_loss_streak_over",
@@ -15820,7 +15817,10 @@
 "price": -103,
 "fair": 0.4985,
 "edge_pts": -0.9,
-"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 212.5"
+"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 212.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-18T22:29:06Z)",
+"void_at": "2026-12-18T22:29:06Z"
 },
 "401891811:nhl_bounce_home_ml": {
 "tag": "nhl_bounce_home_ml",
@@ -15855,5 +15855,22 @@
 "void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_bounce_home_ml)",
 "void_at": "2026-12-18T21:52:25Z",
 "untracked": "nhl_skid_fade_road vs nhl_bounce_home_ml"
+},
+"401910135:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "32fbe85d4a21",
+"ts": "2026-12-18T22:32:29Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -240,
+"fair": 0.70159,
+"edge_pts": -0.47,
+"why": "Novig home side mid 0.302 inside T-1.5h; audit band 20-35c",
+"now": {
+"venue": "Novig",
+"price": -240
+}
 }
 }
