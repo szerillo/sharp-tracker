@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T23:16:27Z",
+ "built": "2026-12-18T23:24:27Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -129,12 +129,30 @@
      "fair": 0.484,
      "price": 2.12,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:16:27Z",
+     "mb": 53.5,
+     "fair": 0.484,
+     "price": 2.16,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:20:27Z",
+     "mb": 49.5,
+     "fair": 0.484,
+     "price": 2.12,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 1 of 100 (lane +0.00u at 1u flat so far)",
    "size_u": 0.25,
-   "espn": "401910139"
+   "espn": "401910139",
+   "close_fair": 0.484,
+   "close_mb": 49.5,
+   "clv": 1.23,
+   "beat_fair": 0.0
   },
   {
    "key": "p17:nba_reb_under_star_home_or_dog:ce2e98943ea5c6540da03670737b9fd1|player_rebounds|AJ Dybantsa|under",
@@ -186,10 +204,77 @@
      "fair": 0.504,
      "price": 2.05,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-18T23:20:27Z",
+     "mb": 49.5,
+     "fair": 0.504,
+     "price": 2.05,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 2 of 100 (lane +0.00u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910135",
+   "close_fair": 0.504,
+   "close_mb": 49.5,
+   "clv": 1.62,
+   "beat_fair": 0.0
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:ce2e98943ea5c6540da03670737b9fd1|player_rebounds|Trae Young|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "ce2e98943ea5c6540da03670737b9fd1",
+   "game": "New York Knicks @ Washington Wizards",
+   "start": "2026-12-19T00:10:00Z",
+   "market": "player_rebounds",
+   "player": "Trae Young",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.04,
+   "fair": 0.5,
+   "ev": 2.0,
+   "pin_over": 1.87,
+   "pin_under": 1.87,
+   "pin_ts": "2026-12-18T23:24:08Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-18T23:24:10Z",
+   "minutes_before": 45.5,
+   "flagged": "2026-12-18T23:24:27Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 220.0,
+    "total_tier": "low",
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 16.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.04,
+    "DK": 1.85
+   },
+   "looks": [
+    {
+     "t": "2026-12-18T23:24:27Z",
+     "mb": 45.5,
+     "fair": 0.5,
+     "price": 2.04,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 3 of 100 (lane +0.00u at 1u flat so far)",
    "size_u": 0.25,
    "espn": "401910135"
   }
