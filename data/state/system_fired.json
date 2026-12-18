@@ -15833,7 +15833,11 @@
 "price": -252,
 "fair": 0.71,
 "edge_pts": -0.62,
-"why": "home OTT lost its last game by 4, record 22-15 (59%): home moneyline (mined angle)"
+"why": "home OTT lost its last game by 4, record 22-15 (59%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs nhl_skid_fade_road)",
+"void_at": "2026-12-18T21:52:25Z",
+"untracked": "nhl_bounce_home_ml vs nhl_skid_fade_road"
 },
 "401891811:nhl_skid_fade_road": {
 "tag": "nhl_skid_fade_road",
@@ -15846,6 +15850,10 @@
 "price": -131,
 "fair": null,
 "edge_pts": null,
-"why": "CHI off a win, home OTT has lost 3 straight: road puck line (mined angle)"
+"why": "CHI off a win, home OTT has lost 3 straight: road puck line (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_bounce_home_ml)",
+"void_at": "2026-12-18T21:52:25Z",
+"untracked": "nhl_skid_fade_road vs nhl_bounce_home_ml"
 }
 }
