@@ -1,44 +1,6 @@
 {
- "built": "2026-12-18T19:52:52Z",
+ "built": "2026-12-18T20:25:15Z",
  "rows": [
-  {
-   "cond": "0x01bc0132bd8ac4a2a9fa91080a067b644a000000000000000000000000000000",
-   "slug": "cfb-uconn-flatl-2026-12-18",
-   "title": "UConn vs. Florida Atlantic",
-   "mtype": "ml",
-   "start": "2026-12-18T16:00:00Z",
-   "bet": "UConn ML",
-   "side": "UConn",
-   "flagged": "2026-12-18T15:37:19Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 58,
-   "usd": 490,
-   "paid": 0.51,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/cfb-uconn-flatl-2026-12-18",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401874405",
-   "sport": "cfb",
-   "league": null,
-   "away": "CONN",
-   "home": "FAU",
-   "away_name": "UConn Huskies",
-   "home_name": "Florida Atlantic Owls",
-   "game_start": "2026-12-18T16:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": true,
-   "fair_board": 0.5314,
-   "books": null
-  },
   {
    "cond": "0x016115a7f1fbac854fb072b12979b1374d000000000000000000000000000000",
    "slug": "cfb-cin-ala-2026-12-18",
@@ -73,14 +35,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": null,
+   "fair_board": 0.5343,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": null,
+    "at": "2026-12-18T19:25:02Z",
+    "fair": 0.5343,
     "q": {
-     "FD": 0.5455,
-     "Novig": 0.5524,
+     "Caesars": 0.5392,
+     "Novig": 0.5475,
+     "FD": 0.5495,
      "Kalshi": 0.5574
     }
    }
@@ -189,12 +152,12 @@
    "inside_fair": false,
    "fair_board": 0.5287,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.5834,
+    "at": "2026-12-18T19:24:38Z",
+    "fair": 0.6015,
     "q": {
-     "Novig": 0.5973,
-     "DK": 0.6154,
-     "FD": 0.6154
+     "Novig": 0.6171,
+     "DK": 0.6296,
+     "FD": 0.635
     }
    }
   },
@@ -276,7 +239,7 @@
    "inside_fair": true,
    "fair_board": 0.521,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:24Z",
     "fair": 0.5251,
     "q": {
      "Kalshi": 0.5375,
@@ -320,14 +283,14 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.381,
+   "fair_board": 0.3838,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.381,
+    "at": "2026-12-18T19:24:22Z",
+    "fair": 0.3838,
     "q": {
-     "Novig": 0.3921,
      "FD": 0.3937,
+     "Novig": 0.3971,
      "Caesars": 0.4,
      "DK": 0.4032
     }
@@ -375,56 +338,6 @@
    "books": null
   },
   {
-   "cond": "0x013240fca095b731eecc23d5a2e23f364f000000000000000000000000000000",
-   "slug": "nba-lal-min-2026-12-18",
-   "title": "Lakers vs. Timberwolves",
-   "mtype": "ml",
-   "start": "2026-12-19T01:00:00Z",
-   "bet": "Timberwolves ML",
-   "side": "Timberwolves",
-   "flagged": "2026-12-17T23:00:04Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 2556,
-   "paid": 0.53,
-   "ask": 0.58,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910142",
-   "sport": "nba",
-   "league": null,
-   "away": "LAL",
-   "home": "MIN",
-   "away_name": "Los Angeles Lakers",
-   "home_name": "Minnesota Timberwolves",
-   "game_start": "2026-12-19T01:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": true,
-   "grade": "watch",
-   "inside_fair": false,
-   "fair_board": 0.5005,
-   "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.5862,
-    "q": {
-     "Novig": 0.5973,
-     "Caesars": 0.6063,
-     "FD": 0.6063,
-     "Kalshi": 0.6069
-    }
-   }
-  },
-  {
    "cond": "0x01478721e60939ba21bd74fd99291f8e9d000000000000000000000000000000",
    "slug": "nba-phx-mil-2026-12-18",
    "title": "Suns vs. Bucks",
@@ -458,16 +371,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.6934,
+   "fair_board": 0.6924,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.6934,
+    "at": "2026-12-18T19:24:22Z",
+    "fair": 0.6924,
     "q": {
      "Novig": 0.7014,
      "DK": 0.7041,
-     "Caesars": 0.7059,
-     "Kalshi": 0.7147
+     "Kalshi": 0.705,
+     "Caesars": 0.7059
     }
    }
   },
@@ -508,8 +421,8 @@
    "inside_fair": false,
    "fair_board": 0.3753,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.3752,
+    "at": "2026-12-18T19:24:24Z",
+    "fair": 0.3753,
     "q": {
      "Novig": 0.3871,
      "Caesars": 0.3922,
@@ -582,7 +495,7 @@
    "fair_board": 0.5356,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:38Z",
     "fair": 0.5356,
     "q": {
      "Novig": 0.5475,
@@ -664,13 +577,13 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6918,
-   "inside_fair": true,
+   "fair_board": 0.6885,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.6918,
+    "at": "2026-12-18T19:24:24Z",
+    "fair": 0.6885,
     "q": {
-     "Novig": 0.7014,
+     "Novig": 0.6964,
      "DK": 0.7041,
      "Caesars": 0.7059,
      "FD": 0.7101
@@ -711,11 +624,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4668,
+   "fair_board": 0.4671,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.4668,
+    "at": "2026-12-18T19:24:24Z",
+    "fair": 0.4671,
     "q": {
      "Novig": 0.4775,
      "Kalshi": 0.4874,
@@ -764,7 +677,7 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:22Z",
     "fair": null,
     "q": {
      "Novig": 0.4223,
@@ -812,7 +725,7 @@
    "inside_fair": false,
    "fair_board": 0.5845,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:23Z",
     "fair": 0.6044,
     "q": {
      "FD": 0.6094,
@@ -862,7 +775,7 @@
    "inside_fair": false,
    "fair_board": 0.5298,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:23Z",
     "fair": null,
     "q": {
      "Novig": 0.5724,
@@ -945,7 +858,7 @@
    "fair_board": 0.5398,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:38Z",
     "fair": 0.5398,
     "q": {
      "Novig": 0.5574,
@@ -1073,7 +986,7 @@
    "inside_fair": false,
    "fair_board": 0.4991,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:23Z",
     "fair": null,
     "q": {
      "Novig": 0.5674,
@@ -1185,7 +1098,7 @@
    "best_rank": 24,
    "usd": 925,
    "paid": 0.526,
-   "ask": 0.44,
+   "ask": 0.43,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
@@ -1194,7 +1107,7 @@
     "usd": 2233,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.43,
+   "exit_bid": 0.42,
    "kalshi_against": {
     "move": 9.0,
     "now": 55.5,
@@ -1219,8 +1132,8 @@
    ],
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.4397,
-   "inside_fair": false,
+   "fair_board": 0.4366,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -1263,7 +1176,7 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.3896,
+   "fair_board": 0.3898,
    "inside_fair": false,
    "books": null
   },
@@ -1310,8 +1223,55 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.8445,
+   "fair_board": 0.8451,
    "inside_fair": true,
+   "books": null
+  },
+  {
+   "cond": "0x013240fca095b731eecc23d5a2e23f364f000000000000000000000000000000",
+   "slug": "nba-lal-min-2026-12-18",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "ml",
+   "start": "2026-12-19T01:00:00Z",
+   "bet": "Timberwolves ML",
+   "side": "Timberwolves",
+   "flagged": "2026-12-17T23:00:04Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 2556,
+   "paid": 0.53,
+   "ask": 0.56,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 1037,
+    "first": "2026-12-18T20:24:06Z"
+   },
+   "exit_bid": 0.55,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910142",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-19T01:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "watch",
+   "inside_fair": false,
+   "fair_board": 0.5005,
    "books": null
   },
   {
@@ -1374,7 +1334,7 @@
    "best_rank": 104,
    "usd": 256,
    "paid": 0.52,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1404,7 +1364,7 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:22Z",
     "fair": null,
     "q": {
      "Novig": 0.5225,
@@ -1457,16 +1417,16 @@
    ],
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.3554,
+   "fair_board": 0.3548,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
-    "fair": 0.3554,
+    "at": "2026-12-18T19:24:23Z",
+    "fair": 0.3548,
     "q": {
      "Novig": 0.3669,
+     "DK": 0.3676,
      "FD": 0.3731,
-     "Caesars": 0.3745,
-     "DK": 0.3745
+     "Caesars": 0.3745
     }
    }
   },
@@ -1516,7 +1476,7 @@
    "inside_fair": false,
    "fair_board": 0.642,
    "books": {
-    "at": "2026-12-18T19:10:09Z",
+    "at": "2026-12-18T19:24:23Z",
     "fair": 0.648,
     "q": {
      "Novig": 0.6519,
@@ -1821,6 +1781,11 @@
     "n": 1,
     "best_rank": 40,
     "usd": 2556
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 1037
    }
   },
   "401910145|ml": {
