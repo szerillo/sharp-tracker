@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T23:08:27Z",
+ "built": "2026-12-18T23:12:27Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -78,7 +78,65 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:3cecb31c2f804bcfeccaa6922b5fee91|player_rebounds|R.J. Barrett|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "3cecb31c2f804bcfeccaa6922b5fee91",
+   "game": "Golden State Warriors @ Toronto Raptors",
+   "start": "2026-12-19T00:10:00Z",
+   "market": "player_rebounds",
+   "player": "R.J. Barrett",
+   "line": 5.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.12,
+   "fair": 0.484,
+   "ev": 2.6,
+   "pin_over": 1.81,
+   "pin_under": 1.93,
+   "pin_ts": "2026-12-18T23:11:52Z",
+   "pin_age_min": 0.6,
+   "book_ts": "2026-12-18T23:11:56Z",
+   "minutes_before": 57.5,
+   "flagged": "2026-12-18T23:12:27Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 225.5,
+    "total_tier": "mid",
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 21.5,
+    "tier": "star",
+    "line": 5.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.12,
+    "DK": 2.07,
+    "Caesars": 2.1
+   },
+   "looks": [
+    {
+     "t": "2026-12-18T23:12:27Z",
+     "mb": 57.5,
+     "fair": 0.484,
+     "price": 2.12,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 1 of 100 (lane +0.00u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910139"
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
