@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T12:05:12Z",
+ "built": "2026-12-18T12:21:18Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -1164,13 +1164,33 @@
   "clv_poly_same": -0.33
  },
  "sys_tags": {
+  "401873135:nfl_fade_fav_bye": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 480
+   }
+  },
+  "401873133:nfl_road_dog_7510": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 146
+   }
+  },
   "401873136:bounce15_1h": {
    "with": {
     "n": 1,
     "best_rank": 49,
     "usd": 123
    },
-   "against": null
+   "against": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 500
+   }
   },
   "401873132:bounce15_1h": {
    "with": {
@@ -1216,11 +1236,25 @@
     "usd": 3193
    }
   },
+  "401873133|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 146
+   }
+  },
   "401873131|total": {
    "over": {
     "n": 1,
     "best_rank": 49,
     "usd": 123
+   }
+  },
+  "401873129|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 480
    }
   },
   "401873132|spread": {
@@ -1237,11 +1271,23 @@
     "usd": 894
    }
   },
+  "401873135|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 480
+   }
+  },
   "401873136|spread": {
    "away": {
     "n": 1,
     "best_rank": 49,
     "usd": 123
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 500
    }
   },
   "401873136|ml": {
