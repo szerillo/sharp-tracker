@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T23:36:48Z",
+ "built": "2026-12-18T23:40:48Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -202,6 +202,13 @@
      "fair": 0.484,
      "price": 2.06,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:36:48Z",
+     "mb": 33.2,
+     "fair": 0.484,
+     "price": 2.06,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -209,7 +216,7 @@
    "size_u": 0.25,
    "espn": "401910139",
    "close_fair": 0.484,
-   "close_mb": 33.5,
+   "close_mb": 33.2,
    "clv": 1.23,
    "beat_fair": 0.0
   },
@@ -298,6 +305,13 @@
      "fair": 0.504,
      "price": 2.08,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-18T23:36:48Z",
+     "mb": 33.2,
+     "fair": 0.504,
+     "price": 2.08,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
@@ -305,7 +319,7 @@
    "size_u": 0.25,
    "espn": "401910135",
    "close_fair": 0.504,
-   "close_mb": 33.5,
+   "close_mb": 33.2,
    "clv": 1.62,
    "beat_fair": 0.0
   },
@@ -379,6 +393,13 @@
      "fair": 0.5,
      "price": 2.02,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:36:48Z",
+     "mb": 33.2,
+     "fair": 0.5,
+     "price": 2.02,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -386,9 +407,66 @@
    "size_u": 0.25,
    "espn": "401910135",
    "close_fair": 0.5,
-   "close_mb": 33.5,
+   "close_mb": 33.2,
    "clv": 0.98,
    "beat_fair": 0.0
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:ce2e98943ea5c6540da03670737b9fd1|player_rebounds|Alex Sarr|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "ce2e98943ea5c6540da03670737b9fd1",
+   "game": "New York Knicks @ Washington Wizards",
+   "start": "2026-12-19T00:10:00Z",
+   "market": "player_rebounds",
+   "player": "Alex Sarr",
+   "line": 6.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.02,
+   "fair": 0.5147,
+   "ev": 4.0,
+   "pin_over": 1.93,
+   "pin_under": 1.82,
+   "pin_ts": "2026-12-18T23:40:06Z",
+   "pin_age_min": 0.7,
+   "book_ts": "2026-12-18T23:40:08Z",
+   "minutes_before": 29.2,
+   "flagged": "2026-12-18T23:40:48Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 220.0,
+    "total_tier": "low",
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 11.5,
+    "tier": "bench",
+    "line": 6.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.02,
+    "DK": 1.89,
+    "Caesars": 1.93
+   },
+   "looks": [
+    {
+     "t": "2026-12-18T23:40:48Z",
+     "mb": 29.2,
+     "fair": 0.5147,
+     "price": 2.02,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 4 of 100 (lane +0.00u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910135"
   }
  ],
  "lanes": {
