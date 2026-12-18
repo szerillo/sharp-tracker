@@ -158,6 +158,19 @@ def cost(r):
     return None
 
 
+FULL_NAME_SPORTS = ('mma', 'tennis')
+
+
+def gname(e):
+    """'away @ home' for a schedule entry. UFC / tennis use the full names (Sean, Dec 17: never 'JOH @ MOR' or 'J. Hill';
+    write 'Jamahal Hill'); the ' @ ' stays so readers that split away/home keep working. Codes only when no full name is known."""
+    a, h = e.get('away', '?'), e.get('home', '?')
+    if e.get('sport') in FULL_NAME_SPORTS:
+        a = (e.get('away_team') or {}).get('displayName') or e.get('away_name') or a
+        h = (e.get('home_team') or {}).get('displayName') or e.get('home_name') or h
+    return f"{a} @ {h}"
+
+
 def schedules():
     S = {}
     for sp in SPORTS:
@@ -425,7 +438,7 @@ def main():
         if (r.get('start_utc') or '') > NOW.strftime('%Y-%m-%dT%H:%M:%SZ'):
             if r['fill_id'] in lap_now: LAPSED[r['fill_id']] = dict(rule=tag, event_id=r['event_id'], start=r['start_utc'], seen=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'))
             elif r['fill_id'] in live_now: LAPSED.pop(r['fill_id'], None)
-        bets.append(dict(id='s:' + r['fill_id'], src='system', cat=cat, rule=tag, sport=e.get('sport'), event_id=r['event_id'], game=f"{e.get('away', '?')} @ {e.get('home', '?')}",
+        bets.append(dict(id='s:' + r['fill_id'], src='system', cat=cat, rule=tag, sport=e.get('sport'), event_id=r['event_id'], game=gname(e),
                          start=r['start_utc'], market=r['market'], side=r['side'], line=r.get('line'), flagged=r['ts_utc'], venue=r['venue'], price=r['implied'], won=won, fair_at_flag=r.get('fair_at_fill')))
     # ---- Polymarket sharp-account flags
     import sharp.sharp_live as SL
@@ -440,7 +453,7 @@ def main():
         num = re.findall(r'[-+]?\d+(?:\.\d+)?', p['bet']); line = float(num[-1]) if p['mtype'] in ('spread', 'total') and num else None
         g = p.get('grade') or 'B'
         bets.append(dict(id='p:' + p['cond'], src='sharp', cat=f"sharp {g}", rule=p.get('why'), sport=row.get('sport') or ({'ucl': 'soccer', 'epl': 'soccer', 'mls': 'soccer', 'bun': 'soccer'}.get(p['slug'].split('-')[0], p['slug'].split('-')[0]) if p.get('slug') else None),
-                         event_id=row.get('event_id'), game=f"{row.get('away', '')} @ {row.get('home', '')}" if row.get('event_id') else p.get('slug'),
+                         event_id=row.get('event_id'), game=(gname(S[str(row['event_id'])]) if str(row.get('event_id')) in S and S[str(row['event_id'])].get('sport') in FULL_NAME_SPORTS else f"{row.get('away', '')} @ {row.get('home', '')}") if row.get('event_id') else p.get('slug'),
                          start=p['start'], market=p['mtype'], side=row.get('side_std'), line=line, flagged=p['logged'], venue='Polymarket', price=round(p['price'] + C.exch_fee('Polymarket', p['price'], p['logged']), 4) if p.get('price') else p.get('price'),   # 12/8: our PM cost incl. fee (0 before FEE_FIX_FROM)
                          
                          won={'W': 1, 'L': 0}.get(p.get('result')), bet=p['bet'], against=bool(p.get('kalshi_against')), money_with=bool(p.get('money_with'))))
@@ -454,7 +467,7 @@ def main():
             if not c.get('price'): continue
             e = S.get(c['event_id']) or S.get(str(c['event_id'])) or {}
             bets.append(dict(id='c:' + c['key'], src='sharp', cat='sharp C', rule='sharps + market move, no flag', sport=e.get('sport'), event_id=c['event_id'],
-                             game=f"{e.get('away', '?')} @ {e.get('home', '?')}", start=c['start'], market=c['market'], side=c['side'], line=c.get('line'),
+                             game=gname(e), start=c['start'], market=c['market'], side=c['side'], line=c.get('line'),
                              flagged=c['logged'], venue=(c.get('price_text') or '').split(' ')[-1][:20] or None, price=c['price'], won=None, bet=c.get('bet')))
     # ---- tennis set 1
     tp = os.path.join(ROOT, 'data', 'tennis', 'fs_paper.jsonl'); tg = os.path.join(ROOT, 'data', 'tennis', 'fs_graded.json')
@@ -488,7 +501,7 @@ def main():
             pr = (sg.get('ask') if kind == 'kmove' else sg.get('cost') if kind == 'back' else None)
             pr = pr / 100 if pr else None
             bets.append(dict(id=f"w:{ev}|{mk}|{kind}", src='watch', cat='watch', rule=WK[kind], sport=r.get('sport') or e.get('sport'), event_id=ev,
-                             game=f"{e.get('away', '?')} @ {e.get('home', '?')}", start=r['start'].replace('Z', ':00Z') if len(r['start']) == 17 else r['start'], market=mk, side=side, line=ln,
+                             game=gname(e), start=r['start'].replace('Z', ':00Z') if len(r['start']) == 17 else r['start'], market=mk, side=side, line=ln,
                              flagged=sg.get('first') or r.get('ts'), venue='Kalshi' if kind in ('kmove', 'back') else 'no-vig', price=pr, won=None))
     # ---- tennis hot favourite (tour level = lean C, 0.25u; Challenger = paper) and hot dog (paper), from tennis_watch's paper logs
     TOUR = ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5')

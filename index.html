@@ -309,7 +309,7 @@ function ladder(c) {
   }).join('');
 }
 
-const FULLNAME = new Set(['mma', 'cfb', 'soccer', 'cbb']);
+const FULLNAME = new Set(['mma', 'tennis', 'cfb', 'soccer', 'cbb']);   // Sean Dec 17: full fighter / player names
 function gname(g) { return FULLNAME.has(SPORT) && (g.away_name || g.home_name) ? `${esc(g.away_name || g.away)} @ ${esc(g.home_name || g.home)}` : `${esc(g.away)} @ ${esc(g.home)}`; }
 function renderBoard() {
   if (!D.board.length) return '<div class="sec"><div class="sec-h"><span class="name">No upcoming games in the log</span></div></div>';

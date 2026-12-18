@@ -9,6 +9,13 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 from sharp import constants as C
 from sharp.devig import devig_pair
 from sharp.gzlines import lines
+
+
+def _gm(e, sp):
+    """'away @ home'; UFC / tennis with full names (Sean, Dec 17: never 'JOH @ MOR')."""
+    if sp in ('mma', 'tennis'):
+        return f"{(e.get('away_team') or {}).get('displayName') or e.get('away')} @ {(e.get('home_team') or {}).get('displayName') or e.get('home')}"
+    return f"{e.get('away')} @ {e.get('home')}"
 VEN = ('Novig', 'Kalshi', 'Polymarket', 'FD', 'Caesars', 'DK')
 PAPER = os.path.join(ROOT, 'data', 'state', 'stale_paper.jsonl'); OUT = os.path.join(ROOT, 'data', 'state', 'stale_live.json')
 NOW = dt.datetime.fromisoformat(os.environ['STALE_NOW']) if os.environ.get('STALE_NOW') else dt.datetime.now(dt.timezone.utc)      # STALE_NOW: replay a past moment (testing)
@@ -116,12 +123,12 @@ def main():
                 # paper rule, logged next to the original: a sportsbook moneyline 4%+ over Pinnacle's fair (2020-26: +12.5% on 415,
                 # 6 of 7 seasons; 2-4% gaps -2.7%; the original is 20-43 live, 57 of 63 on exchanges).
                 if not SB4_KILLED and v in SB4_VEN and mk == 'ml' and ev_ >= SB4_EV and ('sb4|' + key) not in seen:
-                    cand['sb4|' + key] = max(cand.get('sb4|' + key, {'ev': -1}), dict(key='sb4|' + key, kind='sb4', sport=sp, event_id=ev, game=f"{e.get('away')} @ {e.get('home')}", start=e['start'],
+                    cand['sb4|' + key] = max(cand.get('sb4|' + key, {'ev': -1}), dict(key='sb4|' + key, kind='sb4', sport=sp, event_id=ev, game=_gm(e, sp), start=e['start'],
                                              market=mk, side=side, line=ln, venue=v, price=round(c, 4), fair=round(p, 4), fair_power=round(p_pow, 4), venue_fair=round(vf, 4) if vf else None,
                                              fair_gap=round(100 * (p - vf), 1) if vf else None, ev=round(100 * ev_, 1), move=round(100 * (p - q[0]), 1), flagged=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venue_ts=r['ts'], pin_ts=t_now.strftime('%Y-%m-%dT%H:%M:%SZ'), qty_best=(r.get('extra') or {}).get('qty_best'), wide='wide' in (r.get('flags') or []),
                                              team=(e.get('home') if side == 'home' else e.get('away') if side == 'away' else None)), key=lambda x: x['ev'])
                 if key in seen: continue
-                cand[key] = max(cand.get(key, {'ev': -1}), dict(key=key, sport=sp, event_id=ev, game=f"{e.get('away')} @ {e.get('home')}", start=e['start'], market=mk, side=side, line=ln, venue=v,
+                cand[key] = max(cand.get(key, {'ev': -1}), dict(key=key, sport=sp, event_id=ev, game=_gm(e, sp), start=e['start'], market=mk, side=side, line=ln, venue=v,
                                 price=round(c, 4), fair=round(p, 4), fair_power=round(p_pow, 4), venue_fair=round(vf, 4) if vf else None, fair_gap=round(100 * (p - vf), 1) if vf else None,
                                 ev=round(100 * ev_, 1), move=round(100 * (p - q[0]), 1), flagged=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venue_ts=r['ts'], pin_ts=t_now.strftime('%Y-%m-%dT%H:%M:%SZ'), qty_best=(r.get('extra') or {}).get('qty_best'), wide='wide' in (r.get('flags') or []),
                                 team=(e.get('home') if side == 'home' else e.get('away') if side == 'away' else None)), key=lambda x: x['ev'])
