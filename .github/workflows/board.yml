@@ -55,6 +55,10 @@ jobs:
             /data/research/tennis_levels_1209_rows.json
             /data/polymarket/sharp_fills.jsonl
             /data/polymarket/_sharp_meta.json
+            # 12/18 (Sean OK, SHARP_BACKFILL_2026-12-18): bet_log.py reads market titles from the archive parts too (meta_store.load) and
+            # from the gamma-API title file; without them this job would leave ~320 old sharp flags with no game while the 20-minute job fills them.
+            /data/polymarket/_sharp_meta_parts/
+            /data/polymarket/_sharp_meta_backfill.json
           sparse-checkout-cone-mode: false
       # 12/13: no setup-python / pip (bet_log.py is stdlib only; the runner's python3 is 3.12): saves ~12 s a run
       - name: bet tracker (board call only)
