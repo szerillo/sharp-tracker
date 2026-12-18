@@ -15735,7 +15735,10 @@
 "price": -106,
 "fair": 0.50827,
 "edge_pts": -0.63,
-"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 213.5"
+"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 213.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-18T20:39:21Z)",
+"void_at": "2026-12-18T20:39:21Z"
 },
 "401892964:nhl_loss_streak_over": {
 "tag": "nhl_loss_streak_over",
@@ -15805,5 +15808,18 @@
 "fair": 0.49495,
 "edge_pts": -1.25,
 "why": "Bet Labs wind 10 mph (pull Thu 5:45 PM ET) (pull 21 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 5 mph, gusts 10 (Open-Meteo 8.8 at T-30h), 28.7F"
+},
+"401910137:nba_under_good_home_over": {
+"tag": "nba_under_good_home_over",
+"fill_id": "348e5572c2df",
+"ts": "2026-12-18T20:39:21Z",
+"market": "total",
+"side": "under",
+"line": 212.5,
+"venue": "Novig",
+"price": -103,
+"fair": 0.4985,
+"edge_pts": -0.9,
+"why": "home BKN over rate 65%, days since last game: home 2, visitor 2; total 214.5 -> 212.5"
 }
 }
