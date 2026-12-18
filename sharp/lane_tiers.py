@@ -119,7 +119,8 @@ ASSISTS_SHIN_EV_MIN = 0.04
 PILOT_1217_FROM = '2026-12-17T21:00:00Z'
 PILOT_SIZE = 0.1
 PILOT_MAX_ROWS = 100
-PILOT_STOP_UNITS = -5.0       # 1u-flat record units (= -0.5u of real money at 0.1u; -2.5u = about -$1,250 at the threes pilot's 0.5u)
+PILOT_STOP_UNITS = -5.0       # 1u-flat record units on the TRACKER record (Sean 12/17 evening: the rows the tracker stamped live, graded at
+                              # the tracker's flag price; never Sean's placed bets or fills). = -2.5u real at the threes pilot's 0.5u (about -$1,250)
 # 12/17 ~2:25 PM ET (Sean, round 2): nba_reb_under_star_home_or_dog and nba_ast_under_b2b back to PAPER until they improve (no row had been
 # stamped live: the pilot start was still ahead); nba_threes_under_dog_b2b raised to 0.25u. It never shares a player / stat / side with the
 # 0.5u nba_threes_under_gap lane in either direction (props_paper_1217.pilot_decide + props_live threes_blocked + props_scan).

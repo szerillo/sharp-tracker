@@ -19,6 +19,7 @@
                         info: Object.entries(e).filter(([k]) => !DROP.has(k)).map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`).join(', ')});
     } catch (x) { errs.push(s.ScreenId + ':' + x.message); }
   }
+  out.errors = errs;      // review r3 12/17: screens whose fetch failed ('<screenId>:<message>'); the tracker treats them as not covered
   const txt = JSON.stringify(out); document.body.innerHTML = '<article><pre id=o></pre></article>'; document.getElementById('o').textContent = txt;
   let h = 0; for (const c of txt.replace(/\s+/g, ' ')) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return [out.pulled, out.inv.length, out.picks.length, txt.length, h, errs];

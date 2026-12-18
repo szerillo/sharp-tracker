@@ -18,6 +18,7 @@ from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
+from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
 VENUES = ('Novig', 'Kalshi', 'FD', 'Caesars', 'DK'); REF = ('Pinnacle', 'AN_Consensus')
@@ -289,6 +290,7 @@ def placed_positions(path=None):
 
 def board_status(bets):
     now = NOW.strftime('%Y-%m-%dT%H:%M:%SZ')
+    wvd = WV.load()      # 12/17: Bet Labs verdicts for played wind games
     # 12/9 (Sean via Kirk; board-label-1209): a bet we already placed and still hold can never show as 'pass' (or lose its size). The sharp-flag
     # calls (bought out, held, dropped) were re-run every build until the start: on 12/8 MNC@BAR 'Barcelona not to win' (held on Novig) and
     # FEY@VFK Viking ML (held on Kalshi) were 'bet' when placed, flipped to 'pass' once the ask moved 5c+ over the sharps' price, and the
@@ -314,6 +316,11 @@ def board_status(bets):
         if st_ and st_ <= now and b['id'] in prev and not b.get('_held_note') and not ((b.get('cat') or '').startswith('paper') or b.get('cat') == 'watch' or b.get('excluded')):   # paper / watch / excluded rows are never frozen as a bet
             b['board_status'], b['board_why'] = prev[b['id']]
             if b['board_status'] == 'held': b['held'] = True
+            if b['board_status'] == 'dropped' and b['src'] == 'system' and (wvd.get(b['id'][2:]) or {}).get('counted') and not b.get('excluded') \
+                    and b.get('counted') is not False and (b.get('size') or 0) > 0:      # r5: never a systems-conflict cancel
+                # 12/17 (review r4 #3): Bet Labs counts it, so it is a bet in every record (portal "Results by lane" reads 'bet' rows)
+                b['board_status'] = 'bet'
+                b['board_why'] = f"dropped before the start (our forecast lapsed); Bet Labs counts the game ({WV.why(b['id'][2:], wvd)}), so it is back in the record"
             continue
         tg = set(b.get('tags') or []); st, why = 'bet', ''
         if b.get('excluded') or b.get('lapsed'): st, why = 'dropped', b.get('excluded') or 'trigger lapsed'
@@ -792,11 +799,15 @@ def main():
     # late; the bet already stood). The bet stays in every record; this only labels it.
     opp_stats = sharps_against(bets, S)
     json.dump(LAPSED, open(lp_path, 'w'), indent=0, sort_keys=True)
+    # 12/17 (Sean via Kirk: Bet Labs is the source): played wind games follow Bet Labs' verdict (data/state/betlabs_wind_verdicts.json,
+    # sharp/wind_verdict.py): counted -> back in the record even if our forecast lapsed it; not counted -> out. lapsed_fills.json stays raw.
+    WVD = WV.load(); LAP_EFF = WV.adjust(set(LAPSED), WVD)
     for b in bets:
         b['bet_type'] = b['market'].replace('1s_ml', 'set1_ml')
         b['size'] = LT.size(b, size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with'))); b['units'] = units(b['price'], b['won'], b['size'])
-        if b['src'] == 'system' and b['id'][2:] in LAPSED:
+        if b['src'] == 'system' and b['id'][2:] in LAP_EFF:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
+            if b['id'][2:] not in LAPSED or b['id'][2:] in WVD: b['excluded'] = f"lapsed: Bet Labs did not count this game ({WV.why(b['id'][2:], WVD)}), so not a bet"
             b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
         elif b['src'] == 'system' and b.get('rule') in WIND_TAGS and b.get('sport') in ('nfl', 'cfb') and _wind_roofed(b, S)[0]:
             # 12/16 (Duet 12.3): wind under a roof is not wind. wind1014 + wind1014_1h fired on DAL @ IND (Lucas Oil, roof closed, 11/8),

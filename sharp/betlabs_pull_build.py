@@ -26,12 +26,15 @@ for s in N['inv']:
     if not R.get(s['id']): alerts.append(f"ALERT: no rule in LABS for {s['name']}")
     o.update(filters=s['filters'], grade=s['grade'], roi=s['roi'], record=s['record'])
 for k in set(inv) - {s['id'] for s in N['inv']}: alerts.append(f"ALERT: screen removed {inv[k]['name']}")
+for e in N.get('errors') or []: alerts.append(f"ALERT: screen fetch failed {e}: that screen does not cover any game this pull (review r3 12/17)")
 I['built'] = N['pulled']; json.dump(I, open(ip, 'w'), indent=1, ensure_ascii=False)
 _t = dt.datetime.now(dt.timezone(dt.timedelta(hours=-5))).date(); DAYS = (str(_t), str(_t + dt.timedelta(days=1)))
 strip = lambda n: n.split(': ', 1)[1] if ': ' in n else n
 out = dict(pulled=N['pulled'], source='Bet Labs current system picks (your saved Tested: and Tracked: screens)',
-           screens=[dict(id=s['id'], name=strip(s['name']), sport=strip(s['name']).split()[0].lower(), rules=R.get(s['id'], [])) for s in N['inv']], picks=N['picks'])
-for f in ('data/state/betlabs_picks.json', 'data/betlabs/current_picks.json'): json.dump(out, open(os.path.join(R_, f), 'w'), indent=1, ensure_ascii=False)
+           screens=[dict(id=s['id'], name=strip(s['name']), sport=strip(s['name']).split()[0].lower(), rules=R.get(s['id'], [])) for s in N['inv']], picks=N['picks'],
+           errors=[str(e) for e in N.get('errors') or []])      # review r3 12/17: failed screens (sharp/systems.labs_cover: not covered)
+for f in ('data/state/betlabs_picks.json', 'data/betlabs/current_picks.json'):      # 12/17 review: write a temp file and rename (never half-written)
+    _p = os.path.join(R_, f); json.dump(out, open(_p + '.tmp', 'w'), indent=1, ensure_ascii=False); os.replace(_p + '.tmp', _p)
 names = {s['id']: strip(s['name']) for s in N['inv']}; sport = {s['id']: strip(s['name']).split()[0] for s in N['inv']}
 key = lambda p: (p['sid'], p['date'], p['away'], p['home'], p['play'])
 old = {key(p): p for p in P['picks']}; new = {key(p): p for p in N['picks']}

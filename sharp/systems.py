@@ -10,6 +10,7 @@ import os, re, sys, json, uuid, sqlite3, datetime as dt, collections, math
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.dirname(HERE))
 from sharp import norm as N, fair as F, constants as C, season as SEA, fills as FI
 from sharp import roofs as RF   # 12/16: stadium roof table for the wind rules (Duet 12.3)
+from sharp import wind_verdict as WV   # 12/17: Bet Labs verdicts for played wind games (records)
 
 ROOT = os.path.abspath(os.path.join(HERE, '..')); SD = os.path.join(ROOT, 'data', 'state'); DB = os.path.join(SD, 'sharp.sqlite')
 FIRED = os.path.join(SD, 'system_fired.json'); VIEW = os.path.join(SD, 'system_fires.json'); WX = os.path.join(ROOT, 'data', 'nfl', 'weather', 'weather.jsonl')
@@ -160,8 +161,8 @@ for _k, _t in TIER_1125.items():
 # Its evidence carried the 11/18 blanket tier C while it sat outside RULES.
 EVIDENCE['nba_momentum']['tier'] = 'P'
 # nhl_over_busy_goalie retired 10/30: positive in 2 of 7 seasons and the goalie-saves field thins to a handful of games after 2023.
-DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wind 10-14 Under" (Bet Labs\' own weather, latest pull); MySportsWeather 10-14 mph (Open-Meteo behind it) only when no pull is under 16 hours old: full-game under', 'wind1014_1h': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL 1H Wind 10-13 Under" (latest pull); MySportsWeather 10-13 mph only when no pull is under 16 hours old: first-half under',
-        'cfb_wind14': 'CFB outdoor: the game is on Sean\'s Bet Labs screen "CFB Wind 14 Plus Under" (Bet Labs\' own weather, latest pull): full-game under. With no pull under 16 hours old, MySportsWeather 14+ mph is a flag only, never a bet', 'vrest8_1h': 'NFL visitor off 8-30 days: first-half under', 'mnf_1h': 'Monday night: first-half under',
+DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wind 10-14 Under" (Bet Labs\' own weather, latest pull); MySportsWeather 10-14 mph (Open-Meteo behind it) only when no Bet Labs pull covers the game (12/17; was: no pull under 16 hours old: full-game under', 'wind1014_1h': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL 1H Wind 10-13 Under" (latest pull); MySportsWeather 10-13 mph only when no pull is under 16 hours old: first-half under',
+        'cfb_wind14': 'CFB outdoor: the game is on Sean\'s Bet Labs screen "CFB Wind 14 Plus Under" (Bet Labs\' own weather, latest pull): full-game under. With no Bet Labs pull covering the game (12/17; was: under 16 hours old), MySportsWeather 14+ mph is a flag only, never a bet', 'vrest8_1h': 'NFL visitor off 8-30 days: first-half under', 'mnf_1h': 'Monday night: first-half under',
         'awfuldog': 'NFL dog whose season point margin is -13 or worse (1+ games): full-game spread (Bet Labs definition; restored 11/6)', 'bounce15_1h': 'NFL dog whose last game lost ATS by 15+: first-half spread',
         'awfuldog_deep': 'NFL dog with a season margin worse than -13: full-game spread (paper; 14-16 in the six-season replay)',
         'wind1014_cold': 'NFL outdoor, on the Bet Labs wind 10-14 screen (or the MySportsWeather fallback) but 35F or colder (Open-Meteo temperature): full-game under (tier A from 11/25: Sean\'s screen has no temperature filter; the cold band was 27-27 in our replay)',
@@ -303,7 +304,7 @@ def is_indoor(event_id, path=None):
 
 def rule_wind(wx, msw, indoor=False):
     """(mph or None, label): MySportsWeather's wind when it has a reading, else Open-Meteo's; None under a roof. Since 11/24 this is only the
-    FALLBACK (no Bet Labs pull under WIND_LABS_MAX_H hours old) and the cross-check shown on the row; the Bet Labs screens decide."""
+    FALLBACK (12/17: no Bet Labs pull covers the game, see labs_cover) and the cross-check shown on the row; the Bet Labs screens decide."""
     if indoor: return None, 'roofed stadium: no wind play'
     o = wx.get('wind_mph') if wx and not wx.get('indoor') else None
     m = msw.get('wind_mph') if msw else None
@@ -337,9 +338,11 @@ def labs_list(screen_id, away_name, home_name, max_h=8):
 
 # 11/24 (Sean via Kirk): the wind rules fire on Sean's saved Bet Labs weather screens (Bet Labs' own weather), because those screens carry
 # the proven backtests. A game fires when the latest Bet Labs pull lists it on the screen; MySportsWeather (Open-Meteo behind it) is only the
-# fallback when the pull is missing or older than WIND_LABS_MAX_H, and a cross-check shown on the row. Pulls run 7:00 AM and 5:30 PM ET
+# fallback (12/17: only when no pull covers the game, labs_cover; was: pull older than WIND_LABS_MAX_H), and a cross-check shown on the row. WIND_LABS_MAX_H now only
+# marks a covering pull as old on the row. Pulls run 7:00 AM and 5:30 PM ET
 # daily plus 11:15 AM and 3:00 PM on weekends, so the longest normal gap is 13.5 hours.
 WIND_LABS_MAX_H = 16
+LABS_COVER_DAYS = 9      # review r3-r5 12/17: a pull covers games up to its ET date + 9 days (saved pulls list wind games 8-9 days ahead)
 WIND_SCREENS = {'wind1014': 1772775, 'wind1014_1h': 769171, 'cfb_wind14': 1783043}
 def labs_pick(screen_id, away_name, home_name, max_h=WIND_LABS_MAX_H):
     """(True, pick) when a fresh pull lists the game on the screen, (False, None) when a fresh pull does not, (None, None) when the pull is
@@ -357,6 +360,63 @@ def labs_pick(screen_id, away_name, home_name, max_h=WIND_LABS_MAX_H):
         if p['sid'] == screen_id and (same(p, away_name, home_name) or same(p, home_name, away_name)):
             return True, dict(p, pulled=d['pulled'])
     return False, dict(pulled=d['pulled'])
+def labs_cover(screen_id, away_name, home_name, start):
+    """12/17 (Sean via Kirk: Bet Labs is the source; never fire the MySportsWeather fallback on a game the latest pull left out, however old
+    the pull): like labs_pick, but the latest pull decides whenever it COVERS the game, i.e. it was taken before the start (no age limit:
+    review 12/17). (True, pick) listed, (False, pick) not listed, the screen missing from the pull, or an unreadable pull file (no bet, no
+    fallback), (None, None) no pull file or a pull taken after the start (only then does the fallback run)."""
+    if not _BLP:
+        try: _BLP.append(json.load(open(BLP)))
+        except Exception: _BLP.append(None)
+    d = _BLP[0]
+    if not os.path.exists(BLP): return None, None      # no pull file at all: the only case the fallback may run
+    # review 12/17: a pull file that exists but cannot be read (half-written, bad JSON, no 'pulled') never opens the fallback: no bet
+    if not isinstance(d, dict) or not d.get('pulled') or not isinstance(d.get('picks'), list): return False, None      # r3 nit: no 'picks' key = unreadable
+    try: pulled = N.parse_ts(d['pulled'])
+    except Exception: return False, None
+    try: st_ = start if isinstance(start, dt.datetime) else N.parse_ts(start)
+    except Exception: return False, None
+    if not (pulled < st_): return None, None
+    ids = {s.get('id') if isinstance(s, dict) else s for s in d.get('screens') or []}
+    if screen_id not in ids: return False, dict(pulled=d['pulled'])      # review 12/17: a screen missing from the pull never opens the fallback
+    # review r3 12/17: a screen whose fetch failed in betlabs_pull.js (listed in the pull's 'errors') was saved with zero picks; that is not
+    # Bet Labs leaving the game out, so the pull does not cover it (fallback rules apply, same as no pull)
+    errs = set()
+    for e in d.get('errors') or []:
+        h = str(e).split(':', 1)[0].strip()
+        if h.isascii() and h.isdigit(): errs.add(int(h))
+    if screen_id in errs: return None, None
+    # review r3/r4 12/17: a pull only covers games inside the dates its wind screens can list: the game's ET date must be within
+    # LABS_COVER_DAYS of the pull's ET date (r4: a stale pull must not block the fallback for games far past what it could list)
+    if st_.astimezone(N.ET).date() > pulled.astimezone(N.ET).date() + dt.timedelta(days=LABS_COVER_DAYS): return None, None
+    return labs_pick(screen_id, away_name, home_name, max_h=10 ** 6)
+
+
+def labs_age_note(pick):
+    """' (pull 20 h old, still the latest: Bet Labs decides)' when the covering pull is past WIND_LABS_MAX_H, else ''."""
+    try: h = (NOW - N.parse_ts(pick['pulled'])).total_seconds() / 3600
+    except Exception: return ''
+    return f" (pull {h:.0f} h old, still the latest: Bet Labs decides)" if h > WIND_LABS_MAX_H else ''
+
+
+def nfl_wind_triggers(lf, lfp, lh, lhp, wr, wlab, xchk, wx, cold):
+    """NFL wind triggers (open-air game). lf / lh: labs_cover() for the full-game and first-half screens. 11/24 (Sean): a Bet Labs pull
+    decides; 12/17 (Sean via Kirk): any pull that COVERS the game decides, however old, so the MySportsWeather fallback (wr, whole mph)
+    fires only for a screen no pull covers. A covered game the screen leaves out gets the wind_msw_only flag (never a bet) when the forecast
+    is in the band."""
+    trig = {}; tf = 'wind1014_cold' if cold else 'wind1014'
+    band = wr is not None and 10 <= wr <= 14
+    fb = wlab + ' (FALLBACK: no Bet Labs pull covers this game)' + (f", gust {wx.get('gust_mph')}, {wx.get('temp_f')}F" if wx else '')
+    if lf is not None:
+        if lf: trig[tf] = f"{labs_label(lfp)}{labs_age_note(lfp)}; {xchk}" + (f", {wx.get('temp_f')}F" if wx and wx.get('temp_f') is not None else '')
+        elif band: trig['wind_msw_only'] = f"{wlab} is in the 10-14 band but the Bet Labs wind screen does not list the game ({labs_label(lfp)}): flag only, no bet"
+    elif band: trig[tf] = fb
+    if lh is not None:
+        if lh: trig['wind1014_1h'] = f"{labs_label(lhp)}{labs_age_note(lhp)}; {xchk}"
+    elif band and wr <= 13: trig['wind1014_1h'] = fb      # the tested first-half screen is 10-13 mph, not 10-14
+    return trig
+
+
 def labs_label(pick):
     info = (pick or {}).get('info') or ''
     m = re.search(r'Avg Wind Speed (\d+)', info)
@@ -723,23 +783,15 @@ def main():
         wr = round(wv) if wv is not None else None     # Bet Labs' wind is whole mph (checked on its 2026 picks 10/31)
         cold = wx is not None and wx.get('temp_f') is not None and wx['temp_f'] <= 35      # 11/5 replay: the cold band is 27-27, mild weather 133-76
         rs_ = sched_rec('nfl', ev); an_ = (rs_.get('away_team') or {}).get('displayName') or away; hn_ = (rs_.get('home_team') or {}).get('displayName') or home
-        lf, lfp = labs_pick(WIND_SCREENS['wind1014'], an_, hn_); lh, lhp = labs_pick(WIND_SCREENS['wind1014_1h'], an_, hn_)
+        lf, lfp = labs_cover(WIND_SCREENS['wind1014'], an_, hn_, st); lh, lhp = labs_cover(WIND_SCREENS['wind1014_1h'], an_, hn_, st)      # 12/17: the latest covering pull decides, fresh or not
         xchk = f"cross-check {wlab}" if wv is not None else 'cross-check: no MySportsWeather or Open-Meteo reading'
         if roof_w:
             m0 = (msw or {}).get('wind_mph'); o0 = (wx or {}).get('wind_mph'); w0 = m0 if m0 is not None else o0
             wr0 = round(w0) if isinstance(w0, (int, float)) else None
             would = ', '.join(x for x, y in (('Bet Labs wind screen', lf), ('Bet Labs 1H wind screen', lh), (f'forecast {wr0} mph', wr0 is not None and 10 <= wr0 <= 14)) if y)
             log_roof_skip('nfl', ev, away, home, roof_lab, would)
-        elif lf is not None:      # 11/24 (Sean): a fresh Bet Labs pull decides
-            if lf:
-                trig['wind1014_cold' if cold else 'wind1014'] = f"{labs_label(lfp)}; {xchk}" + (f", {wx.get('temp_f')}F" if wx and wx.get('temp_f') is not None else '')
-            if lh:
-                trig['wind1014_1h'] = f"{labs_label(lhp)}; {xchk}"
-            if not lf and wr is not None and 10 <= wr <= 14:
-                trig['wind_msw_only'] = f"{wlab} is in the 10-14 band but the Bet Labs wind screen does not list the game ({labs_label(lfp)}): flag only, no bet"
-        elif wr is not None and 10 <= wr <= 14:      # fallback: no Bet Labs pull in the last WIND_LABS_MAX_H hours
-            trig['wind1014_cold' if cold else 'wind1014'] = wlab + ' (FALLBACK: no fresh Bet Labs pull)' + (f", gust {wx.get('gust_mph')}, {wx.get('temp_f')}F" if wx else '')
-            if wr <= 13: trig['wind1014_1h'] = trig['wind1014_cold' if cold else 'wind1014']      # the tested first-half screen is 10-13 mph, not 10-14
+        else:
+            trig.update(nfl_wind_triggers(lf, lfp, lh, lhp, wr, wlab, xchk, wx, cold))
         # visitor's previous game: the later of its last completed game (season log) and its last scheduled game before this one (the schedule
         # file only keeps a rolling window, the season log only has finished games); calendar days, as Bet Labs counts
         cand = [t for t in (v_prev[0] if v_prev else None, N.parse_ts(pv['last_start']) if pv.get('last_start') else None) if t is not None and t < st]
@@ -808,14 +860,14 @@ def main():
         roof_c, roof_lab = wind_roofed('cfb', ev)       # 12/16: roof table + game status (sharp/roofs.py); was roofed('cfb', ev)
         wv, wlab = rule_wind(wx, msw, indoor=roof_c)      # MySportsWeather wind, Open-Meteo fallback: the fallback and the cross-check
         rcw = sched_rec('cfb', ev)
-        lw, lwp = labs_pick(WIND_SCREENS['cfb_wind14'], (rcw.get('away_team') or {}).get('displayName') or away, (rcw.get('home_team') or {}).get('displayName') or home)
+        lw, lwp = labs_cover(WIND_SCREENS['cfb_wind14'], (rcw.get('away_team') or {}).get('displayName') or away, (rcw.get('home_team') or {}).get('displayName') or home, st)      # 12/17: covering pull decides
         msw_only = False
         if roof_c:
             windy = False
             log_roof_skip('cfb', ev, away, home, roof_lab, 'Bet Labs wind screen' if lw else '')
-        elif lw is not None:      # 11/24 (Sean): a fresh Bet Labs pull decides
+        elif lw is not None:      # 11/24 (Sean): a Bet Labs pull decides; 12/17: any pull that covers the game, however old
             windy = bool(lw); msw_only = (not lw) and wv is not None and round(wv) >= 14
-            wlab = (f"{labs_label(lwp)}; cross-check {wlab}" if lw else wlab)
+            wlab = (f"{labs_label(lwp)}{labs_age_note(lwp)}; cross-check {wlab}" if lw else wlab)
         else:
             # 11/24 7:10 PM (Sean): in CFB the fallback is a flag only, never a bet (docs/wind_backtest_2026-11-24.md: games only the
             # pregame forecast flags at 14+ went -5.0% on 113; the edge is in Bet Labs' own list). The NFL fallback may still bet.
@@ -867,7 +919,7 @@ def main():
             take(conn, eq, fired, fires_now, game, ev, start, away, home, 'cfb_day_over', 'total', tl, 'over', None, 0.5, f"{st.astimezone(N.ET):%-I:%M %p} ET kickoff, total {tl}: over (mined angle)")
         if hf_under:
             take(conn, eq, fired, fires_now, game, ev, start, away, home, 'cfb_homefav_7510_under', 'total', tl, 'under', None, 0.5, f"home favourite {home} {sp_line}, total {tl}: under (mined angle)")
-        if msw_only == 'fallback': game['triggers']['wind_msw_only'] = f"{wlab} is 14+ mph but there is no Bet Labs pull under {WIND_LABS_MAX_H} hours old; in CFB the fallback is a flag only, no bet"
+        if msw_only == 'fallback': game['triggers']['wind_msw_only'] = f"{wlab} is 14+ mph but no Bet Labs pull covers this game; in CFB the fallback is a flag only, no bet"
         elif msw_only: game['triggers']['wind_msw_only'] = f"{wlab} is 14+ mph but the Bet Labs wind screen does not list the game ({labs_label(lwp)}): flag only, no bet"
         if not windy: view_games.append(game); continue
         why = wlab + (f", gust {wx.get('gust_mph')}, {wx.get('temp_f')}F" if wx else '')
@@ -1131,7 +1183,7 @@ def main():
     conn.close()
 
 
-def lapsed_ids(view_games, path=None):
+def lapsed_ids(view_games, path=None, verdicts=None):
     """12/17 (Sean): the rule cards' "On this tracker" record drops LAPSED fills (trigger stopped holding before the start), the same
     set sharp/bet_log.py takes out of the bet log: fill ids in data/state/lapsed_fills.json, minus pre-start fills this run shows live
     again, plus pre-start fills this run shows lapsed (bet_log writes the file after this script runs; this mirrors its update, read-only)."""
@@ -1145,7 +1197,7 @@ def lapsed_ids(view_games, path=None):
             if not f.get('fill_id'): continue
             if f.get('lapsed'): L.add(f['fill_id'])
             else: L.discard(f['fill_id'])
-    return L
+    return WV.adjust(L, verdicts)      # 12/17: Bet Labs' verdict on played wind games (same call as bet_log)
 
 
 def tag_record(view_games, lapsed=None):

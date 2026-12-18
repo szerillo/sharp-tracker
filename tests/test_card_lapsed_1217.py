@@ -1,6 +1,6 @@
 """12/17 (Sean): a rule card's "On this tracker" record leaves out LAPSED fills (the trigger stopped holding before the start), the
 same fills sharp/bet_log.py takes out of the bet log (data/state/lapsed_fills.json + this run's board). Pins the lapsed set logic and,
-when the ledger is checked out, that the wind cards equal the bet-log records Sean quoted (wind1014 13-5, wind1014_1h 11-3, cfb_wind14 15-9).
+when the ledger is checked out, that the wind cards equal the bet-log records Sean quoted (12/17 after the Bet Labs verdicts, pre-11/24 included: wind1014 11-4, wind1014_1h 7-3, cfb_wind14 4-4).
 Run: python3 -m unittest tests.test_card_lapsed_1217"""
 import datetime as dt
 import json
@@ -33,7 +33,7 @@ class LapsedSet(unittest.TestCase):
         self.d.cleanup()
 
     def test_mirrors_bet_log_update(self):
-        L = self.S.lapsed_ids(self.games, self.p)
+        L = self.S.lapsed_ids(self.games, self.p, verdicts={})      # 12/17: set logic only (Bet Labs verdicts: tests/test_wind_betlabs_1217.py)
         self.assertIn('old', L)          # lapsed before the start stays out after kickoff
         self.assertIn('new', L)          # lapsed on this run's board, before the start
         self.assertNotIn('back', L)      # fired again before the start -> counts again
@@ -41,7 +41,7 @@ class LapsedSet(unittest.TestCase):
         self.assertNotIn('late', L)      # started games are never newly marked (bet_log only marks pre-start)
 
     def test_missing_file_is_empty_plus_board(self):
-        self.assertEqual(self.S.lapsed_ids(self.games, os.path.join(self.d.name, 'nope.json')), {'new'})
+        self.assertEqual(self.S.lapsed_ids(self.games, os.path.join(self.d.name, 'nope.json'), verdicts={}), {'new'})
 
 
 class WindCardsMatchBetLog(unittest.TestCase):
@@ -61,7 +61,7 @@ class WindCardsMatchBetLog(unittest.TestCase):
             if t.startswith('paper:') and f.get('fill_id') in lap: n_lap[t[6:]] = n_lap.get(t[6:], 0) + 1
         for t in n_lap: self.assertLess(rec[t]['n'] if t in rec else 0, full[t]['n'], t)      # lapsed fills drop out of the card
         if os.environ.get('CARD_PIN_1217'):
-            self.assertEqual(got, {'wind1014': (13, 5), 'wind1014_1h': (11, 3), 'cfb_wind14': (15, 9)})
+            self.assertEqual(got, {'wind1014': (11, 4), 'wind1014_1h': (7, 3), 'cfb_wind14': (4, 4)})      # 12/17 Bet Labs verdicts on every played wind fill (Sean: pre-11/24 included)
 
 
 if __name__ == '__main__':
