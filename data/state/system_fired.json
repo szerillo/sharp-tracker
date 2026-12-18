@@ -15779,5 +15779,31 @@
 "void": true,
 "void_why": "trigger no longer holds on current season records (2026-12-18T20:04:38Z)",
 "void_at": "2026-12-18T20:04:38Z"
+},
+"401873126:wind1014_1h": {
+"tag": "wind1014_1h",
+"fill_id": "4c82e7dab524",
+"ts": "2026-12-18T20:00:35Z",
+"market": "1h_total",
+"side": "under",
+"line": 28.5,
+"venue": "FD",
+"price": -115,
+"fair": 0.51848,
+"edge_pts": -1.64,
+"why": "Bet Labs wind 10 mph (pull Thu 5:45 PM ET) (pull 21 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 5 mph, gusts 10 (Open-Meteo 8.8 at T-30h)"
+},
+"401873126:wind1014_cold": {
+"tag": "wind1014_cold",
+"fill_id": "053dd738a126",
+"ts": "2026-12-18T20:00:35Z",
+"market": "total",
+"side": "under",
+"line": 56.5,
+"venue": "Novig",
+"price": -103,
+"fair": 0.49495,
+"edge_pts": -1.25,
+"why": "Bet Labs wind 10 mph (pull Thu 5:45 PM ET) (pull 21 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 5 mph, gusts 10 (Open-Meteo 8.8 at T-30h), 28.7F"
 }
 }
