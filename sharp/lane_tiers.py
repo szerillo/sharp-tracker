@@ -161,6 +161,29 @@ THREES_TRIM_FROM = '2026-12-18T07:00:00Z'      # 2 AM ET Fri 12/18 (no NBA game 
 THREES_TRIM_PTS = -2.0
 SUBLANE_PAPER_1217[THREES_TRIM_PAPER] = ('paper 12/18 (Sean): 3 PT B2B Under Trim, underdog back-to-back threes-under rows where Pinnacle rates the under '
                                          '2+ pts less likely than the US books (pin_minus_dom <= -2); never bet, tracked at the price they had')
+# 12/18 ~1:49 AM ET (Sean; workspace memory [b2b stack size]):
+#  a. nba_reb_under_star_home_or_dog (NBA rebounds unders: star at home, or the underdog) goes LIVE as a pilot at 0.25u, rows flagged and
+#     games starting from its own start (PILOT_LANE_FROM; the next slate). Same pilot stamp as the threes pilot (props_paper_1217.
+#     pilot_decide: fresh Pinnacle, -500 floor, no second live bet on the same player / stat / side). Stop: 100 live rows or -12.5u at
+#     the 1u-flat tracker record, the threes pilot's level (Sean: "same as the threes pilot"; the generic PILOT_STOP_UNITS default is -5u).
+#     A rebounds row may sit on a player who also has a live threes row (different stat); the row logs it (also_live).
+#  b. Underdog back-to-back threes pilot, stacked teammates: when 2+ rows of the pilot are LIVE (after the trim) for the same team in the
+#     same game, each row stamped from THREES_STACK_FROM gets THREES_STACK_SIZE (0.25u) instead of 0.5u. Stamped ONCE at flag time
+#     (size_u + stack on the row): a later teammate gets 0.25u, an earlier row keeps the size it was stamped (and filled) at. Rows that
+#     flag together in one pass are counted together. The tracker record stays 1u flat; this is real-money sizing only.
+PILOT_1217['nba_reb_under_star_home_or_dog'] = 'pilot 12/18 (Sean): 0.25u; train +7.6% / +3.4%, holdout +32.6% (66) / +23.4% (82); this season -16% (12) / -57% (17)'
+PILOT_LANE_SIZE['nba_reb_under_star_home_or_dog'] = 0.25
+PILOT_STOP_UNITS_LANE['nba_reb_under_star_home_or_dog'] = -12.5
+PILOT_LANE_FROM = {'nba_reb_under_star_home_or_dog': '2026-12-18T09:00:00Z'}     # 4 AM ET Fri 12/18 (no NBA game before tonight)
+THREES_STACK_SIZE = 0.25
+THREES_STACK_FROM = '2026-12-18T09:00:00Z'
+
+
+def pilot_from(lane):
+    """The first flag / start time at which a pilot lane's rows can be live: its own PILOT_LANE_FROM, never before PILOT_1217_FROM."""
+    return max(PILOT_1217_FROM, PILOT_LANE_FROM.get(lane, ''))
+
+
 PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
 
@@ -183,7 +206,7 @@ def live_at(lane, start):
     before PAPER_1217_FROM. Props rows are re-checked against the lane list on every build, so this keeps their pre-move live record.
     12/17: a re-promoted lane (RELIVE_1217) is paper for games in its paper window. Pilot lanes are live only from PILOT_1217_FROM."""
     if relive_gap(lane, start): return False
-    if lane in PILOT_1217 and (start or '') < PILOT_1217_FROM: return False
+    if lane in PILOT_1217 and (start or '') < pilot_from(lane): return False
     return lane in LIVE_LANES or (lane in MOVED_TO_PAPER_1217 and (start or '') < PAPER_1217_FROM)
 
 
@@ -363,7 +386,11 @@ def prop_size_u(lane):
 
 
 def size(b, size_now):
-    """The row's size after the reset: 0.5u for a live props row flagged from PROPS_HALF_FROM, the live size for a promoted lane row, else unchanged."""
+    """The row's size after the reset: 0.5u for a live props row flagged from PROPS_HALF_FROM, the live size for a promoted lane row, else unchanged.
+    12/18: a pilot row with a stamped stake (stake_u, e.g. 0.25u for a stacked dog-B2B threes teammate) uses it."""
+    su = b.get('stake_u')
+    if (b.get('src') == 'props' and b.get('pilot_live') is True and isinstance(su, (int, float)) and not isinstance(su, bool) and 0 < su <= PROPS_LIVE_SIZE
+            and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')): return su
     if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
             and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b))
     if b.get('lane_tier') == 'live': return LIVE_SIZE

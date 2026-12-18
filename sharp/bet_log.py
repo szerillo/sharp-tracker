@@ -622,6 +622,8 @@ def main():
             live = P17.is_live(p)
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=p['lane'], sport=p['sport'], paper_only=not live,
                              pilot_live=live,
+                             **(dict(stake_u=P17.row_size_u(p, LT.prop_size_u(p['lane'])), stack=p.get('stack')) if live and p.get('size_u') is not None else {}),   # 12/18 [b2b stack size]
+                             **(dict(also_live=p['also_live']) if p.get('also_live') else {}),
                              **(dict(paper_note=p.get('pilot_why') or 'paper: 3 PT B2B Under Trim (Sean 12/18)', trim=p.get('trim')) if p.get('trim') else {}),
                              reference_only=bool(p.get('reference_only')), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'],
                              market='prop_' + p['market'].replace('player_', ''), side=p['side'], line=p['line'],

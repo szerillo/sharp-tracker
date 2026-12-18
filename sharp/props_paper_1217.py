@@ -426,8 +426,9 @@ def pilot_decide(rows, new_rows, held_rows=()):
     price >= 1.2; fewer than PILOT_MAX_ROWS earlier live rows in the lane; the lane's graded live rows above its stop (1u flat; lane_tiers.
     pilot_stop_units: -12.5u for the threes pilot from 12/17 ~21:30 ET, default PILOT_STOP_UNITS);
     no live row (any lane) already on the same game / player / stat / side."""
-    from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_1217_FROM, PILOT_MAX_ROWS, pilot_stop_units
+    from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_MAX_ROWS, pilot_stop_units, pilot_from
     held = Held(r for r in held_rows if r.get('sport') == 'nba')
+    other_live = [r for r in held_rows if r.get('sport') == 'nba']      # 12/18: for the rebounds pilot's also_live log
     prior = [r for r in rows if r.get('pilot_live') is True]
     for x in prior: held.add(x)
     for r in new_rows:
@@ -447,7 +448,7 @@ def pilot_decide(rows, new_rows, held_rows=()):
         why = None
         if lane not in LIVE_LANES: why = 'lane not in LIVE_LANES'
         elif r.get('reference_only'): why = 'reference-only lane'
-        elif (r.get('flagged') or '') < PILOT_1217_FROM or (r.get('start') or '') < PILOT_1217_FROM: why = 'before the pilot start'
+        elif (r.get('flagged') or '') < pilot_from(lane) or (r.get('start') or '') < pilot_from(lane): why = 'before the pilot start'
         elif r.get('pin_age_min') is None or r['pin_age_min'] > PIN_MAX_AGE_MIN: why = f"Pinnacle quote age {r.get('pin_age_min')} min (needs <= {PIN_MAX_AGE_MIN})"
         elif not good_price(r.get('price')) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
         elif len(L) >= PILOT_MAX_ROWS: why = f'pilot stopped: {len(L)} live rows (re-review at {PILOT_MAX_ROWS})'
@@ -458,7 +459,51 @@ def pilot_decide(rows, new_rows, held_rows=()):
         if r['pilot_live']:
             r['tier'] = 'live'; r['paper_only'] = False
             prior.append(r); held.add(r)
+    stack_stamp(prior, new_rows)
+    also_live_stamp(prior + other_live, new_rows)
     return new_rows
+
+
+def _team_key(r):
+    return (r.get('game'), (r.get('tags') or {}).get('homeaway'))
+
+
+def _same_start(a, b):
+    try: return abs((ts(str(a.get('start') or '')) - ts(str(b.get('start') or ''))).total_seconds()) <= SAME_GAME_H * 3600
+    except Exception: return True          # unparseable start: count it as the same game (fail small: more teammates = 0.25u)
+
+
+def stack_stamp(prior, new_rows):
+    """12/18 (Sean, [b2b stack size]): real-money size of each NEW live dog-B2B threes pilot row, stamped once (size_u + stack).
+    Teammates = live rows of the pilot (trimmed rows are paper, so they never count) on the same team (tags.homeaway) in the same game,
+    this row included; rows of this pass and earlier passes count alike. 2+ -> THREES_STACK_SIZE (0.25u), 1 -> the lane size (0.5u).
+    A row with no team side counts as stacked (fail small). Earlier rows are never re-sized. Other pilot lanes get their lane size."""
+    from sharp.lane_tiers import PILOT_LANE_SIZE, PILOT_SIZE, THREES_PILOT_LANE, THREES_STACK_FROM, THREES_STACK_SIZE
+    for r in new_rows:
+        if r.get('pilot_live') is not True: continue
+        lane = r.get('lane'); base = PILOT_LANE_SIZE.get(lane, PILOT_SIZE)
+        if lane != THREES_PILOT_LANE or (r.get('flagged') or '') < THREES_STACK_FROM:
+            r['size_u'] = base; continue
+        side = (r.get('tags') or {}).get('homeaway')
+        mates = [x for x in prior if x.get('lane') == THREES_PILOT_LANE and x.get('pilot_live') is True and _team_key(x) == _team_key(r) and _same_start(x, r)]
+        n = max(1, len(mates))      # r itself is in prior (appended when stamped live)
+        stacked = n >= 2 or not side
+        r['size_u'] = THREES_STACK_SIZE if stacked else base
+        r['stack'] = dict(teammates_live=n, size_u=r['size_u'],
+                          why=('team side unknown: stacked size (fail small)' if not side else
+                               f'{n} live rows on this team in this game: {THREES_STACK_SIZE:g}u each from this row on (earlier rows keep their size)' if stacked else
+                               f'only live row on this team in this game so far: {base:g}u'))
+
+
+def also_live_stamp(live_rows, new_rows):
+    """12/18 (Sean): a live rebounds pilot row on a player who also has a live row in another stat in the same game is allowed (different
+    stat); log which (also_live = [lane/market, ...]). Paper only, no effect on the call."""
+    for r in new_rows:
+        if r.get('pilot_live') is not True or r.get('lane') != 'nba_reb_under_star_home_or_dog': continue
+        o = sorted({f"{x.get('lane') or 'live props lane'}/{x.get('market')}" for x in live_rows
+                    if x is not r and x.get('game') == r.get('game') and _nm(x.get('player')) == _nm(r.get('player')) and x.get('market') != r.get('market')
+                    and x.get('pilot_live') is not False and _same_start(x, r)})
+        if o: r['also_live'] = o
 
 
 def is_live(r):
@@ -482,6 +527,13 @@ def threes_blocked(r, keys):
     return dict(r, side=r.get('side') or 'under') in keys
 
 
+def row_size_u(r, lane_size):
+    """12/18: the row's stamped real-money size (stack_stamp) when it is a sane number no bigger than the lane size, else the lane size."""
+    su = r.get('size_u')
+    if isinstance(su, (int, float)) and not isinstance(su, bool) and 0 < su <= lane_size: return su
+    return lane_size
+
+
 def board_rows(now, path=LOG):
     """Open live pilot rows for data/state/props_live.json (the auto-bettor's board), each with live true and size_u from the lane."""
     from sharp.lane_tiers import prop_size_u
@@ -489,7 +541,7 @@ def board_rows(now, path=LOG):
     for r in load(path):
         try: open_ = r.get('won') is None and ts(r['start']) > now - dt.timedelta(hours=4)
         except Exception: open_ = False
-        if open_ and is_live(r): out.append(dict(r, tier='live', live=True, size_u=prop_size_u(r['lane'])))
+        if open_ and is_live(r): out.append(dict(r, tier='live', live=True, size_u=row_size_u(r, prop_size_u(r['lane']))))
     return out
 
 

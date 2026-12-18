@@ -89,8 +89,9 @@ def prow(lane='nba_threes_under_dog_b2b', player='Pat One', n=0, **k):
 
 class Pilots(unittest.TestCase):
     def test_sets_and_sizes(self):
-        self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b'})          # 12/17 r2 (Sean): reb / ast back to paper
-        for lane in ('nba_reb_under_star_home_or_dog', 'nba_ast_under_b2b'): self.assertNotIn(lane, LT.LIVE_LANES)
+        # 12/17 r2 (Sean): reb / ast back to paper; 12/18 (Sean): rebounds back LIVE at 0.25u, assists stays paper
+        self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b', 'nba_reb_under_star_home_or_dog'})
+        self.assertNotIn('nba_ast_under_b2b', LT.LIVE_LANES); self.assertEqual(LT.prop_size_u('nba_reb_under_star_home_or_dog'), 0.25)
         self.assertEqual(LT.prop_size_u('nba_threes_under_dog_b2b'), 0.5)             # 12/17 4:30 PM (Sean): raised to 0.5u
         for lane in LT.PILOT_1217:
             self.assertIn(lane, LT.LIVE_LANES)
@@ -167,11 +168,14 @@ class Pilots(unittest.TestCase):
 class Round2(unittest.TestCase):
     """12/17 ~2:25 PM ET (Sean): reb / ast pilots back to paper; threes dog-b2b at 0.25u; never both it and the threes lane on one bet."""
     def test_demoted_lanes_never_live(self):
-        for lane in ('nba_reb_under_star_home_or_dog', 'nba_ast_under_b2b'):
+        for lane in ('nba_ast_under_b2b',):          # 12/18: rebounds is live again (tests/test_b2b_stack_reb_1218.py); assists stays paper
             r = prow(lane=lane); P.pilot_decide([], [r])
             self.assertNotIn('pilot_live', r); self.assertFalse(P.is_live(dict(r, pilot_live=True)))
             b = LT.apply(dict(rule=lane, src='props', cat='lean C', start=AFTER, pilot_live=True))
             self.assertEqual((b['cat'], b['lane_tier']), ('paper P', 'paper'))
+        # 12/18: rebounds rows for games before its own start (PILOT_LANE_FROM, 4 AM ET 12/18) stay paper, even if mis-stamped
+        r = prow(lane='nba_reb_under_star_home_or_dog'); P.pilot_decide([], [r])
+        self.assertIs(r['pilot_live'], False); self.assertFalse(P.is_live(dict(r, pilot_live=True)))
 
     def test_threes_lane_yields_to_pilot(self):
         pilot = prow(); P.pilot_decide([], [pilot])

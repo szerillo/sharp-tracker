@@ -39,8 +39,9 @@ class Stop(unittest.TestCase):
         r = prow(player='Zed Zulu'); P.pilot_decide(rows3, [r]); self.assertIs(r['pilot_live'], False); self.assertIn('stop at -12.5u', r['pilot_why'])
 
     def test_other_lane_keeps_default(self):
-        # a hypothetical second pilot lane would still use -5u
-        self.assertEqual(LT.pilot_stop_units('nba_reb_under_star_home_or_dog'), -5.0)
+        # a lane without its own level still uses -5u; 12/18 (Sean): the rebounds pilot uses the threes pilot's -12.5u
+        self.assertEqual(LT.pilot_stop_units('nba_ast_under_b2b'), -5.0)
+        self.assertEqual(LT.pilot_stop_units('nba_reb_under_star_home_or_dog'), -12.5)
 
 
 class PriceGap(unittest.TestCase):
