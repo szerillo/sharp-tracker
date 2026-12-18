@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T20:33:49Z",
+ "built": "2026-12-18T20:41:34Z",
  "rows": [
   {
    "cond": "0x016115a7f1fbac854fb072b12979b1374d000000000000000000000000000000",
@@ -381,6 +381,57 @@
      "DK": 0.7041,
      "Kalshi": 0.705,
      "Caesars": 0.7059
+    }
+   }
+  },
+  {
+   "cond": "0x01c5d364cf325ffb05081d383fd76faa8f000000000000000000000000000000",
+   "slug": "nba-lal-min-2026-12-18",
+   "title": "Lakers vs. Timberwolves",
+   "mtype": "spread",
+   "start": "2026-12-19T01:00:00Z",
+   "bet": "Lakers +2.5",
+   "side": "Lakers",
+   "flagged": "2026-12-18T20:34:54Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 139,
+   "paid": 0.54,
+   "ask": 0.56,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910142",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "MIN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Minnesota Timberwolves",
+   "game_start": "2026-12-19T01:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.4722,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-18T19:24:22Z",
+    "fair": 0.4722,
+    "q": {
+     "Novig": 0.4775,
+     "Kalshi": 0.4975,
+     "FD": 0.5098
     }
    }
   },
@@ -1196,7 +1247,7 @@
    "best_rank": 43,
    "usd": 321,
    "paid": 0.773,
-   "ask": 0.84,
+   "ask": 0.83,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-uta-bos-2026-12-18",
    "other": {
@@ -1205,7 +1256,7 @@
     "usd": 236,
     "first": "2026-12-17T07:56:08Z"
    },
-   "exit_bid": 0.83,
+   "exit_bid": 0.82,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910136",
@@ -1243,16 +1294,16 @@
    "best_rank": 40,
    "usd": 2556,
    "paid": 0.53,
-   "ask": 0.56,
+   "ask": 0.51,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
    "other": {
-    "n_accounts": 1,
+    "n_accounts": 2,
     "best_rank": 43,
-    "usd": 1037,
+    "usd": 2126,
     "first": "2026-12-18T20:24:06Z"
    },
-   "exit_bid": 0.55,
+   "exit_bid": 0.5,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910142",
@@ -1334,7 +1385,7 @@
    "best_rank": 104,
    "usd": 256,
    "paid": 0.52,
-   "ask": 0.55,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1569,6 +1620,14 @@
    },
    "against": null
   },
+  "401910142:nba_ats_hot_home": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 139
+   }
+  },
   "401916294:cbb_under_good_over_drop": {
    "with": null,
    "against": {
@@ -1783,9 +1842,16 @@
     "usd": 2556
    },
    "away": {
-    "n": 1,
+    "n": 2,
     "best_rank": 43,
-    "usd": 1037
+    "usd": 2126
+   }
+  },
+  "401910142|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 139
    }
   },
   "401910145|ml": {
