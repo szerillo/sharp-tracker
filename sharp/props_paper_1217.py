@@ -529,8 +529,13 @@ def threes_blocked(r, keys):
 
 def row_size_u(r, lane_size):
     """12/18: the row's stamped real-money size (stack_stamp) when it is a sane number no bigger than the lane size, else the lane size."""
+    from sharp.lane_tiers import THREES_STACK_SIZE
+    def ok(v): return isinstance(v, (int, float)) and not isinstance(v, bool) and 0 < v <= lane_size
     su = r.get('size_u')
-    if isinstance(su, (int, float)) and not isinstance(su, bool) and 0 < su <= lane_size: return su
+    if ok(su): return su
+    st = (r.get('stack') or {}).get('size_u') if isinstance(r.get('stack'), dict) else None
+    if ok(st): return st  # review 12/18: junk size_u falls back to the stack record, not the lane's 0.5u
+    if r.get('lane') == 'nba_threes_under_dog_b2b' and isinstance(r.get('stack'), dict): return min(THREES_STACK_SIZE, lane_size)
     return lane_size
 
 

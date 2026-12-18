@@ -120,3 +120,13 @@ class Rebounds(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RowSizeFallback(unittest.TestCase):
+    def test_junk_size_falls_back_to_stack_record(self):
+        from sharp.props_paper_1217 import row_size_u
+        r = {'lane': 'nba_threes_under_dog_b2b', 'size_u': float('nan'), 'stack': {'size_u': 0.25}}
+        self.assertEqual(row_size_u(r, 0.5), 0.25)
+        r2 = {'lane': 'nba_threes_under_dog_b2b', 'size_u': 'x', 'stack': {'size_u': 'junk'}}
+        self.assertEqual(row_size_u(r2, 0.5), 0.25)
+        self.assertEqual(row_size_u({'lane': 'nba_threes_under_dog_b2b', 'size_u': 0.5}, 0.5), 0.5)
