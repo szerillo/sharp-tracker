@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T22:21:37Z",
+ "built": "2026-12-18T22:30:40Z",
  "rows": [
   {
    "cond": "0x016115a7f1fbac854fb072b12979b1374d000000000000000000000000000000",
@@ -311,7 +311,8 @@
    "game_start": "2026-12-19T00:30Z",
    "side_std": "under",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "big money"
    ],
    "cancel": null,
    "money_with": false,
@@ -383,7 +384,7 @@
    "best_rank": 49,
    "usd": 139,
    "paid": 0.54,
-   "ask": 0.51,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
    "other": null,
@@ -829,7 +830,7 @@
    "best_rank": 104,
    "usd": 256,
    "paid": 0.52,
-   "ask": 0.59,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1129,7 +1130,7 @@
    "best_rank": 24,
    "usd": 925,
    "paid": 0.526,
-   "ask": 0.43,
+   "ask": 0.44,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
@@ -1138,10 +1139,10 @@
     "usd": 2233,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.42,
+   "exit_bid": 0.43,
    "kalshi_against": {
-    "move": 10.0,
-    "now": 56.5,
+    "move": 11.0,
+    "now": 57.5,
     "state": "reversed"
    },
    "logged": true,
@@ -1284,11 +1285,7 @@
     "first": "2026-12-18T20:24:06Z"
    },
    "exit_bid": 0.54,
-   "kalshi_against": {
-    "move": 4.5,
-    "now": 47.0,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910142",
    "sport": "nba",
@@ -1300,12 +1297,9 @@
    "game_start": "2026-12-19T01:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
+    "Kalshi bet back"
    ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "inside_fair": false,
@@ -1480,21 +1474,21 @@
     "clv": -0.36
    },
    "outside": {
-    "n": 271,
-    "won": 138,
-    "units": -2.1,
+    "n": 272,
+    "won": 139,
+    "units": -1.85,
     "clv": 0.05
    }
   },
-  "n": 821,
-  "won": 403,
+  "n": 823,
+  "won": 404,
   "units": -16.0,
   "by_grade": {
    "A": {
-    "n": 536,
-    "won": 249,
+    "n": 538,
+    "won": 250,
     "units": -16.19,
-    "clv": 0.08
+    "clv": 0.07
    },
    "B": {
     "n": 184,
@@ -1509,11 +1503,11 @@
     "clv": -0.02
    }
   },
-  "units_1u": -21.48,
-  "clv": -0.09,
-  "n_venue": 461,
-  "units_venue": -6.32,
-  "clv_venue": 0.99,
+  "units_1u": -21.75,
+  "clv": -0.1,
+  "n_venue": 462,
+  "units_venue": -6.07,
+  "clv_venue": 1.01,
   "clv_poly_same": -0.33
  },
  "sys_tags": {
@@ -1559,14 +1553,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 139
-   }
-  },
-  "401916294:cbb_under_good_over_drop": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 1458
    }
   },
   "401892965:nhl_bounce_home_ml": {
@@ -1862,20 +1848,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 222
-   }
-  },
-  "401916294|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 187
-   }
-  },
-  "401916294|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 1458
    }
   },
   "401920562|total": {
