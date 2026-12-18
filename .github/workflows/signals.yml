@@ -128,7 +128,7 @@ jobs:
           git reset -q -- data/state/sharp_accounts.json data/state/sharp_paper.jsonl || true
           git commit -q -m "signals $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           git stash -u -q || true
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8; do     # 12/17: 5 tries ran out 3x on a busy push morning; 8 like the archive jobs
             if git pull -q --rebase -X theirs --no-tags origin main && python3 sharp/keep_newer_fires.py origin/main && bash tools/size_guard.sh --pushing && git push -q; then
               GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" -f ref=main || true
               exit 0
