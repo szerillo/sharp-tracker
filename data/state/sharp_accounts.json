@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T13:22:47Z",
+ "built": "2026-12-18T13:36:15Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -58,7 +58,7 @@
    "best_rank": 104,
    "usd": 129,
    "paid": 0.36,
-   "ask": 0.41,
+   "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-bkn-2026-12-18",
    "other": null,
@@ -105,7 +105,7 @@
    "best_rank": 104,
    "usd": 113,
    "paid": 0.52,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cle-det-2026-12-18",
    "other": null,
@@ -1088,6 +1088,53 @@
    "books": null
   },
   {
+   "cond": "0x01dbc6f8caeb4508eff85f68e2ac86fa47000000000000000000000000000000",
+   "slug": "nba-lal-den-2026-12-19",
+   "title": "Lakers vs. Nuggets",
+   "mtype": "ml",
+   "start": "2026-12-20T02:00:00Z",
+   "bet": "Nuggets ML",
+   "side": "Nuggets",
+   "flagged": "2026-12-18T13:24:01Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 256,
+   "paid": 0.52,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
+   "other": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 47.5,
+    "state": "held"
+   },
+   "logged": true,
+   "event_id": "401910148",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "DEN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Denver Nuggets",
+   "game_start": "2026-12-20T02:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
    "slug": "nfl-jax-hou-2026-12-20",
    "title": "Jaguars vs. Texans",
@@ -1470,6 +1517,13 @@
     "usd": 144
    }
   },
+  "401910148|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 256
+   }
+  },
   "401891810|ml": {
    "away": {
     "n": 1,
@@ -1522,6 +1576,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 360
+   }
+  },
+  "401925825|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 1422
    }
   },
   "401916301|ml": {
