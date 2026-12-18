@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""One-off (12/17, Sean via Kirk): write data/state/betlabs_wind_verdicts.json, Bet Labs' verdict for every wind fill whose game started.
+"""12/17 (Sean via Kirk): write data/state/betlabs_wind_verdicts.json, Bet Labs' verdict for every wind fill whose game started.
 
 Per fill (data/state/fills.jsonl, wind tags, not void), game on or before the past-picks file's complete_to date: counted if the game is on
 Bet Labs' own 2026 past-picks list for the screen (data/research/betlabs_wind_picks_2026.json: read-only pulls 11/24 and 12/17 of each
 saved screen's SportEvents.GetGames list). Later games get no verdict (the fill keeps the live lapse call, which follows the Bet Labs pull).
-Check (review 12/17): each screen's 2026 W-L on the past-picks list must equal Bet Labs' saved this_season record
-(data/betlabs/records.json); a mismatch writes nothing and exits 1.
+Check (review 12/17): each screen's 2026 W-L on the past-picks list must equal Bet Labs' saved this_season record; a mismatch writes
+nothing and exits 1. The record is the one pulled with the past picks (the file's "season", 12/18 weekly job) when present, else
+data/betlabs/records.json.
+Runs weekly (12/18): tools/betting/wind_verdicts_job.sh pulls the past picks read-only, merges them (sharp/research/wind_picks_merge.py)
+and re-runs this; sharp/research/wind_verdict_stale.py alerts when a played wind fill still has no verdict 3 days after the game.
 Team names: ESPN display names from data/<sport>/schedule.json, else the season log abbreviation mapped through the schedule.
 Usage (repo root): python3 sharp/research/wind_verdicts_backfill.py [--dry]"""
 import collections, datetime as dt, json, os, sys
@@ -43,14 +46,19 @@ def names():
     return disp
 
 
-def records_check(past):
-    """[] when every wind screen's 2026 W-L on the past-picks list equals Bet Labs' saved this_season record, else the mismatches."""
-    R = (json.load(open(RECORDS)).get('screens') or {}); bad = []
+def records_check(past, season=None, after=None):
+    """[] when every wind screen's 2026 W-L on the past-picks list equals Bet Labs' saved this_season record, else the mismatches.
+    season: {sid: [W, L, P]} pulled with the past picks (same moment); falls back to data/betlabs/records.json."""
+    R = {} if season else (json.load(open(RECORDS)).get('screens') or {}); bad = []
     for sid in sorted({str(v) for v in WV.SCREEN.values()}):
         rows = [r for r in past.get(sid, []) if r[0] >= '2026-08-01']
         got = (sum(r[4] == 'W' for r in rows), sum(r[4] == 'L' for r in rows), sum(r[4] == 'P' for r in rows))
-        ts_ = (R.get(sid) or {}).get('this_season') or {}
-        want = (ts_.get('w'), ts_.get('l'), ts_.get('p') or 0)
+        if season:
+            s3 = season.get(sid) or [None, None, None]; a3 = (after or {}).get(sid) or [0, 0, 0]      # graded games past complete_to
+            want = tuple(None if x is None else x - y for x, y in zip((s3[0], s3[1], s3[2] or 0), a3))
+        else:
+            ts_ = (R.get(sid) or {}).get('this_season') or {}
+            want = (ts_.get('w'), ts_.get('l'), ts_.get('p') or 0)
         if got != want: bad.append(f'screen {sid}: past picks {got} vs Bet Labs this_season {want}')
     return bad
 
@@ -72,7 +80,7 @@ def one_per_screen(V):
 
 def main(dry=False):
     P = json.load(open(PAST_PICKS)); past = P['picks']; to = P.get('complete_to') or '2026-11-23'; disp = names()
-    bad = records_check(past)
+    bad = records_check(past, P.get('season'), P.get('season_after_complete_to'))
     if bad:
         print('[verdicts] STOP: past picks do not match Bet Labs records: ' + '; '.join(bad)); sys.exit(1)
     lapsed = set(json.load(open(os.path.join(ROOT, 'data', 'state', 'lapsed_fills.json'))))

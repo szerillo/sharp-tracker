@@ -5,7 +5,10 @@ the game, and is out (lapsed) when it does not. Live, sharp/systems.py fires and
 the game (any pull taken before the start), so data/state/lapsed_fills.json already follows Bet Labs for new
 games. This module carries the verdicts for games already played, data/state/betlabs_wind_verdicts.json, written by
 sharp/research/wind_verdicts_backfill.py from Bet Labs' own 2026 past-picks lists (read-only pulls 11/24 and 12/17; games to 12/16), checked
-against Bet Labs' saved season records. Nothing writes it at run time; re-run the backfill after a new past-picks pull.
+against Bet Labs' saved season records. The tracker run never writes it. From 12/18 a no-model job on Sean's Mac
+(tools/betting/wind_verdicts_job.sh in Kirk's workspace) pulls the past picks read-only every week (sharp/betlabs_wind_past.js), merges
+them (sharp/research/wind_picks_merge.py), re-runs the backfill and pushes; a daily check (sharp/research/wind_verdict_stale.py) runs one
+extra refresh and then alerts Sean when a played wind fill still has no verdict 3 days after the game.
 
 adjust() applies it to a lapsed set:
   counted   -> never lapsed (Cincinnati @ Washington 11/23: lapsed on MySportsWeather, Bet Labs listed it at 11 mph and counts the win)
