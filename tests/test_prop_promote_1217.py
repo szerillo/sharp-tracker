@@ -97,7 +97,7 @@ class Pilots(unittest.TestCase):
             self.assertFalse(P.LANES[lane].get('reference_only'))
         for lane in set(P.LANES) - set(LT.PILOT_1217): self.assertNotIn(lane, LT.LIVE_LANES, lane)
         self.assertNotIn('nba_pra_under_betrivers_ref', LT.PILOT_1217)      # BetRivers: no account
-        self.assertEqual(LT.PILOT_MAX_ROWS, 100); self.assertEqual(LT.PILOT_STOP_UNITS, -5.0)
+        self.assertEqual(LT.PILOT_MAX_ROWS, 100); self.assertEqual(LT.PILOT_STOP_UNITS, -5.0); self.assertEqual(LT.pilot_stop_units('nba_threes_under_dog_b2b'), -12.5)
 
     def test_stamp_live(self):
         r = prow(); P.pilot_decide([], [r])
@@ -130,12 +130,15 @@ class Pilots(unittest.TestCase):
         r = prow(player='Zed Zulu'); P.pilot_decide(prior, [r]); self.assertIs(r['pilot_live'], False); self.assertIn('100', r['pilot_why'])
         r = prow(player='Zed Zulu'); P.pilot_decide(prior[:99], [r]); self.assertIs(r['pilot_live'], True)
         
-    def test_stop_at_minus_5u(self):
-        lost = [prow(n=i, player=nm_(i), pilot_live=True, won=0) for i in range(5)]
-        r = prow(player='Zed Zulu'); P.pilot_decide(lost, [r]); self.assertIs(r['pilot_live'], False); self.assertIn('-5', r['pilot_why'])
-        r = prow(player='Zed Zulu'); P.pilot_decide(lost[:4] + [prow(n=9, player='Wes West', pilot_live=True, won=1, price=1.91)], [r]); self.assertIs(r['pilot_live'], True)
+    def test_stop_at_minus_12_5u(self):
+        # 12/17 ~21:30 ET (Sean): the threes pilot's stop moved from -5u to -12.5u (1u flat, tracker record); 13 losses = -13u
+        lost = [prow(n=i, player=nm_(i), pilot_live=True, won=0) for i in range(13)]
+        r = prow(player='Zed Zulu'); P.pilot_decide(lost, [r]); self.assertIs(r['pilot_live'], False); self.assertIn('-12.5u', r['pilot_why'])
+        r = prow(player='Zed Zulu'); P.pilot_decide(lost[:12] + [prow(n=29, player='Wes West', pilot_live=True, won=1, price=1.91)], [r]); self.assertIs(r['pilot_live'], True)
         # ungraded / void rows don't count toward the loss stop
-        r = prow(player='Zed Zulu'); P.pilot_decide(lost[:4] + [prow(n=8, player='Val Vine', pilot_live=True, won='void')], [r]); self.assertIs(r['pilot_live'], True)
+        r = prow(player='Zed Zulu'); P.pilot_decide(lost[:12] + [prow(n=28, player='Val Vine', pilot_live=True, won='void')], [r]); self.assertIs(r['pilot_live'], True)
+        # the old -5u level no longer stops it
+        r = prow(player='Zed Zulu'); P.pilot_decide(lost[:5], [r]); self.assertIs(r['pilot_live'], True, r['pilot_why'])
 
     def test_board_and_bet_log_rows(self):
         now = dt.datetime(2026, 12, 18, 0, 31, tzinfo=dt.timezone.utc)

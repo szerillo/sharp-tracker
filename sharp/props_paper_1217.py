@@ -238,6 +238,57 @@ def player_tags(sp, Q, player, ctx):
     return t
 
 
+# ---- 12/17 ~21:30 ET (Sean, "price-gap paper log YES"; research/process/THREES_SLICES_2026-12-17.md): on every underdog-B2B threes row
+# (the 0.5u pilot and the no-Pinnacle paper sub-lane) stamp, on paper only (no money, never read by any bet decision), Pinnacle's no-vig
+# fair, the best domestic price and book, the gap between them, the US books' own fair and main line, and how many teammates flagged.
+# It builds a clean forward sample for re-testing a price floor / Pinnacle-vs-domestic slices (P-3FLOOR said ~2,000 rows).
+PGAP_LANES = ('nba_threes_under_dog_b2b', 'nba_threes_under_dog_b2b_nopin')
+
+
+def _dom_view(BB, ln, side='under'):
+    """US books (DK / FD / Caesars) at this player: (their own proportional no-vig fair for `side` at line ln averaged over the books quoting
+    both ways there, n books, their main line = the two-way line quoted by the most of them, tie -> fair closest to 0.5)."""
+    fair, C = [], {}
+    for bk in BOOKS:
+        B = BB.get(bk) or {}
+        for l in two_way(B):
+            o, u = B[('over', l)], B[('under', l)]
+            if not (good_price(o) and good_price(u)): continue
+            fo = (1 / o) / (1 / o + 1 / u); C.setdefault(l, []).append(fo)
+            if l == ln: fair.append(fo if side == 'over' else 1 - fo)
+    main = None
+    if C:
+        top = max(len(v) for v in C.values())
+        main = min((l for l, v in C.items() if len(v) == top), key=lambda l: abs(sum(C[l]) / len(C[l]) - 0.5))
+    return (round(sum(fair) / len(fair), 4) if fair else None), len(fair), main
+
+
+def pgap_stamp(BB, P, ln, best_book, best_price, fair, books, fair_src='pinnacle', side='under'):
+    """Paper-only price-gap record for one row (dict). fair = the row's fair chance of `side` (Pinnacle no-vig, or US consensus for nopin)."""
+    dom_fair, dom_n, dom_main = _dom_view(BB, ln, side)
+    pin_lines = two_way(P) if P else []
+    pm = pin_main(P) if P else None
+    pin_fair = round(fair, 4) if fair_src == 'pinnacle' else None
+    return dict(v=1, fair_src=fair_src, pin_has_line=bool(pin_lines), pin_line=pm[0] if pm else None, pin_fair=pin_fair,
+                pin_fair_price=round(1 / fair, 3) if pin_fair else None, line=ln,
+                best_book=books.get(best_book, best_book), best_price=best_price,
+                gap_pct=round(100 * (fair * best_price - 1), 2) if fair else None,
+                dom_fair=dom_fair, dom_fair_n=dom_n, pin_minus_dom=round(100 * (fair - dom_fair), 2) if (pin_fair and dom_fair) else None,
+                dom_main_line=dom_main, lines_differ=(None if dom_main is None or not pm else dom_main != pm[0]),
+                dom_prices={books[bk]: B[(side, ln)] for bk, B in BB.items() if bk in books and (side, ln) in B}, teammates=1)
+
+
+def pgap_teammates(rows):
+    """Refresh pgap.teammates = rows of the same lane, game and team side (tags.homeaway) logged so far; teammates_both = across both
+    underdog-B2B lanes. Re-run every pass, so the count reaches its final value by the start (mutates rows)."""
+    from collections import Counter
+    key = lambda r: (r.get('odds_id'), (r.get('tags') or {}).get('homeaway'))
+    G = [r for r in rows if r.get('lane') in PGAP_LANES and isinstance(r.get('pgap'), dict) and (r.get('tags') or {}).get('homeaway')]
+    one = Counter((r['lane'],) + key(r) for r in G); both = Counter(key(r) for r in G)
+    for r in G:
+        r['pgap']['teammates'] = one[(r['lane'],) + key(r)]; r['pgap']['teammates_both'] = both[key(r)]
+
+
 def _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, out):
     """12/17: one no-Pinnacle paper row (appended to out). Called inside try/except: any failure skips this row only."""
     if two_way(P): return           # Pinnacle prices this player: not this lane
@@ -257,6 +308,9 @@ def _nopin_row(sp, d, now, seen, ctx, Q, lane, R, books, mk, player, BB, P, mb, 
                     book_ts=BB[best[0]].get('ts'), minutes_before=mb, flagged=iso(now), tags=dict(tags, line=ln, price_bucket=price_bucket(best[1])),
                     book_prices={books[bk]: B[('under', ln)] for bk, B in BB.items() if bk in books and ('under', ln) in B},
                     looks=[dict(t=iso(now), mb=mb, fair=round(fu, 4), price=best[1], book=books[best[0]])]))
+    if lane in PGAP_LANES:
+        try: out[-1]['pgap'] = pgap_stamp(BB, P, ln, best[0], best[1], fu, books, fair_src='us_consensus')
+        except Exception as ex: out[-1]['pgap_err'] = repr(ex)[:200]      # paper log only: never blocks the row
     seen.add(key)
 
 
@@ -301,6 +355,9 @@ def flag(sp, d, now, seen, ctx):
                                book_ts=BB[best[0]].get('ts'), minutes_before=mb, flagged=iso(now), tags=tg,
                                book_prices={books[bk]: B[(side, ln)] for bk, B in BB.items() if bk in books and (side, ln) in B},
                                looks=[dict(t=iso(now), mb=mb, fair=round(f, 4), price=best[1], book=books[best[0]])])
+                    if lane in PGAP_LANES:
+                        try: row['pgap'] = pgap_stamp(BB, P, ln, best[0], best[1], f, books, side=side)
+                        except Exception as ex: row['pgap_err'] = repr(ex)[:200]      # paper log only: never blocks the row
                     seen.add(key); out.append(row)
     return out
 
@@ -348,9 +405,10 @@ def pilot_decide(rows, new_rows, held_rows=()):
     """Stamp pilot_live / pilot_why on each new row of a PILOT_1217 lane (mutates new_rows). rows = rows already in the log (earlier
     passes, incl. their stamps and grades); held_rows = live rows of other lanes (props_paper.jsonl) so a pilot never stacks on a held bet.
     Live only when: lane in LIVE_LANES; flagged and starting from PILOT_1217_FROM; not reference-only; Pinnacle quote <= 10 min old;
-    price >= 1.2; fewer than PILOT_MAX_ROWS earlier live rows in the lane; the lane's graded live rows above PILOT_STOP_UNITS (1u flat);
+    price >= 1.2; fewer than PILOT_MAX_ROWS earlier live rows in the lane; the lane's graded live rows above its stop (1u flat; lane_tiers.
+    pilot_stop_units: -12.5u for the threes pilot from 12/17 ~21:30 ET, default PILOT_STOP_UNITS);
     no live row (any lane) already on the same game / player / stat / side."""
-    from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_1217_FROM, PILOT_MAX_ROWS, PILOT_STOP_UNITS
+    from sharp.lane_tiers import LIVE_LANES, PILOT_1217, PILOT_1217_FROM, PILOT_MAX_ROWS, pilot_stop_units
     held = Held(r for r in held_rows if r.get('sport') == 'nba')
     prior = [r for r in rows if r.get('pilot_live') is True]
     for x in prior: held.add(x)
@@ -366,7 +424,7 @@ def pilot_decide(rows, new_rows, held_rows=()):
         elif r.get('pin_age_min') is None or r['pin_age_min'] > PIN_MAX_AGE_MIN: why = f"Pinnacle quote age {r.get('pin_age_min')} min (needs <= {PIN_MAX_AGE_MIN})"
         elif not good_price(r.get('price')) or not r['price'] >= MIN_PRICE: why = f"price {r.get('price')} below the -500 floor"   # 'not >=': NaN fails too
         elif len(L) >= PILOT_MAX_ROWS: why = f'pilot stopped: {len(L)} live rows (re-review at {PILOT_MAX_ROWS})'
-        elif u <= PILOT_STOP_UNITS: why = f'pilot stopped: live rows {u:+.2f}u at 1u flat (stop at {PILOT_STOP_UNITS:+.0f}u)'
+        elif u <= pilot_stop_units(lane): why = f'pilot stopped: live rows {u:+.2f}u at 1u flat (stop at {pilot_stop_units(lane):+g}u)'
         elif r in held: why = 'already a live bet on this player / stat / side in this game'
         r['pilot_live'] = why is None
         r['pilot_why'] = why or f'live pilot row {len(L) + 1} of {PILOT_MAX_ROWS} (lane {u:+.2f}u at 1u flat so far)'
@@ -599,6 +657,8 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
                     if not eid: eid = espn_lookup(get, sp, e['home_team'], e['away_team'], st)
                 for r in nr: r['espn'] = eid
                 rows += nr; new += len(nr)
+                try: pgap_teammates(rows)          # 12/17 price-gap paper log (no money)
+                except Exception as ex: print(f'[props_paper_1217] pgap teammates skipped: {ex!r}')
                 if sp == 'nba': new_tags += tag_live_threes(live_rows, tagged, d, now, ctx)
     box = {}
     for r in rows:

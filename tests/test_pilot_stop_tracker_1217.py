@@ -32,13 +32,15 @@ class TrackerRecordStop(unittest.TestCase):
 
     def test_stop_fires_on_tracker_losses_even_if_never_placed(self):
         # the tracker's live rows lost 5u at 1u flat; Sean placed none of them (missed / skipped): the lane still stops
-        rows = [prow(n=i, player=nm_(i), pilot_live=True, won=0, placed=False) for i in range(5)]
+        # (12/17 ~21:30 ET: stop -12.5u, so 13 tracker losses)
+        rows = [prow(n=i, player=nm_(i), pilot_live=True, won=0, placed=False) for i in range(13)]
         r = prow(player='Zed Zulu'); P.pilot_decide(rows, [r])
-        self.assertIs(r['pilot_live'], False); self.assertIn('-5', r['pilot_why'])
+        self.assertIs(r['pilot_live'], False); self.assertIn('-12.5', r['pilot_why'])
 
     def test_scale_is_1u_flat(self):
-        # 0.5u pilot stake does not shrink the record: 5 tracker losses = -5u (not -2.5u)
-        self.assertEqual(LT.PILOT_STOP_UNITS, -5.0)
+        # 0.5u pilot stake does not shrink the record: 13 tracker losses = -13u (not -6.5u); default stop -5u, threes pilot -12.5u
+        self.assertEqual(LT.PILOT_STOP_UNITS, -5.0); self.assertEqual(LT.pilot_stop_units('nba_threes_under_dog_b2b'), -12.5)
+        self.assertEqual(LT.pilot_stop_units('some_future_pilot'), -5.0)
         self.assertEqual(P.units_1u(prow(won=0, stake_u=0.5)), -1.0)
         self.assertAlmostEqual(P.units_1u(prow(won=1, price=1.91, stake_u=0.5)), 0.91)
 

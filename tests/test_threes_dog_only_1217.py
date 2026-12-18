@@ -18,7 +18,7 @@ class Sizes(unittest.TestCase):
     def test_pilot_half_unit_and_stop_rule(self):
         self.assertEqual(LT.prop_size_u('nba_threes_under_dog_b2b'), 0.5)
         self.assertEqual(LT.prop_size_u('nba_threes_under_gap'), 0.5)
-        self.assertEqual((LT.PILOT_MAX_ROWS, LT.PILOT_STOP_UNITS), (100, -5.0))
+        self.assertEqual((LT.PILOT_MAX_ROWS, LT.pilot_stop_units('nba_threes_under_dog_b2b')), (100, -12.5))   # 12/17 21:30 ET: was -5u
         self.assertIn('nba_threes_under_dog_b2b', LT.LIVE_LANES)
         self.assertIn('nba_threes_under_gap', LT.LIVE_LANES)
         self.assertNotIn(LT.THREES_FAV_PAPER, LT.LIVE_LANES)

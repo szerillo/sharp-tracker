@@ -119,8 +119,18 @@ ASSISTS_SHIN_EV_MIN = 0.04
 PILOT_1217_FROM = '2026-12-17T21:00:00Z'
 PILOT_SIZE = 0.1
 PILOT_MAX_ROWS = 100
-PILOT_STOP_UNITS = -5.0       # 1u-flat record units on the TRACKER record (Sean 12/17 evening: the rows the tracker stamped live, graded at
-                              # the tracker's flag price; never Sean's placed bets or fills). = -2.5u real at the threes pilot's 0.5u (about -$1,250)
+PILOT_STOP_UNITS = -5.0       # DEFAULT pilot stop, 1u-flat record units on the TRACKER record (Sean 12/17 evening: the rows the tracker stamped
+                              # live, graded at the tracker's flag price; never Sean's placed bets or fills). A lane in PILOT_STOP_UNITS_LANE overrides it.
+# 12/17 ~21:30 ET (Sean: "-12.5u YES"; research/process/THREES_FLOOR_STOP_2026-12-17.md, pre-reg bce146a): the threes pilot stops at -12.5u
+# on the same 1u-flat tracker record (was -5u). At -5u a lane with the train edge (+3.7%) false-stops in 44% of 100-row trials; at -12.5u
+# 9.5%. It is a loss limit, not a verdict: -12.5u at 1u flat = -6.25u real at the 0.5u size (about -$3,100). Still 100 rows, then re-review.
+PILOT_STOP_UNITS_LANE = {'nba_threes_under_dog_b2b': -12.5}
+
+
+def pilot_stop_units(lane):
+    """The 1u-flat tracker-record stop for a pilot lane: its own level in PILOT_STOP_UNITS_LANE, else PILOT_STOP_UNITS."""
+    return PILOT_STOP_UNITS_LANE.get(lane, PILOT_STOP_UNITS)
+
 # 12/17 ~2:25 PM ET (Sean, round 2): nba_reb_under_star_home_or_dog and nba_ast_under_b2b back to PAPER until they improve (no row had been
 # stamped live: the pilot start was still ahead); nba_threes_under_dog_b2b raised to 0.25u. It never shares a player / stat / side with the
 # 0.5u nba_threes_under_gap lane in either direction (props_paper_1217.pilot_decide + props_live threes_blocked + props_scan).
@@ -128,7 +138,7 @@ PILOT_1217 = {
     'nba_threes_under_dog_b2b': 'pilot 12/17 (Sean): 0.5u (4:30 PM; was 0.25u); train +3.7% (1,720) / holdout +5.8% (707) / this season +4.1% (152)',
 }
 # 12/17 ~4:30 PM ET (Sean, "stick with the underdog B2B bets; size to 0.5u"; research/process/LANE_SLICE_2026-12-17.md): the pilot goes to 0.5u.
-# Its stop rule is unchanged: 100 live rows or -5u at the 1u-flat record scale (= -2.5u real at 0.5u = about -$1,250).
+# Its stop rule then: 100 live rows or -5u at the 1u-flat record scale. 12/17 ~21:30 ET (Sean): stop -12.5u (PILOT_STOP_UNITS_LANE above).
 PILOT_LANE_SIZE = {'nba_threes_under_dog_b2b': 0.5}
 # 12/17 ~4:30 PM ET (Sean, same call): the live 0.5u nba_threes_under_gap lane bets ONLY when the player's team is the UNDERDOG on Pinnacle's
 # game moneyline, the same definition and price guard as the dog-B2B pilot (props_paper_1217.game_lines / team_favdog: an unreadable or
