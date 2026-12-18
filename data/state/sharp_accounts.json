@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T08:41:11Z",
+ "built": "2026-12-18T08:49:39Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -813,11 +813,7 @@
     "first": "2026-12-17T02:34:26Z"
    },
    "exit_bid": 0.5,
-   "kalshi_against": {
-    "move": 4.0,
-    "now": 50.5,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
    "sport": "nba",
@@ -829,12 +825,9 @@
    "game_start": "2026-12-19T00:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
+    "Kalshi bet back"
    ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": true,
    "grade": "A",
    "fair_board": 0.5076,
