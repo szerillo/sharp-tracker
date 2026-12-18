@@ -213,6 +213,22 @@ WINDOW_H = tuple(float(x) for x in os.environ.get('SYSTEMS_WINDOW', '1,30').spli
 # is only reliable inside about a day. Every other rule bets as soon as it triggers and a book has a price (the trigger is a schedule /
 # record / line fact that is already true days out), up to a week ahead.
 WEATHER = {'wind1014', 'wind1014_1h', 'wind1014_cold', 'cfb_wind14', 'cfb_hot_over_low_total', 'wind_msw_only'}
+# 12/18 (Sean: "NFL rain live at 0.25u yeah"; workspace research/nfl/NFL_RAIN_UNDER_2026-12-18.md): NFL rain-forecast under, sharp/rain_under.py.
+# GFS MOS rain chance 50%+ in the game window from the run 10+ h before kickoff, not 34F or colder, no snow: full-game under 0.25u. Last in the
+# NFL priority order, so a game whose total under is already bet (wind1014 and friends) gets no second bet. Stops after 40 live bets (paper lane).
+from sharp import rain_under as RU
+MOS = os.path.join(ROOT, 'data', 'nfl', 'weather', 'mos.jsonl')
+_RAIN_EV = dict(train='2022-26 regular season, outdoor, GFS MOS 10+ h out: 68-43-2, +17.4% at real closing prices (113 bets; Barrett 26 seasons 59.7%, +15.7%)',
+                hold='line 24 h before kickoff 70-41-2, +20.0%; rain AND wind 10-14 26-10-1, rain alone 42-33-1 (+7.3%)', seasons='4 of 5',
+                src='workspace research/nfl/NFL_RAIN_UNDER_2026-12-18.md (pre-reg v2 6ddec7f4)')
+RULES[RU.LIVE_TAG] = dict(market='total', side='under', stake=0.25)
+RULES[RU.PAPER_TAG] = dict(market='total', side='under', stake=0.25)
+EVIDENCE[RU.LIVE_TAG] = dict(tier='B', **_RAIN_EV)
+EVIDENCE[RU.PAPER_TAG] = dict(tier='P', paper_why=f'the live rain lane stopped after {RU.RAIN_LIVE_MAX} bets; paper until Sean reviews it', **_RAIN_EV)
+DESC[RU.LIVE_TAG] = ('NFL outdoor (or retractable roof open): GFS MOS rain chance 50%+ in a 6-hour period overlapping kickoff to kickoff + 3h15m, from the '
+                     'latest model run at least 10 h before kickoff; not 34F or colder, no snow: full-game under, 0.25u (live from 12/18; one bet per game)')
+DESC[RU.PAPER_TAG] = DESC[RU.LIVE_TAG].replace('0.25u (live from 12/18; one bet per game)', f'paper (after the first {RU.RAIN_LIVE_MAX} live bets, until Sean reviews)')
+WEATHER = WEATHER | {RU.LIVE_TAG, RU.PAPER_TAG}
 EARLY_H = 7 * 24
 def max_h(tag): return WINDOW_H[1] if tag in WEATHER else EARLY_H
 VIEW_H = 8 * 24          # how far ahead a trigger is shown (Bet Labs lists current picks days ahead)
@@ -792,6 +808,18 @@ def main():
             log_roof_skip('nfl', ev, away, home, roof_lab, would)
         else:
             trig.update(nfl_wind_triggers(lf, lfp, lh, lhp, wr, wlab, xchk, wx, cold))
+            if (start or '') >= RU.LIVE_FROM:      # 12/18: NFL rain under (open air / roof open only, same roof check as the wind rules)
+                try:
+                    rr = RU.trigger(MOS, ev, st, NOW, an_, hn_, fired)
+                    if rr: trig[rr[0]] = rr[1]
+                except Exception as e:
+                    print(f"[rain] {away} @ {home}: rain check failed ({type(e).__name__}: {e}); no new rain bet")
+                # review 2.2: the call is pinned to one model run, so a rain fill already made never lapses (a missing file / failed check
+                # must not turn a placed bet into 'not a bet')
+                for t_ in (RU.LIVE_TAG, RU.PAPER_TAG):
+                    f_ = fired.get(f"{ev}:{t_}")
+                    if isinstance(f_, dict) and f_.get('fill_id') and not f_.get('void') and t_ not in trig:
+                        trig[t_] = f_.get('why') or 'rain forecast (pinned model run) met the rule at fill time'
         # visitor's previous game: the later of its last completed game (season log) and its last scheduled game before this one (the schedule
         # file only keeps a rolling window, the season log only has finished games); calendar days, as Bet Labs counts
         cand = [t for t in (v_prev[0] if v_prev else None, N.parse_ts(pv['last_start']) if pv.get('last_start') else None) if t is not None and t < st]
@@ -819,7 +847,7 @@ def main():
                     wind=wx and dict(mph=wx['wind_mph'], gust=wx.get('gust_mph'), temp_f=wx.get('temp_f'), at_h=wx['hours_to_kickoff'],
                                      msw=msw and dict(mph=msw['wind_mph'], gust=msw.get('gust_mph'), dir=msw.get('wind_dir'), rain=msw.get('rain_pct'))), fills=[])
         taken = {(f['market'], f['side']) for k, f in fired.items() if k.startswith(ev + ':') and f.get('fill_id') and not f.get('void')}   # one bet per game per market x side (a voided fill does not block)
-        for tag in [t for t in ('wind1014', 'wind1014_1h', 'vrest8_1h', 'mnf_1h', 'awfuldog', 'bounce15_1h', 'nfl_home_dog_7510', 'wind1014_cold', 'awfuldog_deep', 'nfl_road_dog_7510', 'nfl_fade_fav_bye') if t in trig]:   # priority order
+        for tag in [t for t in ('wind1014', 'wind1014_1h', 'vrest8_1h', 'mnf_1h', 'awfuldog', 'bounce15_1h', 'nfl_home_dog_7510', 'wind1014_cold', 'awfuldog_deep', 'nfl_road_dog_7510', 'nfl_fade_fav_bye', RU.LIVE_TAG, RU.PAPER_TAG) if t in trig]:   # priority order (12/18: rain last = one bet per game)
             why = trig[tag]
             if tag == 'awfuldog' and skip_awful: continue
             key = f"{ev}:{tag}"
@@ -1151,7 +1179,7 @@ def main():
         # 11/7: a weather bet that reaches this catch-all was not re-fired by its own loop, so its forecast no longer meets the rule
         # (Navy: average 13.4 mph). Show it as lapsed, not as a live play.
         if f['tag'] in WEATHER and N.parse_ts(row[1]) > NOW:
-            g['fills'].append(dict(f, lapsed=True)); g['triggers'][f['tag']] = 'the latest forecast no longer meets the wind rule (see the wind reading on this game)'
+            g['fills'].append(dict(f, lapsed=True)); g['triggers'][f['tag']] = 'the latest forecast no longer meets the ' + ('rain' if f['tag'] in (RU.LIVE_TAG, RU.PAPER_TAG) else 'wind') + ' rule (see the weather reading on this game)'
         else:
             g['fills'].append(f); g['triggers'].setdefault(f['tag'], f.get('why') or '')
     for g in view_games:

@@ -186,6 +186,10 @@ def pilot_from(lane):
 
 PROPS_LANE_SIZE.update({k: PILOT_LANE_SIZE.get(k, PILOT_SIZE) for k in PILOT_1217})
 LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_gap'}) | set(PROPS_SPLIT.values()) | set(PROMOTED) | set(PROPS_LIVE_1209) | set(PILOT_1217)) - set(MOVED_TO_PAPER) - set(PROPS_TO_PAPER_1210) - set(MOVED_TO_PAPER_1216) - set(NO_ALERT_LANES) - (set(MOVED_TO_PAPER_1217) - set(RELIVE_1217)) - (set(PAPER_LANES_1217) - set(PILOT_1217)) - set(SUBLANE_PAPER_1217))
+# 12/18 (Sean: "NFL rain live at 0.25u yeah"): the NFL rain-forecast under system (sharp/rain_under.py, tier B, 0.25u) is a live lane. It stops
+# itself after 40 live bets (later fires log as nfl_rain_under_paper, never live) for Sean's review.
+LIVE_1218 = {'nfl_rain_under': 'live 12/18 (Sean): 0.25u; 2022-26 68-43-2, +17.4% at real closing prices (113); stop after 40 live bets'}
+LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
 
 
 def threes_dog_ok(r):

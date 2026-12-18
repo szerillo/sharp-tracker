@@ -40,6 +40,11 @@ jobs:
           python3 loggers/nfl/weather.py --sport cfb || true
           python3 loggers/msw_weather.py --sport nfl || true
           python3 loggers/msw_weather.py --sport cfb || true
+      - name: NFL GFS MOS rain forecasts (12/18 rain-under lane, sharp/rain_under.py; hourly, IEM rate-limits bursts)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%M)" -lt 20 ]; then python3 loggers/nfl/mos.py || true; fi
       - name: tennis lines (Pinnacle, Kalshi, Novig; match, first set, games)
         timeout-minutes: 3
         continue-on-error: true
