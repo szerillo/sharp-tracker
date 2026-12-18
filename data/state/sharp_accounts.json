@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:00:55Z",
+ "built": "2026-12-18T00:08:43Z",
  "rows": [
   {
    "cond": "0x01ca4d9372d6d6fe2840dec9db110748a1000000000000000000000000000000",
@@ -36,7 +36,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "watch",
    "fair_board": 0.7405,
    "inside_fair": null,
@@ -329,6 +329,44 @@
    }
   },
   {
+   "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
+   "slug": "nba-okc-cha-2026-12-18",
+   "title": "Thunder vs. Hornets",
+   "mtype": "total",
+   "start": "2026-12-19T00:00:00Z",
+   "bet": "Under 218.5",
+   "side": "Under",
+   "flagged": "2026-12-18T00:06:42Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 167,
+   "paid": 0.65,
+   "ask": 0.65,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-okc-cha-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910133",
+   "sport": "nba",
+   "league": null,
+   "away": "OKC",
+   "home": "CHA",
+   "away_name": "Oklahoma City Thunder",
+   "home_name": "Charlotte Hornets",
+   "game_start": "2026-12-19T00:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x013117bd13052998c4ba273516aa9a0b33000000000000000000000000000000",
    "slug": "nba-orl-bkn-2026-12-18",
    "title": "Magic vs. Nets",
@@ -425,6 +463,51 @@
    }
   },
   {
+   "cond": "0x01478721e60939ba21bd74fd99291f8e9d000000000000000000000000000000",
+   "slug": "nba-phx-mil-2026-12-18",
+   "title": "Suns vs. Bucks",
+   "mtype": "ml",
+   "start": "2026-12-19T01:00:00Z",
+   "bet": "Suns ML",
+   "side": "Suns",
+   "flagged": "2026-12-18T00:02:22Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 535,
+   "paid": 0.72,
+   "ask": 0.73,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phx-mil-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910141",
+   "sport": "nba",
+   "league": null,
+   "away": "PHX",
+   "home": "MIL",
+   "away_name": "Phoenix Suns",
+   "home_name": "Milwaukee Bucks",
+   "game_start": "2026-12-19T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-17T23:06:13Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.7014,
+     "Kalshi": 0.7147
+    }
+   }
+  },
+  {
    "cond": "0x024b6ea96f2b04a86e658970ec4fb359f3000300000000000000000000000000",
    "slug": "bun-aug-scp-2026-12-19",
    "title": "FC Augsburg vs. SC Paderborn 07",
@@ -486,7 +569,7 @@
    "best_rank": 71,
    "usd": 258,
    "paid": 0.54,
-   "ask": 0.54,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/bun-elv-hsv-2026-12-19",
    "other": null,
@@ -1053,7 +1136,7 @@
    "best_rank": 24,
    "usd": 925,
    "paid": 0.526,
-   "ask": 0.48,
+   "ask": 0.49,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-tor-2026-12-18",
    "other": {
@@ -1062,12 +1145,8 @@
     "usd": 1953,
     "first": "2026-12-17T02:34:26Z"
    },
-   "exit_bid": 0.47,
-   "kalshi_against": {
-    "move": 10.0,
-    "now": 56.5,
-    "state": "reversed"
-   },
+   "exit_bid": 0.48,
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910139",
    "sport": "nba",
@@ -1079,12 +1158,9 @@
    "game_start": "2026-12-19T00:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
+    "Kalshi bet back"
    ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": true,
    "grade": "A",
    "fair_board": null,
@@ -1423,6 +1499,13 @@
     "usd": 363
    }
   },
+  "401910133|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 167
+   }
+  },
   "401910139|ml": {
    "home": {
     "n": 3,
@@ -1464,6 +1547,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 182
+   }
+  },
+  "401910141|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 535
    }
   },
   "401910142|ml": {
