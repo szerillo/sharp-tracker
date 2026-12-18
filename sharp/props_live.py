@@ -239,6 +239,9 @@ def main():
         for r in rows: f.write(json.dumps(r) + '\n')
     g = [r for r in rows if r.get('won') in (0, 0.5, 1)]
     rec = dict(n=len(g), won=sum(1 for r in g if r['won'] == 1), lost=sum(1 for r in g if r['won'] == 0), units=round(sum(r['units'] for r in g), 2))
+    # 12/18 (Sean): per-market record so each board dropdown shows its own lane (saves vs shots vs assists vs threes), not the all-props total
+    rec['by_market'] = {m: dict(n=len(v), won=sum(1 for r in v if r['won'] == 1), lost=sum(1 for r in v if r['won'] == 0), units=round(sum(r['units'] for r in v), 2))
+                        for m in sorted({r.get('market') for r in g if r.get('market')}) for v in [[r for r in g if r.get('market') == m]]}
     c_ = [r for r in rows if r.get('clv') is not None]
     lv_ = [r for r in rows if r.get('line_value') is not None]
     if lv_: rec['line_value'] = dict(n=len(lv_), avg=round(sum(r['line_value'] for r in lv_) / len(lv_), 2), positive=sum(1 for r in lv_ if r['line_value'] > 0))
