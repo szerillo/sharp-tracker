@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T22:38:45Z",
+ "built": "2026-12-18T22:47:39Z",
  "rows": [
   {
    "cond": "0x016115a7f1fbac854fb072b12979b1374d000000000000000000000000000000",
@@ -229,6 +229,52 @@
      "Novig": 0.5375,
      "Caesars": 0.5455,
      "FD": 0.5455
+    }
+   }
+  },
+  {
+   "cond": "0x013f5f668d2d78452ad2d404f4c82981b9000000000000000000000000000000",
+   "slug": "nba-nyk-was-2026-12-18",
+   "title": "Knicks vs. Wizards",
+   "mtype": "spread",
+   "start": "2026-12-19T00:00:00Z",
+   "bet": "Knicks -7.5",
+   "side": "Knicks",
+   "flagged": "2026-12-18T22:47:10Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 110,
+   "usd": 22188,
+   "paid": 0.507,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-was-2026-12-18",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910135",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "WSH",
+   "away_name": "New York Knicks",
+   "home_name": "Washington Wizards",
+   "game_start": "2026-12-19T00:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4924,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-18T22:05:24Z",
+    "fair": 0.4924,
+    "q": {
+     "Novig": 0.4975,
+     "Kalshi": 0.5175,
+     "DK": 0.5192
     }
    }
   },
@@ -782,7 +828,7 @@
    "best_rank": 143,
    "usd": 3193,
    "paid": 0.55,
-   "ask": 0.57,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-chi-buf-2026-12-20",
    "other": null,
@@ -1563,7 +1609,7 @@
     "usd": 113
    }
   },
-  "401910137:nba_under_good_home_over": {
+  "401910137:nba_under_good_home_over_small": {
    "with": {
     "n": 1,
     "best_rank": 104,
@@ -1574,6 +1620,14 @@
     "best_rank": 116,
     "usd": 483
    }
+  },
+  "401910135:xch_homedog_fade:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 75,
+    "usd": 250
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -1681,6 +1735,20 @@
     "n": 1,
     "best_rank": 104,
     "usd": 167
+   }
+  },
+  "401910135|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 75,
+    "usd": 250
+   }
+  },
+  "401910135|spread": {
+   "away": {
+    "n": 2,
+    "best_rank": 110,
+    "usd": 22188
    }
   },
   "401910139|ml": {
