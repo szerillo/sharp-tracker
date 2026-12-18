@@ -408,6 +408,17 @@ def against_panel(bets):
               open(AGAINST_PANEL, 'w'), separators=(',', ':'), default=str)
 
 
+def total_side(p):
+    """12/18 (Sean, tracker info audit): a Polymarket total flag's side ('over' / 'under') straight from its own Over / Under answer, for
+    flags our schedule could not match to a game (no event_id). The side of a total does not depend on the game, so these rows (177 of 285
+    sharp totals on 12/18) no longer drop out of the Over / Under filters. Display only: CLV, tags and conflicts still need the game."""
+    s = str(p.get('side') or '').strip().lower()
+    if p.get('mtype') != 'total': return None
+    if s in ('over', 'under'): return s
+    b = str(p.get('bet') or '').strip().lower()
+    return 'under' if b.startswith('under ') else 'over' if b.startswith('over ') else None
+
+
 def main():
     S = schedules()
     SF_ = json.load(open(os.path.join(SD, 'system_fires.json')))
@@ -454,7 +465,7 @@ def main():
         g = p.get('grade') or 'B'
         bets.append(dict(id='p:' + p['cond'], src='sharp', cat=f"sharp {g}", rule=p.get('why'), sport=row.get('sport') or ({'ucl': 'soccer', 'epl': 'soccer', 'mls': 'soccer', 'bun': 'soccer'}.get(p['slug'].split('-')[0], p['slug'].split('-')[0]) if p.get('slug') else None),
                          event_id=row.get('event_id'), game=(gname(S[str(row['event_id'])]) if str(row.get('event_id')) in S and S[str(row['event_id'])].get('sport') in FULL_NAME_SPORTS else f"{row.get('away', '')} @ {row.get('home', '')}") if row.get('event_id') else p.get('slug'),
-                         start=p['start'], market=p['mtype'], side=row.get('side_std'), line=line, flagged=p['logged'], venue='Polymarket', price=round(p['price'] + C.exch_fee('Polymarket', p['price'], p['logged']), 4) if p.get('price') else p.get('price'),   # 12/8: our PM cost incl. fee (0 before FEE_FIX_FROM)
+                         start=p['start'], market=p['mtype'], side=row.get('side_std') or total_side(p), line=line, flagged=p['logged'], venue='Polymarket', price=round(p['price'] + C.exch_fee('Polymarket', p['price'], p['logged']), 4) if p.get('price') else p.get('price'),   # 12/8: our PM cost incl. fee (0 before FEE_FIX_FROM)
                          
                          won={'W': 1, 'L': 0}.get(p.get('result')), bet=p['bet'], against=bool(p.get('kalshi_against')), money_with=bool(p.get('money_with'))))
     # ---- Grade C sharp rows (11/8, Sean): sharp accounts plus money or a price move, no flag. Logged off the published page by the board
