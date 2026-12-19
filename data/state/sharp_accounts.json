@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T19:55:52Z",
+ "built": "2026-12-19T20:03:39Z",
  "rows": [
   {
    "cond": "0x01fed8428ee7c6402799b932f63302422c000000000000000000000000000000",
@@ -131,7 +131,7 @@
    "best_rank": 49,
    "usd": 511,
    "paid": 0.54,
-   "ask": 0.57,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-eill-nill-2026-12-19",
    "other": null,
@@ -187,16 +187,16 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.4785,
+   "fair_board": 0.4813,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-19T18:26:52Z",
-    "fair": 0.4785,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.4813,
     "q": {
-     "Caesars": 0.4878,
      "Novig": 0.4925,
-     "Kalshi": 0.4975,
-     "DK": 0.5
+     "Caesars": 0.4926,
+     "DK": 0.5,
+     "FD": 0.505
     }
    }
   },
@@ -254,7 +254,7 @@
    "best_rank": 58,
    "usd": 1083,
    "paid": 0.509,
-   "ask": 0.54,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/cfb-txtech-mia-2026-12-19",
    "other": null,
@@ -275,18 +275,9 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5012,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-19T18:27:02Z",
-    "fair": 0.5012,
-    "q": {
-     "DK": 0.5122,
-     "Caesars": 0.5169,
-     "Kalshi": 0.5275,
-     "FD": 0.5349
-    }
-   }
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x019228b0a1bae263360ce29de0c1a11f06000000000000000000000000000000",
@@ -328,8 +319,8 @@
    "inside_fair": false,
    "fair_board": 0.5845,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
-    "fair": 0.6266,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.6267,
     "q": {
      "DK": 0.635,
      "Novig": 0.637,
@@ -378,7 +369,7 @@
    "inside_fair": false,
    "fair_board": 0.5298,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
+    "at": "2026-12-19T19:49:08Z",
     "fair": null,
     "q": {
      "Novig": 0.5923,
@@ -424,11 +415,11 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4875,
+   "fair_board": 0.4876,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
-    "fair": 0.4875,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.4876,
     "q": {
      "Novig": 0.4975,
      "Caesars": 0.5,
@@ -446,14 +437,14 @@
    "bet": "Nuggets ML",
    "side": "Nuggets",
    "flagged": "2026-12-18T13:24:01Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 104,
-   "usd": 781,
-   "paid": 0.607,
-   "ask": 0.66,
+   "n_accounts": 3,
+   "best_rank": 40,
+   "usd": 3697,
+   "paid": 0.667,
+   "ask": 0.71,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -471,16 +462,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6601,
-   "inside_fair": true,
+   "fair_board": 0.6613,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-19T18:26:12Z",
-    "fair": 0.6601,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.6613,
     "q": {
      "Novig": 0.6667,
      "Caesars": 0.6764,
-     "FD": 0.6774,
-     "DK": 0.6825
+     "DK": 0.6825,
+     "Kalshi": 0.6855
     }
    }
   },
@@ -493,14 +484,14 @@
    "bet": "Nuggets -4.5",
    "side": "Nuggets",
    "flagged": "2026-12-19T07:59:34Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 49,
-   "usd": 464,
-   "paid": 0.53,
-   "ask": 0.55,
+   "usd": 7397,
+   "paid": 0.566,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -517,17 +508,55 @@
    "side_std": "home",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-19T18:26:12Z",
+    "at": "2026-12-19T19:49:08Z",
     "fair": null,
     "q": {
      "Novig": 0.5425,
      "Kalshi": 0.5673
     }
    }
+  },
+  {
+   "cond": "0x01fae7b447017ddcadfdc79530fce13e2f000000000000000000000000000000",
+   "slug": "nba-lal-den-2026-12-19",
+   "title": "Lakers vs. Nuggets",
+   "mtype": "total",
+   "start": "2026-12-20T02:00:00Z",
+   "bet": "Under 237.5",
+   "side": "Under",
+   "flagged": "2026-12-19T20:00:23Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 106,
+   "paid": 0.64,
+   "ask": 0.66,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910148",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "DEN",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "Denver Nuggets",
+   "game_start": "2026-12-20T02:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x02e623016a649a2041cf0e242c2f001735000300000000000000000000000000",
@@ -604,8 +633,8 @@
    "inside_fair": false,
    "fair_board": 0.3116,
    "books": {
-    "at": "2026-12-19T18:26:21Z",
-    "fair": 0.3116,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.3109,
     "q": {
      "Novig": 0.3164,
      "DK": 0.3279,
@@ -651,10 +680,10 @@
    "fair_board": 0.5399,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-19T18:26:21Z",
+    "at": "2026-12-19T19:49:08Z",
     "fair": 0.5399,
     "q": {
-     "Novig": 0.5574,
+     "Novig": 0.5524,
      "DK": 0.5652,
      "FD": 0.5833
     }
@@ -818,11 +847,11 @@
    "inside_fair": false,
    "fair_board": 0.4991,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
+    "at": "2026-12-19T19:49:08Z",
     "fair": null,
     "q": {
-     "Novig": 0.5624,
-     "Kalshi": 0.5673
+     "Kalshi": 0.5673,
+     "Novig": 0.5674
     }
    }
   },
@@ -860,16 +889,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.2642,
+   "fair_board": 0.2632,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-19T18:26:52Z",
-    "fair": 0.2642,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.2632,
     "q": {
+     "FD": 0.274,
      "Novig": 0.281,
      "Kalshi": 0.2838,
-     "Caesars": 0.2857,
-     "DK": 0.2857
+     "Caesars": 0.2857
     }
    }
   },
@@ -1042,7 +1071,7 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.3913,
+   "fair_board": 0.4037,
    "inside_fair": false,
    "books": null
   },
@@ -1091,14 +1120,14 @@
    ],
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.3542,
+   "fair_board": 0.3546,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
-    "fair": 0.3542,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.3546,
     "q": {
      "Novig": 0.3669,
-     "DK": 0.3676,
+     "DK": 0.3717,
      "FD": 0.3731,
      "Caesars": 0.3745
     }
@@ -1194,10 +1223,10 @@
    "inside_fair": false,
    "fair_board": 0.642,
    "books": {
-    "at": "2026-12-19T18:26:20Z",
-    "fair": 0.6476,
+    "at": "2026-12-19T19:49:08Z",
+    "fair": 0.6506,
     "q": {
-     "Novig": 0.6519,
+     "Novig": 0.6568,
      "Caesars": 0.6667,
      "DK": 0.6743,
      "Kalshi": 0.6757
@@ -1250,7 +1279,7 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-19T18:26:12Z",
+    "at": "2026-12-19T19:49:08Z",
     "fair": null,
     "q": {
      "Kalshi": 0.5574,
@@ -1560,16 +1589,23 @@
   },
   "401910148|ml": {
    "home": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 781
+    "n": 3,
+    "best_rank": 40,
+    "usd": 3697
    }
   },
   "401910148|spread": {
    "home": {
-    "n": 1,
+    "n": 3,
     "best_rank": 49,
-    "usd": 464
+    "usd": 13003
+   }
+  },
+  "401910148|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 106
    }
   },
   "401910154|ml": {
@@ -1638,20 +1674,6 @@
     "n": 3,
     "best_rank": 58,
     "usd": 1083
-   }
-  },
-  "401920919|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 511
-   }
-  },
-  "401920207|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 157
    }
   },
   "401920803|total": {
