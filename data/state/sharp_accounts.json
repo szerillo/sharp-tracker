@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T00:10:42Z",
+ "built": "2026-12-19T00:18:50Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -152,7 +152,7 @@
    "best_rank": 104,
    "usd": 113,
    "paid": 0.52,
-   "ask": 0.5,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cle-det-2026-12-18",
    "other": null,
@@ -187,13 +187,13 @@
    "bet": "Lakers +2.5",
    "side": "Lakers",
    "flagged": "2026-12-18T20:34:54Z",
-   "why": "a top-50 account",
+   "why": "2 top-200 accounts",
    "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
+   "trigger": "two",
+   "n_accounts": 2,
    "best_rank": 49,
-   "usd": 139,
-   "paid": 0.54,
+   "usd": 6484,
+   "paid": 0.55,
    "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
@@ -211,9 +211,9 @@
    "side_std": "away",
    "cancel": null,
    "money_with": false,
-   "grade": "watch",
+   "grade": "B",
    "inside_fair": false,
-   "fair_board": 0.4722,
+   "fair_board": 0.5163,
    "books": {
     "at": "2026-12-18T23:09:25Z",
     "fair": 0.5163,
@@ -686,7 +686,7 @@
    "best_rank": 104,
    "usd": 256,
    "paid": 0.52,
-   "ask": 0.63,
+   "ask": 0.7,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1084,7 +1084,7 @@
    "best_rank": 43,
    "usd": 321,
    "paid": 0.773,
-   "ask": 0.83,
+   "ask": 0.84,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-uta-bos-2026-12-18",
    "other": {
@@ -1093,7 +1093,7 @@
     "usd": 236,
     "first": "2026-12-17T07:56:08Z"
    },
-   "exit_bid": 0.82,
+   "exit_bid": 0.83,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910136",
@@ -1112,7 +1112,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.8344,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -1135,9 +1135,9 @@
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
    "other": {
-    "n_accounts": 2,
+    "n_accounts": 3,
     "best_rank": 43,
-    "usd": 2126,
+    "usd": 2648,
     "first": "2026-12-18T20:24:06Z"
    },
    "exit_bid": 0.51,
@@ -1661,16 +1661,16 @@
     "usd": 2556
    },
    "away": {
-    "n": 2,
+    "n": 3,
     "best_rank": 43,
-    "usd": 2126
+    "usd": 2648
    }
   },
   "401910142|spread": {
    "away": {
-    "n": 1,
+    "n": 2,
     "best_rank": 49,
-    "usd": 139
+    "usd": 6484
    }
   },
   "401910143|spread": {
