@@ -74,6 +74,18 @@ class RecordLiveOnly(unittest.TestCase):
         missing = sorted(l for l in LT.LIVE_LANES & ever_paper if not LT.record_from(l))
         self.assertEqual(missing, [], 'add the re-live time to lane_tiers.RECORD_FROM')
 
+    def test_sharp_and_tennis_lanes_have_relive_dates(self):
+        """Every sharp flag went paper 11/10 and tennis 11/17: a live sharp / tennis lane must start its record after that."""
+        for l in LT.LIVE_LANES:
+            if l.startswith('sharp '): self.assertGreaterEqual(LT.record_from(l), '2026-11-10T10:00:00Z', l)
+            if l.startswith('tennis'): self.assertGreaterEqual(LT.record_from(l), '2026-11-17T04:00:00Z', l)
+
+    def test_live_sharp_lanes_match_bet_log_sizing(self):
+        """The record's live sharp lanes are exactly the ones bet_log sizes (soccer A/B, NBA B, any SHARP_A_TIER 'live' sport)."""
+        from sharp import bet_log as B
+        want = {'sharp A soccer', 'sharp B soccer', 'sharp B nba'} | {f'sharp A {sp}' for sp, t in B.SHARP_A_TIER.items() if t == 'live'}
+        self.assertEqual({l for l in LT.LIVE_LANES if l.startswith('sharp ')}, want)
+
     def test_sharp_dates_match_bet_log(self):
         src = open(os.path.join(ROOT, 'sharp', 'bet_log.py')).read()
         g = lambda n: re.search(n + r" = '([^']+)'", src).group(1)

@@ -508,7 +508,7 @@ const ruleRec = tag => { const r = ((SY && SY.rules) || {})[tag] || {}, e = r.ev
 const LIVE_CATS = ['system A', 'system B', 'lean C', 'tennis'];
 // 12/19 (Sean): with in_record, the record line is live-lane rows only; everything else is labelled not counted (never added in).
 const ruleTrk = L => { const C = blCounted(L);
-  if (hasRec()) { const R = C.filter(b => b.in_record), P = C.filter(b => !b.in_record);
+  if (hasRec()) { const R = C.filter(recRow), P = C.filter(b => !b.in_record);
     if (!R.length) return trkLine(P, NOT_COUNTED);
     return trkLine(R, 'Record (live lane)') + (P.length ? trkLine(P, NOT_COUNTED) : ''); }
   const live = C.filter(b => LIVE_CATS.includes(b.cat)), paper = C.filter(b => !LIVE_CATS.includes(b.cat));
@@ -1723,17 +1723,19 @@ function hasRec() { return !!(BL && BL.record_lanes && BL.rows && BL.rows.some(b
 function laneLive(lane) { return hasRec() ? BL.record_lanes.live.includes(lane) : null; }
 function laneRows(lane) { if (!BL) return []; if (BL._byLane === undefined || BL._byLaneOf !== BL.rows) { BL._byLane = {}; BL._byLaneOf = BL.rows; for (const b of BL.rows) if (b.rec_lane) (BL._byLane[b.rec_lane] = BL._byLane[b.rec_lane] || []).push(b); } return BL._byLane[lane] || []; }
 const NOT_COUNTED = 'Paper, not counted';
+// a record row on a rule card: in the record and not held (the Bets tab default, 'Bet per the board'); sharp lines match the Sharp tab
+const recRow = b => b.in_record && (b.src === 'sharp' || !b.held);
 // one rule's record from the bet tracker (1u flat, live rows only), in the shape of system_fires record; {paper: true} for a lane not live now
 function ruleRecord(tag) {
   if (!hasRec()) return (SY && SY.record || {})[tag];
   if (!laneLive(tag)) return {paper: true};
-  const L = blCounted(laneRows(tag)).filter(b => b.in_record), s = blSumm(L), cl = L.filter(b => b.clv_nv != null);
+  const L = blCounted(laneRows(tag)).filter(recRow), s = blSumm(L), cl = L.filter(b => b.clv_nv != null);
   return {n: L.length, graded: s.graded, w: s.w, l: s.l, p: s.p, pnl: s.units, clv_avg: cl.length ? Math.round(100 * cl.reduce((a, b) => a + b.clv_nv, 0) / cl.length) / 100 : null, flat: true};
 }
 // a card's tracker line: the live record for a live lane, the card's own paper numbers labelled 'not counted' for a paper lane
 function trkLbl(lane, oldTxt) {
   const lv = laneLive(lane);
-  if (lv === true) return trkLine(laneRows(lane).filter(b => b.in_record), 'Record (live lane)');
+  if (lv === true) return trkLine(laneRows(lane).filter(recRow), 'Record (live lane)');
   return lbl(lv === false ? NOT_COUNTED : 'Tracker', oldTxt);
 }
 // prop price-gap cards: the stat's live lane (lane_tiers PROPS_SPLIT / the threes and assists lanes)
