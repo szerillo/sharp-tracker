@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T22:07:23Z",
+ "built": "2026-12-19T22:11:23Z",
  "record": {
   "n": 169,
   "won": 80,
@@ -146,6 +146,346 @@
    "close_ts": "2026-12-19T20:30:50Z",
    "close_note": "Pinnacle off the market at the close",
    "size_u": 0.25
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Brandon Miller|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "6fd275fee7cbf5509870e05b57267375",
+   "game": "Portland Trail Blazers @ Charlotte Hornets",
+   "start": "2026-12-19T23:10:00Z",
+   "market": "player_threes",
+   "player": "Brandon Miller",
+   "line": 2.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.11,
+   "fair": 0.4773,
+   "ev": 0.7,
+   "pin_over": 1.79,
+   "pin_under": 1.96,
+   "pin_ts": "2026-12-19T22:11:06Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-19T22:11:16Z",
+   "minutes_before": 58.6,
+   "flagged": "2026-12-19T22:11:23Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 213.5,
+    "total_tier": "low",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 19.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.1,
+    "DK": 2.11,
+    "Caesars": 2.08
+   },
+   "looks": [
+    {
+     "t": "2026-12-19T22:11:23Z",
+     "mb": 58.6,
+     "fair": 0.4773,
+     "price": 2.11,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.4773,
+    "pin_fair_price": 2.095,
+    "line": 2.5,
+    "best_book": "DK",
+    "best_price": 2.11,
+    "gap_pct": 0.72,
+    "dom_fair": 0.4487,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 2.86,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 2.1,
+     "DK": 2.11,
+     "Caesars": 2.08
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 9 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910145"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Coby White|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "6fd275fee7cbf5509870e05b57267375",
+   "game": "Portland Trail Blazers @ Charlotte Hornets",
+   "start": "2026-12-19T23:10:00Z",
+   "market": "player_threes",
+   "player": "Coby White",
+   "line": 2.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.79,
+   "fair": 0.5307,
+   "ev": -5.0,
+   "pin_over": 1.99,
+   "pin_under": 1.76,
+   "pin_ts": "2026-12-19T22:11:06Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-19T22:11:16Z",
+   "minutes_before": 58.6,
+   "flagged": "2026-12-19T22:11:23Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 213.5,
+    "total_tier": "low",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 19.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.77,
+    "DK": 1.79,
+    "Caesars": 1.78
+   },
+   "looks": [
+    {
+     "t": "2026-12-19T22:11:23Z",
+     "mb": 58.6,
+     "fair": 0.5307,
+     "price": 1.79,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.5307,
+    "pin_fair_price": 1.884,
+    "line": 2.5,
+    "best_book": "DK",
+    "best_price": 1.79,
+    "gap_pct": -5.01,
+    "dom_fair": 0.5274,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.33,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.77,
+     "DK": 1.79,
+     "Caesars": 1.78
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 10 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910145"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Grayson Allen|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "6fd275fee7cbf5509870e05b57267375",
+   "game": "Portland Trail Blazers @ Charlotte Hornets",
+   "start": "2026-12-19T23:10:00Z",
+   "market": "player_threes",
+   "player": "Grayson Allen",
+   "line": 2.5,
+   "side": "under",
+   "book": "Caesars",
+   "price": 1.81,
+   "fair": 0.5227,
+   "ev": -5.4,
+   "pin_over": 1.96,
+   "pin_under": 1.79,
+   "pin_ts": "2026-12-19T22:11:06Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-19T22:10:39Z",
+   "minutes_before": 58.6,
+   "flagged": "2026-12-19T22:11:23Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 213.5,
+    "total_tier": "low",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 13.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.77,
+    "DK": 1.79,
+    "Caesars": 1.81
+   },
+   "looks": [
+    {
+     "t": "2026-12-19T22:11:23Z",
+     "mb": 58.6,
+     "fair": 0.5227,
+     "price": 1.81,
+     "book": "Caesars"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.5227,
+    "pin_fair_price": 1.913,
+    "line": 2.5,
+    "best_book": "Caesars",
+    "best_price": 1.81,
+    "gap_pct": -5.4,
+    "dom_fair": 0.5239,
+    "dom_fair_n": 3,
+    "pin_minus_dom": -0.12,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.77,
+     "DK": 1.79,
+     "Caesars": 1.81
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 11 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910145"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Naz Reid|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "6fd275fee7cbf5509870e05b57267375",
+   "game": "Portland Trail Blazers @ Charlotte Hornets",
+   "start": "2026-12-19T23:10:00Z",
+   "market": "player_threes",
+   "player": "Naz Reid",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.48,
+   "fair": 0.6404,
+   "ev": -5.2,
+   "pin_over": 2.6,
+   "pin_under": 1.46,
+   "pin_ts": "2026-12-19T22:11:06Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-19T22:10:53Z",
+   "minutes_before": 58.6,
+   "flagged": "2026-12-19T22:11:23Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 213.5,
+    "total_tier": "low",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 16.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "<1.67"
+   },
+   "book_prices": {
+    "FD": 1.48
+   },
+   "looks": [
+    {
+     "t": "2026-12-19T22:11:23Z",
+     "mb": 58.6,
+     "fair": 0.6404,
+     "price": 1.48,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.6404,
+    "pin_fair_price": 1.562,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 1.48,
+    "gap_pct": -5.22,
+    "dom_fair": 0.639,
+    "dom_fair_n": 1,
+    "pin_minus_dom": 0.14,
+    "dom_main_line": 1.5,
+    "lines_differ": true,
+    "dom_prices": {
+     "FD": 1.48
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 12 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910145"
   }
  ],
  "lanes": {
