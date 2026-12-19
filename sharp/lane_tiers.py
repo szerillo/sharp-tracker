@@ -201,8 +201,8 @@ LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
 # ask at detection. PAPER ONLY: subtracted from LIVE_LANES here (no later edit above can make it live by accident), never in the record,
 # size 0 in bet_log, no alert, no Action entry, no order. Backtest in the workspace: research/process/KALSHI_FADE_2026-12-19.md.
 PAPER_LANES_1219 = {'kalshi_fade': ('paper 12/19 (Sean): Kalshi fade, bet the side Kalshi moved toward when it moved against a tracked row, at the '
-                                    'Kalshi ask. Backtest Nov 4-Dec 18 after the fee: 662 bets +2.2% (z 0.6); older 70% +0.2%, newest 30% +6.9% '
-                                    '(199, z 1.0); price vs Kalshi close -0.7c: priced in, no proven edge')}
+                                    'Kalshi ask plus fee. Backtest Nov 4-Dec 18 after the fee: 617 bets +2.3% (z 0.6); older 70% +0.9%, newest 30% '
+                                    '+5.6% but -0.1% entered at the flag check; price vs Kalshi close -0.8c: priced in, no proven edge')}
 LIVE_LANES = frozenset(set(LIVE_LANES) - set(PAPER_LANES_1219))
 
 

@@ -610,10 +610,10 @@ def main():
             bets.append(dict(id=f"kf:{p['event_id']}:{p['market']}:{p.get('line')}", src='paper', cat='paper P', rule='kalshi_nhl_flow', sport='nhl', event_id=str(p['event_id']), game=p.get('game') or '',
                              start=p['start'].replace('Z', ':00Z') if len(p['start']) == 17 else p['start'], market=p['market'], side=p['side'], line=ln_, flagged=p['logged'], venue='Kalshi', price=p['price'],
                              won=p.get('won') if p.get('won') in (0, 1) else None, bet=p.get('bet') or f"{p['side']} {p.get('line') or ''}".strip()))
-    # ---- 12/19 (Sean): Kalshi fade PAPER lane (sharp/kalshi_fade.py). Its rows live in bet_log.json itself (the previous build is the
-    # store, like ctx): carried forward here, new ones added after ctx below. Paper only: never live, never in the record, size 0.
-    try: bets += KF.from_old((json.load(open(OUT)).get('rows') or []) if os.path.exists(OUT) else [])
-    except Exception as e_: print(f'[bet_log] kalshi fade rows not carried forward: {type(e_).__name__}: {e_}')
+    # ---- 12/19 (Sean): Kalshi fade PAPER lane (sharp/kalshi_fade.py, log data/state/kalshi_fade_paper.jsonl; new entries are appended
+    # after ctx below). Paper only: never live, never in the record, size 0.
+    try: bets += KF.bet_rows(KF.load())
+    except Exception as e_: print(f'[bet_log] kalshi fade log unreadable: {type(e_).__name__}: {e_}')
     # ---- 11/6 leans with their own logs: derivatives off the curve, prop price gaps, stale books (graded in their own logs)
     W_ = lambda w: w if w in (0, 0.5, 1) else None
     cp = os.path.join(SD, 'curve_paper.jsonl')
@@ -867,8 +867,8 @@ def main():
     # 12/19 (Sean): Kalshi fade PAPER lane: a row whose ctx just read 'Kalshi move against' (within its first hour, the same snap as above)
     # adds a paper row on the side Kalshi moved toward at the Kalshi ask from flow_live.json. One per game + Kalshi market + side.
     try:
-        kf_new = KF.candidates(bets, FLv.get('moves') or [], NOW, {b.get('id') for b in bets})
-        bets += kf_new
+        kf_new = KF.log_new(bets, FLv.get('moves') or [], NOW)
+        bets += KF.bet_rows(kf_new)
         if kf_new: print(f"[bet_log] kalshi fade (paper): {len(kf_new)} new row(s)")
     except Exception as e_: print(f'[bet_log] kalshi fade paper rows skipped: {type(e_).__name__}: {e_}')
     # ---- sharps against (Sean, 11/4: "note on the tracker when an NBA under got opposed by sharp money and would have been taken off the

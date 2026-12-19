@@ -66,7 +66,9 @@ jobs:
         timeout-minutes: 6      # 12/16 review: a hang fails this step (normal failure, alert sends) before the 8-minute job limit
         run: |
           python3 -c "import json,collections;R=json.load(open('data/state/bet_log.json'))['rows'];json.dump(dict(collections.Counter(r.get('src') or '?' for r in R)),open('/tmp/rows_before.json','w'))" 2>/dev/null || echo '{}' > /tmp/rows_before.json   # 12/16: row-drop guard
-          T0=$SECONDS; python3 sharp/bet_log.py; echo "bet_log.py took $((SECONDS - T0)) s"
+          # 12/19: this job resets to main before committing and commits only the files in F, so it never writes the Kalshi fade paper log
+          # (signals/tracker own it; sharp/kalshi_fade.py)
+          T0=$SECONDS; KALSHI_FADE_WRITE=0 python3 sharp/bet_log.py; echo "bet_log.py took $((SECONDS - T0)) s"
       - name: every row has a sport and no rows were dropped (fail loud, never publish a degraded board)
         env: {TRIGGER_MSG: '${{ github.event.head_commit.message }}', GH_TOKEN: '${{ github.token }}'}     # the pushed commit's message (empty for dispatched runs)
         run: |

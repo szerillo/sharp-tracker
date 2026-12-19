@@ -2,29 +2,36 @@
 """Kalshi fade, PAPER lane (Sean 12/19: "Paper the fade - a system that bets the Kalshi moves against. Backtest it, then continue to
 paper track it going forward").
 
-When a tracked row (system / curve / paper rule / sharp flag / watch signal; game lines only, never a player prop) gets 'Kalshi move
-against' (bet_log ctx kalshi_move == 'against', the same flag block_check SCRATCHes on), this lane logs the OTHER side: the side Kalshi
-moved toward, on the Kalshi market that moved (flow_live.json 'moves': the 4+ point mid move since the first tight two-sided price),
-at that side's real Kalshi ask at detection (flow_live 'ask', from the newest tight tick), with the time and the move size. One row per
-game + Kalshi market + side (first flag kept). Graded by bet_log from final scores like every other game row.
+When a tracked game row (system / curve / paper rule / sharp flag / watch signal; full-game or 1H/1Q/1P moneyline, spread or total;
+never a player prop, team total or 3rd-period line) gets 'Kalshi move against' (bet_log ctx kalshi_move == 'against', the flag
+block_check SCRATCHes on), this lane logs the OTHER side: the side Kalshi moved toward, on the Kalshi market that moved (flow_live.json
+'moves': a 4+ point mid move since the first tight two-sided price), at that side's real Kalshi ask at detection PLUS the Kalshi taker
+fee (price), with the raw ask, quote time, move size and the row it fades. One row per game + Kalshi market + side, first flag kept.
+bet_log grades it from final scores like every other game row.
 
-PAPER ONLY. Never in lane_tiers.LIVE_LANES (subtracted there), never in the record, size 0 (bet_log), no alert, no Action entry, no
-order anywhere: this module only builds bet_log row dicts (kept in data/state/bet_log.json). To make it real money Sean would have to say so and
-someone would have to move it into LIVE_LANES and wire a placer; nothing here does that.
+Store: data/state/kalshi_fade_paper.jsonl, append-only (merge=rowlog in .gitattributes: two jobs appending never drop a row).
+bet_log reads it every build; the jobs that commit data/state (signals.yml list, tracker.yml) commit it; board.yml only reads it
+(KALSHI_FADE_WRITE=0) because it resets to main before committing.
 
-Backtest (workspace research/process/KALSHI_FADE_2026-12-19.md, real Kalshi quotes rebuilt from the tracker's git tick history,
-Nov 4 - Dec 18, Kalshi taker fee in): 662 graded fades, 373-289, +2.2% (z 0.6); train (older 70%) +0.2% on 463, holdout +6.9% on
-199 (z 1.0). Price against the Kalshi close -0.7c: the move is priced in; no proven edge. Logged to see whether that holds forward."""
-import datetime as dt
+PAPER ONLY. Never in lane_tiers.LIVE_LANES (subtracted there), never in the record, size 0 in bet_log, no alert, no Action entry,
+no order anywhere: this module only appends JSON lines to its own log. Making it real money takes Sean's word plus moving it into
+LIVE_LANES and wiring a placer; nothing here does that.
+
+Backtest (workspace research/process/KALSHI_FADE_2026-12-19.md; real Kalshi quotes rebuilt from the tracker's git tick history,
+Nov 4 - Dec 18, taker fee in): 617 fades 349-268 +2.3% (z 0.6); older 70% +0.9%, newest 30% +5.6% (186) but -0.1% when entered at
+the flag check (the holdout plus is 16 late entries); price against the Kalshi close -0.8c. Priced in; no proven edge."""
+import os, re, json, datetime as dt
+from sharp import constants as C
 
 LANE = 'kalshi_fade'
 ID_PREFIX = 'kfd:'
-SNAP_S = 3600          # same window bet_log uses to snap a row's ctx (first build within an hour of the flag); the backtest matched it
+LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'state', 'kalshi_fade_paper.jsonl')
+SNAP_S = 3600          # bet_log snaps a row's ctx in its first build within an hour of the flag; the backtest matched it
 MIN_P, MAX_P = 0.02, 0.98
-MAX_QUOTE_AGE_S = 2 * 3600   # flow_live drops a move whose newest tight Kalshi price is older than 2 h; same guard here
-BACKTEST_NOTE = ('Backtest Nov 4-Dec 18 at real Kalshi prices after the taker fee: 662 bets 373-289 +2.2% (z 0.6); older 70% +0.2%, '
-                 'newest 30% +6.9% (199, z 1.0); price vs Kalshi close -0.7c: priced in, no proven edge')
-OTHER = {'home': 'away', 'away': 'home', 'over': 'under', 'under': 'over'}
+MAX_QUOTE_AGE_S = 20 * 60   # review fix: the newest tight Kalshi quote must be <= 20 min old at logging (flow_live allows 2 h)
+BACKTEST_NOTE = ('Backtest Nov 4-Dec 18 at real Kalshi prices after the taker fee: 617 bets 349-268 +2.3% (z 0.6); older 70% +0.9%, '
+                 'newest 30% +5.6% but -0.1% entered at the flag check; price vs Kalshi close -0.8c: priced in, no proven edge')
+SIDES = {'ml': ('home', 'away'), 'spread': ('home', 'away'), 'total': ('over', 'under')}
 
 
 def _ts(s):
@@ -46,29 +53,33 @@ def is_prop(b):
     return m.startswith(('prop_', 'player_')) or str(b.get('id') or '').startswith('pr:')
 
 
+def base_market(market):
+    """'ml' / 'spread' / 'total' for full-game and 1H/1Q/1P lines, else None. Team totals (tt_*) and 3rd-period lines are None: bet_log
+    ctx() compares them with moneyline/spread moves, so their 'against' is always false (over/under never equals home/away)."""
+    b = re.sub(r'^(1h|1q|1p)_', '', str(market or ''))
+    return b if b in SIDES else None
+
+
 def families(market):
     """The Kalshi markets bet_log.ctx() compares a row against, in its order (the LAST one with a move sets ctx.kalshi_move)."""
-    base = market.split('_', 1)[1] if str(market)[:3] in ('1h_', '1q_', '1p_') else str(market)
-    return ['total'] if base == 'total' else ['ml', 'spread']
+    b = base_market(market)
+    return [] if b is None else ['total'] if b == 'total' else ['ml', 'spread']
 
 
 def opposing_move(b, moves):
-    """The flow_live move that made ctx say 'against' for row b, or None. Mirrors bet_log.ctx(): last market in families() wins."""
+    """The flow_live move that made ctx say 'against' for row b, or None. Mirrors bet_log.ctx() (last market in families() wins) and
+    checks the direction itself: the row's side and the move's side must be the same kind (home/away or over/under) and differ."""
     hit = None
-    for mk in families(b.get('market') or ''):
+    for mk in families(b.get('market')):
         for m in moves or []:
             if str(m.get('event_id')) == str(b.get('event_id')) and m.get('market') == mk: hit = m
-    if hit is None or hit.get('side') == b.get('side'): return None
+    if hit is None: return None
+    ok = SIDES[hit['market']]
+    if b.get('side') not in ok or hit.get('side') not in ok or hit.get('side') == b.get('side'): return None
     return hit
 
 
 def key(ev, market, side): return f"{ID_PREFIX}{ev}:{market}:{side}"
-
-
-# The fields a lane row keeps from build to build (bet_log.json is the store: every build re-reads the previous bet_log.json, exactly how
-# the tracker keeps ctx / closes; no separate file, so every job that rebuilds the board keeps the rows).
-CORE = ('id', 'src', 'cat', 'rule', 'sport', 'event_id', 'game', 'start', 'market', 'side', 'line', 'flagged', 'venue', 'price', 'bet',
-        'fade_of', 'fade_src', 'fade_move', 'fade_ticker', 'fade_quote_ts', 'fade_kalshi_open', 'fade_kalshi_now', 'lane_note', 'paper_only')
 
 
 def _bet_text(side, market, line):
@@ -78,8 +89,8 @@ def _bet_text(side, market, line):
 
 
 def candidates(bets, moves, now, logged=()):
-    """New lane rows (bet_log row dicts) for this build. Pure, no I/O. bets = bet_log rows after ctx; moves = flow_live.json 'moves';
-    now = aware UTC; logged = ids already held (dedupe: one row per game + Kalshi market + side, the first flag wins)."""
+    """New lane log entries for this build. Pure, no I/O. bets = bet_log rows after ctx; moves = flow_live.json 'moves'; now = aware
+    UTC; logged = keys already held (dedupe: one per game + Kalshi market + side, the first flag wins)."""
     seen = set(logged); out = []
     for b in sorted(bets, key=lambda b: str(b.get('flagged') or '')):
         if b.get('rule') == LANE or str(b.get('id') or '').startswith(ID_PREFIX) or is_prop(b): continue
@@ -93,24 +104,59 @@ def candidates(bets, moves, now, logged=()):
         try: ask = float(m.get('ask')) / 100.0
         except (TypeError, ValueError): continue
         qt = _ts(m.get('now_ts'))
-        if not (MIN_P <= ask <= MAX_P) or not qt or (now - qt).total_seconds() > MAX_QUOTE_AGE_S: continue
+        if not (MIN_P <= ask <= MAX_P) or not qt or not (0 <= (now - qt).total_seconds() <= MAX_QUOTE_AGE_S): continue
         seen.add(k)
-        out.append(dict(id=k, src='paper', cat='paper P', rule=LANE, sport=m.get('sport') or b.get('sport'), event_id=str(m['event_id']),
-                        game=b.get('game') or f"{m.get('away')} @ {m.get('home')}", start=_start(b.get('start') or m.get('start')), market=m['market'],
-                        side=m['side'], line=m.get('line'), flagged=_iso(now), venue='Kalshi', price=round(ask, 4), won=None,
-                        bet=f"{_bet_text(m['side'], m['market'], m.get('line'))} (fade: Kalshi moved {m.get('move')} pts against a {b.get('src')} row)",
-                        fade_of=b.get('id'), fade_src=b.get('src'), fade_move=m.get('move'), fade_ticker=m.get('ticker'), fade_quote_ts=m.get('now_ts'),
-                        fade_kalshi_open=m.get('open'), fade_kalshi_now=m.get('now'), lane_note=BACKTEST_NOTE, paper_only=True))
+        fee = C.exch_fee('Kalshi', ask, m.get('now_ts'), board=False)
+        out.append(dict(key=k, lane=LANE, logged=_iso(now), event_id=str(m['event_id']), sport=m.get('sport') or b.get('sport'),
+                        game=b.get('game') or f"{m.get('away')} @ {m.get('home')}", start=_start(b.get('start') or m.get('start')),
+                        market=m['market'], side=m['side'], line=m.get('line'), ticker=m.get('ticker'), ask=round(ask, 4), fee=round(fee, 4),
+                        price=round(ask + fee, 4), quote_ts=m.get('now_ts'), quote_age_min=round((now - qt).total_seconds() / 60, 1),
+                        move=m.get('move'), kalshi_open=m.get('open'), kalshi_now=m.get('now'), opp_id=b.get('id'), opp_src=b.get('src'),
+                        opp_cat=b.get('cat'), opp_rule=b.get('rule'), opp_market=b.get('market'), opp_side=b.get('side'),
+                        opp_flagged=b.get('flagged'), paper=True))
     return out
 
 
-def from_old(rows):
-    """This lane's rows from the previous bet_log.json: the logged core plus a settled result (an open row is graded from the score)."""
+def load(path=LOG):
+    """Log entries, first per key (a rebase can never make a duplicate count twice)."""
+    out, seen = [], set()
+    if not os.path.exists(path): return out
+    for l in open(path):
+        try: p = json.loads(l)
+        except Exception: continue
+        k = p.get('key') if isinstance(p, dict) else None
+        if not k or k in seen or not str(k).startswith(ID_PREFIX): continue
+        seen.add(k); out.append(p)
+    return out
+
+
+def log_new(bets, moves, now, path=LOG):
+    """Append this build's new entries to the log (unless KALSHI_FADE_WRITE=0). Returns them. Never raises."""
+    try:
+        new = candidates(bets, moves, now, {p['key'] for p in load(path)})
+        if new and os.environ.get('KALSHI_FADE_WRITE', '1') != '0':
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, 'a') as f:
+                for p in new: f.write(json.dumps(p, separators=(',', ':')) + '\n')
+        return new
+    except Exception as e:
+        print(f'[kalshi_fade] paper log skipped: {type(e).__name__}: {e}')
+        return []
+
+
+def bet_row(p):
+    """bet_log row for one log entry: src 'paper', cat 'paper P', rule kalshi_fade; price = Kalshi ask + taker fee; won from the score."""
+    return dict(id=p['key'], src='paper', cat='paper P', rule=LANE, sport=p.get('sport'), event_id=str(p['event_id']), game=p.get('game') or '',
+                start=p.get('start'), market=p['market'], side=p['side'], line=p.get('line'), flagged=p.get('logged'), venue='Kalshi',
+                price=p.get('price'), won=None, bet=f"{_bet_text(p['side'], p['market'], p.get('line'))} (fade: Kalshi moved {p.get('move')} pts against a {p.get('opp_src')} row)",
+                fade_of=p.get('opp_id'), fade_src=p.get('opp_src'), fade_move=p.get('move'), fade_ask=p.get('ask'), fade_ticker=p.get('ticker'),
+                fade_quote_ts=p.get('quote_ts'), lane_note=BACKTEST_NOTE, paper_only=True)
+
+
+def bet_rows(entries):
     out = []
-    for r in rows or []:
-        if not isinstance(r, dict) or r.get('rule') != LANE or not str(r.get('id') or '').startswith(ID_PREFIX): continue
-        if not r.get('event_id') or not r.get('market') or not r.get('side'): continue
-        b = {k: r.get(k) for k in CORE}
-        b.update(src='paper', cat='paper P', rule=LANE, venue='Kalshi', paper_only=True, won=r.get('won') if r.get('won') in (0, 0.5, 1) else None)
-        out.append(b)
+    for p in entries or []:
+        if not p.get('key') or not p.get('event_id') or p.get('market') not in SIDES or p.get('side') not in SIDES[p['market']]: continue
+        if not isinstance(p.get('price'), (int, float)) or not MIN_P <= p['price'] < 1: continue
+        out.append(bet_row(p))
     return out
