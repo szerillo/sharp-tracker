@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T21:41:56Z",
+ "built": "2026-12-19T21:50:15Z",
  "rows": [
   {
    "cond": "0x01be24ea8944f9bbcc7a3d3de174f4be1b000000000000000000000000000000",
@@ -315,6 +315,48 @@
    }
   },
   {
+   "cond": "0x01a3e6225ea704e70f9d2dd90ca72f220c000000000000000000000000000000",
+   "slug": "nfl-chi-buf-2026-12-20",
+   "title": "Bears vs. Bills",
+   "mtype": "spread",
+   "start": "2026-12-20T01:20:00Z",
+   "bet": "Bills -10.5",
+   "side": "Bills",
+   "flagged": "2026-12-19T21:49:59Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 7571,
+   "paid": 0.26,
+   "ask": 0.27,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-chi-buf-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401873126",
+   "sport": "nfl",
+   "league": null,
+   "away": "CHI",
+   "home": "BUF",
+   "away_name": "Chicago Bears",
+   "home_name": "Buffalo Bills",
+   "game_start": "2026-12-20T01:20Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x01dbc6f8caeb4508eff85f68e2ac86fa47000000000000000000000000000000",
    "slug": "nba-lal-den-2026-12-19",
    "title": "Lakers vs. Nuggets",
@@ -330,7 +372,7 @@
    "best_rank": 40,
    "usd": 3697,
    "paid": 0.667,
-   "ask": 0.71,
+   "ask": 0.7,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1338,6 +1380,26 @@
     "n": 1,
     "best_rank": 132,
     "usd": 697
+   }
+  },
+  "401910145:nba_momentum:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 144
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 618
+   }
+  },
+  "401910145:nba_momentum:total": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 56,
+    "usd": 980
    }
   }
  },
