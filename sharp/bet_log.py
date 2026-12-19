@@ -48,6 +48,30 @@ KALSHI_WARN_FROM = '2026-11-24T19:00:00Z'
 # window (2:00 PM to 4:45 PM ET on 11/24) keep the warning. The tag still logs and both sides are paper-graded in against_panel.json; re-read 12/8.
 KALSHI_CANCEL_FROM = '2026-11-24T21:45:00Z'
 def kalshi_blocks(start): return not (KALSHI_WARN_FROM <= (start or '') < KALSHI_CANCEL_FROM)
+
+
+# 12/19 (Sean via Kirk, [prop kalshi line]): a player prop is never compared with whole-game Kalshi moves. ctx() used the game's ml/spread
+# moves for prop rows and their over/under side never equals a move's home/away side, so ANY game move read 'against' (124 of 303 prop
+# rows; those went 48-58, 0.0% ROI, vs 10-21, -34% without: no signal). prop_total_saves also fell into the game 'total' correlation
+# family, so a game-total Kalshi watch row became an opposing row (corr_opp '...|kmove'). Props now keep only a neutral note
+# ctx.game_kmove = 'moved' (shown as a heads-up, never a hold); the Kalshi check for a prop is the player's own line (Kirk's direct read).
+def is_prop_market(m): return str(m or '').startswith(('prop_', 'player_'))
+
+
+def corr_family(m):
+    """Correlation family of a market: 'total' (game total / team totals, any period), 'side' (ml / spread, any period), None (props, rest)."""
+    m = m or ''
+    if is_prop_market(m): return None
+    base = re.sub(r'^(1h|1q|1p)_', '', m)
+    return 'total' if ('total' in m or base.startswith('tt_')) else ('side' if base in ('ml', 'spread') else None)
+
+
+def prop_ctx(ctx):
+    """A prop row's ctx with any whole-game Kalshi direction (kalshi_move with/against) turned into the neutral game_kmove note."""
+    if not isinstance(ctx, dict) or 'kalshi_move' not in ctx: return ctx
+    c = {k: v for k, v in ctx.items() if k != 'kalshi_move'}
+    c['game_kmove'] = 'moved'
+    return c
 def soccer_sharp_live(cat, sport, start, against=False):
     return cat in ('sharp A', 'sharp B') and sport == 'soccer' and not (against and kalshi_blocks(start)) and (start or '') >= SOCCER_SHARP_LIVE_FROM
 # 11/24 (Sean via Kirk): NBA sharp flags graded B are a live test for games starting from here (paper record +11.6% on 53, p 0.18);
@@ -781,7 +805,7 @@ def main():
         if b['won'] is None and not b.get('excluded') and b.get('margin') is not None and (base != 'total' and base != 'spread' or b['line'] is not None):
             b['won'] = 1 if b['margin'] > 0 else 0 if b['margin'] < 0 else 0.5
     # correlation (Sean, 11/2): bets on one game in one family (the team side: moneyline / spread, any period; or the total, any period)
-    fam = lambda m: 'total' if ('total' in m or re.sub(r'^(1h|1q|1p)_', '', m).startswith('tt_')) else ('side' if re.sub(r'^(1h|1q|1p)_', '', m) in ('ml', 'spread') else None)
+    fam = corr_family     # 12/19: props are no longer grouped with the game total (prop_total_saves) -- see corr_family
     grp = collections.defaultdict(list)
     for b in bets:
         if b['event_id'] and b['side'] and fam(b['market']) and b['cat'] != 'paper P': grp[(b['event_id'], fam(b['market']))].append(b)
@@ -814,7 +838,7 @@ def main():
                 if r.get('event_id') == b['event_id'] and r.get('market') == m and r.get('divergent'): out['big_money'] = 'with' if r.get('big_side') == b['side'] else 'against'
             for r in FLv.get('moves') or []:
                 if r.get('event_id') == b['event_id'] and r.get('market') == m: out['kalshi_move'] = 'with' if r.get('side') == b['side'] else 'against'
-        return out
+        return prop_ctx(out) if is_prop_market(b['market']) else out     # 12/19: game moves never get a direction on a prop
     # raw ticks roll off after 10 days (sharp/rolloff.py): keep a bet's path from the last build when the tape is gone
     old = {b.get('id'): b for b in (json.load(open(OUT)).get('rows') or [])} if os.path.exists(OUT) else {}
     for b in bets:
@@ -828,6 +852,7 @@ def main():
                   'fair_at_flag', 'fair_src', 'edge', 'depth', 'close_line', 'open_line', 'line_value', 'keys_crossed', 'ctx'):
             if b.get(k) is None and o.get(k) is not None: b[k] = o[k]
         if b.get('ctx') is None and b['event_id'] and b['side'] and 0 <= (NOW - ts(b['flagged'])).total_seconds() <= 3600: b['ctx'] = ctx(b)
+        if is_prop_market(b.get('market')): b['ctx'] = prop_ctx(b.get('ctx'))   # 12/19: also cleans ctx carried from older builds
     # ---- sharps against (Sean, 11/4: "note on the tracker when an NBA under got opposed by sharp money and would have been taken off the
     # board, so how they perform is easy to see; backfill tonight's"). Recomputed from the whole Polymarket sharp-fill log every run, so it
     # covers every bet back to 10/10. Top-200 accounts only (specialists excluded), the same full-game market family, opposite side, before
