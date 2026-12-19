@@ -16225,5 +16225,168 @@
 "fair": 0.48787,
 "edge_pts": -0.96,
 "why": "home BOS lost its last game by 3, record 19-16 (54%): home moneyline (mined angle)"
+},
+"401910145:nba_momentum:ml": {
+"tag": "nba_momentum",
+"fill_id": "0c8f7ed57475",
+"ts": "2026-12-19T21:31:02Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "Novig",
+"price": 143,
+"fair": 0.40159,
+"edge_pts": -1.06,
+"why": "Novig ml mid 0.367 at T-6h -> 0.403 now (+3.5c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "Novig",
+"price": 143
+}
+},
+"401910145:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "7404cd3892ed",
+"ts": "2026-12-19T21:31:02Z",
+"market": "spread",
+"side": "home",
+"line": 3.5,
+"venue": "Novig",
+"price": 103,
+"fair": 0.48378,
+"edge_pts": -0.87,
+"why": "Novig spread mid 0.448 at T-6h -> 0.480 now (+3.2c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "Novig",
+"price": 103
+},
+"ladder": [
+{
+"line": 5.5,
+"steps": -4,
+"venue": "Novig",
+"price": -134,
+"cost": 0.5724,
+"fair": 0.5615,
+"loss": 0.002
+},
+{
+"line": 4.5,
+"steps": -2,
+"venue": "FD",
+"price": -115,
+"cost": 0.5349,
+"fair": 0.5233,
+"loss": 0.0027
+},
+{
+"line": 3.5,
+"steps": 0,
+"venue": "Novig",
+"price": 103,
+"cost": 0.4925,
+"fair": 0.4838,
+"loss": -0.0001
+},
+{
+"line": 2.5,
+"steps": 2,
+"venue": "Novig",
+"price": 116,
+"cost": 0.4624,
+"fair": 0.45,
+"loss": 0.0036
+},
+{
+"line": 1.5,
+"steps": 4,
+"venue": "Novig",
+"price": 131,
+"cost": 0.4323,
+"fair": 0.42,
+"loss": 0.0035
+}
+],
+"bet_to": {
+"line": 1.5,
+"steps": 4,
+"venue": "Novig",
+"price": 131,
+"cost": 0.4323,
+"fair": 0.42,
+"loss": 0.0035
+}
+},
+"401910145:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "aae7c706fc6a",
+"ts": "2026-12-19T21:31:02Z",
+"market": "total",
+"side": "over",
+"line": 213.5,
+"venue": "Novig",
+"price": -107,
+"fair": 0.5008,
+"edge_pts": -1.67,
+"why": "Novig total mid 0.465 at T-6h -> 0.502 now (+3.7c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "FD",
+"price": -106
+},
+"ladder": [
+{
+"line": 211.5,
+"steps": -4,
+"venue": "Novig",
+"price": -129,
+"cost": 0.5624,
+"fair": 0.548,
+"loss": -0.0017
+},
+{
+"line": 212.5,
+"steps": -2,
+"venue": "Caesars",
+"price": -110,
+"cost": 0.5238,
+"fair": 0.5186,
+"loss": -0.0109
+},
+{
+"line": 213.5,
+"steps": 0,
+"venue": "FD",
+"price": -106,
+"cost": 0.5146,
+"fair": 0.5008,
+"loss": -0.0023
+},
+{
+"line": 214.5,
+"steps": 2,
+"venue": "Novig",
+"price": 101,
+"cost": 0.4975,
+"fair": 0.4825,
+"loss": -0.0011
+},
+{
+"line": 215.5,
+"steps": 4,
+"venue": "Kalshi",
+"price": 114,
+"cost": 0.4673,
+"fair": 0.449,
+"loss": 0.0022
+}
+],
+"bet_to": {
+"line": 215.5,
+"steps": 4,
+"venue": "Kalshi",
+"price": 114,
+"cost": 0.4673,
+"fair": 0.449,
+"loss": 0.0022
+}
 }
 }
