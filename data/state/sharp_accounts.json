@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T21:10:16Z",
+ "built": "2026-12-19T21:18:01Z",
  "rows": [
   {
    "cond": "0x0183ca96d6a1b93724f062d44849678793000000000000000000000000000000",
@@ -773,6 +773,51 @@
    "books": null
   },
   {
+   "cond": "0x018dc4d5bab21448299f25523c39849f3f000000000000000000000000000000",
+   "slug": "nba-hou-tor-2026-12-20",
+   "title": "Rockets vs. Raptors",
+   "mtype": "ml",
+   "start": "2026-12-20T20:30:00Z",
+   "bet": "Rockets ML",
+   "side": "Rockets",
+   "flagged": "2026-12-19T21:11:50Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 1486,
+   "paid": 0.702,
+   "ask": 0.72,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-hou-tor-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910150",
+   "sport": "nba",
+   "league": null,
+   "away": "HOU",
+   "home": "TOR",
+   "away_name": "Houston Rockets",
+   "home_name": "Toronto Raptors",
+   "game_start": "2026-12-20T20:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-19T20:27:21Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.7162,
+     "Kalshi": 0.7341
+    }
+   }
+  },
+  {
    "cond": "0x01b88d7d48d4ec765a494f35d7999fb2be000000000000000000000000000000",
    "slug": "nfl-dal-la-2026-12-20",
    "title": "Cowboys vs. Rams",
@@ -1006,7 +1051,7 @@
    "best_rank": 43,
    "usd": 144,
    "paid": 0.4,
-   "ask": 0.42,
+   "ask": 0.41,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-por-cha-2026-12-19",
    "other": {
@@ -1015,7 +1060,7 @@
     "usd": 618,
     "first": "2026-12-19T06:53:09Z"
    },
-   "exit_bid": 0.41,
+   "exit_bid": 0.4,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910145",
@@ -1568,6 +1613,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 106
+   }
+  },
+  "401910150|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 1486
    }
   },
   "401910154|ml": {
