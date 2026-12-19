@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T00:20:48Z",
+ "built": "2026-12-19T00:28:48Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 79,
+   "n": 80,
    "avg": 0.0,
    "positive": 0
   },
   "clv": {
-   "n": 114,
+   "n": 115,
    "avg": 1.5,
-   "beat": 105,
+   "beat": 106,
    "by_rule": {
     "anytime td": {
      "n": 36,
@@ -64,16 +64,16 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 33,
-     "avg": 1.73,
-     "beat": 29,
+     "n": 34,
+     "avg": 1.75,
+     "beat": 30,
      "moved_n": 14,
      "moved_avg": 0.68,
      "moved_ok": false
     }
    },
    "moved_n": 30,
-   "flat_n": 84,
+   "flat_n": 85,
    "moved_avg": 0.64,
    "moved_ok": true
   }
@@ -142,6 +142,12 @@
    "pin_ts": "2026-12-19T00:12:33Z",
    "book_ts": "2026-12-19T00:12:34Z",
    "flagged": "2026-12-19T00:12:48Z",
+   "close_ts": "2026-12-19T00:28:48Z",
+   "close_line": 1.5,
+   "close_fair": 0.5,
+   "clv": 2.38,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -717,12 +723,30 @@
      "fair": 0.577,
      "price": 1.77,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-19T00:20:48Z",
+     "mb": 49.2,
+     "fair": 0.577,
+     "price": 1.76,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-19T00:24:48Z",
+     "mb": 45.2,
+     "fair": 0.577,
+     "price": 1.76,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 5 of 100 (lane +0.00u at 1u flat so far)",
    "size_u": 0.25,
-   "espn": "401910142"
+   "espn": "401910142",
+   "close_fair": 0.577,
+   "close_mb": 45.2,
+   "clv": 1.2,
+   "beat_fair": 0.0
   }
  ],
  "lanes": {
