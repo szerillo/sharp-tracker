@@ -429,6 +429,12 @@ def size(b, size_now):
 # rows (a second threes row on one player / stat / side, a threes row that yielded to the live pilot on the same bet); sub-lanes of their
 # own (the threes favourite side, the 3 PT B2B Under Trim) follow their own status (paper).
 NOT_A_RECORD_ROW = ('dup_player', 'yielded_to_pilot')
+# 12/19 (Sean, [assists record]: "change the NHL assists record to whatever it would be narrowed with the new rule"): a live lane's record
+# is its whole history FILTERED BY ITS CURRENT ENTRY RULE. The loader that knows a lane's flag-time prices stamps rule_now_ok on each row
+# (props_paper_lanes.rule_now: fresh Pinnacle + strict edge, and for nhl_assists_gap Shin EV >= 4%; props_paper_1217.rule_now: the pilot
+# lanes' per-row checks, incl. the 3 PT B2B Under Trim). rule_now_ok False -> out of the record, paper or live at the time. A row with no
+# stamp is judged by the rest of this section only. Automatic: tighten a lane's rule in its rule_now and the next build re-scores history.
+# Not applied yet: nba_threes_under_gap's underdog-only rule (12/17) - rows before it carry no favourite/underdog stamp (needs Sean's call).
 
 
 def record_lane(b):
@@ -448,6 +454,8 @@ def in_record(b):
         return False, 'tennis below ATP/WTA main draw: not part of the live lane'
     for k in NOT_A_RECORD_ROW:
         if b.get(k): return False, 'duplicate of another row on the same bet'
+    if b.get('rule_now_ok') is False:
+        return False, f"fails the lane's current entry rule ({b.get('rule_now_why') or 'see rule_now'}); out of the record (Sean 12/19)"
     return True, None
 
 

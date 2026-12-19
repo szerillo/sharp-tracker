@@ -506,6 +506,25 @@ def also_live_stamp(live_rows, new_rows):
         if o: r['also_live'] = o
 
 
+def rule_now(r):
+    """12/19 (Sean, [assists record]): (ok, why) = would this row pass its pilot lane's CURRENT per-row entry checks, on the values stamped
+    at flag time and ignoring when it was flagged (pilot start dates and the 100-row / stop-loss limits are status, not entry rules)?
+    Checks: not reference-only; Pinnacle quote <= PIN_MAX_AGE_MIN old; price >= MIN_PRICE (-500 floor); not the 3 PT B2B Under Trim
+    (dog-B2B lane: pin_minus_dom <= THREES_TRIM_PTS; no pin_minus_dom stamp = no trim, as live); not stamped as stacking on a held bet.
+    Rows of non-pilot lanes return (True, None). Missing quote age fails closed."""
+    from sharp.lane_tiers import PILOT_1217, THREES_PILOT_LANE, THREES_TRIM_PTS
+    if r.get('lane') not in PILOT_1217: return True, None
+    if r.get('reference_only'): return False, 'reference-only row'
+    a = r.get('pin_age_min')
+    if isinstance(a, bool) or not isinstance(a, (int, float)) or not a <= PIN_MAX_AGE_MIN: return False, f'Pinnacle quote age {a} min (needs <= {PIN_MAX_AGE_MIN})'
+    if not good_price(r.get('price')) or not r['price'] >= MIN_PRICE: return False, f"price {r.get('price')} below the -500 floor"
+    if r.get('lane') == THREES_PILOT_LANE:
+        g = r.get('pgap'); v = g.get('pin_minus_dom') if isinstance(g, dict) else None
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v <= THREES_TRIM_PTS: return False, f'3 PT B2B Under Trim (Pinnacle under {v:+.2f} pts vs the US books)'
+    if str(r.get('pilot_why') or '').startswith('already a live bet'): return False, 'stacked on a live bet on the same player / stat / side'
+    return True, None
+
+
 def is_live(r):
     """A row of this log is a real-money bet: stamped pilot_live at flag time and its lane is still live for that game."""
     from sharp.lane_tiers import PILOT_1217, live_at

@@ -651,7 +651,9 @@ def main():
             try: p = json.loads(l)
             except Exception: continue
             live = PPL.is_live(p)
+            rn_ok, rn_why = PPL.rule_now(p)      # 12/19 [assists record]: the lane's CURRENT entry rule on this row's flag-time prices
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=p['lane'], sport=p['sport'],
+                             rule_now_ok=rn_ok, **(dict(rule_now_why=rn_why) if rn_why else {}),
                              event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side=p['side'],
                              line=p['line'], flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
                              bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
@@ -664,7 +666,9 @@ def main():
             try: p = json.loads(l)
             except Exception: continue
             live = P17.is_live(p)
+            rn_ok, rn_why = P17.rule_now(p)      # 12/19 [assists record]: pilot lanes' CURRENT row checks on flag-time values
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=p['lane'], sport=p['sport'], paper_only=not live,
+                             rule_now_ok=rn_ok, **(dict(rule_now_why=rn_why) if rn_why else {}),
                              pilot_live=live,
                              **(dict(stake_u=P17.row_size_u(p, LT.prop_size_u(p['lane'])), stack=p.get('stack')) if live and p.get('size_u') is not None else {}),   # 12/18 [b2b stack size]
                              **(dict(also_live=p['also_live']) if p.get('also_live') else {}),

@@ -46,6 +46,22 @@ def is_live(r):
     return True
 
 
+def rule_now(r):
+    """12/19 (Sean, [assists record]): (ok, why) = would this row pass its lane's CURRENT entry rule, judged on the prices recorded at flag
+    time and ignoring when it was flagged (no live-from dates)? The record of a live lane counts only rows that pass (lane_tiers section 17).
+    Current rule: fresh Pinnacle quote and an edge on the strict power fair (ev_strict > 0); for a re-promoted lane (RELIVE_1217:
+    nhl_assists_gap) also EV >= ASSISTS_SHIN_EV_MIN on Pinnacle's Shin no-vig fair. Missing / unreadable values fail closed, as live."""
+    from sharp.lane_tiers import RELIVE_1217, ASSISTS_SHIN_EV_MIN
+    if r.get('fresh') is not True: return False, 'Pinnacle quote not fresh (or not checked) at flag time'
+    es = r.get('ev_strict')
+    if isinstance(es, bool) or not isinstance(es, (int, float)) or not es > 0: return False, 'no edge on the strict Pinnacle fair at flag time'
+    if r.get('lane') in RELIVE_1217:
+        e = shin_ev(r)
+        if e is None: return False, 'Pinnacle prices missing: Shin EV unreadable (fails closed)'
+        if not e >= ASSISTS_SHIN_EV_MIN: return False, f'Shin EV {100 * e:+.2f}% below {100 * ASSISTS_SHIN_EV_MIN:g}%'
+    return True, None
+
+
 def shin_ev(r):
     """EV of the row's price on Pinnacle's Shin no-vig fair for its side (pin_over / pin_under at the row's line), or None."""
     try:
