@@ -1,4 +1,4 @@
-"""12/19 (Sean, [records paper fix]): the tracker record before vs after 'only lanes that are LIVE NOW count' (lane_tiers section 17).
+"""12/19 (Sean, [records paper fix], corrected): the tracker record before vs after 'current lane status over the whole history' (lane_tiers section 17).
 Reads a bet_log.json (default data/state/bet_log.json), re-stamps every row with lane_tiers.stamp_record, and prints, per lane, the
 Bet tracker headline record (Bets tab, bets per the board, 1u flat) and the Sharp tab record (flat 1u at the logged price), old vs new.
 Usage: python3 -m sharp.research.record_paper_1219 [bet_log.json] [--md out.md]"""
@@ -45,24 +45,24 @@ class Rec:
 
 
 def compare(rows):
-    """{tab: {lane: (old Rec, new Rec)}} plus totals under lane '__total__'."""
+    """{tab: {lane: (old Rec, new Rec)}} plus totals under '__total__'. Old = the page before 12/19 (Bets / Sharp tab by category);
+    new = in_record rows (Bets tab: not sharp, not held; Sharp tab: sharp flags)."""
     out = {'bets': collections.defaultdict(lambda: (Rec(), Rec())), 'sharp': collections.defaultdict(lambda: (Rec(), Rec()))}
+    def val(b, tab):
+        p, w = b.get('price'), b.get('won')
+        if tab == 'bets':
+            return flat1(b), (risk1(b) if p and 0 < p < 1 and w in (0, 1) else 0.0)
+        u = None if w not in (0, 0.5, 1) or not (p and 0 < p < 1) else (0.0 if w == 0.5 else (1 / p - 1 if w == 1 else -1.0))
+        return u, (1.0 if w in (0, 1) else 0.0)
     for b in rows:
-        g = group(b)
-        if g == 'systems' and not b.get('held') and b.get('counted') is not False:
-            u = flat1(b); r = risk1(b) if b.get('price') and 0 < b['price'] < 1 and b.get('won') in (0, 1) else 0.0
-            lane = LT.record_lane(b) or '?'
-            for k in (lane, '__total__'):
-                out['bets'][k][0].add(b, u, r)
-                if b.get('in_record'): out['bets'][k][1].add(b, u, r)
-        elif g == 'sharp' and b.get('cat') != 'sharp watch' and b.get('counted') is not False:
-            p = b.get('price'); w = b.get('won')
-            u = None if w not in (0, 1) or not (p and 0 < p < 1) else (1 / p - 1 if w == 1 else -1.0)
-            if w == 0.5: u = 0.0
-            lane = LT.record_lane(b) or '?'
-            for k in (lane, '__total__'):
-                out['sharp'][k][0].add(b, u, 1.0 if w in (0, 1) else 0.0)
-                if b.get('in_record'): out['sharp'][k][1].add(b, u, 1.0 if w in (0, 1) else 0.0)
+        if b.get('counted') is False: continue
+        g = group(b); lane = LT.record_lane(b) or '?'
+        old_tab = 'bets' if (g == 'systems' and not b.get('held')) else 'sharp' if (g == 'sharp' and b.get('cat') != 'sharp watch') else None
+        new_tab = None if not b.get('in_record') else 'sharp' if b.get('src') == 'sharp' else (None if b.get('held') else 'bets')
+        for tab, i in ((old_tab, 0), (new_tab, 1)):
+            if not tab: continue
+            u, r = val(b, tab)
+            for k in (lane, '__total__'): out[tab][k][i].add(b, u, r)
     return out
 
 
@@ -72,14 +72,14 @@ def main():
     d = json.load(open(path)); rows = d['rows']
     for b in rows: LT.stamp_record(b)
     C = compare(rows)
-    lines = [f"# Record before vs after: only lanes live now (Sean 12/19)\n\nbet_log built {d.get('built')}, {len(rows)} rows. Old = what the page showed; new = rows with in_record.\n"]
+    lines = [f"# Record before vs after: each lane's current status over its whole history (Sean 12/19)\n\nbet_log built {d.get('built')}, {len(rows)} rows. Old = what the page showed before 12/19; new = in_record rows (a lane live now counts every graded row, paper stretches included; a lane paper or retired now counts none).\n"]
     for tab, title, note in (('bets', 'Bet tracker, Bets tab (bets per the board, 1u flat)', 'units: favourite to win 1u, plus money risks 1u'),
                              ('sharp', 'Sharp flags tab', 'flat 1u a flag at the logged price')):
         T = C[tab]; lines.append(f'\n## {title}\n\n{note}\n\n| Lane | Live now? | Before | After |\n|---|---|---|---|')
         for k in sorted((k for k in T if k != '__total__'), key=lambda k: (k not in LT.LIVE_LANES, k)):
             o, n = T[k]
-            if not o.n: continue
-            lines.append(f"| {k} | {'yes, from ' + LT.record_from(k)[:10] if k in LT.LIVE_LANES and LT.record_from(k) else 'yes' if k in LT.LIVE_LANES else 'NO (paper/retired): dropped'} | {o.txt()} | {n.txt()} |")
+            if not (o.n or n.n): continue
+            lines.append(f"| {k} | {'yes: whole history counts' if k in LT.LIVE_LANES else 'NO (paper/retired): whole history dropped'} | {o.txt()} | {n.txt()} |")
         o, n = T['__total__']; lines.append(f'| **Total** | | **{o.txt()}** | **{n.txt()}** |')
     txt = '\n'.join(lines) + '\n'
     if '--md' in sys.argv:

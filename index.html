@@ -1715,10 +1715,10 @@ const ruleName = r => RULE_NAME[r] || String(r).replace(/_/g, ' ');
 const recPill = (s, big) => { if (!s || !s.graded) return '<span class="dim">no results yet</span>'; const u = s.units, c = u > 0.004 ? 'rp-pos' : u < -0.004 ? 'rp-neg' : 'rp-flat';
   return `<span class="recpill ${c}${big ? ' big' : ''}"><b>${blRec(s)}</b> ${u > 0 ? '+' : ''}${u.toFixed(2)}u${blRoi(s) != null ? ` · ${blRoi(s) > 0 ? '+' : ''}${blRoi(s).toFixed(1)}%` : ''}</span>`; };
 const blCounted = L => L.filter(b => b.counted !== false);
-// 12/19 (Sean, [records paper fix]): THE RECORD = rows of lanes that are LIVE NOW, from the start of their current live period
-// (bet_log in_record / rec_lane, set by sharp/lane_tiers.py section 17 on every build). Rows of paper or retired lanes, and a re-promoted
-// lane's earlier stretch, never count; they sit under 'Paper / retired (not counted)'. Moving a lane to paper in lane_tiers drops it here
-// on the next build with no page edit. A bet log built before 12/19 (no in_record) keeps the old call.
+// 12/19 (Sean, [records paper fix], corrected): THE RECORD follows each lane's CURRENT status over its WHOLE history (bet_log in_record /
+// rec_lane, sharp/lane_tiers.py section 17). A lane live now counts every graded row, paper stretches included; a lane paper or retired now
+// counts nothing (its rows sit under 'Paper / retired (not counted)'). Promote or demote a lane in lane_tiers and its whole history moves on
+// the next build with no page edit. A bet log built before 12/19 (no in_record) keeps the old call.
 function hasRec() { return !!(BL && BL.record_lanes && BL.rows && BL.rows.some(b => b.in_record != null)); }
 function laneLive(lane) { return hasRec() ? BL.record_lanes.live.includes(lane) : null; }
 function laneRows(lane) { if (!BL) return []; if (BL._byLane === undefined || BL._byLaneOf !== BL.rows) { BL._byLane = {}; BL._byLaneOf = BL.rows; for (const b of BL.rows) if (b.rec_lane) (BL._byLane[b.rec_lane] = BL._byLane[b.rec_lane] || []).push(b); } return BL._byLane[lane] || []; }
@@ -1742,7 +1742,7 @@ function trkLbl(lane, oldTxt) {
 const PROP_LANE = {player_threes: 'nba_threes_under_gap', player_total_saves: 'nhl_saves_under_gap', player_shots_on_goal: 'nhl_sog_under_gap', player_assists: 'nhl_assists_gap'};
 const trkLblM = (market, oldTxt) => PROP_LANE[market] ? trkLbl(PROP_LANE[market], oldTxt) : lbl('Tracker', oldTxt);
 const trkKey = lane => laneLive(lane) === false ? NOT_COUNTED : 'Tracker';
-const recWhyShort = b => b.in_record !== false || !b.record_why || /^paper row|^watch/.test(b.record_why) ? '' : /before this lane/.test(b.record_why) ? 'not counted: before its current live stretch' : 'not counted: lane is paper or retired now';
+const recWhyShort = b => b.in_record !== false || !b.record_why || /^watch/.test(b.record_why) ? '' : /tour level|main draw/.test(b.record_why) ? 'not counted: below ATP/WTA main draw' : /duplicate/.test(b.record_why) ? 'not counted: duplicate row' : 'not counted: lane is paper or retired now';
 // 11/14 (Sean): "the tags are too complicated ... the whole button system and the way stuff colours in doesn't work". One filter bar
 // (what, sport, dates, rule, bet type, result, signals, search), one record line, a by-rule and a by-sport table, compact bet rows with a
 // details switch. Colour only on units and ROI.
@@ -1851,7 +1851,7 @@ function renderBetLog() {
   const flatU = L => L.filter(b => b.won === 1 || b.won === 0).reduce((a, b) => a + (b.won === 1 ? 1 / b.price - 1 : -1), 0);
   const flatR = L => { const n = L.filter(b => b.won === 1 || b.won === 0).length; return n ? 100 * flatU(L) / n : null; };
   // 12/19 (Sean): the paper tab says plainly that nothing in it counts
-  const pNote = _lg === 'paper' && hasRec() ? `<div class="small" style="margin:2px 0 4px"><b>Not counted in any record.</b> Paper lanes, lanes moved to paper or retired (even rows that were real money when graded), and a re-promoted lane's rows from before its current live stretch. The record on the Bets and Sharp tabs is only lanes that are live now.</div>` : '';
+  const pNote = _lg === 'paper' && hasRec() ? `<div class="small" style="margin:2px 0 4px"><b>Not counted in any record.</b> Every row of a lane that is paper or retired now, even rows that were real money when graded. A lane that is live now counts its whole history (paper stretches included) on the Bets and Sharp tabs; if a lane here is promoted, its whole history moves there.</div>` : '';
   const rec = `<div class="tsum"><div class="tsum-what">${esc(what)}</div>${pNote}
       <div class="tsum-big">${S.graded ? `${blRec(S)}` : 'No graded bets'}${S.graded ? (units ? ` <span class="sep">·</span> ${money(S.units, `${S.units > 0 ? '+' : ''}${S.units.toFixed(2)}u`)} <span class="sep">·</span> ${money(roi, roi == null ? '—' : `${roi > 0 ? '+' : ''}${roi.toFixed(1)}% ROI`)}`
         : ` <span class="sep">·</span> ${money(flatR(cnt(rows)), `${flatR(cnt(rows)) > 0 ? '+' : ''}${(flatR(cnt(rows)) || 0).toFixed(1)}% flat`)}`) : ''}</div>

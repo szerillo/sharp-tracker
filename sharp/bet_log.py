@@ -968,9 +968,9 @@ def main():
         if 'Kalshi move against' in tg: b['kalshi_warn'] = True
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
     board_status(bets)
-    # 12/19 (Sean, [records paper fix]): the record counts only lanes that are LIVE NOW, inside their current live period (lane_tiers
-    # section 17). Every row gets in_record (+ rec_lane, record_why); the page's records read only in_record rows. Automatic: a lane
-    # taken out of LT.LIVE_LANES drops out of the record on the next build.
+    # 12/19 (Sean, [records paper fix]): the record follows each lane's CURRENT status over its WHOLE history (lane_tiers section 17).
+    # Every row gets in_record (+ rec_lane, record_why); the page's records read only in_record rows. Automatic: a lane moved in or out of
+    # LT.LIVE_LANES brings its whole history in or out on the next build.
     for b in bets: LT.stamp_record(b)
     def rest_summ(L):
         L = [b for b in L if b.get('won') in (0, 1) and b.get('rest') is not None and b.get('rest_filled') is not None and b.get('price')]
@@ -1009,8 +1009,7 @@ def main():
     out = dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venues=list(VENUES), opposed=opp_summ, watch_kinds=wk, tag_stats=tag_stats, rest=rest,
                placed=dict(summary=placed_summ, rows=sorted(placed, key=lambda x: x['start'], reverse=True)),
                summary={k: summ(v) for k, v in sorted(groups.items())},
-               record_lanes=dict(live=sorted(LT.LIVE_LANES), live_from={l: LT.record_from(l) for l in sorted(LT.LIVE_LANES) if LT.record_from(l)},
-                                 rule='only lanes live now count, from the start of their current live period (Sean 12/19)'),
+               record_lanes=dict(live=sorted(LT.LIVE_LANES), rule='a lane live now counts its whole history; a lane paper or retired now counts nothing (Sean 12/19)'),
                rows=sorted(bets, key=lambda b: b['start'], reverse=True))
     # 11/24 7:10 PM (Sean): watched paper rules, re-read at 25 graded paper bets (from the 11/24 2:00 PM move to paper) on the profit lines
     WR = []
