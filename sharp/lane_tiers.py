@@ -196,6 +196,14 @@ LIVE_LANES = frozenset(((PRE_RESET_LIVE - set(PAPER_ALWAYS) - {'nhl_prop_under_g
 # itself after 40 live bets (later fires log as nfl_rain_under_paper, never live) for Sean's review.
 LIVE_1218 = {'nfl_rain_under': 'live 12/18 (Sean): 0.25u; 2022-26 68-43-2, +17.4% at real closing prices (113); stop after 40 live bets'}
 LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
+# 19. 12/19 (Sean: "Paper the fade - a system that bets the Kalshi moves against. Backtest it, then continue to paper track it going forward").
+# kalshi_fade (sharp/kalshi_fade.py): when a tracked game row gets 'Kalshi move against', log the side Kalshi moved toward at its real Kalshi
+# ask at detection. PAPER ONLY: subtracted from LIVE_LANES here (no later edit above can make it live by accident), never in the record,
+# size 0 in bet_log, no alert, no Action entry, no order. Backtest in the workspace: research/process/KALSHI_FADE_2026-12-19.md.
+PAPER_LANES_1219 = {'kalshi_fade': ('paper 12/19 (Sean): Kalshi fade, bet the side Kalshi moved toward when it moved against a tracked row, at the '
+                                    'Kalshi ask. Backtest Nov 4-Dec 18 after the fee: 662 bets +2.2% (z 0.6); older 70% +0.2%, newest 30% +6.9% '
+                                    '(199, z 1.0); price vs Kalshi close -0.7c: priced in, no proven edge')}
+LIVE_LANES = frozenset(set(LIVE_LANES) - set(PAPER_LANES_1219))
 
 
 # 18. 12/19 (Sean, [sharp tracked]: "turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend ... put
@@ -493,7 +501,7 @@ def in_record(b):
     if lane is None or b.get('cat') in ('watch', 'sharp watch'): return False, 'watch signal: never in the record'
     if not counts_in_record(lane):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
-               or MOVED_TO_PAPER_1218.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or 'not a live lane')
+               or MOVED_TO_PAPER_1218.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
         return False, f'lane is paper or retired now ({why}); its whole history is out of the record (Sean 12/19)'
     if 'tour level' in str(b.get('lane_why') or ''):
         return False, 'tennis below ATP/WTA main draw: not part of the live lane'

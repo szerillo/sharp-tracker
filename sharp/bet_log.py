@@ -19,6 +19,7 @@ from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-n
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
+from sharp import kalshi_fade as KF    # 12/19: Kalshi fade PAPER lane (bets the side a Kalshi move against took)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
 VENUES = ('Novig', 'Kalshi', 'FD', 'Caesars', 'DK'); REF = ('Pinnacle', 'AN_Consensus')
@@ -609,6 +610,10 @@ def main():
             bets.append(dict(id=f"kf:{p['event_id']}:{p['market']}:{p.get('line')}", src='paper', cat='paper P', rule='kalshi_nhl_flow', sport='nhl', event_id=str(p['event_id']), game=p.get('game') or '',
                              start=p['start'].replace('Z', ':00Z') if len(p['start']) == 17 else p['start'], market=p['market'], side=p['side'], line=ln_, flagged=p['logged'], venue='Kalshi', price=p['price'],
                              won=p.get('won') if p.get('won') in (0, 1) else None, bet=p.get('bet') or f"{p['side']} {p.get('line') or ''}".strip()))
+    # ---- 12/19 (Sean): Kalshi fade PAPER lane (sharp/kalshi_fade.py). Its rows live in bet_log.json itself (the previous build is the
+    # store, like ctx): carried forward here, new ones added after ctx below. Paper only: never live, never in the record, size 0.
+    try: bets += KF.from_old((json.load(open(OUT)).get('rows') or []) if os.path.exists(OUT) else [])
+    except Exception as e_: print(f'[bet_log] kalshi fade rows not carried forward: {type(e_).__name__}: {e_}')
     # ---- 11/6 leans with their own logs: derivatives off the curve, prop price gaps, stale books (graded in their own logs)
     W_ = lambda w: w if w in (0, 0.5, 1) else None
     cp = os.path.join(SD, 'curve_paper.jsonl')
@@ -859,6 +864,13 @@ def main():
             if b.get(k) is None and o.get(k) is not None: b[k] = o[k]
         if b.get('ctx') is None and b['event_id'] and b['side'] and 0 <= (NOW - ts(b['flagged'])).total_seconds() <= 3600: b['ctx'] = ctx(b)
         if is_prop_market(b.get('market')): b['ctx'] = prop_ctx(b.get('ctx'))   # 12/19: also cleans ctx carried from older builds
+    # 12/19 (Sean): Kalshi fade PAPER lane: a row whose ctx just read 'Kalshi move against' (within its first hour, the same snap as above)
+    # adds a paper row on the side Kalshi moved toward at the Kalshi ask from flow_live.json. One per game + Kalshi market + side.
+    try:
+        kf_new = KF.candidates(bets, FLv.get('moves') or [], NOW, {b.get('id') for b in bets})
+        bets += kf_new
+        if kf_new: print(f"[bet_log] kalshi fade (paper): {len(kf_new)} new row(s)")
+    except Exception as e_: print(f'[bet_log] kalshi fade paper rows skipped: {type(e_).__name__}: {e_}')
     # ---- sharps against (Sean, 11/4: "note on the tracker when an NBA under got opposed by sharp money and would have been taken off the
     # board, so how they perform is easy to see; backfill tonight's"). Recomputed from the whole Polymarket sharp-fill log every run, so it
     # covers every bet back to 10/10. Top-200 accounts only (specialists excluded), the same full-game market family, opposite side, before
@@ -872,6 +884,7 @@ def main():
     for b in bets:
         b['bet_type'] = b['market'].replace('1s_ml', 'set1_ml')
         b['size'] = LT.size(b, size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with'))); b['units'] = units(b['price'], b['won'], b['size'])
+        if b.get('rule') == KF.LANE: b['size'] = 0.0; b['units'] = units(b['price'], b['won'], 0.0)   # 12/19: Kalshi fade is paper, never real money
         if b['src'] == 'system' and b['id'][2:] in LAP_EFF:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
             if b['id'][2:] not in LAPSED or b['id'][2:] in WVD: b['excluded'] = f"lapsed: Bet Labs did not count this game ({WV.why(b['id'][2:], WVD)}), so not a bet"
