@@ -418,3 +418,65 @@ def size(b, size_now):
             and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b), b.get('flagged'))
     if b.get('lane_tier') == 'live': return LIVE_SIZE
     return size_now
+
+
+# 17. 12/19 (Sean: "If something was moved to paper, I don't want it reflected as record on the bet tracker or sharp screen anymore ...
+# I want the records to reflect what the record would be, and we will reset everything before launch."). THE RECORD = rows that
+#  a. were a real-money call (RECORD_CATS, or a sharp flag with a size), AND
+#  b. belong to a lane that is LIVE NOW (LIVE_LANES), AND
+#  c. started inside that lane's CURRENT live period (record_from: a lane that went live -> paper -> live counts its latest stretch only).
+# Rows of lanes that are paper or retired now leave the record entirely, even if they were live when graded (they stay on the page under
+# 'Paper and retired lanes (not counted)'). Automatic: moving a lane to paper is an edit to the lists above that takes it out of
+# LIVE_LANES, and the next bet_log build drops its rows. A RE-PROMOTED lane must add its re-live time to RECORD_FROM (or RELIVE_1217 /
+# PILOT_LANE_FROM / a PROMOTED start_from); tests/test_record_live_only_1219.py fails when a live lane that was ever moved to paper has none.
+RECORD_CATS = ('system A', 'system B', 'lean C', 'tennis')
+SHARP_RECORD_CATS = ('sharp A', 'sharp B', 'sharp C')
+RECORD_FROM = {
+    # sharp flag lanes: every sport went paper 11/10 (bet_log.SHARP_PAPER_FROM); soccer A/B back live 11/21, NBA B 11/24
+    'sharp A soccer': '2026-11-21T18:45:00Z', 'sharp B soccer': '2026-11-21T18:45:00Z',      # bet_log.SOCCER_SHARP_LIVE_FROM
+    'sharp B nba': '2026-11-24T19:00:00Z',                                                    # bet_log.NBA_SHARP_B_LIVE_FROM
+    # tier C 11/19 -> paper 11/24 (bet_log.DEMOTED_FROM) -> live again 11/26 (bet_log.TIER_1125_FROM)
+    **{k: '2026-11-26T00:30:00Z' for k in ('bounce15_1h', 'nhl_pl_fav_gap', 'nhl_pl_fav_strong_opp', 'cbb_under_good_over_drop', 'cfb_road_streak_dog', 'wind1014_cold')},
+    # tennis: real money before 11/17, paper 11/17 (bet_log.TENNIS_POLICY_FROM) -> live again at ATP/WTA main draw from the 12/9 reset
+    'tennis_fs_fav': LANE_RESET_FROM,
+}
+
+
+def record_from(lane):
+    """Start of `lane`'s CURRENT live period ('' = the lane has been live for as long as it had real-money rows)."""
+    c = [RECORD_FROM.get(lane, '')]
+    if lane in RELIVE_1217: c.append(RELIVE_1217[lane])
+    if lane in PILOT_1217: c.append(pilot_from(lane))
+    if lane in PROMOTED: c.append(PROMOTED[lane].get('start_from', ''))
+    return max(c)
+
+
+def record_lane(b):
+    """The lane a row is judged under for the record: the split / sub-lane apply() set, else lane_of()."""
+    return b.get('lane') or lane_of(b)
+
+
+def in_record(b):
+    """(True/False, why) for one bet_log row (after apply() and sizing). See section 17."""
+    lane = record_lane(b)
+    if lane is None: return False, 'watch signal: never in the record'
+    cat = b.get('cat') or ''
+    real = cat in RECORD_CATS or (b.get('src') == 'sharp' and cat in SHARP_RECORD_CATS and (b.get('size') or 0) > 0)
+    if not real: return False, 'paper row: never a real-money call'
+    if lane not in LIVE_LANES:
+        why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
+               or MOVED_TO_PAPER_1218.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or 'not a live lane')
+        return False, f'lane is paper or retired now ({why}); out of the record (Sean 12/19)'
+    rf = record_from(lane)
+    if (b.get('start') or '') < rf:
+        return False, f'before this lane\'s current live period (live again from {rf}); out of the record (Sean 12/19)'
+    return True, None
+
+
+def stamp_record(b):
+    """Write in_record / rec_lane (and record_why when out) on a row. bet_log calls it for every row after board_status()."""
+    ok, why = in_record(b)
+    b['in_record'] = ok; b['rec_lane'] = record_lane(b)
+    if why and not ok: b['record_why'] = why
+    else: b.pop('record_why', None)
+    return b

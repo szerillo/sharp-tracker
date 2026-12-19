@@ -50,7 +50,8 @@
   }
   function render() {
     if (!BL) return;
-    const rows = (BL.rows || []).filter(r => r.board_status === 'bet');
+    // 12/19 (Sean, [records paper fix]): only lanes live now count (bet_log in_record, sharp/lane_tiers.py section 17); old builds keep every 'bet' row
+    const rows = (BL.rows || []).filter(r => r.board_status === 'bet' && r.in_record !== false);
     const by = {}; rows.forEach(r => (by[lane(r)] = by[lane(r)] || []).push(r));
     const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
     const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
@@ -59,7 +60,7 @@
     const res = r => typeof RFres === 'function' && [0, 0.5, 1].includes(r.won) ? RFres(r.won) : r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
     const lanesHtml = `<div id="rd-desk" class="rd-desk">
   <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
-  <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together</small></h2>
+  <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together · live lanes only: paper and retired lanes are not counted</small></h2>
     <div class="pk-modbd"><p class="rd-rule"><b>Staking rule.</b> Sizes are the board's units as placed. A favorite bets to win its size; plus money risks its size. ROI = net units ÷ units risked. CLV = no-vig closing probability minus the probability we paid, in points; the count of bets with a close is in brackets.</p>
     <div class="rd-lanes">${names.map((n, i) => block(n, by[n], i)).join('')}</div></div></section>
 </div>`;

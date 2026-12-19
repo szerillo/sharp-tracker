@@ -17,7 +17,7 @@ class TierChanges1202(unittest.TestCase):
         self.assertEqual(S.EVIDENCE['nba_momentum']['tier'], 'P')
         self.assertFalse(hasattr(B, 'RETIRED'))
         html = open(os.path.join(ROOT, 'index.html')).read()
-        self.assertIn("paper: ['Paper rules', b => blGroup(b) === 'paper']", html)
+        self.assertIn("paper: ['Paper / retired (not counted)', b => blGroup(b) === 'paper']", html)   # 12/19: renamed (Sean, [records paper fix])
         self.assertNotIn('!b.retired', html)
 
     def test_tennis_paused(self):
