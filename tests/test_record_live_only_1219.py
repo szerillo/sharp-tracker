@@ -39,7 +39,7 @@ class RecordLiveOnly(unittest.TestCase):
     def test_sharp_lanes_whole_history(self):
         s = lambda **k: dict(dict(src='sharp', cat='sharp A', sport='soccer', size=0.0, start='2026-11-05T00:00:00Z', id='p:x'), **k)
         self.assertTrue(LT.in_record(s())[0])                                                           # paper soccer A flag still counts
-        self.assertFalse(LT.in_record(s(sport='nfl', size=0.5))[0])                                     # NFL sharp A is paper now: all out
+        self.assertTrue(LT.in_record(s(sport='nfl', size=0.5))[0])                                      # 12/19 [sharp tracked]: NFL sharp A is TRACKED: whole history in
         self.assertFalse(LT.in_record(s(sport='nhl'))[0])
 
     def test_promote_or_demote_moves_whole_history(self):

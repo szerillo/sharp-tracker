@@ -150,6 +150,8 @@ def sharp_a_promote_check(bets, now=None):
                         flag=bool(len(G) >= SHARP_A_PROMOTE_N and roi is not None and roi > 0 and clv is not None and clv > 0)))
     return dict(tiers=dict(SHARP_A_TIER), tier_from=SHARP_A_TIER_FROM, rule=f'flag (never auto-promote) when the last {SHARP_A_PROMOTE_N} graded paper flags have ROI > 0 and mean CLV > 0', checks=out)
 def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=False, money_with=False):
+    # 12/19 [sharp tracked] (lane_tiers section 18): a TRACKED sharp lane is in the record but never real money: size 0 for games from TRACKED_FROM
+    if (cat or '').startswith('sharp') and LT.is_tracked(f'{cat} {sport}') and max(start or '', flagged or '') >= LT.TRACKED_FROM: return 0.0
     if cat == 'sharp A' and (start or '') >= SHARP_A_TIER_FROM and sharp_a_tier(sport) == 'paper': return 0.0   # 12/8: per-sport sharp A tier
     if soccer_sharp_live(cat, sport, start, against): return 0.25
     if sharp_a_live(cat, sport, start, against): return 0.25
@@ -1013,7 +1015,8 @@ def main():
     out = dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venues=list(VENUES), opposed=opp_summ, watch_kinds=wk, tag_stats=tag_stats, rest=rest,
                placed=dict(summary=placed_summ, rows=sorted(placed, key=lambda x: x['start'], reverse=True)),
                summary={k: summ(v) for k, v in sorted(groups.items())},
-               record_lanes=dict(live=sorted(LT.LIVE_LANES), rule='a lane live now counts its whole history; a lane paper or retired now counts nothing (Sean 12/19)'),
+               record_lanes=dict(live=sorted(LT.LIVE_LANES), tracked=sorted(LT.TRACKED_LANES | {b.get('rec_lane') for b in bets if LT.is_tracked(b.get('rec_lane'))}),
+                                 rule='a lane live now counts its whole history; a TRACKED lane (sharp, 12/19) counts its whole history at size 0, never bet; a lane paper or retired now counts nothing (Sean 12/19)'),
                rows=sorted(bets, key=lambda b: b['start'], reverse=True))
     # 11/24 7:10 PM (Sean): watched paper rules, re-read at 25 graded paper bets (from the 11/24 2:00 PM move to paper) on the profit lines
     WR = []

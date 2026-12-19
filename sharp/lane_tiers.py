@@ -197,6 +197,44 @@ LIVE_1218 = {'nfl_rain_under': 'live 12/18 (Sean): 0.25u; 2022-26 68-43-2, +17.4
 LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
 
 
+# 18. 12/19 (Sean, [sharp tracked]: "turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend ... put
+# sizing as paper"). A third lane status, TRACKED: counted in THE RECORD exactly like a live lane (whole history, 1u flat; section 17) but
+# real-money size 0, never alerted as a bet and never auto-bet (bet_log size_units -> 0; the Mac-side autobet_scope / place_lock refuse any
+# row whose lane_tier is 'tracked' or whose rec_lane is in record_lanes.tracked). The board shows it as PAPER-style sizing: the blue pause
+# flag with the word TRACKED. Tracked lanes are NOT in LIVE_LANES, so nothing that reads LIVE_LANES can treat them as bettable.
+# Which lanes: every sharp-flag lane (grade A / B / C x sport) that is not live and not NHL: NFL, college football, NBA A and C, college
+# basketball (men's and women's), any other sport that shows up later. NHL sharp lanes stay paper; soccer A/B and NBA B stay live (bet).
+# Watch signals ('sharp watch') are never a lane. To move them all back to paper: TRACKED_ON = False (or drop a lane via TRACKED_EXCLUDE).
+TRACKED_ON = True
+TRACKED_GRADES = ('sharp A', 'sharp B', 'sharp C')
+TRACKED_EXCLUDE_SPORTS = ('nhl',)          # NHL sharp lanes stay paper (Sean 12/19)
+TRACKED_EXCLUDE = frozenset()              # single lanes to keep on paper, e.g. 'sharp C cfb'
+TRACKED_SPORTS_KNOWN = ('nfl', 'cfb', 'nba', 'cbb', 'wncaab', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')   # listing only; is_tracked() takes any sport
+TRACKED_WHY = 'tracked 12/19 (Sean): counted in the record (1u flat, whole history), real-money size 0, never bet'
+# 12/19: rows flagged / starting from here in a tracked lane get size 0 whatever an older sizing rule says (history keeps its size)
+TRACKED_FROM = '2026-12-19T09:00:00Z'
+
+
+def is_tracked(lane):
+    """True for a TRACKED lane (section 18): a sharp-flag lane '<sharp A|B|C> <sport>' that is not live, not NHL, not excluded."""
+    if not TRACKED_ON or not isinstance(lane, str) or lane in LIVE_LANES or lane in TRACKED_EXCLUDE: return False
+    g, _, sp = lane.rpartition(' ')
+    return g in TRACKED_GRADES and bool(sp) and sp not in TRACKED_EXCLUDE_SPORTS
+
+
+TRACKED_LANES = frozenset(l for l in (f'{g} {sp}' for g in TRACKED_GRADES for sp in TRACKED_SPORTS_KNOWN) if is_tracked(l))
+
+
+def counts_in_record(lane):
+    """A lane whose whole history is in THE RECORD now: live (LIVE_LANES) or tracked (section 18)."""
+    return lane in LIVE_LANES or is_tracked(lane)
+
+
+def lane_status(lane):
+    """'live' / 'tracked' / 'paper' for a lane right now (retired lanes read 'paper')."""
+    return 'live' if lane in LIVE_LANES else 'tracked' if is_tracked(lane) else 'paper'
+
+
 def threes_dog_ok(r):
     """12/17 4:30 PM (Sean): may a nba_threes_under_gap row be a live bet? Rows flagged before THREES_DOG_ONLY_FROM keep their call (True);
     later rows (or rows with no readable flag time: fail closed) only when stamped favdog 'dog' at flag time."""
@@ -340,6 +378,9 @@ def apply(b, tennis_events=None, levels=None):
     lane = lane_of(b)
     if lane is None: return b
     if lane in NO_ALERT_LANES: b['alert_off'] = True                # 12/16: every row (history too) is flagged no-alert; its call is untouched
+    if b.get('src') == 'sharp' and is_tracked(lane):                # 12/19 [sharp tracked]: label only; the row's own call and size are untouched
+        b['lane'] = lane; b['lane_tier'] = 'tracked'; b['lane_why'] = TRACKED_WHY
+        return b
     if lane in PROPS_SPLIT.values(): b['lane'] = lane
     if lane in RETIRED:
         b['lane'] = lane; b['lane_tier'] = 'retired'; b['lane_why'] = RETIRED[lane]; b['retired'] = True; b['cat'] = 'paper P'
@@ -446,7 +487,7 @@ def in_record(b):
     """(True/False, why) for one bet_log row (after apply()). See section 17."""
     lane = record_lane(b)
     if lane is None or b.get('cat') in ('watch', 'sharp watch'): return False, 'watch signal: never in the record'
-    if lane not in LIVE_LANES:
+    if not counts_in_record(lane):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
                or MOVED_TO_PAPER_1218.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or 'not a live lane')
         return False, f'lane is paper or retired now ({why}); its whole history is out of the record (Sean 12/19)'
