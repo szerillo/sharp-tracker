@@ -35,6 +35,12 @@ def _ts(s):
 def _iso(t): return t.strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def _start(s):
+    """Start time as the tracker writes it (seconds included): flow_live writes '2026-12-21T03:00Z'."""
+    t = _ts(s)
+    return _iso(t) if t else s
+
+
 def is_prop(b):
     m = str(b.get('market') or '')
     return m.startswith(('prop_', 'player_')) or str(b.get('id') or '').startswith('pr:')
@@ -90,7 +96,7 @@ def candidates(bets, moves, now, logged=()):
         if not (MIN_P <= ask <= MAX_P) or not qt or (now - qt).total_seconds() > MAX_QUOTE_AGE_S: continue
         seen.add(k)
         out.append(dict(id=k, src='paper', cat='paper P', rule=LANE, sport=m.get('sport') or b.get('sport'), event_id=str(m['event_id']),
-                        game=b.get('game') or f"{m.get('away')} @ {m.get('home')}", start=m.get('start') or b.get('start'), market=m['market'],
+                        game=b.get('game') or f"{m.get('away')} @ {m.get('home')}", start=_start(b.get('start') or m.get('start')), market=m['market'],
                         side=m['side'], line=m.get('line'), flagged=_iso(now), venue='Kalshi', price=round(ask, 4), won=None,
                         bet=f"{_bet_text(m['side'], m['market'], m.get('line'))} (fade: Kalshi moved {m.get('move')} pts against a {b.get('src')} row)",
                         fade_of=b.get('id'), fade_src=b.get('src'), fade_move=m.get('move'), fade_ticker=m.get('ticker'), fade_quote_ts=m.get('now_ts'),

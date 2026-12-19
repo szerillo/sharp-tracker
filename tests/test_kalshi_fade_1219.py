@@ -30,6 +30,8 @@ class Candidates(unittest.TestCase):
         self.assertTrue(r['paper_only']); self.assertIsNone(r['won'])
         self.assertEqual(r['flagged'], ISO(NOW)); self.assertEqual(r['fade_move'], 6.0); self.assertEqual(r['fade_of'], 's:abc')
         self.assertEqual(r['id'], 'kfd:401:ml:away')
+        self.assertEqual(r['start'], ISO(NOW + dt.timedelta(hours=3)))
+        self.assertEqual(KF.candidates([row(start='2026-12-20T01:00Z')], [move()], NOW)[0]['start'], '2026-12-20T01:00:00Z')
 
     def test_dedupe_one_row_per_game_market_side(self):
         rows = [row(id='s:1'), row(id='h:2', src='sharp', cat='sharp A', flagged=ISO(NOW - dt.timedelta(minutes=20)))]
