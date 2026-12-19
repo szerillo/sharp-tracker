@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T00:29:23Z",
+ "built": "2026-12-19T00:37:23Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -744,6 +744,19 @@
      "fair": 0.577,
      "price": 1.7,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-19T00:29:23Z",
+     "mb": 40.6,
+     "fair": 0.577,
+     "price": 1.7,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-19T00:33:23Z",
+     "mb": 36.6,
+     "price": 1.72,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -751,9 +764,66 @@
    "size_u": 0.25,
    "espn": "401910142",
    "close_fair": 0.577,
-   "close_mb": 41.2,
+   "close_mb": 40.6,
    "clv": 1.2,
    "beat_fair": 0.0
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:ec59d150632cfc9bad431464a3499e16|player_rebounds|Precious Achiuwa|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "ec59d150632cfc9bad431464a3499e16",
+   "game": "Sacramento Kings @ New Orleans Pelicans",
+   "start": "2026-12-19T01:10:00Z",
+   "market": "player_rebounds",
+   "player": "Precious Achiuwa",
+   "line": 5.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.24,
+   "fair": 0.5107,
+   "ev": 14.4,
+   "pin_over": 1.91,
+   "pin_under": 1.83,
+   "pin_ts": "2026-12-19T00:37:24Z",
+   "pin_age_min": -0.0,
+   "book_ts": "2026-12-19T00:36:14Z",
+   "minutes_before": 32.6,
+   "flagged": "2026-12-19T00:37:23Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 233.0,
+    "total_tier": "high",
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 8.5,
+    "tier": "bench",
+    "line": 5.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.24,
+    "DK": 1.92,
+    "Caesars": 1.93
+   },
+   "looks": [
+    {
+     "t": "2026-12-19T00:37:23Z",
+     "mb": 32.6,
+     "fair": 0.5107,
+     "price": 2.24,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 6 of 100 (lane +0.00u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910143"
   }
  ],
  "lanes": {
