@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T01:15:02Z",
+ "built": "2026-12-19T01:24:27Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -535,7 +535,7 @@
    "best_rank": 143,
    "usd": 113,
    "paid": 0.58,
-   "ask": 0.62,
+   "ask": 0.63,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-chi-buf-2026-12-20",
    "other": null,
@@ -1075,11 +1075,7 @@
     "first": "2026-12-18T20:24:06Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 6.0,
-    "now": 48.5,
-    "state": "reversed"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910142",
    "sport": "nba",
@@ -1090,13 +1086,7 @@
    "home_name": "Minnesota Timberwolves",
    "game_start": "2026-12-19T01:00Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
    "inside_fair": false,
@@ -1185,7 +1175,7 @@
    "game_start": "2026-12-19T01:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "inside_fair": false,
    "fair_board": 0.5163,
