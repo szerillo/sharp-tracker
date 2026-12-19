@@ -109,8 +109,12 @@ def alerts(rows):
             if ok and not first:
                 # 11/18 (Sean): for CFB only rows on the board are bets; a CFB sharp push is marked as a lean, not a bet
                 nb = 'NOT A BET (CFB lean, only board rows are bets). ' if (r.get('sport') or '').lower() == 'cfb' else ''
+                try:                                                  # 12/19 [sharp tracked]: tracked lanes are counted, never bet
+                    from sharp import lane_tiers as _LT
+                    if _LT.is_tracked(f"sharp {r.get('grade')} {(r.get('sport') or '').lower()}"): nb = 'TRACKED, NOT A BET (counted in the record only). '
+                except Exception: pass
                 kw = f"WARNING: Kalshi moved {r['kalshi_against'].get('move')} pts the other way. " if r.get('kalshi_against') else ''
-                ntfy(f"{'CFB lean, not a bet' if nb else 'Sharp'}: {r['bet']}", f"{nb}{kw}{r['title']} · {when}\n{r['n_accounts']} sharp account{'s' if r['n_accounts'] != 1 else ''}, ${r['usd']:,}\nSharps paid {c(r['paid'])}, ask now {c(r['ask'])}",
+                ntfy(f"{('Tracked, not a bet' if nb.startswith('TRACKED') else 'CFB lean, not a bet') if nb else 'Sharp'}: {r['bet']}", f"{nb}{kw}{r['title']} · {when}\n{r['n_accounts']} sharp account{'s' if r['n_accounts'] != 1 else ''}, ${r['usd']:,}\nSharps paid {c(r['paid'])}, ask now {c(r['ask'])}",
                      r['link'], 'chart_with_upwards_trend')
             s['flag'] = int(NOW) if ok or first else None
             if not (ok or first): del st[r['cond']]

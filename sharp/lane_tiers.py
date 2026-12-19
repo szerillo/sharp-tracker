@@ -199,8 +199,8 @@ LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
 
 # 18. 12/19 (Sean, [sharp tracked]: "turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend ... put
 # sizing as paper"). A third lane status, TRACKED: counted in THE RECORD exactly like a live lane (whole history, 1u flat; section 17) but
-# real-money size 0, never alerted as a bet and never auto-bet (bet_log size_units -> 0; the Mac-side autobet_scope / place_lock refuse any
-# row whose lane_tier is 'tracked' or whose rec_lane is in record_lanes.tracked). The board shows it as PAPER-style sizing: the blue pause
+# real-money size 0, never alerted as a bet (sharp_live pushes say 'TRACKED, NOT A BET') and never auto-bet (bet_log size_units -> 0;
+# the Mac-side autobet_scope / place_lock refuse any row whose lane_tier is 'tracked'). The board shows it as PAPER-style sizing: the blue pause
 # flag with the word TRACKED. Tracked lanes are NOT in LIVE_LANES, so nothing that reads LIVE_LANES can treat them as bettable.
 # Which lanes: every sharp-flag lane (grade A / B / C x sport) that is not live and not NHL: NFL, college football, NBA A and C, college
 # basketball (men's and women's), any other sport that shows up later. NHL sharp lanes stay paper; soccer A/B and NBA B stay live (bet).
@@ -218,8 +218,9 @@ TRACKED_FROM = '2026-12-19T09:00:00Z'
 def is_tracked(lane):
     """True for a TRACKED lane (section 18): a sharp-flag lane '<sharp A|B|C> <sport>' that is not live, not NHL, not excluded."""
     if not TRACKED_ON or not isinstance(lane, str) or lane in LIVE_LANES or lane in TRACKED_EXCLUDE: return False
+    if lane in NO_ALERT_LANES or lane in RETIRED or lane in MOVED_TO_PAPER or lane in MOVED_TO_PAPER_1216 or lane in MOVED_TO_PAPER_1217 or lane in MOVED_TO_PAPER_1218: return False
     g, _, sp = lane.rpartition(' ')
-    return g in TRACKED_GRADES and bool(sp) and sp not in TRACKED_EXCLUDE_SPORTS
+    return g in TRACKED_GRADES and bool(sp) and sp == sp.lower() and sp not in ('none', 'null', '?') and sp not in TRACKED_EXCLUDE_SPORTS
 
 
 TRACKED_LANES = frozenset(l for l in (f'{g} {sp}' for g in TRACKED_GRADES for sp in TRACKED_SPORTS_KNOWN) if is_tracked(l))

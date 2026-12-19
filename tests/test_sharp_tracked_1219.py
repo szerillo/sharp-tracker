@@ -20,7 +20,7 @@ class Tracked(unittest.TestCase):
             self.assertEqual(LT.lane_status(lane), 'paper', lane)
         for lane in ('sharp A soccer', 'sharp B soccer', 'sharp B nba'):
             self.assertEqual(LT.lane_status(lane), 'live', lane)
-        for lane in ('sharp watch nba', 'kalshi_nhl_flow', 'nba_momentum', None, 'sharp A'):
+        for lane in ('sharp watch nba', 'kalshi_nhl_flow', 'nba_momentum', None, 'sharp A', 'sharp A None', 'sharp A NFL', 'sharp A none'):
             self.assertFalse(LT.is_tracked(lane), lane)
 
     def test_tracked_never_live(self):
