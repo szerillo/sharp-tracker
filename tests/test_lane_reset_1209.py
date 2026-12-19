@@ -39,7 +39,7 @@ class Gate(unittest.TestCase):
 
     def test_live_lanes_match_the_committed_decision_table(self):
         D = json.load(open(os.path.join(ROOT, 'data', 'research', 'lane_reset_1209.json')))
-        self.assertEqual(sorted(LT.LIVE_LANES), sorted(((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | (set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210)) | {'tennis_serve_fav'}) - set(LT.MOVED_TO_PAPER_1216) - (set(LT.MOVED_TO_PAPER_1217) - set(LT.RELIVE_1217)) | set(LT.PILOT_1217) | set(LT.LIVE_1218)))   # 12/18: + NFL rain under   # 12/17 later: assists re-live + 3 pilots   # 12/17: 3 lanes -> paper   # 12/16 go 1-3: flow -> paper   # 12/9 23:40: + serve fav (ATP/WTA main)   # 12/9: Sean's move-to-paper call + 3 prop lanes live
+        self.assertEqual(sorted(LT.LIVE_LANES), sorted((((set(D['live_set']) - set(LT.MOVED_TO_PAPER)) | (set(LT.PROPS_LIVE_1209) - set(LT.PROPS_TO_PAPER_1210)) | {'tennis_serve_fav'}) - set(LT.MOVED_TO_PAPER_1216) - (set(LT.MOVED_TO_PAPER_1217) - set(LT.RELIVE_1217)) | set(LT.PILOT_1217) | set(LT.LIVE_1218)) - set(LT.MOVED_TO_PAPER_1218)))   # 12/18 8 PM: NBA under small-drop slice -> paper   # 12/18: + NFL rain under   # 12/17 later: assists re-live + 3 pilots   # 12/17: 3 lanes -> paper   # 12/16 go 1-3: flow -> paper   # 12/9 23:40: + serve fav (ATP/WTA main)   # 12/9: Sean's move-to-paper call + 3 prop lanes live
 
     def test_live_set_is_pre_reset_live_plus_two_promotions_minus_the_two_curves(self):
         """Check (b), 12/9 correction: LIVE_LANES = the lanes live before the reset (read off main's board, recorded in the decision table)
@@ -52,6 +52,7 @@ class Gate(unittest.TestCase):
         want -= set(LT.MOVED_TO_PAPER_1217)                         # 12/17 (Sean): nhl_pl_dog_bigml, nfl_pass_td_gap, nhl_assists_gap -> paper
         want |= set(LT.RELIVE_1217) | set(LT.PILOT_1217)            # 12/17 later (Sean): assists re-live (Shin), three 0.1u pilots
         want |= set(LT.LIVE_1218)                                   # 12/18 (Sean): NFL rain under live 0.25u
+        want -= set(LT.MOVED_TO_PAPER_1218)                         # 12/18 (Sean): nba_under_good_home_over_small -> paper
         self.assertEqual(set(LT.LIVE_LANES), want)
         self.assertNotIn('nhl_p3_under_curve', LT.LIVE_LANES); self.assertNotIn('stale_book', LT.LIVE_LANES)
         for lane in LT.LIVE_LANES:                                  # tennis: ATP/WTA main draw only (12/9 23:40 ET)
