@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T22:39:06Z",
+ "built": "2026-12-19T22:46:57Z",
  "rows": [
   {
    "cond": "0x01be24ea8944f9bbcc7a3d3de174f4be1b000000000000000000000000000000",
@@ -241,7 +241,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.5298,
@@ -290,7 +290,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": 0.4831,
    "inside_fair": false,
@@ -341,7 +341,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -678,8 +678,7 @@
    "game_start": "2026-12-20T18:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi move",
-    "big money"
+    "Kalshi move"
    ],
    "cancel": [
     "Kalshi move"
@@ -920,7 +919,7 @@
    "best_rank": 43,
    "usd": 144,
    "paid": 0.4,
-   "ask": 0.39,
+   "ask": 0.41,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-por-cha-2026-12-19",
    "other": {
@@ -929,7 +928,7 @@
     "usd": 618,
     "first": "2026-12-19T06:53:09Z"
    },
-   "exit_bid": 0.38,
+   "exit_bid": 0.4,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910145",
@@ -948,7 +947,7 @@
    "money_with": true,
    "grade": "watch",
    "fair_board": 0.391,
-   "inside_fair": true,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -1341,6 +1340,14 @@
     "usd": 618
    }
   },
+  "401910145:nba_momentum:spread": {
+   "with": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 3517
+   },
+   "against": null
+  },
   "401910145:nba_momentum:total": {
    "with": null,
    "against": {
@@ -1455,6 +1462,13 @@
     "n": 1,
     "best_rank": 56,
     "usd": 980
+   }
+  },
+  "401910145|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 3517
    }
   },
   "401910146|total": {
