@@ -1,17 +1,18 @@
 {
  "job": "prices-snap",
- "built": "2026-12-19T20:09:38Z",
+ "built": "2026-12-19T20:30:05Z",
  "sources": {
   "Pinnacle": {
-   "requests": 6,
-   "failed": 0,
-   "share": 0.0,
-   "failing": false,
+   "requests": 10,
+   "failed": 5,
+   "share": 0.5,
+   "failing": true,
    "outcomes": {
-    "ok": 6
+    "blocked": 5,
+    "ok": 5
    },
    "last_ok": "2026-12-19T20:09:38Z",
-   "stale_since": null
+   "stale_since": "2026-12-19T20:30:05Z"
   },
   "Action Network": {
    "requests": 36,
@@ -22,20 +23,22 @@
     "ok": 21,
     "http_error": 15
    },
-   "last_ok": "2026-12-19T20:09:38Z",
+   "last_ok": "2026-12-19T20:30:05Z",
    "stale_since": null
   },
   "ESPN": {
-   "requests": 10,
+   "requests": 9,
    "failed": 0,
    "share": 0.0,
    "failing": false,
    "outcomes": {
-    "ok": 10
+    "ok": 9
    },
-   "last_ok": "2026-12-19T20:09:38Z",
+   "last_ok": "2026-12-19T20:30:05Z",
    "stale_since": null
   }
  },
- "failing": []
+ "failing": [
+  "Pinnacle"
+ ]
 }
