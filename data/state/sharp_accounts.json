@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T00:58:57Z",
+ "built": "2026-12-19T01:07:18Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -118,7 +118,7 @@
    "game_start": "2026-12-19T00:30Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "watch",
    "fair_board": 0.4005,
    "inside_fair": null,
@@ -164,10 +164,6 @@
    "home_name": "Detroit Pistons",
    "game_start": "2026-12-19T00:30Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back",
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -191,7 +187,7 @@
    "best_rank": 49,
    "usd": 270,
    "paid": 0.55,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-mil-2026-12-18",
    "other": null,
@@ -1046,9 +1042,6 @@
    "home_name": "Boston Celtics",
    "game_start": "2026-12-19T00:30Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -1072,7 +1065,7 @@
    "best_rank": 40,
    "usd": 2556,
    "paid": 0.53,
-   "ask": 0.51,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
    "other": {
@@ -1081,7 +1074,7 @@
     "usd": 2648,
     "first": "2026-12-18T20:24:06Z"
    },
-   "exit_bid": 0.5,
+   "exit_bid": null,
    "kalshi_against": {
     "move": 6.0,
     "now": 48.5,
@@ -1126,7 +1119,7 @@
    "best_rank": 49,
    "usd": 535,
    "paid": 0.72,
-   "ask": 0.72,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phx-mil-2026-12-18",
    "other": {
@@ -1135,7 +1128,7 @@
     "usd": 598,
     "first": "2026-12-19T00:00:25Z"
    },
-   "exit_bid": 0.71,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910141",
@@ -1151,7 +1144,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.6881,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -1170,7 +1163,7 @@
    "best_rank": 49,
    "usd": 6484,
    "paid": 0.55,
-   "ask": 0.55,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-min-2026-12-18",
    "other": {
@@ -1179,7 +1172,7 @@
     "usd": 6457,
     "first": "2026-12-19T00:19:39Z"
    },
-   "exit_bid": 0.54,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910142",
@@ -1446,18 +1439,6 @@
     "best_rank": 132,
     "usd": 113
    }
-  },
-  "401910141:xch_homedog_fade:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 535
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 598
-   }
   }
  },
  "by_event": {
@@ -1548,94 +1529,6 @@
     "usd": 2142
    }
   },
-  "401910134|ml": {
-   "home": {
-    "n": 2,
-    "best_rank": 58,
-    "usd": 11256
-   },
-   "away": {
-    "n": 1,
-    "best_rank": 75,
-    "usd": 45799
-   }
-  },
-  "401910134|spread": {
-   "away": {
-    "n": 2,
-    "best_rank": 110,
-    "usd": 38808
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 112,
-    "usd": 28163
-   }
-  },
-  "401910141|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 535
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 598
-   }
-  },
-  "401910141|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 270
-   }
-  },
-  "401910142|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 2556
-   },
-   "away": {
-    "n": 3,
-    "best_rank": 43,
-    "usd": 2648
-   }
-  },
-  "401910142|spread": {
-   "away": {
-    "n": 2,
-    "best_rank": 49,
-    "usd": 6484
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 112,
-    "usd": 6457
-   }
-  },
-  "401910143|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 5166
-   }
-  },
-  "401910144|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 264
-   }
-  },
-  "401910144|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 1069
-   }
-  },
   "401910145|ml": {
    "home": {
     "n": 1,
@@ -1676,27 +1569,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 113
-   }
-  },
-  "401874295|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 222
-   }
-  },
-  "401922515|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 120
-   }
-  },
-  "401922514|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 698
    }
   },
   "401911342|total": {
