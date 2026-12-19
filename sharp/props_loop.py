@@ -11,7 +11,7 @@ Otherwise an iteration runs props_live when an NBA / NHL / NFL game in data/<spo
 (default 65; props_live itself prices a game only 9-60 minutes out). The loop exits early once nothing starts within that horizon, so a
 run fired outside the slate costs seconds and no Odds API credits.
 Pushes when the open rows change (new or gone), else every 10 minutes as a heartbeat. Each iteration appends a timing line to data/state/props_cycle.jsonl (start, end, push, rows new / open) for the latency read.
-Usage: python3 sharp/props_loop.py  (env: ODDS_API_KEY; optional PROPS_EVERY, PROPS_LOOP_MIN, PROPS_LOOKAHEAD_MIN, PROPS_NO_PUSH)"""
+Usage: python3 sharp/props_loop.py  (env: ODDS_API_KEY; optional PROPS_EVERY, PROPS_FAST_EVERY, PROPS_FAST=0, PROPS_LOOP_MIN, PROPS_LOOKAHEAD_MIN, PROPS_NO_PUSH)"""
 import datetime as dt, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -21,6 +21,12 @@ FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/sta
          'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl']   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl', 'mlb')      # 12/17: + mlb for the paper strikeouts lane (skipped while data/mlb/schedule.json is absent)
+# 12/19 (Sean): check every PROPS_FAST_EVERY (120 s) instead of PROPS_EVERY while a live-props game (props_live PLAN: NBA / NHL / NFL)
+# starts 45-61 minutes from now, i.e. its first ~15 minutes inside props_live's 1-hour window. Read from data/<sport>/schedule.json only
+# (no extra Odds API calls). PROPS_FAST=0 disables; never fast when the Odds API credits left are known and below FAST_MIN_CREDITS.
+FAST_SPORTS = ('nba', 'nhl', 'nfl')
+FAST_WINDOW = (45, 61)
+FAST_MIN_CREDITS = 200_000
 
 
 def utc(): return dt.datetime.now(dt.timezone.utc)
@@ -35,16 +41,16 @@ def parse(s):
     return dt.datetime.fromisoformat(s)
 
 
-def games_soon(now, horizon_min, root=ROOT):
-    """Starts within (now, now + horizon] across the props sports (data/<sport>/schedule.json)."""
+def games_soon(now, horizon_min, root=ROOT, sports=SPORTS, lo_min=0):
+    """Starts within (now + lo_min, now + horizon] across the props sports (data/<sport>/schedule.json)."""
     n = 0
-    for sp in SPORTS:
+    for sp in sports:
         try: S = json.load(open(os.path.join(root, 'data', sp, 'schedule.json')))
         except Exception: continue
         for e in S.values():
             try: st = parse(e['start'])
             except Exception: continue
-            if now < st <= now + dt.timedelta(minutes=horizon_min): n += 1
+            if now + dt.timedelta(minutes=lo_min) < st <= now + dt.timedelta(minutes=horizon_min): n += 1
     return n
 
 
@@ -77,7 +83,18 @@ def push(msg):
     print('[props_loop] push failed after 5 tries'); return False
 
 
-def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes=55, lookahead=65, root=ROOT, heartbeat=600):
+def fast_due(now, root=ROOT, window=FAST_WINDOW):
+    """12/19: an NBA / NHL / NFL game starts 45-61 minutes from now (its first ~15 minutes in props_live's 1-hour window)."""
+    return games_soon(now, window[1], root, sports=FAST_SPORTS, lo_min=window[0]) > 0
+
+
+def fast_allowed(env, credits):
+    """12/19: fast interval on unless PROPS_FAST=0, or the credits left are known and below FAST_MIN_CREDITS."""
+    if env.get('PROPS_FAST', '1') == '0': return False
+    return not (credits is not None and credits < FAST_MIN_CREDITS)
+
+
+def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes=55, lookahead=65, root=ROOT, heartbeat=600, fast_every=None):
     end = now_fn() + dt.timedelta(minutes=minutes); cycles = []; last_push = None
     while now_fn() < end:
         t0 = now_fn()
@@ -99,7 +116,9 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
         rec['pushed'] = iso(last_push) if pushed else None
         cycles.append(rec)
         print(f"[props_loop] {rec}")
-        left = every - (now_fn() - t0).total_seconds()
+        step = fast_every if (fast_every and fast_every < every and fast_due(now_fn(), root)) else every   # 12/19: 2-min checks in a game's first 15 min
+        rec['every'] = step
+        left = step - (now_fn() - t0).total_seconds()
         if left > 0 and now_fn() + dt.timedelta(seconds=left) < end: sleep_fn(left)
         elif now_fn() + dt.timedelta(seconds=max(left, 0)) >= end: break
     return cycles
@@ -126,11 +145,13 @@ def main():
     e = os.environ
     push_fn = (lambda m: False) if e.get('PROPS_NO_PUSH') else push
     c0, t0 = credits_left(), utc()
+    fast = int(e.get('PROPS_FAST_EVERY', 120)) if fast_allowed(e, c0) else None
     cycles = loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
-                  lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)))
+                  lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)), fast_every=fast)
     if any(not c.get('idle') for c in cycles or []):     # a slate loop ran: log the credits it used (one line per job run)
         c1 = credits_left()
-        rec = dict(kind='credits', start=iso(t0), end=iso(utc()), every=int(e.get('PROPS_EVERY', 240)), checks=len(cycles),
+        rec = dict(kind='credits', start=iso(t0), end=iso(utc()), every=int(e.get('PROPS_EVERY', 240)), fast_every=fast,
+                   fast_checks=sum(1 for c in cycles if c.get('every') == fast and fast), checks=len(cycles),
                    remaining_before=c0, remaining_after=c1, used=(c0 - c1) if (c0 is not None and c1 is not None) else None)
         with open(CYCLE, 'a') as f: f.write(json.dumps(rec) + '\n')
         print(f'[props_loop] {rec}')
