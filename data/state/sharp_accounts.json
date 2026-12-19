@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T02:57:01Z",
+ "built": "2026-12-19T03:04:33Z",
  "rows": [
   {
    "cond": "0x010c8b5eebd1e4b5ab5942c649f4e90b2f000000000000000000000000000000",
@@ -207,7 +207,7 @@
    "best_rank": 132,
    "usd": 1928,
    "paid": 0.37,
-   "ask": 0.4,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-nyi-las-2026-12-18",
    "other": null,
@@ -223,7 +223,7 @@
    "game_start": "2026-12-19T03:00Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.3753,
@@ -489,6 +489,51 @@
     "q": {
      "Novig": 0.4323,
      "Kalshi": 0.4472
+    }
+   }
+  },
+  {
+   "cond": "0x013ca7d4d5ab0b75899616bcb8510b6f18000000000000000000000000000000",
+   "slug": "nba-orl-atl-2026-12-19",
+   "title": "Magic vs. Hawks",
+   "mtype": "total",
+   "start": "2026-12-20T00:00:00Z",
+   "bet": "Under 218.5",
+   "side": "Under",
+   "flagged": "2026-12-19T03:01:38Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 123,
+   "paid": 0.54,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-atl-2026-12-19",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910146",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "ATL",
+   "away_name": "Orlando Magic",
+   "home_name": "Atlanta Hawks",
+   "game_start": "2026-12-20T00:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-19T02:30:20Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.5724,
+     "Kalshi": 0.6069
     }
    }
   },
@@ -1316,47 +1361,47 @@
  "record": {
   "by_fair": {
    "inside": {
-    "n": 29,
-    "won": 17,
+    "n": 30,
+    "won": 18,
     "units": -1.48,
-    "clv": -0.36
+    "clv": -0.37
    },
    "outside": {
-    "n": 272,
+    "n": 273,
     "won": 139,
-    "units": -1.85,
-    "clv": 0.05
+    "units": -2.13,
+    "clv": 0.07
    }
   },
-  "n": 824,
-  "won": 405,
-  "units": -16.0,
+  "n": 828,
+  "won": 407,
+  "units": -16.28,
   "by_grade": {
    "A": {
-    "n": 539,
-    "won": 251,
+    "n": 541,
+    "won": 253,
     "units": -16.19,
     "clv": 0.07
    },
    "B": {
-    "n": 184,
+    "n": 185,
     "won": 107,
-    "units": 2.28,
-    "clv": -0.65
+    "units": 2.0,
+    "clv": -0.62
    },
    "watch": {
-    "n": 101,
+    "n": 102,
     "won": 47,
     "units": -2.09,
     "clv": -0.02
    }
   },
-  "units_1u": -20.9,
+  "units_1u": -20.48,
   "clv": -0.09,
-  "n_venue": 462,
-  "units_venue": -6.07,
-  "clv_venue": 1.01,
-  "clv_poly_same": -0.33
+  "n_venue": 465,
+  "units_venue": -6.32,
+  "clv_venue": 1.02,
+  "clv_poly_same": -0.31
  },
  "sys_tags": {
   "401873135:nfl_fade_fav_bye": {
@@ -1499,18 +1544,18 @@
     "usd": 144
    }
   },
+  "401910146|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 123
+   }
+  },
   "401910148|ml": {
    "home": {
     "n": 1,
     "best_rank": 104,
     "usd": 256
-   }
-  },
-  "401892960|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 132,
-    "usd": 1928
    }
   },
   "401892962|ml": {
