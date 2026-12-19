@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T20:27:03Z",
+ "built": "2026-12-19T20:38:29Z",
  "rows": [
   {
    "cond": "0x01fed8428ee7c6402799b932f63302422c000000000000000000000000000000",
@@ -147,7 +147,7 @@
    "game_start": "2026-12-19T20:00Z",
    "side_std": "under",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "B",
    "inside_fair": false,
    "fair_board": 0.5021,
@@ -169,7 +169,7 @@
    "best_rank": 197,
    "usd": 395,
    "paid": 0.45,
-   "ask": 0.46,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-utah-edm-2026-12-19",
    "other": null,
@@ -188,7 +188,7 @@
    "money_with": true,
    "grade": "A",
    "fair_board": 0.4813,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-19T19:49:08Z",
     "fair": 0.4813,
@@ -536,7 +536,7 @@
    "best_rank": 104,
    "usd": 106,
    "paid": 0.64,
-   "ask": 0.66,
+   "ask": 0.65,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lal-den-2026-12-19",
    "other": null,
@@ -1254,8 +1254,8 @@
    "link": "https://polymarket.us/event/nba-okc-atl-2026-12-20",
    "other": null,
    "kalshi_against": {
-    "move": 7.5,
-    "now": 46.0,
+    "move": 8.0,
+    "now": 46.5,
     "state": "held"
    },
    "logged": true,
@@ -1338,10 +1338,10 @@
  "record": {
   "by_fair": {
    "inside": {
-    "n": 30,
-    "won": 18,
-    "units": -1.48,
-    "clv": -0.37
+    "n": 31,
+    "won": 19,
+    "units": -1.13,
+    "clv": -0.33
    },
    "outside": {
     "n": 278,
@@ -1350,15 +1350,15 @@
     "clv": 0.05
    }
   },
-  "n": 843,
-  "won": 417,
-  "units": -15.01,
+  "n": 845,
+  "won": 418,
+  "units": -15.0,
   "by_grade": {
    "A": {
-    "n": 547,
-    "won": 258,
-    "units": -15.42,
-    "clv": 0.08
+    "n": 549,
+    "won": 259,
+    "units": -15.41,
+    "clv": 0.06
    },
    "B": {
     "n": 188,
@@ -1373,11 +1373,11 @@
     "clv": 0.12
    }
   },
-  "units_1u": -16.07,
-  "clv": -0.07,
-  "n_venue": 472,
-  "units_venue": -6.07,
-  "clv_venue": 1.01,
+  "units_1u": -15.69,
+  "clv": -0.08,
+  "n_venue": 473,
+  "units_venue": -5.81,
+  "clv_venue": 0.99,
   "clv_poly_same": -0.33
  },
  "sys_tags": {
@@ -1634,13 +1634,6 @@
     "usd": 727
    }
   },
-  "401892963|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 197,
-    "usd": 395
-   }
-  },
   "401892964|ml": {
    "away": {
     "n": 1,
@@ -1660,13 +1653,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 542
-   }
-  },
-  "401874297|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 115
    }
   },
   "401874298|total": {
