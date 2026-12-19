@@ -365,16 +365,25 @@ def main():
     sys.path.insert(0, os.path.join(ROOT, 'loggers'))
     import flashscore_tennis as FSR                                         # 12/10: third results source (loggers/flashscore_tennis.py)
     FSRES = FSR.load_results(os.path.join(TD, 'flashscore_results.jsonl'))
+    # 11/19: x: matches (Challenger / ITF, not on ESPN) are graded from Kalshi match-winner settlements (sharp/tennis_kalshi_results.py);
+    # 12/19: built before the first-set grading too, which now also reads Kalshi's set-1 settlements at every level (Challenger / ITF)
+    import sharp.tennis_kalshi_results as KR
+    try: KR.build()
+    except Exception as e_: print(f'[tennis] Kalshi results not refreshed: {e_}')
+    KRES = KR.load(); KSET1 = KR.load_set1()
     graded = []; closes = pin_closes({ev for ev in paper})
     for ev, p in paper.items():
         if ts(p['start']) > NOW: continue
         r = res.get(ev); won = None; src = None
+        hn, an = (p.get('fav_name'), p.get('opp_name')) if p.get('fav') == 'home' else (p.get('opp_name'), p.get('fav_name'))
         if r and r.get('first_set_complete') and r.get('first_set_winner'):
             won = (r['first_set_winner'] == 'p1') == (p['fav'] == 'home'); src = 'ESPN'
-        elif p.get('kalshi_set1'):
+        if won is None:                                                     # 12/19: Kalshi set-1 settlements by player names, every level (no network call)
+            k1 = KR.set1_side(hn, an, p['start'], KSET1)
+            if k1: won = (k1 == 'p1') == (p['fav'] == 'home'); src = 'Kalshi'
+        if won is None and p.get('kalshi_set1'):                            # the row's own ticker: one API call, only while still ungraded
             won = kalshi_result(p['kalshi_set1']); src = 'Kalshi' if won is not None else None
         if won is None:                                                     # 12/10 (Sean): Flashscore covers Challenger / ITF too
-            hn, an = (p.get('fav_name'), p.get('opp_name')) if p.get('fav') == 'home' else (p.get('opp_name'), p.get('fav_name'))
             fs_ = FSR.first_set_side(hn, an, p['start'], FSRES)
             if fs_: won = fs_ == p['fav']; src = 'Flashscore'
         if won is None: continue
@@ -394,11 +403,7 @@ def main():
                     k = (r['event_id'], r['side'])
                     if k not in mclose or r['ts'] > mclose[k]['ts']: mclose[k] = r
             except (EOFError, OSError): pass
-    # 11/19: x: matches (Challenger / ITF, not on ESPN) are graded from Kalshi match-winner settlements (sharp/tennis_kalshi_results.py)
-    import sharp.tennis_kalshi_results as KR
-    try: KR.build()
-    except Exception as e_: print(f'[tennis] Kalshi results not refreshed: {e_}')
-    KRES = KR.load()
+    # Kalshi match-winner settlements (KRES) were built above, before the first-set grading
     def grade_match(paper_):
         out = []
         for ev, p in paper_.items():

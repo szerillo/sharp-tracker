@@ -18,7 +18,7 @@ import json, os, re, sys, unicodedata, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 TD = os.path.join(ROOT, 'data', 'tennis')
 MATCHES = os.path.join(TD, 'flashscore_matches.json'); RESULTS = os.path.join(TD, 'flashscore_results.jsonl')
-MAX_TRIES = 6; MAX_TARGETS = 120; AFTER_H = 2.5; KEEP_DAYS = 4
+MAX_TRIES = 6; MAX_TARGETS = 120; AFTER_H = 2.5; KEEP_DAYS = 4; SCHED_FALLBACK_H = 10
 FINAL = re.compile(r'(?i)^(finished|after|retired|walkover|w\.o\.|awarded|cancelled|abandoned)')
 
 
@@ -67,13 +67,19 @@ def merge(listing, M, t_now):
         st = listing_start(r.get('time'), seen_at)
         if st and not m.get('start'): m['start'] = st
         if 'event__match--live' in (r.get('cls') or '') and not m.get('live_seen'): m['live_seen'] = seen_at
+        if 'event__match--scheduled' in (r.get('cls') or ''): m['sched_seen'] = True
     cut = (t_now - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%dT%H:%M:%SZ')
     for k in [k for k, m in M.items() if m['first_seen'] < cut]: del M[k]
     def due(m):
         if m.get('final') or m['tries'] >= MAX_TRIES or level_of(m.get('category'), m.get('tournament')) == 'Doubles': return False
+        # 12/19: a row with no listing time and never seen live (finished when first listed, or a page-format change: the 12/17
+        # redesign stranded 499 rows this way, incl. every Challenger set-1 pick) falls back to when it was first listed; a row that
+        # was listed as scheduled waits SCHED_FALLBACK_H so its few reads are not spent before the match is played
         t0 = m.get('start') or m.get('live_seen')
-        return bool(t0) and (t_now - dt.datetime.fromisoformat(t0.replace('Z', '+00:00'))).total_seconds() >= AFTER_H * 3600
-    T = sorted((m for m in M.values() if due(m)), key=lambda m: (m['tries'], m.get('start') or ''))[:MAX_TARGETS]
+        wait = AFTER_H
+        if not t0: t0 = m.get('first_seen'); wait = SCHED_FALLBACK_H if m.get('sched_seen') else AFTER_H
+        return bool(t0) and (t_now - dt.datetime.fromisoformat(t0.replace('Z', '+00:00'))).total_seconds() >= wait * 3600
+    T = sorted((m for m in M.values() if due(m)), key=lambda m: (m['tries'], m.get('start') or m.get('first_seen') or ''))[:MAX_TARGETS]
     return [dict(mid=m['mid'], url=m['url']) for m in T]
 
 
@@ -164,6 +170,10 @@ def main(argv):
     if mode == 'merge':
         M = load_json(MATCHES, {}); L = load_json(argv[1], {})
         if not (L.get('rows') or []): print('[flashscore] empty listing: nothing merged'); return 3
+        rows = [r for r in L['rows'] if 'doubles' not in (r.get('cls') or '')]
+        if len(rows) >= 20 and not any(listing_start(r.get('time'), L.get('at') or '1970-01-01T00:00:00Z') for r in rows) and not any(r.get('home') for r in rows):
+            print(f'[flashscore] {len(rows)} singles rows but no start time and no player name read: the page layout changed (loggers/flashscore_extract.mjs)')
+            return 5                                                       # 12/19: fail loud (red run + phone alert) instead of silently reading nothing
         T = merge(L, M, now())
         json.dump(M, open(MATCHES, 'w'), separators=(',', ':'), sort_keys=True)
         json.dump(dict(targets=T), open(argv[2], 'w'))

@@ -51,7 +51,8 @@ PROMOTED = {
     'tennis_serve_fav': dict(cat='tennis', levels=TENNIS_LIVE_LEVELS, start_from=TENNIS_RESUME_FROM),
 }
 K_SERIES = {'KXATPMATCH': 'ATP main', 'KXWTAMATCH': 'WTA main', 'KXATPSETWINNER': 'ATP main', 'KXWTASETWINNER': 'WTA main',
-            'KXATPCHALLENGERMATCH': 'Challenger', 'KXWTACHALLENGERMATCH': 'Challenger', 'KXITFMATCH': 'ITF', 'KXITFWMATCH': 'ITF'}
+            'KXATPCHALLENGERMATCH': 'Challenger', 'KXWTACHALLENGERMATCH': 'Challenger', 'KXITFMATCH': 'ITF', 'KXITFWMATCH': 'ITF',
+            'KXATPCHALLENGERSETWINNER': 'Challenger', 'KXWTACHALLENGERSETWINNER': 'Challenger', 'KXITFSETWINNER': 'ITF', 'KXITFWSETWINNER': 'ITF'}   # 12/19: set-1 series below tour level
 # 5. NHL props split (by market) into two lanes; nhl_prop_under_gap stops being a lane of its own
 PROPS_SPLIT = {'player_total_saves': 'nhl_saves_under_gap', 'player_shots_on_goal': 'nhl_sog_under_gap'}
 PAPER_CANDIDATES = ()   # 12/9 23:25 ET (Sean): the three backtest candidates are live now (PROPS_LIVE_1209)
@@ -298,7 +299,9 @@ def load_tennis_levels(root):
             lv = K_SERIES.get(t.split('-')[0])
             if not lv or m.get('sport') != 'tennis': continue
             if 'qualif' in str(m.get('title') or '').lower(): lv = 'Qualifying'
-            ev = str(m.get('event_id')); K[ev] = lv if K.get(ev) in (None, lv) else 'Unknown'      # series disagree -> Unknown (paper)
+            ev = str(m.get('event_id'))
+            if 'Qualifying' in (K.get(ev), lv): K[ev] = 'Qualifying'; continue      # 12/19: one market titled qualifying (set-1 titles often are not): the lower level wins
+            K[ev] = lv if K.get(ev) in (None, lv) else 'Unknown'      # series disagree -> Unknown (paper)
     except Exception: pass
     H = {}
     try:

@@ -30,7 +30,7 @@ PIN = "https://guest.api.arcadia.pinnacle.com/0.1"; KAPI = "https://api.election
 from sharp import tennis_timing as timing
 HORIZON_H = 36
 K_MATCH = ['KXATPMATCH', 'KXWTAMATCH', 'KXATPCHALLENGERMATCH', 'KXWTACHALLENGERMATCH', 'KXITFMATCH', 'KXITFWMATCH']
-K_SET = ['KXATPSETWINNER', 'KXWTASETWINNER']
+K_SET = ['KXATPSETWINNER', 'KXWTASETWINNER', 'KXATPCHALLENGERSETWINNER', 'KXWTACHALLENGERSETWINNER', 'KXITFSETWINNER', 'KXITFWSETWINNER']   # 12/19: Kalshi lists set 1 below tour level too (quotes + a set-1 ticker for grading)
 NOVIG_TYPES = {'MONEY': 'ml', 'FIRST_SET_MONEYLINE': '1s_ml', 'SPREAD': 'spread', 'TOTAL': 'total'}
 STATS = collections.Counter(); T0 = time.time()
 ROUND_RE = r'\s+(Round of \d+|\d+(st|nd|rd|th) Qualifying Round|Qualif\w*.*|Quarter\w*.*|Semi\w*.*|Final.*|Round \d+.*|R\d+)$'

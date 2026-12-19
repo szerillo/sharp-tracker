@@ -10,6 +10,10 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 OUT = os.path.join(ROOT, 'data', 'tennis', 'kalshi_match_results.json')
 KAPI = 'https://api.elections.kalshi.com/trade-api/v2'
 SERIES = ('KXATPCHALLENGERMATCH', 'KXWTACHALLENGERMATCH', 'KXATPMATCH', 'KXWTAMATCH')
+# 12/19 (Sean: "are the records updating for the Challenger set 1 bets?"): 30 Challenger first-set paper rows sat ungraded because the
+# only first-set sources were ESPN (tour only), a Kalshi ticker logged with the row (tour set series only) and Flashscore (its listing
+# reader broke 12/17). Kalshi lists set winners for Challenger / ITF too: their SET 1 settlements are stored under 'set1' (same format).
+SET1_SERIES = ('KXATPSETWINNER', 'KXWTASETWINNER', 'KXATPCHALLENGERSETWINNER', 'KXWTACHALLENGERSETWINNER', 'KXITFSETWINNER', 'KXITFWSETWINNER')
 FIRST = '2026-10-25'          # the tennis paper logs start in late October
 
 
@@ -25,6 +29,7 @@ def get(u, tries=4):
 
 def norm(s):
     s = unicodedata.normalize('NFKD', s or '').encode('ascii', 'ignore').decode().lower()
+    s = re.sub(r'\bn/a\b', ' ', s)              # 12/19: feed names like 'Moise Kouame N/A' (the 'a' became the surname)
     return [t for t in re.sub(r'[^a-z\s-]', ' ', s).replace('-', ' ').split() if t]
 
 
@@ -41,31 +46,51 @@ def same_player(a, b):
 
 def build(since=None):
     D = json.load(open(OUT)) if os.path.exists(OUT) else {'events': {}}
-    E = D.get('events', {})
+    E = D.get('events', {}); S1 = D.get('set1', {})
     start = since or (D.get('built', FIRST + 'T00:00:00Z')[:10])
     t0 = int((dt.datetime.fromisoformat(start).replace(tzinfo=dt.timezone.utc) - dt.timedelta(days=1)).timestamp())
+    t_first = int(dt.datetime.fromisoformat(FIRST).replace(tzinfo=dt.timezone.utc).timestamp())
+    done = set(D.get('set1_series_done') or [])          # set series already backfilled from FIRST (a failed first fetch retries from FIRST)
     got = 0
-    for s in SERIES:
+    for s in SERIES + SET1_SERIES:
+        store = S1 if s in SET1_SERIES else E
         cur = ''
         for _ in range(200):
-            r = get(f"{KAPI}/markets?series_ticker={s}&status=settled&limit=1000&min_close_ts={t0}" + (f"&cursor={cur}" if cur else ''))
+            t_s = t0 if s not in SET1_SERIES or s in done or since else t_first
+            r = get(f"{KAPI}/markets?series_ticker={s}&status=settled&limit=1000&min_close_ts={t_s}" + (f"&cursor={cur}" if cur else ''))
             if r is None: print(f'[kalshi results] {s}: fetch failed, keeping what is stored'); break
             for m in r.get('markets', []):
-                ev = E.setdefault(m['event_ticker'], dict(series=s, time=m.get('occurrence_datetime') or m.get('close_time'), players={}))
+                if s in SET1_SERIES and not m['event_ticker'].endswith('-1'): continue      # set 1 only (event ticker ...-26DEC19SHATRO-1)
+                ev = store.setdefault(m['event_ticker'], dict(series=s, time=m.get('occurrence_datetime') or m.get('close_time'), players={}))
                 ev['players'][m.get('yes_sub_title') or m['ticker']] = m.get('result'); got += 1
             cur = r.get('cursor') or ''
-            if not cur or not r.get('markets'): break
-    for ev in E.values():
+            if not cur or not r.get('markets'):
+                if s in SET1_SERIES: done.add(s)                 # read to the end: backfilled
+                break
+    for ev in list(E.values()) + list(S1.values()):
         yes = [p for p, res in ev['players'].items() if res == 'yes']
         ev['winner'] = yes[0] if len(yes) == 1 and len(ev['players']) == 2 and all(v in ('yes', 'no') for v in ev['players'].values()) else None
-    D = dict(built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), source='Kalshi settled markets: ' + ', '.join(SERIES), events=E)
+    D = dict(built=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), source='Kalshi settled markets: ' + ', '.join(SERIES + SET1_SERIES), events=E, set1=S1, set1_series_done=sorted(done))
     os.makedirs(os.path.dirname(OUT), exist_ok=True); json.dump(D, open(OUT, 'w'), separators=(',', ':'), sort_keys=True)
-    print(f"[kalshi results] {got} markets read; {len(E)} events stored, {sum(1 for e in E.values() if e['winner'])} with a winner")
+    print(f"[kalshi results] {got} markets read; {len(E)} events stored, {sum(1 for e in E.values() if e['winner'])} with a winner; "
+          f"{len(S1)} set-1 events, {sum(1 for e in S1.values() if e['winner'])} with a winner")
     return D
 
 
 def load():
     return (json.load(open(OUT)) if os.path.exists(OUT) else {}).get('events', {})
+
+
+def load_set1():
+    """Kalshi set-1 settlements (every level incl. Challenger / ITF), same shape as load()."""
+    return (json.load(open(OUT)) if os.path.exists(OUT) else {}).get('set1', {})
+
+
+def set1_side(home, away, start, K1, hours=96):
+    """'p1' (home won set 1) / 'p2' / None, from the Kalshi set-1 settlements. 'void' (not played) is returned as None: a first-set row
+    with no set played just waits (the match grader voids it), so a scalar set-1 settlement never grades a pick."""
+    w = winner_side(home, away, start, K1, hours)
+    return w if w in ('p1', 'p2') else None
 
 
 def winner_side(home, away, start, K, hours=96):

@@ -4,8 +4,11 @@ export const LIST_JS = `(() => {
   for (const el of document.querySelectorAll('.headerLeague__wrapper, [id^="g_2_"]')) {
     if (!el.id) { header = (el.textContent || '').replace(/\\s+/g, ' ').trim(); continue; }
     const a = el.querySelector('a.eventRowLink'); const t = s => ((el.querySelector(s) || {}).textContent || '').trim();
-    out.push({ mid: el.id.replace('g_2_', ''), url: a ? a.href : '', home: t('.event__participant--home'), away: t('.event__participant--away'),
-               header, cls: el.className, time: t('.event__time') });
+    // 12/19: Flashscore's 12/17 redesign renamed the row parts (.event__homeParticipant, [data-testid=wcl-stageTime]); old names kept as fallbacks
+    const tm = el.querySelector('.event__time, [data-testid="wcl-stageTime"] [data-testid="wcl-simple-text-01"], [data-testid="wcl-stageTime"]');
+    out.push({ mid: el.id.replace('g_2_', ''), url: a ? a.href : '', home: t('.event__participant--home, .event__homeParticipant [data-testid="wcl-simple-text-01"], .event__homeParticipant'),
+               away: t('.event__participant--away, .event__awayParticipant [data-testid="wcl-simple-text-01"], .event__awayParticipant'),
+               header, cls: el.className, time: tm ? (tm.textContent || '').trim() : '' });
   }
   return out;
 })()`;
