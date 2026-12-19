@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T23:52:48Z",
+ "built": "2026-12-19T00:00:48Z",
  "record": {
   "n": 167,
   "won": 80,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 78,
+   "n": 79,
    "avg": 0.0,
    "positive": 0
   },
   "clv": {
-   "n": 113,
-   "avg": 1.49,
-   "beat": 104,
+   "n": 114,
+   "avg": 1.5,
+   "beat": 105,
    "by_rule": {
     "anytime td": {
      "n": 36,
@@ -64,17 +64,17 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 32,
+     "n": 33,
      "avg": 1.73,
-     "beat": 28,
-     "moved_n": 13,
-     "moved_avg": 0.6,
+     "beat": 29,
+     "moved_n": 14,
+     "moved_avg": 0.68,
      "moved_ok": false
     }
    },
-   "moved_n": 29,
+   "moved_n": 30,
    "flat_n": 84,
-   "moved_avg": 0.6,
+   "moved_avg": 0.64,
    "moved_ok": true
   }
  },
@@ -105,6 +105,12 @@
    "pin_ts": "2026-12-18T23:36:22Z",
    "book_ts": "2026-12-18T23:36:26Z",
    "flagged": "2026-12-18T23:36:27Z",
+   "close_ts": "2026-12-19T00:00:48Z",
+   "close_line": 1.5,
+   "close_fair": 0.5173,
+   "clv": 1.73,
+   "beat_fair": -2.91,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -230,6 +236,20 @@
      "fair": 0.484,
      "price": 2.01,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-18T23:52:48Z",
+     "mb": 17.2,
+     "fair": 0.484,
+     "price": 2.01,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-18T23:56:48Z",
+     "mb": 13.2,
+     "fair": 0.484,
+     "price": 1.98,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
@@ -237,7 +257,7 @@
    "size_u": 0.25,
    "espn": "401910139",
    "close_fair": 0.484,
-   "close_mb": 21.2,
+   "close_mb": 13.2,
    "clv": 1.23,
    "beat_fair": 0.0
   },
@@ -354,6 +374,20 @@
      "fair": 0.504,
      "price": 2.05,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-18T23:52:48Z",
+     "mb": 17.2,
+     "fair": 0.504,
+     "price": 2.05,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-18T23:56:48Z",
+     "mb": 13.2,
+     "fair": 0.504,
+     "price": 2.05,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
@@ -361,7 +395,7 @@
    "size_u": 0.25,
    "espn": "401910135",
    "close_fair": 0.504,
-   "close_mb": 21.2,
+   "close_mb": 13.2,
    "clv": 1.62,
    "beat_fair": 0.0
   },
@@ -463,6 +497,20 @@
      "fair": 0.5227,
      "price": 1.96,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:52:48Z",
+     "mb": 17.2,
+     "fair": 0.5227,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:56:48Z",
+     "mb": 13.2,
+     "fair": 0.5227,
+     "price": 1.93,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -470,7 +518,7 @@
    "size_u": 0.25,
    "espn": "401910135",
    "close_fair": 0.5227,
-   "close_mb": 21.2,
+   "close_mb": 13.2,
    "clv": 3.25,
    "beat_fair": 2.27
   },
@@ -538,6 +586,20 @@
      "fair": 0.512,
      "price": 1.96,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:52:48Z",
+     "mb": 17.2,
+     "fair": 0.512,
+     "price": 1.96,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-18T23:56:48Z",
+     "mb": 13.2,
+     "fair": 0.512,
+     "price": 1.96,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -545,7 +607,7 @@
    "size_u": 0.25,
    "espn": "401910135",
    "close_fair": 0.512,
-   "close_mb": 21.2,
+   "close_mb": 13.2,
    "clv": 1.7,
    "beat_fair": -0.27
   }
@@ -568,7 +630,6 @@
    "nba_threes_under_dog_b2b",
    "nba_threes_under_gap",
    "nba_under_good_home_over",
-   "nba_under_good_home_over_small",
    "nfl_home_dog_7510",
    "nfl_rain_under",
    "nhl_assists_gap",
