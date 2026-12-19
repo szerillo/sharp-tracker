@@ -1,53 +1,6 @@
 {
- "built": "2026-12-19T06:52:32Z",
+ "built": "2026-12-19T07:07:28Z",
  "rows": [
-  {
-   "cond": "0x010f55be39c7c65171b3c38d1fae85a0e7000000000000000000000000000000",
-   "slug": "nhl-nyi-las-2026-12-18",
-   "title": "Islanders vs. Golden Knights",
-   "mtype": "ml",
-   "start": "2026-12-19T03:00:00Z",
-   "bet": "Islanders ML",
-   "side": "Islanders",
-   "flagged": "2026-12-18T00:26:45Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 132,
-   "usd": 1928,
-   "paid": 0.37,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nhl-nyi-las-2026-12-18",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401892960",
-   "sport": "nhl",
-   "league": null,
-   "away": "NYI",
-   "home": "VGK",
-   "away_name": "New York Islanders",
-   "home_name": "Vegas Golden Knights",
-   "game_start": "2026-12-19T03:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.3753,
-   "books": {
-    "at": "2026-12-19T02:22:57Z",
-    "fair": 0.3897,
-    "q": {
-     "Caesars": 0.4,
-     "Novig": 0.4022,
-     "FD": 0.4065,
-     "DK": 0.4082
-    }
-   }
-  },
   {
    "cond": "0x02c5487648bbb6e8155fdd420b9c27ab0e000300000000000000000000000000",
    "slug": "bun-elv-hsv-2026-12-19",
@@ -213,54 +166,6 @@
      "Kalshi": 0.4874,
      "DK": 0.4878,
      "Caesars": 0.4926
-    }
-   }
-  },
-  {
-   "cond": "0x01bf6f633709bb68d6a1ea1ca403a049d1000000000000000000000000000000",
-   "slug": "nba-por-cha-2026-12-19",
-   "title": "Trail Blazers vs. Hornets",
-   "mtype": "ml",
-   "start": "2026-12-19T23:00:00Z",
-   "bet": "Hornets ML",
-   "side": "Hornets",
-   "flagged": "2026-12-18T10:37:00Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 144,
-   "paid": 0.4,
-   "ask": 0.39,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-por-cha-2026-12-19",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910145",
-   "sport": "nba",
-   "league": null,
-   "away": "POR",
-   "home": "CHA",
-   "away_name": "Portland Trail Blazers",
-   "home_name": "Charlotte Hornets",
-   "game_start": "2026-12-19T23:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-19T02:23:30Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.4273,
-     "Kalshi": 0.4371
     }
    }
   },
@@ -766,7 +671,7 @@
    "best_rank": 43,
    "usd": 224,
    "paid": 0.56,
-   "ask": 0.45,
+   "ask": 0.46,
    "status": "other side",
    "link": "https://polymarket.us/event/bun-lei-dor-2026-12-19",
    "other": {
@@ -775,7 +680,7 @@
     "usd": 1153,
     "first": "2026-12-19T04:15:21Z"
    },
-   "exit_bid": 0.44,
+   "exit_bid": 0.45,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401884699",
@@ -790,6 +695,53 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01bf6f633709bb68d6a1ea1ca403a049d1000000000000000000000000000000",
+   "slug": "nba-por-cha-2026-12-19",
+   "title": "Trail Blazers vs. Hornets",
+   "mtype": "ml",
+   "start": "2026-12-19T23:00:00Z",
+   "bet": "Hornets ML",
+   "side": "Hornets",
+   "flagged": "2026-12-18T10:37:00Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 144,
+   "paid": 0.4,
+   "ask": 0.38,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-por-cha-2026-12-19",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 618,
+    "first": "2026-12-19T06:53:09Z"
+   },
+   "exit_bid": 0.37,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910145",
+   "sport": "nba",
+   "league": null,
+   "away": "POR",
+   "home": "CHA",
+   "away_name": "Portland Trail Blazers",
+   "home_name": "Charlotte Hornets",
+   "game_start": "2026-12-19T23:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1093,6 +1045,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 144
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 618
    }
   },
   "401910146|total": {
