@@ -16470,19 +16470,16 @@
 },
 "401910155:nba_under_good_home_over": {
 "tag": "nba_under_good_home_over",
-"fill_id": "cc2726fb690a",
-"ts": "2026-12-20T02:20:49Z",
+"fill_id": "5b38b7910566",
+"ts": "2026-12-20T13:06:49Z",
 "market": "total",
 "side": "under",
 "line": 225.5,
-"venue": "Novig",
-"price": -101,
-"fair": 0.48961,
-"edge_pts": -1.29,
-"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 225.5",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-12-20T12:10:12Z)",
-"void_at": "2026-12-20T12:10:12Z"
+"venue": "DK",
+"price": -105,
+"fair": 0.49536,
+"edge_pts": -1.68,
+"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 225.5"
 },
 "401910149:nba_badteams_under": {
 "tag": "nba_badteams_under",
@@ -16508,7 +16505,10 @@
 "price": -114,
 "fair": 0.51829,
 "edge_pts": -1.42,
-"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 226.5"
+"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 226.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-20T13:06:49Z)",
+"void_at": "2026-12-20T13:06:49Z"
 },
 "401873133:wind1014": {
 "tag": "wind1014",
@@ -16560,7 +16560,11 @@
 "price": -101,
 "fair": 0.49496,
 "edge_pts": -0.75,
-"why": "home LAC wins 19% (26 games), visitor IND wins 40%: under"
+"why": "home LAC wins 19% (26 games), visitor IND wins 40%: under",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_badteams_under vs nba_roadtrip_over)",
+"void_at": "2026-12-20T13:11:09Z",
+"untracked": "nba_badteams_under vs nba_roadtrip_over"
 },
 "401910158:nba_roadtrip_over": {
 "tag": "nba_roadtrip_over",
@@ -16573,7 +16577,11 @@
 "price": -107,
 "fair": 0.50504,
 "edge_pts": -1.25,
-"why": "IND off 3 straight home games, first road game: over (Bet Labs filter)"
+"why": "IND off 3 straight home games, first road game: over (Bet Labs filter)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_roadtrip_over vs nba_badteams_under)",
+"void_at": "2026-12-20T13:11:09Z",
+"untracked": "nba_roadtrip_over vs nba_badteams_under"
 },
 "401892978:nhl_loss_streak_over": {
 "tag": "nhl_loss_streak_over",
