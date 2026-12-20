@@ -465,14 +465,15 @@ def pilot_decide(rows, new_rows, held_rows=()):
     for r in new_rows:
         lane = r.get('lane')
         if lane not in PILOT_1217: continue
-        # 12/18 (Sean): trim. Pinnacle rates the under 2+ pts less likely than the US books -> never a bet; the row moves to the paper lane
-        # 3 PT B2B Under Trim at the price it had (key unchanged, so it is never flagged twice). Checked first: no live call is ever made on it.
+        # 12/19 (Sean, split hunt): the rebounds pilot bets only lines all 3 US books posted at flag time; thinner rows -> paper sub-lane.
         nb = reb_books(r)
         if lane == REB_PILOT_LANE and isinstance(r.get('flagged'), str) and r['flagged'] >= _lanes_1219_from() and nb < _reb_min_books():
             from sharp.lane_tiers import REB_THIN_PAPER      # 12/19 (Sean): rebounds bets only lines all 3 US books post; thinner -> paper sub-lane
             r.update(lane=REB_THIN_PAPER, lane_origin=lane, lane_n=REB_THIN_N, tier='paper', live=False, paper_only=True, pilot_live=False,
                      pilot_why=f'paper: only {nb} of DK / FD / Caesars posted this line at flag time (the live lane needs all 3; Sean 12/19)')
             continue
+        # 12/18 (Sean): trim. Pinnacle rates the under 2+ pts less likely than the US books -> never a bet; the row moves to the paper lane
+        # 3 PT B2B Under Trim at the price it had (key unchanged, so it is never flagged twice). Checked before the live call: no live call is ever made on it.
         hit, pmd = trim_hit(r)
         if hit:
             from sharp.lane_tiers import THREES_TRIM_PTS
