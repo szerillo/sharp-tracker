@@ -18,7 +18,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 SD = os.path.join(ROOT, 'data', 'state')
 FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl',   # 12/9: + paper lanes log
          'data/state/props_threes_3h.jsonl',   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
-         'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl']   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
+         'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl',   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
+         'data/state/prop_news_log.jsonl']   # 12/19 (Sean): news at each NBA / NHL prop flag, logging only (sharp/prop_news_log.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl', 'mlb')      # 12/17: + mlb for the paper strikeouts lane (skipped while data/mlb/schedule.json is absent)
 # 12/19 (Sean): check every PROPS_FAST_EVERY (120 s) instead of PROPS_EVERY while a live-props game (props_live PLAN: NBA / NHL / NFL)
@@ -94,8 +95,19 @@ def fast_allowed(env, credits):
     return not (credits is not None and credits < FAST_MIN_CREDITS)
 
 
-def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes=55, lookahead=65, root=ROOT, heartbeat=600, fast_every=None):
-    end = now_fn() + dt.timedelta(minutes=minutes); cycles = []; last_push = None
+def after_push(after_fn):
+    """12/19: run the logging-only step that follows a push (the prop news log). Never raises; returns records written (0 on any failure)."""
+    if not after_fn: return 0
+    try: return int(after_fn() or 0)
+    except BaseException as ex:
+        print(f'[props_loop] prop news log failed (nothing else affected): {ex!r}'); return 0
+
+
+def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes=55, lookahead=65, root=ROOT, heartbeat=600, fast_every=None,
+         after_fn=None):
+    """after_fn (12/19, logging only): called AFTER each check's push, so it never delays the board reaching main; its records ride the
+    next push, and one last push at the end of the loop."""
+    end = now_fn() + dt.timedelta(minutes=minutes); cycles = []; last_push = None; news = 0
     while now_fn() < end:
         t0 = now_fn()
         soon = games_soon(t0, lookahead, root)
@@ -103,6 +115,7 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
             # idle: one pass to grade finished props and refresh 'built' (no game in props_live's window, so no Odds API credits)
             if not cycles:
                 ok = run_props(); push_fn(f'props {iso(now_fn())} (idle pass)'); cycles.append(dict(start=iso(t0), idle=True, ok=bool(ok)))
+                news += after_push(after_fn)
             print(f'[props_loop] {iso(t0)} no NBA/NHL/NFL start within {lookahead} min: done'); break
         before = open_rows(root); before_p = paper_keys(root)
         ok = run_props()
@@ -114,6 +127,7 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
         pushed = push_fn(f'props {iso(t1)}') if due else False
         if pushed: last_push = now_fn()
         rec['pushed'] = iso(last_push) if pushed else None
+        news += after_push(after_fn)      # 12/19: prop news log, after the push (logging only)
         cycles.append(rec)
         print(f"[props_loop] {rec}")
         step = fast_every if (fast_every and fast_every < every and fast_due(now_fn(), root)) else every   # 12/19: 2-min checks in a game's first 15 min
@@ -121,7 +135,18 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
         left = step - (now_fn() - t0).total_seconds()
         if left > 0 and now_fn() + dt.timedelta(seconds=left) < end: sleep_fn(left)
         elif now_fn() + dt.timedelta(seconds=max(left, 0)) >= end: break
+    if news:
+        try: push_fn(f'props news {iso(now_fn())}')
+        except Exception as ex: print(f'[props_loop] news push failed: {ex!r}')
     return cycles
+
+
+def run_news_log():
+    """12/19 (Sean; workspace research/process/INJURY_NEWS_PROPS_2026-12-19.md section 3): NBA injury-report status / ESPN notes and NHL
+    goalie status at each NBA / NHL prop flag, to data/state/prop_news_log.jsonl (sharp/prop_news_log.py). LOGGING ONLY: never gates, holds
+    or resizes anything; no Odds API calls; 30-second budget; never raises."""
+    from sharp import prop_news_log
+    return prop_news_log.run(budget_s=float(os.environ.get('PROP_NEWS_BUDGET_S', 30)))
 
 
 def run_props_live():
@@ -147,7 +172,8 @@ def main():
     c0, t0 = credits_left(), utc()
     fast = int(e.get('PROPS_FAST_EVERY', 120)) if fast_allowed(e, c0) else None
     cycles = loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
-                  lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)), fast_every=fast)
+                  lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)), fast_every=fast,
+                  after_fn=None if e.get('PROP_NEWS_OFF') else run_news_log)
     if any(not c.get('idle') for c in cycles or []):     # a slate loop ran: log the credits it used (one line per job run)
         c1 = credits_left()
         rec = dict(kind='credits', start=iso(t0), end=iso(utc()), every=int(e.get('PROPS_EVERY', 240)), fast_every=fast,

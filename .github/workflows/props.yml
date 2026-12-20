@@ -37,6 +37,8 @@ jobs:
             /data/state/props_threes_tags_1217.jsonl
             /data/mlb/schedule.json
             /data/state/props_cycle.jsonl
+            # 12/19 (Sean): news at each NBA / NHL prop flag, logging only (sharp/prop_news_log.py)
+            /data/state/prop_news_log.jsonl
             # 12/19 (Sean): placer scratch / not-fillable calls (sharp/record_outcomes.py); fills (placed.jsonl) always win over them.
             # 12/19 review: a trailing comment on a pattern line broke the pattern (neither file was checked out), so comments sit on their own lines.
             /data/state/placer_outcomes.jsonl
@@ -50,6 +52,10 @@ jobs:
           filter: blob:none
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: PDF reader for the prop news log (logging only; a failure here changes nothing)
+        continue-on-error: true
+        timeout-minutes: 3
+        run: pip install -q pdfplumber==0.11.11 || true
       - name: props every ${{ inputs.every || '240' }} s while a game starts within 185 minutes
         env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 240 }}', PROPS_LOOKAHEAD_MIN: '185'}   # 12/16 (Sean): loop from 3 h out so the paper-only NBA threes 3-hour window (sharp/props_threes_3h.py) is scanned; live lanes still price only inside 1 h (props_live PROPS_H)
         run: |
