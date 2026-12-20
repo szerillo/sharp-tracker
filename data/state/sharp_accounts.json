@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T20:08:59Z",
+ "built": "2026-12-20T20:16:45Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -494,13 +494,13 @@
    "inside_fair": false,
    "fair_board": 0.4345,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
-    "fair": 0.4472,
+    "at": "2026-12-20T19:05:18Z",
+    "fair": 0.4803,
     "q": {
-     "Caesars": 0.4545,
-     "Novig": 0.4624,
      "FD": 0.463,
-     "DK": 0.4673
+     "Caesars": 0.4673,
+     "DK": 0.4762,
+     "Novig": 0.5025
     }
    }
   },
@@ -541,16 +541,16 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.7446,
+   "fair_board": 0.7553,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
-    "fair": 0.7446,
+    "at": "2026-12-20T19:05:18Z",
+    "fair": 0.7553,
     "q": {
-     "DK": 0.7519,
-     "Novig": 0.7556,
-     "Caesars": 0.7619,
-     "Kalshi": 0.7631
+     "Novig": 0.7605,
+     "Caesars": 0.7647,
+     "DK": 0.7717,
+     "Kalshi": 0.7728
     }
    }
   },
@@ -594,7 +594,7 @@
    "inside_fair": false,
    "fair_board": 0.3612,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:05:18Z",
     "fair": 0.3612,
     "q": {
      "Novig": 0.372,
@@ -744,7 +744,7 @@
    "fair_board": 0.2484,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:04:38Z",
     "fair": 0.2484,
     "q": {
      "Novig": 0.2556,
@@ -796,13 +796,13 @@
    "inside_fair": false,
    "fair_board": 0.4947,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
-    "fair": 0.5144,
+    "at": "2026-12-20T19:05:18Z",
+    "fair": 0.4993,
     "q": {
-     "Novig": 0.5275,
+     "Novig": 0.5075,
+     "DK": 0.5169,
      "Caesars": 0.5283,
-     "FD": 0.5327,
-     "DK": 0.5349
+     "FD": 0.5327
     }
    }
   },
@@ -866,7 +866,7 @@
    "best_rank": 104,
    "usd": 126,
    "paid": 0.35,
-   "ask": 0.34,
+   "ask": 0.35,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -975,10 +975,10 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:05:18Z",
     "fair": null,
     "q": {
-     "Novig": 0.8195,
+     "Novig": 0.8146,
      "Kalshi": 0.8208
     }
    }
@@ -1020,7 +1020,7 @@
    "fair_board": 0.6391,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:04:38Z",
     "fair": 0.6391,
     "q": {
      "DK": 0.6491,
@@ -1067,7 +1067,7 @@
    "fair_board": 0.3892,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:04:38Z",
     "fair": 0.3892,
     "q": {
      "Novig": 0.3971,
@@ -1266,7 +1266,7 @@
    "inside_fair": false,
    "fair_board": 0.642,
    "books": {
-    "at": "2026-12-20T19:07:43Z",
+    "at": "2026-12-20T19:05:06Z",
     "fair": 0.6538,
     "q": {
      "Novig": 0.6618,
@@ -1325,7 +1325,7 @@
    ],
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.5154,
+   "fair_board": 0.516,
    "inside_fair": false,
    "books": null
   },
@@ -1470,7 +1470,7 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.3517,
+   "fair_board": 0.3522,
    "inside_fair": false,
    "books": null
   },
@@ -1593,6 +1593,14 @@
    },
    "against": null
   },
+  "401910150:nba_momentum:spread": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 174
+   }
+  },
   "401910150:xch_homedog_fade:ml": {
    "with": {
     "n": 1,
@@ -1641,6 +1649,13 @@
     "n": 1,
     "best_rank": 40,
     "usd": 1486
+   }
+  },
+  "401910150|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 174
    }
   },
   "401910151|ml": {
