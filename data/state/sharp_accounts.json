@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T18:15:48Z",
+ "built": "2026-12-20T18:23:43Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -125,17 +125,59 @@
    "home_name": "Houston Texans",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
+   "slug": "nfl-jax-hou-2026-12-20",
+   "title": "Jaguars vs. Texans",
+   "mtype": "ml",
+   "start": "2026-12-20T18:00:00Z",
+   "bet": "Jaguars ML",
+   "side": "Jaguars",
+   "flagged": "2026-12-15T05:12:27Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 11,
+   "usd": 894,
+   "paid": 0.392,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873132",
+   "sport": "nfl",
+   "league": null,
+   "away": "JAX",
+   "home": "HOU",
+   "away_name": "Jacksonville Jaguars",
+   "home_name": "Houston Texans",
+   "game_start": "2026-12-20T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.3523,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.3523,
+    "q": {
+     "FD": 0.3571,
+     "Novig": 0.3669,
+     "DK": 0.3704,
+     "Caesars": 0.3745
+    }
+   }
   },
   {
    "cond": "0x01ddb92da947f61d39006eb74336cfeee9000000000000000000000000000000",
@@ -168,9 +210,6 @@
    "home_name": "Tennessee Titans",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -210,7 +249,7 @@
    "game_start": "2026-12-20T18:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.5048,
@@ -303,9 +342,6 @@
    "home_name": "Green Bay Packers",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -353,12 +389,7 @@
    "home_name": "Boston Bruins",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "A",
    "inside_fair": true,
@@ -452,10 +483,6 @@
    "home_name": "Carolina Panthers",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "over",
-   "conflict": [
-    "Kalshi bet back",
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -486,7 +513,7 @@
    "best_rank": 104,
    "usd": 349,
    "paid": 0.5,
-   "ask": 0.54,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
    "other": null,
@@ -1140,64 +1167,6 @@
    "books": null
   },
   {
-   "cond": "0x0191fb52b03b1865fc6117548c5065b2a3000000000000000000000000000000",
-   "slug": "nfl-jax-hou-2026-12-20",
-   "title": "Jaguars vs. Texans",
-   "mtype": "ml",
-   "start": "2026-12-20T18:00:00Z",
-   "bet": "Jaguars ML",
-   "side": "Jaguars",
-   "flagged": "2026-12-15T05:12:27Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 11,
-   "usd": 894,
-   "paid": 0.392,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
-   "other": null,
-   "kalshi_against": {
-    "move": 16.5,
-    "now": 64.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401873132",
-   "sport": "nfl",
-   "league": null,
-   "away": "JAX",
-   "home": "HOU",
-   "away_name": "Jacksonville Jaguars",
-   "home_name": "Houston Texans",
-   "game_start": "2026-12-20T18:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back",
-    "Kalshi move",
-    "big money"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.3523,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-20T16:23:47Z",
-    "fair": 0.3523,
-    "q": {
-     "FD": 0.3571,
-     "Novig": 0.3669,
-     "DK": 0.3704,
-     "Caesars": 0.3745
-    }
-   }
-  },
-  {
    "cond": "0x01378c3e3f548681ad85c2e08c8eb57566000000000000000000000000000000",
    "slug": "nfl-mia-gb-2026-12-20",
    "title": "Dolphins vs. Packers",
@@ -1465,7 +1434,11 @@
     "first": "2026-12-20T16:28:15Z"
    },
    "exit_bid": 0.24,
-   "kalshi_against": null,
+   "kalshi_against": {
+    "move": 4.0,
+    "now": 76.0,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910156",
    "sport": "nba",
@@ -1477,9 +1450,12 @@
    "game_start": "2026-12-21T01:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "inside_fair": false,
