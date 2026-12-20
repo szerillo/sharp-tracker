@@ -507,6 +507,10 @@ def in_record(b):
         return False, 'tennis below ATP/WTA main draw: not part of the live lane'
     for k in NOT_A_RECORD_ROW:
         if b.get(k): return False, 'duplicate of another row on the same bet'
+    # 12/19 ~8:45 PM (Sean): a live prop row the placer scratched on the player's own Kalshi line, or could not get down because of the
+    # market, is kept on paper with the reason and is not in the record (sharp/record_outcomes.py; a fill always wins there).
+    if b.get('record_off') in ('scratched', 'not_fillable'):
+        return False, f"{b.get('record_off_why') or b['record_off']}; kept on paper, not in the record (Sean 12/19)"
     if b.get('rule_now_ok') is False:
         return False, f"fails the lane's current entry rule ({b.get('rule_now_why') or 'see rule_now'}); out of the record (Sean 12/19)"
     return True, None

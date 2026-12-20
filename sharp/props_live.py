@@ -309,6 +309,7 @@ def main():
         print(f'[props_live] paper lanes failed (live board unaffected): {ex!r}')
     # 12/17 (Sean): 0.1u pilot rows from sharp/props_paper_1217.py already stamped live in earlier passes go on the board too
     _add_pilots(open_)
+    open_[:] = _outcomes(open_)
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
     # 12/16 (Sean, Dec 15 decision 10): NBA threes unders at a 3-hour window, PAPER ONLY, own file (sharp/props_threes_3h.py). Runs after the
@@ -329,10 +330,22 @@ def main():
     # wait for the next pass. Any failure leaves the board written above as it is.
     try:
         if _add_pilots(open_):
+            open_[:] = _outcomes(open_)
             json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
             print(f'[props_live] board rewritten with new pilot rows: {len(open_)} open')
     except Exception as ex:
         print(f'[props_live] pilot board rewrite failed (board above unaffected): {ex!r}')
+
+
+def _outcomes(open_):
+    """12/19 ~8:45 PM (Sean): a row the placer scratched on the player's own Kalshi line (data/state/placer_outcomes.jsonl, no fill) goes off
+    the live list (live False, scratched + reason); a not-fillable row stays live with the reason. Never raises (board unchanged)."""
+    try:
+        from sharp import record_outcomes
+        return record_outcomes.board_rows(open_)
+    except Exception as ex:
+        print(f'[props_live] placer outcomes skipped (board unchanged): {ex!r}')
+        return list(open_)
 
 
 def _add_pilots(open_):

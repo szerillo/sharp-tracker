@@ -987,6 +987,17 @@ def main():
         if 'Kalshi move against' in tg: b['kalshi_warn'] = True
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
     board_status(bets)
+    # 12/19 ~8:45 PM (Sean, [scratch / not fillable]): placer outcomes (data/state/placer_outcomes.jsonl) take live prop rows the placer
+    # scratched on the player's own Kalshi line, or could not fill, out of the record (sharp/record_outcomes.py; fills always win).
+    try:
+        from sharp import record_outcomes as RO
+        _n_off = RO.stamp_all(bets)
+        for b in bets:
+            if b.get('record_off'): RO.board_override(b)
+        if _n_off: print(f'[bet_log] placer outcomes: {_n_off} prop rows off the record (scratched / not fillable)')
+    except Exception as ex:
+        print(f'[bet_log] placer outcomes skipped (record unchanged): {ex!r}')
+        for b in bets: b.pop('record_off', None); b.pop('record_off_why', None)
     # 12/19 (Sean, [records paper fix]): the record follows each lane's CURRENT status over its WHOLE history (lane_tiers section 17).
     # Every row gets in_record (+ rec_lane, record_why); the page's records read only in_record rows. Automatic: a lane moved in or out of
     # LT.LIVE_LANES brings its whole history in or out on the next build.
