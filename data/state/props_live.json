@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T01:00:41Z",
+ "built": "2026-12-20T01:10:41Z",
  "record": {
   "n": 170,
   "won": 80,
@@ -43,14 +43,14 @@
    "positive": 0
   },
   "clv": {
-   "n": 116,
+   "n": 119,
    "avg": 1.5,
-   "beat": 107,
+   "beat": 110,
    "by_rule": {
     "anytime td": {
-     "n": 36,
+     "n": 39,
      "avg": 1.32,
-     "beat": 35,
+     "beat": 38,
      "moved_n": 6,
      "moved_avg": 0.78,
      "moved_ok": false
@@ -73,7 +73,7 @@
     }
    },
    "moved_n": 30,
-   "flat_n": 86,
+   "flat_n": 89,
    "moved_avg": 0.64,
    "moved_ok": true
   }
@@ -101,7 +101,12 @@
    "pin_no": 1.3,
    "pin_ts": "2026-12-20T00:19:38Z",
    "book_ts": "2026-12-20T00:20:03Z",
-   "flagged": "2026-12-20T00:20:22Z"
+   "flagged": "2026-12-20T00:20:22Z",
+   "close_ts": "2026-12-20T01:08:41Z",
+   "close_fair": 0.2637,
+   "close_line": 0.5,
+   "clv": 1.37,
+   "beat_fair": 0.0
   },
   {
    "key": "784568b1df055bf7eb8780c110d5e910|player_anytime_td|Dalton Kincaid|yes",
@@ -125,7 +130,12 @@
    "pin_no": 1.32,
    "pin_ts": "2026-12-20T00:48:22Z",
    "book_ts": "2026-12-20T00:48:26Z",
-   "flagged": "2026-12-20T00:48:41Z"
+   "flagged": "2026-12-20T00:48:41Z",
+   "close_ts": "2026-12-20T01:08:41Z",
+   "close_fair": 0.2767,
+   "close_line": 0.5,
+   "clv": 1.0,
+   "beat_fair": 0.0
   },
   {
    "key": "784568b1df055bf7eb8780c110d5e910|player_anytime_td|Khalil Shakir|yes",
@@ -149,7 +159,12 @@
    "pin_no": 1.34,
    "pin_ts": "2026-12-20T00:59:57Z",
    "book_ts": "2026-12-20T00:59:06Z",
-   "flagged": "2026-12-20T01:00:41Z"
+   "flagged": "2026-12-20T01:00:41Z",
+   "close_ts": "2026-12-20T01:08:41Z",
+   "close_fair": 0.2863,
+   "close_line": 0.5,
+   "clv": 1.6,
+   "beat_fair": 0.0
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Brandon Miller|under",
@@ -1795,6 +1810,13 @@
      "fair": 0.6284,
      "price": 1.54,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-20T01:00:41Z",
+     "mb": 9.3,
+     "fair": 0.6284,
+     "price": 1.54,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -1831,7 +1853,7 @@
    },
    "espn": "401910147",
    "close_fair": 0.6284,
-   "close_mb": 13.3,
+   "close_mb": 9.3,
    "clv": -1.68,
    "beat_fair": 0.0
   },
@@ -1920,16 +1942,253 @@
      "fair": 0.5759,
      "price": 1.76,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-20T01:00:41Z",
+     "mb": 9.3,
+     "fair": 0.5658,
+     "price": 1.76,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 8 of 100 (lane +0.88u at 1u flat so far)",
    "size_u": 0.25,
    "espn": "401910147",
-   "close_fair": 0.5759,
-   "close_mb": 13.3,
-   "clv": 1.41,
-   "beat_fair": 0.0
+   "close_fair": 0.5658,
+   "close_mb": 9.3,
+   "clv": 0.4,
+   "beat_fair": -1.01
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:8da3d43eeaf0f9bfd42607bad6dd5899|player_rebounds|Jake LaRavia|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "8da3d43eeaf0f9bfd42607bad6dd5899",
+   "game": "Los Angeles Lakers @ Denver Nuggets",
+   "start": "2026-12-20T02:10:00Z",
+   "market": "player_rebounds",
+   "player": "Jake LaRavia",
+   "line": 4.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.18,
+   "fair": 0.4681,
+   "ev": 2.0,
+   "pin_over": 1.76,
+   "pin_under": 2.0,
+   "pin_ts": "2026-12-20T01:09:41Z",
+   "pin_age_min": 1.0,
+   "book_ts": "2026-12-20T01:10:41Z",
+   "minutes_before": 59.3,
+   "flagged": "2026-12-20T01:10:41Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 232.5,
+    "total_tier": "high",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 7.5,
+    "tier": "bench",
+    "line": 4.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.1,
+    "DK": 2.18,
+    "Caesars": 2.08
+   },
+   "looks": [
+    {
+     "t": "2026-12-20T01:10:41Z",
+     "mb": 59.3,
+     "fair": 0.4681,
+     "price": 2.18,
+     "book": "DK"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 9 of 100 (lane +0.88u at 1u flat so far)",
+   "size_u": 0.25,
+   "also_live": [
+    "nba_threes_under_dog_b2b/player_threes"
+   ],
+   "espn": "401910148"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:8da3d43eeaf0f9bfd42607bad6dd5899|player_threes|Austin Reaves|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "8da3d43eeaf0f9bfd42607bad6dd5899",
+   "game": "Los Angeles Lakers @ Denver Nuggets",
+   "start": "2026-12-20T02:10:00Z",
+   "market": "player_threes",
+   "player": "Austin Reaves",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.24,
+   "fair": 0.4331,
+   "ev": -3.0,
+   "pin_over": 1.65,
+   "pin_under": 2.16,
+   "pin_ts": "2026-12-20T01:09:41Z",
+   "pin_age_min": 1.0,
+   "book_ts": "2026-12-20T01:10:38Z",
+   "minutes_before": 59.3,
+   "flagged": "2026-12-20T01:10:41Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 232.5,
+    "total_tier": "high",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 28.5,
+    "tier": "star",
+    "line": 2.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.24,
+    "DK": 2.16,
+    "Caesars": 2.22
+   },
+   "looks": [
+    {
+     "t": "2026-12-20T01:10:41Z",
+     "mb": 59.3,
+     "fair": 0.4331,
+     "price": 2.24,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.4331,
+    "pin_fair_price": 2.309,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 2.24,
+    "gap_pct": -2.99,
+    "dom_fair": 0.4254,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.77,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 2.24,
+     "DK": 2.16,
+     "Caesars": 2.22
+    },
+    "teammates": 2,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 18 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 2,
+    "size_u": 0.25,
+    "why": "2 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910148"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:8da3d43eeaf0f9bfd42607bad6dd5899|player_threes|Jake LaRavia|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "8da3d43eeaf0f9bfd42607bad6dd5899",
+   "game": "Los Angeles Lakers @ Denver Nuggets",
+   "start": "2026-12-20T02:10:00Z",
+   "market": "player_threes",
+   "player": "Jake LaRavia",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.43,
+   "fair": 0.6821,
+   "ev": -2.5,
+   "pin_over": 2.94,
+   "pin_under": 1.37,
+   "pin_ts": "2026-12-20T01:09:41Z",
+   "pin_age_min": 1.0,
+   "book_ts": "2026-12-20T01:10:41Z",
+   "minutes_before": 59.3,
+   "flagged": "2026-12-20T01:10:41Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 232.5,
+    "total_tier": "high",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 7.5,
+    "tier": "bench",
+    "line": 1.5,
+    "price_bucket": "<1.67"
+   },
+   "book_prices": {
+    "FD": 1.38,
+    "DK": 1.43
+   },
+   "looks": [
+    {
+     "t": "2026-12-20T01:10:41Z",
+     "mb": 59.3,
+     "fair": 0.6821,
+     "price": 1.43,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 1.5,
+    "pin_fair": 0.6821,
+    "pin_fair_price": 1.466,
+    "line": 1.5,
+    "best_book": "DK",
+    "best_price": 1.43,
+    "gap_pct": -2.45,
+    "dom_fair": 0.6714,
+    "dom_fair_n": 2,
+    "pin_minus_dom": 1.07,
+    "dom_main_line": 1.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.38,
+     "DK": 1.43
+    },
+    "teammates": 2,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 19 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 2,
+    "size_u": 0.25,
+    "why": "2 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "espn": "401910148"
   }
  ],
  "lanes": {
