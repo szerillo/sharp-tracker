@@ -195,8 +195,14 @@ def run(key, get, api, now, root=ROOT, path=None, budget_s=BUDGET_S):
     queue = build_queue(S, now, live, favs)
     checks = {k: v for k, v in (prev.get('checks') or {}).items() if ts(v.get('start') or iso(now)) > now - dt.timedelta(hours=KEEP_H)}
     if key and due and lines_ is not None and by_odds:
+        # review r2: the live lanes keep a per-day ESPN roster cache (props_paper_1217._cache_path). The pre-check reads it but writes only its
+        # OWN copy (P17._cache_path is pointed at a pre-check file for this block), so a timed-out roster here can never reach the live lanes.
         try: cache = json.load(open(P17._cache_path()))
         except Exception: cache = {}
+        _orig_cp = P17._cache_path
+        P17._cache_path = lambda: os.path.join(os.path.dirname(_orig_cp()), 'props_precheck_rosters_' + os.path.basename(_orig_cp()))
+    try:
+      if key and due and lines_ is not None and by_odds:
         for g in due:
             e = by_odds.get(gkey(g['home'], g['away']))
             if not e: continue          # review r1: not recorded, so the next pass retries it
@@ -207,10 +213,14 @@ def run(key, get, api, now, root=ROOT, path=None, budget_s=BUDGET_S):
                 ctx = P17.context(get, 'nba', e, st, lines_, cache, root)
                 if not d: continue      # nothing returned (timeout / lines not posted): retried next pass
                 rows = precheck_game(d, ctx, now, live)
+                if not rows and any(v == [] for k_, v in cache.items() if k_.startswith('nba:')):
+                    continue            # a roster came back empty (timeout): not recorded, retried next pass
                 checks[g['event_id']] = dict(start=g['start'], game=g['game'], odds_id=e['id'], at=iso(now),
                                              minutes_before=round((st - now).total_seconds() / 60, 1), rows=rows, note='')
             except Exception as ex:
                 errors.append(f"pre-check {g['game']}: {ex!r}")
+    finally:
+        if key and due and lines_ is not None and by_odds: P17._cache_path = _orig_cp
     obj = dict(built=iso(now), info_only=True, lines=lines_meta, queue=queue, checks=checks, errors=errors,
                rule='T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag.')
     _write(obj, path)

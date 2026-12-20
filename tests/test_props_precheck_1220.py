@@ -142,6 +142,20 @@ class Run(unittest.TestCase):
         finally:
             P17.context = orig
 
+    def test_never_writes_the_live_roster_cache(self):
+        from sharp import props_paper_1217 as P17
+        live_cache = os.path.join(self.d, 'live_rosters.json'); json.dump({'nba:5': ['x']}, open(live_cache, 'w'))
+        orig_cp = P17._cache_path; P17._cache_path = lambda: live_cache
+        real = self.get
+        self.get = lambda u: None if '/roster' in u else real(u)       # rosters time out
+        try:
+            o = PC.run('k', self.get, 'https://api', NOW, root=self.d)
+            self.assertEqual(json.load(open(live_cache)), {'nba:5': ['x']})   # live lanes' cache untouched
+            self.assertNotIn('1', o['checks'])                               # empty roster -> not recorded, retried
+            self.assertEqual(P17._cache_path(), live_cache)                  # restored after the pass
+        finally:
+            P17._cache_path = orig_cp
+
     def test_budget_stops_calls(self):
         o = PC.run('k', self.get, 'https://api', NOW, root=self.d, budget_s=0)
         self.assertEqual(self.calls, []); self.assertEqual(o['checks'], {})

@@ -257,7 +257,8 @@
       const st = Date.parse(g.start), m = (st - now) / 60000; if (!(m > 0)) continue;
       const chk = PCc[g.event_id] || null, b2b = !!g.spot;
       if (!b2b && !chk && m > 105) continue;        // plain games appear when their pre-check is due; back-to-back spots all day
-      const confirmed = act.props.filter(x => String(x.game || '').split(' @ ').some(t => t && (String(g.game).includes(t)))).length;
+      const nmT = t => String(t || '').toLowerCase().replace(/^los angeles /, 'la ').trim();     // Odds API 'Los Angeles Clippers' = ESPN 'LA Clippers'
+      const confirmed = act.props.filter(x => { const [a, h] = String(x.game || '').split(' @ '); return nmT(a) === nmT(g.away) && nmT(h) === nmT(g.home); }).length;
       const state = m <= 60 ? 'CONFIRM' : chk ? 'PRE-CHECKED' : 'QUEUED';
       coming.push({g, chk, state, minutes: Math.round(m), confirmed});
     }
