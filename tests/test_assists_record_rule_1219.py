@@ -7,7 +7,8 @@ from sharp import lane_tiers as LT, props_paper_lanes as PPL, props_paper_1217 a
 
 def src(**k):
     r = dict(lane='nhl_assists_gap', sport='nhl', side='over', line=0.5, price=2.6, pin_over=2.28, pin_under=1.58,
-             fresh=True, ev_strict=0.03, flagged='2026-12-11T23:00:00Z', start='2026-12-12T00:00:00Z')
+             fresh=True, ev_strict=0.03, flagged='2026-12-11T23:00:00Z', start='2026-12-12T00:00:00Z',
+             nhl_ctx=dict(pos='F', b2b=False))      # 12/19: a forward, team not on a back-to-back (the new rule; tests/test_lanes_split_1219.py)
     r.update(k); return r
 
 

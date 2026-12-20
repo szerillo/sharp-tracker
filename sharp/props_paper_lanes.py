@@ -42,8 +42,31 @@ def is_live(r):
     # Missing / unreadable Pinnacle prices -> not live (fail closed). Rows for earlier games keep the rule they were bet under.
     if r.get('lane') in RELIVE_1217 and (r.get('start') or '') >= RELIVE_1217[r['lane']]:
         e = shin_ev(r)
-        return e is not None and e >= ASSISTS_SHIN_EV_MIN
+        if not (e is not None and e >= ASSISTS_SHIN_EV_MIN): return False
+    # 12/19 (Sean, split hunt): from LANES_1219_FROM the assists lane bets forwards only, never on a back-to-back (unknown = no bet)
+    if assists_cut(r): return False
     return True
+
+
+def assists_cut(r):
+    """12/19 (Sean): why an nhl_assists_gap row flagged from LANES_1219_FROM is NOT a bet under the forwards-only / no back-to-back rule,
+    else None. Reads the row's nhl_ctx stamp (stamp_nhl_ctx). Rows of other lanes, or flagged before the change, return None."""
+    from sharp.lane_tiers import ASSISTS_LANE, LANES_1219_FROM
+    if r.get('lane') != ASSISTS_LANE: return None
+    f = r.get('flagged')
+    if isinstance(f, str) and f and f < LANES_1219_FROM: return None
+    return assists_rule_why(r)
+
+
+def assists_rule_why(r):
+    """The forwards-only / no back-to-back check on one assists row, whatever its flag time: None = passes, else the reason. Fails closed."""
+    c = r.get('nhl_ctx')
+    if not isinstance(c, dict): return 'no position / rest stamp yet (fails closed)'
+    pos = c.get('pos')
+    if pos != 'F': return {'D': 'defenseman', 'G': 'goalie'}.get(pos, 'position unknown') + ' (the lane bets forwards only)'
+    if c.get('b2b') is True: return "player's team on the 2nd night of a back-to-back"
+    if c.get('b2b') is not False: return 'back-to-back unknown (fails closed)'
+    return None
 
 
 def rule_now(r):
@@ -59,7 +82,97 @@ def rule_now(r):
         e = shin_ev(r)
         if e is None: return False, 'Pinnacle prices missing: Shin EV unreadable (fails closed)'
         if not e >= ASSISTS_SHIN_EV_MIN: return False, f'Shin EV {100 * e:+.2f}% below {100 * ASSISTS_SHIN_EV_MIN:g}%'
+    from sharp.lane_tiers import ASSISTS_LANE
+    if r.get('lane') == ASSISTS_LANE:      # 12/19 (Sean): forwards only, no back-to-back, applied to the whole history (record rule)
+        w = assists_rule_why(r)
+        if w: return False, w
     return True, None
+
+
+# ---- 12/19 (Sean, split hunt): NHL position + back-to-back stamp for nhl_assists_gap rows. Position from ESPN's team roster
+# (position.parent F, or C / LW / RW = forward; D; G), team = the roster (home or away) the player is on, back-to-back = the team has a game
+# in data/nhl/schedule.json on the ET day before (start minus 5 h, the split hunt's day). Stamped once per row (history included, so the
+# record can be re-scored); a failed roster fetch leaves the row unstamped and it is retried next pass (unstamped = no bet).
+POS_MAP = {'C': 'F', 'LW': 'F', 'RW': 'F', 'F': 'F', 'W': 'F', 'D': 'D', 'G': 'G'}
+
+
+def _et_day(t): return (ts(t) - dt.timedelta(hours=5)).date()
+
+
+def nhl_roster_pos(get, team_id, cache):
+    """{normalised name: 'F'/'D'/'G'} for one NHL team from ESPN, or None when the fetch fails (not cached, retried)."""
+    k = f'nhlpos:{team_id}'
+    if k in cache: return cache[k]
+    d = get(f'https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/{team_id}/roster')
+    A = (d or {}).get('athletes') or []
+    if A and isinstance(A[0], dict) and 'items' in A[0]: A = [x for g in A for x in g.get('items') or []]
+    if not A: return None
+    nm = _nm(); out = {}
+    for a in A:
+        if not isinstance(a, dict): continue
+        p = a.get('position') or {}
+        ab = (p.get('abbreviation') or '').upper(); par = ((p.get('parent') or {}).get('abbreviation') or '').upper()
+        pos = POS_MAP.get(ab) or POS_MAP.get(par)
+        n = nm(a.get('displayName') or a.get('fullName'))
+        if n: out[n] = pos
+    cache[k] = out
+    return out
+
+
+def _nhl_game(S, game, start):
+    """The schedule entry for 'Away @ Home' starting within 90 minutes of start, else None."""
+    from sharp.team_names import espn_name
+    a_, _, h_ = (game or '').partition(' @ ')
+    try: st = ts(start)
+    except Exception: return None
+    best = None
+    for e in S.values():
+        try: dd = abs((ts(e['start'].replace('Z', ':00Z') if len(e['start']) == 17 else e['start']) - st).total_seconds())
+        except Exception: continue
+        if dd > 5400: continue
+        if (espn_name('nhl', (e.get('home_team') or {}).get('displayName')) == espn_name('nhl', h_)
+                and espn_name('nhl', (e.get('away_team') or {}).get('displayName')) == espn_name('nhl', a_) and (best is None or dd < best[0])): best = (dd, e)
+    return best[1] if best else None
+
+
+def _played_et_day_before(S, team_id, start):
+    day = _et_day(start) - dt.timedelta(days=1)
+    for e in S.values():
+        if str(team_id) not in {str((e.get('home_team') or {}).get('id')), str((e.get('away_team') or {}).get('id'))}: continue
+        try:
+            if _et_day(e['start'].replace('Z', ':00Z') if len(e['start']) == 17 else e['start']) == day: return True
+        except Exception: continue
+    return False
+
+
+def stamp_nhl_ctx(rows, get, now, root=ROOT, cache=None):
+    """Stamp nhl_ctx = {pos, side, team, b2b, src, t} on every nhl_assists_gap row that has none (mutates rows). Never raises per row.
+    Returns how many rows were stamped."""
+    from sharp.lane_tiers import ASSISTS_LANE
+    todo = [r for r in rows if r.get('lane') == ASSISTS_LANE and not isinstance(r.get('nhl_ctx'), dict)]
+    if not todo: return 0
+    try: S = json.load(open(os.path.join(root, 'data', 'nhl', 'schedule.json')))
+    except Exception as ex:
+        print(f'[props_paper_lanes] nhl schedule unreadable, assists rows left unstamped (no bet): {ex!r}'); return 0
+    cache = {} if cache is None else cache; nm = _nm(); n = 0
+    for r in todo:
+        try:
+            g = _nhl_game(S, r.get('game'), r.get('start'))
+            if not g:
+                r['nhl_ctx'] = dict(pos=None, side=None, team=None, b2b=None, src='game not in data/nhl/schedule.json', t=iso(now)); n += 1; continue
+            ids = {'home': (g.get('home_team') or {}).get('id'), 'away': (g.get('away_team') or {}).get('id')}
+            R = {s: nhl_roster_pos(get, i, cache) if i else None for s, i in ids.items()}
+            if any(v is None for v in R.values()): continue          # roster fetch failed: retry next pass (row stays unstamped = no bet)
+            p = nm(r.get('player'))
+            sides = [s for s in ('home', 'away') if p in R[s]]
+            if len(sides) != 1:
+                r['nhl_ctx'] = dict(pos=None, side=None, team=None, b2b=None, src=f'player on {len(sides)} of the two ESPN rosters', t=iso(now)); n += 1; continue
+            s = sides[0]
+            r['nhl_ctx'] = dict(pos=R[s][p], side=s, team=(g.get(s) or (g.get(f'{s}_team') or {}).get('abbr')),
+                                b2b=_played_et_day_before(S, ids[s], r['start']), src='espn roster + data/nhl/schedule.json', t=iso(now)); n += 1
+        except Exception as ex:
+            print(f"[props_paper_lanes] nhl_ctx stamp failed for {r.get('player')}: {ex!r}")
+    return n
 
 
 def shin_ev(r):
@@ -212,6 +325,8 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
                 nr = flag(sp, d, now, seen, fair_check)
                 for r in nr: r['espn'] = espn_event(sp, e['home_team'], e['away_team'], st)
                 rows += nr; new += len(nr)
+        try: stamp_nhl_ctx(rows, get, now)           # 12/19 (Sean): position + back-to-back for the assists rule (history too)
+        except Exception as ex: print(f'[props_paper_lanes] nhl_ctx stamping failed (assists rows without it are not bets): {ex!r}')
         due = {}
         for r in rows:
             if r.get('close_ts') or r.get('won') is not None: continue

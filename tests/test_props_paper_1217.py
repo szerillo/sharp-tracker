@@ -26,7 +26,7 @@ def ctx(side='home', fav='home', total=225.0, b2b=None):
 class Paper(unittest.TestCase):
     def test_never_live(self):
         lanes = set(P.LANES) | {P.TAG_LANE}
-        self.assertEqual(len(lanes), 10)      # 12/17: + nba_threes_under_dog_b2b_nopin (paper)
+        self.assertEqual(len(lanes), 12)      # 12/17: + nba_threes_under_dog_b2b_nopin (paper); 12/19: + playoffs assists, OT-last-night points (paper)
         # 12/17 later (Sean): only the three 0.1u pilots may be live; the other six stay paper
         self.assertEqual(lanes & set(LT.LIVE_LANES), set(LT.PILOT_1217))
         self.assertEqual(set(LT.PILOT_1217), {'nba_threes_under_dog_b2b', 'nba_reb_under_star_home_or_dog'})      # 12/18: rebounds live again
@@ -39,6 +39,7 @@ class Paper(unittest.TestCase):
         for lane, R in P.LANES.items():
             bk = set(R.get('books', P.BOOKS))
             if R.get('reference_only'): self.assertEqual(bk, {'betrivers'})
+            elif R.get('bettable'): self.assertEqual(bk, {'fanduel', 'williamhill_us'}, lane)      # 12/19 split-hunt paper lanes: FD / Caesars price (no DK)
             else: self.assertEqual(bk, {'fanduel', 'williamhill_us', 'draftkings'}, lane)
         # 12/17: MGM is fetched for the no-Pinnacle lane's consensus fair ONLY; it is never a price book for any lane
         self.assertNotIn('betmgm', P.BOOKS); self.assertTrue(all('betmgm' not in R.get('books', P.BOOKS) for R in P.LANES.values()))

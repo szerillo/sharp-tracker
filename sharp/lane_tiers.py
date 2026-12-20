@@ -204,6 +204,42 @@ PAPER_LANES_1219 = {'kalshi_fade': ('paper 12/19 (Sean): Kalshi fade, bet the si
                                     'Kalshi ask plus fee. Backtest Nov 4-Dec 18 after the fee: 617 bets +2.3% (z 0.6); older 70% +0.9%, newest 30% '
                                     '+5.6% but -0.1% entered at the flag check; price vs Kalshi close -0.8c: priced in, no proven edge')}
 LIVE_LANES = frozenset(set(LIVE_LANES) - set(PAPER_LANES_1219))
+# 20. 12/19 ~11 PM ET (Sean approved the split hunt changes; workspace research/process/SPLIT_HUNT_2026-12-19.md and
+# BACKTEST_BETTABLE_ONLY_2026-12-19.md; definitions copied from research/process/split_hunt_1219/hunt.py). All from LANES_1219_FROM.
+#  a. nhl_sog_under_gap -> PAPER for games starting from LANES_1219_FROM (Sean: our fills matched DraftKings on only about 8 of ~20 flags;
+#     the rest had no exchange market or were 2-9c worse / thin; bettable-only backtest +4.6% / -0.3% / -4.7%). Paper now, so by the records
+#     rule (section 17) its WHOLE history leaves the record. Logging and grading continue. Earlier games keep the call they had.
+#  b. nhl_assists_gap (live 0.25u) bets only FORWARDS and never when the player's team is on the 2nd night of a back-to-back. Position
+#     (F / D / G) and the team come from ESPN's team roster, back-to-back from data/nhl/schedule.json (team played the day before, ET days,
+#     the split hunt's definition); stamped on the row (nhl_ctx, sharp/props_paper_lanes.stamp_nhl_ctx). Unknown position, team or rest =
+#     no bet (fail closed). Rows flagged from LANES_1219_FROM that fail go to the paper sub-lane ASSISTS_CUT_PAPER (kept tracking). The
+#     lane's record is re-scored by the new rule over its whole history (rule_now, section 17).
+#     STOP NOTE (doc only, no auto stop): Kirk recommends moving the lane to paper if its real money goes worse than 2-10 under this rule.
+#  c. nba_reb_under_star_home_or_dog (live 0.25u pilot) bets only lines ALL THREE US books (DK / FD / Caesars) post at flag time (book_prices
+#     on the row); 2-book and 1-book rows go to the paper sub-lane REB_THIN_PAPER. Record re-scored by the same rule (rule_now).
+#  d. New PAPER lanes (sharp/props_paper_1217.py; log only, never bet, never in the record): NBA assists unders in the PLAYOFFS (main
+#     line, every player; ESPN season type 3, so it starts by itself when playoff games appear) and NBA points unders when the player's
+#     team played OVERTIME the night before (back-to-back and last game had 5+ periods). Paper TAGS (never change a call): travel 1,000+
+#     miles since last night on underdog back-to-back threes rows; opponent allows a lot of threes (13.5+ a game, the split hunt's train
+#     tercile) on nba_threes_under_gap rows.
+LANES_1219_FROM = '2026-12-20T05:00:00Z'      # midnight ET Sat 12/20 (no NBA / NHL game starts between Sean's OK and this time)
+SOG_LANE_1219 = 'nhl_sog_under_gap'
+MOVED_TO_PAPER_1219 = {SOG_LANE_1219: ('paper 12/19 (Sean): our fills matched DraftKings on only about 8 of ~20 SOG flags (the rest no exchange '
+                                       'market or 2-9c worse / thin); bettable-only backtest +4.6% train / -0.3% holdout / -4.7% this season')}
+ASSISTS_LANE = 'nhl_assists_gap'
+ASSISTS_CUT_PAPER = 'nhl_assists_gap_cut_paper'
+REB_LANE = 'nba_reb_under_star_home_or_dog'
+REB_THIN_PAPER = 'nba_reb_under_star_home_or_dog_thin_paper'
+REB_MIN_BOOKS = 3
+SUBLANE_PAPER_1217[ASSISTS_CUT_PAPER] = ('paper 12/19 (Sean): NHL assists rows the live lane skips: defensemen / goalies / unknown position, '
+                                         'or the team on the 2nd night of a back-to-back (or rest unknown)')
+SUBLANE_PAPER_1217[REB_THIN_PAPER] = ('paper 12/19 (Sean): NBA rebounds-unders rows whose line only 1 or 2 of DK / FD / Caesars posted at flag time '
+                                      '(the live pilot needs all 3)')
+PAPER_LANES_1217.update({
+    'nba_ast_under_playoffs': 'paper 12/19 (Sean): NBA assists unders in the playoffs, Pinnacle main line, every player, FD/Caesars price, 2+ US books',
+    'nba_pts_under_ot_last': 'paper 12/19 (Sean): NBA points unders, team played overtime last night, Pinnacle main line, FD/Caesars price, 2+ US books',
+})
+LIVE_LANES = frozenset(set(LIVE_LANES) - set(MOVED_TO_PAPER_1219) - {ASSISTS_CUT_PAPER, REB_THIN_PAPER, 'nba_ast_under_playoffs', 'nba_pts_under_ot_last'})
 
 
 # 18. 12/19 (Sean, [sharp tracked]: "turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend ... put
@@ -227,7 +263,7 @@ TRACKED_FROM = '2026-12-19T09:00:00Z'
 def is_tracked(lane):
     """True for a TRACKED lane (section 18): a sharp-flag lane '<sharp A|B|C> <sport>' that is not live, not NHL, not excluded."""
     if not TRACKED_ON or not isinstance(lane, str) or lane in LIVE_LANES or lane in TRACKED_EXCLUDE: return False
-    if lane in NO_ALERT_LANES or lane in RETIRED or lane in MOVED_TO_PAPER or lane in MOVED_TO_PAPER_1216 or lane in MOVED_TO_PAPER_1217 or lane in MOVED_TO_PAPER_1218: return False
+    if lane in NO_ALERT_LANES or lane in RETIRED or lane in MOVED_TO_PAPER or lane in MOVED_TO_PAPER_1216 or lane in MOVED_TO_PAPER_1217 or lane in MOVED_TO_PAPER_1218 or lane in MOVED_TO_PAPER_1219: return False
     g, _, sp = lane.rpartition(' ')
     return g in TRACKED_GRADES and bool(sp) and sp == sp.lower() and sp not in ('none', 'null', '?') and sp not in TRACKED_EXCLUDE_SPORTS
 
@@ -264,7 +300,8 @@ def live_at(lane, start):
     12/17: a re-promoted lane (RELIVE_1217) is paper for games in its paper window. Pilot lanes are live only from PILOT_1217_FROM."""
     if relive_gap(lane, start): return False
     if lane in PILOT_1217 and (start or '') < pilot_from(lane): return False
-    return lane in LIVE_LANES or (lane in MOVED_TO_PAPER_1217 and (start or '') < PAPER_1217_FROM)
+    return (lane in LIVE_LANES or (lane in MOVED_TO_PAPER_1217 and (start or '') < PAPER_1217_FROM)
+            or (lane in MOVED_TO_PAPER_1219 and (start or '') < LANES_1219_FROM))      # 12/19: SOG games before the move keep their live call (and size)
 
 
 LIVE_CATS = ('system A', 'system B', 'lean C', 'tennis', 'sharp A', 'sharp B', 'sharp C')
@@ -412,6 +449,9 @@ def apply(b, tennis_events=None, levels=None):
             b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'
             return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
+    if (b.get('start') or '') >= LANES_1219_FROM and lane in MOVED_TO_PAPER_1219:      # 12/19 (Sean): SOG unders to paper
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1219[lane]; b['cat'] = 'paper P'
+        return b
     if (b.get('start') or '') >= PAPER_1218_FROM and lane in MOVED_TO_PAPER_1218:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1218[lane]; b['cat'] = 'paper P'
         return b
@@ -501,7 +541,7 @@ def in_record(b):
     if lane is None or b.get('cat') in ('watch', 'sharp watch'): return False, 'watch signal: never in the record'
     if not counts_in_record(lane):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
-               or MOVED_TO_PAPER_1218.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
+               or MOVED_TO_PAPER_1218.get(lane) or MOVED_TO_PAPER_1219.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
         return False, f'lane is paper or retired now ({why}); its whole history is out of the record (Sean 12/19)'
     if 'tour level' in str(b.get('lane_why') or ''):
         return False, 'tennis below ATP/WTA main draw: not part of the live lane'

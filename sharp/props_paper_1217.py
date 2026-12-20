@@ -61,7 +61,31 @@ LANES = {
     # price = best DK/FD/Caesars under; Pinnacle must have NO two-way threes price for the player.
     'nba_threes_under_dog_b2b_nopin': dict(n=10, sport='nba', market='player_threes', sides=('under',), mode='nopin', need_team=True,
                                            when=lambda t, ln: t.get('favdog') == 'dog' and t.get('rest') == 'b2b'),
+    # 12/19 (Sean, split hunt; workspace research/process/SPLIT_HUNT_2026-12-19.md, hunt.py): two PAPER lanes, log only, never bet.
+    # Split-hunt pool rules ('bettable'): Pinnacle main line (fair closest to 0.5, quote <= 10 min old), price = best FanDuel / Caesars (no
+    # DraftKings), at least 2 of DK / FD / Caesars post the under at that line, price >= 1.20, heavy-favourite rule (cost 1/p + 1.16c above
+    # -250 needs the fair to beat it). Every player, no gap required.
+    # 13. NBA assists unders in the PLAYOFFS (ESPN season type 3). Logs by itself once playoff games appear (no playoff game before April).
+    #     Backtest: train +4.9% on 1,225, holdout +9.9% on 615 (q 0.01).
+    'nba_ast_under_playoffs': dict(n=13, sport='nba', market='player_assists', sides=('under',), mode='main', books=dict(fanduel='FD', williamhill_us='Caesars'),
+                                   bettable=True, when=lambda t, ln: t.get('postseason') is True),
+    # 14. NBA points unders when the player's team played OVERTIME last night (back-to-back, last game 5+ periods in the ESPN line score;
+    #     the hunt's 250+ team minutes). Backtest: train +18.5% on 147, holdout +15.0% on 78 (watch tier: too few rows a season).
+    'nba_pts_under_ot_last': dict(n=14, sport='nba', market='player_points', sides=('under',), mode='main', books=dict(fanduel='FD', williamhill_us='Caesars'),
+                                  bettable=True, need_team=True, when=lambda t, ln: t.get('rest') == 'b2b' and t.get('ot_last') is True),
 }
+ND_BOOKS = dict(fanduel='FD', williamhill_us='Caesars')
+HEAVY_COST, FEE_GAP, BETTABLE_FLOOR, BETTABLE_MIN_POST = 250.0 / 350.0, 0.0116, 1.2, 2
+
+
+def bettable_why(BB, side, ln, price, fair):
+    """12/19: the split hunt's bettable check for one paper row (None = bettable). BB = book -> quotes for this player / market."""
+    post = sum(1 for bk in BOOKS if good_price((BB.get(bk) or {}).get((side, ln))))
+    if post < BETTABLE_MIN_POST: return f'only {post} of DK / FD / Caesars post it'
+    if not price >= BETTABLE_FLOOR: return 'below the -500 floor'
+    cost = 1 / price + FEE_GAP
+    if cost > HEAVY_COST + 1e-9 and not fair > cost: return 'heavy favourite'
+    return None
 TAG_LANE = 'nba_threes_tags'      # 2. tags on the live threes lane's rows (no bets; own file)
 EXTRA = {'nba': ('player_points',), 'nfl': ('player_reception_yds',), 'mlb': ()}      # fetched for tags only
 
@@ -225,7 +249,13 @@ def player_tags(sp, Q, player, ctx):
     favorite ('home'/'away'/None), total."""
     side = ctx['team_of'](player) if ctx.get('team_of') else None
     t = dict(homeaway=side, total=ctx.get('total'), total_tier=total_tier(sp, ctx.get('total')))
+    if ctx.get('postseason') is not None: t['postseason'] = ctx['postseason']      # 12/19: ESPN season type 3 (playoffs)
     if side: t['rest'] = 'b2b' if (ctx.get('b2b') or {}).get(side) else 'rested'
+    if side and t.get('rest') == 'b2b':      # 12/19 (Sean, split hunt) paper tags: overtime last night; miles travelled since last night
+        ot = (ctx.get('ot_last') or {}).get(side)
+        if ot is not None: t['ot_last'] = ot
+        mi = (ctx.get('miles') or {}).get(side)
+        if mi is not None: t['b2b_miles'] = mi; t['travel_1000'] = mi >= TRAVEL_MILES
     fd = team_favdog(ctx, player)
     if fd: t['favdog'] = fd
     if sp == 'nba':
@@ -362,6 +392,7 @@ def flag(sp, d, now, seen, ctx):
                     if not best: continue
                     ev = f * best[1] - 1; pin_age = age_min(P.get('ts'), now)
                     if R['mode'] == 'gap' and (ev < 0.02 or pin_age is None or pin_age > PIN_MAX_AGE_MIN): continue
+                    if R.get('bettable') and (pin_age is None or pin_age > PIN_MAX_AGE_MIN or bettable_why(BB, side, ln, best[1], f)): continue   # 12/19 split-hunt pools
                     if tags is None: tags = player_tags(sp, Q, player, ctx)
                     if R.get('need_team') and not tags.get('homeaway'): continue      # team unknown: cannot apply the filter (counted)
                     if R.get('when') and not R['when'](tags, ln): continue
@@ -436,6 +467,12 @@ def pilot_decide(rows, new_rows, held_rows=()):
         if lane not in PILOT_1217: continue
         # 12/18 (Sean): trim. Pinnacle rates the under 2+ pts less likely than the US books -> never a bet; the row moves to the paper lane
         # 3 PT B2B Under Trim at the price it had (key unchanged, so it is never flagged twice). Checked first: no live call is ever made on it.
+        nb = reb_books(r)
+        if lane == REB_PILOT_LANE and isinstance(r.get('flagged'), str) and r['flagged'] >= _lanes_1219_from() and nb < _reb_min_books():
+            from sharp.lane_tiers import REB_THIN_PAPER      # 12/19 (Sean): rebounds bets only lines all 3 US books post; thinner -> paper sub-lane
+            r.update(lane=REB_THIN_PAPER, lane_origin=lane, lane_n=REB_THIN_N, tier='paper', live=False, paper_only=True, pilot_live=False,
+                     pilot_why=f'paper: only {nb} of DK / FD / Caesars posted this line at flag time (the live lane needs all 3; Sean 12/19)')
+            continue
         hit, pmd = trim_hit(r)
         if hit:
             from sharp.lane_tiers import THREES_TRIM_PTS
@@ -522,7 +559,30 @@ def rule_now(r):
         g = r.get('pgap'); v = g.get('pin_minus_dom') if isinstance(g, dict) else None
         if isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v <= THREES_TRIM_PTS: return False, f'3 PT B2B Under Trim (Pinnacle under {v:+.2f} pts vs the US books)'
     if str(r.get('pilot_why') or '').startswith('already a live bet'): return False, 'stacked on a live bet on the same player / stat / side'
+    if r.get('lane') == REB_PILOT_LANE and reb_books(r) < _reb_min_books():
+        return False, f'only {reb_books(r)} of DK / FD / Caesars posted the line at flag time (needs all 3; Sean 12/19)'
     return True, None
+
+
+REB_PILOT_LANE = 'nba_reb_under_star_home_or_dog'
+REB_THIN_N = 12
+
+
+def _lanes_1219_from():
+    from sharp.lane_tiers import LANES_1219_FROM
+    return LANES_1219_FROM
+
+
+def _reb_min_books():
+    from sharp.lane_tiers import REB_MIN_BOOKS
+    return REB_MIN_BOOKS
+
+
+def reb_books(r):
+    """12/19: how many of DK / FD / Caesars posted the row's side at its line at flag time (book_prices, stamped at flag time)."""
+    bp = r.get('book_prices')
+    if not isinstance(bp, dict): return 0
+    return sum(1 for k in ('DK', 'FD', 'Caesars') if good_price(bp.get(k)))
 
 
 def is_live(r):
@@ -601,8 +661,9 @@ def grade(r, box_player, stat):
 def record(rows):
     """Per-lane paper record and closing value (what a read uses). ROI on stakes; clv in points of probability."""
     out = {}
-    for lane in list(LANES) + [TRIM_LANE]:
-        R = LANES.get(lane) or dict(n=TRIM_LANE_N)
+    from sharp.lane_tiers import REB_THIN_PAPER
+    for lane in list(LANES) + [TRIM_LANE, REB_THIN_PAPER]:
+        R = LANES.get(lane) or dict(n=TRIM_LANE_N if lane == TRIM_LANE else REB_THIN_N)
         L = [r for r in rows if r.get('lane') == lane]; g = [r for r in L if r.get('won') in (0, 0.5, 1)]
         c = [r['clv'] for r in L if r.get('clv') is not None]; u = round(sum(r['units'] for r in g), 3)
         out[lane] = dict(n=R['n'], rows=len(L), graded=len(g), won=sum(r['won'] == 1 for r in g), lost=sum(r['won'] == 0 for r in g),
@@ -615,6 +676,10 @@ def record(rows):
             lg = [units_1u(r) for r in lv if units_1u(r) is not None]
             out[lane]['pilot'] = dict(live_rows=len(lv), graded=len(lg), units_1u=round(sum(lg), 2),
                                       stopped=any(str(r.get('pilot_why') or '').startswith('pilot stopped') for r in L))
+        if lane == 'nba_threes_under_dog_b2b':      # 12/19 paper tag: travelled 1,000+ miles since last night (track, don't cut)
+            for v in (True, False):
+                T = [r for r in L if (r.get('tags') or {}).get('travel_1000') is v]; tg = [units_1u(r) for r in T if units_1u(r) is not None]
+                out[lane][f'tag_travel_1000_{str(v).lower()}'] = dict(rows=len(T), graded=len(tg), units_1u=round(sum(tg), 2))
     return out
 
 
@@ -681,11 +746,78 @@ def game_lines(get, api, key, sk):
     return out
 
 
+# ---- 12/19 (Sean, split hunt) game context for the new paper lanes / tags. Arena coordinates = the hunt's table (ESPN abbreviations).
+TRAVEL_MILES = 1000
+ARENA = {'ATL': (33.757, -84.396), 'BKN': (40.683, -73.975), 'BOS': (42.366, -71.062), 'CHA': (35.225, -80.839), 'CHI': (41.881, -87.674),
+         'CLE': (41.497, -81.688), 'DAL': (32.790, -96.810), 'DEN': (39.749, -105.008), 'DET': (42.341, -83.055), 'GS': (37.768, -122.388),
+         'HOU': (29.751, -95.362), 'IND': (39.764, -86.156), 'LAC': (33.945, -118.343), 'LAL': (34.043, -118.267), 'MEM': (35.138, -90.051),
+         'MIA': (25.781, -80.188), 'MIL': (43.045, -87.917), 'MIN': (44.979, -93.276), 'NO': (29.949, -90.082), 'NY': (40.751, -73.993),
+         'OKC': (35.463, -97.515), 'ORL': (28.539, -81.384), 'PHI': (39.901, -75.172), 'PHX': (33.446, -112.071), 'POR': (45.532, -122.667),
+         'SA': (29.427, -98.438), 'SAC': (38.580, -121.500), 'TOR': (43.643, -79.379), 'UTAH': (40.768, -111.901), 'WSH': (38.898, -77.021)}
+
+
+def miles_between(a, b):
+    """Great-circle miles between two NBA arenas (ESPN abbreviations), or None."""
+    if a not in ARENA or b not in ARENA: return None
+    (la1, lo1), (la2, lo2) = ARENA[a], ARENA[b]
+    p1, p2 = math.radians(la1), math.radians(la2); dl = math.radians(lo2 - lo1); dp = p2 - p1
+    h = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return round(3958.8 * 2 * math.asin(math.sqrt(h)))
+
+
+def prev_day_game(S, team_id, start):
+    """The team's game on the day before (same day rule as played_day_before), or None."""
+    day = (start - dt.timedelta(hours=10)).date() - dt.timedelta(days=1)
+    for e in S.values():
+        if str(team_id) not in {str((e.get('home_team') or {}).get('id')), str((e.get('away_team') or {}).get('id'))}: continue
+        try:
+            if (ts(e['start']) - dt.timedelta(hours=10)).date() == day: return e
+        except Exception: continue
+    return None
+
+
+def went_ot(e):
+    """True when an NBA game had 5+ periods in ESPN's line score, False for exactly 4, None when unreadable."""
+    ls = (e or {}).get('linescores') or {}
+    n = [len(v) for v in (ls.get('home'), ls.get('away')) if isinstance(v, list)]
+    if not n or max(n) < 4: return None
+    return max(n) > 4
+
+
+def season_type(get, sp, g, cache):
+    """ESPN season type of a scheduled game (2 regular, 3 postseason, 5 play-in, ...) from the ESPN scoreboard, only from April to July
+    (no call the rest of the season: returns 2). None when unreadable."""
+    try: st = ts(g['start'])
+    except Exception: return None
+    if (st - dt.timedelta(hours=5)).month not in (4, 5, 6, 7): return 2
+    k = f"stype:{sp}:{g.get('event_id')}"
+    if k in cache: return cache[k]
+    for day in sorted({(st - dt.timedelta(hours=h)).strftime('%Y%m%d') for h in (5, 10)}):
+        for e in (get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[sp][1]}/scoreboard?dates={day}") or {}).get('events') or []:
+            if str(e.get('id')) == str(g.get('event_id')):
+                v = (e.get('season') or {}).get('type')
+                if isinstance(v, int): cache[k] = v; return v
+    return None
+
+
 def context(get, sp, e, start, lines_, cache, root=ROOT):
     S = _sched(sp, root); g = sched_game(S, e['home_team'], e['away_team'], start, sp); ctx = dict(lines_.get(e['id']) or {})
     if g:
         hid, aid = (g.get('home_team') or {}).get('id'), (g.get('away_team') or {}).get('id')
         ctx['b2b'] = dict(home=played_day_before(S, hid, start), away=played_day_before(S, aid, start))
+        ctx['abbr'] = dict(home=g.get('home'), away=g.get('away'))
+        if sp == 'nba':      # 12/19 (Sean, split hunt): overtime last night, miles since last night, playoffs
+            try:
+                OT, MI = {}, {}
+                for s_, tid in (('home', hid), ('away', aid)):
+                    pg = prev_day_game(S, tid, start) if tid else None
+                    if pg: OT[s_] = went_ot(pg); MI[s_] = miles_between(pg.get('home'), g.get('home'))
+                ctx['ot_last'] = OT; ctx['miles'] = MI
+            except Exception as ex: print(f'[props_paper_1217] OT / travel context skipped: {ex!r}')
+            try:
+                sty = season_type(get, sp, g, cache)
+                ctx['postseason'] = None if sty is None else sty == 3
+            except Exception as ex: print(f'[props_paper_1217] season type skipped: {ex!r}')
         R = {}
         def team_of(player):
             if not R:
@@ -696,6 +828,47 @@ def context(get, sp, e, start, lines_, cache, root=ROOT):
     return ctx
 
 
+# 12/19 (Sean, split hunt D4 on the threes gap lane): 'opponent allows a lot' = the opponent's games this season (before today, 5+ of them)
+# averaged 13.5+ threes made by THEIR opponents; 13.5 = the top-tercile cut on the hunt's training rows (156 rows: cuts 12.79 / 13.5).
+# Source: data/boxscores/nba.jsonl.gz (ESPN boxes, updated daily by props_archive.yml), the hunt's own box data. Paper tag only.
+OPP_ALLOWS_LOT = 13.5
+BOX_NBA = os.path.join(ROOT, 'data', 'boxscores', 'nba.jsonl.gz')
+_BOX = {}
+
+
+def _season(day): return day.year if day.month >= 7 else day.year - 1
+
+
+def _box_games(path=BOX_NBA):
+    """[(ET day, home, away, {team: threes made})] from the box file, this process's copy (loaded once)."""
+    if path in _BOX: return _BOX[path]
+    import gzip
+    G = []
+    with gzip.open(path, 'rt') as f:
+        for l in f:
+            try: b = json.loads(l)
+            except Exception: continue
+            if b.get('home') not in ARENA or b.get('away') not in ARENA: continue
+            T = {b['home']: 0, b['away']: 0}
+            for v in (b.get('players') or {}).values():
+                if v.get('team') in T:
+                    try: T[v['team']] += int(str(v.get('threePointFieldGoalsMade-threePointFieldGoalsAttempted') or '0-0').split('-')[0])
+                    except Exception: pass
+            try: day = (ts(b['start']) - dt.timedelta(hours=5)).date()
+            except Exception: continue
+            G.append((day, b['home'], b['away'], T))
+    _BOX[path] = G
+    return G
+
+
+def opp_threes_allowed(opp, start, path=BOX_NBA):
+    """Average threes made AGAINST team `opp` in its games this season before the game day (ET), or None with fewer than 5 games."""
+    if not opp: return None
+    day = (ts(start) - dt.timedelta(hours=5)).date(); se = _season(day)
+    v = [T[a if h == opp else h] for d_, h, a, T in _box_games(path) if opp in (h, a) and d_ < day and _season(d_) == se]
+    return sum(v) / len(v) if len(v) >= 5 else None
+
+
 def tag_live_threes(live_rows, tagged, d, now, ctx):
     """2. Tags for the live threes lane's rows of this game (no bets). Returns new tag entries."""
     out = []
@@ -704,6 +877,11 @@ def tag_live_threes(live_rows, tagged, d, now, ctx):
     for r in live_rows:
         if r.get('odds_id') != d.get('id') or r.get('market') != 'player_threes' or r['key'] in tagged: continue
         t = player_tags('nba', Q, r['player'], ctx)
+        try:      # 12/19 (Sean, split hunt) paper tag: the opponent allows a lot of threes (13.5+ a game this season, 5+ games)
+            side = t.get('homeaway'); opp = {'home': 'away', 'away': 'home'}.get(side)
+            oa = opp_threes_allowed(((ctx.get('abbr') or {}).get(opp)), r.get('start')) if opp else None
+            if oa is not None: t['opp_threes_allowed'] = round(oa, 2); t['opp_allows_lot'] = oa >= OPP_ALLOWS_LOT
+        except Exception as ex: print(f'[props_paper_1217] opp-allows tag skipped: {ex!r}')
         out.append(dict(key=r['key'], lane=TAG_LANE, live_lane='nba_threes_under_gap', t=iso(now), player=r['player'], start=r.get('start'),
                         tags=dict(t, line=r.get('line'), price_bucket=price_bucket(r['price']) if r.get('price') else None)))
         tagged.add(r['key'])

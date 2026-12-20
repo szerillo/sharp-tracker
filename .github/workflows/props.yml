@@ -42,6 +42,7 @@ jobs:
             /data/nba/schedule.json
             /data/nhl/schedule.json
             /data/nfl/schedule.json
+            /data/boxscores/nba.jsonl.gz        # 12/19 (Sean, split hunt): paper tag 'opponent allows a lot of threes' (props_paper_1217.opp_threes_allowed), ~3 MB
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-python@v5

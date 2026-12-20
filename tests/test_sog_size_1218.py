@@ -20,7 +20,7 @@ class SogSize(unittest.TestCase):
         self.assertEqual(LT.size(b, 1.0), 0.25)
 
     def test_other_lanes_unchanged(self):
-        self.assertIn('nhl_sog_under_gap', LT.LIVE_LANES)
+        self.assertNotIn('nhl_sog_under_gap', LT.LIVE_LANES)      # 12/19 (Sean): SOG unders moved to paper (tests/test_lanes_split_1219.py)
         for lane, want in (('nhl_saves_under_gap', 0.5), ('nba_threes_under_gap', 0.5), ('nba_threes_under_dog_b2b', 0.5),
                            ('nhl_assists_gap', 0.25), ('nba_reb_under_star_home_or_dog', 0.25)):
             self.assertEqual(LT.prop_size_u(lane), want, lane)

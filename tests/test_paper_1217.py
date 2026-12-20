@@ -32,7 +32,8 @@ class Paper1217(unittest.TestCase):
         self.assertEqual(set(LT.MOVED_TO_PAPER_1217), set(MOVED))
         for lane in MOVED: self.assertEqual(lane in LT.LIVE_LANES, lane in LT.RELIVE_1217, lane)     # 12/17 later: assists re-promoted
         self.assertEqual(set(LT.RELIVE_1217), {'nhl_assists_gap'})
-        for lane in ('nhl_sog_under_gap', 'nba_threes_under_gap', 'cbb_under_good_over_drop'): self.assertIn(lane, LT.LIVE_LANES, lane)
+        for lane in ('nba_threes_under_gap', 'cbb_under_good_over_drop'): self.assertIn(lane, LT.LIVE_LANES, lane)
+        self.assertNotIn('nhl_sog_under_gap', LT.LIVE_LANES)      # 12/19 (Sean): SOG unders to paper
 
     def test_new_games_paper(self):
         for b in (sysrow(), proprow(start=GAP), proprow(rule='nfl_pass_td_gap', sport='nfl', id='pr:pl:e|player_pass_tds|Q|1.5|over')):
