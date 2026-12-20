@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T22:01:42Z",
+ "built": "2026-12-20T22:09:28Z",
  "rows": [
   {
    "cond": "0x010ce22314c918228bf3515f4b3e022eed000000000000000000000000000000",
@@ -203,11 +203,58 @@
    "game_start": "2026-12-20T21:25Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.4991,
    "books": null
+  },
+  {
+   "cond": "0x015b4004e727d61289c61f410bc53835d2000000000000000000000000000000",
+   "slug": "nfl-dal-la-2026-12-20",
+   "title": "Cowboys vs. Rams",
+   "mtype": "ml",
+   "start": "2026-12-20T21:25:00Z",
+   "bet": "Rams ML",
+   "side": "Rams",
+   "flagged": "2026-12-18T00:21:30Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 2142,
+   "paid": 0.65,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-dal-la-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873136",
+   "sport": "nfl",
+   "league": null,
+   "away": "DAL",
+   "home": "LAR",
+   "away_name": "Dallas Cowboys",
+   "home_name": "Los Angeles Rams",
+   "game_start": "2026-12-20T21:25Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "inside_fair": false,
+   "fair_board": 0.642,
+   "books": {
+    "at": "2026-12-20T20:26:55Z",
+    "fair": 0.6542,
+    "q": {
+     "Novig": 0.6618,
+     "Caesars": 0.6667,
+     "FD": 0.6721,
+     "Kalshi": 0.6757
+    }
+   }
   },
   {
    "cond": "0x011712e77589aa654c836a717494e11303000000000000000000000000000000",
@@ -240,13 +287,7 @@
    "home_name": "Los Angeles Rams",
    "game_start": "2026-12-20T21:25Z",
    "side_std": "home",
-   "conflict": [
-    "Kalshi move",
-    "big money"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "A",
    "fair_board": null,
@@ -772,62 +813,6 @@
    "books": null
   },
   {
-   "cond": "0x015b4004e727d61289c61f410bc53835d2000000000000000000000000000000",
-   "slug": "nfl-dal-la-2026-12-20",
-   "title": "Cowboys vs. Rams",
-   "mtype": "ml",
-   "start": "2026-12-20T21:25:00Z",
-   "bet": "Rams ML",
-   "side": "Rams",
-   "flagged": "2026-12-18T00:21:30Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 143,
-   "usd": 2142,
-   "paid": 0.65,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-dal-la-2026-12-20",
-   "other": null,
-   "kalshi_against": {
-    "move": 7.0,
-    "now": 34.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401873136",
-   "sport": "nfl",
-   "league": null,
-   "away": "DAL",
-   "home": "LAR",
-   "away_name": "Dallas Cowboys",
-   "home_name": "Los Angeles Rams",
-   "game_start": "2026-12-20T21:25Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.642,
-   "books": {
-    "at": "2026-12-20T20:26:55Z",
-    "fair": 0.6542,
-    "q": {
-     "Novig": 0.6618,
-     "Caesars": 0.6667,
-     "FD": 0.6721,
-     "Kalshi": 0.6757
-    }
-   }
-  },
-  {
    "cond": "0x01e1f84b8657c6ec1c8da40086c2b80643000000000000000000000000000000",
    "slug": "nba-okc-atl-2026-12-20",
    "title": "Thunder vs. Hawks",
@@ -854,8 +839,8 @@
    },
    "exit_bid": 0.5,
    "kalshi_against": {
-    "move": 10.0,
-    "now": 48.5,
+    "move": 11.0,
+    "now": 49.5,
     "state": "held"
    },
    "logged": true,
@@ -951,8 +936,8 @@
    },
    "exit_bid": 0.23,
    "kalshi_against": {
-    "move": 5.0,
-    "now": 77.0,
+    "move": 4.5,
+    "now": 76.5,
     "state": "reversed"
    },
    "logged": true,
@@ -994,16 +979,16 @@
    "best_rank": 42,
    "usd": 1530,
    "paid": 0.445,
-   "ask": 0.38,
+   "ask": 0.37,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-ind-lac-2026-12-20",
    "other": {
     "n_accounts": 3,
     "best_rank": 40,
-    "usd": 4086,
+    "usd": 4228,
     "first": "2026-12-19T18:33:33Z"
    },
-   "exit_bid": 0.37,
+   "exit_bid": 0.36,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910158",
@@ -1046,8 +1031,8 @@
    "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
    "other": null,
    "kalshi_against": {
-    "move": 5.0,
-    "now": 35.5,
+    "move": 6.0,
+    "now": 36.5,
     "state": "fresh"
    },
    "logged": true,
