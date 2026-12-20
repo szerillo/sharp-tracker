@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T18:57:15Z",
+ "built": "2026-12-20T19:04:58Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -506,7 +506,7 @@
    "best_rank": 104,
    "usd": 349,
    "paid": 0.5,
-   "ask": 0.54,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
    "other": null,
@@ -534,6 +534,53 @@
      "Kalshi": 0.5075,
      "FD": 0.5238,
      "Caesars": 0.5238
+    }
+   }
+  },
+  {
+   "cond": "0x01ed16538396990f40d9617b6e702b2e87000000000000000000000000000000",
+   "slug": "nba-was-bkn-2026-12-20",
+   "title": "Wizards vs. Nets",
+   "mtype": "ml",
+   "start": "2026-12-20T20:00:00Z",
+   "bet": "Wizards ML",
+   "side": "Wizards",
+   "flagged": "2026-12-20T19:00:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 6478,
+   "paid": 0.476,
+   "ask": 0.5,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910149",
+   "sport": "nba",
+   "league": null,
+   "away": "WSH",
+   "home": "BKN",
+   "away_name": "Washington Wizards",
+   "home_name": "Brooklyn Nets",
+   "game_start": "2026-12-20T20:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.4345,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-20T17:04:32Z",
+    "fair": 0.4345,
+    "q": {
+     "Caesars": 0.4386,
+     "DK": 0.4444,
+     "FD": 0.4464,
+     "Novig": 0.4474
     }
    }
   },
@@ -648,7 +695,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.17,
-   "ask": 0.24,
+   "ask": 0.25,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-atl-2026-12-20",
    "other": null,
@@ -1334,8 +1381,8 @@
    },
    "exit_bid": 0.51,
    "kalshi_against": {
-    "move": 8.0,
-    "now": 46.5,
+    "move": 10.0,
+    "now": 48.5,
     "state": "held"
    },
    "logged": true,
@@ -1385,7 +1432,7 @@
     "usd": 217,
     "first": "2026-12-20T17:35:02Z"
    },
-   "exit_bid": 0.57,
+   "exit_bid": 0.58,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910157",
@@ -1579,6 +1626,22 @@
     "usd": 455
    },
    "against": null
+  },
+  "401910149:nba_under_good_home_over_small": {
+   "with": {
+    "n": 2,
+    "best_rank": 104,
+    "usd": 455
+   },
+   "against": null
+  },
+  "401910149:nba_momentum:total": {
+   "with": {
+    "n": 2,
+    "best_rank": 104,
+    "usd": 455
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -1620,6 +1683,13 @@
     "n": 2,
     "best_rank": 104,
     "usd": 455
+   }
+  },
+  "401910149|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 6478
    }
   },
   "401910150|ml": {
@@ -1762,13 +1832,6 @@
     "n": 1,
     "best_rank": 197,
     "usd": 141
-   }
-  },
-  "401926760|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 177
    }
   },
   "401925835|spread": {
