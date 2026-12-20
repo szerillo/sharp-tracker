@@ -1,10 +1,10 @@
 {
- "built": "2026-12-20T00:04:22Z",
+ "built": "2026-12-20T00:10:22Z",
  "record": {
-  "n": 169,
+  "n": 170,
   "won": 80,
-  "lost": 89,
-  "units": 2.51,
+  "lost": 90,
+  "units": 2.26,
   "by_market": {
    "player_anytime_td": {
     "n": 45,
@@ -19,10 +19,10 @@
     "units": 0.22
    },
    "player_shots_on_goal": {
-    "n": 69,
+    "n": 70,
     "won": 33,
-    "lost": 36,
-    "units": 0.29
+    "lost": 37,
+    "units": 0.04
    },
    "player_threes": {
     "n": 48,
@@ -79,74 +79,6 @@
   }
  },
  "rows": [
-  {
-   "key": "0610068b49061396b19528ef8d03a7f7|player_shots_on_goal|Evan Bouchard|2.5",
-   "sport": "nhl",
-   "odds_id": "0610068b49061396b19528ef8d03a7f7",
-   "espn": "401892963",
-   "game": "Utah Mammoth @ Edmonton Oilers",
-   "start": "2026-12-19T20:40:00Z",
-   "market": "player_shots_on_goal",
-   "player": "Evan Bouchard",
-   "line": 2.5,
-   "side": "under",
-   "book": "FD",
-   "price": 1.85,
-   "fair": 0.5529,
-   "ev": 2.3,
-   "pin_under": 1.69,
-   "pin_over": 2.09,
-   "book_over": 1.91,
-   "fair_power": 0.5587,
-   "book_fair": 0.508,
-   "fair_gap": 4.5,
-   "ev_strict": 2.3,
-   "pin_ts": "2026-12-19T19:42:11Z",
-   "book_ts": "2026-12-19T19:42:09Z",
-   "flagged": "2026-12-19T19:42:27Z",
-   "close_ts": "2026-12-19T20:30:50Z",
-   "close_line": 2.5,
-   "close_fair": 0.5529,
-   "clv": 1.24,
-   "beat_fair": 0.0,
-   "line_value": 0.0,
-   "lane": "nhl_sog_under_gap",
-   "tier": "live",
-   "live": true,
-   "size_u": 0.25
-  },
-  {
-   "key": "pl:0610068b49061396b19528ef8d03a7f7|player_assists|Dylan Guenther|0.5|over",
-   "lane": "nhl_assists_gap",
-   "tier": "live",
-   "live": true,
-   "sport": "nhl",
-   "odds_id": "0610068b49061396b19528ef8d03a7f7",
-   "game": "Utah Mammoth @ Edmonton Oilers",
-   "start": "2026-12-19T20:40:00Z",
-   "market": "player_assists",
-   "player": "Dylan Guenther",
-   "line": 0.5,
-   "side": "over",
-   "book": "DK",
-   "price": 2.55,
-   "fair": 0.4156,
-   "ev": 6.0,
-   "pin_over": 2.25,
-   "pin_under": 1.6,
-   "pin_ts": "2026-12-19T19:58:09Z",
-   "book_ts": "2026-12-19T19:58:09Z",
-   "flagged": "2026-12-19T19:58:27Z",
-   "ev_shin": 4.5,
-   "fair_power": 0.4065,
-   "ev_strict": 3.7,
-   "fresh": true,
-   "stale_why": null,
-   "espn": "401892963",
-   "close_ts": "2026-12-19T20:30:50Z",
-   "close_note": "Pinnacle off the market at the close",
-   "size_u": 0.25
-  },
   {
    "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Brandon Miller|under",
    "lane": "nba_threes_under_dog_b2b",
@@ -1614,6 +1546,92 @@
    "close_mb": 9.6,
    "clv": -4.31,
    "beat_fair": 0.0
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:eda6e3b9d9b1bbf5672382761b9196bf|player_threes|Isaac Okoro|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "eda6e3b9d9b1bbf5672382761b9196bf",
+   "game": "Chicago Bulls @ Dallas Mavericks",
+   "start": "2026-12-20T01:10:00Z",
+   "market": "player_threes",
+   "player": "Isaac Okoro",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.55,
+   "fair": 0.6284,
+   "ev": -2.6,
+   "pin_over": 2.52,
+   "pin_under": 1.49,
+   "pin_ts": "2026-12-20T00:09:29Z",
+   "pin_age_min": 0.9,
+   "book_ts": "2026-12-20T00:10:17Z",
+   "minutes_before": 59.6,
+   "flagged": "2026-12-20T00:10:22Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 228.0,
+    "total_tier": "mid",
+    "rest": "b2b",
+    "favdog": "dog",
+    "points_line": 8.5,
+    "tier": "bench",
+    "line": 1.5,
+    "price_bucket": "<1.67"
+   },
+   "book_prices": {
+    "FD": 1.54,
+    "DK": 1.55,
+    "Caesars": 1.53
+   },
+   "looks": [
+    {
+     "t": "2026-12-20T00:10:22Z",
+     "mb": 59.6,
+     "fair": 0.6284,
+     "price": 1.55,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 1.5,
+    "pin_fair": 0.6284,
+    "pin_fair_price": 1.591,
+    "line": 1.5,
+    "best_book": "DK",
+    "best_price": 1.55,
+    "gap_pct": -2.59,
+    "dom_fair": 0.6094,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 1.9,
+    "dom_main_line": 1.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.54,
+     "DK": 1.55,
+     "Caesars": 1.53
+    },
+    "teammates": 1,
+    "teammates_both": 1
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 17 of 100 (lane -0.64u at 1u flat so far)",
+   "size_u": 0.5,
+   "stack": {
+    "teammates_live": 1,
+    "size_u": 0.5,
+    "why": "only live row on this team in this game so far: 0.5u"
+   },
+   "espn": "401910147"
   }
  ],
  "lanes": {
