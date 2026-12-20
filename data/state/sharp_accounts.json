@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T14:53:33Z",
+ "built": "2026-12-20T15:07:22Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -174,6 +174,56 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x010abfa223634d188aec240d830203ebb0000000000000000000000000000000",
+   "slug": "nfl-mia-gb-2026-12-20",
+   "title": "Dolphins vs. Packers",
+   "mtype": "ml",
+   "start": "2026-12-20T18:00:00Z",
+   "bet": "Dolphins ML",
+   "side": "Dolphins",
+   "flagged": "2026-12-20T15:06:27Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 1048,
+   "paid": 0.12,
+   "ask": 0.13,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-mia-gb-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873133",
+   "sport": "nfl",
+   "league": null,
+   "away": "MIA",
+   "home": "GB",
+   "away_name": "Miami Dolphins",
+   "home_name": "Green Bay Packers",
+   "game_start": "2026-12-20T18:00Z",
+   "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.1084,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-20T13:23:26Z",
+    "fair": 0.1084,
+    "q": {
+     "FD": 0.1099,
+     "Novig": 0.1181,
+     "Kalshi": 0.1274,
+     "DK": 0.1351
+    }
+   }
   },
   {
    "cond": "0x010ce22314c918228bf3515f4b3e022eed000000000000000000000000000000",
@@ -1200,6 +1250,13 @@
     "n": 1,
     "best_rank": 58,
     "usd": 440
+   }
+  },
+  "401873133|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 1048
    }
   },
   "401873131|total": {
