@@ -37,8 +37,10 @@ jobs:
             /data/state/props_threes_tags_1217.jsonl
             /data/mlb/schedule.json
             /data/state/props_cycle.jsonl
-            /data/state/placer_outcomes.jsonl   # 12/19 (Sean): placer scratch / not-fillable calls (sharp/record_outcomes.py)
-            /data/state/placed.jsonl            # 12/19: fills always win over those calls
+            # 12/19 (Sean): placer scratch / not-fillable calls (sharp/record_outcomes.py); fills (placed.jsonl) always win over them.
+            # 12/19 review: a trailing comment on a pattern line broke the pattern (neither file was checked out), so comments sit on their own lines.
+            /data/state/placer_outcomes.jsonl
+            /data/state/placed.jsonl
             /data/nba/schedule.json
             /data/nhl/schedule.json
             /data/nfl/schedule.json
