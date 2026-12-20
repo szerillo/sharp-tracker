@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T16:56:11Z",
+ "built": "2026-12-20T17:03:51Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -320,6 +320,53 @@
    }
   },
   {
+   "cond": "0x01d8087effee344a964b5420a8f346f413000000000000000000000000000000",
+   "slug": "nhl-phi-bos-2026-12-20",
+   "title": "Philadelphia Flyers vs. Boston Bruins",
+   "mtype": "total",
+   "start": "2026-12-20T18:00:00Z",
+   "bet": "Under 6.5",
+   "side": "Under",
+   "flagged": "2026-12-20T16:57:23Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 79,
+   "usd": 401,
+   "paid": 0.51,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-phi-bos-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892970",
+   "sport": "nhl",
+   "league": null,
+   "away": "PHI",
+   "home": "BOS",
+   "away_name": "Philadelphia Flyers",
+   "home_name": "Boston Bruins",
+   "game_start": "2026-12-20T18:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5457,
+   "inside_fair": true,
+   "books": {
+    "at": "2026-12-20T15:22:30Z",
+    "fair": 0.5457,
+    "q": {
+     "Novig": 0.5574,
+     "DK": 0.5652,
+     "Kalshi": 0.5673,
+     "FD": 0.5726
+    }
+   }
+  },
+  {
    "cond": "0x010ce22314c918228bf3515f4b3e022eed000000000000000000000000000000",
    "slug": "nba-was-bkn-2026-12-20",
    "title": "Wizards vs. Nets",
@@ -497,6 +544,33 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x0188429a6bdb46837d3ca03e281288b094000000000000000000000000000000",
+   "slug": "nhl-nyr-nyi-2026-12-20",
+   "title": "New York Rangers vs. New York Islanders",
+   "mtype": "ml",
+   "start": "2026-12-21T00:00:00Z",
+   "bet": "New York Rangers ML",
+   "side": "New York Rangers",
+   "flagged": "2026-12-20T17:01:56Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 79,
+   "usd": 7050,
+   "paid": 0.47,
+   "ask": 0.47,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-nyr-nyi-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1087,8 +1161,8 @@
    "link": "https://polymarket.us/event/nba-okc-atl-2026-12-20",
    "other": null,
    "kalshi_against": {
-    "move": 12.0,
-    "now": 50.5,
+    "move": 10.0,
+    "now": 48.5,
     "state": "held"
    },
    "logged": true,
@@ -1226,21 +1300,21 @@
     "clv": -0.33
    },
    "outside": {
-    "n": 282,
+    "n": 283,
     "won": 146,
-    "units": -1.88,
+    "units": -2.13,
     "clv": 0.06
    }
   },
-  "n": 857,
+  "n": 859,
   "won": 425,
-  "units": -15.0,
+  "units": -15.5,
   "by_grade": {
    "A": {
-    "n": 556,
+    "n": 558,
     "won": 263,
-    "units": -15.41,
-    "clv": 0.08
+    "units": -15.91,
+    "clv": 0.07
    },
    "B": {
     "n": 190,
@@ -1255,10 +1329,10 @@
     "clv": -0.01
    }
   },
-  "units_1u": -15.65,
-  "clv": -0.08,
-  "n_venue": 481,
-  "units_venue": -5.81,
+  "units_1u": -17.65,
+  "clv": -0.09,
+  "n_venue": 482,
+  "units_venue": -6.06,
   "clv_venue": 0.99,
   "clv_poly_same": -0.32
  },
@@ -1555,6 +1629,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 727
+   }
+  },
+  "401892970|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 79,
+    "usd": 401
    }
   },
   "401892977|ml": {
