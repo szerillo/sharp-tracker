@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T04:13:10Z",
+ "built": "2026-12-20T04:18:14Z",
  "record": {
   "n": 170,
   "won": 80,
@@ -658,8 +658,8 @@
    "key": "p17:nba_threes_under_dog_b2b:8da3d43eeaf0f9bfd42607bad6dd5899|player_threes|Austin Reaves|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -840,7 +840,9 @@
    "close_fair": 0.4331,
    "close_mb": 12.8,
    "clv": -1.33,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 6.5 pts on his own line, YES mid 49.0 -> 55.5, KXNBA3PT-26DEC19LALDEN-LALAREAVES15-3)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:8da3d43eeaf0f9bfd42607bad6dd5899|player_threes|Jake LaRavia|under",
@@ -1026,7 +1028,9 @@
    "close_fair": 0.6821,
    "close_mb": 12.8,
    "clv": -1.72,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "not_fillable": true,
+   "not_fillable_why": "not fillable: limited market, we could not get it down (heavy favorite: every venue past -250 (Novig 0.721, Kalshi 0.715, Polymarket 0.724, ProphetX 0.858) and our fair 0.682 does not beat it)"
   }
  ],
  "lanes": {
@@ -1055,7 +1059,6 @@
    "nhl_pl_fav_gap",
    "nhl_pl_fav_strong_opp",
    "nhl_saves_under_gap",
-   "nhl_sog_under_gap",
    "sharp A soccer",
    "sharp B nba",
    "sharp B soccer",
