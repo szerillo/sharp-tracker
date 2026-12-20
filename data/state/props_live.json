@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T17:51:53Z",
+ "built": "2026-12-20T18:03:53Z",
  "record": {
   "n": 173,
   "won": 81,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 84,
+   "n": 86,
    "avg": -0.15,
    "positive": 0
   },
   "clv": {
-   "n": 125,
-   "avg": 1.45,
-   "beat": 115,
+   "n": 127,
+   "avg": 1.46,
+   "beat": 117,
    "by_rule": {
     "anytime td": {
      "n": 44,
@@ -56,11 +56,11 @@
      "moved_ok": false
     },
     "nhl under": {
-     "n": 46,
-     "avg": 1.46,
-     "beat": 42,
-     "moved_n": 10,
-     "moved_avg": 0.5,
+     "n": 48,
+     "avg": 1.49,
+     "beat": 44,
+     "moved_n": 11,
+     "moved_avg": 0.74,
      "moved_ok": false
     },
     "outlier book": {
@@ -80,9 +80,9 @@
      "moved_ok": false
     }
    },
-   "moved_n": 32,
-   "flat_n": 93,
-   "moved_avg": 0.68,
+   "moved_n": 33,
+   "flat_n": 94,
+   "moved_avg": 0.75,
    "moved_ok": true
   }
  },
@@ -280,7 +280,13 @@
    "ev_strict": 0.6,
    "pin_ts": "2026-12-20T17:19:16Z",
    "book_ts": "2026-12-20T17:18:28Z",
-   "flagged": "2026-12-20T17:19:28Z"
+   "flagged": "2026-12-20T17:19:28Z",
+   "close_ts": "2026-12-20T17:59:53Z",
+   "close_line": 1.5,
+   "close_fair": 0.4241,
+   "clv": 1.09,
+   "beat_fair": 0.0,
+   "line_value": 0.0
   },
   {
    "key": "000fc688beb4fc004ecdad115d9adb1c|player_anytime_td|Jalen Coker|yes",
@@ -364,7 +370,13 @@
    "ev_strict": 4.7,
    "pin_ts": "2026-12-20T17:51:05Z",
    "book_ts": "2026-12-20T17:51:48Z",
-   "flagged": "2026-12-20T17:51:53Z"
+   "flagged": "2026-12-20T17:51:53Z",
+   "close_ts": "2026-12-20T17:59:53Z",
+   "close_line": 1.5,
+   "close_fair": 0.5556,
+   "clv": 3.2,
+   "beat_fair": 0.75,
+   "line_value": 0.0
   }
  ],
  "lanes": {
