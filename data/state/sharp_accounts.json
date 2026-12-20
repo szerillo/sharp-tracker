@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T17:11:17Z",
+ "built": "2026-12-20T17:34:17Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -35,15 +35,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5402,
+   "fair_board": 0.5697,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T15:22:29Z",
-    "fair": 0.5402,
+    "at": "2026-12-20T16:24:07Z",
+    "fair": 0.5697,
     "q": {
-     "Novig": 0.5524,
-     "DK": 0.5745,
-     "FD": 0.5833
+     "Novig": 0.5873,
+     "DK": 0.5918,
+     "FD": 0.6
     }
    }
   },
@@ -84,8 +84,8 @@
    "inside_fair": false,
    "fair_board": 0.5151,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.4996,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.5006,
     "q": {
      "Novig": 0.5125,
      "Caesars": 0.5169,
@@ -168,6 +168,9 @@
    "home_name": "Tennessee Titans",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -212,13 +215,13 @@
    "inside_fair": false,
    "fair_board": 0.5048,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.5412,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.5409,
     "q": {
      "Caesars": 0.5455,
      "Novig": 0.5524,
-     "DK": 0.5556,
-     "FD": 0.5575
+     "FD": 0.5536,
+     "DK": 0.5556
     }
    }
   },
@@ -259,10 +262,10 @@
    "inside_fair": false,
    "fair_board": 0.4941,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.5072,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.5051,
     "q": {
-     "Novig": 0.5175,
+     "Novig": 0.5075,
      "FD": 0.5238,
      "Kalshi": 0.5275,
      "Caesars": 0.5327
@@ -309,13 +312,13 @@
    "inside_fair": false,
    "fair_board": 0.1084,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.1138,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.1157,
     "q": {
-     "FD": 0.1176,
+     "FD": 0.125,
      "Kalshi": 0.1274,
      "Novig": 0.1283,
-     "DK": 0.1316
+     "DK": 0.1299
     }
    }
   },
@@ -335,7 +338,7 @@
    "best_rank": 79,
    "usd": 401,
    "paid": 0.51,
-   "ask": 0.52,
+   "ask": 0.5,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-phi-bos-2026-12-20",
    "other": null,
@@ -350,19 +353,120 @@
    "home_name": "Boston Bruins",
    "game_start": "2026-12-20T18:00Z",
    "side_std": "under",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "inside_fair": true,
    "fair_board": 0.5457,
    "books": {
-    "at": "2026-12-20T15:22:30Z",
-    "fair": 0.5457,
+    "at": "2026-12-20T16:24:02Z",
+    "fair": 0.5154,
     "q": {
-     "Novig": 0.5574,
-     "DK": 0.5652,
-     "Kalshi": 0.5673,
-     "FD": 0.5726
+     "Novig": 0.5225,
+     "Kalshi": 0.5375,
+     "DK": 0.5413,
+     "FD": 0.5495
+    }
+   }
+  },
+  {
+   "cond": "0x01bac8a3d444f0f3e19292d53799f20c03000000000000000000000000000000",
+   "slug": "nfl-cin-car-2026-12-20",
+   "title": "Bengals vs. Panthers",
+   "mtype": "ml",
+   "start": "2026-12-20T18:00:00Z",
+   "bet": "Bengals ML",
+   "side": "Bengals",
+   "flagged": "2026-12-20T17:19:14Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 11,
+   "usd": 180,
+   "paid": 0.65,
+   "ask": 0.66,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-cin-car-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873129",
+   "sport": "nfl",
+   "league": null,
+   "away": "CIN",
+   "home": "CAR",
+   "away_name": "Cincinnati Bengals",
+   "home_name": "Carolina Panthers",
+   "game_start": "2026-12-20T18:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.6223,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.6223,
+    "q": {
+     "Novig": 0.632,
+     "DK": 0.6324,
+     "FD": 0.6403,
+     "Caesars": 0.6416
+    }
+   }
+  },
+  {
+   "cond": "0x01693bfacb9a62ce7219edc8d19b977506000000000000000000000000000000",
+   "slug": "nfl-cin-car-2026-12-20",
+   "title": "Bengals vs. Panthers",
+   "mtype": "total",
+   "start": "2026-12-20T18:00:00Z",
+   "bet": "Over 56.5",
+   "side": "Over",
+   "flagged": "2026-12-20T17:32:20Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 105000,
+   "paid": 0.5,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-cin-car-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873129",
+   "sport": "nfl",
+   "league": null,
+   "away": "CIN",
+   "home": "CAR",
+   "away_name": "Cincinnati Bengals",
+   "home_name": "Carolina Panthers",
+   "game_start": "2026-12-20T18:00Z",
+   "side_std": "over",
+   "conflict": [
+    "Kalshi bet back",
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-20T16:23:47Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.4975,
+     "DK": 0.5146
     }
    }
   },
@@ -382,7 +486,7 @@
    "best_rank": 104,
    "usd": 349,
    "paid": 0.5,
-   "ask": 0.5,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
    "other": null,
@@ -397,24 +501,19 @@
    "home_name": "Brooklyn Nets",
    "game_start": "2026-12-20T20:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.4897,
+   "fair_board": 0.4879,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T15:24:00Z",
-    "fair": 0.4897,
+    "at": "2026-12-20T16:24:04Z",
+    "fair": 0.4879,
     "q": {
-     "Novig": 0.4825,
-     "Kalshi": 0.5075,
-     "DK": 0.5122,
-     "FD": 0.5238
+     "Kalshi": 0.4975,
+     "Novig": 0.4975,
+     "FD": 0.5238,
+     "Caesars": 0.5238
     }
    }
   },
@@ -434,7 +533,7 @@
    "best_rank": 40,
    "usd": 1486,
    "paid": 0.702,
-   "ask": 0.74,
+   "ask": 0.75,
    "status": "live",
    "link": "https://polymarket.us/event/nba-hou-tor-2026-12-20",
    "other": null,
@@ -452,15 +551,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.7299,
+   "fair_board": 0.7339,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T15:24:00Z",
-    "fair": 0.7299,
+    "at": "2026-12-20T16:24:04Z",
+    "fair": 0.7339,
     "q": {
-     "Novig": 0.7408,
      "Caesars": 0.7436,
      "FD": 0.7436,
+     "Novig": 0.7507,
      "DK": 0.7519
     }
    }
@@ -502,10 +601,10 @@
    "inside_fair": false,
    "fair_board": 0.4991,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
+    "at": "2026-12-20T16:23:47Z",
     "fair": null,
     "q": {
-     "Novig": 0.5524,
+     "Novig": 0.5574,
      "Kalshi": 0.5673
     }
    }
@@ -609,15 +708,15 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.2506,
-   "inside_fair": true,
+   "fair_board": 0.2469,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-20T15:22:30Z",
-    "fair": 0.2506,
+    "at": "2026-12-20T16:24:02Z",
+    "fair": 0.2469,
     "q": {
-     "Novig": 0.2607,
+     "Novig": 0.2556,
+     "Kalshi": 0.2631,
      "FD": 0.2703,
-     "Kalshi": 0.2735,
      "Caesars": 0.274
     }
    }
@@ -676,7 +775,7 @@
    "best_rank": 43,
    "usd": 727,
    "paid": 0.783,
-   "ask": 0.82,
+   "ask": 0.81,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sac-orl-2026-12-21",
    "other": null,
@@ -697,7 +796,7 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T15:24:00Z",
+    "at": "2026-12-20T16:24:04Z",
     "fair": null,
     "q": {
      "Novig": 0.8244,
@@ -742,7 +841,7 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T15:22:30Z",
+    "at": "2026-12-20T16:24:02Z",
     "fair": null,
     "q": {
      "Kalshi": 0.6561,
@@ -787,10 +886,10 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T15:24:00Z",
+    "at": "2026-12-20T16:24:04Z",
     "fair": null,
     "q": {
-     "Novig": 0.4072,
+     "Novig": 0.4022,
      "Kalshi": 0.4168
     }
    }
@@ -832,11 +931,11 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-20T15:22:30Z",
+    "at": "2026-12-20T16:24:02Z",
     "fair": null,
     "q": {
-     "Novig": 0.3871,
-     "Kalshi": 0.3965
+     "Novig": 0.3971,
+     "Kalshi": 0.4067
     }
    }
   },
@@ -1027,15 +1126,15 @@
    ],
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.3538,
+   "fair_board": 0.3523,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.3538,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.3523,
     "q": {
+     "FD": 0.3571,
      "Novig": 0.3669,
-     "DK": 0.369,
-     "FD": 0.3731,
+     "DK": 0.3704,
      "Caesars": 0.3745
     }
    }
@@ -1175,8 +1274,8 @@
    "inside_fair": false,
    "fair_board": 0.642,
    "books": {
-    "at": "2026-12-20T15:22:35Z",
-    "fair": 0.654,
+    "at": "2026-12-20T16:23:47Z",
+    "fair": 0.6539,
     "q": {
      "Novig": 0.6618,
      "Caesars": 0.6667,
@@ -1201,13 +1300,13 @@
    "best_rank": 43,
    "usd": 913,
    "paid": 0.535,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-atl-2026-12-20",
    "other": null,
    "kalshi_against": {
-    "move": 10.0,
-    "now": 48.5,
+    "move": 9.0,
+    "now": 47.5,
     "state": "held"
    },
    "logged": true,
@@ -1228,16 +1327,16 @@
    ],
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.4982,
+   "fair_board": 0.5038,
    "inside_fair": false,
    "books": {
-    "at": "2026-12-20T15:24:00Z",
-    "fair": 0.4982,
+    "at": "2026-12-20T16:24:04Z",
+    "fair": 0.5038,
     "q": {
-     "Novig": 0.5075,
-     "FD": 0.5098,
-     "Kalshi": 0.5175,
-     "Caesars": 0.5261
+     "Novig": 0.5125,
+     "FD": 0.5192,
+     "Caesars": 0.5261,
+     "Kalshi": 0.5275
     }
    }
   },
@@ -1267,7 +1366,11 @@
     "first": "2026-12-20T16:28:15Z"
    },
    "exit_bid": 0.24,
-   "kalshi_against": null,
+   "kalshi_against": {
+    "move": 4.5,
+    "now": 76.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910156",
    "sport": "nba",
@@ -1279,9 +1382,12 @@
    "game_start": "2026-12-21T01:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "inside_fair": false,
@@ -1304,7 +1410,7 @@
    "best_rank": 42,
    "usd": 1530,
    "paid": 0.445,
-   "ask": 0.35,
+   "ask": 0.36,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-ind-lac-2026-12-20",
    "other": {
@@ -1313,7 +1419,7 @@
     "usd": 4086,
     "first": "2026-12-19T18:33:33Z"
    },
-   "exit_bid": 0.34,
+   "exit_bid": 0.35,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910158",
@@ -1331,8 +1437,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.3534,
-   "inside_fair": true,
+   "fair_board": 0.3517,
+   "inside_fair": false,
    "books": null
   }
  ],
@@ -1535,6 +1641,20 @@
     "n": 1,
     "best_rank": 58,
     "usd": 480
+   }
+  },
+  "401873129|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 11,
+    "usd": 180
+   }
+  },
+  "401873129|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 105000
    }
   },
   "401873132|spread": {
