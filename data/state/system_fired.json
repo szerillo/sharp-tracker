@@ -16512,8 +16512,8 @@
 },
 "401873133:wind1014": {
 "tag": "wind1014",
-"fill_id": "cbb77d68e34f",
-"ts": "2026-12-20T12:26:42Z",
+"fill_id": "b3fc16b1349c",
+"ts": "2026-12-20T12:46:18Z",
 "market": "total",
 "side": "under",
 "line": 43.5,
@@ -16525,8 +16525,8 @@
 },
 "401873133:wind1014_1h": {
 "tag": "wind1014_1h",
-"fill_id": "9c66acb1c74d",
-"ts": "2026-12-20T12:26:42Z",
+"fill_id": "e45dc698717d",
+"ts": "2026-12-20T12:46:18Z",
 "market": "1h_total",
 "side": "under",
 "line": 22.5,
@@ -16535,5 +16535,70 @@
 "fair": 0.48337,
 "edge_pts": -1.66,
 "why": "Bet Labs wind 10 mph (pull Sun 7:00 AM ET); cross-check MySportsWeather 8 mph, gusts 20 (Open-Meteo 12.2 at T-6h)"
+},
+"401910156:nba_roadtrip_over": {
+"tag": "nba_roadtrip_over",
+"fill_id": "6fb71bc33cba",
+"ts": "2026-12-20T12:46:18Z",
+"market": "total",
+"side": "over",
+"line": 213.5,
+"venue": "Novig",
+"price": -105,
+"fair": 0.50091,
+"edge_pts": -1.16,
+"why": "DET off 3 straight home games, first road game: over (Bet Labs filter)"
+},
+"401910158:nba_badteams_under": {
+"tag": "nba_badteams_under",
+"fill_id": "cde1a0b835aa",
+"ts": "2026-12-20T12:46:18Z",
+"market": "total",
+"side": "under",
+"line": 223.5,
+"venue": "Novig",
+"price": -101,
+"fair": 0.49496,
+"edge_pts": -0.75,
+"why": "home LAC wins 19% (26 games), visitor IND wins 40%: under"
+},
+"401910158:nba_roadtrip_over": {
+"tag": "nba_roadtrip_over",
+"fill_id": "09b3b7669764",
+"ts": "2026-12-20T12:46:18Z",
+"market": "total",
+"side": "over",
+"line": 223.5,
+"venue": "Novig",
+"price": -107,
+"fair": 0.50504,
+"edge_pts": -1.25,
+"why": "IND off 3 straight home games, first road game: over (Bet Labs filter)"
+},
+"401892978:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "7316a3cf6698",
+"ts": "2026-12-20T12:46:18Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Novig",
+"price": 105,
+"fair": 0.46,
+"edge_pts": -2.75,
+"why": "home TOR has lost 4 straight, season over rate 49%: over (mined angle)"
+},
+"401892981:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "39554c2d5dc5",
+"ts": "2026-12-20T12:46:18Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Novig",
+"price": -107,
+"fair": null,
+"edge_pts": null,
+"why": "home VAN has lost 3 straight, season over rate 45%: over (mined angle)"
 }
 }
