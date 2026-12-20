@@ -1,5 +1,7 @@
 # Sharp lanes: new status TRACKED (Sean, Dec 19)
 
+> **Update Dec 20 (Sean):** NHL sharp A/B/C are TRACKED too ("Any sport with a sharp sample needs to go in there"). The "Still paper: NHL" lines below are superseded. See [RECORDS_TENNIS_NHL_1220.md](RECORDS_TENNIS_NHL_1220.md).
+
 Sean: "May want to turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend. I can always move them all back to paper, but put sizing as paper. We will however bet soccer, and I may need to start just betting all NBA sharp too?"
 
 ## What changed

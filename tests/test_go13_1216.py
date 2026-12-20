@@ -30,7 +30,7 @@ class Go13(unittest.TestCase):
 
     def test_no_alert_lanes_flagged_and_paper(self):
         s = LT.apply(row(src='sharp', cat='sharp A', rule=None, sport='nhl', id='p:1'), {}, {})
-        self.assertTrue(s['alert_off']); self.assertEqual(s['lane_tier'], 'paper'); self.assertEqual(s['cat'], 'sharp A')   # cat names the lane
+        self.assertTrue(s['alert_off']); self.assertEqual(s['lane_tier'], 'tracked'); self.assertEqual(s['cat'], 'sharp A')   # cat names the lane; 12/20: NHL sharp tracked, alerts stay off
         self.assertEqual(LT.lane_of(s), 'sharp A nhl')
         m = LT.apply(row(rule='nba_momentum', sport='nba'), {}, {})
         self.assertTrue(m['alert_off']); self.assertEqual(m['cat'], 'paper P')
@@ -39,7 +39,7 @@ class Go13(unittest.TestCase):
 
     def test_history_rows_flagged_not_rewritten(self):
         old = LT.apply(row(src='sharp', cat='sharp A', rule=None, sport='nhl', id='p:2', start='2026-11-20T00:00:00Z'), {}, {})
-        self.assertTrue(old['alert_off']); self.assertEqual(old['cat'], 'sharp A'); self.assertNotIn('lane_tier', old)
+        self.assertTrue(old['alert_off']); self.assertEqual(old['cat'], 'sharp A'); self.assertEqual(old.get('lane_tier'), 'tracked')   # 12/20: label only, call kept
 
     def test_other_lanes_untouched(self):
         b = LT.apply(row(src='sharp', cat='sharp A', rule=None, sport='soccer', id='p:3'), {}, {})

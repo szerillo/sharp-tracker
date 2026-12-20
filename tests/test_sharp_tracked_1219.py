@@ -16,8 +16,8 @@ class Tracked(unittest.TestCase):
         for lane in ('sharp A nfl', 'sharp B nfl', 'sharp C nfl', 'sharp A cfb', 'sharp B cfb', 'sharp C cfb', 'sharp A nba', 'sharp C nba',
                      'sharp A cbb', 'sharp B cbb', 'sharp C cbb', 'sharp A wncaab', 'sharp C soccer', 'sharp A mlb'):
             self.assertEqual(LT.lane_status(lane), 'tracked', lane)
-        for lane in ('sharp A nhl', 'sharp B nhl', 'sharp C nhl'):
-            self.assertEqual(LT.lane_status(lane), 'paper', lane)
+        for lane in ('sharp A nhl', 'sharp B nhl', 'sharp C nhl'):      # 12/20 (Sean): NHL sharp is tracked too
+            self.assertEqual(LT.lane_status(lane), 'tracked', lane)
         for lane in ('sharp A soccer', 'sharp B soccer', 'sharp B nba'):
             self.assertEqual(LT.lane_status(lane), 'live', lane)
         for lane in ('sharp watch nba', 'kalshi_nhl_flow', 'nba_momentum', None, 'sharp A', 'sharp A None', 'sharp A NFL', 'sharp A none'):
@@ -31,7 +31,7 @@ class Tracked(unittest.TestCase):
         for k in (dict(), dict(sport='nba'), dict(sport='cbb', cat='sharp C'), dict(sport='nba', start='2026-12-20T00:00:00Z'),
                   dict(sport='cfb', cat='sharp B', board_status='bet', size=0.5)):
             self.assertTrue(LT.in_record(s(**k))[0], k)
-        self.assertFalse(LT.in_record(s(sport='nhl'))[0])
+        self.assertTrue(LT.in_record(s(sport='nhl'))[0])                # 12/20: NHL sharp tracked, whole history in
         self.assertFalse(LT.in_record(s(cat='sharp watch', sport='nba'))[0])
 
     def test_apply_stamps_tracked_and_keeps_call(self):
@@ -40,8 +40,8 @@ class Tracked(unittest.TestCase):
         self.assertEqual(LT.size(b, 0.0), 0.0)
         b = LT.apply(s(sport='nba', cat='sharp B', start='2026-12-20T00:00:00Z'))
         self.assertNotEqual(b.get('lane_tier'), 'tracked')
-        b = LT.apply(s(sport='nhl', start='2026-12-20T00:00:00Z'))
-        self.assertNotEqual(b.get('lane_tier'), 'tracked')
+        b = LT.apply(s(sport='nhl', start='2026-12-20T00:00:00Z'))      # 12/20: NHL tracked (size 0, never bet), alerts still off for sharp A
+        self.assertEqual((b.get('lane_tier'), b.get('cat'), b.get('alert_off')), ('tracked', 'sharp A', True))
 
     def test_bet_log_sizes_tracked_zero(self):
         from sharp import bet_log as B

@@ -144,7 +144,7 @@ class MovedToPaper1209(unittest.TestCase):
             b = LT.apply(row(rule=rule, cat=cat))
             self.assertEqual((b['cat'], b['lane_tier']), ('paper P', 'paper'), rule)
             self.assertNotIn(rule, LT.LIVE_LANES)
-            old = LT.apply(row(rule=rule, cat=cat, start=BEFORE), {}, dict(kalshi={'1': 'ATP main'}))   # games before the reset keep their call
+            old = LT.apply(row(rule=rule, cat=cat, start=BEFORE), {'1': dict(source='espn', tour='atp', tournament='Some Main Tour Event')}, dict(kalshi={'1': 'ATP main'}))   # games before the reset keep their call (12/20: tennis needs a named tour event, whole history)
             self.assertEqual(old['cat'], cat, rule)
 
     def test_not_soccer_and_kept_lanes_stay_live(self):
@@ -161,7 +161,8 @@ class MovedToPaper1209(unittest.TestCase):
 
 class TennisMainDraw1210(unittest.TestCase):
     """12/9 23:40 ET (Sean): tennis live at ATP/WTA main draw only; lower levels paper in every row; serve dog paper (ATP/WTA n 11 < 30)."""
-    LV = dict(kalshi={'10': 'ATP main', '11': 'WTA main', '12': 'Challenger', '13': 'Qualifying'}, hist={'old-chal': 'Challenger', 'old-atp': 'ATP main'})
+    LV = dict(kalshi={'10': 'ATP main', '11': 'WTA main', '12': 'Challenger', '13': 'Qualifying'}, hist={'old-chal': 'Challenger', 'old-atp': 'ATP main'},
+              hist_tn={'old-atp': '2026 ATP Paris Round Of 32'})     # 12/20: the research row's tournament name verifies a history row
 
     def test_fs_fav_and_serve_fav_live_at_atp_and_wta_main(self):
         for rule in ('tennis_fs_fav', 'tennis_serve_fav'):

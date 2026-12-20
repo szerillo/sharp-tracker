@@ -433,15 +433,26 @@ def main():
     hot_graded = grade_match(hot_paper)
     serve_graded = grade_match(serve_paper)
     hotdog_graded = grade_match(hotdog_paper)
+    # 12/20 (Sean, [records tennis nhl]: "No Challenger matches in record"): every tennis record on the board counts ATP / WTA tour-level
+    # matches only (the same verified level as bet_log / lane_tiers.row_level, whole history, Unknown = out). The all-level numbers stay
+    # in *_all for research.
+    def tour_only(g_, pre):
+        out_ = []
+        for g in g_:
+            rid = pre(g)
+            lv_, _ = LT.row_level(dict(id=rid, event_id=g.get('event_id'), tournament=g.get('tournament'), start=g.get('start')), E, LEVELS)
+            if LT.is_main_draw(lv_): out_.append(g)
+        return out_
     json.dump(hotdog_graded, open(os.path.join(TD, 'hotdog_graded.json'), 'w'), separators=(',', ':'))
-    hotdog_rec = record_of(hotdog_graded)
+    hotdog_rec = record_of(tour_only(hotdog_graded, lambda g: f"td:{g['event_id']}")); hotdog_rec_all = record_of(hotdog_graded)
     json.dump(serve_graded, open(os.path.join(TD, 'serve_graded.json'), 'w'), separators=(',', ':'))
-    serve_rec = {rule: record_of([g for g in serve_graded if g['rule'] == rule]) for rule in ('tennis_serve_dog', 'tennis_serve_fav')}
+    serve_rec = {rule: record_of(tour_only([g for g in serve_graded if g['rule'] == rule], lambda g, r_=rule: f"tv:{g['event_id']}:{r_}")) for rule in ('tennis_serve_dog', 'tennis_serve_fav')}
+    serve_rec_all = {rule: record_of([g for g in serve_graded if g['rule'] == rule]) for rule in ('tennis_serve_dog', 'tennis_serve_fav')}
     json.dump(hot_graded, open(os.path.join(TD, 'hot_graded.json'), 'w'), separators=(',', ':'))
     hcl = [g['clv'] for g in hot_graded if g.get('clv') is not None]
     # 11/26: record_of skips void rows (won=None, added 11/24 for Kalshi scalar settlements). The old inline sum crashed on them from 11/24 10:16Z,
     # so tennis_watch.json was never rewritten for 42 hours while the paper logs (written above) kept updating.
-    hot_rec = record_of(hot_graded)
+    hot_rec = record_of(tour_only(hot_graded, lambda g: f"th:{g['event_id']}")); hot_rec_all = record_of(hot_graded)
     # Retain previously flagged unstarted rows through a missing/stale quote snapshot.
     # Stale prices are display-only and never authorize an automatic wager.
     previous = json.load(open(OUT)).get('rows', []) if os.path.exists(OUT) else []
@@ -456,8 +467,8 @@ def main():
         rows.append(old)
     rows.sort(key=lambda r: (not r['flag'], r['start']))
     cl = [g['clv'] for g in graded if g.get('clv') is not None]
-    rec = record_of(graded)
-    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), gap=GAP, min_fav=MIN_FAV, min_edge=MIN_EDGE, record=rec, recent=sorted(graded, key=lambda g: g['start'])[-25:], hot=HOT, hot_record=hot_rec, hot_tour_record=record_of([g for g in hot_graded if g.get('level') in ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5')]), hot_settled_record=record_of([g for g in hot_graded if g.get('level') in ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5') and (g.get('settled') or {}).get('ok')]), settled=SETTLED, hotdog_record=hotdog_rec, serve_record=serve_rec,
+    rec = record_of(tour_only(graded, lambda g: f"t:{g['event_id']}")); rec_all = record_of(graded)
+    json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), gap=GAP, min_fav=MIN_FAV, min_edge=MIN_EDGE, record=rec, record_all_levels=rec_all, hot_record_all_levels=hot_rec_all, hotdog_record_all_levels=hotdog_rec_all, serve_record_all_levels=serve_rec_all, record_note='ATP/WTA tour-level matches only (Sean 12/20); *_all_levels incl. Challenger/ITF/unknown', recent=sorted(graded, key=lambda g: g['start'])[-25:], hot=HOT, hot_record=hot_rec, hot_tour_record=record_of([g for g in hot_graded if g.get('level') in ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5')]), hot_settled_record=record_of([g for g in hot_graded if g.get('level') in ('atp_tour', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5') and (g.get('settled') or {}).get('ok')]), settled=SETTLED, hotdog_record=hotdog_rec, serve_record=serve_rec,
                    rows=rows), open(OUT, 'w'), separators=(',', ':'))
     print(f"[tennis watch] {len(rows)} upcoming matches priced, {sum(r['flag'] for r in rows)} flagged, {len(new)} new paper entries; record {rec}; hot favourites {sum(r.get('hot', False) for r in rows)} flagged, {len(new_hot)} new, record {hot_rec}; serve angles {sum(bool(r.get('serve_rule')) for r in rows)} flagged, {len(new_serve)} new")
 

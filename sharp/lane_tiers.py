@@ -252,18 +252,21 @@ LIVE_LANES = frozenset(set(LIVE_LANES) - set(MOVED_TO_PAPER_1219) - {ASSISTS_CUT
 # Watch signals ('sharp watch') are never a lane. To move them all back to paper: TRACKED_ON = False (or drop a lane via TRACKED_EXCLUDE).
 TRACKED_ON = True
 TRACKED_GRADES = ('sharp A', 'sharp B', 'sharp C')
-TRACKED_EXCLUDE_SPORTS = ('nhl',)          # NHL sharp lanes stay paper (Sean 12/19)
+# 12/20 ~2:30 AM ET (Sean, [records tennis nhl]: "Put NHL back in the sharp sample too ... Any sport with a sharp sample needs to go in
+# there"): NHL sharp A/B/C are TRACKED too (counted, whole history, 1u flat, size 0, never bet). 'sharp A nhl' keeps its alerts off
+# (NO_ALERT_LANES only stops the push now; it no longer keeps a sharp lane out of the record). Soccer A/B and NBA B stay live.
+TRACKED_EXCLUDE_SPORTS = ()                # was ('nhl',) on 12/19
 TRACKED_EXCLUDE = frozenset()              # single lanes to keep on paper, e.g. 'sharp C cfb'
-TRACKED_SPORTS_KNOWN = ('nfl', 'cfb', 'nba', 'cbb', 'wncaab', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')   # listing only; is_tracked() takes any sport
+TRACKED_SPORTS_KNOWN = ('nfl', 'cfb', 'nba', 'cbb', 'nhl', 'wncaab', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')   # listing only; is_tracked() takes any sport
 TRACKED_WHY = 'tracked 12/19 (Sean): counted in the record (1u flat, whole history), real-money size 0, never bet'
 # 12/19: rows flagged / starting from here in a tracked lane get size 0 whatever an older sizing rule says (history keeps its size)
 TRACKED_FROM = '2026-12-19T09:00:00Z'
 
 
 def is_tracked(lane):
-    """True for a TRACKED lane (section 18): a sharp-flag lane '<sharp A|B|C> <sport>' that is not live, not NHL, not excluded."""
+    """True for a TRACKED lane (section 18): a sharp-flag lane '<sharp A|B|C> <sport>' that is not live and not excluded (12/20: NHL too)."""
     if not TRACKED_ON or not isinstance(lane, str) or lane in LIVE_LANES or lane in TRACKED_EXCLUDE: return False
-    if lane in NO_ALERT_LANES or lane in RETIRED or lane in MOVED_TO_PAPER or lane in MOVED_TO_PAPER_1216 or lane in MOVED_TO_PAPER_1217 or lane in MOVED_TO_PAPER_1218 or lane in MOVED_TO_PAPER_1219: return False
+    if lane in RETIRED or lane in MOVED_TO_PAPER or lane in MOVED_TO_PAPER_1216 or lane in MOVED_TO_PAPER_1217 or lane in MOVED_TO_PAPER_1218 or lane in MOVED_TO_PAPER_1219: return False
     g, _, sp = lane.rpartition(' ')
     return g in TRACKED_GRADES and bool(sp) and sp == sp.lower() and sp not in ('none', 'null', '?') and sp not in TRACKED_EXCLUDE_SPORTS
 
@@ -348,11 +351,13 @@ def load_tennis_levels(root):
             if 'Qualifying' in (K.get(ev), lv): K[ev] = 'Qualifying'; continue      # 12/19: one market titled qualifying (set-1 titles often are not): the lower level wins
             K[ev] = lv if K.get(ev) in (None, lv) else 'Unknown'      # series disagree -> Unknown (paper)
     except Exception: pass
-    H = {}
+    H = {}; HT = {}
     try:
-        for r in json.load(open(os.path.join(root, 'data', 'research', 'tennis_levels_1209_rows.json'))): H[r['id']] = r.get('level')
+        for r in json.load(open(os.path.join(root, 'data', 'research', 'tennis_levels_1209_rows.json'))):
+            H[r['id']] = r.get('level')
+            if r.get('tournament'): HT[r['id']] = r['tournament']      # 12/20: a named tournament for the whole-history check
     except Exception: pass
-    return dict(kalshi=K, hist=H)
+    return dict(kalshi=K, hist=H, hist_tn=HT)
 
 
 def _last(n):
@@ -385,11 +390,14 @@ def row_level(b, tennis_events=None, levels=None):
     """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record.
     12/10 (Sean, fail closed): from TENNIS_RESUME_FROM a main-tour answer also needs a NAMED main-draw tournament (on the row, its event
     record, or the same match in a named record); otherwise 'Unknown' (paper). Kalshi's KXATPMATCH also lists Next Gen, and Pinnacle
-    copies of Challenger / Next Gen matches arrive as tour 'ATP' with no tournament."""
+    copies of Challenger / Next Gen matches arrive as tour 'ATP' with no tournament.
+    12/20 (Sean, [records tennis nhl]: "No Challenger matches in record"): the named-tournament check covers the WHOLE history, not only rows
+    from TENNIS_RESUME_FROM; the 12/9 research row's tournament (its Kalshi title) also counts as a name."""
     lv, src = _row_level(b, tennis_events, levels)
-    if lv in TENNIS_LIVE_LEVELS and (b.get('start') or '') >= TENNIS_RESUME_FROM:
+    if lv in TENNIS_LIVE_LEVELS:
         ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
-        if not (ev.get('tournament') or b.get('tournament') or _named_twin(ev, tennis_events).get('tournament')):
+        if not (ev.get('tournament') or b.get('tournament') or ((levels or {}).get('hist_tn') or {}).get(b.get('id'))
+                or _named_twin(ev, tennis_events).get('tournament')):
             return 'Unknown', f'{src}: tournament unverified'
     return lv, src
 
@@ -414,6 +422,12 @@ def _row_level(b, tennis_events=None, levels=None):
     return tennis_level((tennis_events or {}).get(str(b.get('event_id')))), 'event'
 
 
+def is_tennis_row(b, lane=None):
+    """12/20: a row of one of OUR tennis lanes (tennis_* rules, or a sharp flag on a tennis match). Expert tails are not lanes."""
+    lane = lane if lane is not None else lane_of(b)
+    return str(lane or '').startswith('tennis') or (b.get('src') == 'sharp' and str(b.get('sport') or '').lower() == 'tennis')
+
+
 def is_main_draw(level):
     """True only for a verified ATP/WTA main-draw level (12/10, fail closed: Unknown / unverifiable / Exhibition / Challenger -> False)."""
     return level in TENNIS_LIVE_LEVELS
@@ -427,6 +441,8 @@ def apply(b, tennis_events=None, levels=None):
     lane = lane_of(b)
     if lane is None: return b
     if lane in NO_ALERT_LANES: b['alert_off'] = True                # 12/16: every row (history too) is flagged no-alert; its call is untouched
+    if is_tennis_row(b, lane):                                      # 12/20 [records tennis nhl]: every tennis row, whole history, gets its tour level
+        lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
     if b.get('src') == 'sharp' and is_tracked(lane):                # 12/19 [sharp tracked]: label only; the row's own call and size are untouched
         b['lane'] = lane; b['lane_tier'] = 'tracked'; b['lane_why'] = TRACKED_WHY
         return b
@@ -443,10 +459,10 @@ def apply(b, tennis_events=None, levels=None):
     if lane in PAPER_LANES_1217 and not (lane in PILOT_1217 and b.get('pilot_live') is True):      # 12/17: the nine paper lanes, every row (pilot rows stamped live excepted)
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_LANES_1217[lane]; b['cat'] = 'paper P'
         return b
-    if lane in TENNIS_MAIN_ONLY or (str(lane).startswith('tennis') and (b.get('start') or '') >= TENNIS_RESUME_FROM):   # 12/9 23:40 (Sean): below ATP/WTA main draw = paper; 12/10: every tennis lane from the resume, Unknown = paper (history of other lanes untouched)
-        lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
+    if str(lane).startswith('tennis'):     # 12/9 23:40 (Sean): below ATP/WTA main draw = paper; 12/20 (Sean): every tennis lane, WHOLE history, Unknown = paper
+        lv = b.get('tour_level')
         if lv not in TENNIS_LIVE_LEVELS:
-            b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: tour level {lv} (tennis is live at ATP/WTA main draw only)'; b['cat'] = 'paper P'
+            b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = f'paper: not ATP/WTA tour (tour level {lv}; tennis counts ATP/WTA tour-level matches only)'; b['cat'] = 'paper P'
             return b
     if (b.get('start') or '') < LANE_RESET_FROM: return b          # earlier games keep the call they had
     if (b.get('start') or '') >= LANES_1219_FROM and lane in MOVED_TO_PAPER_1219:      # 12/19 (Sean): SOG unders to paper
@@ -543,8 +559,10 @@ def in_record(b):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
                or MOVED_TO_PAPER_1218.get(lane) or MOVED_TO_PAPER_1219.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
         return False, f'lane is paper or retired now ({why}); its whole history is out of the record (Sean 12/19)'
-    if 'tour level' in str(b.get('lane_why') or ''):
-        return False, 'tennis below ATP/WTA main draw: not part of the live lane'
+    if is_tennis_row(b, lane) and b.get('tour_level') not in TENNIS_LIVE_LEVELS:      # 12/20 (Sean): ATP/WTA tour only, every tennis lane, whole history
+        return False, f"not ATP/WTA tour (tour level {b.get('tour_level') or 'Unknown'}): tennis records count ATP and WTA tour-level matches only (Sean 12/20)"
+    # (12/20: the old test here, 'tour level' anywhere in lane_why, also matched the LIVE note 'live 12/9 ...; tour level ATP main', so a
+    # verified main-draw row from 12/10 on would have been dropped; the level check above replaces it.)
     for k in NOT_A_RECORD_ROW:
         if b.get(k): return False, 'duplicate of another row on the same bet'
     # 12/19 ~8:45 PM (Sean): a live prop row the placer scratched on the player's own Kalshi line, or could not get down because of the
