@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T11:53:20Z",
+ "built": "2026-12-20T12:07:29Z",
  "rows": [
   {
    "cond": "0x02e623016a649a2041cf0e242c2f001735000300000000000000000000000000",
@@ -186,7 +186,7 @@
    "best_rank": 49,
    "usd": 205,
    "paid": 0.53,
-   "ask": 0.32,
+   "ask": 0.31,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-jax-hou-2026-12-20",
    "other": null,
@@ -586,6 +586,44 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01559b5ded6e8efefc9f37e4c73fd369d6000000000000000000000000000000",
+   "slug": "nhl-stl-fla-2026-12-21",
+   "title": "St. Louis Blues vs. Florida Panthers",
+   "mtype": "ml",
+   "start": "2026-12-22T00:00:00Z",
+   "bet": "Florida Panthers ML",
+   "side": "Florida Panthers",
+   "flagged": "2026-12-20T11:55:06Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 460,
+   "paid": 0.64,
+   "ask": 0.65,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892979",
+   "sport": "nhl",
+   "league": null,
+   "away": "STL",
+   "home": "FLA",
+   "away_name": "St. Louis Blues",
+   "home_name": "Florida Panthers",
+   "game_start": "2026-12-22T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -1146,6 +1184,13 @@
     "n": 1,
     "best_rank": 197,
     "usd": 542
+   }
+  },
+  "401892979|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 197,
+    "usd": 460
    }
   },
   "401892982|ml": {
