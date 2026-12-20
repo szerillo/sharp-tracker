@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T22:57:35Z",
+ "built": "2026-12-20T23:06:25Z",
  "rows": [
   {
    "cond": "0x010ce22314c918228bf3515f4b3e022eed000000000000000000000000000000",
@@ -330,7 +330,7 @@
    "best_rank": 104,
    "usd": 102,
    "paid": 0.17,
-   "ask": 0.25,
+   "ask": 0.24,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-atl-2026-12-20",
    "other": null,
@@ -786,6 +786,51 @@
    }
   },
   {
+   "cond": "0x01c2975dab243391bcf5e7672deb18948d000000000000000000000000000000",
+   "slug": "nfl-hou-phi-2026-12-25",
+   "title": "Texans vs. Eagles",
+   "mtype": "ml",
+   "start": "2026-12-25T01:15:00Z",
+   "bet": "Texans ML",
+   "side": "Texans",
+   "flagged": "2026-12-20T23:03:30Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 11,
+   "usd": 231,
+   "paid": 0.77,
+   "ask": 0.78,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-hou-phi-2026-12-25",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873140",
+   "sport": "nfl",
+   "league": null,
+   "away": "HOU",
+   "home": "PHI",
+   "away_name": "Houston Texans",
+   "home_name": "Philadelphia Eagles",
+   "game_start": "2026-12-25T01:15Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-20T21:19:14Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.7556,
+     "Kalshi": 0.7728
+    }
+   }
+  },
+  {
    "cond": "0x02660046a7e8ef02797c91737d0c54dca1000300000000000000000000000000",
    "slug": "epl-eve-sun-2026-12-26",
    "title": "Everton FC vs. Sunderland AFC",
@@ -1142,14 +1187,14 @@
     "clv": -0.42
    },
    "outside": {
-    "n": 289,
+    "n": 290,
     "won": 148,
     "units": -2.13,
     "clv": 0.03
    }
   },
-  "n": 871,
-  "won": 433,
+  "n": 873,
+  "won": 434,
   "units": -15.25,
   "by_grade": {
    "A": {
@@ -1165,15 +1210,15 @@
     "clv": -0.74
    },
    "watch": {
-    "n": 111,
-    "won": 51,
+    "n": 113,
+    "won": 52,
     "units": -2.09,
-    "clv": -0.01
+    "clv": -0.06
    }
   },
-  "units_1u": -14.54,
-  "clv": -0.12,
-  "n_venue": 492,
+  "units_1u": -14.69,
+  "clv": -0.13,
+  "n_venue": 493,
   "units_venue": -6.06,
   "clv_venue": 0.9,
   "clv_poly_same": -0.38
@@ -1187,11 +1232,11 @@
    },
    "against": null
   },
-  "401910153:nba_bigfav_over": {
+  "401910154:nba_momentum:total": {
    "with": {
     "n": 1,
-    "best_rank": 132,
-    "usd": 146
+    "best_rank": 104,
+    "usd": 102
    },
    "against": null
   }
@@ -1204,25 +1249,11 @@
     "usd": 460
    }
   },
-  "401910152|ml": {
-   "home": {
+  "401873140|ml": {
+   "away": {
     "n": 1,
-    "best_rank": 132,
-    "usd": 1567
-   }
-  },
-  "401910152|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 56,
-    "usd": 126
-   }
-  },
-  "401910153|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 146
+    "best_rank": 11,
+    "usd": 231
    }
   },
   "401910154|ml": {
