@@ -152,6 +152,11 @@ class Logging(unittest.TestCase):
         L = self.log(d)
         self.assertEqual(L[0], {'kind': 'old', 'keep': True}); self.assertEqual(len(L), 3)
 
+    def test_bad_start_row_does_not_end_the_pass(self):
+        bad = dict(NBA_ROW, key='k_bad', start='not a time')                 # review r2: one bad row is skipped, the rest still log
+        d = root_with({'props_paper_lanes.jsonl': [bad, NBA_ROW]})
+        self.assertEqual(self.run_(d), 1)
+
     def test_only_fresh_flags(self):
         old = dict(NBA_ROW, flagged='2026-12-19T23:30:00Z')                  # 40 minutes before NOW: not a flag-time look
         started = dict(NBA_ROW, key='k2', start='2026-12-20T00:00:00Z')      # game already started

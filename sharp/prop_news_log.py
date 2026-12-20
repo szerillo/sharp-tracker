@@ -376,10 +376,10 @@ def _pass(now, root, ctx, out):
     for r in R:
         if ctx.left() <= 3: break
         if r['key'] in done_keys: continue
-        try: age = (now - ts(r['flagged'])).total_seconds() / 60
-        except Exception: continue
+        try: age = (now - ts(r['flagged'])).total_seconds() / 60; started = ts(r['start']) <= now
+        except Exception: continue      # one bad row never ends the pass
         if not (-5 <= age <= FLAG_MAX_AGE_MIN): continue
-        if ts(r['start']) <= now: continue
+        if started: continue
         rec = nba_flag_record(ctx, r) if r['sport'] == 'nba' else nhl_flag_record(ctx, r)
         rec['lag_min'] = round(age, 1); done_keys.add(r['key']); out.append(rec)
     # post-game, once per game that has a flag record in this log
