@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T22:39:33Z",
+ "built": "2026-12-20T22:43:33Z",
  "record": {
   "n": 183,
   "won": 87,
@@ -182,6 +182,64 @@
    "clv": 1.8,
    "beat_fair": 0.0,
    "line_value": 0.0
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:4d243c3c96b31d13fc381239e6cec042|player_rebounds|Domantas Sabonis|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "4d243c3c96b31d13fc381239e6cec042",
+   "game": "Sacramento Kings @ Miami Heat",
+   "start": "2026-12-20T23:10:00Z",
+   "market": "player_rebounds",
+   "player": "Domantas Sabonis",
+   "line": 11.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.0,
+   "fair": 0.5214,
+   "ev": 4.3,
+   "pin_over": 1.95,
+   "pin_under": 1.79,
+   "pin_ts": "2026-12-20T22:43:20Z",
+   "pin_age_min": 0.2,
+   "book_ts": "2026-12-20T22:43:14Z",
+   "minutes_before": 26.4,
+   "flagged": "2026-12-20T22:43:33Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 233.0,
+    "total_tier": "high",
+    "postseason": false,
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 12.5,
+    "tier": "starter",
+    "line": 11.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.0,
+    "DK": 1.93,
+    "Caesars": 1.95
+   },
+   "looks": [
+    {
+     "t": "2026-12-20T22:43:33Z",
+     "mb": 26.4,
+     "fair": 0.5214,
+     "price": 2.0,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 10 of 100 (lane +2.84u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910153"
   }
  ],
  "lanes": {
