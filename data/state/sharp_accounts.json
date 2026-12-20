@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T19:52:37Z",
+ "built": "2026-12-20T20:01:25Z",
  "rows": [
   {
    "cond": "0x02c7675bf4fd2a23ce2422235706f4b317000300000000000000000000000200",
@@ -435,7 +435,7 @@
    "best_rank": 104,
    "usd": 349,
    "paid": 0.5,
-   "ask": 0.51,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
    "other": null,
@@ -473,7 +473,7 @@
    "best_rank": 40,
    "usd": 6478,
    "paid": 0.476,
-   "ask": 0.49,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-bkn-2026-12-20",
    "other": null,
@@ -866,7 +866,7 @@
    "best_rank": 104,
    "usd": 126,
    "paid": 0.35,
-   "ask": 0.35,
+   "ask": 0.34,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -910,7 +910,7 @@
    "best_rank": 104,
    "usd": 111,
    "paid": 0.52,
-   "ask": 0.53,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -1120,7 +1120,7 @@
    "best_rank": 31,
    "usd": 746,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-bre-2026-12-26",
    "other": null,
@@ -1585,27 +1585,11 @@
     "usd": 500
    }
   },
-  "401910149:nba_badteams_under": {
+  "401910156:nba_roadtrip_over": {
    "with": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 455
-   },
-   "against": null
-  },
-  "401910149:nba_under_good_home_over_small": {
-   "with": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 455
-   },
-   "against": null
-  },
-  "401910149:nba_momentum:total": {
-   "with": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 455
+    "n": 1,
+    "best_rank": 132,
+    "usd": 175
    },
    "against": null
   },
@@ -1614,14 +1598,6 @@
     "n": 1,
     "best_rank": 40,
     "usd": 1486
-   },
-   "against": null
-  },
-  "401910149:nba_momentum:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 6478
    },
    "against": null
   }
@@ -1658,20 +1634,6 @@
     "n": 1,
     "best_rank": 58,
     "usd": 460
-   }
-  },
-  "401910149|total": {
-   "under": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 455
-   }
-  },
-  "401910149|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 6478
    }
   },
   "401910150|ml": {
@@ -1736,6 +1698,13 @@
     "n": 1,
     "best_rank": 110,
     "usd": 403
+   }
+  },
+  "401910156|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 175
    }
   },
   "401910157|total": {
