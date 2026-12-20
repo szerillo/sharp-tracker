@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T22:33:46Z",
+ "built": "2026-12-20T22:41:59Z",
  "rows": [
   {
    "cond": "0x010ce22314c918228bf3515f4b3e022eed000000000000000000000000000000",
@@ -368,7 +368,7 @@
    "best_rank": 79,
    "usd": 7050,
    "paid": 0.47,
-   "ask": 0.49,
+   "ask": 0.5,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-nyr-nyi-2026-12-20",
    "other": null,
@@ -694,6 +694,51 @@
    }
   },
   {
+   "cond": "0x011541af8fad55e6e26f0c7e7cc146a3e5000000000000000000000000000000",
+   "slug": "nba-nyk-cle-2026-12-21",
+   "title": "Knicks vs. Cavaliers",
+   "mtype": "ml",
+   "start": "2026-12-22T00:00:00Z",
+   "bet": "Cavaliers ML",
+   "side": "Cavaliers",
+   "flagged": "2026-12-20T22:37:42Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 40,
+   "usd": 4597,
+   "paid": 0.459,
+   "ask": 0.55,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-cle-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910160",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "CLE",
+   "away_name": "New York Knicks",
+   "home_name": "Cleveland Cavaliers",
+   "game_start": "2026-12-22T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-20T21:19:19Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.4323,
+     "Kalshi": 0.4572
+    }
+   }
+  },
+  {
    "cond": "0x01e2c1b07b5b672dc428513df0f74332f6000000000000000000000000000000",
    "slug": "nhl-car-las-2026-12-21",
    "title": "Carolina Hurricanes vs. Vegas Golden Knights",
@@ -756,7 +801,7 @@
    "best_rank": 43,
    "usd": 391,
    "paid": 0.54,
-   "ask": 0.53,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/epl-eve-sun-2026-12-26",
    "other": null,
@@ -783,7 +828,7 @@
    "best_rank": 31,
    "usd": 746,
    "paid": 0.54,
-   "ask": 0.55,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-bre-2026-12-26",
    "other": null,
@@ -821,8 +866,8 @@
    },
    "exit_bid": 0.5,
    "kalshi_against": {
-    "move": 11.0,
-    "now": 49.5,
+    "move": 10.0,
+    "now": 48.5,
     "state": "held"
    },
    "logged": true,
@@ -1015,7 +1060,7 @@
    "kalshi_against": {
     "move": 6.5,
     "now": 37.0,
-    "state": "fresh"
+    "state": "held"
    },
    "logged": true,
    "event_id": "401892979",
@@ -1059,7 +1104,7 @@
    "best_rank": 42,
    "usd": 716,
    "paid": 0.415,
-   "ask": 0.52,
+   "ask": 0.51,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-cha-2026-12-21",
    "other": {
@@ -1068,7 +1113,7 @@
     "usd": 219,
     "first": "2026-12-20T19:23:02Z"
    },
-   "exit_bid": 0.51,
+   "exit_bid": 0.5,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910159",
@@ -1288,6 +1333,13 @@
     "n": 1,
     "best_rank": 43,
     "usd": 219
+   }
+  },
+  "401910160|ml": {
+   "home": {
+    "n": 2,
+    "best_rank": 40,
+    "usd": 4597
    }
   },
   "401910161|ml": {
