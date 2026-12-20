@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T21:04:31Z",
+ "built": "2026-12-20T21:13:26Z",
  "rows": [
   {
    "cond": "0x01816547a7b5dac85b5d76478b5a391073000000000000000000000000000000",
@@ -611,6 +611,50 @@
    "books": null
   },
   {
+   "cond": "0x011712e77589aa654c836a717494e11303000000000000000000000000000000",
+   "slug": "nfl-dal-la-2026-12-20",
+   "title": "Cowboys vs. Rams",
+   "mtype": "spread",
+   "start": "2026-12-20T21:25:00Z",
+   "bet": "Rams -10.5",
+   "side": "Rams",
+   "flagged": "2026-12-20T21:12:08Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 5994,
+   "paid": 0.286,
+   "ask": 0.3,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-dal-la-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873136",
+   "sport": "nfl",
+   "league": null,
+   "away": "DAL",
+   "home": "LAR",
+   "away_name": "Dallas Cowboys",
+   "home_name": "Los Angeles Rams",
+   "game_start": "2026-12-20T21:25Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move",
+    "big money"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x0135c15609f4463cbec1a23b2af7e9631a000000000000000000000000000000",
    "slug": "nba-okc-atl-2026-12-20",
    "title": "Thunder vs. Hawks",
@@ -691,7 +735,7 @@
    "best_rank": 197,
    "usd": 542,
    "paid": 0.26,
-   "ask": 0.24,
+   "ask": 0.23,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-sea-col-2026-12-20",
    "other": null,
@@ -1496,21 +1540,21 @@
     "clv": -0.42
    },
    "outside": {
-    "n": 283,
-    "won": 146,
+    "n": 285,
+    "won": 147,
     "units": -2.13,
-    "clv": 0.06
+    "clv": 0.04
    }
   },
-  "n": 862,
-  "won": 428,
+  "n": 864,
+  "won": 429,
   "units": -15.25,
   "by_grade": {
    "A": {
-    "n": 561,
-    "won": 266,
+    "n": 563,
+    "won": 267,
     "units": -15.66,
-    "clv": 0.07
+    "clv": 0.06
    },
    "B": {
     "n": 190,
@@ -1525,22 +1569,14 @@
     "clv": -0.01
    }
   },
-  "units_1u": -14.99,
-  "clv": -0.09,
-  "n_venue": 484,
+  "units_1u": -15.13,
+  "clv": -0.1,
+  "n_venue": 486,
   "units_venue": -6.06,
   "clv_venue": 0.97,
-  "clv_poly_same": -0.32
+  "clv_poly_same": -0.33
  },
  "sys_tags": {
-  "401873135:nfl_fade_fav_bye": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 480
-   }
-  },
   "401873136:bounce15_1h": {
    "with": {
     "n": 1,
@@ -1548,9 +1584,9 @@
     "usd": 123
    },
    "against": {
-    "n": 1,
+    "n": 2,
     "best_rank": 58,
-    "usd": 500
+    "usd": 6494
    }
   },
   "401910156:nba_roadtrip_over": {
@@ -1563,13 +1599,6 @@
   }
  },
  "by_event": {
-  "401873135|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 480
-   }
-  },
   "401873136|spread": {
    "away": {
     "n": 1,
@@ -1577,9 +1606,9 @@
     "usd": 123
    },
    "home": {
-    "n": 1,
+    "n": 2,
     "best_rank": 58,
-    "usd": 500
+    "usd": 6494
    }
   },
   "401873136|ml": {
