@@ -16624,6 +16624,24 @@
 "price": -252,
 "fair": 0.70855,
 "edge_pts": -0.76,
-"why": "Novig home side mid 0.292 inside T-1.0h; audit band 20-35c"
+"why": "Novig home side mid 0.292 inside T-1.0h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-20T17:48:19Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
+},
+"401910153:nba_bigfav_over": {
+"tag": "nba_bigfav_over",
+"fill_id": "62cb44c03f3c",
+"ts": "2026-12-20T17:23:51Z",
+"market": "total",
+"side": "over",
+"line": 232.5,
+"venue": "DK",
+"price": -112,
+"fair": 0.52049,
+"edge_pts": -0.78,
+"why": "MIA is 86% on the moneyline: over (mined angle)",
+"restored": true
 }
 }
