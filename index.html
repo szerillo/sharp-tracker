@@ -2108,6 +2108,16 @@ function offersHtml() {
       return `<div class="small" style="margin:4px 0"><b>Would they have filled?</b> ${f('All', R.all)}<br>${Object.entries(R.by || {}).map(([k, x]) => f(esc(k), x)).join('<br>')}${(R.prophetx_flow || []).length ? `<div style="margin-top:3px"><b>ProphetX, matched per day</b> (rise in each market's matched total between pulls): ${R.prophetx_flow.filter(x => x.matched > 0).slice(0, 8).map(x => `${esc(x.sport.toUpperCase())} ${esc(x.group)} $${x.per_day.toLocaleString()} (${x.traded} of ${x.markets} markets)`).join(' · ') || 'nothing matched yet'}</div>` : ''}<div class="dim">A fill = a trade on the tape within an hour of the offer where someone sold at or under our bid, counted up to $100. ${R.unwatched ? R.unwatched + ' earlier offers were on markets the trade tape did not cover.' : ''}</div></div>`; })()}
     ${rows.length ? `<div style="overflow-x:auto"><table class="tbl small"><thead><tr><th>Start</th><th>Game</th><th>Side</th><th>Venue</th><th>Bid / ask now</th><th>Pinnacle fair</th><th>Offer</th><th>Kept</th></tr></thead><tbody>${rows.slice(0, 80).map(tr).join('')}</tbody></table></div>` : '<div class="small dim">Nothing 3c or more off right now.</div>'}</details>`;
 }
+// 12/20: the planned overnight pause of the full build. Returns the banner text when now is between the last run (9:40 PM ET) and
+// 8:15 AM ET (the 7:30 AM run takes 20-40 min) AND the build on hand is from that 9:40 PM run or later; otherwise null (alarm).
+function overnightPause(built, now = new Date()) {
+  const p = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: 'numeric', hourCycle: 'h23'}).formatToParts(now);
+  const g = t => +p.find(x => x.type === t).value, nowM = g('hour') * 60 + g('minute'), LAST = 21 * 60 + 40, FIRST = 7 * 60 + 30;
+  if (!(nowM >= LAST || nowM < 8 * 60 + 15)) return null;
+  const since = nowM >= LAST ? nowM - LAST : nowM + 1440 - LAST;
+  if (built.getTime() < now.getTime() - (since + 10) * 60000) return null;   // last night's 9:40 PM build is missing: keep the alarm
+  return nowM >= FIRST && nowM < LAST ? 'Overnight pause — the 7:30 AM ET full update is running.' : 'Overnight pause — next full update 7:30 AM ET';
+}
 async function load() {
   let u = new URLSearchParams(location.search).get('data') || 'data/state/dashboard.json';
   try {
@@ -2163,7 +2173,10 @@ async function load() {
     if (TH.stale_min != null && TH.stale_min >= 30) b.push(`<div class="banner red">The 5-minute tape has not run for ${TH.stale_min} minutes (last ${ET(TH.last)} ET): moves, steam states and big vs small are stale.</div>`);
     else if (recent.length) b.push(`<div class="banner">The 5-minute tape missed ${recent.map(g => `${ET(g.start)} to ${ET(g.end)} ET (${g.minutes} min)`).join(', ')}: moves inside that window are not on the tape.</div>`);
   }
-  if (ageMin > 90) b.push(`<div class="banner red">The export is ${ageMin} minutes old — the workflow has not run. Prices on the board are not current.</div>`);
+  // 12/20 (Sean): the full build runs 7:30 AM, then hourly 8:40 AM to 9:40 PM ET (pulse.yml). Overnight the old build is expected, so
+  // say so plainly; the alarm stays for a late build in active hours, or when last night's 9:40 PM build never landed.
+  if (ageMin > 90) { const ov = overnightPause(built); b.push(ov ? `<div class="banner">${ov}</div>`
+    : `<div class="banner red">The export is ${ageMin} minutes old — the workflow has not run. Prices on the board are not current.</div>`); }
   if (D.weights.game_status !== 'fitted') b.push(`<div class="banner">Fair prices use the <b>prior</b> weight vector (unfitted). Edges are a ruler-vs-price gap under those weights, not a validated result; nothing in the first month produces a bet on its own. Weights fit automatically once the game-line gate (${D.venues.A.game.gate} settled games) is reached.</div>`);
   $('#banners').innerHTML = b.join('');
   draw();
