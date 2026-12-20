@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T21:13:29Z",
+ "built": "2026-12-20T21:34:49Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 27,
@@ -36,10 +36,10 @@
    }
   },
   "nhl_p1_spread_curve": {
-   "n": 25,
+   "n": 26,
    "won": 15,
-   "lost": 10,
-   "units": 0.23,
+   "lost": 11,
+   "units": -0.02,
    "clv": {
     "n": 11,
     "avg": -3.25,
@@ -53,10 +53,10 @@
    }
   },
   "nhl_p3_under_curve": {
-   "n": 88,
-   "won": 29,
+   "n": 89,
+   "won": 30,
    "lost": 38,
-   "units": -4.02,
+   "units": -3.75,
    "clv": {
     "n": 60,
     "avg": -2.03,
@@ -87,60 +87,5 @@
    }
   }
  },
- "rows": [
-  {
-   "key": "nhl_p1_spread_curve|6c0212e7ea882f208cc1cd498b8cb2d4||home",
-   "rule": "nhl_p1_spread_curve",
-   "tier": "C",
-   "stake": 0.25,
-   "sport": "nhl",
-   "odds_id": "6c0212e7ea882f208cc1cd498b8cb2d4",
-   "espn": "401892970",
-   "game": "Philadelphia Flyers @ Boston Bruins",
-   "start": "2026-12-20T18:10:00Z",
-   "market": "spreads_p1",
-   "team": null,
-   "team_name": "Boston Bruins",
-   "side": "home",
-   "line": 0.5,
-   "curve": 0.748,
-   "pin_fair": 0.656,
-   "gap": 9.2,
-   "full_total": 6.5,
-   "full_spread": -1.5,
-   "pin_price": 1.47,
-   "book": "DK",
-   "price": 1.43,
-   "pin_fair_power": 0.6645,
-   "book_fair": 0.6579,
-   "fair_gap": -0.2,
-   "ev_curve": 6.9,
-   "flagged": "2026-12-20T16:16:34Z"
-  },
-  {
-   "key": "nhl_p3_under_curve|6c0212e7ea882f208cc1cd498b8cb2d4||under",
-   "rule": "nhl_p3_under_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "nhl",
-   "odds_id": "6c0212e7ea882f208cc1cd498b8cb2d4",
-   "espn": "401892970",
-   "game": "Philadelphia Flyers @ Boston Bruins",
-   "start": "2026-12-20T18:10:00Z",
-   "market": "totals_p3",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 2.0,
-   "curve": 0.547,
-   "pin_fair": 0.459,
-   "gap": 8.8,
-   "full_total": 6.5,
-   "full_spread": 1.5,
-   "pin_price": 2.1,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-20T16:53:14Z"
-  }
- ]
+ "rows": []
 }
