@@ -180,6 +180,26 @@ class Logging(unittest.TestCase):
         self.assertTrue(calls); self.assertFalse([u for u in calls if 'odds-api' in u])
 
 
+class ReviewFixes(unittest.TestCase):
+    def test_espn_injuries_keyed_by_abbr(self):
+        inj = {'injuries': [{'displayName': 'LA Clippers', 'injuries': [{'status': 'Out', 'shortComment': 'x', 'athlete': {'displayName': 'Kawhi Leonard'}}]}]}
+        ctx = P.Ctx(NOW, 5, fetch=lambda u, b=False: json.dumps(inj), cache=tempfile.mkdtemp())
+        self.assertEqual(list(P.espn_injuries(ctx)), ['LAC'])
+
+    def test_final_with_no_report_is_retried_then_kept(self):
+        with mock.patch.object(P, 'parse_pdf_bytes', side_effect=ImportError('x')):
+            d = root_with({'props_paper_lanes.jsonl': [NBA_ROW], 'prop_news_log.jsonl': [
+                dict(kind='nba_flag', key=NBA_ROW['key'], sport='nba', espn='401', game=NBA_ROW['game'], start=NBA_ROW['start'], player='LeBron James')]})
+            f = fake_fetch()
+            n1, _ = quiet(P.run, NOW + dt.timedelta(hours=5), root=d, fetch=f, cache=tempfile.mkdtemp(), budget_s=5)
+            n2, _ = quiet(P.run, NOW + dt.timedelta(days=2, hours=2), root=d, fetch=f, cache=tempfile.mkdtemp(), budget_s=5)
+        self.assertEqual((n1, n2), (0, 1))
+
+    def test_atomic_write(self):
+        d = tempfile.mkdtemp(); fp = os.path.join(d, 'a')
+        P._atomic_write(fp, b'abc'); self.assertEqual(open(fp, 'rb').read(), b'abc'); self.assertEqual(os.listdir(d), ['a'])
+
+
 class NeverRaises(unittest.TestCase):
     def test_run_swallows_every_failure(self):
         d = root_with({'props_paper_lanes.jsonl': [NBA_ROW, NHL_ROW]})
@@ -213,8 +233,9 @@ class NeverRaises(unittest.TestCase):
         def run_props(): events.append('props'); c.t += dt.timedelta(seconds=20); return True
         def push(m): events.append('push:' + m.split()[1]); return True
         n = [0]
-        def news():
-            n[0] += 1; events.append('news'); c.t += dt.timedelta(seconds=30)
+        budgets = []
+        def news(budget):
+            budgets.append(budget); n[0] += 1; events.append('news'); c.t += dt.timedelta(seconds=30)
             if n[0] == 1: raise SystemExit('news blew up')
             if n[0] == 2: raise RuntimeError('again')
             return 1
@@ -225,8 +246,23 @@ class NeverRaises(unittest.TestCase):
         self.assertEqual(len(cyc), 5); self.assertTrue(all(x['ok'] for x in cyc))
         self.assertEqual(events[-1].split(':')[0], 'push')                                 # final push of news records
         self.assertIn('prop news log failed', out.getvalue())
+        self.assertTrue(all(b <= 30 for b in budgets))
+        # check start t0 -> props 20 s -> news gets at most (120 - 20) - 10 = 30 s, so the next check stays on its 2-minute clock
         self.assertEqual(PL.after_push(None), 0)
-        self.assertEqual(PL.after_push(lambda: (_ for _ in ()).throw(KeyboardInterrupt())), 0)
+        self.assertEqual(PL.after_push(lambda b: (_ for _ in ()).throw(KeyboardInterrupt())), 0)
+        got = []
+        self.assertEqual(PL.after_push(lambda b: got.append(b) or 3, left_s=12), 0); self.assertEqual(got, [])   # too little time: skipped
+        PL.after_push(lambda b: got.append(b), left_s=25); self.assertEqual(got, [15])                          # budget = left - 10
+
+    def test_slow_props_and_news_never_push_the_next_check_late(self):
+        from sharp import props_loop as PL
+        sys.path.insert(0, os.path.join(ROOT, 'tests')); from test_props_loop import Clock, root_with as loop_root, T0
+        d = loop_root(['2026-12-04T23:50Z']); c = Clock(T0); runs = []
+        def run_props(): runs.append(c.now()); c.t += dt.timedelta(seconds=100); return True     # slow props_live: 100 of 120 s
+        def news(budget): c.t += dt.timedelta(seconds=budget); return 0                          # news uses its whole budget
+        with redirect_stdout(io.StringIO()):
+            PL.loop(run_props, lambda m: True, now_fn=c.now, sleep_fn=c.sleep, every=120, minutes=10, lookahead=65, root=d, after_fn=news)
+        self.assertEqual({(b - a).total_seconds() for a, b in zip(runs, runs[1:])}, {120.0})
 
     def test_props_live_untouched(self):
         self.assertNotIn('prop_news', open(os.path.join(ROOT, 'sharp', 'props_live.py')).read())
@@ -235,7 +271,9 @@ class NeverRaises(unittest.TestCase):
         from sharp import props_loop
         self.assertIn('data/state/prop_news_log.jsonl', props_loop.FILES)
         y = open(os.path.join(ROOT, '.github', 'workflows', 'props.yml')).read()
-        self.assertIn('/data/state/prop_news_log.jsonl', y); self.assertIn('continue-on-error: true', y)
+        self.assertIn('/data/state/prop_news_log.jsonl', y)
+        i = y.index('pip install -q pdfplumber'); self.assertIn('|| true) &', y[i:i + 80])          # background install, never blocks
+        self.assertLess(i, y.index('python3 sharp/props_loop.py'))
 
 
 class Review(unittest.TestCase):

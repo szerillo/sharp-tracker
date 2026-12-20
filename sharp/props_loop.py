@@ -95,10 +95,17 @@ def fast_allowed(env, credits):
     return not (credits is not None and credits < FAST_MIN_CREDITS)
 
 
-def after_push(after_fn):
-    """12/19: run the logging-only step that follows a push (the prop news log). Never raises; returns records written (0 on any failure)."""
+NEWS_MIN_S = 15      # 12/19 review: run the news pass only when at least this many seconds remain before the next check
+
+
+def after_push(after_fn, left_s=None):
+    """12/19: run the logging-only step that follows a push (the prop news log) inside the time left before the next check, so it can
+    never make the next check late: skipped when under NEWS_MIN_S remain, else budget min(30, left - 10) s. Never raises; returns records
+    written (0 on any failure or skip)."""
     if not after_fn: return 0
-    try: return int(after_fn() or 0)
+    budget = 30 if left_s is None else min(30, left_s - 10)
+    if left_s is not None and left_s < NEWS_MIN_S: return 0
+    try: return int(after_fn(budget) or 0)
     except BaseException as ex:
         print(f'[props_loop] prop news log failed (nothing else affected): {ex!r}'); return 0
 
@@ -127,7 +134,8 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
         pushed = push_fn(f'props {iso(t1)}') if due else False
         if pushed: last_push = now_fn()
         rec['pushed'] = iso(last_push) if pushed else None
-        news += after_push(after_fn)      # 12/19: prop news log, after the push (logging only)
+        news += after_push(after_fn, (fast_every if (fast_every and fast_every < every and fast_due(now_fn(), root)) else every)
+                           - (now_fn() - t0).total_seconds())      # 12/19: prop news log, after the push, inside this check's spare time
         cycles.append(rec)
         print(f"[props_loop] {rec}")
         step = fast_every if (fast_every and fast_every < every and fast_due(now_fn(), root)) else every   # 12/19: 2-min checks in a game's first 15 min
@@ -141,12 +149,12 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
     return cycles
 
 
-def run_news_log():
+def run_news_log(budget_s=30):
     """12/19 (Sean; workspace research/process/INJURY_NEWS_PROPS_2026-12-19.md section 3): NBA injury-report status / ESPN notes and NHL
     goalie status at each NBA / NHL prop flag, to data/state/prop_news_log.jsonl (sharp/prop_news_log.py). LOGGING ONLY: never gates, holds
     or resizes anything; no Odds API calls; 30-second budget; never raises."""
     from sharp import prop_news_log
-    return prop_news_log.run(budget_s=float(os.environ.get('PROP_NEWS_BUDGET_S', 30)))
+    return prop_news_log.run(budget_s=max(1.0, min(float(budget_s), float(os.environ.get('PROP_NEWS_BUDGET_S', 30)))))
 
 
 def run_props_live():
