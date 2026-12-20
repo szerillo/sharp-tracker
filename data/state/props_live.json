@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T00:10:22Z",
+ "built": "2026-12-20T00:20:22Z",
  "record": {
   "n": 170,
   "won": 80,
@@ -79,6 +79,30 @@
   }
  },
  "rows": [
+  {
+   "key": "784568b1df055bf7eb8780c110d5e910|player_anytime_td|Kalif Raymond|yes",
+   "sport": "nfl",
+   "odds_id": "784568b1df055bf7eb8780c110d5e910",
+   "espn": "401873126",
+   "game": "Chicago Bears @ Buffalo Bills",
+   "start": "2026-12-20T01:20:00Z",
+   "market": "player_anytime_td",
+   "player": "Kalif Raymond",
+   "line": 0.5,
+   "side": "over",
+   "book": "DK",
+   "price": 4.0,
+   "rule": "anytime td",
+   "fair": 0.2637,
+   "fair_power": 0.2474,
+   "ev": 5.5,
+   "ev_strict": -1.0,
+   "pin_yes": 3.63,
+   "pin_no": 1.3,
+   "pin_ts": "2026-12-20T00:19:38Z",
+   "book_ts": "2026-12-20T00:20:03Z",
+   "flagged": "2026-12-20T00:20:22Z"
+  },
   {
    "key": "p17:nba_threes_under_dog_b2b:6fd275fee7cbf5509870e05b57267375|player_threes|Brandon Miller|under",
    "lane": "nba_threes_under_dog_b2b",
@@ -1597,6 +1621,27 @@
      "fair": 0.6284,
      "price": 1.55,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-20T00:12:22Z",
+     "mb": 57.6,
+     "fair": 0.6284,
+     "price": 1.55,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-20T00:14:22Z",
+     "mb": 55.6,
+     "fair": 0.6284,
+     "price": 1.55,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-20T00:16:22Z",
+     "mb": 53.6,
+     "fair": 0.6284,
+     "price": 1.55,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1631,7 +1676,11 @@
     "size_u": 0.5,
     "why": "only live row on this team in this game so far: 0.5u"
    },
-   "espn": "401910147"
+   "espn": "401910147",
+   "close_fair": 0.6284,
+   "close_mb": 53.6,
+   "clv": -1.68,
+   "beat_fair": 0.0
   }
  ],
  "lanes": {
