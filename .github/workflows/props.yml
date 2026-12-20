@@ -52,14 +52,13 @@ jobs:
           filter: blob:none
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: PDF reader for the prop news log (logging only; a failure here changes nothing)
-        continue-on-error: true
-        timeout-minutes: 3
-        run: pip install -q pdfplumber==0.11.11 || true
       - name: props every ${{ inputs.every || '240' }} s while a game starts within 185 minutes
         env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 240 }}', PROPS_LOOKAHEAD_MIN: '185'}   # 12/16 (Sean): loop from 3 h out so the paper-only NBA threes 3-hour window (sharp/props_threes_3h.py) is scanned; live lanes still price only inside 1 h (props_live PROPS_H)
         run: |
           git config user.name "props-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 12/19: PDF reader for the prop news log (sharp/prop_news_log.py, logging only), installed in the BACKGROUND so the first board
+          # check never waits on it; until it lands the news log notes 'pdfplumber not installed'. A failure here changes nothing.
+          (timeout 120 pip install -q pdfplumber==0.11.11 >/dev/null 2>&1 || true) &
           if ! python3 sharp/props_loop.py; then
             echo "::error::Props loop failed"
             [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Props loop failed" -d "Props fast path crashed in run $GITHUB_RUN_ID" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true

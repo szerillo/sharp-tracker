@@ -60,7 +60,7 @@ def nba_section(recs, G, live, today, all_lanes=False):
         if x['lane'] in live:
             k = (x.get('espn') or x.get('game'), nm(x.get('player')), x.get('market'))
             if k not in seen: seen.add(k); pool.append((x, g))
-    q = [g for x, g in pool if x.get('own_status') == 'Questionable']; rest = [g for x, g in pool if x.get('own_status') != 'Questionable']
+    q = [g for x, g in pool if x.get('own_status') == 'Questionable']; rest = [g for x, g in pool if x.get('own_status') not in (None, 'Questionable')]   # unknown status (no report / no team) left out
     nq, nr = roi(q), roi(rest)
     due = len(q) >= Q_BAR_N or today >= ALLSTAR_BREAK
     out.append(f'LIVE lanes pooled ({len(pool)} bets). Review due: {"YES" if due else "not yet"} ({len(q)}/{Q_BAR_N} Questionable bets; All-Star break {ALLSTAR_BREAK})')

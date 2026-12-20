@@ -119,6 +119,13 @@ def report_slots(target_et, n=8):
     return out
 
 
+def _atomic_write(fp, b):
+    """12/19 review: write to a temp name then rename, so a pass cut off mid-write never leaves a half file in the cache."""
+    tmp = f'{fp}.{os.getpid()}.{threading.get_ident()}.tmp'
+    with open(tmp, 'wb') as f: f.write(b)
+    os.replace(tmp, fp)
+
+
 class Ctx:
     """Per-pass fetch context: network budget, small disk cache (immutable report PDFs parsed once per job; pages for 3 minutes)."""
     def __init__(self, now, budget_s=BUDGET_S, fetch=None, cache=CACHE):
@@ -150,7 +157,7 @@ class Ctx:
         except Exception as e: self.notes.append(f'{url[:60]}: {type(e).__name__}'); return None
         self.mem[url] = v
         try:
-            if fp and v is not None: open(fp, 'wb').write(v if binary else v.encode())
+            if fp and v is not None: _atomic_write(fp, v if binary else v.encode())
         except Exception: pass
         return v
 
@@ -186,7 +193,7 @@ def latest_report(ctx, target_et):
                 except ImportError: res = (None, 'pdfplumber not installed'); break
                 except Exception as e: rep = None; ctx.notes.append(f'parse {lab}: {e!r}'[:120])
                 try:
-                    if jp and rep: json.dump(rep, open(jp, 'w'))
+                    if jp and rep: _atomic_write(jp, json.dumps(rep).encode())
                 except Exception: pass
             ctx.mem[pk] = rep
         rep = ctx.mem[pk]
@@ -198,10 +205,11 @@ def latest_report(ctx, target_et):
 # ---------- ESPN ----------
 
 def espn_injuries(ctx):
-    """ESPN NBA injuries -> {nm(team displayName): [dict(name, nmname, status, short, long, date)]}. {} on failure."""
+    """ESPN NBA injuries -> {team abbreviation (full_abbr of ESPN's displayName, e.g. 'LA Clippers' -> 'LAC'): [dict(name, nmname, status,
+    short, long, date)]}. {} on failure."""
     d = ctx.get_json(f'{ESPN}/basketball/nba/injuries'); out = {}
     for t in (d or {}).get('injuries') or []:
-        L = out.setdefault(nm(t.get('displayName')), [])
+        L = out.setdefault(full_abbr(t.get('displayName')) or nm(t.get('displayName')), [])
         for x in t.get('injuries') or []:
             a = x.get('athlete') or {}
             L.append(dict(name=a.get('displayName'), nmname=nm(a.get('displayName')), status=x.get('status'),
@@ -252,9 +260,8 @@ def nba_flag_record(ctx, r):
         rec['report_error'] = rep
     inj = espn_injuries(ctx)
     if team is None:
-        for side, ab in A.items():
-            full = away if side == 'away' else home
-            if any(x['nmname'] == p for x in inj.get(nm(full), [])) or (ab and p in espn_roster(ctx, ab)): team = ab; break
+        for ab in A.values():
+            if ab and (any(x['nmname'] == p for x in inj.get(ab, [])) or p in espn_roster(ctx, ab)): team = ab; break
     rec['team'] = team
     if team is None: rec['team_note'] = 'player team not found (report, ESPN injuries, ESPN roster)'
     if lab:
@@ -266,8 +273,7 @@ def nba_flag_record(ctx, r):
             rec['teammates_q'] = sum(1 for x in game_rows if x[1] == team and x[2] != p and x[3] == 'Questionable')
             rec['opp_out'] = [x[4] for x in game_rows if opp and x[1] == opp[0] and x[3] in ('Out', 'Doubtful')]
     # ESPN notes (player + his team), with ESPN's own note date and our fetch time
-    tfull = away if team and team == A['away'] else home if team and team == A['home'] else None
-    notes = inj.get(nm(tfull), []) if tfull else []
+    notes = inj.get(team, []) if team else []
     me = [x for x in notes if x['nmname'] == p] or [x for L in inj.values() for x in L if x['nmname'] == p]
     if me: rec['espn_own'] = dict(status=me[0]['status'], short=me[0]['short'], long=me[0]['long'], date=me[0]['date'])
     rec['espn_team'] = [dict(name=x['name'], status=x['status'], short=x['short'], date=x['date']) for x in notes if x['nmname'] != p]
@@ -389,6 +395,8 @@ def _pass(now, root, ctx, out):
         except Exception: continue
         if not (st + dt.timedelta(hours=FINAL_AFTER_H) <= now <= st + dt.timedelta(days=FINAL_MAX_AGE_D)): continue
         rec = nba_final_record(ctx, eid, g['game'], g['start'], g['players']) if sp == 'nba' else nhl_result_record(ctx, eid, g['game'], now)
+        # 12/19 review: a final look that found no report (reader missing, file not reachable) is retried for 2 days, then logged as is
+        if rec and rec.get('report_error') and now < st + dt.timedelta(days=2): continue
         if rec: done_games.add((kind, eid)); out.append(rec)
 
 
