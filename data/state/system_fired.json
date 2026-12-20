@@ -16479,7 +16479,10 @@
 "price": -101,
 "fair": 0.48961,
 "edge_pts": -1.29,
-"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 225.5"
+"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 225.5",
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-20T12:10:12Z)",
+"void_at": "2026-12-20T12:10:12Z"
 },
 "401910149:nba_badteams_under": {
 "tag": "nba_badteams_under",
@@ -16493,5 +16496,18 @@
 "fair": 0.50833,
 "edge_pts": -1.77,
 "why": "home BKN wins 33% (27 games), visitor WSH wins 35%: under"
+},
+"401910155:nba_under_good_home_over_small": {
+"tag": "nba_under_good_home_over_small",
+"fill_id": "16a5f246cb1f",
+"ts": "2026-12-20T12:10:12Z",
+"market": "total",
+"side": "under",
+"line": 226.5,
+"venue": "Novig",
+"price": -114,
+"fair": 0.51829,
+"edge_pts": -1.42,
+"why": "home NO over rate 62%, days since last game: home 2, visitor 2; total 227.5 -> 226.5"
 }
 }
