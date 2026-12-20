@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T21:38:03Z",
+ "built": "2026-12-20T21:46:05Z",
  "rows": [
   {
    "cond": "0x01816547a7b5dac85b5d76478b5a391073000000000000000000000000000000",
@@ -725,7 +725,7 @@
    "best_rank": 79,
    "usd": 7050,
    "paid": 0.47,
-   "ask": 0.47,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-nyr-nyi-2026-12-20",
    "other": null,
@@ -752,7 +752,7 @@
    "best_rank": 197,
    "usd": 542,
    "paid": 0.26,
-   "ask": 0.23,
+   "ask": 0.22,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-sea-col-2026-12-20",
    "other": null,
@@ -1013,53 +1013,6 @@
    }
   },
   {
-   "cond": "0x01559b5ded6e8efefc9f37e4c73fd369d6000000000000000000000000000000",
-   "slug": "nhl-stl-fla-2026-12-21",
-   "title": "St. Louis Blues vs. Florida Panthers",
-   "mtype": "ml",
-   "start": "2026-12-22T00:00:00Z",
-   "bet": "Florida Panthers ML",
-   "side": "Florida Panthers",
-   "flagged": "2026-12-20T11:55:06Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 197,
-   "usd": 460,
-   "paid": 0.64,
-   "ask": 0.65,
-   "status": "live",
-   "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401892979",
-   "sport": "nhl",
-   "league": null,
-   "away": "STL",
-   "home": "FLA",
-   "away_name": "St. Louis Blues",
-   "home_name": "Florida Panthers",
-   "game_start": "2026-12-22T00:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.6447,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-20T20:27:54Z",
-    "fair": 0.6447,
-    "q": {
-     "DK": 0.6491,
-     "Caesars": 0.6552,
-     "Novig": 0.6568,
-     "Kalshi": 0.6659
-    }
-   }
-  },
-  {
    "cond": "0x01e2c1b07b5b672dc428513df0f74332f6000000000000000000000000000000",
    "slug": "nhl-car-las-2026-12-21",
    "title": "Carolina Hurricanes vs. Vegas Golden Knights",
@@ -1068,13 +1021,13 @@
    "bet": "Vegas Golden Knights ML",
    "side": "Vegas Golden Knights",
    "flagged": "2026-12-20T11:51:00Z",
-   "why": "a top-200 account also in this sport's top 50",
+   "why": "2 top-200 accounts",
    "proven": true,
    "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 197,
-   "usd": 141,
-   "paid": 0.37,
+   "n_accounts": 2,
+   "best_rank": 132,
+   "usd": 443,
+   "paid": 0.384,
    "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-car-las-2026-12-21",
@@ -1504,6 +1457,57 @@
    "books": null
   },
   {
+   "cond": "0x01559b5ded6e8efefc9f37e4c73fd369d6000000000000000000000000000000",
+   "slug": "nhl-stl-fla-2026-12-21",
+   "title": "St. Louis Blues vs. Florida Panthers",
+   "mtype": "ml",
+   "start": "2026-12-22T00:00:00Z",
+   "bet": "Florida Panthers ML",
+   "side": "Florida Panthers",
+   "flagged": "2026-12-20T11:55:06Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 460,
+   "paid": 0.64,
+   "ask": 0.65,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
+   "other": null,
+   "kalshi_against": {
+    "move": 5.0,
+    "now": 35.5,
+    "state": "fresh"
+   },
+   "logged": true,
+   "event_id": "401892979",
+   "sport": "nhl",
+   "league": null,
+   "away": "STL",
+   "home": "FLA",
+   "away_name": "St. Louis Blues",
+   "home_name": "Florida Panthers",
+   "game_start": "2026-12-22T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.6447,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-20T20:27:54Z",
+    "fair": 0.6447,
+    "q": {
+     "DK": 0.6491,
+     "Caesars": 0.6552,
+     "Novig": 0.6568,
+     "Kalshi": 0.6659
+    }
+   }
+  },
+  {
    "cond": "0x01101da40a3df7f8e5fbfb58b2fa5e0173000000000000000000000000000000",
    "slug": "nba-phi-cha-2026-12-21",
    "title": "76ers vs. Hornets",
@@ -1563,21 +1567,21 @@
     "clv": 0.03
    }
   },
-  "n": 869,
-  "won": 431,
+  "n": 871,
+  "won": 433,
   "units": -15.25,
   "by_grade": {
    "A": {
-    "n": 566,
-    "won": 268,
+    "n": 567,
+    "won": 269,
     "units": -15.66,
     "clv": 0.05
    },
    "B": {
-    "n": 192,
-    "won": 112,
+    "n": 193,
+    "won": 113,
     "units": 2.5,
-    "clv": -0.64
+    "clv": -0.74
    },
    "watch": {
     "n": 111,
@@ -1586,12 +1590,12 @@
     "clv": -0.01
    }
   },
-  "units_1u": -16.39,
-  "clv": -0.1,
-  "n_venue": 490,
+  "units_1u": -14.54,
+  "clv": -0.12,
+  "n_venue": 492,
   "units_venue": -6.06,
-  "clv_venue": 0.97,
-  "clv_poly_same": -0.34
+  "clv_venue": 0.9,
+  "clv_poly_same": -0.38
  },
  "sys_tags": {
   "401910156:nba_roadtrip_over": {
@@ -1773,9 +1777,9 @@
   },
   "401892982|ml": {
    "home": {
-    "n": 1,
-    "best_rank": 197,
-    "usd": 141
+    "n": 2,
+    "best_rank": 132,
+    "usd": 443
    }
   },
   "401929008|total": {
