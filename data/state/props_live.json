@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T22:55:33Z",
+ "built": "2026-12-20T22:59:33Z",
  "record": {
   "n": 183,
   "won": 87,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 89,
-   "avg": -0.15,
+   "n": 90,
+   "avg": -0.14,
    "positive": 0
   },
   "clv": {
-   "n": 129,
-   "avg": 1.47,
-   "beat": 119,
+   "n": 130,
+   "avg": 1.48,
+   "beat": 120,
    "by_rule": {
     "anytime td": {
      "n": 44,
@@ -56,9 +56,9 @@
      "moved_ok": false
     },
     "nhl under": {
-     "n": 49,
-     "avg": 1.5,
-     "beat": 45,
+     "n": 50,
+     "avg": 1.52,
+     "beat": 46,
      "moved_n": 11,
      "moved_avg": 0.74,
      "moved_ok": false
@@ -81,7 +81,7 @@
     }
    },
    "moved_n": 33,
-   "flat_n": 96,
+   "flat_n": 97,
    "moved_avg": 0.75,
    "moved_ok": true
   }
@@ -184,6 +184,38 @@
    "line_value": 0.0
   },
   {
+   "key": "e96c4d5944e90114f3106aeea7eb74db|player_shots_on_goal|Rasmus Dahlin|2.5",
+   "sport": "nhl",
+   "odds_id": "e96c4d5944e90114f3106aeea7eb74db",
+   "espn": "401892972",
+   "game": "Los Angeles Kings @ Buffalo Sabres",
+   "start": "2026-12-20T23:10:00Z",
+   "market": "player_shots_on_goal",
+   "player": "Rasmus Dahlin",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.04,
+   "fair": 0.5148,
+   "ev": 5.0,
+   "pin_under": 1.8,
+   "pin_over": 1.91,
+   "book_over": 1.74,
+   "fair_power": 0.5167,
+   "book_fair": 0.4603,
+   "fair_gap": 5.5,
+   "ev_strict": 5.0,
+   "pin_ts": "2026-12-20T22:59:15Z",
+   "book_ts": "2026-12-20T22:59:28Z",
+   "flagged": "2026-12-20T22:59:33Z",
+   "close_ts": "2026-12-20T22:59:33Z",
+   "close_line": 2.5,
+   "close_fair": 0.5148,
+   "clv": 2.46,
+   "beat_fair": 0.0,
+   "line_value": 0.0
+  },
+  {
    "key": "p17:nba_reb_under_star_home_or_dog:4d243c3c96b31d13fc381239e6cec042|player_rebounds|Domantas Sabonis|under",
    "lane": "nba_reb_under_star_home_or_dog",
    "lane_n": 3,
@@ -248,6 +280,13 @@
      "fair": 0.5214,
      "price": 1.98,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-20T22:55:33Z",
+     "mb": 14.4,
+     "fair": 0.5214,
+     "price": 1.93,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
@@ -255,7 +294,7 @@
    "size_u": 0.25,
    "espn": "401910153",
    "close_fair": 0.5214,
-   "close_mb": 18.4,
+   "close_mb": 14.4,
    "clv": 2.14,
    "beat_fair": 0.0
   }
