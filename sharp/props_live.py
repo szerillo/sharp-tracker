@@ -335,6 +335,13 @@ def main():
             print(f'[props_live] board rewritten with new pilot rows: {len(open_)} open')
     except Exception as ex:
         print(f'[props_live] pilot board rewrite failed (board above unaffected): {ex!r}')
+    # 12/20 (Sean, docs/BOARD_ACTIONABLE_1220.md): prop queue + T-90 pre-check for the board's COMING UP list. Information only: writes
+    # data/state/props_precheck.json and nothing else, runs last, any failure is printed and swallowed (the board above cannot change).
+    try:
+        from sharp import props_precheck
+        props_precheck.run(KEY, get, API, NOW)
+    except Exception as ex:
+        print(f'[props_live] prop pre-check failed (live board unaffected): {ex!r}')
 
 
 def _outcomes(open_):

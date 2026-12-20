@@ -43,6 +43,8 @@ jobs:
             # 12/19 review: a trailing comment on a pattern line broke the pattern (neither file was checked out), so comments sit on their own lines.
             /data/state/placer_outcomes.jsonl
             /data/state/placed.jsonl
+            # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py); kept so a new run does not re-check a game
+            /data/state/props_precheck.json
             /data/nba/schedule.json
             /data/nhl/schedule.json
             /data/nfl/schedule.json

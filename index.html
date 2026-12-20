@@ -193,6 +193,42 @@
   .gcard .ghead .rf{margin-right:4px;padding:2px 6px;color:#111;background:#fff;border:1.5px solid #fff} .gcard .ghead .rf-t{font-size:11px;letter-spacing:.04em}
   .gcard .ghead .rf-bet .rf-t{color:#11602a} .gcard .ghead .rf-paper .rf-t{color:#1d5fd1}
   @media (max-width:760px){.slipt .c-when{flex-wrap:wrap} .rf-legend{gap:5px 12px;font-size:12px;padding:6px 9px}}
+  /* 12/20 (Sean): ACT NOW / COMING UP / NOT BETTING (portal/act_now.js, docs/BOARD_ACTIONABLE_1220.md). Shape + word carry meaning; colour is extra. */
+  .an-sum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:4px 0 10px;font-size:14px}
+  .an-sum .an-k{font-weight:800}
+  .an-sec{border:2px solid var(--border);border-radius:10px;padding:10px 12px;margin:0 0 14px;background:var(--panel)}
+  .an-sec.an-now{border-color:var(--rf-green)}
+  .an-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 6px}
+  .an-h h2{margin:0;font-size:19px;letter-spacing:.02em}
+  .an-h .meta{font-size:13px;color:var(--muted)}
+  .an-grp{font-weight:800;font-size:14px;margin:10px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+  .an-t{width:100%;border-collapse:collapse}
+  .an-t td{padding:8px 6px;border-top:1px solid var(--border);vertical-align:top;font-size:14px}
+  .an-t .an-bet b{font-size:15px}
+  .an-t .an-ag{font-size:12.5px;margin-top:2px}
+  .an-ok{font-weight:700}
+  .an-t .an-p{text-align:right;white-space:nowrap}
+  .an-skip{font-size:12px;padding:6px 10px;min-height:34px;border-radius:7px;border:1px solid var(--border);background:transparent;color:inherit;cursor:pointer}
+  .an-empty{font-size:16px;font-weight:700;padding:6px 0}
+  .an-chip{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:800;letter-spacing:.03em}
+  .an-chip.an-solid{background:var(--rf-black);color:#fff;border-color:var(--rf-black)}
+  .an-game{border-top:1px solid var(--border);padding:8px 0}
+  .an-game:first-of-type{border-top:0}
+  .an-pc{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
+  .an-pc th{font-weight:700;text-align:left;padding:3px 5px;color:var(--muted);font-size:12px}
+  .an-pc td{padding:4px 5px;border-top:1px solid var(--border)}
+  .an-lane{border-top:1px solid var(--border);padding:6px 0}
+  .an-lane>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;min-height:36px}
+  .an-lane>summary::-webkit-details-marker{display:none}
+  .an-lane>summary:before{content:'▸';font-size:13px;width:12px} .an-lane[open]>summary:before{content:'▾'}
+  .an-lane .an-why{font-size:12.5px;color:var(--muted)}
+  .an-view{display:flex;gap:8px;margin:0 0 10px}
+  @media (max-width:700px){
+    .an-t,.an-t tbody{display:block} .an-t tr.erow{display:grid;grid-template-columns:1fr auto;grid-template-areas:"bet bet" "when price" "stake skip";gap:4px 10px;padding:9px 0;border-top:1px solid var(--border)}
+    .an-t tr.erow td{display:block;border:0;padding:0} .an-t .an-w{grid-area:when} .an-t .an-bet{grid-area:bet} .an-t .an-s{grid-area:stake} .an-t .an-p{grid-area:price} .an-t .an-x{grid-area:skip;text-align:right}
+    .an-pc th:nth-child(7),.an-pc td:nth-child(7){display:none}
+    .an-sec{padding:9px 9px}
+  }
 </style>
 
 
@@ -217,6 +253,7 @@
   </div>
   <div id="view"></div>
 </div>
+<script src="portal/act_now.js?v=1220"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -726,6 +763,93 @@ function groupByGame(list, keyOf) { const m = new Map(); for (const it of list) 
 // ---- Polymarket sharp accounts (sharp/sharp_live.py): accounts that beat the close before September kept beating it after
 function sharpAcctExplain() {
   return `<details class="how"><summary>How sharp accounts work and how they tested</summary><p class="explain">Every Polymarket bet shows the account behind it. Accounts are scored on how well their pregame bets beat the closing price (30+ bets on 15+ games). Scored on earlier games and followed on later ones, the top 200 beat the close in every team sport in every period from July 2025 on (+0.87% entering 5 minutes after their bet; +1.1 vs Pinnacle's close on the live sample); ranking accounts by past profit, fading bad accounts and following sport-only specialists did not work, and UFC is excluded. Bet size does not matter; speed does (+0.80 a minute after their bet, +0.39 an hour after), and waiting to see whether a sharp takes the other side costs more than it saves. If a sharp takes the other side after you are in, holding did slightly better than getting out (+1.12 vs +0.89%); the phone alert says so. Flags are paper-logged at the ask when first seen and graded on the result and CLV.</p></details>`;
+}
+// ---------------------------------------------------------------- 12/20 (Sean): ACT NOW / COMING UP / NOT BETTING (portal/act_now.js)
+// Display only. "Skip" hides a row from ACT NOW on this device (localStorage), nothing else; it never touches a bet, a placer or a file.
+const AN_SKIP_KEY = 'awc-an-skip';
+function anSkipped() { try { const o = JSON.parse(localStorage.getItem(AN_SKIP_KEY) || '{}'), now = Date.now(), keep = {}; for (const [k, t] of Object.entries(o)) if (t > now) keep[k] = t; return keep; } catch (e) { return {}; } }
+function anSkip(id, start, on) { const o = anSkipped(); if (on) o[id] = (Date.parse(start) || Date.now()) + 6 * 36e5; else delete o[id]; try { localStorage.setItem(AN_SKIP_KEY, JSON.stringify(o)); } catch (e) {} draw(); }
+const AN_FAM = {systems: 'Systems', sharp: 'Sharp', props: 'Props', experts: 'Experts', watch: 'Market watch'};
+function anMin(iso) { const m = Math.round((Date.parse(iso) - Date.now()) / 60000); if (m <= 0) return 'started'; const h = Math.floor(m / 60); return h >= 24 ? `in ${Math.floor(h / 24)}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m} min`; }
+function anSport(s) { return `<span class="badge b-sport">${esc(SPORT_LABEL[s] || (s || '').toUpperCase())}</span>`; }
+function anAgainst(x) {
+  if (x.fam === 'experts') return '<div class="an-ag dim">Expert tail: posted + 3 cents, never worse than -250 (half stake past that, to the half cap)</div>';
+  const s = (x.soft || []).filter(t => !/^heads-up: Kalshi moved on the whole game/.test(t)), kw = (x.soft || []).find(t => /^heads-up: Kalshi moved on the whole game/.test(t));
+  return `<div class="an-ag">${s.length ? `<span class="tag-against">Against (shown, does not block): ${esc(s.join('; '))}</span>` : '<span class="an-ok">Nothing against</span>'}${kw ? `<div class="dim">${esc(kw)}</div>` : ''}${x.fam === 'props' ? '<div class="dim">The placer checks this player\'s own Kalshi line before the order.</div>' : ''}</div>`;
+}
+function anActRow(x) {
+  const p = x.fam === 'experts' ? null : x.price, cap = x.cap;
+  const price = x.fam === 'experts'
+    ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">good to <b>${toAm(cap)}</b></div>`
+    : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">good to <b>${toAm(cap)}</b>${x.fam === 'props' ? ' <span class="dim">(exchange, fee in)</span>' : ''}</div>`;
+  const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
+  return `<tr class="erow" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
+    <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
+    <td class="an-bet">${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div></td>
+    <td class="an-s">${x.fam === 'experts' ? '<span class="small">sized by the expert job<br>(expert_stake)</span>' : unitText(UNIT * (x.size || 0), p)}</td>
+    <td class="an-p">${price}</td>
+    <td class="an-x"><button class="an-skip" data-id="${esc(x.id)}" data-start="${esc(x.start)}" title="${x.auto ? 'Hides it from ACT NOW on this device only. The auto-placer still places it.' : 'Hide from ACT NOW on this device (you decided not to bet it). Nothing else changes.'}" onclick="anSkip(this.dataset.id,this.dataset.start,true)">${x.auto ? 'Hide' : 'Skip'}</button></td></tr>`;
+}
+function anNotRow(x, unskip) {
+  return `<tr class="erow" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="0" data-rank="3" data-id="${esc(x.id)}">
+    <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
+    <td class="an-bet"><b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')}</div><div class="small">${esc(x.reason || '')}</div></td>
+    <td class="an-s">${x.size ? `<span class="dim">${x.size}u</span>` : ''}</td>
+    <td class="an-p">${x.price ? `${toAm(x.price)} <span class="small dim">${VS(x.venue || '')}</span>` : ''}</td>
+    <td class="an-x">${unskip ? `<button class="an-skip" data-id="${esc(x.id)}" onclick="anSkip(this.dataset.id,'',false)">Undo skip</button>` : ''}</td></tr>`;
+}
+function anLaneFlag(g) {
+  const w = Object.keys(g.why).join(' ');
+  if (/placed/.test(w)) return RF('bet', 'PLACED', 'Already placed');
+  if (/Kalshi|system or lean|cancelled|conflicting|other side|held|dropped|passed|scratched|not fillable|skipped|under 10 minutes/.test(w)) return `<span class="rf rf-no">${RF_SVG.no}<span class="rf-t">NO</span></span>`;
+  if (/tracked/.test(w)) return RF('paper', 'TRACKED');
+  if (/watching/.test(w)) return RF('paper', 'WATCH');
+  return RF('paper', 'PAPER');
+}
+function anLanes(fam, lanes) {
+  const L = Object.values(lanes).sort((a, b) => b.rows.length - a.rows.length || a.words.localeCompare(b.words));
+  if (!L.length) return '';
+  const n = L.reduce((s, g) => s + g.rows.length, 0);
+  return `<div class="an-grp">${AN_FAM[fam]} <span class="dim">(${n})</span></div>` + L.map(g => {
+    const key = `_anl_${fam}_${g.lane}`.replace(/[^\w]/g, '_');
+    const why = Object.entries(g.why).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${esc(w)}${c > 1 ? ` ×${c}` : ''}`).join(' · ');
+    return `<details class="an-lane" data-notbet="1" ${window[key] ? 'open' : ''} ontoggle="window['${key}']=this.open"><summary>${anLaneFlag(g)} <b>${esc(g.words)}</b> <span class="small">${g.rows.length} flag${g.rows.length === 1 ? '' : 's'}</span> <span class="an-why">${why}</span></summary>
+      <table class="an-t"><tbody>${g.rows.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map(x => anNotRow(x)).join('')}</tbody></table></details>`; }).join('');
+}
+function anComing(M) {
+  if (!M.coming.length) { const q = ((window._PC && window._PC.queue) || []).filter(g => Date.parse(g.start) > Date.now());
+    return `<div class="small dim">${!window._PC ? 'The pre-check file is not published yet (the props job writes it on its next run).' : q.length ? `${q.length} NBA game${q.length === 1 ? '' : 's'} queued, none on a back-to-back. Each one shows here from 105 minutes before its start (first: ${esc(q[0].game)}, pre-check ${TM(q[0].precheck_at)}).` : 'No NBA games in the next 18 hours.'}</div>`; }
+  const LW = {nba_threes_under_dog_b2b: '3s under (B2B dog)', nba_reb_under_star_home_or_dog: 'rebounds under', nba_threes_under_gap: '3s under (gap)'};
+  return M.coming.map(c => { const g = c.g, k = c.chk;
+    const chip = c.state === 'CONFIRM' ? (c.confirmed ? RF('bet', `CONFIRMED · ${c.confirmed} in ACT NOW`) : RF('paper', 'CONFIRM WINDOW (T-60)')) : c.state === 'PRE-CHECKED' ? RF('paper', 'PRE-CHECKED (T-90)') : RF('paper', 'QUEUED');
+    const dogTeam = g.dog ? (g.dog === 'home' ? g.home : g.away) : null;
+    const spot = g.spot === 'B2B underdog' ? `<span class="an-chip an-solid">B2B UNDERDOG</span> ${esc(dogTeam || '')}` : g.spot === 'B2B' ? `<span class="an-chip">B2B</span> ${esc([g.b2b.home ? g.home : '', g.b2b.away ? g.away : ''].filter(Boolean).join(', '))} <span class="small dim">(underdog side known about 3 h out)</span>` : '';
+    const rows = k && (k.rows || []).length ? `<div style="overflow-x:auto"><table class="an-pc"><thead><tr><th>Player</th><th>Lane</th><th>Under</th><th>Fair</th><th>Best now</th><th>Edge</th><th>Books</th><th>Qualifies now?</th></tr></thead><tbody>${k.rows.map(r => `<tr><td><b>${esc(r.player)}</b></td><td>${esc(LW[r.lane] || r.lane)}</td><td>${r.line}</td><td>${(100 * r.fair).toFixed(1)}%</td><td><b>${toAm(1 / r.best_price)}</b> ${esc(r.best_book)}</td><td>${r.ev > 0 ? '+' : ''}${r.ev}%</td><td>${esc(Object.entries(r.books || {}).map(([b, v]) => `${b} ${toAm(1 / v)}`).join(', '))}</td><td>${r.qualifies_now ? '✓ yes' : '✗ no: ' + esc(r.why)}</td></tr>`).join('')}</tbody></table></div>
+      <div class="small dim">Pre-check ${TM(k.at)} (${Math.round(k.minutes_before)} min before). Information only: the bet is decided at the T-60 flag and placed at the flag.</div>`
+      : k ? `<div class="small dim">Pre-check ${TM(k.at)}: ${esc(k.note || 'no candidate on the live lanes')}.</div>` : '';
+    return `<div class="an-game"><div><b>${TM(g.start)}</b> ${anSport('nba')} <b>${esc(g.game)}</b> · ${anMin(g.start)} ${spot}</div>
+      <div class="small">${chip} <span class="dim">pre-check ${TM(g.precheck_at)} · confirm ${TM(g.confirm_at)} · lanes: ${esc((g.lanes || []).map(l => LW[l] || l).join(', ') || 'none live')}</span></div>${rows}</div>`; }).join('');
+}
+function actBoard() {
+  if (!window.ActNow) return '<div class="banner">The action board script did not load; open the Detailed view.</div>';
+  const sk = anSkipped();
+  let M; try { M = ActNow.build({BL, PL: window._PL, CV: window._CV, PC: window._PC, EX: window._EX || [], now: Date.now(), skipped: new Set(Object.keys(sk)), tennisPaused: true, rules: SY && SY.rules}); }
+  catch (e) { return `<div class="banner red">The action board could not read today's files (${esc(String(e))}); open the Detailed view.</div>`; }
+  window._actNow = M.act;
+  const fams = ['systems', 'sharp', 'props', 'experts'];
+  const nxt = M.nextCheck ? `Next scheduled check: ${esc(M.nextCheck.what)} for ${esc(M.nextCheck.game)} at ${TM(new Date(M.nextCheck.t).toISOString())}.` : 'Next scheduled check: systems and sharp flags are re-read every 10 to 20 minutes; props flag 60 minutes before each start.';
+  const EXN = '<div class="small dim">Experts: Koerner and Carty picks from the logged Action feed (updated a few times a day; Turvey is not in that feed). The Bets chat is the source of truth for expert tails.</div>';
+  const actHtml = M.n ? fams.filter(f => M.act[f].length).map(f => `<div class="an-grp">${AN_FAM[f]} <span class="dim">(${M.act[f].length})</span></div><table class="an-t"><tbody>${M.act[f].map(anActRow).join('')}</tbody></table>${f === 'experts' ? EXN : ''}`).join('')
+    : `<div class="an-empty">${RF('paper', 'Nothing to bet right now')}</div><div class="small">${nxt}</div>`;
+  const nNot = Object.values(M.notbet).reduce((s, o) => s + Object.values(o).reduce((a, g) => a + g.rows.length, 0), 0);
+  const heldHtml = M.held.length ? `<details class="an-lane" data-notbet="1" ${window._an_held ? 'open' : ''} ontoggle="window._an_held=this.open"><summary>${RF('bet', 'PLACED')} <b>Already placed</b> <span class="small">${M.held.length}</span> <span class="an-why">games not started yet; results on the Bet tracker</span></summary><table class="an-t"><tbody>${M.held.map(x => anNotRow(x)).join('')}</tbody></table></details>` : '';
+  const skHtml = M.skipped.length ? `<details class="an-lane" data-notbet="1" ${window._an_sk ? 'open' : ''} ontoggle="window._an_sk=this.open"><summary><span class="rf rf-no">${RF_SVG.no}<span class="rf-t">SKIPPED</span></span> <b>Skipped by you (this device)</b> <span class="small">${M.skipped.length}</span></summary><table class="an-t"><tbody>${M.skipped.map(x => anNotRow(x, true)).join('')}</tbody></table></details>` : '';
+  const err = M.errors.length ? `<div class="banner red">${esc(M.errors.join('; '))}</div>` : '';
+  return `${err}<div class="an-sum" role="status"><span><span class="an-k">ACT NOW</span> ${M.n}</span><span><span class="an-k">COMING UP</span> ${M.coming.length} game${M.coming.length === 1 ? '' : 's'}</span><span><span class="an-k">NOT BETTING</span> ${nNot}</span><span><span class="an-k">PLACED</span> ${M.held.length}</span></div>
+    <section class="an-sec an-now" aria-label="Act now"><div class="an-h"><h2>Act now</h2><span class="meta">real-money bets to make right now: live lane, nothing that blocks it, not started, not placed yet · same rule as the alerts (rec_filter)</span></div>${actHtml}</section>
+    <section class="an-sec" aria-label="Coming up"><div class="an-h"><h2>Coming up: props</h2><span class="meta">back-to-back spots all day; every NBA game from 105 minutes out · pre-check about 90 minutes before (price vs fair, which books list it), confirm at the 60-minute flag</span></div>${anComing(M)}</section>
+    <section class="an-sec" aria-label="Not betting"><div class="an-h"><h2>Not betting</h2><span class="meta">${nNot} flag${nNot === 1 ? '' : 's'} today, one line per lane with the reason · tap a lane to see its rows · started games drop off</span></div>
+      ${heldHtml}${skHtml}${['systems', 'sharp', 'props', 'experts', 'watch'].map(f => anLanes(f, M.notbet[f])).join('') || '<div class="small dim">Nothing else on the board.</div>'}</section>`;
 }
 function renderToday() {
   if (!SY) return '<div class="banner">Loading…</div>';
@@ -1269,7 +1393,11 @@ function renderToday() {
   const notHtml = `${H('Not betting right now', `${nAll} rows · each game and side once · the reason is on every row`)}
     <div class="controls" style="margin:0 0 6px">${nbChips} <span class="small dim">${NL[_nb][1]}</span></div>
     ${NOT[_nb].length ? sTable(NOT[_nb]) : `<div class="small dim">Nothing here right now.</div>`}`;
-  return secFilter(`<div class="controls topbar">${whenBar(inSport)} ${sportBar(inWhen)} ${secBar}</div>${summary.replace('__NSIG__', `${strong.length} sharp signal${strong.length === 1 ? '' : 's'}`).replace('__NSIGN__', strong.length)}
+  // 12/20 (Sean): the action view is the default; the detailed board below is one tap away, unchanged
+  if (!['act', 'full'].includes(window._view)) window._view = 'act';
+  const viewBar = `<div class="an-view tabs inline"><button class="${_view === 'act' ? 'on' : ''}" onclick="_view='act';draw()">Action view</button><button class="${_view === 'full' ? 'on' : ''}" onclick="_view='full';draw()">Detailed view</button></div>`;
+  if (_view === 'act') return viewBar + actBoard();
+  return viewBar + secFilter(`<div class="controls topbar">${whenBar(inSport)} ${sportBar(inWhen)} ${secBar}</div>${summary.replace('__NSIG__', `${strong.length} sharp signal${strong.length === 1 ? '' : 's'}`).replace('__NSIGN__', strong.length)}
     ${cardHtml}
     ${notHtml}
     ${offersHtml()}
@@ -2002,13 +2130,16 @@ async function load() {
     window._J = J;
     const SIDE = ['data/state/edges.json', 'data/state/moves.json', 'data/state/system_fires.json', 'data/state/flow_live.json', 'data/state/tennis_watch.json',
       'data/state/mma_steam.json', 'data/state/kalshi_flow.json', 'data/state/stale_live.json', 'data/state/props_live.json', 'data/state/curve_live.json',
-      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json'];
+      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/props_precheck.json'];
     const fresh = window._SIDE && window._SIDE.sha === window._MAIN.sha && Date.now() - window._SIDE.t < 120000;
     const [d0, side] = await Promise.all([J(u), fresh ? Promise.resolve(window._SIDE.v) : Promise.all(SIDE.map(J))]);
     if (!fresh) window._SIDE = {t: Date.now(), v: side, sha: window._MAIN.sha};
     if (!d0) throw new Error('no data');
     D = d0;
-    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP] = side;
+    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC] = side;
+    // 12/20: Koerner / Carty / Turvey picks for ACT NOW (experts group); a jsonl file, refetched with the other side files
+    if (!fresh || !window._EX) { const tx = await fetch(RAW + 'data/experts/picks.jsonl', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');
+      window._EX = tx.split('\n').map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }
     const idx = D.index;
     if (idx && idx.sports && idx.sports.length) {
       if (!SPORT) SPORT = idx.sports[0].sport;

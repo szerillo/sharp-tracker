@@ -50,11 +50,18 @@ const SRC = new Set(['system', 'sharp', 'curve', 'props']);
     if (k) { await page.evaluate(k => { _nb = k; draw(); }, k); await page.waitForTimeout(300); }
     shown.push(...await page.evaluate(() => [...document.querySelectorAll('tr.erow[data-ev]')].map(tr => {
       const r = tr.getBoundingClientRect(); const closed = tr.closest('details:not([open])');
+      // 12/20 (Sean, docs/BOARD_ACTIONABLE_1220.md): the action view lists every row it does not bet under NOT BETTING, one collapsed line
+      // per lane WITH the reason. Those rows count as shown (not bet), like a held row; they are never sized. A BET row must be in ACT NOW.
+      const notbet = !!tr.closest('details[data-notbet]');
       // a BET row (rank 0) is what must never sit in a closed dropdown; held / dropped rows keep their size text but are not bets
       return { ev: tr.dataset.ev, side: tr.dataset.side, oside: tr.dataset.oside || '', sized: tr.dataset.sized === '1' && tr.dataset.rank === '0',
-               visible: !closed && r.width > 0 && r.height > 0, text: tr.innerText.replace(/\s+/g, ' ').slice(0, 90) };
+               visible: notbet || (!closed && r.width > 0 && r.height > 0), act: tr.dataset.act === '1', text: (tr.innerText || tr.textContent || '').replace(/\s+/g, ' ').slice(0, 90) };
     })));
   }
+  // 12/20: every ACT NOW row the page built (window._actNow) must have a visible row with the same id, in the default view
+  const actIds = await page.evaluate(() => { const A = window._actNow; if (!A) return null; const ids = Object.values(A).flat().map(x => x.id);
+    const vis = new Set([...document.querySelectorAll('tr.erow[data-act="1"]')].filter(tr => { const q = tr.getBoundingClientRect(); return q.width > 0 && q.height > 0 && !tr.closest('details:not([open])'); }).map(tr => tr.dataset.id));
+    return { n: ids.length, missing: ids.filter(i => !vis.has(i)) }; }).catch(e => ({ n: 0, missing: [], err: String(e) }));
   await browser.close();
 
   const vis = shown.filter(x => x.visible);
@@ -68,23 +75,26 @@ const SRC = new Set(['system', 'sharp', 'curve', 'props']);
     else if (!hit.some(x => x.sized)) held.push(b);
   }
   const hidden = shown.filter(x => !x.visible && x.sized);
+  // 12/20: every ACT NOW row the page built (window._actNow) has a visible row (same id); none may be missing or folded away
+  const actMissing = actIds && actIds.missing ? actIds.missing : [];
   // the system-bet file must have been rebuilt within the tracker's schedule (3 runs a day, longest gap about 17 hours overnight)
   const sysAgeH = (now - Date.parse(SY.built || 0)) / 3600e3;
   const stale = sysAgeH > 18;
   const fmt = b => `${b.sport} ${b.game} ${b.market} ${b.side}${b.line != null ? ' ' + b.line : ''} (${b.cat}, ${b.rule || b.src})`;
   const out = { checked: new Date().toISOString(), site: SITE, bets_in_window: want.length, rows_visible: vis.length,
                 missing: missing.map(fmt), held_unsized: held.map(fmt), sized_rows_hidden_in_dropdowns: hidden.map(x => x.text),
-                system_file_age_h: +sysAgeH.toFixed(1), sharp_c: sharpC, unmatched: unmatched.map(u => `${u.game} ${u.bet || ''}`), page_errors: errors, ok: !missing.length && !hidden.length && !stale && !errors.length };
+                system_file_age_h: +sysAgeH.toFixed(1), act_now: actIds, act_now_hidden: actMissing, sharp_c: sharpC, unmatched: unmatched.map(u => `${u.game} ${u.bet || ''}`), page_errors: errors, ok: !missing.length && !hidden.length && !actMissing.length && !stale && !errors.length };
   fs.writeFileSync('board_check.json', JSON.stringify(out, null, 1));
   console.log(`[board check] ${want.length} sized open bets in the window; ${vis.length} rows visible; missing ${missing.length}; held (shown, no size) ${held.length}; sized rows inside closed dropdowns ${hidden.length}; system file ${sysAgeH.toFixed(1)}h old; page errors ${errors.length}`);
   for (const m of out.missing) console.log('  MISSING  ' + m);
   for (const h of out.sized_rows_hidden_in_dropdowns) console.log('  HIDDEN   ' + h);
+  for (const h of actMissing) console.log('  ACT NOW ROW NOT VISIBLE ' + h);
   if (stale) console.log(`  STALE    system-bet file built ${SY.built}`);
   for (const e of errors) console.log('  PAGE ERROR ' + e);
   for (const u of unmatched) console.log(`  NO GAME MATCH (opposition not checked) ${u.game} ${u.bet || u.side || ''} (${u.cat})`);
   if (!out.ok && process.env.NTFY_TOPIC) {
     const msg = [missing.length && `${missing.length} bet(s) not on the board: ${out.missing.slice(0, 3).join('; ')}`,
-                 hidden.length && `${hidden.length} sized row(s) inside a closed dropdown`, stale && `system bets ${sysAgeH.toFixed(0)}h old`,
+                 hidden.length && `${hidden.length} sized row(s) inside a closed dropdown`, actMissing.length && `${actMissing.length} ACT NOW row(s) not visible`, stale && `system bets ${sysAgeH.toFixed(0)}h old`,
                  errors.length && `page error: ${errors[0]}`].filter(Boolean).join(' | ');
     await fetch(`https://ntfy.sh/${process.env.NTFY_TOPIC}`, { method: 'POST', headers: { Title: 'Board check failed', Priority: 'high' }, body: msg }).catch(() => {});
   }

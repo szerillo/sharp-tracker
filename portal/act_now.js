@@ -1,0 +1,290 @@
+// Board: ACT NOW / COMING UP / NOT BETTING (Sean, Dec 20 ~1 AM: "Make the board more actionable; a lot of stuff we aren't betting gets
+// left up there ... sort Systems + Sharp by flags ... Queue up the B2B props ... Precheck them 90 mins out, then confirm 60 mins out").
+// Design: docs/BOARD_ACTIONABLE_1220.md. DISPLAY ONLY: reads the same files the page already loads (bet_log.json, props_live.json,
+// curve_live.json) plus props_precheck.json and data/experts/picks.jsonl. Writes nothing, changes no field, places nothing.
+//
+// verdict() is a line-by-line port of tools/betting/rec_filter.py assess() + alert_filter.classify() + lane_gate.verdict() (the Dec 18
+// board-rec rule, BOARD_REC_CHECKLIST.md). The one part a browser cannot do is the player-line Kalshi read on props: the placer runs it
+// before every order (rec_filter / block_check), and prop rows say so. Keep in step with those files.
+(function (root) {
+  'use strict';
+  const STAKE_TIERS = new Set(['system A', 'system B', 'sharp A', 'sharp B', 'tennis']);
+  const LEAN_C_BET_LANES = new Set(['nba_threes_under_gap', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nhl_prop_under_gap', 'nhl_assists_gap', 'nfl_pass_td_gap']);
+  const BOARD_PAPER_LANES = new Set(['kalshi_nhl_flow']);
+  const NO_ALERT_LANES = new Set(['sharp A nhl', 'nba_momentum', 'tennis_hot_fav']);
+  const OPP_SYSTEM = ['s:', 'cv:', 'kf:', 'ms:'];
+  const PROPS_SPLIT = {player_total_saves: 'nhl_saves_under_gap', player_shots_on_goal: 'nhl_sog_under_gap'};
+  const PROP_GAME_HOLD = 'Kalshi moved the other way';
+  const TAILED = new Set(['DerekCarty', 'The_Oddsmaker', 'TurveyBets', 'JimTurvey']);     // Carty, Koerner, Turvey (EXPERT_PICKS.md)
+  const EXPERT_NAME = {DerekCarty: 'Derek Carty', The_Oddsmaker: 'Sean Koerner', TurveyBets: 'Jim Turvey', JimTurvey: 'Jim Turvey'};
+  const EXPERT_FRESH_MIN = 30;       // the expert job tails a pick within minutes; after this it has placed it or reported NOT PLACED
+  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.05, DK_SLACK = 0.06;   // tools/betting/fill_rules.py
+
+  const arr = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.map(String) : [];
+  const ctxOf = r => (r && r.ctx && typeof r.ctx === 'object' && !Array.isArray(r.ctx)) ? r.ctx : {};
+  const isProp = r => !!r && (String(r.id || '').startsWith('pr:') || /^(prop_|player_)/.test(String(r.market || '')));
+  const kalshiAgainst = ctx => { for (const [k, v] of Object.entries(ctx || {})) { if (k.toLowerCase().includes('kalshi') && ['against', 'opp', 'opposed'].includes(String(v).toLowerCase())) return true; if (k.toLowerCase() === 'corr_opp' && v && (!Array.isArray(v) || v.length)) return true; } return false; };
+  const startMs = r => { const t = Date.parse(String((r && r.start) || '')); return isNaN(t) ? null : t; };
+
+  function lane(r) {
+    if (r.src === 'watch' || String(r.cat || '').endsWith('watch')) return null;
+    if (r.lane) return r.lane;
+    if (r.src === 'sharp') return `${r.cat} ${r.sport}`;
+    if (r.rule === 'nhl_prop_under_gap') { const p = String(r.id || '').split('|'); return PROPS_SPLIT[p[1]] || 'nhl_prop_under_gap'; }
+    return r.rule;
+  }
+
+  function laneGate(r, lanes) {
+    const ln = lane(r), cat = String(r.cat || '');
+    if (ln == null || cat.startsWith('paper') || cat.endsWith('watch')) return [false, `paper/watch row (cat ${cat || '?'})`];
+    if ((String(ln).startsWith('tennis') || r.sport === 'tennis') && !['ATP main', 'WTA main'].includes(r.tour_level)) return [false, `tennis level ${r.tour_level || 'missing'}: live only at verified ATP/WTA main draw`];
+    if (['paper', 'retired'].includes(r.lane_tier)) return [false, `lane ${ln} is ${r.lane_tier}: ${r.lane_why || ''}`.trim()];
+    if (!lanes || !Array.isArray(lanes.live) || !lanes.reset_from) return [false, 'LIVE_LANES unavailable; fail closed'];
+    if (String(r.start || '') < lanes.reset_from) return [true, `lane ${ln}: game before the reset, keeps its board call`];
+    if (!lanes.live.includes(ln)) return [false, `lane ${ln} not in LIVE_LANES`];
+    if (ln.startsWith('tennis_') && (cat !== 'tennis' || r.lane_tier !== 'live')) return [false, `lane ${ln}: tennis live only at ATP main (board call ${cat})`];
+    return [true, `lane ${ln} live`];
+  }
+
+  function hardFlags(r) {
+    const ctx = ctxOf(r), tags = new Set(Array.isArray(r.tags) ? r.tags.map(String) : []), opp = arr(r.corr_opp), out = [];
+    const c2 = {}; for (const [k, v] of Object.entries(ctx)) if (k.toLowerCase() !== 'corr_opp') c2[k] = v;
+    if (!isProp(r) && (kalshiAgainst(c2) || tags.has('Kalshi move against') || r.kalshi_warn || opp.some(x => x.startsWith('w:') && x.endsWith('|kmove')))) out.push('Kalshi moved the other way');
+    if (tags.has('system against') || opp.some(x => OPP_SYSTEM.some(p => x.startsWith(p)))) out.push('a system or lean is on the other side of this game');
+    if (r.counted === false) out.push('the tracker cancelled it (conflicting systems / not counted)');
+    if (tags.has('same-market conflict')) out.push('conflicting bets in the same market');
+    if (opp.some(x => x.startsWith('pr:'))) out.push('our own prop row is on the other side of this player');
+    return out;
+  }
+
+  function softFlags(r) {
+    const ctx = ctxOf(r), tags = new Set(Array.isArray(r.tags) ? r.tags.map(String) : []), copp = arr(r.corr_opp), out = [];
+    const opp = r.opp && typeof r.opp === 'object' ? r.opp : null;
+    const nAcc = (opp && opp.n) || (parseInt(ctx.sharps_against, 10) || 0);
+    if (nAcc) { let s = `${nAcc} sharp account${nAcc !== 1 ? 's' : ''} on the other side`; if (opp && opp.usd) s += ` ($${Math.round(+opp.usd).toLocaleString('en-US')}` + (opp.when === 'after' ? ', came in after our flag)' : ')'); out.push(s); }
+    else if (tags.has('sharp accts against')) out.push('sharp accounts on the other side');
+    if (String(ctx.big_money).toLowerCase() === 'against' || tags.has('big money against')) out.push('big money on the other side');
+    if (tags.has('bet back against')) out.push('the line was bet back the other way');
+    if (tags.has('sharp move against')) out.push('a sharp line move went the other way');
+    if (tags.has('sharp flag against') || copp.some(x => x.startsWith('p:') || x.startsWith('c:'))) out.push('a sharp flag on the other side');
+    const words = {big: 'big money on the other side', back: 'the line was bet back the other way', move: 'a sharp line move went the other way'};
+    const kinds = [...new Set(copp.filter(x => x.startsWith('w:')).map(x => x.split('|').pop()))].filter(k => k !== 'kmove').sort();
+    for (const k of kinds) { const w = words[k] || `${k} signal on the other side`; if (!out.includes(w)) out.push(w); }
+    if (Array.isArray(r.caution) && r.caution.includes('big money with')) out.push('caution: big money on our side (has been a losing sign on the tracker)');
+    if (isProp(r) && gameKalshiAgainst(r)) out.push(GAME_SOFT);      // kalshi_prop_move.game_kalshi_against: shown, never blocks a prop
+    return out;
+  }
+
+  const GAME_SOFT = "heads-up: Kalshi moved on the whole game, not on this player's line (does not block a prop)";
+  function gameKalshiAgainst(r) {
+    const ctx = ctxOf(r), tags = new Set(Array.isArray(r.tags) ? r.tags.map(String) : []), opp = arr(r.corr_opp);
+    if (ctx.game_kmove) return true;
+    return Object.entries(ctx).some(([k, x]) => k.toLowerCase().includes('kalshi') && ['against', 'opp', 'opposed'].includes(String(x).toLowerCase()))
+      || tags.has('Kalshi move against') || !!r.kalshi_warn || opp.some(x => x.startsWith('w:') && x.endsWith('|kmove'));
+  }
+
+  function boardStatus(r) {
+    const bs = r.board_status;
+    if (bs === 'held' && isProp(r) && String(r.board_why || '').trim() === PROP_GAME_HOLD) return 'bet';
+    return bs;
+  }
+
+  // alert_filter.classify -> [label, reason], label 'BET' | 'WATCHING' | null
+  function classify(r, C, now) {
+    const st = startMs(r);
+    if (st == null) return [null, 'start unreadable'];
+    if (st <= now) return [null, 'already started'];
+    const cat = String(r.cat || ''), rid = String(r.id || '');
+    if (!cat || cat.startsWith('paper') || cat.endsWith('watch') || r.src === 'watch') return [null, `paper/watch row (${cat || 'no cat'})`];
+    if (r.alert_off || NO_ALERT_LANES.has(lane(r))) return [null, `lane ${lane(r)}: alerts off (Sean 12/16)`];
+    if (String(r.market || '').startsWith('1q')) return [null, '1Q market (paper only)'];
+    const bs = boardStatus(r);
+    if (bs !== 'bet') return [null, `board says ${bs}` + (r.board_why ? `: ${r.board_why}` : '')];
+    if (!(parseFloat(r.size || 0) > 0)) return [null, 'no size on the board'];
+    if (!isProp(r) && kalshiAgainst(r.ctx || {})) return [null, 'Kalshi move against'];
+    const ha = hardFlags(r);
+    if (ha.length) return [null, (ha[0].startsWith('Kalshi') ? 'Kalshi move against: ' : 'against: ') + ha.join('; ')];
+    const [ok, why] = laneGate(r, C.lanes);
+    if (!ok) return [null, why];
+    const ln = lane(r);
+    if (BOARD_PAPER_LANES.has(ln)) return [null, `lane ${ln}: the board shows it only as a paper rule`];
+    if (rid.startsWith('pr:')) { if (!C.props) return [null, 'props_live unreadable: fail closed']; const p = C.props[rid.slice(3)]; if (!p || p.live !== true) return [null, 'prop not live on the board now (props_live)']; }
+    if (rid.startsWith('cv:')) { if (!C.curve) return [null, 'curve_live unreadable: fail closed']; const c = C.curve[rid.slice(3)]; if (!c || !['A', 'B', 'C'].includes(c.tier) || !((c.stake || 0) > 0)) return [null, 'curve row no longer on the board (curve_live)']; }
+    if (cat === 'tennis' && C.tennis_paused) return ['WATCHING', 'tennis lane live but TENNIS_PAUSED (Sean 12/2): not auto-staked'];
+    if (STAKE_TIERS.has(cat) || (cat.startsWith('lean') && LEAN_C_BET_LANES.has(ln))) return ['BET', `${cat} ${ln}: bet tier`];
+    return ['WATCHING', `${cat} ${ln}: on the board, not a bet tier`];
+  }
+
+  function laneStatus(r, lanes) {
+    const ln = lane(r);
+    if (ln == null) return 'watch';
+    if (['paper', 'retired'].includes(r.lane_tier)) return r.lane_tier;
+    if (lanes && Array.isArray(lanes.live)) return lanes.live.includes(ln) ? 'live' : 'paper';
+    return 'unknown';
+  }
+
+  // rec_filter._assess (kalshi=False: the prop player-line read runs in the placer)
+  function verdict(r, C, now) {
+    try {
+      if (!r) return {id: null, verdict: 'BLOCKED', why: 'not on the board (no bet_log row): fail closed', hard: ['not on the board'], soft: [], lane: null, lane_status: 'unknown'};
+      let hard = hardFlags(r); const soft = softFlags(r), ln = lane(r), ls = laneStatus(r, C.lanes), st = startMs(r);
+      let [label, why] = classify(r, C, now), v;
+      if (st != null && st <= now) { v = 'STARTED'; why = 'already started'; }
+      else if (r.holding) { const h = typeof r.holding === 'object' ? r.holding : {}; v = 'HELD'; why = `we already hold this (${h.venue} @ ${h.price}, ${h.size}u)`; }
+      else if (hard.length) { v = 'BLOCKED'; why = hard.join('; '); }
+      else if (label === 'BET' || label === 'WATCHING') v = label;
+      else {
+        const blocked = /^(board says|Kalshi|not on the board|props_live unreadable|curve_live unreadable|start unreadable)/.test(why) || why.includes('fail closed') || why.includes('no longer on the board') || why.includes('not live on the board');
+        v = blocked ? 'BLOCKED' : 'PAPER';
+        if (v === 'BLOCKED' && !hard.length) hard = [why];
+      }
+      return {id: r.id, verdict: v, why, hard, soft, lane: ln, lane_status: ls};
+    } catch (e) {
+      const why = `row unreadable (${e && e.name}): fail closed`;
+      return {id: r && r.id, verdict: 'BLOCKED', why, hard: [why], soft: [], lane: null, lane_status: 'unknown'};
+    }
+  }
+
+  function context(PL, CV, tennisPaused) {
+    const ok = PL && PL.lanes && typeof PL.lanes === 'object';
+    return {lanes: ok ? PL.lanes : null, props: PL && Array.isArray(PL.rows) ? Object.fromEntries(PL.rows.map(x => [String(x.key), x])) : null,
+            curve: CV && Array.isArray(CV.rows) ? Object.fromEntries(CV.rows.map(x => [String(x.key), x])) : null, tennis_paused: tennisPaused !== false,
+            errors: ok ? [] : ['props_live.json unreadable or has no lanes (LIVE_LANES unknown): every row fails closed']};
+  }
+
+  // ---------------------------------------------------------------- plain words
+  const SIDEW = {home: 'home', away: 'away', over: 'Over', under: 'Under'};
+  const PER = {'1h': '1H ', '1q': '1Q ', '1p': '1st period ', '2h': '2H ', '3p': '3rd period '};
+  function teamOf(r, side) { const g = String(r.game || ''); const [a, h] = g.split(' @ '); return side === 'home' ? (h || 'home') : side === 'away' ? (a || 'away') : side; }
+  function betWords(r) {
+    if (r.bet) { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(r.bet); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : String(r.bet); }
+    const mk = String(r.market || ''), pm = /^(1h|1q|1p|2h|3p)_(.*)$/.exec(mk), per = pm ? PER[pm[1]] : '', base = pm ? pm[2] : mk;
+    const ln = r.line == null ? '' : ` ${+r.line > 0 && base === 'spread' ? '+' : ''}${r.line}`;
+    if (base === 'total' || /^tt_/.test(base)) return `${per}${base.startsWith('tt_') ? teamOf(r, base.slice(3)) + ' team total ' : ''}${SIDEW[r.side] || r.side}${ln}`;
+    if (base === 'spread') return `${teamOf(r, r.side)}${ln} ${per}`.trim();
+    if (base === 'ml') return `${teamOf(r, r.side)} ${per}moneyline`.replace(/\s+/g, ' ');
+    return `${mk} ${r.side || ''}${ln}`;
+  }
+  const PROP_STAT = {player_threes: '3-pointers', player_rebounds: 'rebounds', player_assists: 'assists', player_total_saves: 'saves', player_shots_on_goal: 'shots on goal',
+                     player_points: 'points', player_pass_tds: 'passing TDs', prop_threes: '3-pointers', prop_rebounds: 'rebounds', prop_assists: 'assists', prop_total_saves: 'saves', prop_shots_on_goal: 'shots on goal'};
+  const LANE_WORDS = {
+    nba_threes_under_dog_b2b: 'NBA 3-pointers under: underdog on a back-to-back', nba_threes_under_gap: 'NBA 3-pointers under: price gap (underdogs)',
+    nba_reb_under_star_home_or_dog: 'NBA rebounds under: underdog or star at home', nhl_saves_under_gap: 'NHL goalie saves under: price gap',
+    nhl_sog_under_gap: 'NHL shots on goal under (paper since Dec 19)', nhl_assists_gap: 'NHL assists: price gap', nfl_pass_td_gap: 'NFL passing TDs: price gap',
+    nba_threes_under_gap_fav_paper: 'NBA 3-pointers under on favourites (paper)'};
+  function laneWords(ln, rules) {
+    if (!ln) return 'Market watch signals';
+    if (LANE_WORDS[ln]) return LANE_WORDS[ln];
+    const m = /^sharp ([ABC]) (\w+)$/.exec(ln); if (m) return `Sharp grade ${m[1]} · ${(m[2] || '').toUpperCase()}`;
+    const r = rules && rules[ln]; if (r && (r.name || r.desc)) return String(r.name || r.desc);
+    return String(ln).replace(/_/g, ' ');
+  }
+  const amOf = p => { if (p == null || !(p > 0 && p < 1)) return '—'; const a = p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p); return (a > 0 ? '+' : '') + a; };
+  const probOfAm = a => { a = +a; return a < 0 ? -a / (-a + 100) : 100 / (a + 100); };
+  const DK_NAMES = ['dk', 'draftkings', 'draft kings', 'dk ny'], r4 = x => Math.round(x * 1e4) / 1e4;
+  const propCap = (dec, book, league) => Math.min(r4(r4(1 / dec) + ((DK_NAMES.includes(String(book || '').trim().toLowerCase()) && ['nhl', 'nfl'].includes(String(league).toLowerCase())) ? DK_SLACK : PROP_SLACK)), HARD_CEILING);
+  const expertCap = posted => Math.round(Math.min(HARD_CEILING, probOfAm(posted) + EXPERT_SLACK) * 1e4) / 1e4;
+  function family(r) { const s = r.src; if (s === 'sharp') return 'sharp'; if (s === 'props') return 'props'; if (s === 'watch') return 'watch'; return 'systems'; }
+
+  // ---------------------------------------------------------------- model
+  // inputs: {BL, PL, CV, PC, EX (array of expert picks), now, skipped (Set of ids), tennisPaused, rules}
+  function build(I) {
+    const now = I.now || Date.now(), C = context(I.PL, I.CV, I.tennisPaused), skipped = I.skipped || new Set();
+    const rows = (I.BL && Array.isArray(I.BL.rows)) ? I.BL.rows : [];
+    const placedRows = (I.BL && I.BL.placed && Array.isArray(I.BL.placed.rows)) ? I.BL.placed.rows : [];
+    // review r1: a placed bet hides only ITS row (bet id); placed rows with no id match on game|market|side|line, all four present
+    const placedMatch = new Set(placedRows.map(p => String(p.match || p.pick || '')).filter(Boolean));
+    const pkey = x => (x.event_id && x.market && x.side && x.line != null) ? `${x.event_id}|${x.market}|${x.side}|${x.line}` : null;
+    const placedPos = new Set(placedRows.filter(p => !(p.match || p.pick) && Date.parse(p.start) > now).map(pkey).filter(Boolean));
+    const act = {systems: [], sharp: [], props: [], experts: []}, notbet = {systems: {}, sharp: {}, props: {}, experts: {}, watch: {}}, held = [], skippedRows = [];
+    const put = (fam, ln, item) => { const g = notbet[fam][ln] || (notbet[fam][ln] = {lane: ln, words: ln === '—' && fam === 'sharp' ? 'Sharp watch signals (below flag level)' : laneWords(ln === '—' ? null : ln, I.rules), rows: [], why: {}}); g.rows.push(item); g.why[item.reason] = (g.why[item.reason] || 0) + 1; };
+    const seenProp = new Set();
+    for (const r of rows) {
+      const st = startMs(r);
+      if (r.won != null || (st != null && st <= now)) continue;                // started / settled rows are gone (the Bet tracker keeps them)
+      if (st == null) { if ((+r.size || 0) > 0 && r.src !== 'watch') put(family(r), lane(r) || '—', {id: String(r.id), r, fam: family(r), start: r.start, sport: r.sport, game: r.game, ev: r.event_id, side: r.side, bet: betWords(r), size: +r.size || 0, reason: 'start unreadable (blocked, fail closed)'}); continue; }
+      const a = verdict(r, C, now), fam = family(r), id = String(r.id);
+      if (String(r.id || '').startsWith('pr:')) seenProp.add(String(r.id).slice(3));
+      const isPlaced = a.verdict === 'HELD' || placedMatch.has(id) || (id.startsWith('pr:') && placedMatch.has(id.slice(3))) || (pkey(r) && placedPos.has(pkey(r)));
+      const item = {id, r, a, fam, start: r.start, sport: r.sport, game: r.game, ev: r.event_id, side: r.side, bet: betWords(r), size: +r.size || 0,
+                    price: r.price, venue: r.venue, soft: a.soft, hard: a.hard};
+      if (isPlaced) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
+      if (a.verdict === 'BET') {
+        if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
+        let pl = null; if (fam === 'props') pl = C.props && C.props[id.slice(3)];
+        item.cap = fam === 'props' ? (pl ? propCap(pl.price, pl.book, pl.sport) : (r.price ? Math.round(Math.min(+r.price + PROP_SLACK, HARD_CEILING) * 1e4) / 1e4 : null)) : (r.price ? +r.price : null);
+        item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : 'place it now';
+        item.auto = fam === 'props';
+        act[fam === 'watch' ? 'systems' : fam].push(item); continue;
+      }
+      put(fam, a.lane || '—', Object.assign(item, {reason: reasonWords(a, r)}));
+    }
+    // live prop rows the bet log has not picked up yet (the placer reads props_live directly)
+    for (const p of (I.PL && I.PL.rows) || []) {
+      const key = String(p.key); if (seenProp.has(key)) continue;
+      const st = Date.parse(p.start); if (!(st > now) || p.won != null) continue;
+      const id = 'pr:' + key, ln = p.lane || '—';
+      const item = {id, r: p, a: null, fam: 'props', start: p.start, sport: p.sport, game: p.game, ev: p.espn || p.odds_id, side: p.side || 'under',
+                    bet: `${p.player} ${p.side || 'under'} ${p.line} ${PROP_STAT[p.market] || p.market}`, size: +p.size_u || 0, price: p.price ? 1 / p.price : null, venue: p.book, soft: [], hard: []};
+      if (placedMatch.has(key) || placedMatch.has(id)) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
+      const laneLive = C.lanes && Array.isArray(C.lanes.live) && C.lanes.live.includes(p.lane);
+      if (p.live === true && laneLive && p.scratched !== true && !p.paper_only && !p.reference_only) {
+        if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
+        item.cap = propCap(p.price, p.book, p.sport); item.auto = true;
+        item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag';
+        act.props.push(item); continue;
+      }
+      put('props', ln, Object.assign(item, {reason: p.scratched === true ? ('scratched: ' + (p.scratch_why || "Kalshi moved against this player's line")) : p.not_fillable === true ? 'not fillable so far (a later fill still counts)'
+        : p.dup_player ? 'one bet per player: another line of this player is the bet' : p.yielded_to_pilot ? 'the back-to-back lane has this player' : !laneLive || p.paper_only ? 'paper lane (logged, never bet)' : 'not live on the board'}));
+    }
+    // expert tails: Koerner / Carty / Turvey picks still pending, before the start
+    for (const x of I.EX || []) {
+      if (!TAILED.has(x.expert) || x.result !== 'pending' || x.status !== 'published') continue;
+      const st = Date.parse(x.starts_at || (x.game || {}).start); if (!(st > now)) continue;
+      const id = 'x:' + x.id, age = (now - Date.parse(x.created_at || x.first_seen)) / 60000;    // review r1: when he posted it, not when our log saw it
+      const item = {id, r: x, a: null, fam: 'experts', start: new Date(st).toISOString(), sport: x.league_name, game: ((x.game || {}).teams || []).join(' @ '), ev: null, side: null,
+                    bet: String(x.play || ''), size: +x.units || 0, posted: x.odds, cap: x.odds != null ? expertCap(x.odds) : null, expert: EXPERT_NAME[x.expert] || x.expert, soft: [], hard: []};
+      if (st - now < 10 * 60000) { put('experts', EXPERT_NAME[x.expert] || x.expert, Object.assign(item, {reason: 'starts in under 10 minutes: the expert job skips it'})); continue; }
+      if (age > EXPERT_FRESH_MIN) { put('experts', EXPERT_NAME[x.expert] || x.expert, Object.assign(item, {reason: `posted ${Math.round(age / 60) >= 1 ? Math.round(age / 60) + ' h' : Math.round(age) + ' min'} ago: the expert job has tailed it or reported NOT PLACED (Bets chat)`})); continue; }
+      if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
+      item.how = 'expert job tails it within minutes'; item.auto = true; act.experts.push(item);
+    }
+    for (const k of Object.keys(act)) act[k].sort((x, y) => Date.parse(x.start) - Date.parse(y.start));
+    // coming up: the props job's queue + T-90 pre-checks (information only)
+    const coming = [];
+    const PCq = (I.PC && Array.isArray(I.PC.queue)) ? I.PC.queue : [], PCc = (I.PC && I.PC.checks) || {};
+    for (const g of PCq) {
+      const st = Date.parse(g.start), m = (st - now) / 60000; if (!(m > 0)) continue;
+      const chk = PCc[g.event_id] || null, b2b = !!g.spot;
+      if (!b2b && !chk && m > 105) continue;        // plain games appear when their pre-check is due; back-to-back spots all day
+      const confirmed = act.props.filter(x => String(x.game || '').split(' @ ').some(t => t && (String(g.game).includes(t)))).length;
+      const state = m <= 60 ? 'CONFIRM' : chk ? 'PRE-CHECKED' : 'QUEUED';
+      coming.push({g, chk, state, minutes: Math.round(m), confirmed});
+    }
+    const nextCheck = nextScheduled(I.PC, now);
+    return {act, notbet, held, skipped: skippedRows, coming, nextCheck, errors: C.errors, n: Object.values(act).reduce((s, L) => s + L.length, 0)};
+  }
+
+  function reasonWords(a, r) {
+    const v = a.verdict, why = String(a.why || '');
+    if (v === 'BLOCKED') return (a.hard && a.hard.length ? a.hard : [why]).map(h => h.replace(/^board says (held|dropped|pass|wait|paper)(: )?/, (m0, s) => ({held: 'held by the board', dropped: 'dropped by the board', pass: 'passed by the board', wait: 'waiting (not a bet yet)', paper: 'paper'})[s] + (m0.endsWith(': ') ? ': ' : ''))).join('; ');
+    if (v === 'WATCHING') return 'watching only (live lane, not a bet tier)' + (/TENNIS_PAUSED/.test(why) ? ': tennis paused' : '');
+    if (v === 'PAPER') {
+      if (r.lane_tier === 'tracked') return 'tracked only (counted in the record, never bet)';
+      if (/1Q market/.test(why)) return '1Q market (paper only)';
+      if (/alerts off/.test(why)) return 'lane switched off for bets';
+      if (r.src === 'watch') return 'market watch signal (never a bet)';
+      return 'paper lane (logged, never bet)';
+    }
+    return why;
+  }
+
+  function nextScheduled(PC, now) {
+    const q = (PC && PC.queue) || []; let best = null;
+    for (const g of q) for (const k of ['precheck_at', 'confirm_at']) { const t = Date.parse(g[k]); if (t > now && (!best || t < best.t)) best = {t, what: k === 'precheck_at' ? 'pre-check' : 'confirm (flag)', game: g.game}; }
+    return best;
+  }
+
+  const api = {verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
+})(typeof window !== 'undefined' ? window : this);
