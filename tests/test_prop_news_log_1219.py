@@ -220,8 +220,9 @@ class NeverRaises(unittest.TestCase):
         d = root_with({'props_paper_lanes.jsonl': [NBA_ROW]})
         def slow(url, binary=False): time.sleep(30); return None
         t0 = time.monotonic()
-        with mock.patch.object(P.threading.Thread, 'join', lambda self, timeout=None: None):    # simulate the pass still running at the deadline
-            n, out = quiet(P.run, NOW, root=d, fetch=slow, cache=tempfile.mkdtemp(), budget_s=1)
+        # simulate the pass still running at the deadline: join returns after 0.3 s while the fetch sleeps 30 s
+        with mock.patch.object(P.threading.Thread, 'join', lambda self, timeout=None: time.sleep(0.3)):
+            n, out = quiet(P.run, NOW, root=d, fetch=slow, cache=tempfile.mkdtemp(), budget_s=8)
         self.assertLess(time.monotonic() - t0, 5); self.assertEqual(n, 0); self.assertIn('over budget', out)
 
     def test_loop_calls_news_after_push_and_swallows(self):
