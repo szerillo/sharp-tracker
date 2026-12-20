@@ -758,6 +758,48 @@ def alt_lines(eq, f, part):
     return out, (max(ok, key=lambda x: x['steps']) if ok else None)
 
 
+def main_total(eq, ts_iso=None):
+    """12/20 [key numbers] (review r1 #8): the game's main full-game total now: the 'total' line whose over price (median across
+    venues with a quote in the last 3 hours) is closest to 50%. None when no total is quoted."""
+    ts_iso = ts_iso or NOW_S
+    best = None
+    for L in sorted({l for (v, m, l, s, p) in eq.idx if m == 'total' and s == 'over' and l is not None}):
+        ps = []
+        for (v, m, l, s, p) in list(eq.idx):
+            if m != 'total' or l != L or s != 'over': continue
+            r = eq.latest(v, m, l, s, ts_iso, 180, p)
+            if r and r[5] is not None: ps.append(r[5])
+        if not ps: continue
+        med = sorted(ps)[len(ps) // 2]
+        if best is None or abs(med - 0.5) < best[0]: best = (abs(med - 0.5), L)
+    return best[1] if best else None
+
+
+def key_pick(f, ladder, sport, fg_total=None):
+    """12/20 [key numbers] (Sean GO; sharp/nfl_keys.py = copy of tools/betting/nfl_keys.py): for an NFL spread / total / 1H spread / 1H
+    total fill, the best NUMBER + PRICE among the ladder lines within 1 point of the flagged line, in key-number-equivalent terms (side 3 =
+    20 cents a half point, 7 = 15, 6/10/14 = 10; 1H total 20 = 40 cents a full point; ...). A 1H total on the wrong side of 20 (game
+    total ~37-48) is never picked unless it beats the right-side number by the cap. None when not NFL, no line, or no quotes.
+    Returns {line, venue, price, equiv_price (restated at the flagged line), worth_cents, note, moved (True if not the flagged line)}."""
+    if (sport or '').lower() != 'nfl' or f.get('line') is None: return None
+    from sharp import nfl_keys as NK
+    km = NK.norm_market(f.get('market'))
+    if km is None: return None
+    side = f.get('side'); sk = side if km.endswith('total') else 'side'
+    L0 = float(f['line'])
+    qs = [dict(line=float(x['line']), price=float(x['cost']), venue=x.get('venue')) for x in (ladder or [])
+          if x.get('cost') is not None and abs(float(x['line']) - L0) <= 1.0 + 1e-9]
+    if not qs: return None
+    try:
+        best, _ = NK.shop(qs, km, sk, L0, fg_total)
+    except ValueError:
+        return None
+    if not best: return dict(line=None, note='no number within 1 point is worth taking (1H total wrong side of 20)')
+    return dict(line=best['line'], venue=best['venue'], price=N.prob_to_american(best['price']),
+                equiv_price=N.prob_to_american(best['equiv']), worth_cents=best['worth_cents'],
+                moved=abs(best['line'] - L0) > 1e-9, note=NK.note(km, sk, L0, best, fg_total))
+
+
 def main():
     for sp_ in ('nfl', 'cfb'): RF.game_status(sp_, '', ROOT)      # 12/16: read (and check) the roof status files every run, in season or not
     conn = sqlite3.connect(DB)
@@ -1316,6 +1358,9 @@ def refresh_fills(conn, g):
             f['now'] = dict(venue=best[0]['venue'], price=N.prob_to_american(best[0]['cost'])) if best else None
             if f['market'] != 'ml' and not f['market'].endswith('_ml') and f.get('line') is not None and not (g.get('sport') in ('nhl', 'mlb') and f['market'].endswith('spread')):   # puck / run lines: a different number is a different bet
                 f['ladder'], f['bet_to'] = alt_lines(eq, f, part)
+                try: f['key_best'] = key_pick(f, f['ladder'], g.get('sport'),      # 12/20 [key numbers]: NFL only, else None
+                                              main_total(eq) if (g.get('sport') == 'nfl' and f['market'] == '1h_total') else None)
+                except Exception: f['key_best'] = None
                 if not best and f['bet_to']:               # the flagged number is gone but a nearby one keeps the value (Sean, 11/2: Celtics Under 217 -> 216.5)
                     x = f['bet_to']; f['now'] = dict(venue=x['venue'], price=x['price'], line=x['line'], alt=True)
 

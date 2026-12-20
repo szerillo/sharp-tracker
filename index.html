@@ -691,7 +691,10 @@ function priceOf(f, g) {
   else if (f.now) st = prob(f.now.price) <= prob(f.price) + 0.002 ? '<span class="ok-chip">still there</span>' : `<span class="moved-chip">now ${am(f.now.price)} ${VS(f.now.venue)}</span>`;
   // Sean, 11/2: how far the bet can be chased (alternate lines within 2% of the flagged value)
   const bt = f.bet_to && f.bet_to.steps > 0 ? `<div class="small"><b>Bet to:</b> ${atL(f.bet_to.line, f.bet_to.price, f.bet_to.venue)}</div>` : '';
-  return `${fl}<div class="small">${st}</div>${bt}`;
+  // 12/20 [key numbers]: NFL only: the better number when it is worth its price (3 / 7 / 1H 20 ...), from sharp/nfl_keys.py
+  const kb = f.key_best && f.key_best.moved && f.key_best.line != null ? `<div class="small"><b>${f.key_best.worth_cents > 0 ? 'Better number' : 'Cheaper number'}:</b> ${atL(f.key_best.line, f.key_best.price, f.key_best.venue)} <span class="dim">(${f.key_best.worth_cents > 0 ? 'key number worth' : 'gives up'} ${Math.abs(f.key_best.worth_cents)}c; same as ${am(f.key_best.equiv_price)} at the flagged number)</span></div>`
+    : (f.key_best && f.key_best.line == null ? `<div class="small"><b>Key numbers:</b> ${esc(f.key_best.note)}</div>` : '');
+  return `${fl}<div class="small">${st}</div>${bt}${kb}`;
 }
 // Polymarket sharp accounts on the other side of a bet, same game, any market in the same family (team side: moneyline / spread, any
 // period; or the total). Sean, 11/2: nothing on the board disagrees with the Polymarket sharps for now, so any system bet they oppose is held.
