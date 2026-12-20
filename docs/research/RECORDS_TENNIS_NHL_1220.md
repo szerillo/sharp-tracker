@@ -24,6 +24,8 @@ Sean: "If the tennis first-set favorite wins weren't ATP or WTA matches they sho
 - Every sport's sharp lanes now count in the record:
   - **Live (bet):** soccer A/B and NBA B.
   - **Tracked (counted, never bet):** NFL, college football, NBA A/C, college basketball, NHL, soccer C, and any new sport (MLB, WNBA, women's college basketball, MMA, tennis).
+- Phone pushes: sharp A NHL still never pushes. Sharp B/C NHL flags still push, now with the line "TRACKED, NOT A BET (counted in the record only)".
+- History labels: five Nov 7-16 hot-favourite Challenger rows that were 0.5u calls at the time now show as paper ("not ATP/WTA tour"), per Sean's "taken out of the tracked sample". That lane was already paper, so no record changes.
 - Nothing new is bettable.
   - The tracked lanes are not in `LIVE_LANES`.
   - `bet_log.size_units` returns 0 for tracked rows.
