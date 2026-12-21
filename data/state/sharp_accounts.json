@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T18:08:25Z",
+ "built": "2026-12-21T18:15:57Z",
  "rows": [
   {
    "cond": "0x014e61f01945011e0e8352930ef3f6a3f2000000000000000000000000000000",
@@ -49,53 +49,6 @@
    }
   },
   {
-   "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
-   "slug": "nba-sac-orl-2026-12-21",
-   "title": "Kings vs. Magic",
-   "mtype": "ml",
-   "start": "2026-12-22T00:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-12-19T07:34:48Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 727,
-   "paid": 0.783,
-   "ask": 0.82,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-sac-orl-2026-12-21",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910161",
-   "sport": "nba",
-   "league": null,
-   "away": "SAC",
-   "home": "ORL",
-   "away_name": "Sacramento Kings",
-   "home_name": "Orlando Magic",
-   "game_start": "2026-12-22T00:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.8237,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-21T17:09:15Z",
-    "fair": 0.8237,
-    "q": {
-     "Novig": 0.8244,
-     "Kalshi": 0.8303,
-     "DK": 0.843,
-     "Caesars": 0.8462
-    }
-   }
-  },
-  {
    "cond": "0x015cd9085203665636a05d06bd540a3f12000000000000000000000000000000",
    "slug": "nba-sac-orl-2026-12-21",
    "title": "Kings vs. Magic",
@@ -126,6 +79,9 @@
    "home_name": "Orlando Magic",
    "game_start": "2026-12-22T00:00Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -235,7 +191,7 @@
    "best_rank": 104,
    "usd": 224,
    "paid": 0.47,
-   "ask": 0.52,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-bkn-2026-12-21",
    "other": null,
@@ -273,7 +229,7 @@
    "best_rank": 104,
    "usd": 196,
    "paid": 0.51,
-   "ask": 0.55,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-bkn-2026-12-21",
    "other": null,
@@ -626,7 +582,12 @@
    "home_name": "Seattle Seahawks",
    "game_start": "2026-12-26T01:15Z",
    "side_std": "home",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "fair_board": null,
@@ -685,6 +646,50 @@
    "grade": "B",
    "fair_board": null,
    "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
+   "slug": "nba-sac-orl-2026-12-21",
+   "title": "Kings vs. Magic",
+   "mtype": "ml",
+   "start": "2026-12-22T00:00:00Z",
+   "bet": "Magic ML",
+   "side": "Magic",
+   "flagged": "2026-12-19T07:34:48Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 727,
+   "paid": 0.783,
+   "ask": 0.82,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-sac-orl-2026-12-21",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 728,
+    "first": "2026-12-21T18:10:53Z"
+   },
+   "exit_bid": 0.81,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910161",
+   "sport": "nba",
+   "league": null,
+   "away": "SAC",
+   "home": "ORL",
+   "away_name": "Sacramento Kings",
+   "home_name": "Orlando Magic",
+   "game_start": "2026-12-22T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.8237,
+   "inside_fair": true,
    "books": null
   },
   {
@@ -960,6 +965,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 727
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 728
    }
   },
   "401910161|total": {
