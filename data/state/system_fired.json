@@ -16984,10 +16984,17 @@
 "edge_pts": -3.98,
 "why": "LAC off 10 days"
 },
+"401873150:wind1014_1h": {
+"tag": "wind1014_1h",
+"stacked": true,
+"market": "1h_total",
+"side": "under",
+"why": "Bet Labs wind 10 mph (pull Mon 6:58 AM ET); cross-check: no MySportsWeather or Open-Meteo reading (same bet already taken by a higher-priority rule)"
+},
 "401910162:nba_under_good_home_over_small": {
 "tag": "nba_under_good_home_over_small",
-"fill_id": "1bcfab868cf2",
-"ts": "2026-12-21T12:47:13Z",
+"fill_id": "136af87682b4",
+"ts": "2026-12-21T12:52:38Z",
 "market": "total",
 "side": "under",
 "line": 221.5,
@@ -16996,5 +17003,83 @@
 "fair": 0.50044,
 "edge_pts": -1.21,
 "why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 221.5"
+},
+"401910165:nba_roadtrip_over": {
+"tag": "nba_roadtrip_over",
+"fill_id": "662d6d4a79f3",
+"ts": "2026-12-21T12:52:38Z",
+"market": "total",
+"side": "over",
+"line": 228.5,
+"venue": "Kalshi",
+"price": 101,
+"fair": 0.48537,
+"edge_pts": -1.21,
+"why": "MEM off 6 straight home games, first road game: over (Bet Labs filter)"
+},
+"401910166:nba_bigfav_over": {
+"tag": "nba_bigfav_over",
+"fill_id": "762b5b7173f7",
+"ts": "2026-12-21T12:52:38Z",
+"market": "total",
+"side": "over",
+"line": 223.5,
+"venue": "Novig",
+"price": -105,
+"fair": 0.49907,
+"edge_pts": -1.34,
+"why": "SA is 88% on the moneyline: over (mined angle)"
+},
+"401910167:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "6c69faa27695",
+"ts": "2026-12-21T12:52:38Z",
+"market": "spread",
+"side": "home",
+"line": -10.5,
+"venue": "Novig",
+"price": 103,
+"fair": 0.47861,
+"edge_pts": -1.39,
+"why": "home LAL covers 68% of spreads this season (28 games), 2 days rest: home spread (mined angle)"
+},
+"401892985:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "6b6d536f2643",
+"ts": "2026-12-21T12:52:38Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "Kalshi",
+"price": -103,
+"fair": 0.48,
+"edge_pts": -2.75,
+"why": "home NYR has lost 3 straight, season over rate 46%: over (mined angle)"
+},
+"401892990:nhl_pl_dog_bigml": {
+"tag": "nhl_pl_dog_bigml",
+"fill_id": "f0bebdf0ed8c",
+"ts": "2026-12-21T12:52:38Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Kalshi",
+"price": -131,
+"fair": null,
+"edge_pts": null,
+"why": "CGY opened +190 on the moneyline: +1.5 on a big dog"
+},
+"401892992:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "a4d277f62a33",
+"ts": "2026-12-21T12:52:38Z",
+"market": "spread",
+"side": "away",
+"line": -1.5,
+"venue": "Kalshi",
+"price": 189,
+"fair": 0.315,
+"edge_pts": -3.05,
+"why": "SJ off a win, home SEA has lost 3 straight: road puck line (mined angle)"
 }
 }
