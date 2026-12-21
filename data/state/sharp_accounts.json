@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T00:38:29Z",
+ "built": "2026-12-21T00:47:09Z",
  "rows": [
   {
    "cond": "0x017489b88f06aa05b5b05e3701592007f4000000000000000000000000000000",
@@ -319,7 +319,7 @@
    "best_rank": 104,
    "usd": 340,
    "paid": 0.49,
-   "ask": 0.47,
+   "ask": 0.45,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -371,7 +371,7 @@
    "best_rank": 104,
    "usd": 121,
    "paid": 0.39,
-   "ask": 0.36,
+   "ask": 0.35,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -486,6 +486,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01b099f90ac0af78ccf037902096f9a65d000000000000000000000000000000",
+   "slug": "nhl-sea-col-2026-12-20",
+   "title": "Seattle Kraken vs. Colorado Avalanche",
+   "mtype": "total",
+   "start": "2026-12-21T01:00:00Z",
+   "bet": "Over 6.5",
+   "side": "Over",
+   "flagged": "2026-12-21T00:38:39Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 4,
+   "usd": 1852,
+   "paid": 0.57,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-sea-col-2026-12-20",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892977",
+   "sport": "nhl",
+   "league": null,
+   "away": "SEA",
+   "home": "COL",
+   "away_name": "Seattle Kraken",
+   "home_name": "Colorado Avalanche",
+   "game_start": "2026-12-21T01:00Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.5658,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-20T22:24:36Z",
+    "fair": 0.5658,
+    "q": {
+     "Novig": 0.5774,
+     "FD": 0.5833,
+     "DK": 0.5868,
+     "Kalshi": 0.5872
+    }
+   }
   },
   {
    "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
@@ -640,7 +687,7 @@
    "best_rank": 11,
    "usd": 231,
    "paid": 0.77,
-   "ask": 0.77,
+   "ask": 0.78,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-hou-phi-2026-12-25",
    "other": null,
@@ -792,7 +839,7 @@
     "usd": 217,
     "first": "2026-12-20T17:35:02Z"
    },
-   "exit_bid": 0.59,
+   "exit_bid": 0.6,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910157",
@@ -897,9 +944,12 @@
    "game_start": "2026-12-21T01:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "Kalshi move"
    ],
-   "cancel": null,
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "B",
    "fair_board": null,
@@ -974,8 +1024,8 @@
    "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
    "other": null,
    "kalshi_against": {
-    "move": 5.5,
-    "now": 36.0,
+    "move": 6.5,
+    "now": 37.0,
     "state": "held"
    },
    "logged": true,
@@ -1029,7 +1079,7 @@
     "usd": 219,
     "first": "2026-12-20T19:23:02Z"
    },
-   "exit_bid": 0.48,
+   "exit_bid": 0.49,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910159",
@@ -1058,19 +1108,19 @@
     "clv": -0.42
    },
    "outside": {
-    "n": 291,
-    "won": 149,
+    "n": 293,
+    "won": 150,
     "units": -2.13,
     "clv": 0.02
    }
   },
-  "n": 875,
-  "won": 435,
+  "n": 878,
+  "won": 436,
   "units": -15.25,
   "by_grade": {
    "A": {
-    "n": 567,
-    "won": 269,
+    "n": 570,
+    "won": 270,
     "units": -15.66,
     "clv": 0.05
    },
@@ -1087,9 +1137,9 @@
     "clv": -0.07
    }
   },
-  "units_1u": -13.99,
+  "units_1u": -15.47,
   "clv": -0.13,
-  "n_venue": 495,
+  "n_venue": 497,
   "units_venue": -6.06,
   "clv_venue": 0.9,
   "clv_poly_same": -0.38
@@ -1110,9 +1160,9 @@
     "usd": 10555
    },
    "against": {
-    "n": 1,
-    "best_rank": 75,
-    "usd": 10869
+    "n": 2,
+    "best_rank": 43,
+    "usd": 11367
    }
   },
   "401910157:nba_momentum:ml": {
@@ -1122,9 +1172,9 @@
     "usd": 10555
    },
    "against": {
-    "n": 1,
-    "best_rank": 75,
-    "usd": 10869
+    "n": 2,
+    "best_rank": 43,
+    "usd": 11367
    }
   },
   "401910157:nba_momentum:spread": {
@@ -1200,9 +1250,9 @@
   },
   "401910157|ml": {
    "home": {
-    "n": 1,
-    "best_rank": 75,
-    "usd": 10869
+    "n": 2,
+    "best_rank": 43,
+    "usd": 11367
    },
    "away": {
     "n": 2,
@@ -1277,6 +1327,13 @@
     "n": 1,
     "best_rank": 197,
     "usd": 542
+   }
+  },
+  "401892977|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 4,
+    "usd": 1852
    }
   },
   "401892979|ml": {
