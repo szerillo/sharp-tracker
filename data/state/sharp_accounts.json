@@ -1,44 +1,6 @@
 {
- "built": "2026-12-21T00:18:55Z",
+ "built": "2026-12-21T00:38:29Z",
  "rows": [
-  {
-   "cond": "0x018dc4d5bab21448299f25523c39849f3f000000000000000000000000000000",
-   "slug": "nba-hou-tor-2026-12-20",
-   "title": "Rockets vs. Raptors",
-   "mtype": "ml",
-   "start": "2026-12-20T20:30:00Z",
-   "bet": "Rockets ML",
-   "side": "Rockets",
-   "flagged": "2026-12-19T21:11:50Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 1486,
-   "paid": 0.702,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-hou-tor-2026-12-20",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910150",
-   "sport": "nba",
-   "league": null,
-   "away": "HOU",
-   "home": "TOR",
-   "away_name": "Houston Rockets",
-   "home_name": "Toronto Raptors",
-   "game_start": "2026-12-20T20:30Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0x017489b88f06aa05b5b05e3701592007f4000000000000000000000000000000",
    "slug": "nba-phx-mem-2026-12-20",
@@ -357,7 +319,7 @@
    "best_rank": 104,
    "usd": 340,
    "paid": 0.49,
-   "ask": 0.48,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -497,7 +459,7 @@
    "best_rank": 104,
    "usd": 111,
    "paid": 0.52,
-   "ask": 0.5,
+   "ask": 0.49,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": null,
@@ -678,7 +640,7 @@
    "best_rank": 11,
    "usd": 231,
    "paid": 0.77,
-   "ask": 0.78,
+   "ask": 0.77,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-hou-phi-2026-12-25",
    "other": null,
@@ -787,11 +749,7 @@
     "first": "2026-12-20T18:04:03Z"
    },
    "exit_bid": null,
-   "kalshi_against": {
-    "move": 11.0,
-    "now": 49.5,
-    "state": "held"
-   },
+   "kalshi_against": null,
    "logged": true,
    "event_id": "401910154",
    "sport": "nba",
@@ -802,13 +760,8 @@
    "home_name": "Atlanta Hawks",
    "game_start": "2026-12-21T00:00Z",
    "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": true,
+   "cancel": null,
+   "money_with": false,
    "grade": "watch",
    "fair_board": 0.5153,
    "inside_fair": null,
@@ -830,7 +783,7 @@
    "best_rank": 104,
    "usd": 115,
    "paid": 0.54,
-   "ask": 0.59,
+   "ask": 0.61,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": {
@@ -839,7 +792,7 @@
     "usd": 217,
     "first": "2026-12-20T17:35:02Z"
    },
-   "exit_bid": 0.58,
+   "exit_bid": 0.59,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910157",
@@ -896,7 +849,8 @@
    "game_start": "2026-12-21T01:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "big money"
    ],
    "cancel": null,
    "money_with": false,
@@ -921,7 +875,7 @@
    "best_rank": 112,
    "usd": 9696,
    "paid": 0.509,
-   "ask": 0.41,
+   "ask": 0.37,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-gsw-mil-2026-12-20",
    "other": {
@@ -930,7 +884,7 @@
     "usd": 5637,
     "first": "2026-12-20T23:36:54Z"
    },
-   "exit_bid": 0.4,
+   "exit_bid": 0.36,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910157",
@@ -1020,8 +974,8 @@
    "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
    "other": null,
    "kalshi_against": {
-    "move": 6.0,
-    "now": 36.5,
+    "move": 5.5,
+    "now": 36.0,
     "state": "held"
    },
    "logged": true,
@@ -1059,14 +1013,14 @@
    "bet": "Hornets ML",
    "side": "Hornets",
    "flagged": "2026-12-20T17:10:14Z",
-   "why": "2 top-200 accounts",
+   "why": "3 top-200 accounts",
    "proven": false,
    "trigger": "two",
-   "n_accounts": 2,
+   "n_accounts": 3,
    "best_rank": 42,
-   "usd": 716,
-   "paid": 0.415,
-   "ask": 0.46,
+   "usd": 852,
+   "paid": 0.425,
+   "ask": 0.5,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-cha-2026-12-21",
    "other": {
@@ -1075,7 +1029,7 @@
     "usd": 219,
     "first": "2026-12-20T19:23:02Z"
    },
-   "exit_bid": 0.45,
+   "exit_bid": 0.48,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910159",
@@ -1294,9 +1248,9 @@
   },
   "401910159|ml": {
    "home": {
-    "n": 2,
+    "n": 3,
     "best_rank": 42,
-    "usd": 716
+    "usd": 852
    },
    "away": {
     "n": 1,
@@ -1358,6 +1312,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 170
+   }
+  },
+  "401917179|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 171
    }
   }
  },
