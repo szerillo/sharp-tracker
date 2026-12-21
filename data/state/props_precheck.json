@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T06:01:49Z",
+ "built": "2026-12-21T07:02:20Z",
  "info_only": true,
  "lines": {
   "t": "2026-12-21T02:53:08Z",
@@ -78,244 +78,109 @@
    ],
    "precheck_at": "2026-12-21T22:30:00Z",
    "confirm_at": "2026-12-21T23:00:00Z"
+  },
+  {
+   "event_id": "401910162",
+   "game": "Portland Trail Blazers @ Brooklyn Nets",
+   "home": "Brooklyn Nets",
+   "away": "Portland Trail Blazers",
+   "start": "2026-12-22T00:30:00Z",
+   "b2b": {
+    "home": true,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-21T23:00:00Z",
+   "confirm_at": "2026-12-21T23:30:00Z"
+  },
+  {
+   "event_id": "401910163",
+   "game": "Chicago Bulls @ Miami Heat",
+   "home": "Miami Heat",
+   "away": "Chicago Bulls",
+   "start": "2026-12-22T00:30:00Z",
+   "b2b": {
+    "home": true,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-21T23:00:00Z",
+   "confirm_at": "2026-12-21T23:30:00Z"
+  },
+  {
+   "event_id": "401910164",
+   "game": "Phoenix Suns @ Minnesota Timberwolves",
+   "home": "Minnesota Timberwolves",
+   "away": "Phoenix Suns",
+   "start": "2026-12-22T01:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": true
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-21T23:30:00Z",
+   "confirm_at": "2026-12-22T00:00:00Z"
+  },
+  {
+   "event_id": "401910165",
+   "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "home": "New Orleans Pelicans",
+   "away": "Memphis Grizzlies",
+   "start": "2026-12-22T01:00:00Z",
+   "b2b": {
+    "home": true,
+    "away": true
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-21T23:30:00Z",
+   "confirm_at": "2026-12-22T00:00:00Z"
+  },
+  {
+   "event_id": "401910166",
+   "game": "Milwaukee Bucks @ San Antonio Spurs",
+   "home": "San Antonio Spurs",
+   "away": "Milwaukee Bucks",
+   "start": "2026-12-22T01:00:00Z",
+   "b2b": {
+    "home": true,
+    "away": true
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-21T23:30:00Z",
+   "confirm_at": "2026-12-22T00:00:00Z"
   }
  ],
- "checks": {
-  "401910158": {
-   "start": "2026-12-21T03:00:00Z",
-   "game": "Indiana Pacers @ LA Clippers",
-   "odds_id": "0f149fbe9cee55717a879f879613bbc2",
-   "at": "2026-12-21T01:16:24Z",
-   "minutes_before": 113.6,
-   "rows": [
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Brandon Ingram",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 5.5,
-     "side": "under",
-     "fair": 0.5253,
-     "pin_under": 1.78,
-     "pin_over": 1.97,
-     "pin_age_min": 0.1,
-     "best_book": "DK",
-     "best_price": 1.86,
-     "ev": -2.3,
-     "books": {
-      "FD": 1.82,
-      "DK": 1.86,
-      "Caesars": 1.82
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Darius Garland",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5319,
-     "pin_under": 1.76,
-     "pin_over": 2.0,
-     "pin_age_min": 0.1,
-     "best_book": "FD",
-     "best_price": 1.82,
-     "ev": -3.2,
-     "books": {
-      "FD": 1.82,
-      "DK": 1.8
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Max Strus",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.4574,
-     "pin_under": 2.04,
-     "pin_over": 1.72,
-     "pin_age_min": 0.1,
-     "best_book": "DK",
-     "best_price": 2.09,
-     "ev": -4.4,
-     "books": {
-      "FD": 2.02,
-      "DK": 2.09,
-      "Caesars": 1.93
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Brook Lopez",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.484,
-     "pin_under": 1.93,
-     "pin_over": 1.81,
-     "pin_age_min": 0.1,
-     "best_book": "FD",
-     "best_price": 1.96,
-     "ev": -5.1,
-     "books": {
-      "FD": 1.96,
-      "DK": 1.93,
-      "Caesars": 1.96
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Kobe Sanders",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.4747,
-     "pin_under": 1.97,
-     "pin_over": 1.78,
-     "pin_age_min": 0.1,
-     "best_book": "DK",
-     "best_price": 2.09,
-     "ev": -0.8,
-     "books": {
-      "FD": 2.08,
-      "DK": 2.09,
-      "Caesars": 2.02
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Darius Garland",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5632,
-     "pin_under": 1.66,
-     "pin_over": 2.14,
-     "pin_age_min": 0.1,
-     "best_book": "DK",
-     "best_price": 1.74,
-     "ev": -2.0,
-     "books": {
-      "FD": 1.68,
-      "DK": 1.74,
-      "Caesars": 1.71
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Brook Lopez",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.5707,
-     "pin_under": 1.64,
-     "pin_over": 2.18,
-     "pin_age_min": 0.1,
-     "best_book": "FD",
-     "best_price": 1.68,
-     "ev": -4.1,
-     "books": {
-      "FD": 1.68,
-      "DK": 1.68,
-      "Caesars": 1.67
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Brandon Ingram",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.5053,
-     "pin_under": 1.85,
-     "pin_over": 1.89,
-     "pin_age_min": 0.1,
-     "best_book": "FD",
-     "best_price": 1.87,
-     "ev": -5.5,
-     "books": {
-      "FD": 1.87,
-      "DK": 1.87,
-      "Caesars": 1.85
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Max Strus",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.6026,
-     "pin_under": 1.55,
-     "pin_over": 2.35,
-     "pin_age_min": 0.1,
-     "best_book": "FD",
-     "best_price": 1.56,
-     "ev": -6.0,
-     "books": {
-      "FD": 1.56,
-      "DK": 1.56,
-      "Caesars": 1.56
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    }
-   ],
-   "note": ""
-  }
- },
+ "checks": {},
  "errors": [],
  "rule": "T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag."
 }
