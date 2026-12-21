@@ -17184,19 +17184,6 @@
 "edge_pts": -0.69,
 "why": "Novig home side mid 0.237 inside T-1.3h; audit band 20-35c"
 },
-"401910162:nba_momentum:spread": {
-"tag": "nba_momentum",
-"fill_id": "509cafa7c68a",
-"ts": "2026-12-21T23:13:50Z",
-"market": "spread",
-"side": "away",
-"line": -9.5,
-"venue": "Kalshi",
-"price": -112,
-"fair": 0.50746,
-"edge_pts": -2.0,
-"why": "Kalshi spread mid 0.525 at T-6h -> 0.495 now (-3.0c); continuation (audit section 3, NBA only)"
-},
 "401910162:nba_momentum:total": {
 "tag": "nba_momentum",
 "fill_id": "b1a817fe3131",
@@ -17213,5 +17200,18 @@
 "void_why": "Untracked: systems conflict (nba_momentum vs nba_under_good_home_over)",
 "void_at": "2026-12-21T23:18:14Z",
 "untracked": "nba_momentum vs nba_under_good_home_over"
+},
+"401910162:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "509cafa7c68a",
+"ts": "2026-12-21T23:13:50Z",
+"market": "spread",
+"side": "away",
+"line": -9.5,
+"venue": "Kalshi",
+"price": -112,
+"fair": 0.50746,
+"edge_pts": -2.0,
+"why": "Kalshi spread mid 0.525 at T-6h -> 0.495 now (-3.0c); continuation (audit section 3, NBA only)"
 }
 }
