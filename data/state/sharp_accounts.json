@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T09:33:43Z",
+ "built": "2026-12-21T09:48:48Z",
  "rows": [
   {
    "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
@@ -43,53 +43,6 @@
     "q": {
      "Novig": 0.8048,
      "Kalshi": 0.8208
-    }
-   }
-  },
-  {
-   "cond": "0x011541af8fad55e6e26f0c7e7cc146a3e5000000000000000000000000000000",
-   "slug": "nba-nyk-cle-2026-12-21",
-   "title": "Knicks vs. Cavaliers",
-   "mtype": "ml",
-   "start": "2026-12-22T00:00:00Z",
-   "bet": "Cavaliers ML",
-   "side": "Cavaliers",
-   "flagged": "2026-12-20T22:37:42Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 40,
-   "usd": 4597,
-   "paid": 0.459,
-   "ask": 0.56,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-cle-2026-12-21",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910160",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "CLE",
-   "away_name": "New York Knicks",
-   "home_name": "Cleveland Cavaliers",
-   "game_start": "2026-12-22T00:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.5517,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-21T02:25:14Z",
-    "fair": 0.5517,
-    "q": {
-     "Novig": 0.5624,
-     "FD": 0.5652,
-     "Kalshi": 0.5772,
-     "DK": 0.5885
     }
    }
   },
@@ -698,6 +651,50 @@
    "fair_board": 0.4848,
    "inside_fair": true,
    "books": null
+  },
+  {
+   "cond": "0x011541af8fad55e6e26f0c7e7cc146a3e5000000000000000000000000000000",
+   "slug": "nba-nyk-cle-2026-12-21",
+   "title": "Knicks vs. Cavaliers",
+   "mtype": "ml",
+   "start": "2026-12-22T00:00:00Z",
+   "bet": "Cavaliers ML",
+   "side": "Cavaliers",
+   "flagged": "2026-12-20T22:37:42Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 40,
+   "usd": 4597,
+   "paid": 0.459,
+   "ask": 0.56,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-nyk-cle-2026-12-21",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 119,
+    "usd": 11199,
+    "first": "2026-12-21T09:43:56Z"
+   },
+   "exit_bid": 0.55,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910160",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "CLE",
+   "away_name": "New York Knicks",
+   "home_name": "Cleveland Cavaliers",
+   "game_start": "2026-12-22T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.5517,
+   "inside_fair": false,
+   "books": null
   }
  ],
  "record": {
@@ -778,6 +775,11 @@
     "n": 2,
     "best_rank": 40,
     "usd": 4597
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 119,
+    "usd": 11199
    }
   },
   "401910160|total": {
