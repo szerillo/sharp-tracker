@@ -16993,8 +16993,8 @@
 },
 "401910162:nba_under_good_home_over_small": {
 "tag": "nba_under_good_home_over_small",
-"fill_id": "136af87682b4",
-"ts": "2026-12-21T12:52:38Z",
+"fill_id": "1bcfab868cf2",
+"ts": "2026-12-21T12:47:13Z",
 "market": "total",
 "side": "under",
 "line": 221.5,
@@ -17002,23 +17002,28 @@
 "price": -105,
 "fair": 0.50044,
 "edge_pts": -1.21,
-"why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 221.5"
+"why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 221.5",
+"restored": true,
+"void": true,
+"void_why": "trigger no longer holds on current season records (2026-12-21T14:09:42Z)",
+"void_at": "2026-12-21T14:09:42Z"
 },
 "401910165:nba_roadtrip_over": {
 "tag": "nba_roadtrip_over",
-"fill_id": "662d6d4a79f3",
-"ts": "2026-12-21T12:52:38Z",
+"fill_id": "ad2e75fc4791",
+"ts": "2026-12-21T13:08:23Z",
 "market": "total",
 "side": "over",
 "line": 228.5,
-"venue": "Kalshi",
+"venue": "Novig",
 "price": 101,
-"fair": 0.48537,
-"edge_pts": -1.21,
+"fair": 0.48605,
+"edge_pts": -1.15,
 "why": "MEM off 6 straight home games, first road game: over (Bet Labs filter)",
+"restored": true,
 "void": true,
 "void_why": "Untracked: systems conflict (nba_roadtrip_over vs nba_under_good_home_over_small)",
-"void_at": "2026-12-21T13:43:24Z",
+"void_at": "2026-12-21T14:12:21Z",
 "untracked": "nba_roadtrip_over vs nba_under_good_home_over_small"
 },
 "401910166:nba_bigfav_over": {
@@ -17102,5 +17107,18 @@
 "void_why": "Untracked: systems conflict (nba_under_good_home_over_small vs nba_roadtrip_over)",
 "void_at": "2026-12-21T13:43:24Z",
 "untracked": "nba_under_good_home_over_small vs nba_roadtrip_over"
+},
+"401910162:nba_under_good_home_over": {
+"tag": "nba_under_good_home_over",
+"fill_id": "df2924613006",
+"ts": "2026-12-21T14:09:42Z",
+"market": "total",
+"side": "under",
+"line": 220.5,
+"venue": "Novig",
+"price": 103,
+"fair": 0.49768,
+"edge_pts": 0.52,
+"why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 220.5"
 }
 }
