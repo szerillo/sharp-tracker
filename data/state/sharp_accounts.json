@@ -1,6 +1,53 @@
 {
- "built": "2026-12-21T13:36:41Z",
+ "built": "2026-12-21T13:52:23Z",
  "rows": [
+  {
+   "cond": "0x014e61f01945011e0e8352930ef3f6a3f2000000000000000000000000000000",
+   "slug": "nhl-wsh-tor-2026-12-21",
+   "title": "Washington Capitals vs. Toronto Maple Leafs",
+   "mtype": "ml",
+   "start": "2026-12-21T19:00:00Z",
+   "bet": "Washington Capitals ML",
+   "side": "Washington Capitals",
+   "flagged": "2026-12-21T13:49:23Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 79,
+   "usd": 4200,
+   "paid": 0.58,
+   "ask": 0.58,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-wsh-tor-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401892978",
+   "sport": "nhl",
+   "league": null,
+   "away": "WSH",
+   "home": "TOR",
+   "away_name": "Washington Capitals",
+   "home_name": "Toronto Maple Leafs",
+   "game_start": "2026-12-21T19:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.5809,
+   "inside_fair": true,
+   "books": {
+    "at": "2026-12-21T13:00:18Z",
+    "fair": 0.5809,
+    "q": {
+     "Novig": 0.5923,
+     "Caesars": 0.5968,
+     "DK": 0.5968,
+     "Kalshi": 0.5971
+    }
+   }
+  },
   {
    "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
    "slug": "nba-sac-orl-2026-12-21",
@@ -321,7 +368,7 @@
    "best_rank": 132,
    "usd": 443,
    "paid": 0.384,
-   "ask": 0.4,
+   "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-car-las-2026-12-21",
    "other": null,
@@ -340,7 +387,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.3944,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2026-12-21T13:00:18Z",
     "fair": 0.3944,
@@ -675,9 +722,15 @@
    "usd": 460,
    "paid": 0.64,
    "ask": 0.65,
-   "status": "live",
+   "status": "other side",
    "link": "https://polymarket.us/event/nhl-stl-fla-2026-12-21",
-   "other": null,
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 79,
+    "usd": 5400,
+    "first": "2026-12-21T13:48:17Z"
+   },
+   "exit_bid": 0.64,
    "kalshi_against": {
     "move": 5.0,
     "now": 35.5,
@@ -698,16 +751,7 @@
    "grade": "A",
    "fair_board": 0.6445,
    "inside_fair": false,
-   "books": {
-    "at": "2026-12-21T13:00:18Z",
-    "fair": 0.6445,
-    "q": {
-     "Novig": 0.6519,
-     "Caesars": 0.6633,
-     "DK": 0.6644,
-     "FD": 0.6721
-    }
-   }
+   "books": null
   },
   {
    "cond": "0x01101da40a3df7f8e5fbfb58b2fa5e0173000000000000000000000000000000",
@@ -970,11 +1014,23 @@
     "usd": 148
    }
   },
+  "401892978|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 79,
+    "usd": 4200
+   }
+  },
   "401892979|ml": {
    "home": {
     "n": 1,
     "best_rank": 197,
     "usd": 460
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 79,
+    "usd": 5400
    }
   },
   "401892982|ml": {
