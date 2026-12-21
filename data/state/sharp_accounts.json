@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T18:15:57Z",
+ "built": "2026-12-21T18:24:09Z",
  "rows": [
   {
    "cond": "0x014e61f01945011e0e8352930ef3f6a3f2000000000000000000000000000000",
@@ -152,7 +152,7 @@
    "best_rank": 104,
    "usd": 199,
    "paid": 0.53,
-   "ask": 0.55,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-cle-2026-12-21",
    "other": null,
@@ -191,7 +191,7 @@
    "best_rank": 104,
    "usd": 224,
    "paid": 0.47,
-   "ask": 0.55,
+   "ask": 0.56,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-bkn-2026-12-21",
    "other": null,
@@ -268,7 +268,7 @@
    "best_rank": 104,
    "usd": 1026,
    "paid": 0.54,
-   "ask": 0.6,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-sas-2026-12-21",
    "other": null,
@@ -289,6 +289,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x010cb7ebc20171bb8f79874c21f3803d28000000000000000000000000000000",
+   "slug": "nba-mil-sas-2026-12-21",
+   "title": "Bucks vs. Spurs",
+   "mtype": "ml",
+   "start": "2026-12-22T01:00:00Z",
+   "bet": "Spurs ML",
+   "side": "Spurs",
+   "flagged": "2026-12-21T18:16:26Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 5280,
+   "paid": 0.76,
+   "ask": 0.77,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mil-sas-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910166",
+   "sport": "nba",
+   "league": null,
+   "away": "MIL",
+   "home": "SA",
+   "away_name": "Milwaukee Bucks",
+   "home_name": "San Antonio Spurs",
+   "game_start": "2026-12-22T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.8855,
+   "inside_fair": true,
+   "books": {
+    "at": "2026-12-21T17:09:15Z",
+    "fair": 0.8855,
+    "q": {
+     "Novig": 0.8881,
+     "Kalshi": 0.8969,
+     "FD": 0.9,
+     "DK": 0.9029
+    }
+   }
   },
   {
    "cond": "0x01e2c1b07b5b672dc428513df0f74332f6000000000000000000000000000000",
@@ -353,7 +400,7 @@
    "best_rank": 43,
    "usd": 212,
    "paid": 0.45,
-   "ask": 0.49,
+   "ask": 0.48,
    "status": "live",
    "link": "https://polymarket.us/event/nba-tor-was-2026-12-22",
    "other": null,
@@ -398,7 +445,7 @@
    "best_rank": 43,
    "usd": 2954,
    "paid": 0.54,
-   "ask": 0.57,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
    "other": null,
@@ -481,7 +528,7 @@
    "best_rank": 104,
    "usd": 148,
    "paid": 0.5,
-   "ask": 0.47,
+   "ask": 0.49,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-lac-2026-12-23",
    "other": null,
@@ -1005,6 +1052,13 @@
     "n": 1,
     "best_rank": 112,
     "usd": 196
+   }
+  },
+  "401910166|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 5280
    }
   },
   "401910169|ml": {
