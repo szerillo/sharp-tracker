@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T00:56:24Z",
+ "built": "2026-12-21T01:08:24Z",
  "record": {
   "n": 185,
   "won": 88,
@@ -38,19 +38,19 @@
    }
   },
   "line_value": {
-   "n": 91,
+   "n": 93,
    "avg": -0.14,
    "positive": 0
   },
   "clv": {
-   "n": 131,
-   "avg": 1.48,
-   "beat": 121,
+   "n": 134,
+   "avg": 1.45,
+   "beat": 123,
    "by_rule": {
     "anytime td": {
-     "n": 44,
+     "n": 45,
      "avg": 1.31,
-     "beat": 43,
+     "beat": 44,
      "moved_n": 8,
      "moved_avg": 0.89,
      "moved_ok": false
@@ -72,17 +72,17 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 35,
-     "avg": 1.76,
-     "beat": 31,
-     "moved_n": 14,
-     "moved_avg": 0.68,
-     "moved_ok": false
+     "n": 37,
+     "avg": 1.66,
+     "beat": 32,
+     "moved_n": 16,
+     "moved_avg": 0.58,
+     "moved_ok": true
     }
    },
-   "moved_n": 33,
-   "flat_n": 98,
-   "moved_avg": 0.75,
+   "moved_n": 35,
+   "flat_n": 99,
+   "moved_avg": 0.7,
    "moved_ok": true
   }
  },
@@ -209,6 +209,12 @@
    "pin_ts": "2026-12-21T00:10:13Z",
    "book_ts": "2026-12-21T00:11:58Z",
    "flagged": "2026-12-21T00:12:06Z",
+   "close_ts": "2026-12-21T01:00:24Z",
+   "close_line": 1.5,
+   "close_fair": 0.4827,
+   "clv": 0.19,
+   "beat_fair": -1.73,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -236,7 +242,12 @@
    "pin_no": 1.27,
    "pin_ts": "2026-12-21T00:19:17Z",
    "book_ts": "2026-12-21T00:19:22Z",
-   "flagged": "2026-12-21T00:20:06Z"
+   "flagged": "2026-12-21T00:20:06Z",
+   "close_ts": "2026-12-21T01:08:24Z",
+   "close_fair": 0.2505,
+   "close_line": 0.5,
+   "clv": 1.24,
+   "beat_fair": 0.0
   },
   {
    "key": "e58faf763286daa4529f08c169a0f70a|player_threes|John Collins|1.5",
@@ -264,6 +275,12 @@
    "pin_ts": "2026-12-21T00:47:34Z",
    "book_ts": "2026-12-21T00:47:13Z",
    "flagged": "2026-12-21T00:48:06Z",
+   "close_ts": "2026-12-21T01:00:24Z",
+   "close_line": 1.5,
+   "close_fair": 0.5307,
+   "clv": -0.41,
+   "beat_fair": -4.26,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
