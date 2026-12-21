@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T01:02:41Z",
+ "built": "2026-12-21T01:10:04Z",
  "rows": [
   {
    "cond": "0x01b88d7d48d4ec765a494f35d7999fb2be000000000000000000000000000000",
@@ -488,6 +488,44 @@
    }
   },
   {
+   "cond": "0x01a9f9f0c6d3fdc39268550526f803db9a000000000000000000000000000000",
+   "slug": "nfl-det-min-2026-12-21",
+   "title": "Lions vs. Vikings",
+   "mtype": "spread",
+   "start": "2026-12-21T01:20:00Z",
+   "bet": "Vikings -10.5",
+   "side": "Vikings",
+   "flagged": "2026-12-21T01:06:54Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 5872,
+   "paid": 0.27,
+   "ask": 0.28,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-det-min-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873138",
+   "sport": "nfl",
+   "league": null,
+   "away": "DET",
+   "home": "MIN",
+   "away_name": "Detroit Lions",
+   "home_name": "Minnesota Vikings",
+   "game_start": "2026-12-21T01:20Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x019a885fe5b44e090ce9fe74280795c086000000000000000000000000000000",
    "slug": "nba-sac-orl-2026-12-21",
    "title": "Kings vs. Magic",
@@ -548,7 +586,7 @@
    "best_rank": 40,
    "usd": 4597,
    "paid": 0.459,
-   "ask": 0.58,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-cle-2026-12-21",
    "other": null,
@@ -1021,7 +1059,7 @@
    "best_rank": 42,
    "usd": 852,
    "paid": 0.425,
-   "ask": 0.49,
+   "ask": 0.5,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-phi-cha-2026-12-21",
    "other": {
@@ -1030,7 +1068,7 @@
     "usd": 219,
     "first": "2026-12-20T19:23:02Z"
    },
-   "exit_bid": 0.48,
+   "exit_bid": 0.49,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910159",
@@ -1095,13 +1133,29 @@
   "clv_venue": 0.9,
   "clv_poly_same": -0.38
  },
- "sys_tags": {},
+ "sys_tags": {
+  "401873138:nfl_fade_fav_bye": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 5872
+   }
+  }
+ },
  "by_event": {
   "401873138|total": {
    "over": {
     "n": 1,
     "best_rank": 58,
     "usd": 460
+   }
+  },
+  "401873138|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 5872
    }
   },
   "401873140|ml": {
