@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T19:10:20Z",
+ "built": "2026-12-21T19:25:35Z",
  "ok": true,
  "checks": [
   {
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 13 min ago (allowed 300)"
+   "detail": "last built 29 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -60,7 +60,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": false,
    "level": "warn",
-   "detail": "1790 in the records, 1 missing from the tracker"
+   "detail": "1790 in the records, 0 missing from the tracker"
   },
   {
    "name": "every bet-tracker row has a sport",
