@@ -17122,7 +17122,11 @@
 "price": 103,
 "fair": 0.49768,
 "edge_pts": 0.52,
-"why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 220.5"
+"why": "home BKN over rate 60%, days since last game: home 1, visitor 2; total 222.5 -> 220.5",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_under_good_home_over vs nba_momentum)",
+"void_at": "2026-12-21T23:18:14Z",
+"untracked": "nba_under_good_home_over vs nba_momentum"
 },
 "401910165:nba_under_good_home_over": {
 "tag": "nba_under_good_home_over",
@@ -17166,5 +17170,48 @@
 "fair": 0.49415,
 "edge_pts": -1.33,
 "why": "Novig total mid 0.547 at T-6h -> 0.512 now (-3.5c); continuation (audit section 3, NBA only)"
+},
+"401910162:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "925a6e24f20c",
+"ts": "2026-12-21T23:13:50Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -336,
+"fair": 0.76353,
+"edge_pts": -0.69,
+"why": "Novig home side mid 0.237 inside T-1.3h; audit band 20-35c"
+},
+"401910162:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "509cafa7c68a",
+"ts": "2026-12-21T23:13:50Z",
+"market": "spread",
+"side": "away",
+"line": -9.5,
+"venue": "Kalshi",
+"price": -112,
+"fair": 0.50746,
+"edge_pts": -2.0,
+"why": "Kalshi spread mid 0.525 at T-6h -> 0.495 now (-3.0c); continuation (audit section 3, NBA only)"
+},
+"401910162:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "b1a817fe3131",
+"ts": "2026-12-21T23:13:50Z",
+"market": "total",
+"side": "over",
+"line": 220.5,
+"venue": "Novig",
+"price": -103,
+"fair": 0.4986,
+"edge_pts": -0.89,
+"why": "Novig total mid 0.455 at T-6h -> 0.497 now (+4.3c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_under_good_home_over)",
+"void_at": "2026-12-21T23:18:14Z",
+"untracked": "nba_momentum vs nba_under_good_home_over"
 }
 }
