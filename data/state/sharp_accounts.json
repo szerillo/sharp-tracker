@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T18:50:16Z",
+ "built": "2026-12-21T18:59:21Z",
  "rows": [
   {
    "cond": "0x014e61f01945011e0e8352930ef3f6a3f2000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 79,
    "usd": 4200,
    "paid": 0.58,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-wsh-tor-2026-12-21",
    "other": null,
@@ -45,6 +45,52 @@
      "Caesars": 0.5968,
      "Kalshi": 0.5971,
      "FD": 0.6063
+    }
+   }
+  },
+  {
+   "cond": "0x02bfd9b3ecf437bdd96a7def1cdef026e1000300000000000000000000000000",
+   "slug": "epl-che-ast-2026-12-21",
+   "title": "Chelsea FC vs. Aston Villa FC",
+   "mtype": "ml",
+   "start": "2026-12-21T20:00:00Z",
+   "bet": "Will Chelsea FC win on 2026-12-21: Yes",
+   "side": "Yes",
+   "flagged": "2026-12-21T18:51:33Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 157,
+   "usd": 1200,
+   "paid": 0.45,
+   "ask": 0.47,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-che-ast-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401879202",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "AVL",
+   "home": "CHE",
+   "away_name": "Aston Villa",
+   "home_name": "Chelsea",
+   "game_start": "2026-12-21T20:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4697,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-21T17:26:43Z",
+    "fair": 0.4697,
+    "q": {
+     "Novig": 0.4825,
+     "DK": 0.4878,
+     "FD": 0.4878
     }
    }
   },
@@ -268,7 +314,7 @@
    "best_rank": 104,
    "usd": 1026,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.54,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-sas-2026-12-21",
    "other": null,
@@ -844,13 +890,13 @@
    "best_rank": 43,
    "usd": 5280,
    "paid": 0.76,
-   "ask": 0.79,
+   "ask": 0.78,
    "status": "live",
    "link": "https://polymarket.us/event/nba-mil-sas-2026-12-21",
    "other": null,
    "kalshi_against": {
-    "move": 5.5,
-    "now": 24.5,
+    "move": 4.5,
+    "now": 23.5,
     "state": "reversed"
    },
    "logged": true,
@@ -864,7 +910,8 @@
    "game_start": "2026-12-22T01:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi move"
+    "Kalshi move",
+    "big money"
    ],
    "cancel": [
     "Kalshi move"
@@ -938,14 +985,6 @@
     "usd": 28764
    },
    "against": null
-  },
-  "401910166:nba_bigfav_over": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 1026
-   }
   },
   "401910162:nba_under_good_home_over": {
    "with": {
@@ -1129,6 +1168,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 771
+   }
+  },
+  "401874408|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 14674
    }
   },
   "401917910|ml": {
