@@ -146,6 +146,10 @@ for _k, _n in CLEAR_1207.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('
 # no longer meets the demote-to-paper numbers (second half positive). Flag only, no status change. The two 12/7 flags still meet it (no new fires).
 REVIEW_1214 = {'nba_momentum': 'REVIEW (checkpoint 12/14): 41-59 on paper, flat 0.25u ROI -19.4% on 100; a 2.6% chance of a result this bad at break-even (line 10%). Halves -44.9% / +6.0%, so it no longer meets the demote numbers. No change'}
 for _k, _n in REVIEW_1214.items(): EVIDENCE[_k]['paper_why'] = '. '.join(x for x in (EVIDENCE[_k].get('paper_why', ''), _n) if x); EVIDENCE[_k]['review'] = _n
+# 12/21 checkpoint (docs/checkpoint_2026-12-21.md): nba_momentum meets the demote-to-paper line again (50+ graded, 5% or less this bad, both halves
+# negative). It is already paper, so there is no status change; this note replaces the 12/14 one. The two 12/7 flags still stand (no new fires).
+REVIEW_1221 = {'nba_momentum': 'REVIEW (checkpoint 12/21): 68-90 on paper, flat 0.25u ROI -17.0% on 158; a 1.4% chance of a result this bad at break-even, halves -21.7% / -12.2%. Meets the demote-to-paper line (50+ graded, 5%, both halves negative); already paper. No change'}
+for _k, _n in REVIEW_1221.items(): EVIDENCE[_k]['paper_why'] = EVIDENCE[_k].get('paper_why', '').replace(REVIEW_1214.get(_k, '\0'), _n); EVIDENCE[_k]['review'] = _n
 for _k in DEMOTE_1124_GROUP1:
     if EVIDENCE[_k]['tier'] != 'P': EVIDENCE[_k]['tier'] = 'P'; EVIDENCE[_k]['paper_why'] = 'Sean 11/24 (rule group 1): paper. Failed our own multi-season profit replay before the 11/18 blanket move'
 # 11/25 (Sean via Kirk): TIER_RULES.md version 2, unchanged, applied to every saved Tested:/Tracked: Bet Labs screen (sharp/validate_all_screens.py,
