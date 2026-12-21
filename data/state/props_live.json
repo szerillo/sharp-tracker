@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T23:46:31Z",
+ "built": "2026-12-21T23:50:31Z",
  "record": {
   "n": 191,
   "won": 90,
@@ -291,6 +291,13 @@
      "fair": 0.5053,
      "price": 1.88,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:46:31Z",
+     "mb": 23.5,
+     "fair": 0.5053,
+     "price": 1.88,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -327,7 +334,7 @@
    },
    "espn": "401910161",
    "close_fair": 0.5053,
-   "close_mb": 25.5,
+   "close_mb": 23.5,
    "clv": -2.66,
    "beat_fair": 0.0
   },
@@ -483,6 +490,13 @@
      "fair": 0.4444,
      "price": 2.24,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:46:31Z",
+     "mb": 23.5,
+     "fair": 0.4444,
+     "price": 2.24,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -519,7 +533,7 @@
    },
    "espn": "401910161",
    "close_fair": 0.4444,
-   "close_mb": 25.5,
+   "close_mb": 23.5,
    "clv": -1.01,
    "beat_fair": 0.0
   },
@@ -527,8 +541,8 @@
    "key": "p17:nba_threes_under_dog_b2b:5cfb7d965de425be6f221c01d4fd4d36|player_threes|Julius Randle|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -591,6 +605,13 @@
      "fair": 0.4536,
      "price": 2.04,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:46:31Z",
+     "mb": 53.5,
+     "fair": 0.4536,
+     "price": 2.04,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -627,9 +648,11 @@
    },
    "espn": "401910162",
    "close_fair": 0.4536,
-   "close_mb": 55.5,
+   "close_mb": 53.5,
    "clv": -3.66,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over on Julius Randle's own threes line (Under 1.5 / NO 2+: YES mid 50.0 -> 54.5, KXNBA3PT-26DEC21PORBKN-BKNJRANDLE30-2))"
   }
  ],
  "lanes": {
