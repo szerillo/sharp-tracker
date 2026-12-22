@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T21:05:00Z",
+ "built": "2026-12-22T21:23:32Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 27,
@@ -118,6 +118,60 @@
    "close_fair": 0.3483,
    "clv": -5.49,
    "beat_fair": -3.97
+  },
+  {
+   "key": "nhl_p3_under_curve|1a16a5553f43a8db58b0709871d52d6b||under",
+   "rule": "nhl_p3_under_curve",
+   "tier": "P",
+   "stake": 0.0,
+   "sport": "nhl",
+   "odds_id": "1a16a5553f43a8db58b0709871d52d6b",
+   "espn": "401892985",
+   "game": "New Jersey Devils @ New York Rangers",
+   "start": "2026-12-23T00:07:00Z",
+   "market": "totals_p3",
+   "team": null,
+   "team_name": null,
+   "side": "under",
+   "line": 2.0,
+   "curve": 0.547,
+   "pin_fair": 0.449,
+   "gap": 9.8,
+   "full_total": 6.5,
+   "full_spread": 1.5,
+   "pin_price": 2.15,
+   "book": null,
+   "price": null,
+   "flagged": "2026-12-22T21:23:32Z"
+  },
+  {
+   "key": "nhl_p3_under_curve|afc1846227e47a2697530a805bc28b0f||under",
+   "rule": "nhl_p3_under_curve",
+   "tier": "P",
+   "stake": 0.25,
+   "sport": "nhl",
+   "odds_id": "afc1846227e47a2697530a805bc28b0f",
+   "espn": "401892986",
+   "game": "Buffalo Sabres @ Pittsburgh Penguins",
+   "start": "2026-12-23T00:10:00Z",
+   "market": "totals_p3",
+   "team": null,
+   "team_name": null,
+   "side": "under",
+   "line": 2.5,
+   "curve": 0.66,
+   "pin_fair": 0.566,
+   "gap": 9.4,
+   "full_total": 6.5,
+   "full_spread": 1.5,
+   "pin_price": 1.7,
+   "book": "DK",
+   "price": 1.65,
+   "pin_fair_power": 0.5702,
+   "book_fair": 0.5714,
+   "fair_gap": -0.5,
+   "ev_curve": 8.9,
+   "flagged": "2026-12-22T21:23:32Z"
   }
  ]
 }
