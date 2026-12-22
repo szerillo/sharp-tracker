@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T20:47:51Z",
+ "built": "2026-12-22T20:56:16Z",
  "rows": [
   {
    "cond": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
@@ -37,6 +37,44 @@
    "grade": "B",
    "inside_fair": false,
    "fair_board": 0.4922,
+   "books": null
+  },
+  {
+   "cond": "0x01350400356cc7f672f776863a3667c519000000000000000000000000000000",
+   "slug": "cbb-csu-sd-2026-12-22",
+   "title": "Bakersfield Roadrunners vs. San Diego Toreros",
+   "mtype": "total",
+   "start": "2026-12-22T21:00:00Z",
+   "bet": "Under 147.5",
+   "side": "Under",
+   "flagged": "2026-12-22T20:51:38Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 104,
+   "usd": 1208,
+   "paid": 0.512,
+   "ask": 0.52,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-csu-sd-2026-12-22",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401917584",
+   "sport": "cbb",
+   "league": null,
+   "away": "CSUB",
+   "home": "USD",
+   "away_name": "Cal State Bakersfield Roadrunners",
+   "home_name": "San Diego Toreros",
+   "game_start": "2026-12-22T21:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
    "books": null
   },
   {
@@ -238,7 +276,7 @@
    "best_rank": 49,
    "usd": 204,
    "paid": 0.54,
-   "ask": 0.56,
+   "ask": 0.55,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-merc-tentch-2026-12-22",
    "other": null,
@@ -285,7 +323,7 @@
    "best_rank": 112,
    "usd": 9434,
    "paid": 0.522,
-   "ask": 0.62,
+   "ask": 0.64,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
    "other": null,
@@ -370,7 +408,7 @@
    "best_rank": 104,
    "usd": 136,
    "paid": 0.501,
-   "ask": 0.62,
+   "ask": 0.61,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
    "other": null,
@@ -798,7 +836,7 @@
    "best_rank": 43,
    "usd": 2954,
    "paid": 0.54,
-   "ask": 0.47,
+   "ask": 0.45,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
    "other": {
@@ -807,8 +845,12 @@
     "usd": 9609,
     "first": "2026-12-22T19:58:02Z"
    },
-   "exit_bid": 0.46,
-   "kalshi_against": null,
+   "exit_bid": 0.44,
+   "kalshi_against": {
+    "move": 11.0,
+    "now": 53.5,
+    "state": "reversed"
+   },
    "logged": true,
    "event_id": "401910171",
    "sport": "nba",
@@ -819,7 +861,12 @@
    "home_name": "Golden State Warriors",
    "game_start": "2026-12-23T03:30Z",
    "side_std": "home",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.5787,
@@ -1026,6 +1073,13 @@
     "usd": 1000
    }
   },
+  "401910170|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 7031
+   }
+  },
   "401910171|ml": {
    "home": {
     "n": 1,
@@ -1131,9 +1185,9 @@
   },
   "401917584|total": {
    "under": {
-    "n": 1,
+    "n": 2,
     "best_rank": 104,
-    "usd": 490
+    "usd": 1208
    },
    "over": {
     "n": 1,
