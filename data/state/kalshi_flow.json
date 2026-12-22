@@ -1,5 +1,5 @@
 {
-"built": "2026-12-22T02:49:34Z",
+"built": "2026-12-22T02:57:16Z",
 "sport": "nhl",
 "rule": "kalshi_nhl_flow",
 "tier": "P",
@@ -8,6 +8,46 @@
 "window_h": 6,
 "fire_min": 90,
 "rows": [
+{
+"event_id": "401892982",
+"market": "ml",
+"line": null,
+"start": "2026-12-22T03:00Z",
+"side": "away",
+"yes_side": "home",
+"home": "Vegas Golden Knights",
+"away": "Carolina Hurricanes",
+"game": "Carolina Hurricanes @ Vegas Golden Knights",
+"bet": "Carolina Hurricanes moneyline",
+"share": -0.313,
+"usd": 45648,
+"trades": 471,
+"price": 0.61,
+"mins_to_start": 3,
+"flag": true,
+"ticker": "KXNHLGAME-26DEC21CARVGK-CAR",
+"window_h": 6
+},
+{
+"event_id": "401892982",
+"market": "total",
+"line": 6.5,
+"start": "2026-12-22T03:00Z",
+"side": "under",
+"yes_side": "over",
+"home": "Vegas Golden Knights",
+"away": "Carolina Hurricanes",
+"game": "Carolina Hurricanes @ Vegas Golden Knights",
+"bet": "Under 6.5",
+"share": -0.603,
+"usd": 6091,
+"trades": 78,
+"price": 0.54,
+"mins_to_start": 3,
+"flag": true,
+"ticker": "KXNHLTOTAL-26DEC21CARVGK-7",
+"window_h": 6
+},
 {
 "event_id": "401892980",
 "market": "ml",
@@ -23,7 +63,7 @@
 "usd": 58143,
 "trades": 436,
 "price": 0.47,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC21CBJPHI-CBJ",
 "window_h": 6
@@ -43,7 +83,7 @@
 "usd": 7792,
 "trades": 116,
 "price": 0.46,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC21STLFLA-FLA2",
 "window_h": 6
@@ -63,7 +103,7 @@
 "usd": 17562,
 "trades": 415,
 "price": 0.67,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC21STLFLA-STL",
 "window_h": 6
@@ -83,7 +123,7 @@
 "usd": 4684,
 "trades": 93,
 "price": 0.54,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC21STLFLA-7",
 "window_h": 6
@@ -103,7 +143,7 @@
 "usd": 5821,
 "trades": 71,
 "price": 0.69,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC21CBJPHI-CBJ2",
 "window_h": 6
@@ -123,7 +163,7 @@
 "usd": 4364,
 "trades": 55,
 "price": 0.54,
-"mins_to_start": -170,
+"mins_to_start": -177,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC21CBJPHI-6",
 "window_h": 6
@@ -143,7 +183,7 @@
 "usd": 10024,
 "trades": 220,
 "price": 0.73,
-"mins_to_start": -50,
+"mins_to_start": -57,
 "flag": false,
 "ticker": "KXNHLGAME-26DEC21UTAVAN-UTA",
 "window_h": 6
@@ -163,7 +203,7 @@
 "usd": 21524,
 "trades": 161,
 "price": 0.52,
-"mins_to_start": -50,
+"mins_to_start": -57,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC21UTAVAN-UTA2",
 "window_h": 6
@@ -183,29 +223,9 @@
 "usd": 3498,
 "trades": 77,
 "price": 0.5,
-"mins_to_start": -50,
+"mins_to_start": -57,
 "flag": false,
 "ticker": "KXNHLTOTAL-26DEC21UTAVAN-7",
-"window_h": 6
-},
-{
-"event_id": "401892982",
-"market": "ml",
-"line": null,
-"start": "2026-12-22T03:00Z",
-"side": "away",
-"yes_side": "home",
-"home": "Vegas Golden Knights",
-"away": "Carolina Hurricanes",
-"game": "Carolina Hurricanes @ Vegas Golden Knights",
-"bet": "Carolina Hurricanes moneyline",
-"share": -0.245,
-"usd": 40818,
-"trades": 428,
-"price": 0.61,
-"mins_to_start": 10,
-"flag": false,
-"ticker": "KXNHLGAME-26DEC21CARVGK-CAR",
 "window_h": 6
 },
 {
@@ -219,33 +239,13 @@
 "away": "Carolina Hurricanes",
 "game": "Carolina Hurricanes @ Vegas Golden Knights",
 "bet": "Carolina Hurricanes -1.5",
-"share": -0.25,
-"usd": 800,
-"trades": 39,
+"share": -0.284,
+"usd": 1048,
+"trades": 48,
 "price": 0.38,
-"mins_to_start": 10,
+"mins_to_start": 3,
 "flag": false,
 "ticker": "KXNHLSPREAD-26DEC21CARVGK-CAR2",
-"window_h": 6
-},
-{
-"event_id": "401892982",
-"market": "total",
-"line": 6.5,
-"start": "2026-12-22T03:00Z",
-"side": "under",
-"yes_side": "over",
-"home": "Vegas Golden Knights",
-"away": "Carolina Hurricanes",
-"game": "Carolina Hurricanes @ Vegas Golden Knights",
-"bet": "Under 6.5",
-"share": -0.237,
-"usd": 3171,
-"trades": 49,
-"price": 0.53,
-"mins_to_start": 10,
-"flag": false,
-"ticker": "KXNHLTOTAL-26DEC21CARVGK-7",
 "window_h": 6
 }
 ],
@@ -254,5 +254,5 @@
 "won": 470,
 "units": 4.85
 },
-"n_flagged": 0
+"n_flagged": 2
 }
