@@ -1,12 +1,13 @@
 {
- "built": "2026-12-18T03:14:50Z",
+ "built": "2026-12-22T15:00:29Z",
  "note": "Bet Labs verdicts for wind fills (Sean, 12/17: Bet Labs is the source; a game Bet Labs does not count is not a bet).",
  "past_picks": [
   "2026-11-24 (read-only)",
   "2026-12-17T15:48:45Z",
-  "2026-12-18T03:14:41Z"
+  "2026-12-18T03:14:41Z",
+  "2026-12-22T15:00:21Z"
  ],
- "complete_to": "2026-12-16",
+ "complete_to": "2026-12-21",
  "fills": {
   "00d1a6909745": {
    "rule": "wind1014",
@@ -31,6 +32,20 @@
    "ts": "2026-11-07T15:50:37Z",
    "result": "W",
    "was_lapsed": false,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
+  },
+  "053dd738a126": {
+   "rule": "wind1014_cold",
+   "paper": true,
+   "event_id": "401873126",
+   "game": "Chicago Bears @ Buffalo Bills",
+   "start": "2026-12-20T01:20:00Z",
+   "ts": "2026-12-18T20:00:35Z",
+   "result": "L",
+   "was_lapsed": true,
    "counted": false,
    "wind": null,
    "bl_result": null,
@@ -287,6 +302,20 @@
    "wind": 13,
    "bl_result": "W",
    "src": "Bet Labs past picks: counted at 13 mph"
+  },
+  "4c82e7dab524": {
+   "rule": "wind1014_1h",
+   "paper": true,
+   "event_id": "401873126",
+   "game": "Chicago Bears @ Buffalo Bills",
+   "start": "2026-12-20T01:20:00Z",
+   "ts": "2026-12-18T20:00:35Z",
+   "result": "W",
+   "was_lapsed": true,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
   },
   "54aab40ef739": {
    "rule": "wind1014_1h",
@@ -582,6 +611,20 @@
    "bl_result": null,
    "src": "Bet Labs past picks: not counted"
   },
+  "9c66acb1c74d": {
+   "rule": "wind1014_1h",
+   "paper": true,
+   "event_id": "401873133",
+   "game": "Miami Dolphins @ Green Bay Packers",
+   "start": "2026-12-20T18:00:00Z",
+   "ts": "2026-12-20T12:26:42Z",
+   "result": "W",
+   "was_lapsed": true,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
+  },
   "9e03c237dd77": {
    "rule": "cfb_wind14",
    "paper": true,
@@ -806,6 +849,34 @@
    "bl_result": "L",
    "src": "Bet Labs past picks: counted at 11 mph"
   },
+  "cbb77d68e34f": {
+   "rule": "wind1014",
+   "paper": true,
+   "event_id": "401873133",
+   "game": "Miami Dolphins @ Green Bay Packers",
+   "start": "2026-12-20T18:00:00Z",
+   "ts": "2026-12-20T12:26:42Z",
+   "result": "W",
+   "was_lapsed": true,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
+  },
+  "cedb6e1ee8a3": {
+   "rule": "wind1014",
+   "paper": true,
+   "event_id": "401873128",
+   "game": "Baltimore Ravens @ Pittsburgh Steelers",
+   "start": "2026-12-20T18:00:00Z",
+   "ts": "2026-12-19T15:03:48Z",
+   "result": "W",
+   "was_lapsed": true,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
+  },
   "d8602db666ee": {
    "rule": "wind1014",
    "paper": true,
@@ -917,6 +988,20 @@
    "wind": 17,
    "bl_result": "L",
    "src": "Bet Labs past picks: counted at 17 mph"
+  },
+  "f49fa5e1e0bd": {
+   "rule": "wind1014_1h",
+   "paper": true,
+   "event_id": "401873128",
+   "game": "Baltimore Ravens @ Pittsburgh Steelers",
+   "start": "2026-12-20T18:00:00Z",
+   "ts": "2026-12-19T15:03:48Z",
+   "result": "W",
+   "was_lapsed": true,
+   "counted": false,
+   "wind": null,
+   "bl_result": null,
+   "src": "Bet Labs past picks: not counted"
   },
   "f64537cdd120": {
    "rule": "wind1014_1h",
