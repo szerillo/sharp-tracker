@@ -1,12 +1,12 @@
 {
- "built": "2026-12-22T13:22:25Z",
- "ok": true,
+ "built": "2026-12-22T13:50:48Z",
+ "ok": false,
  "checks": [
   {
    "name": "open system bets all on the board",
-   "ok": true,
+   "ok": false,
    "level": "error",
-   "detail": "13 open, 0 missing"
+   "detail": "13 open, 1 missing: cbb_under_good_over_drop 401911831"
   },
   {
    "name": "no duplicate bets in the records",
@@ -22,9 +22,9 @@
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": false,
-   "level": "error",
-   "detail": "1812 in the records, 4 missing from the tracker"
+   "ok": true,
+   "level": "warn",
+   "detail": "1812 in the records, 0 missing from the tracker"
   },
   {
    "name": "every bet-tracker row has a sport",
