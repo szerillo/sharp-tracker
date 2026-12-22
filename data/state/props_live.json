@@ -1,5 +1,5 @@
 {
- "built": "2026-12-21T23:50:31Z",
+ "built": "2026-12-22T00:02:31Z",
  "record": {
   "n": 191,
   "won": 90,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 93,
+   "n": 95,
    "avg": -0.14,
    "positive": 0
   },
   "clv": {
-   "n": 134,
-   "avg": 1.45,
-   "beat": 123,
+   "n": 136,
+   "avg": 1.46,
+   "beat": 125,
    "by_rule": {
     "anytime td": {
      "n": 45,
@@ -56,9 +56,9 @@
      "moved_ok": false
     },
     "nhl under": {
-     "n": 51,
+     "n": 53,
      "avg": 1.52,
-     "beat": 47,
+     "beat": 49,
      "moved_n": 11,
      "moved_avg": 0.74,
      "moved_ok": false
@@ -81,7 +81,7 @@
     }
    },
    "moved_n": 35,
-   "flat_n": 99,
+   "flat_n": 101,
    "moved_avg": 0.7,
    "moved_ok": true
   }
@@ -111,7 +111,13 @@
    "ev_strict": 1.6,
    "pin_ts": "2026-12-21T23:45:01Z",
    "book_ts": "2026-12-21T23:45:56Z",
-   "flagged": "2026-12-21T23:46:31Z"
+   "flagged": "2026-12-21T23:46:31Z",
+   "close_ts": "2026-12-21T23:58:31Z",
+   "close_line": 1.5,
+   "close_fair": 0.4654,
+   "clv": 1.09,
+   "beat_fair": 0.0,
+   "line_value": 0.0
   },
   {
    "key": "6c5e8b60a463205d64e3a5db96319c13|player_shots_on_goal|Noah Cates|1.5",
@@ -137,7 +143,13 @@
    "ev_strict": 3.6,
    "pin_ts": "2026-12-21T23:45:01Z",
    "book_ts": "2026-12-21T23:45:56Z",
-   "flagged": "2026-12-21T23:46:31Z"
+   "flagged": "2026-12-21T23:46:31Z",
+   "close_ts": "2026-12-21T23:58:31Z",
+   "close_line": 1.5,
+   "close_fair": 0.5954,
+   "clv": 2.07,
+   "beat_fair": 0.0,
+   "line_value": 0.0
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:cb8922b3ac0e004b0dbf29e5bf98509e|player_threes|Darius Acuff Jr.|under",
@@ -298,6 +310,27 @@
      "fair": 0.5053,
      "price": 1.88,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-21T23:50:31Z",
+     "mb": 19.5,
+     "fair": 0.5053,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:54:31Z",
+     "mb": 15.5,
+     "fair": 0.5053,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:58:31Z",
+     "mb": 11.5,
+     "fair": 0.5053,
+     "price": 1.88,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -334,7 +367,7 @@
    },
    "espn": "401910161",
    "close_fair": 0.5053,
-   "close_mb": 23.5,
+   "close_mb": 11.5,
    "clv": -2.66,
    "beat_fair": 0.0
   },
@@ -497,6 +530,27 @@
      "fair": 0.4444,
      "price": 2.24,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:50:31Z",
+     "mb": 19.5,
+     "fair": 0.4444,
+     "price": 2.24,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:54:31Z",
+     "mb": 15.5,
+     "fair": 0.4444,
+     "price": 2.24,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:58:31Z",
+     "mb": 11.5,
+     "fair": 0.4444,
+     "price": 2.24,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -533,7 +587,7 @@
    },
    "espn": "401910161",
    "close_fair": 0.4444,
-   "close_mb": 23.5,
+   "close_mb": 11.5,
    "clv": -1.01,
    "beat_fair": 0.0
   },
@@ -612,6 +666,27 @@
      "fair": 0.4536,
      "price": 2.04,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:50:31Z",
+     "mb": 49.5,
+     "fair": 0.4509,
+     "price": 2.04,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:54:31Z",
+     "mb": 45.5,
+     "fair": 0.4509,
+     "price": 2.04,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-21T23:58:31Z",
+     "mb": 41.5,
+     "fair": 0.4509,
+     "price": 2.02,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -647,10 +722,10 @@
     "why": "only live row on this team in this game so far: 0.5u"
    },
    "espn": "401910162",
-   "close_fair": 0.4536,
-   "close_mb": 53.5,
-   "clv": -3.66,
-   "beat_fair": 0.0,
+   "close_fair": 0.4509,
+   "close_mb": 41.5,
+   "clv": -3.93,
+   "beat_fair": -0.27,
    "scratched": true,
    "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over on Julius Randle's own threes line (Under 1.5 / NO 2+: YES mid 50.0 -> 54.5, KXNBA3PT-26DEC21PORBKN-BKNJRANDLE30-2))"
   }
