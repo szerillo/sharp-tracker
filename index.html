@@ -212,6 +212,21 @@
   .an-empty{font-size:16px;font-weight:700;padding:6px 0}
   .an-chip{display:inline-block;border:2px solid currentColor;border-radius:6px;padding:1px 6px;font-size:12px;font-weight:800;letter-spacing:.03em}
   .an-chip.an-solid{background:var(--rf-black);color:#fff;border-color:var(--rf-black)}
+  /* 12/22 (Sean): EXPERT AGREES badge + paper summary (portal/expert_agree.js). Blue / black / grey + a star-in-circle icon + the words. */
+  .xa{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 5px;padding:4px 9px;border-radius:6px;font-size:13px;line-height:1.25;font-weight:600}
+  .xa-live{background:var(--rf-blue);color:#fff;border:2px solid var(--rf-blue-ink)}
+  .xa-other{background:transparent;color:var(--rf-blue-ink);border:2px dashed var(--rf-grey)}
+  .xa .xa-t{font-weight:900;letter-spacing:.05em} .xa .xa-n{font-weight:800}
+  .xa .xa-p{flex-basis:100%;font-weight:400;font-size:12px;opacity:.95}
+  .xa-compact{display:inline-flex;margin:0 0 4px}
+  .xa-ic{width:15px;height:15px;flex:none}
+  .xa-live .xa-ic{color:#fff} .xa-live .xa-ic path{fill:var(--rf-blue)} .xa-other .xa-ic{color:var(--rf-blue-ink)}
+  .xa-sum{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:9px 12px;border:2px solid var(--rf-blue-ink);border-left-width:8px;border-radius:8px;background:var(--panel,#fff);font-size:14px}
+  .xa-sum .xa-ic{width:20px;height:20px;color:var(--rf-blue);margin-top:1px}
+  .xa-dim{font-size:12px;color:var(--muted,#666);font-weight:400}
+  .xa-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+  .xa-bar button.on{outline:2px solid var(--rf-blue-ink)}
+  tr.xa-row > td{box-shadow:inset 0 2px 0 var(--rf-blue)}
   .an-game{border-top:1px solid var(--border);padding:8px 0}
   .an-game:first-of-type{border-top:0}
   .an-pc{width:100%;border-collapse:collapse;margin-top:6px;font-size:13px}
@@ -254,6 +269,7 @@
   <div id="view"></div>
 </div>
 <script src="portal/act_now.js?v=1220"></script>
+<script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -671,7 +687,8 @@ function sRow(o) {
     <td class="c-size">${o.size || '<span class="dim">—</span>'}</td>
     <td class="c-price">${o.price || '<span class="dim">—</span>'}${restLine(o, started)}${o.link ? `<div class="go">${o.link}</div>` : ''}</td></tr>`;
   const det = `${o.why ? `<div style="margin-bottom:6px"><b>Why it flagged:</b> ${o.why}</div>` : ''}${o.rec ? `<div style="margin-bottom:6px">${o.rec}</div>` : ''}${o.detail || ''}`;
-  return open && more ? head + `<tr class="det"><td colspan="4">${det}</td></tr>` : head;
+  const headX = xaOn() ? ExpertAgree.markRowHtml(window._XAI, head) : head;     // 12/22: EXPERT AGREES badge
+  return open && more ? headX + `<tr class="det"><td colspan="4">${det}</td></tr>` : headX;
 }
 // 11/5 (Sean): in-progress games stay in every section, listed below the upcoming ones
 const mkN = m => { m = String(m || '').toLowerCase(); return /^spreads?$/.test(m) ? 'spread' : /^totals?$/.test(m) ? 'total' : /^(h2h|ml|moneyline)$/.test(m) ? 'ml' : m; };
@@ -680,7 +697,7 @@ const byAction = (x, y) => { const a = rowKey(x), b = rowKey(y); return a[0] - b
 const fOf = r => +((/data-f="(\d+)"/.exec(r) || [])[1] || 0);
 const byNew = (x, y) => fOf(y) - fOf(x) || rowKey(x)[1] - rowKey(y)[1];     // 11/7 (Sean): newest flagged first
 const byTier = (x, y) => { const T = r => ({A: 0, B: 1, C: 2})[(/data-tier="([A-Z])"/.exec(r) || [])[1]] ?? 3; return T(x) - T(y) || rowKey(x)[1] - rowKey(y)[1]; };
-const sTable = (rows, cmp = byAction) => { const up = rows.filter(r => !r.startsWith('<tr class="erow') || !/^<tr[^>]*data-live="1"/.test(r)).sort(cmp), live = rows.filter(r => /^<tr[^>]*data-live="1"/.test(r)).sort(cmp);
+const sTable = (rows, cmp0 = byAction) => { const cmp = xaCmp(cmp0); const up = rows.filter(r => !r.startsWith('<tr class="erow') || !/^<tr[^>]*data-live="1"/.test(r)).sort(cmp), live = rows.filter(r => /^<tr[^>]*data-live="1"/.test(r)).sort(cmp);
   return `<div class="sec"><table class="slipt">${SHEAD}<tbody>${up.join('')}${live.length ? `<tr><td colspan="4" class="small dim" style="padding:8px 6px 2px;border-top:1px solid var(--line)">In progress (${live.length})</td></tr>` : ''}${live.join('')}</tbody></table></div>`; };
 function priceOf(f, g) {
   const fl = `<b>${am(f.price)}</b> <span class="small dim">${VS(f.venue)}</span>`;
@@ -786,9 +803,9 @@ function anActRow(x) {
     ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">good to <b>${toAm(cap)}</b></div>`
     : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">good to <b>${toAm(cap)}</b>${x.fam === 'props' ? ' <span class="dim">(exchange, fee in)</span>' : ''}</div>`;
   const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
-  return `<tr class="erow" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
+  return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
-    <td class="an-bet">${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div></td>
+    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div></td>
     <td class="an-s">${x.fam === 'experts' ? '<span class="small">sized by the expert job<br>(expert_stake)</span>' : unitText(UNIT * (x.size || 0), p)}</td>
     <td class="an-p">${price}</td>
     <td class="an-x"><button class="an-skip" data-id="${esc(x.id)}" data-start="${esc(x.start)}" title="${x.auto ? 'Hides it from ACT NOW on this device only. The auto-placer still places it.' : 'Hide from ACT NOW on this device (you decided not to bet it). Nothing else changes.'}" onclick="anSkip(this.dataset.id,this.dataset.start,true)">${x.auto ? 'Hide' : 'Skip'}</button></td></tr>`;
@@ -796,7 +813,7 @@ function anActRow(x) {
 function anNotRow(x, unskip) {
   return `<tr class="erow" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="0" data-rank="3" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
-    <td class="an-bet"><b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')}</div><div class="small">${esc(x.reason || '')}</div></td>
+    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x), {compact: true}) : ''}<b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')}</div><div class="small">${esc(x.reason || '')}</div></td>
     <td class="an-s">${x.size ? `<span class="dim">${x.size}u</span>` : ''}</td>
     <td class="an-p">${x.price ? `${toAm(x.price)} <span class="small dim">${VS(x.venue || '')}</span>` : ''}</td>
     <td class="an-x">${unskip ? `<button class="an-skip" data-id="${esc(x.id)}" onclick="anSkip(this.dataset.id,'',false)">Undo skip</button>` : ''}</td></tr>`;
@@ -816,7 +833,7 @@ function anLanes(fam, lanes) {
   return `<div class="an-grp">${AN_FAM[fam]} <span class="dim">(${n})</span></div>` + L.map(g => {
     const key = `_anl_${fam}_${g.lane}`.replace(/[^\w]/g, '_');
     const why = Object.entries(g.why).sort((a, b) => b[1] - a[1]).map(([w, c]) => `${esc(w)}${c > 1 ? ` ×${c}` : ''}`).join(' · ');
-    return `<details class="an-lane" data-notbet="1" ${window[key] ? 'open' : ''} ontoggle="window['${key}']=this.open"><summary>${anLaneFlag(g)} <b>${esc(g.words)}</b> <span class="small">${g.rows.length} flag${g.rows.length === 1 ? '' : 's'}</span> <span class="an-why">${why}</span></summary>
+    return `<details class="an-lane" data-notbet="1" ${window[key] ? 'open' : ''} ontoggle="window['${key}']=this.open"><summary>${anLaneFlag(g)} <b>${esc(g.words)}</b> <span class="small">${g.rows.length} flag${g.rows.length === 1 ? '' : 's'}</span>${(n => n ? ` <span class="xa xa-other xa-compact" data-xa="1">${ExpertAgree.ICON}<span class="xa-t">EXPERT AGREES:</span> <span class="xa-n">${n} row${n === 1 ? '' : 's'}</span></span>` : '')(xaOn() ? g.rows.filter(xaItem).length : 0)} <span class="an-why">${why}</span></summary>
       <table class="an-t"><tbody>${g.rows.sort((a, b) => Date.parse(a.start) - Date.parse(b.start)).map(x => anNotRow(x)).join('')}</tbody></table></details>`; }).join('');
 }
 function anComing(M) {
@@ -833,12 +850,26 @@ function anComing(M) {
     return `<div class="an-game"><div><b>${TM(g.start)}</b> ${anSport('nba')} <b>${esc(g.game)}</b> · ${anMin(g.start)} ${spot}</div>
       <div class="small">${chip} <span class="dim">pre-check ${TM(g.precheck_at)} · confirm ${TM(g.confirm_at)} · lanes: ${esc((g.lanes || []).map(l => LW[l] || l).join(', ') || 'none live')}</span></div>${rows}</div>`; }).join('');
 }
+// 12/22 (Sean): EXPERT AGREES (portal/expert_agree.js, data/state/expert_agree.json from tools/betting/consensus_log.py). Display only.
+// _xaTop (default on): rows with an expert on the same side sort to the top of every list; the order is otherwise unchanged.
+if (window._xaTop === undefined) window._xaTop = true;
+const xaOn = () => !!(window.ExpertAgree && window._XAI);
+const xaItem = x => !x || !xaOn() ? null : (x.r && x.r.id != null ? ExpertAgree.forRow(window._XAI, x.r) : null) || ExpertAgree.forKey(window._XAI, x.ev, (x.r || {}).market, x.side);
+const xaRowHas = h => /data-xarow="1"/.test(h);
+const xaCmp = cmp => (x, y) => (window._xaTop ? (xaRowHas(y) ? 1 : 0) - (xaRowHas(x) ? 1 : 0) : 0) || cmp(x, y);
+function xaTop() {
+  if (!window.ExpertAgree || !window._XA) return '';
+  const n = Object.keys(window._XA.rows || {}).length;
+  return ExpertAgree.summary(window._XA) + `<div class="xa-bar"><span class="small"><b>Expert agrees</b> (${n} row${n === 1 ? '' : 's'}):</span><span class="tabs inline"><button class="${_xaTop ? 'on' : ''}" onclick="_xaTop=true;draw()">Show them first</button><button class="${_xaTop ? '' : 'on'}" onclick="_xaTop=false;draw()">Normal order</button></span></div>`;
+}
 function actBoard() {
   if (!window.ActNow) return '<div class="banner">The action board script did not load; open the Detailed view.</div>';
   const sk = anSkipped();
   let M; try { M = ActNow.build({BL, PL: window._PL, CV: window._CV, PC: window._PC, EX: window._EX || [], now: Date.now(), skipped: new Set(Object.keys(sk)), tennisPaused: true, rules: SY && SY.rules}); }
   catch (e) { return `<div class="banner red">The action board could not read today's files (${esc(String(e))}); open the Detailed view.</div>`; }
   window._actNow = M.act;
+  if (xaOn()) { for (const f of Object.keys(M.act)) M.act[f] = ExpertAgree.topFirst(M.act[f], xaItem, _xaTop);
+    for (const o of Object.values(M.notbet)) for (const g of Object.values(o)) g.rows = ExpertAgree.topFirst(g.rows, xaItem, _xaTop); }
   const fams = ['systems', 'sharp', 'props', 'experts'];
   const nxt = M.nextCheck ? `Next scheduled check: ${esc(M.nextCheck.what)} for ${esc(M.nextCheck.game)} at ${TM(new Date(M.nextCheck.t).toISOString())}.` : 'Next scheduled check: systems and sharp flags are re-read every 10 to 20 minutes; props flag 60 minutes before each start.';
   const EXN = '<div class="small dim">Experts: Koerner and Carty picks from the logged Action feed (updated a few times a day; Turvey is not in that feed). The Bets chat is the source of truth for expert tails.</div>';
@@ -1358,7 +1389,7 @@ function renderToday() {
   }
   const cardBoth = placed.both.map(noAct), cardSys = placed.sys.map(noAct), cardSharp = placed.sharp.map(noAct);
   if (!['time', 'new'].includes(window._cs)) window._cs = 'time';
-  const cardCmp = _cs === 'new' ? byNew : byAction;
+  const cardCmp = xaCmp(_cs === 'new' ? byNew : byAction);     // 12/22: expert-agree rows first within each tier when that sort is on
   const cardSort = `<span class="tabs inline"><span class="small dim" style="margin-right:4px">Sort</span>${[['time', 'Game time'], ['new', 'Newest']].map(([k, l]) => `<button class="${_cs === k ? 'on' : ''}" onclick="_cs='${k}';draw()">${l}</button>`).join('')}</span>`;
   const tierOfRow = r => (/data-tier="([A-Z])"/.exec(r) || [])[1] || '';
   const cardTable = (rows, word) => { const G = ['A', 'B', 'C', ''].map(t => [t, rows.filter(r => (['A', 'B', 'C'].includes(tierOfRow(r)) ? tierOfRow(r) : '') === t).sort(cardCmp)]).filter(x => x[1].length);
@@ -1398,7 +1429,7 @@ function renderToday() {
     ${NOT[_nb].length ? sTable(NOT[_nb]) : `<div class="small dim">Nothing here right now.</div>`}`;
   // 12/20 (Sean): the action view is the default; the detailed board below is one tap away, unchanged
   if (!['act', 'full'].includes(window._view)) window._view = 'act';
-  const viewBar = `<div class="an-view tabs inline"><button class="${_view === 'act' ? 'on' : ''}" onclick="_view='act';draw()">Action view</button><button class="${_view === 'full' ? 'on' : ''}" onclick="_view='full';draw()">Detailed view</button></div>`;
+  const viewBar = xaTop() + `<div class="an-view tabs inline"><button class="${_view === 'act' ? 'on' : ''}" onclick="_view='act';draw()">Action view</button><button class="${_view === 'full' ? 'on' : ''}" onclick="_view='full';draw()">Detailed view</button></div>`;
   if (_view === 'act') return viewBar + actBoard();
   return viewBar + secFilter(`<div class="controls topbar">${whenBar(inSport)} ${sportBar(inWhen)} ${secBar}</div>${summary.replace('__NSIG__', `${strong.length} sharp signal${strong.length === 1 ? '' : 's'}`).replace('__NSIGN__', strong.length)}
     ${cardHtml}
@@ -2143,13 +2174,14 @@ async function load() {
     window._J = J;
     const SIDE = ['data/state/edges.json', 'data/state/moves.json', 'data/state/system_fires.json', 'data/state/flow_live.json', 'data/state/tennis_watch.json',
       'data/state/mma_steam.json', 'data/state/kalshi_flow.json', 'data/state/stale_live.json', 'data/state/props_live.json', 'data/state/curve_live.json',
-      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/props_precheck.json'];
+      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/props_precheck.json', 'data/state/expert_agree.json'];
     const fresh = window._SIDE && window._SIDE.sha === window._MAIN.sha && Date.now() - window._SIDE.t < 120000;
     const [d0, side] = await Promise.all([J(u), fresh ? Promise.resolve(window._SIDE.v) : Promise.all(SIDE.map(J))]);
     if (!fresh) window._SIDE = {t: Date.now(), v: side, sha: window._MAIN.sha};
     if (!d0) throw new Error('no data');
     D = d0;
-    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC] = side;
+    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC, window._XA] = side;
+    window._XAI = window.ExpertAgree ? ExpertAgree.index(window._XA) : null;     // 12/22: EXPERT AGREES badge (display only)
     // 12/20: Koerner / Carty / Turvey picks for ACT NOW (experts group); a jsonl file, refetched with the other side files
     if (!fresh || !window._EX) { const tx = await fetch(RAW + 'data/experts/picks.jsonl', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');
       window._EX = tx.split('\n').map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean); }
