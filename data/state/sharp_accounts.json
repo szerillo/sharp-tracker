@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T16:05:21Z",
+ "built": "2026-12-22T16:13:34Z",
  "rows": [
   {
    "cond": "0x017c5f8e8f324d3918605e48da5bec6ee6000000000000000000000000000000",
@@ -275,6 +275,51 @@
      "Caesars": 0.6,
      "FD": 0.6032,
      "Kalshi": 0.6069
+    }
+   }
+  },
+  {
+   "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
+   "slug": "nba-cha-orl-2026-12-23",
+   "title": "Hornets vs. Magic",
+   "mtype": "ml",
+   "start": "2026-12-24T00:00:00Z",
+   "bet": "Magic ML",
+   "side": "Magic",
+   "flagged": "2026-12-22T04:49:06Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 223,
+   "paid": 0.52,
+   "ask": 0.57,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-cha-orl-2026-12-23",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910173",
+   "sport": "nba",
+   "league": null,
+   "away": "CHA",
+   "home": "ORL",
+   "away_name": "Charlotte Hornets",
+   "home_name": "Orlando Magic",
+   "game_start": "2026-12-24T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-22T15:05:41Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.5524,
+     "Kalshi": 0.5574
     }
    }
   },
@@ -623,60 +668,6 @@
    }
   },
   {
-   "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
-   "slug": "nba-cha-orl-2026-12-23",
-   "title": "Hornets vs. Magic",
-   "mtype": "ml",
-   "start": "2026-12-24T00:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-12-22T04:49:06Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 223,
-   "paid": 0.52,
-   "ask": 0.57,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cha-orl-2026-12-23",
-   "other": null,
-   "kalshi_against": {
-    "move": 6.0,
-    "now": 47.0,
-    "state": "held"
-   },
-   "logged": true,
-   "event_id": "401910173",
-   "sport": "nba",
-   "league": null,
-   "away": "CHA",
-   "home": "ORL",
-   "away_name": "Charlotte Hornets",
-   "home_name": "Orlando Magic",
-   "game_start": "2026-12-24T00:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-22T15:05:41Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.5524,
-     "Kalshi": 0.5574
-    }
-   }
-  },
-  {
    "cond": "0x0106315973d74e132f2cf6bc39151f62b7000000000000000000000000000000",
    "slug": "nba-den-lal-2026-12-23",
    "title": "Nuggets vs. Lakers",
@@ -697,8 +688,8 @@
    "link": "https://polymarket.us/event/nba-den-lal-2026-12-23",
    "other": null,
    "kalshi_against": {
-    "move": 4.5,
-    "now": 66.0,
+    "move": 4.0,
+    "now": 65.5,
     "state": "reversed"
    },
    "logged": true,
@@ -935,6 +926,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 320
+   }
+  },
+  "401909794|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 2595
    }
   },
   "401911833|total": {
