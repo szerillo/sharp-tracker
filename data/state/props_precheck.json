@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T03:29:44Z",
+ "built": "2026-12-22T03:34:00Z",
  "info_only": true,
  "lines": {
   "t": "2026-12-22T03:17:44Z",
@@ -28,26 +28,6 @@
  },
  "queue": [
   {
-   "event_id": "401910163",
-   "game": "Chicago Bulls @ Miami Heat",
-   "home": "Miami Heat",
-   "away": "Chicago Bulls",
-   "start": "2026-12-22T00:30:00Z",
-   "b2b": {
-    "home": true,
-    "away": false
-   },
-   "favorite": "home",
-   "dog": "away",
-   "spot": "B2B",
-   "lanes": [
-    "nba_reb_under_star_home_or_dog",
-    "nba_threes_under_gap"
-   ],
-   "precheck_at": "2026-12-21T23:00:00Z",
-   "confirm_at": "2026-12-21T23:30:00Z"
-  },
-  {
    "event_id": "401910164",
    "game": "Phoenix Suns @ Minnesota Timberwolves",
    "home": "Minnesota Timberwolves",
@@ -55,48 +35,6 @@
    "start": "2026-12-22T01:00:00Z",
    "b2b": {
     "home": false,
-    "away": true
-   },
-   "favorite": "home",
-   "dog": "away",
-   "spot": "B2B underdog",
-   "lanes": [
-    "nba_threes_under_dog_b2b",
-    "nba_reb_under_star_home_or_dog",
-    "nba_threes_under_gap"
-   ],
-   "precheck_at": "2026-12-21T23:30:00Z",
-   "confirm_at": "2026-12-22T00:00:00Z"
-  },
-  {
-   "event_id": "401910165",
-   "game": "Memphis Grizzlies @ New Orleans Pelicans",
-   "home": "New Orleans Pelicans",
-   "away": "Memphis Grizzlies",
-   "start": "2026-12-22T01:00:00Z",
-   "b2b": {
-    "home": true,
-    "away": true
-   },
-   "favorite": "away",
-   "dog": "home",
-   "spot": "B2B underdog",
-   "lanes": [
-    "nba_threes_under_dog_b2b",
-    "nba_reb_under_star_home_or_dog",
-    "nba_threes_under_gap"
-   ],
-   "precheck_at": "2026-12-21T23:30:00Z",
-   "confirm_at": "2026-12-22T00:00:00Z"
-  },
-  {
-   "event_id": "401910166",
-   "game": "Milwaukee Bucks @ San Antonio Spurs",
-   "home": "San Antonio Spurs",
-   "away": "Milwaukee Bucks",
-   "start": "2026-12-22T01:00:00Z",
-   "b2b": {
-    "home": true,
     "away": true
    },
    "favorite": "home",
