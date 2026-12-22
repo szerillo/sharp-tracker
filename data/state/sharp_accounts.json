@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T19:58:15Z",
+ "built": "2026-12-22T20:06:02Z",
  "rows": [
   {
    "cond": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
@@ -266,53 +266,6 @@
     "fair": null,
     "q": {
      "Novig": 0.5724
-    }
-   }
-  },
-  {
-   "cond": "0x016a64deae33c1ad85470bd7b20614dc44000000000000000000000000000000",
-   "slug": "nba-dal-gsw-2026-12-22",
-   "title": "Mavericks vs. Warriors",
-   "mtype": "ml",
-   "start": "2026-12-23T03:30:00Z",
-   "bet": "Warriors ML",
-   "side": "Warriors",
-   "flagged": "2026-12-21T10:39:47Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 43,
-   "usd": 2954,
-   "paid": 0.54,
-   "ask": 0.58,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910171",
-   "sport": "nba",
-   "league": null,
-   "away": "DAL",
-   "home": "GS",
-   "away_name": "Dallas Mavericks",
-   "home_name": "Golden State Warriors",
-   "game_start": "2026-12-23T03:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.5783,
-   "inside_fair": false,
-   "books": {
-    "at": "2026-12-22T19:02:09Z",
-    "fair": 0.5783,
-    "q": {
-     "Novig": 0.5873,
-     "Caesars": 0.5918,
-     "DK": 0.5984,
-     "FD": 0.6032
     }
    }
   },
@@ -706,6 +659,50 @@
    }
   },
   {
+   "cond": "0x016a64deae33c1ad85470bd7b20614dc44000000000000000000000000000000",
+   "slug": "nba-dal-gsw-2026-12-22",
+   "title": "Mavericks vs. Warriors",
+   "mtype": "ml",
+   "start": "2026-12-23T03:30:00Z",
+   "bet": "Warriors ML",
+   "side": "Warriors",
+   "flagged": "2026-12-21T10:39:47Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 43,
+   "usd": 2954,
+   "paid": 0.54,
+   "ask": 0.58,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-dal-gsw-2026-12-22",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 43,
+    "usd": 3759,
+    "first": "2026-12-22T19:58:02Z"
+   },
+   "exit_bid": 0.57,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910171",
+   "sport": "nba",
+   "league": null,
+   "away": "DAL",
+   "home": "GS",
+   "away_name": "Dallas Mavericks",
+   "home_name": "Golden State Warriors",
+   "game_start": "2026-12-23T03:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.5783,
+   "inside_fair": false,
+   "books": null
+  },
+  {
    "cond": "0x0106315973d74e132f2cf6bc39151f62b7000000000000000000000000000000",
    "slug": "nba-den-lal-2026-12-23",
    "title": "Nuggets vs. Lakers",
@@ -775,7 +772,7 @@
    "best_rank": 49,
    "usd": 1500,
    "paid": 0.6,
-   "ask": 0.59,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-tb-atl-2026-12-27",
    "other": null,
@@ -910,6 +907,11 @@
     "n": 1,
     "best_rank": 43,
     "usd": 2954
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 43,
+    "usd": 3759
    }
   },
   "401910171|spread": {
@@ -973,13 +975,6 @@
     "n": 1,
     "best_rank": 132,
     "usd": 470
-   }
-  },
-  "401925635|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 153
    }
   },
   "401926139|total": {
