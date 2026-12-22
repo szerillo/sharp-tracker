@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T03:22:50Z",
+ "built": "2026-12-22T03:38:02Z",
  "rows": [
   {
    "cond": "0x015cd9085203665636a05d06bd540a3f12000000000000000000000000000000",
@@ -305,16 +305,7 @@
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.5095,
-   "books": {
-    "at": "2026-12-22T01:24:43Z",
-    "fair": 0.517,
-    "q": {
-     "Novig": 0.5275,
-     "Kalshi": 0.5375,
-     "DK": 0.5413,
-     "FD": 0.5455
-    }
-   }
+   "books": null
   },
   {
    "cond": "0x01e2c1b07b5b672dc428513df0f74332f6000000000000000000000000000000",
@@ -348,20 +339,58 @@
    "game_start": "2026-12-22T03:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
-   "fair_board": 0.3974,
+   "fair_board": 0.4007,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-22T01:24:43Z",
-    "fair": 0.3974,
+    "at": "2026-12-22T02:25:30Z",
+    "fair": 0.4007,
     "q": {
-     "Novig": 0.4072,
+     "Novig": 0.4122,
      "Kalshi": 0.4168,
      "Caesars": 0.4202,
-     "FD": 0.4202
+     "DK": 0.4237
     }
    }
+  },
+  {
+   "cond": "0x01ac47f4542da2ca217f3bf81208977c1c000000000000000000000000000000",
+   "slug": "nba-den-lac-2026-12-21",
+   "title": "Nuggets vs. Clippers",
+   "mtype": "total",
+   "start": "2026-12-22T03:30:00Z",
+   "bet": "Under 231.5",
+   "side": "Under",
+   "flagged": "2026-12-22T03:24:35Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 115,
+   "usd": 2260,
+   "paid": 0.506,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-den-lac-2026-12-21",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401910168",
+   "sport": "nba",
+   "league": null,
+   "away": "DEN",
+   "home": "LAC",
+   "away_name": "Denver Nuggets",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-22T03:30Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x017c5f8e8f324d3918605e48da5bec6ee6000000000000000000000000000000",
@@ -403,11 +432,11 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-22T02:09:46Z",
+    "at": "2026-12-22T02:26:29Z",
     "fair": null,
     "q": {
-     "Kalshi": 0.5075,
-     "Novig": 0.5075
+     "Novig": 0.5025,
+     "Kalshi": 0.5075
     }
    }
   },
@@ -448,11 +477,11 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-22T02:09:46Z",
+    "at": "2026-12-22T02:26:29Z",
     "fair": null,
     "q": {
      "Novig": 0.5574,
-     "Kalshi": 0.5673
+     "Kalshi": 0.5772
     }
    }
   },
@@ -572,7 +601,7 @@
    "fair_board": 0.7547,
    "inside_fair": true,
    "books": {
-    "at": "2026-12-22T02:09:46Z",
+    "at": "2026-12-22T02:27:13Z",
     "fair": 0.7547,
     "q": {
      "Novig": 0.7605,
@@ -864,8 +893,8 @@
     "clv": 0.0
    }
   },
-  "n": 898,
-  "won": 445,
+  "n": 899,
+  "won": 446,
   "units": -15.13,
   "by_grade": {
    "A": {
@@ -881,29 +910,20 @@
     "clv": -0.84
    },
    "watch": {
-    "n": 123,
-    "won": 57,
+    "n": 124,
+    "won": 58,
     "units": -2.09,
-    "clv": -0.23
+    "clv": -0.22
    }
   },
-  "units_1u": -18.61,
+  "units_1u": -17.53,
   "clv": -0.17,
   "n_venue": 506,
   "units_venue": -6.01,
   "clv_venue": 0.86,
   "clv_poly_same": -0.39
  },
- "sys_tags": {
-  "401910168:nba_momentum:total": {
-   "with": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 898
-   },
-   "against": null
-  }
- },
+ "sys_tags": {},
  "by_event": {
   "401873140|ml": {
    "away": {
@@ -917,20 +937,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 271
-   }
-  },
-  "401910168|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 898
-   }
-  },
-  "401910168|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 174
    }
   },
   "401910169|ml": {
