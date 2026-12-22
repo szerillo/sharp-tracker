@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T21:04:17Z",
+ "built": "2026-12-22T21:12:51Z",
  "rows": [
   {
    "cond": "0x01dc7d4ca6c8feaf85fdf94f1dc27e9325000000000000000000000000000000",
@@ -570,51 +570,6 @@
    }
   },
   {
-   "cond": "0x01569c2529c2b7692efd04d1db1962662c000000000000000000000000000000",
-   "slug": "nba-gsw-lac-2026-12-23",
-   "title": "Warriors vs. Clippers",
-   "mtype": "ml",
-   "start": "2026-12-24T03:30:00Z",
-   "bet": "Clippers ML",
-   "side": "Clippers",
-   "flagged": "2026-12-21T05:18:53Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 104,
-   "usd": 493,
-   "paid": 0.472,
-   "ask": 0.41,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-gsw-lac-2026-12-23",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910186",
-   "sport": "nba",
-   "league": null,
-   "away": "GS",
-   "home": "LAC",
-   "away_name": "Golden State Warriors",
-   "home_name": "LA Clippers",
-   "game_start": "2026-12-24T03:30Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-22T20:06:38Z",
-    "fair": null,
-    "q": {
-     "Kalshi": 0.5673,
-     "Novig": 0.5674
-    }
-   }
-  },
-  {
    "cond": "0x01c2975dab243391bcf5e7672deb18948d000000000000000000000000000000",
    "slug": "nfl-hou-phi-2026-12-25",
    "title": "Texans vs. Eagles",
@@ -695,7 +650,12 @@
    "home_name": "Seattle Seahawks",
    "game_start": "2026-12-26T01:15Z",
    "side_std": "home",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "A",
    "fair_board": null,
@@ -924,6 +884,60 @@
     "q": {
      "Kalshi": 0.3659,
      "Novig": 0.3669
+    }
+   }
+  },
+  {
+   "cond": "0x01569c2529c2b7692efd04d1db1962662c000000000000000000000000000000",
+   "slug": "nba-gsw-lac-2026-12-23",
+   "title": "Warriors vs. Clippers",
+   "mtype": "ml",
+   "start": "2026-12-24T03:30:00Z",
+   "bet": "Clippers ML",
+   "side": "Clippers",
+   "flagged": "2026-12-21T05:18:53Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 104,
+   "usd": 493,
+   "paid": 0.472,
+   "ask": 0.42,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-gsw-lac-2026-12-23",
+   "other": null,
+   "kalshi_against": {
+    "move": 7.5,
+    "now": 60.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910186",
+   "sport": "nba",
+   "league": null,
+   "away": "GS",
+   "home": "LAC",
+   "away_name": "Golden State Warriors",
+   "home_name": "LA Clippers",
+   "game_start": "2026-12-24T03:30Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-22T20:06:38Z",
+    "fair": null,
+    "q": {
+     "Kalshi": 0.5673,
+     "Novig": 0.5674
     }
    }
   },
