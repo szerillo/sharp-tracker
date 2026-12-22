@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T16:13:34Z",
+ "built": "2026-12-22T16:22:30Z",
  "rows": [
   {
    "cond": "0x017c5f8e8f324d3918605e48da5bec6ee6000000000000000000000000000000",
@@ -720,6 +720,62 @@
      "Kalshi": 0.3557
     }
    }
+  },
+  {
+   "cond": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
+   "slug": "nfl-tb-atl-2026-12-27",
+   "title": "Buccaneers vs. Falcons",
+   "mtype": "ml",
+   "start": "2026-12-27T18:00:00Z",
+   "bet": "Buccaneers ML",
+   "side": "Buccaneers",
+   "flagged": "2026-12-22T16:20:30Z",
+   "why": "a top-50 account",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 49,
+   "usd": 1500,
+   "paid": 0.6,
+   "ask": 0.62,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-tb-atl-2026-12-27",
+   "other": null,
+   "kalshi_against": {
+    "move": 6.5,
+    "now": 40.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401873146",
+   "sport": "nfl",
+   "league": null,
+   "away": "TB",
+   "home": "ATL",
+   "away_name": "Tampa Bay Buccaneers",
+   "home_name": "Atlanta Falcons",
+   "game_start": "2026-12-27T18:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.6014,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-22T15:05:41Z",
+    "fair": 0.6014,
+    "q": {
+     "Novig": 0.6122,
+     "Caesars": 0.6139,
+     "DK": 0.6139,
+     "Kalshi": 0.6267
+    }
+   }
   }
  ],
  "record": {
@@ -781,6 +837,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 271
+   }
+  },
+  "401873146|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 49,
+    "usd": 1500
    }
   },
   "401910169|ml": {
