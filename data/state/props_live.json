@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T23:07:02Z",
+ "built": "2026-12-22T23:11:02Z",
  "record": {
   "n": 197,
   "won": 91,
@@ -86,7 +86,46 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "pl:afc1846227e47a2697530a805bc28b0f|player_assists|Bryan Rust|0.5|over",
+   "lane": "nhl_assists_gap",
+   "tier": "live",
+   "live": true,
+   "sport": "nhl",
+   "odds_id": "afc1846227e47a2697530a805bc28b0f",
+   "game": "Buffalo Sabres @ Pittsburgh Penguins",
+   "start": "2026-12-23T00:10:00Z",
+   "market": "player_assists",
+   "player": "Bryan Rust",
+   "line": 0.5,
+   "side": "over",
+   "book": "Caesars",
+   "price": 2.6,
+   "fair": 0.4119,
+   "ev": 7.1,
+   "pin_over": 2.27,
+   "pin_under": 1.59,
+   "pin_ts": "2026-12-22T23:10:17Z",
+   "book_ts": "2026-12-22T23:10:16Z",
+   "flagged": "2026-12-22T23:11:02Z",
+   "ev_shin": 5.5,
+   "fair_power": 0.4024,
+   "ev_strict": 4.6,
+   "fresh": true,
+   "stale_why": null,
+   "espn": "401892986",
+   "nhl_ctx": {
+    "pos": "F",
+    "side": "home",
+    "team": "PIT",
+    "b2b": false,
+    "src": "espn roster + data/nhl/schedule.json",
+    "t": "2026-12-22T23:11:02Z"
+   },
+   "size_u": 0.25
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
