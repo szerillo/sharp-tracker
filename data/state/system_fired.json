@@ -17283,10 +17283,23 @@
 "edge_pts": null,
 "why": "Novig home side mid 0.268 inside T-1.0h; audit band 20-35c"
 },
+"401873155:nfl_fade_fav_bye": {
+"tag": "nfl_fade_fav_bye",
+"fill_id": "e95d2000f2ac",
+"ts": "2026-12-22T02:00:49Z",
+"market": "spread",
+"side": "away",
+"line": 6.5,
+"venue": "Novig",
+"price": -131,
+"fair": 0.52483,
+"edge_pts": -4.26,
+"why": "DET (favourite) off 8 days: dog NYG"
+},
 "401910167:nba_momentum:total": {
 "tag": "nba_momentum",
-"fill_id": "a523eda5da12",
-"ts": "2026-12-22T01:37:49Z",
+"fill_id": "fdb78020b901",
+"ts": "2026-12-22T02:00:49Z",
 "market": "total",
 "side": "over",
 "line": 231.5,
@@ -17295,5 +17308,18 @@
 "fair": 0.50419,
 "edge_pts": -1.83,
 "why": "Novig total mid 0.463 at T-6h -> 0.508 now (+4.5c); continuation (audit section 3, NBA only)"
+},
+"401910168:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "70b4890abea2",
+"ts": "2026-12-22T02:00:49Z",
+"market": "total",
+"side": "under",
+"line": 229.5,
+"venue": "Novig",
+"price": -101,
+"fair": 0.4885,
+"edge_pts": -1.4,
+"why": "Novig total mid 0.552 at T-6h -> 0.515 now (-3.7c); continuation (audit section 3, NBA only)"
 }
 }
