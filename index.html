@@ -859,7 +859,7 @@ const xaRowHas = h => /data-xarow="1"/.test(h);
 const xaCmp = cmp => (x, y) => (window._xaTop ? (xaRowHas(y) ? 1 : 0) - (xaRowHas(x) ? 1 : 0) : 0) || cmp(x, y);
 function xaTop() {
   if (!window.ExpertAgree || !window._XA) return '';
-  const n = Object.keys(window._XA.rows || {}).length;
+  const now = Date.now(), n = Object.values(window._XA.rows || {}).filter(e => !e.start || Date.parse(e.start) > now - 4 * 3.6e6).length;
   return ExpertAgree.summary(window._XA) + `<div class="xa-bar"><span class="small"><b>Expert agrees</b> (${n} row${n === 1 ? '' : 's'}):</span><span class="tabs inline"><button class="${_xaTop ? 'on' : ''}" onclick="_xaTop=true;draw()">Show them first</button><button class="${_xaTop ? '' : 'on'}" onclick="_xaTop=false;draw()">Normal order</button></span></div>`;
 }
 function actBoard() {
@@ -1428,7 +1428,7 @@ function renderToday() {
     <div class="controls" style="margin:0 0 6px">${nbChips} <span class="small dim">${NL[_nb][1]}</span></div>
     ${NOT[_nb].length ? sTable(NOT[_nb]) : `<div class="small dim">Nothing here right now.</div>`}`;
   // 12/20 (Sean): the action view is the default; the detailed board below is one tap away, unchanged
-  if (!['act', 'full'].includes(window._view)) window._view = 'act';
+  if (!['act', 'full'].includes(window._view)) window._view = new URLSearchParams(location.search).get('view') === 'full' ? 'full' : 'act';     // 12/22: ?view=full opens the Detailed view (link / screenshot)
   const viewBar = xaTop() + `<div class="an-view tabs inline"><button class="${_view === 'act' ? 'on' : ''}" onclick="_view='act';draw()">Action view</button><button class="${_view === 'full' ? 'on' : ''}" onclick="_view='full';draw()">Detailed view</button></div>`;
   if (_view === 'act') return viewBar + actBoard();
   return viewBar + secFilter(`<div class="controls topbar">${whenBar(inSport)} ${sportBar(inWhen)} ${secBar}</div>${summary.replace('__NSIG__', `${strong.length} sharp signal${strong.length === 1 ? '' : 's'}`).replace('__NSIGN__', strong.length)}

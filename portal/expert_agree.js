@@ -45,10 +45,10 @@
     const u = s.units != null ? (s.units >= 0 ? '+' : '') + s.units.toFixed(1) + 'u' : '—';
     const roi = s.roi_pct != null ? (s.roi_pct >= 0 ? '+' : '') + s.roi_pct.toFixed(1) + '%' : '—';
     const clv = s.clv_avg_pts != null ? `CLV ${(s.clv_avg_pts >= 0 ? '+' : '') + s.clv_avg_pts.toFixed(1)} pts` + (s.clv_90 ? ` <span class="xa-dim">(90% range ${s.clv_90[0] >= 0 ? '+' : ''}${s.clv_90[0].toFixed(2)} to ${s.clv_90[1] >= 0 ? '+' : ''}${s.clv_90[1].toFixed(2)}, ${s.clv_n} with a close)</span>` : '') : 'CLV —';
-    const n = Object.keys(XA.rows || {}).length;
+    const now = Date.now(), n = Object.values(XA.rows || {}).filter(e => !e.start || Date.parse(e.start) > now - 4 * 3.6e6).length;     // games still on the board (it drops them 4 h after the start)
     const bar = s.bar === 'PASSES' ? `passed the pre-set bar (${s.bar_n}+ graded, CLV range above 0)` : `collecting to ${s.bar_n} graded (pre-set bar: ${s.bar_n} graded and the CLV range above 0)`;
     return `<div class="xa-sum" role="note" aria-label="System plus expert agreement, paper track">${ICON}<div><b>System + expert agreement (paper):</b> ${s.w}-${s.l}${s.p ? '-' + s.p : ''}, ${u}, ${roi}, ${clv}, ${s.graded} graded${s.since ? ` since ${esc(s.since)}` : ''}, ${bar}.
-      <div class="xa-dim">Paper track only, not counted in the record and not a lane: it never changes what gets bet or the size. ${n} board row${n === 1 ? '' : 's'} carry the badge now; expert picks as of ${esc(XA.experts_fetched || XA.built || '?')}.</div></div></div>`;
+      <div class="xa-dim">Paper track only, not counted in the record and not a lane: it never changes what gets bet or the size. ${n} open board row${n === 1 ? '' : 's'} carry the badge now; expert picks as of ${esc(XA.experts_fetched || XA.built || '?')}.</div></div></div>`;
   }
   // stable: rows with an agreement first when on, order kept otherwise
   function topFirst(list, has, on) {

@@ -67,7 +67,7 @@ class ExpertAgreeJS(unittest.TestCase):
     def test_summary_line(self):
         s = re.sub(r'\s+', ' ', self.o['summary'])
         for w in ('System + expert agreement (paper):', '26-14, +9.4u, +23.4%, CLV +2.3 pts', '90% range +1.03 to +3.58', '40 graded',
-                  'collecting to 100 graded', 'not counted in the record', 'never changes what gets bet or the size', '3 board rows'):
+                  'collecting to 100 graded', 'not counted in the record', 'never changes what gets bet or the size', '3 open board rows'):
             self.assertIn(w, s)
         self.assertEqual(self.o['summaryNone'], '')
 
