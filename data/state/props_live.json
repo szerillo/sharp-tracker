@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T00:16:31Z",
+ "built": "2026-12-22T00:20:31Z",
  "record": {
   "n": 191,
   "won": 90,
@@ -198,6 +198,37 @@
    "pin_ts": "2026-12-22T00:16:19Z",
    "book_ts": "2026-12-22T00:15:58Z",
    "flagged": "2026-12-22T00:16:31Z"
+  },
+  {
+   "key": "5a32e711737a0a8e2e2e1882a3d375b9|player_threes|Cedric Coward|2.5",
+   "sport": "nba",
+   "odds_id": "5a32e711737a0a8e2e2e1882a3d375b9",
+   "espn": "401910165",
+   "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "favdog": "fav",
+   "start": "2026-12-22T01:10:00Z",
+   "market": "player_threes",
+   "player": "Cedric Coward",
+   "line": 2.5,
+   "side": "under",
+   "book": "Caesars",
+   "price": 1.88,
+   "fair": 0.5759,
+   "ev": 8.3,
+   "pin_under": 1.62,
+   "pin_over": 2.2,
+   "book_over": 1.85,
+   "fair_power": 0.5844,
+   "book_fair": 0.496,
+   "fair_gap": 8.0,
+   "ev_strict": 8.3,
+   "pin_ts": "2026-12-22T00:19:51Z",
+   "book_ts": "2026-12-22T00:14:48Z",
+   "flagged": "2026-12-22T00:20:31Z",
+   "lane": "nba_threes_under_gap_fav_paper",
+   "tier": "paper",
+   "live": false,
+   "paper_only": true
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:cb8922b3ac0e004b0dbf29e5bf98509e|player_threes|Darius Acuff Jr.|under",
@@ -784,6 +815,20 @@
      "fair": 0.4973,
      "price": 2.02,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 23.5,
+     "fair": 0.4973,
+     "price": 2.02,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 21.5,
+     "fair": 0.4973,
+     "price": 2.02,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -820,7 +865,7 @@
    },
    "espn": "401910162",
    "close_fair": 0.4973,
-   "close_mb": 25.5,
+   "close_mb": 21.5,
    "clv": 0.71,
    "beat_fair": 4.37,
    "scratched": true,
@@ -830,8 +875,8 @@
    "key": "p17:nba_threes_under_dog_b2b:5a32e711737a0a8e2e2e1882a3d375b9|player_threes|Jalen Green|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -894,6 +939,20 @@
      "fair": 0.4853,
      "price": 1.98,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.4853,
+     "price": 1.92,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.4853,
+     "price": 1.93,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -930,16 +989,18 @@
    },
    "espn": "401910165",
    "close_fair": 0.4853,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -1.22,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 6.0 pts (Jalen Green Under 1.5 (NO 2+): YES mid 47.0 -> 53.0, KXNBA3PT-26DEC21MEMNOP-NOPJGREEN4-2)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:5a32e711737a0a8e2e2e1882a3d375b9|player_threes|Jeremiah Fears|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -1002,6 +1063,20 @@
      "fair": 0.6071,
      "price": 1.58,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.6071,
+     "price": 1.55,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.6071,
+     "price": 1.55,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -1038,9 +1113,11 @@
    },
    "espn": "401910165",
    "close_fair": 0.6071,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -2.58,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 7.5 pts (Jeremiah Fears Under 1.5 (NO 2+): YES mid 31.0 -> 38.5, KXNBA3PT-26DEC21MEMNOP-NOPJFEARS0-2)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:5a32e711737a0a8e2e2e1882a3d375b9|player_threes|Michael Porter Jr.|under",
@@ -1110,6 +1187,20 @@
      "fair": 0.4471,
      "price": 2.13,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.4471,
+     "price": 2.13,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.4471,
+     "price": 2.13,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -1146,7 +1237,7 @@
    },
    "espn": "401910165",
    "close_fair": 0.4471,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -2.24,
    "beat_fair": 0.0
   },
@@ -1218,6 +1309,20 @@
      "fair": 0.5605,
      "price": 1.7,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.5605,
+     "price": 1.7,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.5605,
+     "price": 1.7,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -1254,7 +1359,7 @@
    },
    "espn": "401910166",
    "close_fair": 0.5605,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -2.77,
    "beat_fair": 0.0
   },
@@ -1262,8 +1367,8 @@
    "key": "p17:nba_threes_under_dog_b2b:ed4c5282f50add2243a234ceedcd6f90|player_threes|Ryan Rollins|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -1326,6 +1431,20 @@
      "fair": 0.401,
      "price": 2.42,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.401,
+     "price": 2.42,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.401,
+     "price": 2.42,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -1362,9 +1481,11 @@
    },
    "espn": "401910166",
    "close_fair": 0.401,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -0.72,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 6.5 pts (Ryan Rollins Under 1.5 (NO 2+): YES mid 53.0 -> 59.5, KXNBA3PT-26DEC21MILSAS-MILRROLLINS13-2)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:f5a5219eab1cc44727004fe2bbc4ea22|player_threes|Devin Booker|under",
@@ -1434,6 +1555,20 @@
      "fair": 0.5669,
      "price": 1.75,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.5669,
+     "price": 1.75,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.5669,
+     "price": 1.75,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1470,7 +1605,7 @@
    },
    "espn": "401910164",
    "close_fair": 0.5669,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -0.45,
    "beat_fair": 0.0
   },
@@ -1542,6 +1677,20 @@
      "fair": 0.4853,
      "price": 2.05,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.4853,
+     "price": 2.05,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.4853,
+     "price": 2.05,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1578,7 +1727,7 @@
    },
    "espn": "401910164",
    "close_fair": 0.4853,
-   "close_mb": 55.5,
+   "close_mb": 51.5,
    "clv": -0.25,
    "beat_fair": 0.0
   },
@@ -1586,8 +1735,8 @@
    "key": "p17:nba_reb_under_star_home_or_dog:ed4c5282f50add2243a234ceedcd6f90|player_rebounds|Dylan Harper|under",
    "lane": "nba_reb_under_star_home_or_dog",
    "lane_n": 3,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -1636,12 +1785,157 @@
      "fair": 0.5464,
      "price": 1.87,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:16:31Z",
+     "mb": 53.5,
+     "fair": 0.5464,
+     "price": 1.87,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-22T00:18:31Z",
+     "mb": 51.5,
+     "fair": 0.5464,
+     "price": 1.87,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 11 of 100 (lane +1.84u at 1u flat so far)",
    "size_u": 0.25,
-   "espn": "401910166"
+   "espn": "401910166",
+   "close_fair": 0.5464,
+   "close_mb": 51.5,
+   "clv": 1.16,
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the over on Dylan Harper's own rebounds line (6+ YES mid 39.0 -> 46.5, KXNBAREB-26DEC21MILSAS-SASDHARPER2-6))"
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:5a32e711737a0a8e2e2e1882a3d375b9|player_rebounds|Jalen Green|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "5a32e711737a0a8e2e2e1882a3d375b9",
+   "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "start": "2026-12-22T01:10:00Z",
+   "market": "player_rebounds",
+   "player": "Jalen Green",
+   "line": 3.5,
+   "side": "under",
+   "book": "Caesars",
+   "price": 2.09,
+   "fair": 0.4947,
+   "ev": 3.4,
+   "pin_over": 1.85,
+   "pin_under": 1.89,
+   "pin_ts": "2026-12-22T00:19:51Z",
+   "pin_age_min": 0.7,
+   "book_ts": "2026-12-22T00:14:48Z",
+   "minutes_before": 49.5,
+   "flagged": "2026-12-22T00:20:31Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 229.0,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 0,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 16.5,
+    "tier": "starter",
+    "line": 3.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 1.96,
+    "DK": 2.04,
+    "Caesars": 2.09
+   },
+   "looks": [
+    {
+     "t": "2026-12-22T00:20:31Z",
+     "mb": 49.5,
+     "fair": 0.4947,
+     "price": 2.09,
+     "book": "Caesars"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 12 of 100 (lane +1.84u at 1u flat so far)",
+   "size_u": 0.25,
+   "also_live": [
+    "nba_threes_under_dog_b2b/player_threes"
+   ],
+   "espn": "401910165"
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:5a32e711737a0a8e2e2e1882a3d375b9|player_rebounds|Zion Williamson|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "5a32e711737a0a8e2e2e1882a3d375b9",
+   "game": "Memphis Grizzlies @ New Orleans Pelicans",
+   "start": "2026-12-22T01:10:00Z",
+   "market": "player_rebounds",
+   "player": "Zion Williamson",
+   "line": 5.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.85,
+   "fair": 0.5855,
+   "ev": 8.3,
+   "pin_over": 2.26,
+   "pin_under": 1.6,
+   "pin_ts": "2026-12-22T00:19:51Z",
+   "pin_age_min": 0.7,
+   "book_ts": "2026-12-22T00:19:26Z",
+   "minutes_before": 49.5,
+   "flagged": "2026-12-22T00:20:31Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 229.0,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 0,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 21.5,
+    "tier": "star",
+    "line": 5.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.63,
+    "DK": 1.85,
+    "Caesars": 1.79
+   },
+   "looks": [
+    {
+     "t": "2026-12-22T00:20:31Z",
+     "mb": 49.5,
+     "fair": 0.5855,
+     "price": 1.85,
+     "book": "DK"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 13 of 100 (lane +1.84u at 1u flat so far)",
+   "size_u": 0.25,
+   "espn": "401910165"
   }
  ],
  "lanes": {
