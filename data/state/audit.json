@@ -1,12 +1,12 @@
 {
- "built": "2026-12-22T12:36:56Z",
+ "built": "2026-12-22T12:51:59Z",
  "ok": true,
  "checks": [
   {
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "9 open, 0 missing"
+   "detail": "10 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -24,7 +24,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "1808 in the records, 0 missing from the tracker"
+   "detail": "1809 in the records, 0 missing from the tracker"
   },
   {
    "name": "every bet-tracker row has a sport",
@@ -42,7 +42,7 @@
    "name": "Bet Labs list games on the board",
    "ok": false,
    "level": "warn",
-   "detail": "2 of today's list-bet listings not on the board: cbb_under_good_over_drop Mercer @ Tennessee Tech (not on the board: no tool game matched (names, or the game is missing from the schedule)); cbb_under_good_over_drop South Florida @ Coll Charleston (not on the board: no tool game matched (names, or the game is missing from the schedule))"
+   "detail": "1 of today's list-bet listings not on the board: cbb_under_good_over_drop South Florida @ Coll Charleston (not on the board: no tool game matched (names, or the game is missing from the schedule))"
   },
   {
    "name": "paper ledgers kept every row",
