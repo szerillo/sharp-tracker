@@ -108,8 +108,8 @@ def resolve(rep, day, tip_utc, getter=get):
     """make sure the cache holds the T-60 report for this tip. Returns 'ok' | 'none' | 'err'."""
     target = et(tip_utc) - dt.timedelta(minutes=60); err = False
     for lab in slots(day, target):
-        if lab not in rep or rep[lab] == 'ERR': rep[lab] = getter(lab)
+        if lab not in rep or rep[lab] in ('ERR', None): rep[lab] = getter(lab)        # a 404 is re-tried (the slot may not have been posted yet)
         r = rep[lab]
         if r == 'ERR': err = True; continue
-        if isinstance(r, dict) and r.get('hdr') and r['hdr'] <= target.isoformat(): return 'ok'
+        if isinstance(r, dict) and r.get('hdr') and r['hdr'] <= target.isoformat(): return 'err' if err else 'ok'   # a newer slot failed: wait, never score a stale report
     return 'err' if err else 'none'

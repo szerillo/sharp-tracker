@@ -50,6 +50,8 @@ class Injury(unittest.TestCase):
         self.assertEqual(INJ.resolve(rep, '2026-12-23', tip, getter=lambda l: None if l.endswith('06_00PM') else dict(hdr='2026-12-23T17:45:00', rows=[], notsub=[])), 'ok')
         self.assertEqual(INJ.resolve({}, '2026-12-23', tip, getter=lambda l: None), 'none')
         self.assertEqual(INJ.resolve({}, '2026-12-23', tip, getter=lambda l: 'ERR'), 'err')
+        # review fix: a newer slot erroring before an older good one -> wait ('err'), never a stale report
+        self.assertEqual(INJ.resolve({}, '2026-12-23', tip, getter=lambda l: 'ERR' if l.endswith('06_00PM') else dict(hdr='2026-12-23T17:45:00', rows=[], notsub=[])), 'err')
 
     def test_report_asof_never_after_snapshot(self):
         R = {'2026-12-23': [(dt.datetime(2026, 12, 23, 22, 0, tzinfo=dt.timezone.utc), {}, set()),
@@ -73,6 +75,11 @@ class Bars(unittest.TestCase):
     def test_kill_on_drift(self):
         from sharp.nba_cal import paper as P
         s = P.summarize(self.rows(2500, None, p_cal=0.53)); self.assertEqual(s['verdict'], 'KILL')
+
+    def test_verdict_sticky(self):
+        from sharp.nba_cal import paper as P
+        s = P.summarize(self.rows(100, None), prev=dict(verdict='KILL', kill_reason=['x']))
+        self.assertEqual((s['verdict'], s['kill_reason']), ('KILL', ['x']))
 
     def test_no_clv(self):
         for f in ('paper.py', 'score.py', 'common.py', 'build.py'):

@@ -7,7 +7,7 @@ total, injury status, rotation teammates out and the Pinnacle-vs-US gap. Fit on 
 (coef_frozen.json, MODEL_HASH on every row), passed its one-look 2025-26 gate (480 bets, +6.4% at FD/Caesars + 1.16c).
 Every NBA main-line points / rebounds / assists / threes prop at T-60 from 2026-12-23 on gets a row:
   * p_ref (Pinnacle power no-vig over) and p_cal (calibrated over),
-  * stamp: 'both' / 'ref_only' (model veto) / 'cal_only' (model add) / '' under the shared flag rule
+  * stamp: 'both' / 'ref_only' (model veto) / 'cal_only' (model add) / 'split' (opposite sides) / '' under the shared flag rule
     (edge >= 2 pts vs the best FanDuel/Caesars price + our 1.16c fill gap, prices -300..+300),
   * the graded result from the box score.
 Inputs (all as of ~60 min before tip):
@@ -19,7 +19,7 @@ Inputs (all as of ~60 min before tip):
 Rows wait (not written) while the box score, the Pinnacle game line or the injury report fetch is missing; the next run retries.
 
 Bars (fixed Dec 23 before any forward row; ROI at our prices only, NO closing-line value):
-  VERDICT once, when there are 10,000+ rows AND 300+ calibrated flags: PASS if calibrated-flag ROI > 0 with the 95% date-clustered
+  VERDICT once, on the first prefix (by day) with 10,000+ rows AND 300+ calibrated flags, then kept: PASS if calibrated-flag ROI > 0 with the 95% date-clustered
     range low end > -5%, the top decile by calibrated edge has ROI > 0 on 300+ bets, and the log-loss gain over p_ref has a 95% range
     above 0. Otherwise NOT PASSED.
   KILL, checked only on the first 2,500 and first 5,000 rows: calibrated-flag ROI < -5% on 150+ flags; mean p_cal minus the actual
@@ -40,6 +40,7 @@ REPORTS = os.path.join(DATA, 'nba_cal', 'reports.json.gz')
 ROWS = os.path.join(DATA, 'state', 'nba_cal_paper.jsonl')
 SUMMARY = os.path.join(DATA, 'state', 'nba_cal_paper.json')
 FINAL_ROWS, FINAL_FLAGS, KILL_MARKS, KILL_FLAGS = 10000, 300, (2500, 5000), 150
+GL_WAIT_DAYS = 7          # a line with no Pinnacle game line waits this long, then is scored with spread/total 0 (the pre-reg's missing rule)
 
 
 def ts(s): return dt.datetime.fromisoformat(s.replace('Z', '+00:00')) if len(s) > 17 else dt.datetime.fromisoformat(s.replace('Z', ':00+00:00'))
@@ -56,6 +57,7 @@ def forward_inputs(rows2, since):
     tips, nogl = set(), set()
     for l in gzip.open(rows2, 'rt'):
         r = json.loads(l)
+        if r[2] is not None and r[2] >= 2027: raise SystemExit('season 2027-28 reached: common.split() drops these rows; extend it deliberately')
         if r[3] < since or r[4] not in C.STATS: continue
         tips.add((r[3], r[1]))
         if r[10] is None and r[11] is None: nogl.add(r[0])
@@ -129,17 +131,26 @@ def kill_check(m):
 def pct(x): return None if x is None else round(100 * x, 2)
 
 
-def summarize(rows):
+def summarize(rows, prev=None):
+    """verdicts are taken once on a fixed prefix of rows (sorted by day) and then kept (prev = last summary)"""
     rows = sorted(rows, key=lambda r: (r['day'], r['key']))
     m = metrics(rows); verdict, why = 'COLLECTING', []
-    for mark in KILL_MARKS:
-        if len(rows) >= mark:
-            w = kill_check(metrics(rows[:mark]))
-            if w: verdict, why = 'KILL', [f'at {mark} rows: ' + '; '.join(w)]; break
-    if verdict != 'KILL' and m['n'] >= FINAL_ROWS and m['cal'].get('n', 0) >= FINAL_FLAGS:
-        c, t, g = m['cal'], m['top'], m['gain']
-        ok = c['roi'] > 0 and c['lo'] > -0.05 and t.get('n', 0) >= 300 and t['roi'] > 0 and g['lo'] > 0
-        verdict = 'PASS' if ok else 'NOT PASSED'
+    if prev and prev.get('verdict') in ('KILL', 'PASS', 'NOT PASSED'):
+        verdict, why = prev['verdict'], prev.get('kill_reason') or []
+    else:
+        for mark in KILL_MARKS:
+            if len(rows) >= mark:
+                w = kill_check(metrics(rows[:mark]))
+                if w: verdict, why = 'KILL', [f'at {mark} rows: ' + '; '.join(w)]; break
+        if verdict != 'KILL' and len(rows) >= FINAL_ROWS:
+            nf = 0; cut = None
+            for i, r in enumerate(rows):          # the first prefix with 10,000+ rows and 300+ model flags
+                nf += r.get('ret_cal') is not None
+                if i + 1 >= FINAL_ROWS and nf >= FINAL_FLAGS: cut = i + 1; break
+            if cut:
+                f = metrics(rows[:cut]); c, t, g = f['cal'], f['top'], f['gain']
+                ok = c['roi'] > 0 and c['lo'] > -0.05 and t.get('n', 0) >= 300 and t['roi'] > 0 and g['lo'] > 0
+                verdict = 'PASS' if ok else 'NOT PASSED'; why = [f'verdict taken on the first {cut} rows']
     c = m.get('cal', {}); r_ = m.get('ref', {}); t = m.get('top', {})
     stamps = collections.Counter(r['stamp'] for r in rows if r['stamp'])
     return dict(updated=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), model_hash=S.MODEL_HASH[:12], start=START,
@@ -150,6 +161,9 @@ def summarize(rows):
                 logloss_gain=None if not m['n'] else {k: round(v, 5) for k, v in m['gain'].items()},
                 g=m.get('enc'), drift_pts=None if not m['n'] else round(m['drift_pts'], 2), stamps=dict(stamps),
                 last_day=rows[-1]['day'] if rows else None,
+                coverage=None if not rows else dict(injury_report=round(sum(r.get('inj_report', 0) for r in rows) / len(rows), 3),
+                                                    us_missing=round(sum(r.get('us_missing', 0) for r in rows) / len(rows), 3),
+                                                    game_line_missing=round(sum(r.get('gl_missing', 0) for r in rows) / len(rows), 3)),
                 pass_bar=f'Verdict once at {FINAL_ROWS:,}+ lines and {FINAL_FLAGS}+ model flags: flags ROI > 0 at FD/Caesars + 1.16c with the 95% '
                          f'range low end above -5%, top tenth by model edge ROI > 0 on 300+, and better accuracy than Pinnacle alone. '
                          f'Stop checks at 2,500 and 5,000 lines. No closing-line value.')
@@ -158,6 +172,7 @@ def summarize(rows):
 def main():
     args = sys.argv[1:]
     since = args[args.index('--since') + 1] if '--since' in args else START
+    if '--dry' not in args: since = max(START, since)          # real runs never log rows from before the freeze
     have, old = set(), []
     if os.path.exists(ROWS):
         for l in open(ROWS):
@@ -187,7 +202,8 @@ def main():
             if r['day'] < since: continue
             k = f"{r['gid']}|{r['stat']}|{r['player']}"
             if k in have: continue
-            if r['gid'] in nogl: wait['no Pinnacle game line yet'] += 1; continue
+            glm = int(r['gid'] in nogl)
+            if glm and r['day'] > (dt.date.today() - dt.timedelta(days=GL_WAIT_DAYS)).isoformat(): wait['no Pinnacle game line yet'] += 1; continue
             if r['day'] in bad_days: wait['injury report fetch error'] += 1; continue
             scored += 1
             pc = S.p_cal(r); pr = r['pf']
@@ -195,7 +211,7 @@ def main():
             win = lambda f: (r['y'] == 1) == (f[0] == 'over')
             stamp = 'both' if fr and fc and fr[0] == fc[0] else 'ref_only' if fr and not fc else 'cal_only' if fc and not fr else ('split' if fr and fc else '')
             new.append(dict(key=k, day=r['day'], gid=r['gid'], player=r['player'], team=r['team'], stat=r['stat'][7:], line=r['line'], y=r['y'], v=r['v'],
-                            p_ref=round(pr, 5), p_cal=round(pc, 5), bo=r['bo'], bu=r['bu'], inj_report=r['inj_report'], stamp=stamp,
+                            p_ref=round(pr, 5), p_cal=round(pc, 5), bo=r['bo'], bu=r['bu'], inj_report=r['inj_report'], us_missing=r['us_missing'], gl_missing=glm, stamp=stamp,
                             side_cal=fc[0] if fc else None, ret_cal=round(C.ret(fc[1], win(fc)), 4) if fc else None,
                             side_ref=fr[0] if fr else None, ret_ref=round(C.ret(fr[1], win(fr)), 4) if fr else None,
                             edge_best=round(fb[3], 4) if fb else None, ret_best=round(C.ret(fb[1], win(fb)), 4) if fb else None,
@@ -214,7 +230,8 @@ def main():
         os.makedirs(os.path.dirname(ROWS), exist_ok=True)
         with open(ROWS, 'a') as f:
             for x in new: f.write(json.dumps(x, separators=(',', ':')) + '\n')
-    s = summarize(old + new); s['waiting'] = dict(wait)
+    prev = json.load(open(SUMMARY)) if os.path.exists(SUMMARY) else None
+    s = summarize(old + new, prev); s['waiting'] = dict(wait)
     os.makedirs(os.path.dirname(SUMMARY), exist_ok=True); json.dump(s, open(SUMMARY, 'w'), indent=1)
     print(f"NBA-CAL {len(new)} new rows; {s['rows']} total; model flags {s['cal']['wl']} roi {s['cal']['roi']} verdict {s['verdict']}")
 
