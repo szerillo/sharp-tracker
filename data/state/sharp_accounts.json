@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T08:22:17Z",
+ "built": "2026-12-23T08:37:00Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -33,7 +33,7 @@
    "game_start": "2026-12-24T00:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "watch",
    "fair_board": 0.5795,
    "inside_fair": false,
@@ -267,6 +267,44 @@
      "Caesars": 0.4016
     }
    }
+  },
+  {
+   "cond": "0x01f286a057661fa6b55b17ac3a403c66c9000000000000000000000000000000",
+   "slug": "nba-dal-sac-2026-12-23",
+   "title": "Mavericks vs. Kings",
+   "mtype": "total",
+   "start": "2026-12-24T03:00:00Z",
+   "bet": "Over 223.5",
+   "side": "Over",
+   "flagged": "2026-12-23T08:24:07Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 792,
+   "paid": 0.56,
+   "ask": 0.57,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-dal-sac-2026-12-23",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910185",
+   "sport": "nba",
+   "league": null,
+   "away": "DAL",
+   "home": "SAC",
+   "away_name": "Dallas Mavericks",
+   "home_name": "Sacramento Kings",
+   "game_start": "2026-12-24T03:00Z",
+   "side_std": "over",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x01c2975dab243391bcf5e7672deb18948d000000000000000000000000000000",
@@ -672,6 +710,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 116
+   }
+  },
+  "401910185|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 792
    }
   },
   "401910186|ml": {
