@@ -18,6 +18,8 @@ Pass bar (fixed Dec 23, before any forward row; ROI at our prices only, no closi
   KILL  = checked from 150 bets on: stop if ROI < -5% or the 90% interval's high end < 0.
   A PASS makes it a candidate for a paper filter on the live threes/rebounds unders, never a live lane by itself.
 Writes data/state/nba_blend_paper.jsonl (one row per bet) and data/state/nba_blend_paper.json (summary for the board).
+Nothing after T-60 feeds a decision, except that the builder (unchanged from the study) takes the last Pinnacle spread/total at
+least 50 minutes before tip, which can be up to 10 minutes after the T-60 prop snapshot.
 Usage: ODDS_API_KEY=... python3 sharp/nba_blend/paper.py [--no-fetch] [--since YYYY-MM-DD] [--dry]"""
 import os, sys, json, gzip, glob, math, time, random, shutil, tempfile, subprocess, collections, urllib.request, urllib.error, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..', '..')); sys.path.insert(0, ROOT)
@@ -85,6 +87,7 @@ def pin_rows_from_snapshot(snap, ids):
                 if m['key'] == 'totals' and 'Over' in o and 'Under' in o:
                     p['tot'] = [o['Over']['point'], o['Over']['price'], o['Under']['price']]
             if p: books['pinnacle'] = p
+        if not books: continue           # Pinnacle missing in this snapshot: not cached, retried next run
         out.append(dict(t=snap.get('timestamp'), id=ev['id'], sport='nba', key='basketball_nba', start=ev.get('commence_time'),
                         home=ev.get('home_team'), away=ev.get('away_team'), books=books))
     return out
@@ -95,19 +98,17 @@ def fetch_pin(games, key):
     need = {g: d for g, d in games.items() if g not in have}
     by_asked = collections.defaultdict(set)
     for g, d in need.items(): by_asked[d['asked']].add(g)
-    new = []
+    n = 0
     for asked, ids in sorted(by_asked.items()):
+        if (dt.datetime.now(dt.timezone.utc) - ts(asked)).days > 7: continue      # give up on a game Pinnacle never priced (study: missing -> flag)
         u = f'{API}/historical/sports/basketball_nba/odds?apiKey={key}&bookmakers=pinnacle&markets=spreads,totals&oddsFormat=decimal&date={asked}'
-        snap = get(u) or {}
-        rows = pin_rows_from_snapshot(snap, ids)
-        got = {r['id'] for r in rows}
-        rows += [dict(t=None, id=g, sport='nba', key='basketball_nba', start=need[g]['start'], home=need[g]['home'], away=need[g]['away'], books={}) for g in ids - got]
-        new += rows
-    if new:
-        os.makedirs(os.path.dirname(PIN), exist_ok=True)
-        with gzip.open(PIN, 'at') as f:
-            for r in new: f.write(json.dumps(r, separators=(',', ':')) + '\n')
-    return len(new)
+        rows = pin_rows_from_snapshot(get(u) or {}, ids)
+        if rows:                  # written per call, so a later failure never loses credits already spent
+            os.makedirs(os.path.dirname(PIN), exist_ok=True)
+            with gzip.open(PIN, 'at') as f:
+                for r in rows: f.write(json.dumps(r, separators=(',', ':')) + '\n')
+            n += len(rows)
+    return n
 
 
 # ---------- stage the study builder's inputs ----------
@@ -152,7 +153,10 @@ def nm(s):
 _KXM = {}
 def kalshi_markets(series, tip):
     k = (series, tip.date())
-    if k in _KXM: return _KXM[k]
+    if k in _KXM:
+        if isinstance(_KXM[k], Exception): raise _KXM[k]
+        return _KXM[k]
+    _KXM[k] = RuntimeError('kalshi unreachable earlier this run')     # an outage is tried once per series and day, not per bet
     lo, hi = int(tip.timestamp()), int((tip + dt.timedelta(hours=10)).timestamp()); out = []; cur = ''
     for _ in range(20):
         d = get(f'{KX}/markets?series_ticker={series}&min_close_ts={lo}&max_close_ts={hi}&limit=1000' + (f'&cursor={cur}' if cur else ''))
@@ -228,8 +232,10 @@ def main():
     old = []
     if os.path.exists(ROWS):
         for l in open(ROWS):
-            try: r = json.loads(l); old.append(r); have.add(r['key'])
-            except Exception: pass
+            try: r = json.loads(l)
+            except Exception: continue
+            if r.get('key') in have: continue          # a row duplicated by a merge counts once
+            old.append(r); have.add(r['key'])
     tmp = tempfile.mkdtemp(prefix='nbablend_')
     try:
         print('core60 games staged', stage(tmp))

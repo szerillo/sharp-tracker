@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main              # a queued run starts from main as it is now, so it sees the rows the run before it wrote
           sparse-checkout: |
             /*
             !/data/
@@ -36,10 +37,10 @@ jobs:
         env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
         run: python3 sharp/nba_blend/paper.py
       - name: commit
+        if: always()         # keep the Pinnacle cache even if scoring failed, so credits are not spent twice
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git add -f data/nba_blend/pin_t60.jsonl.gz data/state/nba_blend_paper.json 2>/dev/null || true
-          [ -f data/state/nba_blend_paper.jsonl ] && git add -f data/state/nba_blend_paper.jsonl
+          for f in data/nba_blend/pin_t60.jsonl.gz data/state/nba_blend_paper.json data/state/nba_blend_paper.jsonl; do [ -f "$f" ] && git add -f "$f"; done
           git commit -q -m "nba blend paper $(date -u +%Y-%m-%dT%H:%M)" || exit 0
           for i in 1 2 3 4 5 6; do
             if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then exit 0; fi
