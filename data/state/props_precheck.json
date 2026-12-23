@@ -1,8 +1,8 @@
 {
- "built": "2026-12-23T20:51:16Z",
+ "built": "2026-12-23T20:56:19Z",
  "info_only": true,
  "lines": {
-  "t": "2026-12-23T03:19:06Z",
+  "t": "2026-12-23T20:56:19Z",
   "favs": {
    "brooklynnets|washingtonwizards": "home",
    "torontoraptors|houstonrockets": "away",
@@ -34,7 +34,13 @@
    "phoenixsuns|indianapacers": "home",
    "losangeleslakers|denvernuggets": "home",
    "newyorkknicks|utahjazz": "home",
-   "milwaukeebucks|minnesotatimberwolves": "away"
+   "milwaukeebucks|minnesotatimberwolves": "away",
+   "atlantahawks|detroitpistons": "home",
+   "washingtonwizards|clevelandcavaliers": "away",
+   "memphisgrizzlies|torontoraptors": "home",
+   "neworleanspelicans|oklahomacitythunder": "away",
+   "sacramentokings|dallasmavericks": "away",
+   "laclippers|goldenstatewarriors": "away"
   }
  },
  "queue": [
@@ -48,10 +54,11 @@
     "home": false,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
-   "spot": "B2B",
+   "favorite": "home",
+   "dog": "away",
+   "spot": "B2B underdog",
    "lanes": [
+    "nba_threes_under_dog_b2b",
     "nba_reb_under_star_home_or_dog",
     "nba_threes_under_gap"
    ],
@@ -88,10 +95,11 @@
     "home": true,
     "away": false
    },
-   "favorite": null,
-   "dog": null,
-   "spot": "B2B",
+   "favorite": "away",
+   "dog": "home",
+   "spot": "B2B underdog",
    "lanes": [
+    "nba_threes_under_dog_b2b",
     "nba_reb_under_star_home_or_dog",
     "nba_threes_under_gap"
    ],
@@ -208,10 +216,11 @@
     "home": false,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
-   "spot": "B2B",
+   "favorite": "home",
+   "dog": "away",
+   "spot": "B2B underdog",
    "lanes": [
+    "nba_threes_under_dog_b2b",
     "nba_reb_under_star_home_or_dog",
     "nba_threes_under_gap"
    ],
@@ -248,8 +257,8 @@
     "home": false,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
+   "favorite": "away",
+   "dog": "home",
    "spot": "B2B",
    "lanes": [
     "nba_reb_under_star_home_or_dog",
@@ -308,8 +317,8 @@
     "home": false,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
+   "favorite": "away",
+   "dog": "home",
    "spot": "B2B",
    "lanes": [
     "nba_reb_under_star_home_or_dog",
@@ -328,8 +337,8 @@
     "home": false,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
+   "favorite": "away",
+   "dog": "home",
    "spot": "B2B",
    "lanes": [
     "nba_reb_under_star_home_or_dog",
