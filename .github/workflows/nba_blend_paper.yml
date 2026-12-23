@@ -1,0 +1,48 @@
+name: NBA props blend paper lane (daily, paper only)
+# 12/23 (Sean): the Dec 23 study's Variant B (market + model calibration layer), frozen, run forward on every NBA main-line prop at
+# T-60 from 2026-12-23 on. Paper only: never placed, not in the official record. sharp/nba_blend/paper.py; pass bar in its docstring.
+# Runs after props_archive.yml has committed yesterday's T-60 prop snapshot (core60 lands ~17:30 UTC) and the morning box scores.
+# Idempotent: rows are keyed by game/stat/player, so the backup run only adds what the first missed.
+# Odds API: one historical Pinnacle spreads+totals call per distinct T-60 time (~5 a day, ~20 credits each).
+# Failures alert Sean's Telegram DM through the Tracker CI watch automation (tools/betting/tracker_ci_watch.py).
+on:
+  schedule:
+    - cron: '40 18 * * *'
+    - cron: '40 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: nba-blend-paper, cancel-in-progress: false}
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/boxscores/nba.jsonl.gz
+            /data/archive/nba/
+            /data/oddsapi/derivs/nba_props_core_t60m.jsonl.gz
+            /data/nba_blend/
+            /data/state/nba_blend_paper.json
+            /data/state/nba_blend_paper.jsonl
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: score, log, grade
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: python3 sharp/nba_blend/paper.py
+      - name: commit
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          git add -f data/nba_blend/pin_t60.jsonl.gz data/state/nba_blend_paper.json 2>/dev/null || true
+          [ -f data/state/nba_blend_paper.jsonl ] && git add -f data/state/nba_blend_paper.jsonl
+          git commit -q -m "nba blend paper $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+          done
+          echo "::error::nba blend paper: push failed 6 times"; exit 1

@@ -89,8 +89,9 @@ class Wiring(unittest.TestCase):
 
     def test_page_loads_module_and_data(self):
         self.assertIn('<script src="portal/expert_agree.js', self.H)
-        self.assertIn("'data/state/expert_agree.json'];", self.H)
-        self.assertIn('window._PC, window._XA] = side;', self.H)
+        # 12/23: nba_blend_paper.json was appended after expert_agree.json; the expert file must stay mapped to window._XA
+        self.assertIn("'data/state/expert_agree.json', 'data/state/nba_blend_paper.json'];", self.H)
+        self.assertIn('window._PC, window._XA, window._NBB] = side;', self.H)
 
     def test_both_views_and_toggle(self):
         self.assertIn("body: () => xaTop()", self.H)                          # 12/23: summary + sort toggle live in Paper signals (bottom)
