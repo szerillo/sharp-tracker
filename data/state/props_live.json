@@ -1,10 +1,10 @@
 {
- "built": "2026-12-23T03:38:58Z",
+ "built": "2026-12-23T03:44:22Z",
  "record": {
-  "n": 197,
+  "n": 198,
   "won": 91,
-  "lost": 106,
-  "units": 2.13,
+  "lost": 107,
+  "units": 1.88,
   "by_market": {
    "player_anytime_td": {
     "n": 57,
@@ -19,10 +19,10 @@
     "units": 0.64
    },
    "player_shots_on_goal": {
-    "n": 77,
+    "n": 78,
     "won": 36,
-    "lost": 41,
-    "units": 0.02
+    "lost": 42,
+    "units": -0.23
    },
    "player_threes": {
     "n": 52,
@@ -87,38 +87,6 @@
   }
  },
  "rows": [
-  {
-   "key": "ef50e8971b9ce8ebd505fdb998876cb6|player_shots_on_goal|Charlie Coyle|1.5",
-   "sport": "nhl",
-   "odds_id": "ef50e8971b9ce8ebd505fdb998876cb6",
-   "espn": "401892987",
-   "game": "Montr\u00e9al Canadiens @ Columbus Blue Jackets",
-   "start": "2026-12-23T00:11:00Z",
-   "market": "player_shots_on_goal",
-   "player": "Charlie Coyle",
-   "line": 1.5,
-   "side": "under",
-   "book": "DK",
-   "price": 2.3,
-   "fair": 0.4471,
-   "ev": 2.8,
-   "pin_under": 2.09,
-   "pin_over": 1.69,
-   "book_over": 1.57,
-   "fair_power": 0.4413,
-   "book_fair": 0.4057,
-   "fair_gap": 4.1,
-   "ev_strict": 1.5,
-   "pin_ts": "2026-12-22T23:42:17Z",
-   "book_ts": "2026-12-22T23:43:11Z",
-   "flagged": "2026-12-22T23:43:19Z",
-   "close_ts": "2026-12-22T23:59:19Z",
-   "close_line": 1.5,
-   "close_fair": 0.4471,
-   "clv": 1.23,
-   "beat_fair": 0.0,
-   "line_value": 0.0
-  },
   {
    "key": "e9ce4a9543be82d7b4c60684864c9133|player_shots_on_goal|Thomas Harley|1.5",
    "sport": "nhl",
@@ -189,50 +157,6 @@
    "size_u": 0.5,
    "scratched": true,
    "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 8.0 pts (Brandin Podziemski Under 2.5 (NO 3+): YES mid 45.5 -> 53.5, KXNBA3PT-26DEC22DALGSW-GSWBPODZIEMSKI2-3)"
-  },
-  {
-   "key": "pl:afc1846227e47a2697530a805bc28b0f|player_assists|Bryan Rust|0.5|over",
-   "lane": "nhl_assists_gap",
-   "tier": "live",
-   "live": true,
-   "sport": "nhl",
-   "odds_id": "afc1846227e47a2697530a805bc28b0f",
-   "game": "Buffalo Sabres @ Pittsburgh Penguins",
-   "start": "2026-12-23T00:10:00Z",
-   "market": "player_assists",
-   "player": "Bryan Rust",
-   "line": 0.5,
-   "side": "over",
-   "book": "Caesars",
-   "price": 2.6,
-   "fair": 0.4119,
-   "ev": 7.1,
-   "pin_over": 2.27,
-   "pin_under": 1.59,
-   "pin_ts": "2026-12-22T23:10:17Z",
-   "book_ts": "2026-12-22T23:10:16Z",
-   "flagged": "2026-12-22T23:11:02Z",
-   "ev_shin": 5.5,
-   "fair_power": 0.4024,
-   "ev_strict": 4.6,
-   "fresh": true,
-   "stale_why": null,
-   "espn": "401892986",
-   "nhl_ctx": {
-    "pos": "F",
-    "side": "home",
-    "team": "PIT",
-    "b2b": false,
-    "src": "espn roster + data/nhl/schedule.json",
-    "t": "2026-12-22T23:11:02Z"
-   },
-   "close_ts": "2026-12-22T23:59:19Z",
-   "close_line": 0.5,
-   "close_fair": 0.4119,
-   "clv": 2.73,
-   "beat_fair": 0.0,
-   "line_value": 0.0,
-   "size_u": 0.25
   }
  ],
  "lanes": {
