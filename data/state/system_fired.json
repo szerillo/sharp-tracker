@@ -17568,21 +17568,21 @@
 },
 "401910173:nba_momentum:total": {
 "tag": "nba_momentum",
-"fill_id": "a94014ca1955",
-"ts": "2026-12-23T22:39:56Z",
+"fill_id": "f1a9fa0e64a9",
+"ts": "2026-12-23T23:00:20Z",
 "market": "total",
 "side": "over",
 "line": 208.5,
 "venue": "Novig",
 "price": -109,
-"fair": 0.5104,
-"edge_pts": -1.21,
+"fair": 0.50916,
+"edge_pts": -1.33,
 "why": "Novig total mid 0.460 at T-6h -> 0.512 now (+5.2c); continuation (audit section 3, NBA only)"
 },
 "401910174:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
-"fill_id": "f1ae4b8ddfd8",
-"ts": "2026-12-23T22:39:56Z",
+"fill_id": "1b3e0fb8f0c3",
+"ts": "2026-12-23T23:00:20Z",
 "market": "ml",
 "side": "away",
 "line": null,
@@ -17590,6 +17590,45 @@
 "price": -309,
 "fair": 0.75657,
 "edge_pts": 0.1,
-"why": "Novig home side mid 0.253 inside T-1.3h; audit band 20-35c"
+"why": "Novig home side mid 0.253 inside T-1.0h; audit band 20-35c"
+},
+"401910179:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "045fb4e4a8a2",
+"ts": "2026-12-23T23:00:20Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -200,
+"fair": 0.65938,
+"edge_pts": -0.74,
+"why": "Novig home side mid 0.343 inside T-1.5h; audit band 20-35c"
+},
+"401910179:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "3bd19b1a7c76",
+"ts": "2026-12-23T23:00:20Z",
+"market": "total",
+"side": "over",
+"line": 225.5,
+"venue": "Novig",
+"price": -107,
+"fair": 0.50791,
+"edge_pts": -0.96,
+"why": "Novig total mid 0.450 at T-6h -> 0.508 now (+5.8c); continuation (audit section 3, NBA only)"
+},
+"401910177:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "b4bee244fa23",
+"ts": "2026-12-23T23:00:20Z",
+"market": "total",
+"side": "under",
+"line": 236.5,
+"venue": "Novig",
+"price": -107,
+"fair": 0.50136,
+"edge_pts": -1.61,
+"why": "Novig total mid 0.532 at T-6h -> 0.492 now (-4.0c); continuation (audit section 3, NBA only)"
 }
 }
