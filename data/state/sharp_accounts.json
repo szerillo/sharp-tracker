@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T23:40:45Z",
+ "built": "2026-12-23T23:48:51Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -214,6 +214,9 @@
    "home_name": "Phoenix Suns",
    "game_start": "2026-12-24T02:00Z",
    "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -261,6 +264,9 @@
    "home_name": "Phoenix Suns",
    "game_start": "2026-12-24T02:00Z",
    "side_std": "under",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": true,
    "grade": "watch",
@@ -589,7 +595,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "watch",
    "fair_board": 0.307,
    "inside_fair": true,
@@ -833,6 +839,50 @@
     "usd": 2232
    },
    "against": null
+  },
+  "401910178:nba_momentum:ml": {
+   "with": {
+    "n": 2,
+    "best_rank": 40,
+    "usd": 9457
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 114
+   }
+  },
+  "401910174:nba_momentum:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 1979
+   },
+   "against": null
+  },
+  "401910174:nba_momentum:spread": {
+   "with": {
+    "n": 1,
+    "best_rank": 154,
+    "usd": 12283
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 154,
+    "usd": 317
+   }
+  },
+  "401910178:nba_momentum:spread": {
+   "with": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 8689
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 344
+   }
   }
  },
  "by_event": {
