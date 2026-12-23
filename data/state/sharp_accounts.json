@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T22:37:59Z",
+ "built": "2026-12-23T22:46:19Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -95,56 +95,6 @@
      "Kalshi": 0.7631,
      "DK": 0.7706,
      "FD": 0.7727
-    }
-   }
-  },
-  {
-   "cond": "0x012de38b28838b84d9dcd1596b07b8d6de000000000000000000000000000000",
-   "slug": "nba-uta-nyk-2026-12-23",
-   "title": "Jazz vs. Knicks",
-   "mtype": "ml",
-   "start": "2026-12-24T00:30:00Z",
-   "bet": "Jazz ML",
-   "side": "Jazz",
-   "flagged": "2026-12-21T07:38:59Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 114,
-   "paid": 0.26,
-   "ask": 0.31,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-uta-nyk-2026-12-23",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910178",
-   "sport": "nba",
-   "league": null,
-   "away": "UTAH",
-   "home": "NY",
-   "away_name": "Utah Jazz",
-   "home_name": "New York Knicks",
-   "game_start": "2026-12-24T00:30Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.3118,
-   "inside_fair": true,
-   "books": {
-    "at": "2026-12-23T21:25:06Z",
-    "fair": 0.3118,
-    "q": {
-     "FD": 0.3175,
-     "Novig": 0.3265,
-     "Caesars": 0.3333,
-     "DK": 0.3333
     }
    }
   },
@@ -599,6 +549,53 @@
    }
   },
   {
+   "cond": "0x012de38b28838b84d9dcd1596b07b8d6de000000000000000000000000000000",
+   "slug": "nba-uta-nyk-2026-12-23",
+   "title": "Jazz vs. Knicks",
+   "mtype": "ml",
+   "start": "2026-12-24T00:30:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-12-21T07:38:59Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 114,
+   "paid": 0.26,
+   "ask": 0.27,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-uta-nyk-2026-12-23",
+   "other": {
+    "n_accounts": 2,
+    "best_rank": 40,
+    "usd": 13878,
+    "first": "2026-12-23T22:38:16Z"
+   },
+   "exit_bid": 0.26,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910178",
+   "sport": "nba",
+   "league": null,
+   "away": "UTAH",
+   "home": "NY",
+   "away_name": "Utah Jazz",
+   "home_name": "New York Knicks",
+   "game_start": "2026-12-24T00:30Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.3118,
+   "inside_fair": true,
+   "books": null
+  },
+  {
    "cond": "0x017239318f758ab32892bdc02c60dbf0d0000000000000000000000000000000",
    "slug": "nba-okc-nop-2026-12-23",
    "title": "Thunder vs. Pelicans",
@@ -889,6 +886,23 @@
     "n": 1,
     "best_rank": 104,
     "usd": 114
+   },
+   "home": {
+    "n": 2,
+    "best_rank": 40,
+    "usd": 9457
+   }
+  },
+  "401910178|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 8689
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 344
    }
   },
   "401910179|ml": {
