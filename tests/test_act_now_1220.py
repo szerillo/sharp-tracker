@@ -120,7 +120,7 @@ class Page(unittest.TestCase):
         self.assertLess(h.index('portal/act_now.js'), h.index('const $ = s => document.querySelector(s);'))
         for f in ('data/state/bet_log.json', 'data/state/props_live.json', 'data/state/curve_live.json', 'data/state/system_fires.json', 'data/state/props_precheck.json'):
             self.assertIn(f"'{f}'", h)
-        self.assertIn("if (_view === 'act') return viewBar + actBoard();", h)
+        self.assertIn("if (_view === 'act') return viewBar + actBoard() + paperSignals();", h)
         self.assertIn('data-notbet="1"', h)
 
     def test_board_check_accepts_notbet_rows_and_requires_act_rows(self):

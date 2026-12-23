@@ -93,7 +93,8 @@ class Wiring(unittest.TestCase):
         self.assertIn('window._PC, window._XA] = side;', self.H)
 
     def test_both_views_and_toggle(self):
-        self.assertIn("const viewBar = xaTop() + `", self.H)              # summary + sort toggle above both views
+        self.assertIn("body: () => xaTop()", self.H)                          # 12/23: summary + sort toggle live in Paper signals (bottom)
+        self.assertNotIn("const viewBar = xaTop()", self.H)
         self.assertIn('ExpertAgree.badge(xaItem(x))', self.H)                 # Action view rows
         self.assertIn('ExpertAgree.markRowHtml(window._XAI, head)', self.H)   # Detailed view rows
         self.assertIn('Show them first', self.H); self.assertIn('Normal order', self.H)

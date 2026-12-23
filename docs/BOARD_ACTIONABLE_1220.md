@@ -47,3 +47,12 @@ first check we see the curve right away. Precheck them 90 mins out, then confirm
 - Writes `data/state/props_precheck.json` only. Asserts it never writes props_live / bet_log / any log the placers read.
 - Exchange depth (Novig / Kalshi / Polymarket / ProphetX) is not readable from GitHub Actions without keys; the placer checks it at
   T-60. The pre-check lists the sportsbooks that hang the line.
+
+## Dec 23 update (Sean)
+- **Today / All is back** on the Action view, above the summary line. Default All; one tap to Today (games starting before the next
+  6 AM ET, the same cut as the Detailed view). The choice is kept per device (localStorage key `awc-an-when`; if storage is blocked it
+  holds for that tab). It filters Act now, Coming up and Not betting (Already placed and Skipped too). Display only. board_check loads
+  the page fresh, so it always sees All.
+- **"Paper signals we're watching"** is a section at the bottom of both views: one collapsed line per paper signal, tap for the full
+  numbers. The System + expert agreement summary (and its "Show them first / Normal order" toggle) moved there from the top. The
+  per-row EXPERT AGREES badge is unchanged. To add a new signal, push `{id, line, body}` to `PAPER_SIGNALS` in index.html.
