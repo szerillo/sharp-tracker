@@ -315,6 +315,19 @@ HOLD_TAGS = ('system against',)
 SHOW_TAGS = ('big money against', 'bet back against', 'sharp move against', 'sharp flag against')
 # 12/6 (Sean via Kirk): tags that are a caution on the row, never a reason to bet, size up or rank higher. Shown as a label only.
 CAUTION_TAGS = ('big money with',)
+def fill_inherit(f, mb):
+    """A fill (placed.jsonl row) and its tracker row (bet log row, or {}) -> (fill, won). The fill takes the row's result when it is the
+    same market, side and line. 12/23 (Sean, [bets tab soccer grade]): a fill written with no side (the Kirk 12/9 venue backfill wrote
+    side null on all 19 sharp A soccer fills Nov 28 - Dec 14, because Novig/Polymarket 'Will X win: Yes' and '-1.5' carry no home/away)
+    used to fail the side test, so it never graded. A fill with no side is the row's own bet (it was matched to that row by id): it now
+    takes the row's side, marked side_from='tracker row', and grades with it."""
+    if not mb: return f, None
+    if f.get('side') is None and mb.get('side') is not None: f = dict(f, side=mb['side'], side_from='tracker row')
+    if mb.get('market') == f.get('market') and mb.get('side') in (f.get('side'), None) and (mb.get('line') == f.get('line') or (f.get('market') or '').endswith('ml')):
+        return f, mb.get('won')
+    return f, None
+
+
 def placed_positions(path=None):
     """12/9 (Sean via Kirk, board-label-1209): the bets we hold, from the one fills record the bet log already reads (data/state/placed.jsonl,
     the same file the 'placed' section grades): tracker row id ('match') -> that fill (venue, price, size, placed)."""
@@ -1021,14 +1034,14 @@ def main():
     # and price, 0.25u (favourite: to win 0.25u; plus money: risk 0.25u). Kept apart from the system records, which grade each rule at the
     # price it flagged. A fill inherits the result of its tracker row when that row is the same market, side and line (sharp flags graded
     # on Polymarket, FCS games with no score feed); otherwise it is graded from final scores (data/state/results.jsonl).
-    placed = []
+    placed = []; unjoined = []
     pp = os.path.join(SD, 'placed.jsonl'); BI = {b['id']: b for b in bets}
     if os.path.exists(pp):
         for l in open(pp):
             try: f = json.loads(l)
             except Exception: continue
-            won = None; mb = BI.get(f.get('match')) or {}
-            if mb and mb.get('market') == f['market'] and mb.get('side') in (f['side'], None) and (mb.get('line') == f.get('line') or f['market'].endswith('ml')): won = mb.get('won')
+            mb = BI.get(f.get('match')) or {}
+            f, won = fill_inherit(f, mb)
             r = RES.get(f.get('event_id')) if f.get('event_id') else None
             if won is None and r:
                 m = f['market']; h_, a_ = (r.get('f5_home'), r.get('f5_away')) if m.startswith('1h_') else (r.get('home_score'), r.get('away_score'))
@@ -1037,8 +1050,12 @@ def main():
                     mg = ((L - (h_ + a_)) if f['side'] == 'under' else ((h_ + a_) - L)) if base == 'total' else (((h_ - a_) if f['side'] == 'home' else (a_ - h_)) + L) if base == 'spread' else ((h_ - a_) if f['side'] == 'home' else (a_ - h_))
                     won = 1 if mg > 0 else 0 if mg < 0 else 0.5
             placed.append(dict(f, won=won, units=units(f['price'], won, f.get('size', 0.25)), tracker=dict(id=mb.get('id'), cat=mb.get('cat'), rule=mb.get('rule'), price=mb.get('price'), line=mb.get('line')) if mb else None))
+            if won is None and mb.get('won') in (0, 1, 0.5): unjoined.append(f.get('id'))
+    # 12/23 (Sean, [bets tab soccer grade]): fail loud. A fill whose tracker row is graded but which is itself still ungraded means the
+    # join broke again (19 sharp A soccer fills sat ungraded Nov 28 - Dec 14 that way); print every one so the board build log shows it.
+    if unjoined: print(f'[bet_log] WARNING: {len(unjoined)} fills ungraded although their tracker row is graded: {unjoined}')
     G_ = [x for x in placed if x['won'] in (0, 1, 0.5)]
-    placed_summ = dict(n=len(placed), graded=len(G_), w=sum(x['won'] == 1 for x in G_), l=sum(x['won'] == 0 for x in G_), p=sum(x['won'] == 0.5 for x in G_), units=round(sum(x['units'] or 0 for x in G_), 2))
+    placed_summ = dict(n=len(placed), graded=len(G_), unjoined=len(unjoined), w=sum(x['won'] == 1 for x in G_), l=sum(x['won'] == 0 for x in G_), p=sum(x['won'] == 0.5 for x in G_), units=round(sum(x['units'] or 0 for x in G_), 2))
     out = dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venues=list(VENUES), opposed=opp_summ, watch_kinds=wk, tag_stats=tag_stats, rest=rest,
                placed=dict(summary=placed_summ, rows=sorted(placed, key=lambda x: x['start'], reverse=True)),
                summary={k: summ(v) for k, v in sorted(groups.items())},
