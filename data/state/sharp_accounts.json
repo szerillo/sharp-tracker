@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T17:23:35Z",
+ "built": "2026-12-23T17:31:22Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -45,6 +45,56 @@
      "DK": 0.6169,
      "Novig": 0.6171,
      "FD": 0.6241
+    }
+   }
+  },
+  {
+   "cond": "0x01111a2e8189e9317a9d7a1ab1a4db8e03000000000000000000000000000000",
+   "slug": "nba-cle-was-2026-12-23",
+   "title": "Cavaliers vs. Wizards",
+   "mtype": "ml",
+   "start": "2026-12-24T00:00:00Z",
+   "bet": "Cavaliers ML",
+   "side": "Cavaliers",
+   "flagged": "2026-12-23T17:30:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 1979,
+   "paid": 0.72,
+   "ask": 0.75,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-cle-was-2026-12-23",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910174",
+   "sport": "nba",
+   "league": null,
+   "away": "CLE",
+   "home": "WSH",
+   "away_name": "Cleveland Cavaliers",
+   "home_name": "Washington Wizards",
+   "game_start": "2026-12-24T00:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.7125,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-23T17:08:30Z",
+    "fair": 0.7125,
+    "q": {
+     "Novig": 0.7162,
+     "Kalshi": 0.7341,
+     "FD": 0.7436,
+     "Caesars": 0.7468
     }
    }
   },
@@ -695,6 +745,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 223
+   }
+  },
+  "401910174|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 1979
    }
   },
   "401910176|total": {
