@@ -800,7 +800,7 @@ function anWhen() { if (window._anWhen) return window._anWhen; let v = null; try
 function anSetWhen(v) { window._anWhen = v === 'today' ? 'today' : 'all'; try { localStorage.setItem(AN_WHEN_KEY, window._anWhen); } catch (e) {} draw(); }
 // 12/23 (Sean): "Paper signals we're watching": paper-only signal summaries at the bottom of the page, one collapsed line each, tap for the
 // numbers. To add one later, push {id, line: () => html or '' (hidden when empty), body: () => html} to PAPER_SIGNALS. Display only.
-const PAPER_SIGNALS = [{id: 'xa', line: () => xaLine(), body: () => xaTop()}, {id: 'nbablend', line: () => nbbLine(), body: () => nbbBody()}];
+const PAPER_SIGNALS = [{id: 'xa', line: () => xaLine(), body: () => xaTop()}, {id: 'nbablend', line: () => nbbLine(), body: () => nbbBody()}, {id: 'nbacal', line: () => nbcLine(), body: () => nbcBody()}];
 // 12/23 (Sean): NBA props blend (sharp/nba_blend/paper.py -> data/state/nba_blend_paper.json). The Dec 23 study's market + model
 // calibration layer, frozen, run forward on every NBA main-line prop at T-60. Paper only: never placed, not in the record. Display only.
 const NBB_VERDICT = {COLLECTING: 'collecting', PASS: 'PASSED the bar', 'NOT PASSED': 'did not pass the bar', KILL: 'KILLED (hit the stop rule)'};
@@ -815,6 +815,21 @@ function nbbBody() {
   return `<p class="explain">Every NBA points, rebounds, assists, threes and points+rebounds+assists line about 60 minutes before tip gets a fair price from the Dec 23 study's blend: the FanDuel/Caesars no-vig price adjusted by our own projection, rest, spread, total, missing teammates and the Pinnacle gap. A paper row is logged when the blend beats the best FanDuel/Caesars price (plus our 1.16 cent fill gap) by 2+ points. Model frozen (fingerprint ${esc(s.model_hash || '')}); graded from box scores the next morning. Paper only: never placed, not in the official record, never changes a bet or a size.</p>`
     + `<p class="small">Since ${esc(s.start || '')}: <b>${s.n ? `${s.wl}, ${s.roi > 0 ? '+' : ''}${s.roi}% ROI` : 'no bets yet'}</b>${s.n > 1 ? ` (90% range ${s.lo90}% to ${s.hi90}%)` : ''}${cells ? ` · ${cells}` : ''}${s.kalshi && s.kalshi.n ? ` · same bets at Kalshi (fee in): ${s.kalshi.roi > 0 ? '+' : ''}${s.kalshi.roi}% on ${s.kalshi.n}` : ''} · ${s.rows_scored_since_start || 0} lines priced · updated ${esc(s.updated || '')}</p>`
     + `<p class="small"><b>Pass bar (set Dec 23, before any row):</b> ${esc(s.pass_bar || '')} Pace in the study: about 2 bets every 3 game nights (about 135 a season), so the 150-bet kill check lands around December 2027 and 400 bets takes about three seasons.</p>`;
+}
+// 12/23 (Sean): NBA props calibration layer (sharp/nba_cal/paper.py -> data/state/nba_cal_paper.json). Fable's B1: Pinnacle's no-vig
+// price adjusted for rest, overtime, spread, total, injury status, teammates out and the Pinnacle-vs-US gap. Paper only. Display only.
+const NBC_VERDICT = {COLLECTING: 'collecting', PASS: 'PASSED the bar', 'NOT PASSED': 'did not pass the bar', KILL: 'KILLED (hit a stop check)'};
+function nbcLine() {
+  const s = window._NBC; if (!s) return '';
+  const c = s.cal || {}, rec = c.n ? `${c.wl}, ${c.roi > 0 ? '+' : ''}${c.roi}% ROI on ${c.n} model flag${c.n === 1 ? '' : 's'}` : 'no model flags yet';
+  return `<b>NBA props calibration</b> (Pinnacle price, adjusted): ${rec} · ${s.rows || 0} lines priced · ${NBC_VERDICT[s.verdict] || esc(s.verdict)}`;
+}
+function nbcBody() {
+  const s = window._NBC; if (!s) return '';
+  const c = s.cal || {}, r = s.ref || {}, t = s.top_decile || {}, g = s.logloss_gain, st = s.stamps || {};
+  return `<p class="explain">Every NBA points, rebounds, assists and threes line about 60 minutes before tip gets two fair prices: Pinnacle's no-vig price, and the same price adjusted by a frozen model (back-to-back, overtime last night, spread, total, the player's injury status, rotation teammates out, and how far Pinnacle sits from the US books). A line is flagged when a fair price beats the best FanDuel/Caesars price (plus our 1.16 cent fill gap) by 2+ points. Fit on 2022-23 to 2024-25; passed its one-look 2025-26 check (480 flags, +6.4%), but 2026-27 before the freeze was poor (99 flags, -25%). Model fingerprint ${esc(s.model_hash || '')}. Paper only: never placed, not in the official record, never changes a bet or a size.</p>`
+    + `<p class="small">Since ${esc(s.start || '')}: model flags <b>${c.n ? `${c.wl}, ${c.roi > 0 ? '+' : ''}${c.roi}% ROI` : 'none yet'}</b>${c.n > 1 ? ` (95% range ${c.lo95}% to ${c.hi95}%)` : ''} · Pinnacle-only flags ${r.n ? `${r.wl}, ${r.roi > 0 ? '+' : ''}${r.roi}%` : 'none yet'} · top tenth by model edge ${t.n ? `${t.roi > 0 ? '+' : ''}${t.roi}% on ${t.n}` : '—'} · model adds ${st.cal_only || 0}, model vetoes ${st.ref_only || 0}, both agree ${st.both || 0}${g ? ` · accuracy gain vs Pinnacle ${g.mean} (95% ${g.lo} to ${g.hi})` : ''} · updated ${esc(s.updated || '')}</p>`
+    + `<p class="small"><b>Pass bar (set Dec 23, before any row):</b> ${esc(s.pass_bar || '')}${s.kill_reason && s.kill_reason.length ? ` <b>Stopped:</b> ${esc(s.kill_reason.join('; '))}` : ''}</p>`;
 }
 function paperSignals() {
   const L = PAPER_SIGNALS.map(s => { let line = ''; try { line = s.line(); } catch (e) {} return {s, line}; }).filter(o => o.line);
@@ -2234,13 +2249,13 @@ async function load() {
     window._J = J;
     const SIDE = ['data/state/edges.json', 'data/state/moves.json', 'data/state/system_fires.json', 'data/state/flow_live.json', 'data/state/tennis_watch.json',
       'data/state/mma_steam.json', 'data/state/kalshi_flow.json', 'data/state/stale_live.json', 'data/state/props_live.json', 'data/state/curve_live.json',
-      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/props_precheck.json', 'data/state/expert_agree.json', 'data/state/nba_blend_paper.json'];
+      'data/research/poly_pinnacle.json', 'data/state/tape_health.json', 'data/state/signal_snap.json', 'data/state/sharp_accounts.json', 'data/state/bet_log.json', 'data/state/audit.json', 'data/state/offers.json', 'data/state/offers_record.json', 'data/state/betlabs_picks.json', 'data/state/props_precheck.json', 'data/state/expert_agree.json', 'data/state/nba_blend_paper.json', 'data/state/nba_cal_paper.json'];
     const fresh = window._SIDE && window._SIDE.sha === window._MAIN.sha && Date.now() - window._SIDE.t < 120000;
     const [d0, side] = await Promise.all([J(u), fresh ? Promise.resolve(window._SIDE.v) : Promise.all(SIDE.map(J))]);
     if (!fresh) window._SIDE = {t: Date.now(), v: side, sha: window._MAIN.sha};
     if (!d0) throw new Error('no data');
     D = d0;
-    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC, window._XA, window._NBB] = side;
+    [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC, window._XA, window._NBB, window._NBC] = side;
     window._XAI = window.ExpertAgree ? ExpertAgree.index(window._XA) : null;     // 12/22: EXPERT AGREES badge (display only)
     // 12/20: Koerner / Carty / Turvey picks for ACT NOW (experts group); a jsonl file, refetched with the other side files
     if (!fresh || !window._EX) { const tx = await fetch(RAW + 'data/experts/picks.jsonl', {cache: 'no-store'}).then(r => r.ok ? r.text() : '').catch(() => '');

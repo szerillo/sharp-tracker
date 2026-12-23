@@ -1,0 +1,51 @@
+name: NBA props calibration paper lane (daily, paper only)
+# 12/23 (Sean): Fable's B1 calibration layer (Pinnacle no-vig + rest/OT/spread/total/injury/teammates/Pinnacle-vs-US gap), frozen after a
+# 2025-26 one-look gate, run forward on every NBA main-line prop at T-60 from 2026-12-23 on. Paper only: never placed, not in the record.
+# sharp/nba_cal/paper.py; bars in its docstring. Runs 30 min after nba_blend_paper.yml so the blend lane's Pinnacle spread/total cache
+# is in (this job calls no paid API). Official injury PDFs come from NBA's public CDN, cached in data/nba_cal/reports.json.gz.
+# Idempotent: rows are keyed by game/stat/player; lines wait while their box score, game line or injury fetch is missing.
+# Failures alert Sean's Telegram DM through the Tracker CI watch automation (tools/betting/tracker_ci_watch.py).
+on:
+  schedule:
+    - cron: '10 19 * * *'
+    - cron: '10 23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: {group: nba-cal-paper, cancel-in-progress: false}
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /*
+            !/data/
+            /data/boxscores/nba.jsonl.gz
+            /data/archive/nba/
+            /data/oddsapi/derivs/nba_props_core_t60m.jsonl.gz
+            /data/nba_blend/
+            /data/nba_cal/
+            /data/state/nba_cal_paper.json
+            /data/state/nba_cal_paper.jsonl
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: install pdf parser
+        run: pip install -q pdfplumber==0.11.11
+      - name: score, log, grade
+        run: python3 sharp/nba_cal/paper.py
+      - name: commit
+        if: always()         # keep the injury report cache even if scoring failed
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          for f in data/nba_cal/reports.json.gz data/state/nba_cal_paper.json data/state/nba_cal_paper.jsonl; do [ -f "$f" ] && git add -f "$f"; done
+          git commit -q -m "nba cal paper $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          for i in 1 2 3 4 5 6; do
+            if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 20 + 5))
+          done
+          echo "::error::nba cal paper: push failed 6 times"; exit 1
