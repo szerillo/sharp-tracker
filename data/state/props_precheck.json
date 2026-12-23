@@ -1,8 +1,8 @@
 {
- "built": "2026-12-23T01:44:13Z",
+ "built": "2026-12-23T01:46:13Z",
  "info_only": true,
  "lines": {
-  "t": "2026-12-23T01:24:13Z",
+  "t": "2026-12-23T01:46:13Z",
   "favs": {
    "brooklynnets|washingtonwizards": "home",
    "torontoraptors|houstonrockets": "away",
@@ -25,8 +25,14 @@
    "losangeleslakers|indianapacers": "home",
    "laclippers|denvernuggets": "away",
    "washingtonwizards|torontoraptors": "away",
-   "oklahomacitythunder|detroitpistons": "home",
-   "goldenstatewarriors|dallasmavericks": "away"
+   "oklahomacitythunder|detroitpistons": "away",
+   "goldenstatewarriors|dallasmavericks": "away",
+   "orlandomagic|charlottehornets": "home",
+   "bostonceltics|portlandtrailblazers": "home",
+   "brooklynnets|sanantoniospurs": "away",
+   "philadelphiaers|houstonrockets": "away",
+   "phoenixsuns|indianapacers": "home",
+   "losangeleslakers|denvernuggets": "home"
   }
  },
  "queue": [
@@ -60,8 +66,8 @@
     "home": false,
     "away": false
    },
-   "favorite": "home",
-   "dog": "away",
+   "favorite": "away",
+   "dog": "home",
    "spot": "",
    "lanes": [
     "nba_reb_under_star_home_or_dog",
@@ -672,6 +678,141 @@
      "qualifies_now": false,
      "why": "edge under 2%",
      "tier": "bench",
+     "favdog": "dog",
+     "rest": "rested"
+    }
+   ],
+   "note": ""
+  },
+  "401910171": {
+   "start": "2026-12-23T03:30:00Z",
+   "game": "Dallas Mavericks @ Golden State Warriors",
+   "odds_id": "579feb8412bfc62b1689f8f81b86796d",
+   "at": "2026-12-23T01:46:13Z",
+   "minutes_before": 113.8,
+   "rows": [
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Yaxel Lendeborg",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 7.5,
+     "side": "under",
+     "fair": 0.5605,
+     "pin_under": 1.67,
+     "pin_over": 2.13,
+     "pin_age_min": 1.2,
+     "best_book": "DK",
+     "best_price": 1.77,
+     "ev": -0.8,
+     "books": {
+      "FD": 1.72,
+      "DK": 1.77,
+      "Caesars": 1.72
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "star",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Brandin Podziemski",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 5.5,
+     "side": "under",
+     "fair": 0.5333,
+     "pin_under": 1.75,
+     "pin_over": 2.0,
+     "pin_age_min": 1.2,
+     "best_book": "Caesars",
+     "best_price": 1.75,
+     "ev": -6.7,
+     "books": {
+      "FD": 1.74,
+      "DK": 1.72,
+      "Caesars": 1.75
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Gui Santos",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 4.5,
+     "side": "under",
+     "fair": 0.5053,
+     "pin_under": 1.85,
+     "pin_over": 1.89,
+     "pin_age_min": 1.2,
+     "best_book": "FD",
+     "best_price": 1.83,
+     "ev": -7.5,
+     "books": {
+      "FD": 1.83,
+      "DK": 1.75,
+      "Caesars": 1.8
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "bench",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "Yaxel Lendeborg",
+     "team": "home",
+     "market": "player_threes",
+     "line": 1.5,
+     "side": "under",
+     "fair": 0.4204,
+     "pin_under": 2.22,
+     "pin_over": 1.61,
+     "pin_age_min": 1.2,
+     "best_book": "DK",
+     "best_price": 2.34,
+     "ev": -1.6,
+     "books": {
+      "FD": 2.24,
+      "DK": 2.34,
+      "Caesars": 2.3
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "star",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "Brandin Podziemski",
+     "team": "home",
+     "market": "player_threes",
+     "line": 2.5,
+     "side": "under",
+     "fair": 0.4947,
+     "pin_under": 1.89,
+     "pin_over": 1.85,
+     "pin_age_min": 1.2,
+     "best_book": "FD",
+     "best_price": 1.96,
+     "ev": -3.0,
+     "books": {
+      "FD": 1.96,
+      "DK": 1.96,
+      "Caesars": 1.94
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
      "favdog": "dog",
      "rest": "rested"
     }
