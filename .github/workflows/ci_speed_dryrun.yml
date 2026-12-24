@@ -7,27 +7,154 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-speed-dryrun
+  group: ci-speed-dryrun-after
   cancel-in-progress: true
 jobs:
-  trace:
+  after_snap:      # the real snap steps from prices.yml, copied by script
     runs-on: ubuntu-latest
-    timeout-minutes: 110
-    strategy:
-      fail-fast: false
-      matrix:
-        what: [snap, tests, tracker]
     env:
       PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
       FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    timeout-minutes: 15
     steps:
+      - name: write the commit checker (stands in for git push)
+        run: |
+          cat > /tmp/check.sh <<'C'
+          set -e
+          n=$(printf '%s\n' '^origin/main' HEAD | git pack-objects --revs --thin --stdout -q | wc -c)
+          { echo "pack that would be pushed: $n bytes; commits ahead $(git rev-list --count origin/main..HEAD)"; git diff --name-status origin/main HEAD; } > /tmp/check.txt
+          python3 -I - >> /tmp/check.txt <<'P'
+          import subprocess as S
+          r = lambda *a: S.run(['git', *a], capture_output=True).stdout
+          for f in r('diff', '--name-only', 'origin/main', 'HEAD').decode().split():
+              a, b = r('show', 'origin/main:' + f), r('show', 'HEAD:' + f)
+              print(f, len(a), '->', len(b), 'old bytes kept' if b.startswith(a) else 'REWRITTEN')
+          P
+          C
+      # 12/24: sparse checkout, same method as the lines job below (12/23). The full 5.2 GB tree took 2.6 min (median) to 4.7 min to check
+      # out; these loggers open about 0.3 GB of it. Dated logs: ET yesterday/today/tomorrow, so a run across midnight still has its file.
+      # A NEW logger or a new data file in this job must be added here AND to the git add line; the commit step fails loudly if a file that
+      # exists on main but was not checked out gets written.
+      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
+              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
+            for o in -1 0 1; do
+              d=$(TZ=America/New_York date -d "$o day" +%F)
+              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
+            done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        with: {ref: main, persist-credentials: false}
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: sudo apt-get install -y -q strace >/dev/null && strace -V | head -1
-      - run: pip install -q numpy pandas cryptography
-      - name: run the job's scripts under strace
+      - run: python3 loggers/mlb/game_lines.py || true
+      - run: python3 loggers/mlb/kalshi_props.py || true
+      - run: python3 loggers/mlb/novig.py || true
+      - run: python3 loggers/mlb/an_props.py || true
+      - run: python3 loggers/mlb/pinnacle_props.py || true
+      - name: Polymarket (Gamma + CLOB books + public trades; every sport tag, games inside 36h)
+        timeout-minutes: 5          # 11/6: a slow step must never keep the commit from running
+        continue-on-error: true
+        run: python3 loggers/polymarket.py || true
+      - name: Novig catalog snapshot (every league; makes the public tape decodable)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 loggers/novig_catalog.py || true
+      - name: NFL kickoff weather forecasts (Open-Meteo; pre-registered wind 10-14 under tests)
+        run: |
+          python3 loggers/nfl/weather.py || true
+          python3 loggers/nfl/weather.py --sport cfb || true
+          python3 loggers/msw_weather.py --sport nfl || true
+          python3 loggers/msw_weather.py --sport cfb || true
+      - name: NFL GFS MOS rain forecasts (12/18 rain-under lane, sharp/rain_under.py; hourly, IEM rate-limits bursts)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%M)" -lt 20 ]; then python3 loggers/nfl/mos.py || true; fi
+      - name: tennis lines (Pinnacle, Kalshi, Novig; match, first set, games)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: |
+          pip install -q cryptography || true
+          python3 loggers/tennis_lines.py || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_prices-snap.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job prices-snap || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 12/24 sparse guard (same as the lines job): a file that exists on main but was not checked out and got written anyway holds only
+          # this run's rows; committing it would replace the real file. Drop it, put the skip flag back, commit the rest and fail the run.
+          guard=0
+          while IFS= read -r f; do
+            if [ -e "$f" ]; then echo "::error::sparse guard: $f was written but not checked out; dropped so main keeps the full file"; rm -f "$f"; git update-index --skip-worktree -- "$f"; guard=1; fi
+          done < "$RUNNER_TEMP/sparse_skipped.txt"
+          # --sparse: also stage a new file outside the checkout pattern. Files that were not checked out are never staged as deleted.
+          git add --sparse data/state/fetch_health_prices-snap.json data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit $guard
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && bash /tmp/check.sh; then exit $guard; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job prices-snap
+      - name: report
+        if: always()
+        run: |
+          echo "::notice title=commit check::$( (cat /tmp/check.txt; echo; git count-objects -vH; du -sh .git .) | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+  after_snap_trace:      # same checkout, scripts under strace: any tracked file they look for and do not find = a hole in the pattern
+    needs: after_snap
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    timeout-minutes: 20
+    steps:
+      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
+              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
+            for o in -1 0 1; do
+              d=$(TZ=America/New_York date -d "$o day" +%F)
+              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
+            done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get install -y -q strace >/dev/null; pip install -q cryptography
+      - name: run
         run: |
           cat > /tmp/snap <<'L'
           loggers/mlb/game_lines.py
@@ -46,81 +173,93 @@ jobs:
           -m sharp.fetch_health gate --job prices-snap
           -m sharp.fetch_health check --job prices-snap
           L
-          echo '-W ignore -m unittest discover -s tests -v' > /tmp/tests
-          cat > /tmp/tracker <<'L'
-          loggers/novig_history.py --all --max-pages 4
-          loggers/novig_tape.py --days 2
-          loggers/tennis_scores.py --days-back 2
-          sharp/build_db.py
-          sharp/results.py
-          sharp/grade.py
-          -m sharp.season nfl nhl nba cfb cbb
-          sharp/systems.py
-          sharp/exchange_fills.py
-          -m sharp.fills grade
-          sharp/move_signals.py
-          sharp/signal_log.py
-          sharp/dedupe_fills.py
-          sharp/weights_fit.py
-          sharp/export.py
-          sharp/rolloff.py --dry
-          -m sharp.fetch_health gate --job tracker
-          sharp/audit.py
-          sharp/merge_state.py HEAD
-          -m sharp.fetch_health check --job tracker
-          L
-          [ "${{ matrix.what }}" = tests ] && unset FETCH_HEALTH_LOG PYTHONPATH
-          export BUILD_DAYS=4; i=0
+          i=0
           while IFS= read -r c <&3; do
             i=$((i+1)); t=$(date +%s)
-            timeout 1500 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
-            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-260)" | tee -a /tmp/summary
-          done 3< /tmp/${{ matrix.what }}
-          if [ "${{ matrix.what }}" = tests ]; then
-            grep -E "skipped '|^(FAIL|ERROR):|^Ran " /tmp/out.1 | cut -c1-220 >> /tmp/summary || true; fi
-          echo "written or new files:" >> /tmp/summary; git status --porcelain -uall | cut -c1-120 >> /tmp/summary
-      - name: report (annotations are readable without a login)
-        if: always()
-        run: |
-          cat > /tmp/rep.py <<'P'
-          import collections, glob, os, re, subprocess, sys
-          W = os.environ['GITHUB_WORKSPACE']; ok, st, miss, dirs = set(), set(), set(), set()
+            timeout 480 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
+            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-200)" >> /tmp/summary
+          done 3< /tmp/snap
+          cat > /tmp/holes.py <<'P'
+          import glob, os, re, subprocess
+          W = os.environ['GITHUB_WORKSPACE']; miss, dirs = set(), set()
           for f in glob.glob('/tmp/tr.*'):
               for l in open(f, errors='replace'):
-                  if 'execve(' in l or '+++' in l or '---' in l or W not in l and '"data' not in l: continue
-                  base = (re.search(r'AT_FDCWD<([^>]+)>', l) or re.search(r'at\d?\(\d+<([^>]+)>', l))
-                  base = base.group(1) if base else W
+                  if 'execve(' in l or W not in l: continue
+                  b = re.search(r'AT_FDCWD<([^>]+)>', l) or re.search(r'at\d?\(\d+<([^>]+)>', l); b = b.group(1) if b else W
                   for q in re.findall(r'"((?:[^"\\]|\\.)*)"', l):
-                      p = os.path.normpath(os.path.join(base, q))
-                      if not p.startswith(W + '/data'): continue
-                      r = p[len(W) + 1:]
-                      if ' = -1 ENOENT' in l: miss.add(r)
-                      elif 'O_DIRECTORY' in l: dirs.add(r)
-                      elif 'open' in l.split('"')[0]: ok.add(r)
-                      else: st.add(r)
-          size = {}
-          for l in subprocess.run(['git', 'ls-tree', '-r', '-l', 'HEAD', 'data'], capture_output=True, text=True).stdout.splitlines():
-              a, p = l.split('\t'); size[p] = int(a.split()[3])
-          T = set(size); d3 = lambda x: '/'.join(x.split('/')[:-1])
-          def grp(s):
-              c = collections.Counter(re.sub(r'\d{4}-?\d\d-?\d\d(T?\d*)', 'DATE', x) for x in s); return [f'{k} x{n}' if n > 1 else k for k, n in sorted(c.items())]
-          def note(t, lines):
-              s = '\n'.join(lines); parts = [s[i:i + 3500] for i in range(0, len(s), 3500)] or ['(none)']
-              for i, x in enumerate(parts[:9]): print(f'::notice title={t} {i + 1}/{len(parts)}::' + x.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
-          k = sys.argv[1]
-          if k == 'a': note('summary', open('/tmp/summary').read().splitlines())
-          if k == 'b': note('tracked files opened', grp(ok & T))
-          if k == 'c':
-              tot, op = collections.Counter(), collections.Counter()
-              for p, n in size.items():
-                  tot[d3(p)] += n
-                  if p in ok: op[d3(p)] += n
-              note('MB opened of total by folder', [f'{op[d] / 1e6:.1f}/{tot[d] / 1e6:.1f} {d}' for d, n in tot.most_common() if n > 3e5])
-          if k == 'd': note('stat only', grp((st - ok) & T)); 
-          if k == 'e': note('looked for, not there', grp(miss)); note('dirs listed', grp(dirs))
+                      p = os.path.normpath(os.path.join(b, q))
+                      if p.startswith(W + '/'):
+                          if 'ENOENT' in l: miss.add(p[len(W) + 1:])
+                          elif 'O_DIRECTORY' in l: dirs.add(p[len(W) + 1:])
+          skipped = [x[2:] for x in subprocess.run(['git', 'ls-files', '-t'], capture_output=True, text=True).stdout.splitlines() if x.startswith('S ')]
+          first = set(open(os.environ['RUNNER_TEMP'] + '/sparse_skipped.txt').read().split('\n')) | set(skipped)
+          par = {'/'.join(x.split('/')[:i]) for x in first if x for i in range(1, x.count('/') + 1)}
+          print('looked for, on main, NOT checked out (must be empty):', sorted(miss & first))
+          print('folders looked for that are only on main (must be empty):', sorted(x for x in miss & par if not os.path.isdir(W + '/' + x)))
+          print('folders listed that are only partly checked out:', sorted(d for d in dirs if d.startswith('data') and any(x.startswith(d + '/') for x in first)))
+          print('all missing lookups under data/:', sorted(x for x in miss if x.startswith('data'))[:40])
           P
-          python3 -I /tmp/rep.py a
-      - {if: always(), run: python3 -I /tmp/rep.py b}
-      - {if: always(), run: python3 -I /tmp/rep.py c}
-      - {if: always(), run: python3 -I /tmp/rep.py d}
-      - {if: always(), run: python3 -I /tmp/rep.py e}
+          python3 -I /tmp/holes.py >> /tmp/summary; git status --porcelain -uall >> /tmp/summary
+          echo "::notice title=after trace::$(sed 's/%/%25/g' /tmp/summary | awk '{printf "%s%%0A",$0}')"
+  timing:      # checkout only, one after another
+    runs-on: ubuntu-latest
+    strategy: {max-parallel: 2, matrix: {n: [1, 2, 3]}}
+    steps:
+      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
+              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
+            for o in -1 0 1; do
+              d=$(TZ=America/New_York date -d "$o day" +%F)
+              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
+            done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
+  timing_tests:
+    runs-on: ubuntu-latest
+    strategy: {max-parallel: 1, matrix: {n: [1, 2]}}
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 8
+        with:
+          sparse-checkout: |
+            /*
+            !/data/oddsapi/
+            !/data/archive/
+            !/data/*/ticks/
+            !/data/*/ticks5/
+            !/data/*/ticks_px/
+            !/data/*/live/
+            !/data/*/weather/
+            !/data/novig/trades5/
+            !/data/novig/daily/
+            !/data/novig/catalog/
+            !/data/kalshi/trades5/
+            !/data/kalshi/trades5_soft/
+            !/data/tennis/poly_hist/
+            !/data/tennis/kalshi_hist/
+            !/data/tennis/ta/
+            !/data/mma/oddsapi_live.jsonl
+            !/data/polymarket/_markets.json
+            !/data/state/closes.jsonl.gz
+            !/data/state/offers_paper.jsonl
+            !/data/state/parlays_paper.jsonl
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/tests.yml}
+      - run: pip install -q numpy pandas
