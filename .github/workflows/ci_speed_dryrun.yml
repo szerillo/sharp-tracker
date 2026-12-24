@@ -12,36 +12,24 @@ concurrency:
 jobs:
   trace:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 110
     strategy:
       fail-fast: false
       matrix:
-        what: [snap, tests]
+        what: [snap, tests, tracker]
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            /*
-            !/data/${{ matrix.what == 'tests' && 'oddsapi' || 'none' }}/
-          sparse-checkout-cone-mode: false
-          filter: blob:none
+        with: {ref: main, persist-credentials: false}
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: sudo apt-get install -y -q strace >/dev/null && strace -V | head -1
       - run: pip install -q numpy pandas cryptography
-      - name: snap scripts under strace
-        if: matrix.what == 'snap'
-        env:
-          PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
-          FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+      - name: run the job's scripts under strace
         run: |
-          i=0
-          while IFS= read -r c; do
-            [ -n "$c" ] || continue
-            i=$((i+1)); t=$(date +%s)
-            timeout 480 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
-            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-260)" | tee -a /tmp/summary
-          done <<'L'
+          cat > /tmp/snap <<'L'
           loggers/mlb/game_lines.py
           loggers/mlb/kalshi_props.py
           loggers/mlb/novig.py
@@ -58,23 +46,48 @@ jobs:
           -m sharp.fetch_health gate --job prices-snap
           -m sharp.fetch_health check --job prices-snap
           L
+          echo '-W ignore -m unittest discover -s tests -v' > /tmp/tests
+          cat > /tmp/tracker <<'L'
+          loggers/novig_history.py --all --max-pages 4
+          loggers/novig_tape.py --days 2
+          loggers/tennis_scores.py --days-back 2
+          sharp/build_db.py
+          sharp/results.py
+          sharp/grade.py
+          -m sharp.season nfl nhl nba cfb cbb
+          sharp/systems.py
+          sharp/exchange_fills.py
+          -m sharp.fills grade
+          sharp/move_signals.py
+          sharp/signal_log.py
+          sharp/dedupe_fills.py
+          sharp/weights_fit.py
+          sharp/export.py
+          sharp/rolloff.py --dry
+          -m sharp.fetch_health gate --job tracker
+          sharp/audit.py
+          sharp/merge_state.py HEAD
+          -m sharp.fetch_health check --job tracker
+          L
+          [ "${{ matrix.what }}" = tests ] && unset FETCH_HEALTH_LOG PYTHONPATH
+          export BUILD_DAYS=4; i=0
+          while IFS= read -r c <&3; do
+            i=$((i+1)); t=$(date +%s)
+            timeout 1500 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
+            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-260)" | tee -a /tmp/summary
+          done 3< /tmp/${{ matrix.what }}
+          if [ "${{ matrix.what }}" = tests ]; then
+            grep -E "skipped '|^(FAIL|ERROR):|^Ran " /tmp/out.1 | cut -c1-220 >> /tmp/summary || true; fi
           echo "written or new files:" >> /tmp/summary; git status --porcelain -uall | cut -c1-120 >> /tmp/summary
-      - name: unit tests under strace
-        if: matrix.what == 'tests'
-        run: |
-          strace -f -y -s 400 -e trace=%file -o /tmp/tr.1 python3 -W ignore -m unittest discover -s tests -v > /tmp/out.1 2>&1; echo "rc=$?" > /tmp/summary
-          tail -n 4 /tmp/out.1 >> /tmp/summary
-          grep -E "skipped '" /tmp/out.1 | cut -c1-220 >> /tmp/summary || true
-          grep -E "^(FAIL|ERROR):" /tmp/out.1 >> /tmp/summary || true
       - name: report (annotations are readable without a login)
         if: always()
         run: |
           cat > /tmp/rep.py <<'P'
-          import collections, glob, os, re, subprocess
-          W = os.environ['GITHUB_WORKSPACE']; ok, miss, dirs = set(), set(), set()
+          import collections, glob, os, re, subprocess, sys
+          W = os.environ['GITHUB_WORKSPACE']; ok, st, miss, dirs = set(), set(), set(), set()
           for f in glob.glob('/tmp/tr.*'):
               for l in open(f, errors='replace'):
-                  if 'execve(' in l or '+++' in l or '---' in l: continue
+                  if 'execve(' in l or '+++' in l or '---' in l or W not in l and '"data' not in l: continue
                   base = (re.search(r'AT_FDCWD<([^>]+)>', l) or re.search(r'at\d?\(\d+<([^>]+)>', l))
                   base = base.group(1) if base else W
                   for q in re.findall(r'"((?:[^"\\]|\\.)*)"', l):
@@ -83,19 +96,31 @@ jobs:
                       r = p[len(W) + 1:]
                       if ' = -1 ENOENT' in l: miss.add(r)
                       elif 'O_DIRECTORY' in l: dirs.add(r)
-                      else: ok.add(r)
-          tracked = set(subprocess.run(['git', 'ls-files', 'data'], capture_output=True, text=True).stdout.splitlines())
+                      elif 'open' in l.split('"')[0]: ok.add(r)
+                      else: st.add(r)
+          size = {}
+          for l in subprocess.run(['git', 'ls-tree', '-r', '-l', 'HEAD', 'data'], capture_output=True, text=True).stdout.splitlines():
+              a, p = l.split('\t'); size[p] = int(a.split()[3])
+          T = set(size); d3 = lambda x: '/'.join(x.split('/')[:-1])
           def grp(s):
-              c = collections.Counter(re.sub(r'\d{4}-\d\d-\d\dT?\d*', 'DATE', x) for x in s); return [f'{k} x{n}' if n > 1 else k for k, n in sorted(c.items())]
+              c = collections.Counter(re.sub(r'\d{4}-?\d\d-?\d\d(T?\d*)', 'DATE', x) for x in s); return [f'{k} x{n}' if n > 1 else k for k, n in sorted(c.items())]
           def note(t, lines):
               s = '\n'.join(lines); parts = [s[i:i + 3500] for i in range(0, len(s), 3500)] or ['(none)']
               for i, x in enumerate(parts[:9]): print(f'::notice title={t} {i + 1}/{len(parts)}::' + x.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
-          open('/tmp/ok.txt', 'w').write('\n'.join(sorted(ok & tracked)))
-          import sys
-          if sys.argv[1] == 'a': note('summary', open('/tmp/summary').read().splitlines()); 
-          if sys.argv[1] == 'b': note('tracked files touched', grp(ok & tracked))
-          if sys.argv[1] == 'c': note('dirs listed', grp(dirs)); note('looked for, not there', grp(miss))
+          k = sys.argv[1]
+          if k == 'a': note('summary', open('/tmp/summary').read().splitlines())
+          if k == 'b': note('tracked files opened', grp(ok & T))
+          if k == 'c':
+              tot, op = collections.Counter(), collections.Counter()
+              for p, n in size.items():
+                  tot[d3(p)] += n
+                  if p in ok: op[d3(p)] += n
+              note('MB opened of total by folder', [f'{op[d] / 1e6:.1f}/{tot[d] / 1e6:.1f} {d}' for d, n in tot.most_common() if n > 3e5])
+          if k == 'd': note('stat only', grp((st - ok) & T)); 
+          if k == 'e': note('looked for, not there', grp(miss)); note('dirs listed', grp(dirs))
           P
           python3 -I /tmp/rep.py a
       - {if: always(), run: python3 -I /tmp/rep.py b}
       - {if: always(), run: python3 -I /tmp/rep.py c}
+      - {if: always(), run: python3 -I /tmp/rep.py d}
+      - {if: always(), run: python3 -I /tmp/rep.py e}
