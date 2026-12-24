@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T11:03:15Z",
+ "built": "2026-12-24T11:19:53Z",
  "rows": [
   {
    "cond": "0x01c2975dab243391bcf5e7672deb18948d000000000000000000000000000000",
@@ -323,6 +323,53 @@
    "books": null
   },
   {
+   "cond": "0x01bf3dec6371f9433dcc2335e33ec7bb7d000000000000000000000000000000",
+   "slug": "nba-ind-uta-2026-12-26",
+   "title": "Pacers vs. Jazz",
+   "mtype": "ml",
+   "start": "2026-12-26T22:00:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2026-12-24T11:04:15Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 191,
+   "paid": 0.32,
+   "ask": 0.3,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-ind-uta-2026-12-26",
+   "other": null,
+   "kalshi_against": {
+    "move": 10.5,
+    "now": 69.5,
+    "state": "held"
+   },
+   "logged": true,
+   "event_id": "401910189",
+   "sport": "nba",
+   "league": null,
+   "away": "IND",
+   "home": "UTAH",
+   "away_name": "Indiana Pacers",
+   "home_name": "Utah Jazz",
+   "game_start": "2026-12-26T22:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
    "slug": "nfl-tb-atl-2026-12-27",
    "title": "Buccaneers vs. Falcons",
@@ -466,6 +513,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 315
+   }
+  },
+  "401910189|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 191
    }
   },
   "401910190|ml": {
