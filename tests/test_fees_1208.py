@@ -1,6 +1,6 @@
 """12/8 (Sean via Kirk, decision D2): the board's fee math matches what each venue charged on our fills (Kirk's
 research/process/VENUE_FEES_2026-12-08.md). Kalshi unrounded; Polymarket US 0.0695 gross, ranked/capped net of the 70% rebate through 12/31;
-Novig 0.03 pregame; ProphetX 2% of net winnings. Quotes before FEE_FIX_FROM keep the old board math. Run: python3 -m unittest tests.test_fees_1208"""
+Novig 0.03 pregame; ProphetX 2% of net winnings, then (12/24) 0.025 at the fill. Quotes before FEE_FIX_FROM keep the old board math. Run: python3 -m unittest tests.test_fees_1208"""
 import os, sys, re, glob, unittest
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, ROOT)
 from sharp import constants as C, bet_log as B, stale_live as SL, venue_shop as VS
@@ -25,10 +25,37 @@ class Fees1208(unittest.TestCase):
 
     def test_novig_and_prophetx(self):
         self.assertAlmostEqual(C.exch_fee('Novig', 0.5, NEW), 0.0075)
-        for p in (0.3, 0.55, 0.7):
+        for p in (0.3, 0.55, 0.7):                                                            # board rows before PROPHETX_BOARD_FROM: unchanged
             q = p + C.exch_fee('ProphetX', p, NEW)
             self.assertAlmostEqual(q * (1 - p) * 0.98, (1 - q) * p, places=12)                 # break-even after 2% of winnings
         self.assertEqual(C.exch_fee('ProphetX', 0.5, OLD), 0.0)
+
+    def test_prophetx_fee_at_the_fill(self):
+        f, B0 = C.PROPHETX_TAKER_FEE['value'], C.PROPHETX_BOARD_FROM
+        for p in (0.3, 0.5, 0.7):
+            for ts in (B0, '2026-12-30T00:00:00Z', '2026-12-30 00:00:00', None): self.assertAlmostEqual(C.exch_fee('ProphetX', p, ts), 0.025 * p * (1 - p), places=12)
+            old = p / (1 - 0.02 * (1 - p)) - p
+            self.assertAlmostEqual(C.exch_fee('ProphetX', p, '2026-12-25T04:59:59Z'), old, places=12)          # graded board rows are not re-scored
+            self.assertAlmostEqual(C.exch_fee('ProphetX', p, '2026-12-09T04:59:59Z', board=False), old, places=12)
+            self.assertAlmostEqual(C.exch_fee('ProphetX', p, C.PROPHETX_FEE_FROM, board=False), 0.025 * p * (1 - p), places=12)
+            for v in ('Novig', 'Kalshi', 'Polymarket', 'DK'): self.assertNotEqual(C.exch_fee(v, p, B0), C.exch_fee('ProphetX', p, B0))
+        self.assertAlmostEqual(f * (1 - 123 / 223) * 156.89, 1.76, delta=0.005)                 # a real order: $156.89 at -123, charged $1.76
+        self.assertAlmostEqual(B.cost(dict(venue='ProphetX', ask=0.5, ts=B0)), 0.50625); self.assertAlmostEqual(VS.cost(dict(venue='ProphetX', ask=0.5, ts=NEW)), 0.50625)
+
+    def test_offers_use_the_shared_rate(self):
+        s = open(os.path.join(ROOT, 'sharp', 'offers_live.py')).read()
+        self.assertIn("C.PROPHETX_TAKER_FEE['value'] * ours * (1 - ours) if v == 'ProphetX'", s); self.assertNotIn('0.02 * fair', s)
+
+    def test_rerank_prophetx_fee(self):
+        from sharp.research import weekly_rerank as W
+        self.assertEqual(W.PROPHETX_FEE_FROM, C.PROPHETX_FEE_FROM)
+        old, new = dict(venue='ProphetX', flagged='2026-12-08T15:00:00Z'), dict(venue='ProphetX', flagged=NEW)
+        for p in (0.4, 0.6):
+            self.assertEqual([W.fee(old, p, w) for w in (1, 0, 0.5)], [0.02 * W.units(p, 1), 0.0, 0.0])
+            self.assertEqual([W.fee(new, p, w) for w in (1, 0, 0.5)], [C.PROPHETX_TAKER_FEE['value'] * W.contracts(p) * p * (1 - p)] * 3)      # win or lose
+            got = W.sim_fee_vec([old, new, dict(venue='Novig', flagged=NEW)], [p] * 3, W.np.array([[1, 1, 1], [0, 0, 0]]))
+            for row, w in zip(got, (1, 0)):
+                for x, r in zip(row, (old, new, dict(venue='Novig', flagged=NEW))): self.assertAlmostEqual(x, W.fee(r, p, w), places=12)
 
     def test_research_scripts_use_real_fee_at_any_date(self):
         self.assertAlmostEqual(C.exch_fee('Kalshi', 0.5, OLD, board=False), 0.0175)

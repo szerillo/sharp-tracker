@@ -22,7 +22,7 @@ SEED, BOOT, PATHS, N_BETS = 1209, 2000, 5000, 500
 BANKROLL_U = 100.0                 # ASSUMPTION: 1u = 1% of bankroll. Scales the unit columns only.
 DD_U, DD_P = 20.0, 0.05            # bar 2: P(max drawdown >= 20u over 500 bets) <= 5%
 MIN_N = 200
-FEES = dict(Novig=lambda p: 0.03 * p * (1 - p), Kalshi=lambda p: 0.07 * p * (1 - p), Polymarket=lambda p: 0.0695 * p * (1 - p))   # ProphetX: 2% of net winnings
+FEES = dict(Novig=lambda p: 0.03 * p * (1 - p), Kalshi=lambda p: 0.07 * p * (1 - p), Polymarket=lambda p: 0.0695 * p * (1 - p))   # ProphetX: 0.025 x p(1-p) at the fill since 12/9, 2% of net winnings before
 AUTO = ['NBA threes under', 'NHL shots on goal under', 'NHL saves under']
 PAPER = ['NFL anytime TD (paper)']
 TODAY_U = 0.5           # 12/9 23:40 ET (Sean): live props at 0.5u

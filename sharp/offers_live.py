@@ -12,6 +12,7 @@ Usage: python3 sharp/offers_live.py"""
 import os, sys, json, glob, math, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp.gzlines import lines
+from sharp import constants as C      # 12/24: PROPHETX_TAKER_FEE
 OUT = os.path.join(ROOT, 'data', 'state', 'offers.json'); PAPER = os.path.join(ROOT, 'data', 'state', 'offers_paper.jsonl')
 NOW = dt.datetime.fromisoformat(os.environ['OFFERS_NOW']) if os.environ.get('OFFERS_NOW') else dt.datetime.now(dt.timezone.utc)
 # 11/10: quotes reach the repo 10 to 20 minutes after they are taken (the price job's commit), so 25 minutes left almost nothing to
@@ -70,14 +71,14 @@ def main():
             # Novig spreads, totals, team totals and period lines keep the gap at 1c; props need 2c (1c in the last hour); moneylines only
             # hold in the last hour. Kalshi stays at 2c for tracking (its maker fee takes most of a 1c bid).
             hrs = (G[ev_][0] - NOW).total_seconds() / 3600; tk = TICK[v]
-            if v in ('Kalshi', 'ProphetX'): edge = EDGE          # ProphetX takes 2% of a market's net profit (about 0.5c at even money) and has no fill history yet
+            if v in ('Kalshi', 'ProphetX'): edge = EDGE          # ProphetX charges at the fill (at most about 0.6c at even money) and has no maker fill history yet
             elif m == 'ml': edge = 0.01 if hrs <= 1 else None
             elif m.startswith('prop_'): edge = 0.01 if hrs <= 1 else 0.02
             else: edge = 0.01
             if edge is None or room < edge + tk: continue
             ours = math.floor((fair - edge) / tk + 1e-9) * tk
             if ours <= bid + 1e-9 or (ask is not None and ask <= ours + 1e-9): continue
-            fee = 0.0175 * ours * (1 - ours) if v == 'Kalshi' else 0.02 * fair * (1 - ours) if v == 'ProphetX' else 0.0
+            fee = 0.0175 * ours * (1 - ours) if v == 'Kalshi' else C.PROPHETX_TAKER_FEE['value'] * ours * (1 - ours) if v == 'ProphetX' else 0.0      # 12/24: our maker rate is not known, only that it is lower; the taker rate is the ceiling
             st, game = G[ev_]
             rows.append(dict(key='|'.join(str(z) for z in (v, ev_, m, side, line, pk or '')), venue=v, sport=sp, event_id=ev_, game=game, start=st.strftime('%Y-%m-%dT%H:%M:%SZ'),
                              market=m, side=side, line=line, player=x.get('player') or (pk if pk else None), team=x.get('participant') if not pk else None,

@@ -52,14 +52,20 @@ NOVIG_FEE_FROM = '2026-12-01T05:00:00Z'
 # 12/8 (Sean via Kirk, research/process/VENUE_FEES_2026-12-08.md in Kirk's workspace; one change, decision D2): the board's fee math matches
 # what each venue charged on our own fills. From FEE_FIX_FROM: Kalshi unrounded; Polymarket US 0.0695 x p(1-p) gross, 70% of it rebated weekly
 # through 12/31, and the board ranks / caps PM at the NET cost while PM_REBATE_IN_ROUTING (Sean 12/8, D3; same rule as Kirk's fees.py; sizing
-# stays gross on Kirk's side); ProphetX 2% of net winnings at settlement, priced as the break-even add-on p / (1 - 0.02 (1-p)) - p.
+# stays gross on Kirk's side); ProphetX: see PROPHETX_TAKER_FEE.
 # Rows quoted before FEE_FIX_FROM keep the old math (Kalshi rounded up, no PM / PX fee), so nothing already graded is re-scored.
 FEE_FIX_FROM = '2026-12-08T23:00:00Z'
 PM_TAKER_FEE = dict(value=0.0695, status="rule", source="Polymarket US API taker fee 0.0695 x contracts x p x (1-p), gross at the fill (6/6 of our orders to the cent, Kirk 12/8)")
 PM_REBATE = dict(value=0.70, status="rule", source="Polymarket US pays back 70% of taker fees weekly through 2026-12-31 (12/7 rebate $15.68 = 0.70 x $22.40)")
 PM_REBATE_UNTIL = '2027-01-01T05:00:00Z'     # end of 12/31 ET
 PM_REBATE_IN_ROUTING = True                  # Sean 12/8 (D3): rank + cap PM-US at its net cost until 12/31
-PROPHETX_COMMISSION = dict(value=0.02, status="rule", source="ProphetX: 2% of net winnings per market at settlement, nothing on a loss (5/5 winners to the cent, Kirk 12/8)")
+# 12/24 (Kirk, research/process/SAVES_FEE_REVIEW_1224.md): ProphetX moved our account from 2% of winnings at settlement to a fee at the fill, win
+# or lose, 0.025 x payout x p x (1-p). Real fills switched on 12/9 (PROPHETX_FEE_FROM). The board uses it for quotes from PROPHETX_BOARD_FROM on;
+# earlier board rows keep the 2% math, so nothing already graded is re-scored (same rule as FEE_FIX_FROM).
+PROPHETX_TAKER_FEE = dict(value=0.025, status="rule", source="ProphetX taker fee at the fill: 0.025 x payout x p x (1-p), win or lose (29/29 of our orders 12/11-12/23 to the cent, 10/10 winners then paid in full; docs.prophetx.co/docs/fees, rate set per account)")
+PROPHETX_COMMISSION = dict(value=0.02, status="rule", source="ProphetX before 12/9: 2% of net winnings per market at settlement, nothing on a loss (5/5 winners to the cent, Kirk 12/8)")
+PROPHETX_FEE_FROM = '2026-12-09T05:00:00Z'      # our fills
+PROPHETX_BOARD_FROM = '2026-12-25T05:00:00Z'    # board quotes; must not be earlier than the push that ships this
 
 
 def exch_fee(venue, p, ts=None, routing=True, board=True):
@@ -82,7 +88,8 @@ def exch_fee(venue, p, ts=None, routing=True, board=True):
         if routing and PM_REBATE_IN_ROUTING and (t or _now_iso()) < PM_REBATE_UNTIL: c *= 1 - PM_REBATE['value']
         return c * p * (1 - p)
     if venue == 'ProphetX':
-        c = PROPHETX_COMMISSION['value']
+        if t is None or t >= (PROPHETX_BOARD_FROM if board else PROPHETX_FEE_FROM): return PROPHETX_TAKER_FEE['value'] * p * (1 - p)
+        c = PROPHETX_COMMISSION['value']                          # break-even add-on of a win-only commission
         return p / (1 - c * (1 - p)) - p
     return 0.0
 
@@ -157,7 +164,7 @@ def dump():
                     ("min_prop_rows", MIN_PROP_ROWS), ("min_pairs_props", MIN_PAIRS_PROPS), ("min_events_devig_fit", MIN_EVENTS_DEVIG_FIT),
                     ("weight_cap", WEIGHT_CAP), ("new_venue_days", NEW_VENUE_DAYS), ("close_window_min", CLOSE_WINDOW_MIN), ("horizon_tolerance_min", HORIZON_TOLERANCE_MIN),
                     ("stale_book_min", STALE_BOOK_MIN), ("stale_exchange_min", STALE_EXCHANGE_MIN), ("steam_move_pts", STEAM_MOVE_PTS),
-                    ("opener_move_pts", OPENER_MOVE_PTS), ("unbettable_venues", UNBETTABLE_VENUES), ("bettable_venues", BETTABLE_VENUES), ("low_limit_venues", LOW_LIMIT_VENUES), ("kalshi_taker_fee", KALSHI_TAKER_FEE), ("pm_taker_fee", PM_TAKER_FEE), ("pm_rebate", PM_REBATE), ("prophetx_commission", PROPHETX_COMMISSION)]:
+                    ("opener_move_pts", OPENER_MOVE_PTS), ("unbettable_venues", UNBETTABLE_VENUES), ("bettable_venues", BETTABLE_VENUES), ("low_limit_venues", LOW_LIMIT_VENUES), ("kalshi_taker_fee", KALSHI_TAKER_FEE), ("pm_taker_fee", PM_TAKER_FEE), ("pm_rebate", PM_REBATE), ("prophetx_taker_fee", PROPHETX_TAKER_FEE), ("prophetx_commission", PROPHETX_COMMISSION)]:
         out.append(dict(name=name, **c))
     for (s, m), c in DEVIG_METHOD.items(): out.append(dict(name=f"devig_method[{s}][{m}]", **c))
     for (s, m), c in WEIGHTS.items(): out.append(dict(name=f"weights[{s}][{m}]", **c))
