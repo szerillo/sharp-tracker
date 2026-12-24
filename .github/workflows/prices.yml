@@ -17,8 +17,34 @@ jobs:
       FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
     timeout-minutes: 15
     steps:
+      # 12/24: sparse checkout, same method as the lines job below (12/23). The full 5.2 GB tree took 2.6 min (median) to 4.7 min to check
+      # out; these loggers open about 0.3 GB of it. Dated logs: ET yesterday/today/tomorrow, so a run across midnight still has its file.
+      # A NEW logger or a new data file in this job must be added here AND to the git add line; the commit step fails loudly if a file that
+      # exists on main but was not checked out gets written.
+      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
+              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
+            for o in -1 0 1; do
+              d=$(TZ=America/New_York date -d "$o day" +%F)
+              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
+            done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        with: {ref: main}   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: python3 loggers/mlb/game_lines.py || true
@@ -60,9 +86,16 @@ jobs:
         if: always()
         run: |
           git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git add data/state/fetch_health_prices-snap.json data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          # 12/24 sparse guard (same as the lines job): a file that exists on main but was not checked out and got written anyway holds only
+          # this run's rows; committing it would replace the real file. Drop it, put the skip flag back, commit the rest and fail the run.
+          guard=0
+          while IFS= read -r f; do
+            if [ -e "$f" ]; then echo "::error::sparse guard: $f was written but not checked out; dropped so main keeps the full file"; rm -f "$f"; git update-index --skip-worktree -- "$f"; guard=1; fi
+          done < "$RUNNER_TEMP/sparse_skipped.txt"
+          # --sparse: also stage a new file outside the checkout pattern. Files that were not checked out are never staged as deleted.
+          git add --sparse data/state/fetch_health_prices-snap.json data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit $guard
           for i in 1 2 3 4 5; do
-            if git pull --rebase --autostash -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit 0; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
+            if git pull --rebase --autostash -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit $guard; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
             git rebase --abort 2>/dev/null || true
             sleep $((RANDOM % 15 + 5))
           done
