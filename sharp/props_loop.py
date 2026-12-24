@@ -64,11 +64,16 @@ def open_rows(root=ROOT):
 
 
 def verdicts(root=ROOT):
-    """12/23 (Sean, edge recheck): key -> the row's latest recheck verdict (ok) on the board. A change pushes at once, so an 'edge gone'
-    reaches the placers in this pass, not at the 10-minute heartbeat."""
+    """12/23 (Sean, edge recheck): key -> (ok, state, t) of the row's latest recheck on the board. ANY change (a new recheck time, a
+    flip, a state change such as 'Pinnacle pulled the line') pushes at once: the placers read the pushed board and refuse a verdict more
+    than 12 min old (tools/betting/autobet_scope.RECHECK_MAX_AGE_MIN), so a row rechecked this pass must reach main this pass."""
     try: d = json.load(open(os.path.join(root, 'data', 'state', 'props_live.json')))
     except Exception: return {}
-    return {r.get('key'): (r.get('recheck') or {}).get('ok') if isinstance(r.get('recheck'), dict) else None for r in d.get('rows') or []}
+    out = {}
+    for r in d.get('rows') or []:
+        v = r.get('recheck') if isinstance(r.get('recheck'), dict) else {}
+        out[r.get('key')] = (v.get('ok'), v.get('state'), v.get('t'))
+    return out
 
 
 def paper_keys(root=ROOT):
@@ -144,11 +149,13 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
         ok = run_props()
         after = open_rows(root); t1 = now_fn()
         new, gone = len(after - before), len(before - after); new_p = len(paper_keys(root) - before_p); new_c = len(precheck_keys(root) - before_c)
-        after_v = verdicts(root); flips = sum(1 for k, v in after_v.items() if k in before_v and before_v[k] != v)
+        after_v = verdicts(root)
+        flips = sum(1 for k, v in after_v.items() if k in before_v and before_v[k][0] != v[0])
+        rechecked = sum(1 for k, v in after_v.items() if k in before_v and before_v[k] != v)
         rec = dict(start=iso(t0), end=iso(t1), games_soon=soon, ok=bool(ok), new_rows=new, gone_rows=gone, open_rows=len(after), new_paper_1217=new_p,
-                   verdict_flips=flips)
+                   verdict_flips=flips, rechecked=rechecked)
         with open(os.path.join(root, 'data', 'state', 'props_cycle.jsonl'), 'a') as f: f.write(json.dumps(rec) + '\n')
-        due = new or gone or new_p or new_c or flips or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
+        due = new or gone or new_p or new_c or rechecked or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
         pushed = push_fn(f'props {iso(t1)}') if due else False
         if pushed: last_push = now_fn()
         rec['pushed'] = iso(last_push) if pushed else None
