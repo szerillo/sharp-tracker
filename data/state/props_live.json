@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T02:10:28Z",
+ "built": "2026-12-24T02:14:28Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -151,10 +151,10 @@
    "book_ts": "2026-12-24T02:10:26Z",
    "flagged": "2026-12-24T02:10:28Z",
    "recheck": {
-    "t": "2026-12-24T02:10:28Z",
-    "at": "9:10",
-    "mb": 59.5,
-    "kind": "flag",
+    "t": "2026-12-24T02:14:28Z",
+    "at": "9:14",
+    "mb": 55.5,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
@@ -178,9 +178,23 @@
      "price": 1.91,
      "ev": 4.1,
      "ev_strict": 4.1
+    },
+    {
+     "t": "2026-12-24T02:12:28Z",
+     "at": "9:12",
+     "mb": 57.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5452,
+     "book": "DK",
+     "price": 1.91,
+     "ev": 4.1,
+     "ev_strict": 4.1
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 9:12 / 9:14: still 4.1% / 4.1%",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -3163,23 +3177,38 @@
      "fair": 0.4947,
      "price": 2.12,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-24T02:12:28Z",
+     "mb": 57.5,
+     "fair": 0.4947,
+     "price": 2.06,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-24T02:14:28Z",
+     "mb": 55.5,
+     "fair": 0.4947,
+     "price": 2.06,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 19 of 100 (lane +3.56u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-24T02:10:28Z",
-    "at": "9:10",
-    "mb": 59.5,
-    "kind": "flag",
-    "state": "pass",
-    "ok": true,
-    "why": null,
+    "t": "2026-12-24T02:14:28Z",
+    "at": "9:14",
+    "mb": 55.5,
+    "kind": "recheck",
+    "state": "gone",
+    "ok": false,
+    "why": "EV 1.9% below 2%",
     "fair": 0.4947,
     "book": "FD",
-    "price": 2.12,
-    "ev": 4.9
+    "price": 2.06,
+    "ev": 1.9,
+    "pin_age_min": 0.2
    },
    "rechecks": [
     {
@@ -3194,10 +3223,28 @@
      "book": "FD",
      "price": 2.12,
      "ev": 4.9
+    },
+    {
+     "t": "2026-12-24T02:12:28Z",
+     "at": "9:12",
+     "mb": 57.5,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV 1.9% below 2%",
+     "fair": 0.4947,
+     "book": "FD",
+     "price": 2.06,
+     "ev": 1.9,
+     "pin_age_min": 0.6
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
-   "espn": "401910184"
+   "recheck_text": "Edge rechecked 9:12 / 9:14: gone / gone (EV 1.9% below 2%)",
+   "espn": "401910184",
+   "close_fair": 0.4947,
+   "close_mb": 55.5,
+   "clv": 2.3,
+   "beat_fair": 0.0
   }
  ],
  "lanes": {
