@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T23:56:28Z",
+ "built": "2026-12-24T00:04:49Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 223,
    "paid": 0.52,
-   "ask": 0.61,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-orl-2026-12-23",
    "other": null,
@@ -36,7 +36,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.6034,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-23T23:07:41Z",
     "fair": 0.6034,
@@ -64,7 +64,7 @@
    "best_rank": 40,
    "usd": 1979,
    "paid": 0.72,
-   "ask": 0.78,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cle-was-2026-12-23",
    "other": null,
@@ -152,7 +152,7 @@
    "best_rank": 42,
    "usd": 600,
    "paid": 0.8,
-   "ask": 0.82,
+   "ask": 0.83,
    "status": "live",
    "link": "https://polymarket.us/event/nba-min-mil-2026-12-23",
    "other": null,
@@ -595,7 +595,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "watch",
    "fair_board": 0.307,
    "inside_fair": true,
@@ -824,14 +824,6 @@
     "usd": 6069
    }
   },
-  "401910174:xch_homedog_fade:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 1979
-   },
-   "against": null
-  },
   "401910179:xch_homedog_fade:ml": {
    "with": {
     "n": 1,
@@ -850,26 +842,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 114
-   }
-  },
-  "401910174:nba_momentum:ml": {
-   "with": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 1979
-   },
-   "against": null
-  },
-  "401910174:nba_momentum:spread": {
-   "with": {
-    "n": 1,
-    "best_rank": 154,
-    "usd": 12283
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 154,
-    "usd": 317
    }
   },
   "401910178:nba_momentum:spread": {
@@ -905,44 +877,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 1500
-   }
-  },
-  "401910172|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 2118
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 119,
-    "usd": 2180
-   }
-  },
-  "401910173|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 223
-   }
-  },
-  "401910174|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 40,
-    "usd": 1979
-   }
-  },
-  "401910174|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 154,
-    "usd": 12283
-   },
-   "home": {
-    "n": 1,
-    "best_rank": 154,
-    "usd": 317
    }
   },
   "401910175|spread": {
@@ -1002,6 +936,13 @@
     "n": 1,
     "best_rank": 42,
     "usd": 600
+   }
+  },
+  "401910181|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 3651
    }
   },
   "401910182|ml": {
@@ -1094,13 +1035,6 @@
     "n": 1,
     "best_rank": 143,
     "usd": 198
-   }
-  },
-  "401911194|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 172
    }
   }
  },
