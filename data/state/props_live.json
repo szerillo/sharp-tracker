@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T02:46:44Z",
+ "built": "2026-12-24T02:50:44Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -151,9 +151,9 @@
    "book_ts": "2026-12-24T02:10:26Z",
    "flagged": "2026-12-24T02:10:28Z",
    "recheck": {
-    "t": "2026-12-24T02:46:44Z",
-    "at": "9:46",
-    "mb": 23.3,
+    "t": "2026-12-24T02:50:44Z",
+    "at": "9:50",
+    "mb": 19.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -248,9 +248,23 @@
      "price": 1.87,
      "ev": 2.0,
      "ev_strict": 2.0
+    },
+    {
+     "t": "2026-12-24T02:50:44Z",
+     "at": "9:50",
+     "mb": 19.3,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV 2.0% below 2%",
+     "fair": 0.5452,
+     "book": "DK",
+     "price": 1.87,
+     "ev": 2.0,
+     "ev_strict": 2.0
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:46: gone / gone / gone / gone (EV 2.0% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:50: gone / gone / gone / gone (EV 2.0% below 2%)",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -3338,15 +3352,22 @@
      "fair": 0.4947,
      "price": 2.04,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-24T02:50:44Z",
+     "mb": 19.3,
+     "fair": 0.4947,
+     "price": 2.04,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 19 of 100 (lane +3.56u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-24T02:46:44Z",
-    "at": "9:46",
-    "mb": 23.3,
+    "t": "2026-12-24T02:50:44Z",
+    "at": "9:50",
+    "mb": 19.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -3355,7 +3376,7 @@
     "book": "FD",
     "price": 2.04,
     "ev": 0.9,
-    "pin_age_min": 0.1
+    "pin_age_min": 0.7
    },
    "rechecks": [
     {
@@ -3440,12 +3461,26 @@
      "price": 2.02,
      "ev": -0.1,
      "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-24T02:50:44Z",
+     "at": "9:50",
+     "mb": 19.3,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV 0.9% below 2%",
+     "fair": 0.4947,
+     "book": "FD",
+     "price": 2.04,
+     "ev": 0.9,
+     "pin_age_min": 0.7
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:46: gone / gone / gone / gone (EV 0.9% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:50: gone / gone / gone / gone (EV 0.9% below 2%)",
    "espn": "401910184",
    "close_fair": 0.4947,
-   "close_mb": 23.3,
+   "close_mb": 19.3,
    "clv": 2.3,
    "beat_fair": 0.0,
    "not_fillable": true,
@@ -3509,15 +3544,22 @@
      "fair": 0.5529,
      "price": 1.78,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-24T02:50:44Z",
+     "mb": 19.3,
+     "fair": 0.5529,
+     "price": 1.78,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 20 of 100 (lane +3.56u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-24T02:46:44Z",
-    "at": "9:46",
-    "mb": 23.3,
+    "t": "2026-12-24T02:50:44Z",
+    "at": "9:50",
+    "mb": 19.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -3526,7 +3568,7 @@
     "book": "FD",
     "price": 1.78,
     "ev": -1.6,
-    "pin_age_min": 0.7
+    "pin_age_min": 0.2
    },
    "rechecks": [
     {
@@ -3555,12 +3597,26 @@
      "price": 1.78,
      "ev": -1.6,
      "pin_age_min": 0.7
+    },
+    {
+     "t": "2026-12-24T02:50:44Z",
+     "at": "9:50",
+     "mb": 19.3,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -1.6% below 2%",
+     "fair": 0.5529,
+     "book": "FD",
+     "price": 1.78,
+     "ev": -1.6,
+     "pin_age_min": 0.2
     }
    ],
-   "recheck_text": "Edge rechecked 9:46: gone (EV -1.6% below 2%)",
+   "recheck_text": "Edge rechecked 9:46 / 9:50: gone / gone (EV -1.6% below 2%)",
    "espn": "401910185",
    "close_fair": 0.5529,
-   "close_mb": 23.3,
+   "close_mb": 19.3,
    "clv": 1.81,
    "beat_fair": 0.0
   }
