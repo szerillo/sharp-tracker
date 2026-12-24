@@ -24,12 +24,12 @@ ROSTER_WAIT_H = 24; HOLD_RETRY_H = 48
 SUFFIX = {'jr', 'sr', 'ii', 'iii', 'iv', 'v'}
 # letters NFKD does not take apart (they used to vanish: 'Søren' -> 'sren')
 LETTERS = str.maketrans({'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'ı': 'i', 'ß': 'ss', 'æ': 'ae', 'Æ': 'Ae', 'œ': 'oe', 'Œ': 'Oe', 'ð': 'd', 'Ð': 'D', 'þ': 'th', 'Þ': 'Th'})
-# first names that are the same name (short forms that are a plain prefix, Cam / Cameron, need no entry)
-SAME_FIRST = [{'yegor', 'egor'}, {'evgeni', 'evgeny', 'evgenii', 'yevgeni'}, {'alexei', 'alexey', 'aleksei', 'aleksey'}, {'dmitri', 'dmitry', 'dmitrii'},
-              {'nikolai', 'nikolay'}, {'sergei', 'sergey'}, {'matvei', 'matvey'}, {'andrei', 'andrey'}, {'artemi', 'artemy'}, {'vasily', 'vasili', 'vasiliy'},
-              {'mike', 'michael'}, {'bill', 'billy', 'will', 'william'}, {'bob', 'bobby', 'rob', 'robert'}, {'jim', 'jimmy', 'james'}, {'tony', 'anthony'},
-              {'jake', 'jacob'}, {'nick', 'nicholas', 'nicolas', 'nic'}, {'zach', 'zack', 'zachary', 'zac'}, {'matt', 'matthew', 'mathew'}, {'ted', 'teddy', 'theodore'},
-              {'jon', 'john', 'jonathan', 'johnny'}, {'mitch', 'mitchell'}, {'gabe', 'gabriel'}, {'chris', 'christopher', 'kris'}, {'pat', 'patrick'}, {'bub', 'carlton'}]
+# first names that are the same name. A short form that isn't here (Jay / Jaylen) or a bare initial only counts when the row's team backs it
+SAME_FIRST = [set(g.split()) for g in (
+    'yegor egor', 'evgeni evgeny evgenii yevgeni', 'alexei alexey aleksei aleksey', 'dmitri dmitry dmitrii', 'nikolai nikolay', 'sergei sergey', 'matvei matvey', 'andrei andrey',
+    'artemi artemy', 'vasily vasili vasiliy', 'cam cameron', 'josh joshua', 'mike michael', 'will william', 'bill william', 'billy william', 'bob robert', 'bobby robert', 'rob robert', 'jim james',
+    'jimmy james', 'tony anthony', 'jake jacob', 'nick nicholas', 'nic nicolas', 'nick nicolas', 'zach zack zachary zac', 'matt matthew mathew', 'ted theodore', 'teddy theodore', 'jon jonathan',
+    'johnny john', 'mitch mitchell', 'gabe gabriel', 'chris christopher', 'kris kristopher', 'pat patrick', 'bub carlton')]
 OFFENSE = {'QB', 'RB', 'FB', 'HB', 'TB', 'WR', 'TE'}
 
 
@@ -70,8 +70,14 @@ def loose(a, b):
 
 def renamed(a, b):
     """Same first name and one surname inside the other: a player books may still list under the shorter name."""
-    (fa, la, _), (fb, lb, _) = split_name(a), split_name(b)
+    (fa, la, _), (fb, lb, _) = split_name(a), split_name(b); la, lb = ([x for x in l if len(x) > 1] for l in (la, lb))      # Elias N. Pettersson is not a renamed Elias Pettersson
     return bool(fa and fa == fb and la and lb and la != lb and (set(la) < set(lb) or set(lb) < set(la)))
+
+
+def sure(a, b):
+    """A loose match good enough without the row's team: same or listed first name, and no middle initial telling two people apart."""
+    (fa, la, _), (fb, lb, _) = split_name(a), split_name(b)
+    return (fa == fb or any(fa in g and fb in g for g in SAME_FIRST)) and all(len(x) > 1 for x in la + lb)
 
 
 def box_players(d):
@@ -171,15 +177,17 @@ class GameBox:
         name = r.get('player'); show = lambda L: ', '.join(f"{p['name']} ({p['team']}, id {p['id']})" for p in L)
         forced = self.fix.get(r.get('key'))
         ros = self.rosters()
+        T_ = [t.get('ab') for t in self.teams.values()]; full = len(T_) == 2 and all(any(p['team'] == t and p['stats'] for p in self.box.values()) for t in T_)
+        if not full or (ros is None and not forced):
+            what = 'ESPN roster not readable' if full else 'ESPN box score has no player lines for a team yet'
+            try: age = (self.now - dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00'))).total_seconds() / 3600
+            except Exception: age = 0
+            if age < ROSTER_WAIT_H or r.get('won') == 'void':      # an old void keeps its place and is tried again next pass
+                r['grade_note'] = f'waiting: {what}, retried every pass'; return 'wait', None
+            return self._hold(r, f'{what} after {ROSTER_WAIT_H} hours')
         if forced:
             hit = [p for p in list(self.box.values()) + (ros or []) if p['id'] == str(forced)]
             return self._take(r, hit[0], 'settled by hand') if hit else self._hold(r, f'hand settlement names athlete {forced}, who is not in this game')
-        if ros is None:
-            try: age = (self.now - dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00'))).total_seconds() / 3600
-            except Exception: age = 0
-            if age < ROSTER_WAIT_H:
-                r['grade_note'] = 'waiting: ESPN roster not readable, retried every pass'; return 'wait', None
-            return self._hold(r, f'ESPN rosters unreadable for {ROSTER_WAIT_H} hours, so a namesake cannot be ruled out')
         pool = list(self.box.values()) + ros
         C = [p for p in pool if key(p['name']) == key(name)]; how = 'name'
         if C: C += [p for p in pool if p not in C and renamed(p['name'], name)]      # Josh Allen (BUF) and Josh Hines-Allen (JAX) in one game
@@ -196,6 +204,8 @@ class GameBox:
             if not T: return self._hold(r, f'the row says {want}, but the name fits {show(C)}')
             if len(C) > 1 and len(T) == 1: how += ' + team'
             C = T
+        if how == 'other spelling' and not want and not all(sure(p['name'], name) for p in C):
+            return self._hold(r, f'only a similar name fits: {show(C)}')
         if len(C) > 1:
             S = [p for p in C if suf and split_name(p['name'])[2] == suf]
             if len(S) == 1: C = S; how += ' + suffix'

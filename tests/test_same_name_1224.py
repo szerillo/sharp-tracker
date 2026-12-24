@@ -18,7 +18,7 @@ def summary(date, home, away, players):
     T = []
     for ab in (away, home):
         cats = {}
-        for i, n, t, c, st in players:
+        for i, n, t, c, st in players + ([] if any(p[2] == ab for p in players) else [('8' + ab, 'Zz Other', ab, 'statistics', {'minutes': 1})]):
             if t == ab: cats.setdefault(c, []).append((dict(id=i, displayName=n), st))
         T.append(dict(team=dict(abbreviation=ab), statistics=[dict(name=c, keys=list(L[0][1]), athletes=[dict(athlete=a, stats=[str(v) for v in st.values()]) for a, st in L]) for c, L in cats.items()]))
     return dict(header=dict(competitions=[dict(date=date, status=dict(type=dict(completed=True)), competitors=[dict(homeAway='home', team=dict(id='1', abbreviation=home)), dict(homeAway='away', team=dict(id='2', abbreviation=away))])]),
@@ -88,11 +88,29 @@ class Matching(unittest.TestCase):
 
     def test_spellings_of_one_player(self):
         for ours, espn in (('Jabari Smith Jr', 'Jabari Smith Jr.'), ('Jabari Smith', 'Jabari Smith Jr.'), ('R.J. Barrett', 'RJ Barrett'), ('A.J. Green', 'AJ Green'), ('Cameron Thomas', 'Cam Thomas'),
-                           ('Nic Claxton', 'Nicolas Claxton'), ('C. Thomas', 'Cam Thomas'), ('Alexis Lafrenière', 'Alexis Lafreniere'), ('Nikola Đurišić', 'Nikola Djurisic'), ('Nikola Durisic', 'Nikola Đurišić'),
+                           ('Nic Claxton', 'Nicolas Claxton'), ('Alexis Lafrenière', 'Alexis Lafreniere'), ('Nikola Đurišić', 'Nikola Djurisic'), ('Nikola Durisic', 'Nikola Đurišić'),
                            ('Bub Carrington', 'Carlton Carrington'), ('Marvin Harrison III', 'Marvin Harrison'), ("D’Angelo Russell", "D'Angelo Russell"), ('Shai Gilgeous Alexander', 'Shai Gilgeous-Alexander')):
             if (ours, espn) == ('Nikola Đurišić', 'Nikola Djurisic'): continue      # dj / d: two spellings we do not join; it holds, below
             x = self.nba([('1', espn, 'HOM', 8), ('2', 'Other Guy', 'AWY', 20)], ours)
             self.assertEqual((x.get('won'), x.get('actual')), (1, 8.0), (ours, espn, x.get('grade_note')))
+
+    def test_similar_name_is_a_hold_without_the_team(self):
+        for ours, espn in (('Jay Jones', 'Jaylen Jones'), ('C. Thomas', 'Cam Thomas'), ('Will Riley', 'Billy Riley'), ('Elias Pettersson', 'Elias N. Pettersson')):
+            x = self.nba([('1', espn, 'HOM', 8)], ours); self.assertTrue(x['grade_hold'], ours); self.assertIsNone(x.get('won'))
+        self.assertEqual(self.nba([('1', 'Cam Thomas', 'HOM', 8)], 'C. Thomas', tags=dict(homeaway='home'))['won'], 1)
+
+    def test_the_two_petterssons(self):
+        L = [('1', 'Elias Pettersson', 'HOM', 8), ('2', 'Elias N. Pettersson', 'HOM', 20)]
+        self.assertEqual(self.nba(L, 'Elias Pettersson')['graded_as']['id'], '1'); self.assertEqual(self.nba(L, 'Elias N. Pettersson')['graded_as']['id'], '2')
+
+    def test_final_with_an_empty_box_is_never_a_void(self):
+        s = summary('2026-12-20T00:00Z', 'HOM', 'AWY', [('1', 'Other Guy', 'HOM', 'statistics', self.PTS(8))]); s['boxscore']['players'][0]['statistics'] = []
+        ros = {'1': [('5', 'Joel Embiid', 'C')], '2': [('6', 'Zz', 'G')]}; r = row(sport='nba', market='player_points', player='Joel Embiid', line=10.5)
+        x = lanes([r], getter(s, ros))[0]; self.assertIsNone(x.get('won')); self.assertIn('waiting', x['grade_note'])
+
+    def test_old_void_survives_a_roster_outage(self):
+        x = lanes([row(espn='401892679', start='2026-11-09T01:00:00Z', market='player_shots_on_goal', player='Yegor Chinakhov', line=1.5, won='void', units=0.0)], getter(FX['chinakhov']['summary'], False))[0]
+        self.assertEqual(x['won'], 'void'); self.assertNotIn('grade_hold', x)
 
     def test_nobody_by_that_name_is_never_a_silent_void(self):
         x = self.nba([('1', 'Nikola Djurisic', 'HOM', 8)], 'Nikola Đurišić')

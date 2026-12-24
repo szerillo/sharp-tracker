@@ -32,8 +32,13 @@ jobs:
           # 12/24 (Kirk): prop rows with no clear player match wait ungraded; open one issue so a person settles them
           if grep -q 'R5 hand grade' /tmp/w.txt; then
             gh label create props-grade -R "$GITHUB_REPOSITORY" --color 0052CC --force >/dev/null 2>&1 || true
-            n=$(gh issue list -R "$GITHUB_REPOSITORY" --label props-grade --state open --json number --jq 'length')
-            [ "$n" -gt 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "PROP ROWS NEED A HAND GRADE $(date -u +%F)" --label props-grade --body "$(cat /tmp/w.txt)"
+            new=$(grep -o 'R5 hand grade[^;]*' /tmp/w.txt)
+            n=$(gh issue list -R "$GITHUB_REPOSITORY" --label props-grade --state open --json number --jq '.[0].number // empty')
+            if [ -z "$n" ]; then
+              gh issue create -R "$GITHUB_REPOSITORY" --title "PROP ROWS NEED A HAND GRADE $(date -u +%F)" --label props-grade --body "$new"
+            elif ! gh issue view "$n" -R "$GITHUB_REPOSITORY" --json body --jq .body | grep -qF "$new"; then      # the list changed: say so on the same issue
+              gh issue edit "$n" -R "$GITHUB_REPOSITORY" --body "$new" && gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body "$new"
+            fi
           fi
           [ "$rc" = 3 ] && exit 0
           exit $rc

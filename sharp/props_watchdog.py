@@ -77,9 +77,15 @@ def main(argv):
     try:
         built = json.loads(read('data/state/props_live.json', remote)).get('built')
         cycles = [json.loads(l) for l in read('data/state/props_cycle.jsonl', remote).splitlines() if l.strip()]
-        logs = {n: [json.loads(l) for l in read(f'data/state/{n}.jsonl', remote).splitlines() if l.strip()] for n in GRADED_LOGS}
-        flags = [r.get('flagged') for r in logs['props_paper']]
-        res = evaluate(now, built, cycles, [f for f in flags if f], held([r for L in logs.values() for r in L]))
+        rows = [json.loads(l) for l in read('data/state/props_paper.jsonl', remote).splitlines() if l.strip()]
+        flags = [r.get('flagged') for r in rows]; unread = []
+        for n in GRADED_LOGS[1:]:      # the paper logs only feed R5: one that can't be read is a warning, never DOWN
+            try: rows += [json.loads(l) for l in read(f'data/state/{n}.jsonl', remote).splitlines() if l.strip()]
+            except Exception as e: unread.append(f'{n} ({type(e).__name__})')
+        res = evaluate(now, built, cycles, [f for f in flags if f], held(rows))
+        if unread:
+            res['reasons'].append('paper logs not read, hand-grade check incomplete: ' + ', '.join(unread))
+            if res['status'] == 'ok': res['status'] = 'warn'
     except Exception as e:
         res = dict(now=now.strftime('%Y-%m-%dT%H:%M:%SZ'), status='down', reasons=[f'watchdog could not read the props files: {type(e).__name__}: {e}'])
     if '--json' in argv:
