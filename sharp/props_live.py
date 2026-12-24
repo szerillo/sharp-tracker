@@ -321,6 +321,7 @@ def main():
     # 12/17 (Sean): 0.1u pilot rows from sharp/props_paper_1217.py already stamped live in earlier passes go on the board too
     _add_pilots(open_)
     open_[:] = _outcomes(open_)
+    _espn_starts(open_)
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
     print(f'[props_live] {new} new, {len(open_)} open, record {rec}')
     # 12/16 (Sean, Dec 15 decision 10): NBA threes unders at a 3-hour window, PAPER ONLY, own file (sharp/props_threes_3h.py). Runs after the
@@ -345,6 +346,7 @@ def main():
         _na = _add_pilots(open_); _nr = _refresh_pilots(open_)
         if _na or _nr:
             open_[:] = _outcomes(open_)
+            _espn_starts(open_)
             json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
             print(f'[props_live] board rewritten: {_na} new pilot rows, {_nr} pilot rows refreshed, {len(open_)} open')
     except Exception as ex:
@@ -357,6 +359,57 @@ def main():
         props_precheck.run(KEY, get, API, NOW)
     except Exception as ex:
         print(f'[props_live] prop pre-check failed (live board unaffected): {ex!r}')
+
+
+START_STAMP_MIN = 5    # 12/24: stamp ESPN's start when it differs from the Odds API commence_time by more than this
+
+
+def stamp_espn_start(rows, espn_start):
+    """12/24 (Sensabaugh bug: Odds API said 00:40Z, ESPN tipped 00:30Z, the placer bet 6 min after tip). espn_start(sport, espn_id) ->
+    ISO start or None. When ESPN's start differs from the row's Odds API start by > START_STAMP_MIN minutes the row gets start_odds (the
+    Odds API time, kept once), start_espn, and start = the EARLIER of the two (recheck stop, board and placers then use it). Board copy
+    only (props_paper.jsonl keeps commence_time). Returns how many rows were stamped. Never raises."""
+    n = 0
+    for r in rows:
+        try:
+            if not r.get('espn'): continue
+            e = espn_start(r.get('sport'), str(r['espn']))
+            if not e: continue
+            et = ts(e.replace('Z', ':00Z') if len(e) == 17 else e); ot = ts(r.get('start_odds') or r['start'])
+            if abs((et - ot).total_seconds()) <= START_STAMP_MIN * 60: continue
+            r.setdefault('start_odds', r['start'])
+            r['start_espn'] = et.strftime('%Y-%m-%dT%H:%M:%SZ')
+            r['start'] = min(et, ot).strftime('%Y-%m-%dT%H:%M:%SZ')
+            n += 1
+        except Exception as ex:
+            print(f"[props_live] ESPN start stamp skipped for {r.get('key')}: {ex!r}")
+    return n
+
+
+def _espn_starts(open_):
+    """ESPN starts for the open board rows: the live scoreboard (one read per sport and date, 8 s, no retries), else data/<sp>/schedule.json."""
+    try:
+        cache, sched = {}, {}
+        def espn_start(sp, eid):
+            if sp not in PLAN: return None
+            r0 = next((r for r in open_ if r.get('sport') == sp and str(r.get('espn')) == eid), None)
+            day = (ts(r0.get('start_odds') or r0['start']) - dt.timedelta(hours=5)).strftime('%Y%m%d') if r0 else NOW.strftime('%Y%m%d')
+            if (sp, day) not in cache:
+                try:
+                    u = f"https://site.api.espn.com/apis/site/v2/sports/{PLAN[sp][2]}/scoreboard?dates={day}&limit=500"
+                    j = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'sharp-tracker'}), timeout=8))
+                    cache[(sp, day)] = {str(e.get('id')): e.get('date') for e in j.get('events') or []}
+                except Exception as ex:
+                    print(f'[props_live] ESPN scoreboard {sp} {day} unreadable ({ex!r}); schedule.json used'); cache[(sp, day)] = {}
+            if eid in cache[(sp, day)]: return cache[(sp, day)][eid]
+            if sp not in sched:
+                try: sched[sp] = json.load(open(os.path.join(ROOT, 'data', sp, 'schedule.json')))
+                except Exception: sched[sp] = {}
+            return (sched[sp].get(eid) or {}).get('start')
+        n = stamp_espn_start(open_, espn_start)
+        if n: print(f'[props_live] {n} rows: ESPN start differs from the Odds API by > {START_STAMP_MIN} min (start = earlier, start_espn stamped)')
+    except Exception as ex:
+        print(f'[props_live] ESPN start stamp failed (board unchanged otherwise): {ex!r}')
 
 
 def _outcomes(open_):
