@@ -187,7 +187,7 @@
   // 12/23 (Sean): the tracker re-checks each open prop row's edge bar on every scan in its final hour (sharp/props_recheck.py). The
   // auto-placer refuses a row whose latest verdict is 'edge gone' or unreadable (tools/betting/autobet_scope.py), so the board does too.
   function edgeOf(pl) {
-    if (!pl) return null;
+    if (!pl) return {ok: false, reason: 'not on the live prop board (auto-placer blocks it)', text: ''};   // review r1
     const r = pl.recheck;
     if (!r || typeof r !== 'object' || typeof r.ok !== 'boolean') return {ok: false, reason: 'edge recheck unreadable (auto-placer blocks it)', text: pl.recheck_text || ''};
     return r.ok ? {ok: true, text: pl.recheck_text || ''} : {ok: false, reason: `edge gone (recheck ${r.at || '?'})`, text: (pl.recheck_text || '') || (r.why || '')};
