@@ -79,6 +79,21 @@ class PassBar(unittest.TestCase):
         self.assertNotIn('clv', json.dumps(s).lower().replace('no closing-line value', ''))
 
 
+class FirstRun(unittest.TestCase):
+    def test_zero_bets_on_fresh_sparse_checkout_writes_summary(self):
+        """12/23 CI failure (run 51463855965): no new bets + no data/state/ dir -> FileNotFoundError on the summary write."""
+        d = tempfile.mkdtemp(); keep = (P.ROWS, P.SUMMARY, P.CORE60, P.stage, P.build, sys.argv)
+        try:
+            P.ROWS = os.path.join(d, 'state', 'nba_blend_paper.jsonl'); P.SUMMARY = os.path.join(d, 'state', 'nba_blend_paper.json')
+            P.CORE60 = os.path.join(d, 'none.jsonl.gz'); P.stage = lambda tmp: 0; P.build = lambda tmp: ([], 'stub')
+            sys.argv = ['paper.py', '--no-fetch']
+            P.main()
+            s = json.load(open(P.SUMMARY))
+            self.assertEqual(s['n'], 0); self.assertEqual(s['verdict'], 'COLLECTING'); self.assertFalse(os.path.exists(P.ROWS))
+        finally:
+            P.ROWS, P.SUMMARY, P.CORE60, P.stage, P.build, sys.argv = keep
+
+
 class Board(unittest.TestCase):
     def test_board_lists_the_paper_signal(self):
         h = open(os.path.join(ROOT, 'index.html')).read()

@@ -269,7 +269,8 @@ def main():
         with open(ROWS, 'a') as f:
             for x in new: f.write(json.dumps(x, separators=(',', ':')) + '\n')
     summ = summarize(old + new); summ['rows_scored_since_start'] = scored
-    json.dump(summ, open(SUMMARY, 'w'), indent=1)
+    os.makedirs(os.path.dirname(SUMMARY), exist_ok=True)   # 12/23 CI fail: a day with 0 new bets on a fresh sparse checkout has no data/state/
+    with open(SUMMARY, 'w') as f: json.dump(summ, f, indent=1)
     print(f'NBA-BLEND scored {scored} rows since {since}, {len(new)} new paper bets; record {summ["wl"]} roi {summ.get("roi")} verdict {summ["verdict"]}')
 
 
