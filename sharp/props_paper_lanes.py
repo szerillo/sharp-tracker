@@ -342,13 +342,14 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
         for (sp, oid), R in due.items():
             mks = ','.join(sorted({r['market'] for r in R}))
             close(R, get(f"{api}/sports/{plan[sp][0]}/events/{oid}/odds?apiKey={key}&regions=eu&markets={mks}&bookmakers=pinnacle&oddsFormat=decimal"), now)
-    box = {}
+    import sharp.player_match as PM      # 12/24: player by athlete id, team and game; no clear player = ungraded
+    box = {}; fix_ = PM.fixes()
     for r in rows:
         if r.get('won') is None and not r.get('espn') and ' @ ' in (r.get('game') or '') and ts(r['start']) <= now - dt.timedelta(hours=3.5):
             a_, _, h_ = r['game'].partition(' @ ')      # 12/17: rows logged before the team-name fix (no ESPN id) retry the lookup
             try: r['espn'] = espn_event(r['sport'], h_, a_, ts(r['start']))
             except Exception: pass
-        if r.get('won') is not None or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
+        if not PM.needs_grade(r, now, fix_) or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
         k = (r['sport'], r['espn'])
         if k not in box:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{plan[r['sport']][2]}/summary?event={r['espn']}")
@@ -356,12 +357,11 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
             if not done_: box[k] = None; continue
             from sharp.props_test import summary_same_game
             if not summary_same_game(d, r['start']): box[k] = 'WRONG'      # 12/17: another day's game or no date -> ungraded, every row noted
-            else:
-                from loggers.box_scores import parse
-                box[k] = {nm(n): v for n, v in parse(d).items()}
+            else: box[k] = PM.GameBox(d, r['sport'], get, now, fix_)
         if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         if box[k] is None: continue
-        grade(r, box[k].get(nm(r['player'])), stat)
+        st_, p = box[k].look(r)
+        if st_ not in ('hold', 'wait'): grade(r, p, stat)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
         for r in rows: f.write(json.dumps(r) + '\n')

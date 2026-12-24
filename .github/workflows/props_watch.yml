@@ -23,11 +23,19 @@ jobs:
             /sharp/props_watchdog.py
           sparse-checkout-cone-mode: false
       - name: props lane heartbeat (exit 1 = down, 3 = warn)
+        env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           set +e
           python3 sharp/props_watchdog.py --remote | tee /tmp/w.txt
           rc=${PIPESTATUS[0]}
-          [ "$rc" = 3 ] && { echo "::warning::$(cat /tmp/w.txt)"; exit 0; }
+          [ "$rc" = 3 ] && echo "::warning::$(cat /tmp/w.txt)"
+          # 12/24 (Kirk): prop rows with no clear player match wait ungraded; open one issue so a person settles them
+          if grep -q 'R5 hand grade' /tmp/w.txt; then
+            gh label create props-grade -R "$GITHUB_REPOSITORY" --color 0052CC --force >/dev/null 2>&1 || true
+            n=$(gh issue list -R "$GITHUB_REPOSITORY" --label props-grade --state open --json number --jq 'length')
+            [ "$n" -gt 0 ] || gh issue create -R "$GITHUB_REPOSITORY" --title "PROP ROWS NEED A HAND GRADE $(date -u +%F)" --label props-grade --body "$(cat /tmp/w.txt)"
+          fi
+          [ "$rc" = 3 ] && exit 0
           exit $rc
       - name: open an issue when down (no secret needed)
         if: failure()

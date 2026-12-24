@@ -10,6 +10,8 @@ Signals
                  hours, or 75 minutes otherwise. Catches a crash, a job that is not dispatched, and a push that fails.
   R2 failing     data/state/props_cycle.jsonl: 3 or more slate checks in the last 30 minutes and none ok. DOWN.
   R3 no data     the latest credits line (one per slate loop) shows 5+ checks and 0 or unknown Odds API credits used. DOWN (key / quota).
+  R5 hand grade  WARN only: prop rows with no clear player match are waiting ungraded (12/24, sharp/player_match.py); the workflow opens one
+                 GitHub issue so a person settles them in data/state/prop_player_fix.json.
   R4 drought     WARN only: no new flag for 48 hours while 100+ healthy slate checks ran (11/6-12/5: 30 of 30 days had a flag).
 Exit code: 0 ok, 1 DOWN, 3 warn. One line on stdout says why. --json PATH also writes the full result.
 Alert path that works with NTFY_TOPIC empty: whoever runs this gets exit 1 and the line. Kirk's Mac session runs it with --remote every
@@ -38,7 +40,13 @@ def heartbeat_limit(now):
     return DENSE_MIN if dense(now) and dense(now - dt.timedelta(minutes=DENSE_MIN + 5)) else SPARSE_MIN
 
 
-def evaluate(now, live_built, cycles, flag_times=None):
+GRADED_LOGS = ('props_paper', 'props_paper_lanes', 'props_paper_1217', 'props_threes_3h')
+
+
+def held(rows): return [r for r in rows if r.get('grade_hold') and r.get('won') is None]
+
+
+def evaluate(now, live_built, cycles, flag_times=None, holds=None):
     """now: aware datetime. live_built: ISO string or None (skip R1). cycles: props_cycle.jsonl records. flag_times: ISO strings."""
     down, warn = [], []
     if live_built:
@@ -54,6 +62,7 @@ def evaluate(now, live_built, cycles, flag_times=None):
         last = max(ts(f) for f in flag_times); hrs = (now - last).total_seconds() / 3600
         good = sum(1 for c in cycles if not c.get('kind') and c.get('ok') and c.get('games_soon') and c.get('start') and ts(c['start']) > last and ts(c['start']) <= now)
         if hrs >= 48 and good >= 100: warn.append(f'R4 drought: no new flag for {int(hrs)} h across {good} healthy slate checks')
+    if holds: warn.append(f"R5 hand grade: {len(holds)} prop rows ungraded, no clear player match: " + ' | '.join(f"{h.get('player')} {h.get('market')} {h.get('line')} ({h.get('game')})" for h in holds[:5]))
     return dict(now=now.strftime('%Y-%m-%dT%H:%M:%SZ'), status='down' if down else 'warn' if warn else 'ok', reasons=down + warn)
 
 
@@ -68,8 +77,9 @@ def main(argv):
     try:
         built = json.loads(read('data/state/props_live.json', remote)).get('built')
         cycles = [json.loads(l) for l in read('data/state/props_cycle.jsonl', remote).splitlines() if l.strip()]
-        flags = [json.loads(l).get('flagged') for l in read('data/state/props_paper.jsonl', remote).splitlines() if l.strip()]
-        res = evaluate(now, built, cycles, [f for f in flags if f])
+        logs = {n: [json.loads(l) for l in read(f'data/state/{n}.jsonl', remote).splitlines() if l.strip()] for n in GRADED_LOGS}
+        flags = [r.get('flagged') for r in logs['props_paper']]
+        res = evaluate(now, built, cycles, [f for f in flags if f], held([r for L in logs.values() for r in L]))
     except Exception as e:
         res = dict(now=now.strftime('%Y-%m-%dT%H:%M:%SZ'), status='down', reasons=[f'watchdog could not read the props files: {type(e).__name__}: {e}'])
     if '--json' in argv:

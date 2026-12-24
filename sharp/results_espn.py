@@ -23,7 +23,9 @@ def _split(x, i):
 
 
 def parse_players(sport, box):
-    players = {}
+    """12/24: keyed by player_key, which drops Jr. / II. Two athletes on one key in a game are taken out and listed under '_ambiguous': no prop
+    settles on either (they used to be blended into one line)."""
+    players = {}; ids = {}
     for tp in box.get('players', []):
         team = tp.get('team', {}).get('abbreviation')
         for cat in tp.get('statistics', []):
@@ -31,6 +33,7 @@ def parse_players(sport, box):
             for a in cat.get('athletes', []):
                 name = (a.get('athlete') or {}).get('displayName'); key = N.player_key(name)
                 if not key or a.get('didNotPlay'): continue
+                ids.setdefault(key, set()).add(str((a.get('athlete') or {}).get('id') or f'{team}:{name}'))
                 st = dict(zip(keys, a.get('stats') or [])); row = players.setdefault(key, dict(name=name, team=team))
                 if sport in ('nfl', 'cfb'):
                     if cat['name'] == 'passing':
@@ -53,6 +56,8 @@ def parse_players(sport, box):
                                TOV=_num(st.get('turnovers')), MIN=_num(st.get('minutes')),
                                FGM=_split(st.get('fieldGoalsMade-fieldGoalsAttempted'), 0), FTM=_split(st.get('freeThrowsMade-freeThrowsAttempted'), 0),
                                **{'3PM': _split(st.get('threePointFieldGoalsMade-threePointFieldGoalsAttempted'), 0)})
+    twins = sorted(k for k, v in ids.items() if len(v) > 1)
+    for k in twins: players.pop(k, None)
     # derived
     for p in players.values():
         if sport in ('nfl', 'cfb'):
@@ -65,6 +70,7 @@ def parse_players(sport, box):
                 p['PRA'] = p['PTS'] + (p.get('REB') or 0) + (p.get('AST') or 0); p['PR'] = p['PTS'] + (p.get('REB') or 0)
                 p['PA'] = p['PTS'] + (p.get('AST') or 0); p['RA'] = (p.get('REB') or 0) + (p.get('AST') or 0)
             p['played'] = 1 if (p.get('MIN') or 0) > 0 else 0
+    if twins: players['_ambiguous'] = twins
     return players
 
 

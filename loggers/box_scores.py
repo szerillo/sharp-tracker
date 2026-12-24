@@ -18,17 +18,34 @@ def get(u):
     return None
 
 
+def stat_key(cat, k):
+    """the key a box cell is stored under ('rushing.rushingYards'); shared with sharp/player_match.py so both read the same keys"""
+    return (cat + '.' if cat and cat != 'statistics' else '') + k
+
+
 def parse(d):
+    """{display name: {team, stat key: value}}. 12/24: two athletes who share a display name in one game used to be blended into one line
+    (Sebastian Aho, CAR and NYI); they are now 'Name (TEAM)', or 'Name (TEAM #id)' on one team, so a name lookup finds neither."""
+    who = {}
+    for team in (d.get('boxscore') or {}).get('players') or []:
+        for cat in team.get('statistics') or []:
+            for a in cat.get('athletes') or []:
+                x = a.get('athlete') or {}
+                if x.get('displayName') and x.get('id'): who.setdefault(x['displayName'], {})[str(x['id'])] = (team.get('team') or {}).get('abbreviation')
+    def label(x, ab):
+        n = x.get('displayName'); ids = who.get(n) or {}
+        if len(ids) < 2: return n
+        return f"{n} ({ab})" if list(ids.values()).count(ab) == 1 else f"{n} ({ab} #{x.get('id')})"
     P = {}
     for team in (d.get('boxscore') or {}).get('players') or []:
         ab = (team.get('team') or {}).get('abbreviation')
         for cat in team.get('statistics') or []:
             keys = cat.get('keys') or cat.get('labels') or []; pre = (cat.get('name') or '')
             for a in cat.get('athletes') or []:
-                nm = (a.get('athlete') or {}).get('displayName')
+                nm = label(a.get('athlete') or {}, ab)
                 if not nm or not a.get('stats'): continue
                 x = P.setdefault(nm, {'team': ab})
-                for k, v in zip(keys, a['stats']): x[(pre + '.' if pre and pre not in ('', 'statistics') else '') + k] = v
+                for k, v in zip(keys, a['stats']): x[stat_key(pre, k)] = v
     return P
 
 

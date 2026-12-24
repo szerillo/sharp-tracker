@@ -30,7 +30,7 @@ def pull(pk):
     ls = ld.get('linescore', {}); inn = ls.get('innings', [])
     f5h = sum((i.get('home') or {}).get('runs') or 0 for i in inn[:5]); f5a = sum((i.get('away') or {}).get('runs') or 0 for i in inn[:5])
     rfi = ((inn[0].get('home') or {}).get('runs') or 0) + ((inn[0].get('away') or {}).get('runs') or 0) if inn else None
-    players = {}
+    players = {}; twins = set()      # 12/24: two players on one name key (Luis Garcia / Luis Garcia Jr.) settle nothing
     for side in ('home', 'away'):
         for pid, p in (ld.get('boxscore', {}).get('teams', {}).get(side, {}).get('players') or {}).items():
             name = (p.get('person') or {}).get('fullName'); key = N.player_key(name)
@@ -46,7 +46,9 @@ def pull(pk):
                 if outs is None and ip: w, f = ip.split('.'); outs = int(w) * 3 + int(f)
                 row.update(K=pt.get('strikeOuts', 0), OUTS=outs or 0, HA=pt.get('hits', 0), BBA=pt.get('baseOnBalls', 0), ER=pt.get('earnedRuns', 0),
                            pitches=pt.get('numberOfPitches', 0), started=1 if pt.get('gamesStarted') else 0)
+            if row and (key in players or key in twins): twins.add(key); players.pop(key, None); continue
             if row: players[key] = dict(name=name, team=side, mlbam=pid.replace('ID', ''), **row)
+    if twins: players['_ambiguous'] = sorted(twins)
     teams = ls.get('teams', {})
     return dict(event_id=str(pk), status='final', actual_start=(gd.get('datetime') or {}).get('dateTime'),
                 home_score=(teams.get('home') or {}).get('runs'), away_score=(teams.get('away') or {}).get('runs'),

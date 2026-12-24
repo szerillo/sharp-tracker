@@ -47,6 +47,8 @@ jobs:
             /data/state/props_precheck.json
             # 12/23 (Sean): every edge recheck of an open prop row, research log only (sharp/props_recheck.py)
             /data/state/props_recheck.jsonl
+            # 12/24: hand settlements for prop rows with no clear player match (sharp/player_match.py); absent until the first one
+            /data/state/prop_player_fix.json
             /data/nba/schedule.json
             /data/nhl/schedule.json
             /data/nfl/schedule.json

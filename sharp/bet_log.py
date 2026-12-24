@@ -649,8 +649,9 @@ def main():
                              bet=f"{p['side'].title()} {p['line']} {({'1h_total': '1H total', '1q_total': '1Q total'}.get(mk) or ((p.get('team_name') or '') + ' team total'))}"))
     def _rc_(p):     # 12/23 (Sean): the edge recheck history in plain words on the prop card (sharp/props_recheck.py); display only
         r = p.get('recheck') if isinstance(p.get('recheck'), dict) else None
-        if not r: return {}
-        return dict(edge_recheck=p.get('recheck_text'), edge_ok=r.get('ok'), edge_state=r.get('state'), edge_at=r.get('at'))
+        h = dict(pending_why=p.get('grade_note')) if p.get('grade_hold') and p.get('won') is None else {}      # 12/24: no clear player match (sharp/player_match.py)
+        if not r: return h
+        return dict(h, edge_recheck=p.get('recheck_text'), edge_ok=r.get('ok'), edge_state=r.get('state'), edge_at=r.get('at'))
     pp_ = os.path.join(SD, 'props_paper.jsonl')
     try:      # 12/17 r2 (Sean): threes-lane rows that yielded to a live threes pilot (same player / stat / side) are not live bets
         from sharp import props_paper_1217 as P17_; PK_ = P17_.pilot_held_keys()

@@ -113,6 +113,13 @@ def _bts(t):
 SAME_GAME_S = 3600      # a box score belongs to the bet's game only if it starts within this many seconds of the prop's start
 
 
+def by_name(players):
+    """{squashed name: line} for one box score. 12/24: a squashed name two players share (Michael Carter / Michael Carter II, or the archive's
+    'Name (TEAM)' pairs) is left out, so it can never be graded on the wrong one (it used to be whoever came last)."""
+    n = collections.Counter(nm(re.sub(r' \([A-Z]+(?: #\w+)?\)$', '', k)) for k in players)
+    return {nm(k): dict(v, _name=k) for k, v in players.items() if n[nm(k)] == 1}
+
+
 def box_index(path):
     """(by event id, by UTC day) from data/boxscores/<sport>.jsonl.gz; every box carries _start so a match can be checked."""
     from sharp.gzlines import lines as _lines
@@ -120,7 +127,7 @@ def box_index(path):
     for l in _lines(path):
         try: d = json.loads(l); st = _bts(d['start'])
         except Exception: continue
-        b = {nm(k): dict(v, _name=k) for k, v in d['players'].items()}
+        b = by_name(d['players'])
         BOX[str(d['event_id'])] = (b, st); BYDAY[st.date().isoformat()].append((b, st))
     return BOX, BYDAY
 

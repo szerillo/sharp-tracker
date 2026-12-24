@@ -221,12 +221,14 @@ def main():
                     r['line_value'] = round((r['close_line'] - ref) if r.get('side') == 'over' else (ref - r['close_line']), 1)
             print(f"[props_live] close check {sp} {oid}: {len(R)} leans, markets {mks}")
     # grade on the ESPN box score
-    box = {}
+    # 12/24 (Kirk): the player is found by athlete id, team and game, never by name alone; no clear player = ungraded (sharp/player_match.py)
+    import sharp.player_match as PM
+    box = {}; fix_ = PM.fixes()
     for r in rows:
         if r.get('won') is None and not r.get('espn') and ' @ ' in (r.get('game') or '') and ts(r['start']) <= NOW - dt.timedelta(hours=3.5):
             a_, _, h_ = r['game'].partition(' @ ')      # 12/17: rows logged before the team-name fix (no ESPN id) retry the lookup
             r['espn'] = espn_event(r['sport'], h_, a_, ts(r['start']))
-        if r.get('won') is not None or not r.get('espn') or ts(r['start']) > NOW - dt.timedelta(hours=3.5): continue
+        if not PM.needs_grade(r, NOW, fix_) or not r.get('espn') or ts(r['start']) > NOW - dt.timedelta(hours=3.5): continue
         k = (r['sport'], r['espn'])
         if k not in box:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{PLAN[r['sport']][2]}/summary?event={r['espn']}")
@@ -234,13 +236,12 @@ def main():
             if not done_: box[k] = None; continue
             from sharp.props_test import summary_same_game
             if not summary_same_game(d, r['start']): box[k] = 'WRONG'      # 12/17: another day's game or no date -> ungraded, every row noted
-            else:
-                from loggers.box_scores import parse
-                box[k] = {nm(n): v for n, v in parse(d).items()}
+            else: box[k] = PM.GameBox(d, r['sport'], get, NOW, fix_)
         if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         B = box[k]
         if B is None: continue
-        p = B.get(nm(r['player']))
+        st_, p = B.look(r)
+        if st_ in ('hold', 'wait'): continue
         if p is None: r['won'] = 'void'; r['units'] = 0.0; continue
         v = stat(r['sport'], r['market'], p)
         if v is None: continue

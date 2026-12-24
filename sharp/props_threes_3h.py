@@ -102,19 +102,20 @@ def run(key, get, api, now, espn_event, path=LOG, budget_s=BUDGET_S):
                 if ov and un:
                     r['close_fair'] = round(1 - (1 / ov) / (1 / ov + 1 / un), 4); r['clv'] = round(100 * (r['close_fair'] - 1 / r['price']), 2)
     # grade on the ESPN box score
-    from loggers.box_scores import parse
-    box = {}
+    import sharp.player_match as PM      # 12/24: player by athlete id, team and game; no clear player = ungraded
+    box = {}; fix_ = PM.fixes()
     for r in rows:
-        if r.get('won') is not None or not r.get('espn') or _ts(r['start']) > now - dt.timedelta(hours=3.5): continue
+        if not PM.needs_grade(r, now, fix_) or not r.get('espn') or _ts(r['start']) > now - dt.timedelta(hours=3.5): continue
         if r['espn'] not in box:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={r['espn']}")
             done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
             from sharp.props_test import summary_same_game      # 12/17: never grade on another day's game
-            box[r['espn']] = None if not done_ else 'WRONG' if not summary_same_game(d, r['start']) else {nm(n): v for n, v in parse(d).items()}
+            box[r['espn']] = None if not done_ else 'WRONG' if not summary_same_game(d, r['start']) else PM.GameBox(d, 'nba', get, now, fix_)
         if box[r['espn']] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         B = box[r['espn']]
         if B is None: continue
-        p = B.get(nm(r['player']))
+        st_, p = B.look(r)
+        if st_ in ('hold', 'wait'): continue
         if p is None: r['won'] = 'void'; r['units'] = 0.0; continue
         v = stat('nba', MK, p)
         if v is None: continue

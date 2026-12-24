@@ -956,21 +956,21 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
                 try: pgap_teammates(rows)          # 12/17 price-gap paper log (no money)
                 except Exception as ex: print(f'[props_paper_1217] pgap teammates skipped: {ex!r}')
                 if sp == 'nba': new_tags += tag_live_threes(live_rows, tagged, d, now, ctx)
-    box = {}
+    import sharp.player_match as PM      # 12/24: player by athlete id, team and game; no clear player = ungraded
+    box = {}; fix_ = PM.fixes()
     for r in rows:
-        if r.get('won') is not None or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
+        if not PM.needs_grade(r, now, fix_) or not r.get('espn') or ts(r['start']) > now - dt.timedelta(hours=3.5): continue
         k = (r['sport'], r['espn'])
         if k not in box:
             d = get(f"https://site.api.espn.com/apis/site/v2/sports/{SPORTS[r['sport']][1]}/summary?event={r['espn']}")
             done_ = ((((d or {}).get('header') or {}).get('competitions') or [{}])[0].get('status') or {}).get('type', {}).get('completed')
             if not done_: box[k] = None; continue
             if not summary_same_game(d, r['start']): box[k] = 'WRONG'
-            else:
-                from loggers.box_scores import parse
-                box[k] = {nm(n): v for n, v in parse(d).items()}
+            else: box[k] = PM.GameBox(d, r['sport'], get, now, fix_)
         if box[k] == 'WRONG': r['grade_note'] = 'ESPN event date missing or not this game (left ungraded)'; continue
         if box[k] is None: continue
-        grade(r, box[k].get(nm(r['player'])), stat)
+        st_, p = box[k].look(r)
+        if st_ not in ('hold', 'wait'): grade(r, p, stat)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w') as f:
         for r in rows: f.write(json.dumps(r) + '\n')

@@ -80,6 +80,8 @@ def grade(_=None):
             r['fair_at_close'] = round(fr['fair'], 5) if fr['fair'] is not None else None; r['fair_at_close_status'] = fr['status']
         rr = res.get(ev)
         if rr and rr['status'] in ('final', 'postponed'):
+            if str(r['market']).startswith('prop_') and r['participant'] in (rr['players'].get('_ambiguous') or []):      # 12/24: never graded on a guess
+                print(f"::error title=PROP GRADING NEEDS A PERSON::fill {r['fill_id']}: two players named {r['participant']} in event {ev}, left ungraded"); continue
             out = S.outcome(r['market'], r['line'], r['side'], r['participant'], rr, r['venue'], (e[0], e[1]))
             r['result'] = {1: 'W', 0: 'L', None: 'P'}.get(out, 'void'); r['pnl_units'] = round(S.pnl(out, r['implied'], r['stake']), 4); n += 1
     save(rows)
