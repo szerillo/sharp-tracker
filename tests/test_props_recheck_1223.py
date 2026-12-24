@@ -131,6 +131,23 @@ class Loop(unittest.TestCase):
         self.assertIn('data/state/props_recheck.jsonl', PLp.FILES)
         shutil.rmtree(d)
 
+    def test_every_recheck_pushes(self):
+        # review r2: a row rechecked with no flip must still reach main this pass (placers refuse a verdict > 12 min old)
+        from sharp import props_loop as PLp
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data', 'state')); p = os.path.join(d, 'data', 'state', 'props_live.json')
+        for sp in ('nba', 'nhl', 'nfl'):
+            os.makedirs(os.path.join(d, 'data', sp)); json.dump({'g': {'start': '2026-12-24T01:10:00Z'}}, open(os.path.join(d, 'data', sp, 'schedule.json'), 'w'))
+        clock = [dt.datetime(2026, 12, 24, 0, 20, tzinfo=dt.timezone.utc)]; pushes = []
+        def run():
+            clock[0] += dt.timedelta(minutes=1)
+            json.dump(dict(rows=[dict(key='k', recheck=dict(ok=True, state='pass', t=ISO(clock[0])))]), open(p, 'w')); return True
+        def sleep(s_): clock[0] += dt.timedelta(seconds=s_)
+        PLp.loop(run, lambda m: pushes.append(clock[0]) or True, now_fn=lambda: clock[0], sleep_fn=sleep, every=240, minutes=40, lookahead=65,
+                 root=d, heartbeat=600)
+        gaps = [(b_ - a_).total_seconds() / 60 for a_, b_ in zip(pushes, pushes[1:])]
+        self.assertTrue(gaps and max(gaps) <= 5, gaps)
+        shutil.rmtree(d)
+
     def test_workflow_checks_out_the_log(self):
         self.assertIn('/data/state/props_recheck.jsonl', open(os.path.join(ROOT, '.github', 'workflows', 'props.yml')).read())
 
