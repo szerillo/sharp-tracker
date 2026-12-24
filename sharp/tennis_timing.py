@@ -36,6 +36,7 @@ def observe(event, start, source, status, now, checked_at=None):
     event.setdefault('original_start', event.get('start') or start)
     observations = event.setdefault('schedule_sources', {})
     observations[source] = {'start': start, 'state': state(status), 'checked_at': checked_at or stamp}
+    if state(status) == 'live': event['live_seen_at'] = checked_at or stamp
     fresh = [(src, obs) for src, obs in observations.items()
              if 0 <= (now - timestamp(obs['checked_at'])).total_seconds() <= 3600]
     # A confirmed final is sticky. Live/suspended needs fresh evidence; scheduled cannot
@@ -59,6 +60,19 @@ def pregame(event, now):
     if event.get('match_status') != 'scheduled': return False
     try: return 0 <= (now - timestamp(event['schedule_checked_at'])).total_seconds() <= 3600
     except (KeyError, ValueError, TypeError): return False
+
+
+def begun(event, now):
+    """12/24: the real start is KNOWN to have passed: some source called the match live or over in the last hour. A clock past the listed start is not
+    proof (tennis runs late), and Pinnacle can list one match as live and as upcoming in the same read, so a live report is not undone by its next row."""
+    if event.get('match_status') in STOP: return True
+    try: return bool(event.get('live_seen_at')) and 0 <= (now - timestamp(event['live_seen_at'])).total_seconds() <= 3600
+    except (ValueError, TypeError): return False
+
+
+def flaggable(event, now):
+    """A NEW flag: fresh pregame evidence and no report that the match has begun. Past its listed start it still flags, marked start_unconfirmed."""
+    return pregame(event, now) and not begun(event, now)
 
 
 def retain(event, now):

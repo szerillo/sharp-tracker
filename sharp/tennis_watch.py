@@ -236,6 +236,7 @@ def main():
     if os.path.exists(SERVE_PAPER):
         for l in open(SERVE_PAPER): r = json.loads(l); serve_paper[r['event_id']] = r
     rows = []; new = []; new_hot = []; new_serve = []; new_hotdog = []
+    late = lambda e: {'start_unconfirmed': round((NOW - timing.timestamp(e['start'])).total_seconds() / 60)} if timing.timestamp(e['start']) <= NOW else {}      # 12/24: minutes past the listed start when it flagged, start not confirmed
     LEVELS = LT.load_tennis_levels(ROOT)   # 12/10: verified tour level per row (fail closed)
     for ev in evs:
         e = E.get(ev)
@@ -271,7 +272,7 @@ def main():
                    profiles=dict(fav=pf_prof and dict(elo=pf_prof['elo'], hold=pf_prof['hold'], last=pf_prof['last']), opp=po_prof and dict(elo=po_prof['elo'], hold=po_prof['hold'], last=po_prof['last'])), pin_set1=round(pin1, 4) if pin1 else None,
                    best=best, prices=prices, edge=round(fair - best['cost'], 4) if best else None)
         row.update(timing.metadata(e, NOW))
-        row['flag'] = bool(timing.pregame(e, NOW) and best and pf >= MIN_FAV and row['edge'] >= MIN_EDGE)
+        row['flag'] = bool(timing.flaggable(e, NOW) and best and pf >= MIN_FAV and row['edge'] >= MIN_EDGE)
         if ev in paper:                           # already paper-logged: stays on the page even if the price has since gone (11/2)
             row['logged'] = dict(ts=paper[ev]['ts'], venue=paper[ev]['venue'], price=paper[ev]['price'], edge=round(paper[ev]['fair'] - paper[ev]['price'], 4))
         # hot favourite (paper, no units): Pinnacle favourite 60-85% whose last-10 win rate is 30%+ above the opponent's; bet the match
@@ -296,11 +297,11 @@ def main():
             elif 0.70 <= pf < 0.80: row['serve_rule'] = dict(rule='tennis_serve_fav', side=fav, name=name, best=mbest)
             if row['serve_rule'] and not row['serve_rule']['best']: row['serve_rule'] = None
         if ev in serve_paper: row['serve_logged'] = dict(ts=serve_paper[ev]['ts'], venue=serve_paper[ev]['venue'], price=serve_paper[ev]['price'], rule=serve_paper[ev]['rule'], name=serve_paper[ev]['pick_name'])
-        if row['serve_rule'] and ev not in serve_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in serve_paper.values()):
+        if row['serve_rule'] and timing.flaggable(e, NOW) and ev not in serve_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in serve_paper.values()):
             sr = row['serve_rule']
             rec = dict(event_id=ev, ts=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), start=e['start'], fav=fav, fav_name=name, opp_name=opp, match_p=round(pf, 4), side=sr['side'], pick_name=sr['name'],
                        hold_fav=round(hf, 3), hold_opp=round(ho, 3), venue=sr['best']['venue'], price=sr['best']['cost'], rule=sr['rule'], level=g, slam=bool(g and g.endswith('bo5') or any(x in (e.get('tournament') or '').lower() for x in SLAMS)))
-            if price_ok(rec.get('rule'), rec.get('price')): new_serve.append(rec); serve_paper[ev] = rec
+            if price_ok(rec.get('rule'), rec.get('price')): rec.update(late(e)); new_serve.append(rec); serve_paper[ev] = rec
             else: print(f"[tennis] not logged, price out of range: {rec.get('rule')} {ev} {rec.get('price')}")
         row['hot'] = bool(src == 'Pinnacle' and ff and fo and HOT['lo'] <= pf <= HOT['hi'] and ff[0] - fo[0] >= HOT['gap'] and mbest and g in ('atp_tour', 'atp_chall', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5'))   # tour + Challenger (11/4): the slam test is the only priced evidence; ITF form from ESPN is incomplete
         row['hot_best'] = mbest
@@ -313,22 +314,22 @@ def main():
         row['level_name'] = lv_name; row['level_src'] = lv_src; row['main_draw'] = LT.is_main_draw(lv_name)
         row['tour_level'] = row['main_draw']
         row['settled'] = settled(name, e) if row['hot'] else None
-        row['hot_live'] = bool(timing.pregame(e, NOW) and row['hot'] and row['tour_level'] and row['settled'] and row['settled']['ok'])   # 11/5: tier C only when settled; the rest is paper
+        row['hot_live'] = bool(timing.flaggable(e, NOW) and row['hot'] and row['tour_level'] and row['settled'] and row['settled']['ok'])   # 11/5: tier C only when settled; the rest is paper
         dbest = match_best('away' if fav == 'home' else 'home')
         row['hot_dog'] = bool(src == 'Pinnacle' and ff and fo and 0.5 <= pf <= 0.85 and 0.10 <= fo[0] - ff[0] < 0.30 and dbest and g in ('atp_tour', 'atp_chall', 'wta_tour', 'atp_tour_bo5', 'wta_tour_bo5'))
         row['hot_dog_best'] = dbest
         row['slam'] = bool(g and g.endswith('bo5') or any(x in (e.get('tournament') or '').lower() for x in SLAMS))   # the only priced evidence for the paper angles is slams: the board shows them there, the paper log keeps everything (11/4)
         if ev in hot_paper: row['hot_logged'] = dict(ts=hot_paper[ev]['ts'], venue=hot_paper[ev]['venue'], price=hot_paper[ev]['price'])
-        if row['hot'] and ev not in hot_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in hot_paper.values()):
+        if row['hot'] and timing.flaggable(e, NOW) and ev not in hot_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in hot_paper.values()):
             rec = dict(event_id=ev, ts=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), start=e['start'], fav=fav, fav_name=name, opp_name=opp, match_p=round(pf, 4), form_fav=round(ff[0], 2), form_opp=round(fo[0], 2),
                        venue=mbest['venue'], price=mbest['cost'], rule='tennis_hot_fav', level=g, settled=row['settled'], slam=bool(g and g.endswith('bo5') or any(x in (e.get('tournament') or '').lower() for x in SLAMS)))
-            if price_ok(rec.get('rule'), rec.get('price')): new_hot.append(rec); hot_paper[ev] = rec
+            if price_ok(rec.get('rule'), rec.get('price')): rec.update(late(e)); new_hot.append(rec); hot_paper[ev] = rec
             else: print(f"[tennis] not logged, price out of range: {rec.get('rule')} {ev} {rec.get('price')}")
         if ev in hotdog_paper: row['hot_dog_logged'] = dict(ts=hotdog_paper[ev]['ts'], venue=hotdog_paper[ev]['venue'], price=hotdog_paper[ev]['price'])
-        if row['hot_dog'] and ev not in hotdog_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in hotdog_paper.values()):
+        if row['hot_dog'] and timing.flaggable(e, NOW) and ev not in hotdog_paper and not any(p.get('fav_name') == name and p.get('opp_name') == opp and abs((ts(p['start']) - ts(e['start'])).total_seconds()) <= 6 * 3600 for p in hotdog_paper.values()):
             rec = dict(event_id=ev, ts=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), start=e['start'], fav=fav, side='away' if fav == 'home' else 'home', fav_name=name, opp_name=opp, pick_name=opp, match_p=round(pf, 4), form_fav=round(ff[0], 2), form_opp=round(fo[0], 2),
                        venue=dbest['venue'], price=dbest['cost'], rule='tennis_hot_dog', level=g, slam=row['slam'])
-            if price_ok(rec.get('rule'), rec.get('price')): new_hotdog.append(rec); hotdog_paper[ev] = rec
+            if price_ok(rec.get('rule'), rec.get('price')): rec.update(late(e)); new_hotdog.append(rec); hotdog_paper[ev] = rec
             else: print(f"[tennis] not logged, price out of range: {rec.get('rule')} {ev} {rec.get('price')}")
         if not timing.pregame(e, NOW):
             row['hot_live'] = False
@@ -343,7 +344,7 @@ def main():
             rec = dict(**({'backfill': 1} if os.environ.get('TENNIS_NOW') else {}), event_id=ev, ts=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), start=e['start'], fav=fav, fav_name=name, opp_name=opp, match_p=row['match_p'],
                        fair=row['fair'], venue=best['venue'], price=best['cost'], pin_set1=row['pin_set1'], rule='tennis_fs_fav',
                        kalshi_set1=kt.get('ticker'))            # settles Challenger / ITF matches ESPN does not carry
-            if price_ok(rec.get('rule'), rec.get('price')): new.append(rec); paper[ev] = rec
+            if price_ok(rec.get('rule'), rec.get('price')): rec.update(late(e)); new.append(rec); paper[ev] = rec
             else: print(f"[tennis] not logged, price out of range: {rec.get('rule')} {ev} {rec.get('price')}")
     if new:
         with open(PAPER, 'a') as f:

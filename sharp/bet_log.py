@@ -19,6 +19,7 @@ from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-n
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
+from sharp import kalshi_flow as KFL   # 12/24: a logged row's side in today's schedule (as_scheduled)
 from sharp import kalshi_fade as KF    # 12/19: Kalshi fade PAPER lane (bets the side a Kalshi move against took)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
@@ -177,6 +178,16 @@ def size_units(cat, rule=None, sport=None, flagged=None, start=None, against=Fal
 # whatever its price: 19 x, the risk of a to-win bet at the 0.95 ceiling (0.25u size: at most 4.75u). A tighter cap would understate real
 # favourite losses (a 0.25u to-win bet at -450 loses 1.125u).
 LOSS_CAP = 19
+MISMATCH_FROM, MISMATCH_PTS = '2026-12-25T00:00:00Z', 0.12
+def mismatch(b):
+    """12/24 (lane check): a game-line flag priced 12+ points under the fair price of its own line is a price that belongs to another line, or a dead one,
+    not an edge (an under at +355 after the total had moved; Ottawa -1.5 against the +1.5 fair). In 3,865 graded rows 10 claimed that much. Two of them
+    were board bets, in sharp A college football on Nov 7 (now tracked only); in the follow lanes live today the most ever claimed is about 3 points. Props are left alone (real gaps to Pinnacle reach 14). New rows only: the old record is not touched."""
+    f, p = b.get('fair_at_flag'), b.get('price')
+    return bool(f is not None and p is not None and b.get('src') != 'props' and b.get('cat') != 'watch' and not is_prop_market(b.get('market'))
+                and (b.get('flagged') or '') >= MISMATCH_FROM and f - p >= MISMATCH_PTS - 1e-9)
+
+
 def bad_price(p, rule):
     return p is not None and (p > 0.95 or ('dog' in (rule or '') and p > 0.90))
 
@@ -548,6 +559,7 @@ def main():
             bets.append(dict(id='t:' + p['event_id'], src='tennis', cat=tennis_cat('tennis_fs_fav', p['start'], 'tennis'), rule='tennis_fs_fav', sport='tennis', event_id=p['event_id'], game=f"{p.get('fav_name')} vs {p.get('opp_name')}",
                              start=p['start'], market='1s_ml', side=p['fav'], line=None, flagged=p['ts'], venue=p['venue'], price=p['price'],
                              won=None if not g_ else (1 if g_['won'] else 0), bet=f"{p.get('fav_name')} set 1"))
+            if p.get('start_unconfirmed') is not None: bets[-1]['start_unconfirmed'] = p['start_unconfirmed']      # 12/24: flagged this many minutes past the listed start
     # ---- watch-only sharp-money signals (Sean, 11/4: "signals have appeared all week, MMA for instance, why aren't those in the tracker?"):
     # sharp move, big money, Kalshi 4+ move, bet back, one row per game x market x kind, from the frozen snapshots (sharp/signal_log.py,
     # data/research/signal_log.jsonl) plus the live pregame ones (data/state/signal_snap.json). No units (watch), graded W/L at the
@@ -586,6 +598,7 @@ def main():
             bets.append(dict(id=f"{'th' if rule == 'tennis_hot_fav' else 'td'}:{p['event_id']}", src='tennis', cat=tennis_cat(rule, p['start'], 'system B' if live else 'paper P'), rule=rule, sport='tennis', event_id=p['event_id'],   # 11/5 (Sean): settled favourites are tier B, 0.5u
                              game=f"{p.get('fav_name')} vs {p.get('opp_name')}", start=p['start'], market='ml', side=side, line=None, flagged=p['ts'], venue=p['venue'], price=p['price'],
                              won=None if not g_ or g_.get('void') else (1 if g_['won'] else 0), bet=f"{pick} to win"))
+            if p.get('start_unconfirmed') is not None: bets[-1]['start_unconfirmed'] = p['start_unconfirmed']      # 12/24: flagged this many minutes past the listed start
             if g_ and g_.get('void'): bets[-1]['excluded'] = 'void: the match was not played as listed (no winner settled)'      # 11/24
     # Serve-profile logs are simulated records, not exchange fill evidence.
     sp = os.path.join(ROOT, 'data', 'tennis', 'serve_paper.jsonl')
@@ -606,6 +619,7 @@ def main():
                              venue=p['venue'], price=p['price'],
                              won=None if not g_ or g_.get('void') else (1 if g_['won'] else 0),
                              bet=f"{p.get('pick_name')} to win"))
+            if p.get('start_unconfirmed') is not None: bets[-1]['start_unconfirmed'] = p['start_unconfirmed']      # 12/24: flagged this many minutes past the listed start
             if g_ and g_.get('void'): bets[-1]['excluded'] = 'void: the match was not played as listed (no winner settled)'      # 11/24
     # ---- MMA steam favourite (11/5, tier C 0.25u): sharp/mma_steam.py paper log, graded from ESPN
     mp = os.path.join(ROOT, 'data', 'mma', 'steam_paper.jsonl'); mg = os.path.join(ROOT, 'data', 'mma', 'steam_graded.json')
@@ -625,13 +639,11 @@ def main():
         for l in open(kp):
             p = json.loads(l)
             # 11/24: a spread row's tape line is the handicap of the ticker's YES team; the bet side's own line is that or its mirror
-            ln_ = p.get('line')
-            if p['market'] == 'spread' and ln_ is not None:
-                m_ = re.match(r'KXNHL\w+-\d\d[A-Z]{3}\d\d([A-Z]+)-([A-Z]+?)(\d*)$', p.get('ticker') or '')
-                ty_ = ('away' if m_.group(1).startswith(m_.group(2)) else 'home') if m_ else p.get('yes_side')
-                ln_ = ln_ if p['side'] == ty_ else -ln_
+            # 12/24: side and line in the schedule's home / away of today (ESPN switched the teams of the Dec 20 Ottawa game after it was logged)
+            sd_, ty_ = KFL.as_scheduled(p, S.get(str(p['event_id'])) or {}); ln_ = p.get('line')
+            if p['market'] == 'spread' and ln_ is not None: ln_ = ln_ if sd_ == ty_ else -ln_
             bets.append(dict(id=f"kf:{p['event_id']}:{p['market']}:{p.get('line')}", src='paper', cat='paper P', rule='kalshi_nhl_flow', sport='nhl', event_id=str(p['event_id']), game=p.get('game') or '',
-                             start=p['start'].replace('Z', ':00Z') if len(p['start']) == 17 else p['start'], market=p['market'], side=p['side'], line=ln_, flagged=p['logged'], venue='Kalshi', price=p['price'],
+                             start=p['start'].replace('Z', ':00Z') if len(p['start']) == 17 else p['start'], market=p['market'], side=sd_, line=ln_, flagged=p['logged'], venue='Kalshi', price=p['price'],
                              won=p.get('won') if p.get('won') in (0, 1) else None, bet=p.get('bet') or f"{p['side']} {p.get('line') or ''}".strip()))
     # ---- 12/19 (Sean): Kalshi fade PAPER lane (sharp/kalshi_fade.py, log data/state/kalshi_fade_paper.jsonl; new entries are appended
     # after ctx below). Paper only: never live, never in the record, size 0.
@@ -928,6 +940,9 @@ def main():
         elif bad_price(b['price'], b.get('rule')):
             b['excluded'] = f"price {b['price']} out of range (above 0.95, or above 0.90 for an underdog rule): not graded"
             b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None
+        elif mismatch(b):
+            b['excluded'] = f"price {b['price']} is {100 * (b['fair_at_flag'] - b['price']):.0f} points under the fair price of this line: wrong line or dead price, so not a bet"
+            b['units_raw'] = b['units']; b['units'] = None; b['won_raw'] = b['won']; b['won'] = None; b['size'] = 0
         # 11/10 (Sean: "yes, do all that"; docs/review_2026-11-10.md): the price to rest instead of taking, 1c under the fair price at the flag
         # (Novig or Kalshi), and whether the best price on a bettable venue later got there. Pre-registered: filled against never filled,
         # read at 150 filled.

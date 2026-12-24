@@ -51,8 +51,15 @@ def load_trades(days=2):
 
 
 def other(side): return {'home': 'away', 'away': 'home', 'over': 'under', 'under': 'over'}.get(side)
-def ticker_yes(t, default):
+def ticker_yes(t, default, home=None, away=None):
+    """Which side ('home' / 'away') the ticker's YES team is. 12/24: by the schedule's own team codes when they fit; the ticker's order (visitor first)
+    is only the fallback. ESPN had the Dec 20 neutral-site game as Chicago at Ottawa until it switched the two teams, while Kalshi (OTTCHI) had them
+    right, so order and schedule disagreed and Ottawa -1.5 at 50 cents was logged and priced as Ottawa +1.5, worth 87."""
     import re
+    c = re.match(r'KXNHL\w+-\d\d[A-Z]{3}\d\d[A-Z]+-([A-Z]+?)\d*$', t or '')
+    if c and home and away and home != away:
+        k = {'UTAH': 'UTA'}; y = k.get(c.group(1), c.group(1)); h, a = (k.get(str(x).upper(), str(x).upper()) for x in (home, away))
+        if y in (h, a): return 'home' if y == h else 'away'
     m = re.match(r'KXNHL\w+-\d\d[A-Z]{3}\d\d([A-Z]+)-([A-Z]+?)(\d*)$', t or '')
     if not m: return default
     return 'away' if m.group(1).startswith(m.group(2)) else 'home' if m.group(1).endswith(m.group(2)) else default
@@ -75,6 +82,18 @@ def kalshi_quote(ticker):
             except (EOFError, OSError): pass
         _QUOTES.setdefault('_loaded', None)
     return _QUOTES.get(ticker)
+
+
+def as_scheduled(p, game):
+    """12/24: (side, ticker's YES side) of a logged row in the schedule's home / away of TODAY. ESPN can switch the two teams of a neutral-site game
+    after we logged it (Ottawa vs Chicago, Dec 20): the row's own home team is then the visitor. game = the schedule entry (codes in home / away,
+    names in home_team / away_team). A total has no side to turn."""
+    sd, ty = p['side'], p.get('ticker_side')
+    if p['market'] == 'total': return sd, ty
+    nm = lambda k: (game.get(k + '_team') or {}).get('displayName') or game.get(k)
+    turned = bool(p.get('home')) and p.get('home') == nm('away') and p.get('away') == nm('home')
+    if turned: sd, ty = other(sd), other(ty) if ty else None
+    return sd, ticker_yes(p.get('ticker'), ty or p.get('yes_side') or sd, game.get('home'), game.get('away'))
 
 
 def main():
@@ -109,30 +128,33 @@ def main():
         mins = (st - NOW) / 60
         flag = abs(share) >= SHARE and tot >= MIN_USD and 0 < mins <= FIRE_MIN
         sch = SCH.get(str(ev)) or {}; nm = lambda k: ((sch.get(k + '_team') or {}).get('displayName')) or sch.get(k) or k
-        bet = (nm(side) + (' moneyline' if market == 'ml' else f" {line:+g}" if line is not None else '')) if market != 'total' else f"{side.capitalize()} {line}"
+        ty = ticker_yes(last['ticker'], last.get('yes_side') or ref, sch.get('home'), sch.get('away')) if market != 'total' else ref      # 12/24: the ticker's YES team
+        own = line if line is None or market != 'spread' or side == ty else -line       # 12/24: the bet side's own handicap (the text used the YES team's number: 65 rows read -1.5 for a +1.5 bet)
+        bet = (nm(side) + (' moneyline' if market == 'ml' else f" {own:+g}" if own is not None else '')) if market != 'total' else f"{side.capitalize()} {line}"
         row = dict(event_id=ev, market=market, line=line, start=start, side=side, yes_side=yes_side, home=nm('home'), away=nm('away'), game=f"{nm('away')} @ {nm('home')}", bet=bet, share=round(share, 3), usd=round(tot), trades=len(L), price=round(p_side, 3),
-                   mins_to_start=round(mins), flag=flag, ticker=last['ticker'], window_h=WINDOW_H)
+                   mins_to_start=round(mins), flag=flag, ticker=last['ticker'], window_h=WINDOW_H, **({} if market == 'total' else dict(ticker_side=ty)))
         rows.append(row)
         if flag and (ev, market, line) not in logged:
             q = kalshi_quote(row['ticker']); ex = {}
             if q:
-                c_ = q[2] if side == ticker_yes(row['ticker'], last.get('yes_side') or ref) else round(1 - q[1], 4)   # the ticker's own YES side
+                c_ = q[2] if side == ty else round(1 - q[1], 4)   # the ticker's own YES side
                 ex = dict(ask=c_, ask_fee=round(c_ + 0.07 * c_ * (1 - c_), 4), quote_ts=q[0])
             paper.append(dict(row, rule='kalshi_nhl_flow', logged=dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), venue='Kalshi', **ex)); logged.add((ev, market, line))
     # grade from the ESPN schedule (hist_schedule.json carries finals with scores)
     H = (json.load(open(HIST)) if os.path.exists(HIST) else {}).get(SPORT, {})
     for p in paper:
         # 11/24: spread rows are re-graded every run (the 11/24 fix below changed 10 of them); everything else grades once
-        if p.get('won') is not None and p['market'] != 'spread': continue
+        g_ = SCH.get(str(p['event_id'])) or {}; sd_, ty_ = as_scheduled(p, g_)      # 12/24: in today's home / away
+        if p.get('won') is not None and p['market'] != 'spread' and sd_ == p['side']: continue      # ... so a moneyline graded before ESPN switched the teams is graded again
         h = H.get(str(p['event_id']))
         if not h or not h.get('final') or h.get('hs') is None: continue
-        hs, as_ = h['hs'], h['as_']; m, ln, sd = p['market'], p.get('line'), p['side']
+        hs, as_ = h['hs'], h['as_']; m, ln, sd = p['market'], p.get('line'), sd_
         if m == 'ml': won = 1 if (hs > as_) == (sd == 'home') else 0
         elif m == 'spread':
             # the tape line is the handicap of the TICKER's YES team (Kalshi puck lines sit at +-1.5); the no side gets the mirror.
             # 11/24 fix: the YES team comes from the ticker (KXNHLSPREAD-26NOV14WPGCHI-WPG2: away WPG -1.5), not the stored yes_side, which
             # is always 'home'; tickers whose YES team was the visitor were graded as if the line were the home team's (10 rows wrong).
-            hc = (ln if ln is not None else 0) * (1 if sd == ticker_yes(p.get('ticker'), p.get('yes_side') or sd) else -1)
+            hc = (ln if ln is not None else 0) * (1 if sd == ty_ else -1)
             mg = (hs - as_ if sd == 'home' else as_ - hs) + hc
             won = 1 if mg > 0 else 0 if mg < 0 else 0.5
         else:
