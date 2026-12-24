@@ -931,9 +931,18 @@ def run(key, get, api, now, espn_event, path=LOG, tags_path=TAGS, live_path=LIVE
                         f"&bookmakers=pinnacle,{','.join(books_for(sp))}&oddsFormat=decimal")
                 if not d: continue
                 look([r for r in rows if r.get('won') is None], d, now)
+                # 12/23 (Sean): edge recheck of this game's open pilot-lane rows (placed or not) on this pass's odds (sharp/props_recheck.py)
+                try:
+                    from sharp import props_recheck as _RC
+                    _RC.recheck_1217(rows, d, now)
+                except Exception as ex: print(f'[props_paper_1217] edge recheck failed (last verdicts kept): {ex!r}')
                 ctx = context(get, sp, e, st, lines_, cache, root)
                 nr = flag(sp, d, now, seen, ctx)
                 pilot_decide(rows, nr, all_live)      # 12/17: stamp the 0.1u pilots' live / paper call once
+                try:
+                    from sharp import props_recheck as _RC
+                    for r in nr: _RC.stamp_flag(r, now)      # 12/23: the flag is the row's first edge verdict
+                except Exception as ex: print(f'[props_paper_1217] flag verdict stamp failed (rows not placeable): {ex!r}')
                 eid = None
                 if nr:
                     g_ = sched_game(_sched(sp, root), e['home_team'], e['away_team'], st, sp)

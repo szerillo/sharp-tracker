@@ -637,6 +637,10 @@ def main():
                              game=p['game'], start=p['start'], market=mk, side=p['side'], line=p['line'], flagged=p['flagged'], venue=p.get('book') or 'Pinnacle',
                              price=round(1 / (p.get('price') or p['pin_price']), 4), won=W_(p.get('won')),
                              bet=f"{p['side'].title()} {p['line']} {({'1h_total': '1H total', '1q_total': '1Q total'}.get(mk) or ((p.get('team_name') or '') + ' team total'))}"))
+    def _rc_(p):     # 12/23 (Sean): the edge recheck history in plain words on the prop card (sharp/props_recheck.py); display only
+        r = p.get('recheck') if isinstance(p.get('recheck'), dict) else None
+        if not r: return {}
+        return dict(edge_recheck=p.get('recheck_text'), edge_ok=r.get('ok'), edge_state=r.get('state'), edge_at=r.get('at'))
     pp_ = os.path.join(SD, 'props_paper.jsonl')
     try:      # 12/17 r2 (Sean): threes-lane rows that yielded to a live threes pilot (same player / stat / side) are not live bets
         from sharp import props_paper_1217 as P17_; PK_ = P17_.pilot_held_keys()
@@ -660,7 +664,7 @@ def main():
                              **(dict(yielded_to_pilot=True, yield_note='paper: yielded to the live threes pilot on the same player / stat / side (Sean 12/17: never both)') if yld else {}),
                              **(dict(favdog=p.get('favdog'), paper_note='paper: player\'s team not the underdog on Pinnacle (or unreadable); the threes lane bets underdogs only from 12/17 4:30 PM (Sean)') if fav_ else {}),
                              **(dict(dup_player=True, paper_note='paper: a threes-lane row on this player / stat / side was already the bet (one bet each)') if dup_ else {}),
-                             event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side='under', line=p['line'],
+                             **_rc_(p), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side='under', line=p['line'],
                              flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')), bet=f"{p['player']} under {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
     # 12/9 23:25 ET (Sean): prop lanes from sharp/props_paper_lanes.py (nhl_assists_gap, nba_points_under_gap, nfl_pass_td_gap). Live rows
     # (props_paper_lanes.is_live) are lean C at 0.25u; earlier / unchecked rows stay paper. Either side (assists, pass TDs over or under).
@@ -676,7 +680,7 @@ def main():
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=LT.ASSISTS_CUT_PAPER if cut_ else p['lane'], sport=p['sport'],
                              rule_now_ok=rn_ok, **(dict(rule_now_why=rn_why) if rn_why else {}),
                              **(dict(paper_note=f'paper: {cut_} (Sean 12/19: NHL assists bets forwards only, no back-to-backs)', nhl_ctx=p.get('nhl_ctx')) if cut_ else {}),
-                             event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side=p['side'],
+                             **_rc_(p), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'], market='prop_' + p['market'].replace('player_', ''), side=p['side'],
                              line=p['line'], flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
                              bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}"))
     # 12/17 (Sean, PROPS_FOLLOWUPS_2026-12-17): nine prop PAPER lanes (sharp/props_paper_1217.py). Always 'paper P' (lane_tiers.PAPER_LANES_1217).
@@ -696,7 +700,7 @@ def main():
                              **(dict(also_live=p['also_live']) if p.get('also_live') else {}),
                              **(dict(paper_note=p.get('pilot_why') or 'paper: 3 PT B2B Under Trim (Sean 12/18)', trim=p.get('trim')) if p.get('trim') else {}),
                              **(dict(paper_note=p.get('pilot_why') or 'paper: line not posted by all 3 US books (Sean 12/19)') if p.get('lane') == LT.REB_THIN_PAPER else {}),
-                             reference_only=bool(p.get('reference_only')), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'],
+                             **_rc_(p), reference_only=bool(p.get('reference_only')), event_id=p.get('espn') or p['key'], game=p['game'], start=p['start'],
                              market='prop_' + p['market'].replace('player_', ''), side=p['side'], line=p['line'],
                              flagged=p['flagged'], venue=p['book'], price=round(1 / p['price'], 4), won=W_(p.get('won')),
                              bet=f"{p['player']} {p['side']} {p['line']} {p['market'].replace('player_', '').replace('_', ' ')}" + (' (reference only: BetRivers)' if p.get('reference_only') else '')))

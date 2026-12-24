@@ -45,6 +45,8 @@ jobs:
             /data/state/placed.jsonl
             # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py); kept so a new run does not re-check a game
             /data/state/props_precheck.json
+            # 12/23 (Sean): every edge recheck of an open prop row, research log only (sharp/props_recheck.py)
+            /data/state/props_recheck.jsonl
             /data/nba/schedule.json
             /data/nhl/schedule.json
             /data/nfl/schedule.json

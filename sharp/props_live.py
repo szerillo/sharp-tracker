@@ -60,6 +60,8 @@ def main():
             try: rows.append(json.loads(l))
             except Exception: pass
     seen = {r['key'] for r in rows}; new = 0
+    QM = {}             # 12/23 (Sean): odds_id -> this pass's quotes, reused by the edge recheck below (no extra Odds API call)
+    from sharp import props_recheck as _RC
     _fd_state = {}      # 12/17 4:30 PM: Pinnacle NBA game lines + roster cache for the threes underdog check, one fetch per pass
     if KEY:
         for sp, (sk, markets, _) in PLAN.items():
@@ -129,6 +131,7 @@ def main():
                             if o.get('point') is None or o['name'] not in ('Over', 'Under'): continue
                             q_ = Q.setdefault((m['key'], o.get('description'), o['point']), {}).setdefault(b['key'], {})
                             q_[o['name'].lower()] = o['price']; q_['ts'] = m.get('last_update') or b.get('last_update')
+                QM[e['id']] = Q
                 for (mk, player, ln), B in Q.items():
                     P = B.get('pinnacle')
                     if not P or 'over' not in P or 'under' not in P: continue
@@ -166,6 +169,14 @@ def main():
                                      ev=round(100 * (fu * best[1] - 1), 1), pin_under=P['under'], pin_over=P['over'], book_over=bv.get('over'),
                                      fair_power=fc['pin_fair_power'], book_fair=fc['book_fair'], fair_gap=fc['fair_gap'], ev_strict=fc['ev_strict'],
                                      pin_ts=P.get('ts'), book_ts=bv.get('ts'), flagged=NOW.strftime('%Y-%m-%dT%H:%M:%SZ')))
+                    _RC.stamp_flag(rows[-1], NOW)      # 12/23: the flag is the row's first edge verdict
+    # 12/23 7:21 PM (Sean): recheck every open row's edge bar on every pass from the odds fetched above (sharp/props_recheck.py). Rows flagged
+    # this pass keep their flag verdict; rechecks stop STOP_MIN (10) before the start. A failure prints and leaves the last verdict.
+    try:
+        _n_rc = _RC.recheck_main(rows, QM, NOW, NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), ev_min=EV_MIN)
+        if _n_rc: print(f'[props_live] edge rechecked on {_n_rc} open rows')
+    except Exception as ex:
+        print(f'[props_live] edge recheck failed (last verdicts kept): {ex!r}')
     # 11/9 (Sean, list item 2): closing line value. In the last run before the start (signals run every 10 minutes, so inside 12 minutes
     # of the start), one Pinnacle-only call per game for the markets we flagged (1 credit per market). Stored on each row:
     #   close_line   Pinnacle's closing line for the player (props) - a move toward the side we took is line value even if the price is unknown
@@ -328,13 +339,17 @@ def main():
         print(f'[props_live] paper lanes 1217 failed (live board unaffected): {ex!r}')
     # 12/17 (Sean): pilot rows stamped live in THIS pass are added and the board rewritten (same rows + the new pilots), so they don't
     # wait for the next pass. Any failure leaves the board written above as it is.
+    # 12/23 (Sean, edge recheck): the pilot rows already on the board are refreshed too (their recheck verdicts were stamped in that run),
+    # so the placers see this pass's verdict, not the last pass's.
     try:
-        if _add_pilots(open_):
+        _na = _add_pilots(open_); _nr = _refresh_pilots(open_)
+        if _na or _nr:
             open_[:] = _outcomes(open_)
             json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), record=rec, rows=open_, lanes=dict(live=sorted(LIVE_LANES), reset_from=LANE_RESET_FROM)), open(OUT, 'w'), indent=1)
-            print(f'[props_live] board rewritten with new pilot rows: {len(open_)} open')
+            print(f'[props_live] board rewritten: {_na} new pilot rows, {_nr} pilot rows refreshed, {len(open_)} open')
     except Exception as ex:
         print(f'[props_live] pilot board rewrite failed (board above unaffected): {ex!r}')
+    _RC.flush()       # 12/23: research log of every recheck (paper; never a bet rule)
     # 12/20 (Sean, docs/BOARD_ACTIONABLE_1220.md): prop queue + T-90 pre-check for the board's COMING UP list. Information only: writes
     # data/state/props_precheck.json and nothing else, runs last, any failure is printed and swallowed (the board above cannot change).
     try:
@@ -353,6 +368,23 @@ def _outcomes(open_):
     except Exception as ex:
         print(f'[props_live] placer outcomes skipped (board unchanged): {ex!r}')
         return list(open_)
+
+
+def _refresh_pilots(open_):
+    """12/23: replace pilot rows already on the board with this pass's copy from the pilot log (fresh recheck stamps). Returns how many
+    changed. Never raises: a failure prints and changes nothing."""
+    try:
+        from sharp import props_paper_1217
+        fresh = {r.get('key'): r for r in props_paper_1217.board_rows(NOW)}
+        n = 0
+        for i, r in enumerate(open_):
+            f = fresh.get(r.get('key'))
+            if f is not None and f.get('recheck') != r.get('recheck'):
+                open_[i] = f; n += 1
+        return n
+    except Exception as ex:
+        print(f'[props_live] pilot refresh skipped (board unaffected): {ex!r}')
+        return 0
 
 
 def _add_pilots(open_):
