@@ -89,9 +89,18 @@ class Wiring(unittest.TestCase):
 
     def test_page_loads_module_and_data(self):
         self.assertIn('<script src="portal/expert_agree.js', self.H)
-        # 12/23: nba_blend_paper.json was appended after expert_agree.json; the expert file must stay mapped to window._XA
-        self.assertIn("'data/state/expert_agree.json', 'data/state/nba_blend_paper.json'];", self.H)
-        self.assertIn('window._PC, window._XA, window._NBB] = side;', self.H)
+        # 12/23: nba_blend_paper.json, then nba_cal_paper.json (commit 14d1b4dc15, NBA cal paper lane) were appended after
+        # expert_agree.json. The old exact-string check broke on every append; what matters is that the expert file sits at
+        # the same position in SIDE as window._XA in the destructure, so check that alignment instead.
+        import re
+        side = re.search(r"const SIDE = \[(.*?)\];", self.H, re.S).group(1)
+        files = re.findall(r"'([^']+)'", side)
+        dest = re.search(r"\[([^\[\]]*window\._XA[^\[\]]*)\] = side;", self.H).group(1)
+        names = [n.strip() for n in dest.split(',')]
+        self.assertEqual(len(files), len(names), 'SIDE files and the side destructure must line up one to one')
+        self.assertEqual(files.index('data/state/expert_agree.json'), names.index('window._XA'))
+        for f, n in (('data/state/nba_blend_paper.json', 'window._NBB'), ('data/state/nba_cal_paper.json', 'window._NBC')):
+            if f in files: self.assertEqual(files.index(f), names.index(n), f)
 
     def test_both_views_and_toggle(self):
         self.assertIn("body: () => xaTop()", self.H)                          # 12/23: summary + sort toggle live in Paper signals (bottom)
