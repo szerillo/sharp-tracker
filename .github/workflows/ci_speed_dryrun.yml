@@ -1,0 +1,101 @@
+name: CI speed dry run (branch only, read-only token, no push)
+# 12/24: measurement copy for branch ci-speed-1224. contents: read, no secrets, no push step. Delete before any merge.
+on:
+  push:
+    branches: [ci-speed-1224]
+    paths: ['.github/workflows/ci_speed_dryrun.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ci-speed-dryrun
+  cancel-in-progress: true
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        what: [snap, tests]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /*
+            !/data/${{ matrix.what == 'tests' && 'oddsapi' || 'none' }}/
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: sudo apt-get install -y -q strace >/dev/null && strace -V | head -1
+      - run: pip install -q numpy pandas cryptography
+      - name: snap scripts under strace
+        if: matrix.what == 'snap'
+        env:
+          PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+          FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+        run: |
+          i=0
+          while IFS= read -r c; do
+            [ -n "$c" ] || continue
+            i=$((i+1)); t=$(date +%s)
+            timeout 480 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
+            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-260)" | tee -a /tmp/summary
+          done <<'L'
+          loggers/mlb/game_lines.py
+          loggers/mlb/kalshi_props.py
+          loggers/mlb/novig.py
+          loggers/mlb/an_props.py
+          loggers/mlb/pinnacle_props.py
+          loggers/polymarket.py
+          loggers/novig_catalog.py
+          loggers/nfl/weather.py
+          loggers/nfl/weather.py --sport cfb
+          loggers/msw_weather.py --sport nfl
+          loggers/msw_weather.py --sport cfb
+          loggers/nfl/mos.py
+          loggers/tennis_lines.py
+          -m sharp.fetch_health gate --job prices-snap
+          -m sharp.fetch_health check --job prices-snap
+          L
+          echo "written or new files:" >> /tmp/summary; git status --porcelain -uall | cut -c1-120 >> /tmp/summary
+      - name: unit tests under strace
+        if: matrix.what == 'tests'
+        run: |
+          strace -f -y -s 400 -e trace=%file -o /tmp/tr.1 python3 -W ignore -m unittest discover -s tests -v > /tmp/out.1 2>&1; echo "rc=$?" > /tmp/summary
+          tail -n 4 /tmp/out.1 >> /tmp/summary
+          grep -E "skipped '" /tmp/out.1 | cut -c1-220 >> /tmp/summary || true
+          grep -E "^(FAIL|ERROR):" /tmp/out.1 >> /tmp/summary || true
+      - name: report (annotations are readable without a login)
+        if: always()
+        run: |
+          cat > /tmp/rep.py <<'P'
+          import collections, glob, os, re, subprocess
+          W = os.environ['GITHUB_WORKSPACE']; ok, miss, dirs = set(), set(), set()
+          for f in glob.glob('/tmp/tr.*'):
+              for l in open(f, errors='replace'):
+                  if 'execve(' in l or '+++' in l or '---' in l: continue
+                  base = (re.search(r'AT_FDCWD<([^>]+)>', l) or re.search(r'at\d?\(\d+<([^>]+)>', l))
+                  base = base.group(1) if base else W
+                  for q in re.findall(r'"((?:[^"\\]|\\.)*)"', l):
+                      p = os.path.normpath(os.path.join(base, q))
+                      if not p.startswith(W + '/data'): continue
+                      r = p[len(W) + 1:]
+                      if ' = -1 ENOENT' in l: miss.add(r)
+                      elif 'O_DIRECTORY' in l: dirs.add(r)
+                      else: ok.add(r)
+          tracked = set(subprocess.run(['git', 'ls-files', 'data'], capture_output=True, text=True).stdout.splitlines())
+          def grp(s):
+              c = collections.Counter(re.sub(r'\d{4}-\d\d-\d\dT?\d*', 'DATE', x) for x in s); return [f'{k} x{n}' if n > 1 else k for k, n in sorted(c.items())]
+          def note(t, lines):
+              s = '\n'.join(lines); parts = [s[i:i + 3500] for i in range(0, len(s), 3500)] or ['(none)']
+              for i, x in enumerate(parts[:9]): print(f'::notice title={t} {i + 1}/{len(parts)}::' + x.replace('%', '%25').replace('\r', '').replace('\n', '%0A'))
+          open('/tmp/ok.txt', 'w').write('\n'.join(sorted(ok & tracked)))
+          import sys
+          if sys.argv[1] == 'a': note('summary', open('/tmp/summary').read().splitlines()); 
+          if sys.argv[1] == 'b': note('tracked files touched', grp(ok & tracked))
+          if sys.argv[1] == 'c': note('dirs listed', grp(dirs)); note('looked for, not there', grp(miss))
+          P
+          python3 -I /tmp/rep.py a
+      - {if: always(), run: python3 -I /tmp/rep.py b}
+      - {if: always(), run: python3 -I /tmp/rep.py c}
