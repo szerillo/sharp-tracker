@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T12:34:20Z",
+ "built": "2026-12-24T12:50:02Z",
  "rows": [
   {
    "cond": "0x01c2975dab243391bcf5e7672deb18948d000000000000000000000000000000",
@@ -48,56 +48,6 @@
      "Novig": 0.7655,
      "Caesars": 0.7701,
      "Kalshi": 0.7728
-    }
-   }
-  },
-  {
-   "cond": "0x01f93219eafa2c8d3a8f1f3f62a5d2299d000000000000000000000000000000",
-   "slug": "nfl-gb-chi-2026-12-25",
-   "title": "Packers vs. Bears",
-   "mtype": "spread",
-   "start": "2026-12-25T18:00:00Z",
-   "bet": "Bears -3.5",
-   "side": "Bears",
-   "flagged": "2026-12-24T01:38:52Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 143,
-   "usd": 763,
-   "paid": 0.47,
-   "ask": 0.48,
-   "status": "live",
-   "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401873141",
-   "sport": "nfl",
-   "league": null,
-   "away": "GB",
-   "home": "CHI",
-   "away_name": "Green Bay Packers",
-   "home_name": "Chicago Bears",
-   "game_start": "2026-12-25T18:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi bet back"
-   ],
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "inside_fair": false,
-   "fair_board": 0.4754,
-   "books": {
-    "at": "2026-12-24T03:45:27Z",
-    "fair": 0.4754,
-    "q": {
-     "Novig": 0.4825,
-     "Kalshi": 0.4975,
-     "DK": 0.5025,
-     "Caesars": 0.5122
     }
    }
   },
@@ -259,7 +209,7 @@
    "best_rank": 104,
    "usd": 315,
    "paid": 0.605,
-   "ask": 0.65,
+   "ask": 0.66,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-atl-2026-12-26",
    "other": null,
@@ -323,6 +273,53 @@
    "books": null
   },
   {
+   "cond": "0x01f93219eafa2c8d3a8f1f3f62a5d2299d000000000000000000000000000000",
+   "slug": "nfl-gb-chi-2026-12-25",
+   "title": "Packers vs. Bears",
+   "mtype": "spread",
+   "start": "2026-12-25T18:00:00Z",
+   "bet": "Bears -3.5",
+   "side": "Bears",
+   "flagged": "2026-12-24T01:38:52Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 763,
+   "paid": 0.47,
+   "ask": 0.48,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 58,
+    "usd": 470,
+    "first": "2026-12-24T12:43:45Z"
+   },
+   "exit_bid": 0.47,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873141",
+   "sport": "nfl",
+   "league": null,
+   "away": "GB",
+   "home": "CHI",
+   "away_name": "Green Bay Packers",
+   "home_name": "Chicago Bears",
+   "game_start": "2026-12-25T18:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "inside_fair": false,
+   "fair_board": 0.4754,
+   "books": null
+  },
+  {
    "cond": "0x01bf3dec6371f9433dcc2335e33ec7bb7d000000000000000000000000000000",
    "slug": "nba-ind-uta-2026-12-26",
    "title": "Pacers vs. Jazz",
@@ -343,8 +340,8 @@
    "link": "https://polymarket.us/event/nba-ind-uta-2026-12-26",
    "other": null,
    "kalshi_against": {
-    "move": 12.5,
-    "now": 71.5,
+    "move": 8.5,
+    "now": 67.5,
     "state": "held"
    },
    "logged": true,
@@ -485,6 +482,11 @@
     "n": 1,
     "best_rank": 143,
     "usd": 763
+   },
+   "away": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 470
    }
   },
   "401873143|spread": {
