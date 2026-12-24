@@ -16,11 +16,15 @@ GameBox(summary, sport, get).look(row) -> ('ok', box line) | ('void', None) | ('
         ({"<row key>": "<ESPN athlete id>"}); the next pass grades it on that athlete.
   wait  a roster could not be read: try again next pass; after ROSTER_WAIT_H hours the row goes on hold.
 """
-import datetime as dt, json, os, re, unicodedata
+import datetime as dt, json, os, re, time, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 FIX = os.path.join(ROOT, 'data', 'state', 'prop_player_fix.json')
 PATHS = {'nba': 'basketball/nba', 'wnba': 'basketball/wnba', 'nhl': 'hockey/nhl', 'nfl': 'football/nfl', 'mlb': 'baseball/mlb'}
 ROSTER_WAIT_H = 24; HOLD_RETRY_H = 48
+# Grading runs before the board is written, and a failed roster call costs 12 s or more of retries (props_live.get). After the first one that
+# failed that way, no roster is asked for again in the same pass (the pass's one `now` object, shared by all four graders): the rows wait for the next
+# pass. A quick "no such roster" (an All-Star team) costs nothing and says nothing about ESPN being down, so it stops only its own game.
+OUTAGE_S = 3; _DOWN = [None]      # _DOWN[0] = the `now` object of the pass whose rosters are down
 SUFFIX = {'jr', 'sr', 'ii', 'iii', 'iv', 'v'}
 # letters NFKD does not take apart (they used to vanish: 'Søren' -> 'sren')
 LETTERS = str.maketrans({'ø': 'o', 'Ø': 'O', 'ł': 'l', 'Ł': 'L', 'đ': 'd', 'Đ': 'D', 'ı': 'i', 'ß': 'ss', 'æ': 'ae', 'Æ': 'Ae', 'œ': 'oe', 'Œ': 'Oe', 'ð': 'd', 'Ð': 'D', 'þ': 'th', 'Þ': 'Th'})
@@ -140,18 +144,23 @@ def fixes(path=None):
 class GameBox:
     def __init__(self, d, sport, get, now=None, fix=None):
         self.sport, self.get = sport, get; self.now = now or dt.datetime.now(dt.timezone.utc)
-        self.box = box_players(d); self.fix = fixes() if fix is None else fix; self._r = None
+        self.box = box_players(d); self.fix = fixes() if fix is None else fix; self._r = None; self.skipped = False
         comp = (((d or {}).get('header') or {}).get('competitions') or [{}])[0]
         self.teams = {c.get('homeAway'): dict(id=(c.get('team') or {}).get('id'), ab=(c.get('team') or {}).get('abbreviation')) for c in comp.get('competitors') or []}
 
     def rosters(self):
         """both rosters' players not already in the box, or None when either cannot be read"""
         if self._r is None:
+            if _DOWN[0] is self.now: self._r = False; self.skipped = True; return None
             out = []
             for s in ('home', 'away'):
                 t = self.teams.get(s) or {}; L = []
                 if t.get('id') and self.sport in PATHS:
-                    L = roster_players(self.get(f"https://site.api.espn.com/apis/site/v2/sports/{PATHS[self.sport]}/teams/{t['id']}/roster"), t.get('ab'))
+                    t0 = time.monotonic(); d = self.get(f"https://site.api.espn.com/apis/site/v2/sports/{PATHS[self.sport]}/teams/{t['id']}/roster"); took = time.monotonic() - t0
+                    L = roster_players(d, t.get('ab'))
+                    if not L and took >= OUTAGE_S:
+                        _DOWN[0] = self.now
+                        print(f"::warning title=PROP GRADING::ESPN roster for {t.get('ab')} ({self.sport}) failed after {took:.0f} s: no more rosters asked for in this pass, prop rows that need one wait for the next pass")
                 if not L: self._r = False; break
                 out += L
             else:
@@ -179,10 +188,11 @@ class GameBox:
         ros = self.rosters()
         T_ = [t.get('ab') for t in self.teams.values()]; full = len(T_) == 2 and all(any(p['team'] == t and p['stats'] for p in self.box.values()) for t in T_)
         if not full or (ros is None and not forced):
-            what = 'ESPN roster not readable' if full else 'ESPN box score has no player lines for a team yet'
+            what = ('ESPN roster not asked for, one failed earlier in this pass' if self.skipped else 'ESPN roster not readable') if full else 'ESPN box score has no player lines for a team yet'
             try: age = (self.now - dt.datetime.fromisoformat(r['start'].replace('Z', '+00:00'))).total_seconds() / 3600
             except Exception: age = 0
-            if age < ROSTER_WAIT_H or r.get('won') == 'void':      # an old void keeps its place and is tried again next pass
+            # an old void keeps its place and is tried again next pass; so does a row whose own roster was never asked for (a hold past HOLD_RETRY_H is final)
+            if age < ROSTER_WAIT_H or r.get('won') == 'void' or (full and self.skipped):
                 r['grade_note'] = f'waiting: {what}, retried every pass'; return 'wait', None
             return self._hold(r, f'{what} after {ROSTER_WAIT_H} hours')
         if forced:

@@ -160,6 +160,48 @@ class Matching(unittest.TestCase):
         x = lanes([x], getter(s, False), now=dt.datetime(2026, 12, 21, 12, tzinfo=dt.timezone.utc))[0]; self.assertIsNone(x.get('won')); self.assertTrue(x['grade_hold'])
         x = lanes([x], getter(s), now=dt.datetime(2026, 12, 21, 13, tzinfo=dt.timezone.utc))[0]; self.assertEqual(x['won'], 1); self.assertNotIn('grade_hold', x)
 
+    def outage(self, slow, passes=1):
+        """two finished games, rosters down; slow = each failed roster call takes 12 s, as props_live.get's retries do. -> rows, roster calls, log"""
+        import contextlib, io
+        from sharp import player_match as PM
+        s = summary('2026-12-20T00:00Z', 'HOM', 'AWY', [('1', 'Jalen Green', 'HOM', 'statistics', self.PTS(8))]); calls = []; clock = [0.0]; out = io.StringIO()
+        def get(u):
+            if '/roster' in u:
+                calls.append(u); clock[0] += 12 if slow else .2; return None
+            return s
+        R = [row(sport='nba', market='player_points', player='Jalen Green', line=10.5)]
+        R += [dict(R[0], key='k2', espn='2'), dict(R[0], key='k3', espn='3')]
+        with mock.patch.object(PM, 'time', mock.Mock(monotonic=lambda: clock[0])), contextlib.redirect_stdout(out):
+            for i in range(passes): now = dt.datetime(2026, 12, 20, 12, i, tzinfo=dt.timezone.utc); R = lanes(R, get, now=now)
+            # the same pass reaches the other graders with the same now (the 3-hour one through its own get): still no roster call
+            with tempfile.TemporaryDirectory() as t, mock.patch.dict(os.environ, PROPS_3H_TEST='1'):
+                p = os.path.join(t, 'a.jsonl'); open(p, 'w').write(json.dumps(dict(R[0], espn='9', market='player_threes', won=None)) + '\n')
+                P3.run(None, get, 'x', now, None, path=p)
+        return R, calls, out.getvalue()
+
+    def test_roster_outage_is_asked_once_a_pass(self):
+        R, calls, log = self.outage(True)
+        self.assertEqual(len(calls), 1); self.assertEqual(log.count('no more rosters asked for in this pass'), 1)
+        for x in R: self.assertIsNone(x.get('won')); self.assertNotIn('grade_hold', x); self.assertIn('waiting', x['grade_note'])
+        self.assertIn('not readable', R[0]['grade_note']); self.assertIn('failed earlier in this pass', R[1]['grade_note'])
+        self.assertEqual(len(self.outage(True, passes=2)[1]), 2)                                  # the next pass asks again, once
+
+    def test_another_games_outage_never_holds_an_old_row(self):
+        # game 1's roster fails slowly; game 2 is 50 hours old: it was never asked for, so it waits, and grades when ESPN is back
+        from sharp import player_match as PM
+        s = summary('2026-12-20T00:00Z', 'HOM', 'AWY', [('1', 'Jalen Green', 'HOM', 'statistics', self.PTS(8))]); clock = [0.0]; now = dt.datetime(2026, 12, 22, 2, 10, tzinfo=dt.timezone.utc)
+        def down(u):
+            if '/roster' not in u: return s
+            clock[0] += 12
+        R = [row(sport='nba', market='player_points', player='Jalen Green', line=10.5)]; R.append(dict(R[0], key='k2', espn='2'))
+        with mock.patch.object(PM, 'time', mock.Mock(monotonic=lambda: clock[0])): R = lanes(R, down, now=now)
+        self.assertTrue(R[0]['grade_hold']); self.assertNotIn('grade_hold', R[1]); self.assertIsNone(R[1].get('won'))
+        self.assertEqual(lanes(R, getter(s), now=now + dt.timedelta(minutes=4))[1]['won'], 1)
+
+    def test_one_team_without_a_roster_does_not_stop_the_pass(self):
+        R, calls, log = self.outage(False)
+        self.assertEqual(len(calls), 4); self.assertNotIn('no more rosters', log)                 # a quick 404: each game asks for itself (3 here, 1 in the 3-hour grader)
+
     def test_hand_settlement(self):
         from sharp import player_match as PM
         r, s = row(espn='401559748', start='2023-12-24T00:30:00Z', market='player_shots_on_goal', player='Sebastian Aho', line=1.5, grade_hold=True, grade_note='x'), FX['aho']['summary']
