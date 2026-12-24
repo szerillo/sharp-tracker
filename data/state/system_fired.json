@@ -17886,7 +17886,11 @@
 "price": -125,
 "fair": 0.54057,
 "edge_pts": -1.5,
-"why": "home BOS lost its last game by 3, record 19-18 (51%): home moneyline (mined angle)"
+"why": "home BOS lost its last game by 3, record 19-18 (51%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs nhl_skid_fade_road)",
+"void_at": "2026-12-24T13:39:41Z",
+"untracked": "nhl_bounce_home_ml vs nhl_skid_fade_road"
 },
 "401892995:nhl_skid_fade_road": {
 "tag": "nhl_skid_fade_road",
@@ -17899,7 +17903,11 @@
 "price": -225,
 "fair": 0.67553,
 "edge_pts": -1.68,
-"why": "NYI off a win, home BOS has lost 4 straight: road puck line (mined angle)"
+"why": "NYI off a win, home BOS has lost 4 straight: road puck line (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_skid_fade_road vs nhl_bounce_home_ml)",
+"void_at": "2026-12-24T13:39:41Z",
+"untracked": "nhl_skid_fade_road vs nhl_bounce_home_ml"
 },
 "401893001:nhl_bounce_home_ml": {
 "tag": "nhl_bounce_home_ml",
