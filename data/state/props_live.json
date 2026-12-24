@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T00:15:27Z",
+ "built": "2026-12-24T00:19:27Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -1593,6 +1593,13 @@
      "fair": 0.492,
      "price": 2.1,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.492,
+     "price": 2.1,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
@@ -1603,7 +1610,7 @@
    ],
    "espn": "401910180",
    "close_fair": 0.492,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": 1.58,
    "beat_fair": 0.0
   },
@@ -1611,8 +1618,8 @@
    "key": "p17:nba_threes_under_dog_b2b:f566c9b3cf70295263ff224411c34bfb|player_threes|Allen Graves|under",
    "lane": "nba_threes_under_dog_b2b",
    "lane_n": 9,
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "paper_only": false,
    "reference_only": false,
    "sport": "nba",
@@ -1668,6 +1675,13 @@
      "fair": 0.6413,
      "price": 1.51,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.6413,
+     "price": 1.51,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1704,9 +1718,11 @@
    },
    "espn": "401910180",
    "close_fair": 0.6413,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": -1.23,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 6.5 pts (Allen Graves Under 1.5 (NO 2+): YES mid 30.0 -> 36.5, KXNBA3PT-26DEC23TORMEM-TORAGRAVES22-2)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:f566c9b3cf70295263ff224411c34bfb|player_threes|Immanuel Quickley|under",
@@ -1769,6 +1785,13 @@
      "fair": 0.4947,
      "price": 1.95,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.4947,
+     "price": 1.95,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1805,7 +1828,7 @@
    },
    "espn": "401910180",
    "close_fair": 0.4947,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": -0.78,
    "beat_fair": 0.0
   },
@@ -1870,6 +1893,13 @@
      "fair": 0.4471,
      "price": 2.17,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.4471,
+     "price": 2.17,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -1906,7 +1936,7 @@
    },
    "espn": "401910180",
    "close_fair": 0.4471,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": -1.37,
    "beat_fair": 0.0
   },
@@ -1970,6 +2000,13 @@
      "fair": 0.669,
      "price": 1.45,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.669,
+     "price": 1.45,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -2005,7 +2042,7 @@
    },
    "espn": "401910180",
    "close_fair": 0.669,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": -2.07,
    "beat_fair": 0.0
   },
@@ -2069,6 +2106,13 @@
      "fair": 0.5053,
      "price": 1.87,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.5053,
+     "price": 1.85,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -2104,9 +2148,11 @@
    },
    "espn": "401910180",
    "close_fair": 0.5053,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": -2.95,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "not_fillable": true,
+   "not_fillable_why": "not fillable: limited market, we could not get it down (no exchange at or inside the price limit 0.5848; novig: no THREE_POINTERS_MADE market/outcome matched; kalshi: balance $124.14 (shard 3 pool) < cash needed $151.64; polymarket: no matching market; prophetx: no matching market)"
   },
   {
    "key": "p17:nba_reb_under_star_home_or_dog:a215e7359254ae74596ad8c6867202ab|player_rebounds|Kyle Kuzma|under",
@@ -2166,6 +2212,13 @@
      "fair": 0.516,
      "price": 2.0,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T00:15:27Z",
+     "mb": 54.5,
+     "fair": 0.516,
+     "price": 2.0,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
@@ -2173,7 +2226,7 @@
    "size_u": 0.25,
    "espn": "401910181",
    "close_fair": 0.516,
-   "close_mb": 56.5,
+   "close_mb": 54.5,
    "clv": 1.6,
    "beat_fair": 0.0
   }
