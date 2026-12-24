@@ -1,16 +1,16 @@
 {
- "updated": "2026-12-24T03:13Z",
+ "updated": "2026-12-24T23:27Z",
  "model_hash": "11f71f88c43c",
  "start": "2026-12-23",
- "rows": 0,
+ "rows": 422,
  "verdict": "COLLECTING",
  "kill_reason": [],
  "cal": {
-  "n": 0,
-  "wl": "0-0",
-  "roi": null,
-  "lo95": null,
-  "hi95": null
+  "n": 1,
+  "wl": "0-1",
+  "roi": -100.0,
+  "lo95": -100.0,
+  "hi95": -100.0
  },
  "ref": {
   "n": 0,
@@ -18,15 +18,29 @@
   "roi": null
  },
  "top_decile": {
-  "n": 0,
-  "roi": null
+  "n": 36,
+  "roi": -1.45
  },
- "logloss_gain": null,
- "g": null,
- "drift_pts": null,
- "stamps": {},
- "last_day": null,
- "coverage": null,
+ "logloss_gain": {
+  "mean": 0.00542,
+  "lo": 0.00542,
+  "hi": 0.00542
+ },
+ "g": {
+  "g": 4.031,
+  "lo": 4.031,
+  "hi": 4.031
+ },
+ "drift_pts": 2.89,
+ "stamps": {
+  "cal_only": 1
+ },
+ "last_day": "2026-12-23",
+ "coverage": {
+  "injury_report": 1.0,
+  "us_missing": 0.126,
+  "game_line_missing": 0.0
+ },
  "pass_bar": "Verdict once at 10,000+ lines and 300+ model flags: flags ROI > 0 at FD/Caesars + 1.16c with the 95% range low end above -5%, top tenth by model edge ROI > 0 on 300+, and better accuracy than Pinnacle alone. Stop checks at 2,500 and 5,000 lines. No closing-line value.",
  "waiting": {}
 }
