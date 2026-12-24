@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T02:42:44Z",
+ "built": "2026-12-24T02:44:44Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -151,9 +151,9 @@
    "book_ts": "2026-12-24T02:10:26Z",
    "flagged": "2026-12-24T02:10:28Z",
    "recheck": {
-    "t": "2026-12-24T02:42:44Z",
-    "at": "9:42",
-    "mb": 27.3,
+    "t": "2026-12-24T02:44:44Z",
+    "at": "9:44",
+    "mb": 25.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -250,7 +250,7 @@
      "ev_strict": 2.0
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:42: gone / gone / gone / gone (EV 2.0% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:44: gone / gone / gone / gone (EV 2.0% below 2%)",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -3324,15 +3324,22 @@
      "fair": 0.4947,
      "price": 2.04,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-24T02:44:44Z",
+     "mb": 25.3,
+     "fair": 0.4947,
+     "price": 2.04,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 19 of 100 (lane +3.56u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-24T02:42:44Z",
-    "at": "9:42",
-    "mb": 27.3,
+    "t": "2026-12-24T02:44:44Z",
+    "at": "9:44",
+    "mb": 25.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -3341,7 +3348,7 @@
     "book": "FD",
     "price": 2.04,
     "ev": 0.9,
-    "pin_age_min": 0.7
+    "pin_age_min": 0.3
    },
    "rechecks": [
     {
@@ -3428,14 +3435,101 @@
      "pin_age_min": 1.0
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:42: gone / gone / gone / gone (EV 0.9% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:38 / 9:40 / 9:44: gone / gone / gone / gone (EV 0.9% below 2%)",
    "espn": "401910184",
    "close_fair": 0.4947,
-   "close_mb": 27.3,
+   "close_mb": 25.3,
    "clv": 2.3,
    "beat_fair": 0.0,
    "not_fillable": true,
    "not_fillable_why": "not fillable: limited market, we could not get it down (no exchange at or inside the price limit 0.5217; novig: eff 0.62401 > cap 0.5217; kalshi: no 6.5 line for Luka Doncic (Kalshi lines: 3.5, 5.5, 7.5, 9.5); polymarket: no matching market; prophetx: only placeholder quotes (4 level(s) at 0.989848): no real market)"
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:7ad4333a30fe80a84de777d5dd36bf15|player_rebounds|Precious Achiuwa|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "7ad4333a30fe80a84de777d5dd36bf15",
+   "game": "Dallas Mavericks @ Sacramento Kings",
+   "start": "2026-12-24T03:10:00Z",
+   "market": "player_rebounds",
+   "player": "Precious Achiuwa",
+   "line": 7.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.87,
+   "fair": 0.5529,
+   "ev": 3.4,
+   "pin_over": 2.09,
+   "pin_under": 1.69,
+   "pin_ts": "2026-12-24T02:43:46Z",
+   "pin_age_min": 1.0,
+   "book_ts": "2026-12-24T02:43:54Z",
+   "minutes_before": 25.3,
+   "flagged": "2026-12-24T02:44:44Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 227.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 11.5,
+    "tier": "bench",
+    "line": 7.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.87,
+    "DK": 1.69,
+    "Caesars": 1.72
+   },
+   "looks": [
+    {
+     "t": "2026-12-24T02:44:44Z",
+     "mb": 25.3,
+     "fair": 0.5529,
+     "price": 1.87,
+     "book": "FD"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 20 of 100 (lane +3.56u at 1u flat so far)",
+   "size_u": 0.25,
+   "recheck": {
+    "t": "2026-12-24T02:44:44Z",
+    "at": "9:44",
+    "mb": 25.3,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5529,
+    "book": "FD",
+    "price": 1.87,
+    "ev": 3.4
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-24T02:44:44Z",
+     "at": "9:44",
+     "mb": 25.3,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5529,
+     "book": "FD",
+     "price": 1.87,
+     "ev": 3.4
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401910185"
   }
  ],
  "lanes": {
