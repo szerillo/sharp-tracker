@@ -184,6 +184,14 @@
   const DK_NAMES = ['dk', 'draftkings', 'draft kings', 'dk ny'], r4 = x => Math.round(x * 1e4) / 1e4;
   const propCap = (dec, book, league) => Math.min(r4(r4(1 / dec) + ((DK_NAMES.includes(String(book || '').trim().toLowerCase()) && ['nhl', 'nfl'].includes(String(league).toLowerCase())) ? DK_SLACK : PROP_SLACK)), HARD_CEILING);
   const expertCap = posted => Math.round(Math.min(HARD_CEILING, probOfAm(posted) + EXPERT_SLACK) * 1e4) / 1e4;
+  // 12/23 (Sean): the tracker re-checks each open prop row's edge bar on every scan in its final hour (sharp/props_recheck.py). The
+  // auto-placer refuses a row whose latest verdict is 'edge gone' or unreadable (tools/betting/autobet_scope.py), so the board does too.
+  function edgeOf(pl) {
+    if (!pl) return null;
+    const r = pl.recheck;
+    if (!r || typeof r !== 'object' || typeof r.ok !== 'boolean') return {ok: false, reason: 'edge recheck unreadable (auto-placer blocks it)', text: pl.recheck_text || ''};
+    return r.ok ? {ok: true, text: pl.recheck_text || ''} : {ok: false, reason: `edge gone (recheck ${r.at || '?'})`, text: (pl.recheck_text || '') || (r.why || '')};
+  }
   function family(r) { const s = r.src; if (s === 'sharp') return 'sharp'; if (s === 'props') return 'props'; if (s === 'watch') return 'watch'; return 'systems'; }
 
   // ---------------------------------------------------------------- model
@@ -212,6 +220,9 @@
       if (a.verdict === 'BET') {
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
         let pl = null; if (fam === 'props') pl = C.props && C.props[id.slice(3)];
+        const eg = fam === 'props' ? edgeOf(pl) : null;
+        if (eg && !eg.ok) { put(fam, a.lane || '—', Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
+        if (eg && eg.text) item.edge = eg.text;
         item.cap = fam === 'props' ? (pl ? propCap(pl.price, pl.book, pl.sport) : (r.price ? Math.round(Math.min(+r.price + PROP_SLACK, HARD_CEILING) * 1e4) / 1e4 : null)) : (r.price ? +r.price : null);
         item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : 'place it now';
         item.auto = fam === 'props';
@@ -230,6 +241,9 @@
       const laneLive = C.lanes && Array.isArray(C.lanes.live) && C.lanes.live.includes(p.lane);
       if (p.live === true && laneLive && p.scratched !== true && !p.paper_only && !p.reference_only) {
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
+        const eg = edgeOf(p);
+        if (!eg.ok) { put('props', ln, Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
+        if (eg.text) item.edge = eg.text;
         item.cap = propCap(p.price, p.book, p.sport); item.auto = true;
         item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag';
         act.props.push(item); continue;

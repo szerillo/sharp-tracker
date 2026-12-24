@@ -20,7 +20,8 @@ FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/sta
          'data/state/props_threes_3h.jsonl',   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
          'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl',   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
          'data/state/prop_news_log.jsonl',   # 12/19 (Sean): news at each NBA / NHL prop flag, logging only (sharp/prop_news_log.py)
-         'data/state/props_precheck.json']   # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py)
+         'data/state/props_precheck.json',   # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py)
+         'data/state/props_recheck.jsonl']   # 12/23 (Sean): every edge recheck, research log only (sharp/props_recheck.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl', 'mlb')      # 12/17: + mlb for the paper strikeouts lane (skipped while data/mlb/schedule.json is absent)
 # 12/19 (Sean): check every PROPS_FAST_EVERY (120 s) instead of PROPS_EVERY while a live-props game (props_live PLAN: NBA / NHL / NFL)
@@ -60,6 +61,14 @@ def open_rows(root=ROOT):
     try: d = json.load(open(os.path.join(root, 'data', 'state', 'props_live.json')))
     except Exception: return set()
     return {r.get('key') or json.dumps(r, sort_keys=True) for r in d.get('rows') or []}
+
+
+def verdicts(root=ROOT):
+    """12/23 (Sean, edge recheck): key -> the row's latest recheck verdict (ok) on the board. A change pushes at once, so an 'edge gone'
+    reaches the placers in this pass, not at the 10-minute heartbeat."""
+    try: d = json.load(open(os.path.join(root, 'data', 'state', 'props_live.json')))
+    except Exception: return {}
+    return {r.get('key'): (r.get('recheck') or {}).get('ok') if isinstance(r.get('recheck'), dict) else None for r in d.get('rows') or []}
 
 
 def paper_keys(root=ROOT):
@@ -131,13 +140,15 @@ def loop(run_props, push_fn, now_fn=utc, sleep_fn=time.sleep, every=120, minutes
                 ok = run_props(); push_fn(f'props {iso(now_fn())} (idle pass)'); cycles.append(dict(start=iso(t0), idle=True, ok=bool(ok)))
                 news += after_push(after_fn)
             print(f'[props_loop] {iso(t0)} no NBA/NHL/NFL start within {lookahead} min: done'); break
-        before = open_rows(root); before_p = paper_keys(root); before_c = precheck_keys(root)
+        before = open_rows(root); before_p = paper_keys(root); before_c = precheck_keys(root); before_v = verdicts(root)
         ok = run_props()
         after = open_rows(root); t1 = now_fn()
         new, gone = len(after - before), len(before - after); new_p = len(paper_keys(root) - before_p); new_c = len(precheck_keys(root) - before_c)
-        rec = dict(start=iso(t0), end=iso(t1), games_soon=soon, ok=bool(ok), new_rows=new, gone_rows=gone, open_rows=len(after), new_paper_1217=new_p)
+        after_v = verdicts(root); flips = sum(1 for k, v in after_v.items() if k in before_v and before_v[k] != v)
+        rec = dict(start=iso(t0), end=iso(t1), games_soon=soon, ok=bool(ok), new_rows=new, gone_rows=gone, open_rows=len(after), new_paper_1217=new_p,
+                   verdict_flips=flips)
         with open(os.path.join(root, 'data', 'state', 'props_cycle.jsonl'), 'a') as f: f.write(json.dumps(rec) + '\n')
-        due = new or gone or new_p or new_c or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
+        due = new or gone or new_p or new_c or flips or last_push is None or (t1 - last_push).total_seconds() >= heartbeat   # rows changed, or a 10-minute heartbeat
         pushed = push_fn(f'props {iso(t1)}') if due else False
         if pushed: last_push = now_fn()
         rec['pushed'] = iso(last_push) if pushed else None

@@ -323,6 +323,13 @@ def run(key, get, api, plan, now, espn_event, window_h=1.0, path=LOG):
                         f"&bookmakers=pinnacle,{','.join(BOOKS)}&oddsFormat=decimal")
                 if not d: continue
                 nr = flag(sp, d, now, seen, fair_check)
+                # 12/23 (Sean): edge recheck of this game's open live-lane rows on this pass's odds (sharp/props_recheck.py), then the
+                # new rows get their flag verdict. A failure prints and leaves the last verdicts (a row with none is not placeable).
+                try:
+                    from sharp import props_recheck as _RC
+                    _RC.recheck_lanes(rows, d, now)
+                    for r in nr: _RC.stamp_flag(r, now)
+                except Exception as ex: print(f'[props_paper_lanes] edge recheck failed (last verdicts kept): {ex!r}')
                 for r in nr: r['espn'] = espn_event(sp, e['home_team'], e['away_team'], st)
                 rows += nr; new += len(nr)
         try: stamp_nhl_ctx(rows, get, now)           # 12/19 (Sean): position + back-to-back for the assists rule (history too)

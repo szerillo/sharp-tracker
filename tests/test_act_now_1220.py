@@ -29,7 +29,8 @@ ROWS = [
 ]
 PL = dict(lanes=LANES, rows=[
     dict(key='p17:nba_threes_under_dog_b2b:x|player_threes|A Player|under', lane='nba_threes_under_dog_b2b', live=True, tier='live', sport='nba',
-         start='2026-12-20T19:00:00Z', game='Utah Jazz @ Cleveland Cavaliers', player='A Player', line=2.5, side='under', market='player_threes', book='DK', price=2.15, size_u=0.5),
+         start='2026-12-20T19:00:00Z', game='Utah Jazz @ Cleveland Cavaliers', player='A Player', line=2.5, side='under', market='player_threes', book='DK', price=2.15, size_u=0.5,
+         recheck=dict(t='2026-12-20T18:00:00Z', at='1:00', kind='recheck', state='pass', ok=True, ev=3.1), recheck_text='Edge rechecked 1:00: still 3.1%'),   # 12/23 edge recheck
     dict(key='p17:nba_threes_under_dog_b2b:x|player_threes|B Player|under', lane='nba_threes_under_dog_b2b', live=False, scratched=True, scratch_why='Kalshi moved against',
          sport='nba', start='2026-12-20T19:00:00Z', game='Utah Jazz @ Cleveland Cavaliers', player='B Player', line=1.5, side='under', market='player_threes', book='DK', price=2.0),
 ])
