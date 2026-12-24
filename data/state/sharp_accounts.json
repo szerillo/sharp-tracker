@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T00:04:49Z",
+ "built": "2026-12-24T00:14:01Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -114,7 +114,7 @@
    "best_rank": 104,
    "usd": 143,
    "paid": 0.61,
-   "ask": 0.58,
+   "ask": 0.6,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-bkn-2026-12-23",
    "other": null,
@@ -184,6 +184,56 @@
    }
   },
   {
+   "cond": "0x01c60a9214eb9f65f84c480b545c3f281a000000000000000000000000000000",
+   "slug": "nba-tor-mem-2026-12-23",
+   "title": "Raptors vs. Grizzlies",
+   "mtype": "ml",
+   "start": "2026-12-24T01:00:00Z",
+   "bet": "Grizzlies ML",
+   "side": "Grizzlies",
+   "flagged": "2026-12-24T00:05:43Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 42,
+   "usd": 930,
+   "paid": 0.69,
+   "ask": 0.7,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-tor-mem-2026-12-23",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910180",
+   "sport": "nba",
+   "league": null,
+   "away": "TOR",
+   "home": "MEM",
+   "away_name": "Toronto Raptors",
+   "home_name": "Memphis Grizzlies",
+   "game_start": "2026-12-24T01:00Z",
+   "side_std": "home",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.6913,
+   "inside_fair": false,
+   "books": {
+    "at": "2026-12-23T23:07:41Z",
+    "fair": 0.6913,
+    "q": {
+     "Novig": 0.7014,
+     "Kalshi": 0.705,
+     "Caesars": 0.7143,
+     "FD": 0.7143
+    }
+   }
+  },
+  {
    "cond": "0x0165f4c533360a79bdc7187165a1ba17e0000000000000000000000000000000",
    "slug": "nba-ind-phx-2026-12-23",
    "title": "Pacers vs. Suns",
@@ -249,7 +299,7 @@
    "best_rank": 104,
    "usd": 239,
    "paid": 0.45,
-   "ask": 0.46,
+   "ask": 0.45,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-phx-2026-12-23",
    "other": null,
@@ -337,7 +387,7 @@
    "best_rank": 104,
    "usd": 792,
    "paid": 0.56,
-   "ask": 0.6,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/nba-dal-sac-2026-12-23",
    "other": null,
@@ -574,9 +624,9 @@
    "status": "other side",
    "link": "https://polymarket.us/event/nba-uta-nyk-2026-12-23",
    "other": {
-    "n_accounts": 2,
+    "n_accounts": 3,
     "best_rank": 40,
-    "usd": 13878,
+    "usd": 14692,
     "first": "2026-12-23T22:38:16Z"
    },
    "exit_bid": 0.26,
@@ -834,9 +884,9 @@
   },
   "401910178:nba_momentum:ml": {
    "with": {
-    "n": 2,
+    "n": 3,
     "best_rank": 40,
-    "usd": 9457
+    "usd": 10271
    },
    "against": {
     "n": 1,
@@ -855,6 +905,14 @@
     "best_rank": 112,
     "usd": 344
    }
+  },
+  "401910181:nba_momentum:spread": {
+   "with": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 8362
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -900,9 +958,9 @@
     "usd": 114
    },
    "home": {
-    "n": 2,
+    "n": 3,
     "best_rank": 40,
-    "usd": 9457
+    "usd": 10271
    }
   },
   "401910178|spread": {
@@ -931,6 +989,13 @@
     "usd": 1017
    }
   },
+  "401910180|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 42,
+    "usd": 930
+   }
+  },
   "401910181|ml": {
    "away": {
     "n": 1,
@@ -943,6 +1008,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 3651
+   }
+  },
+  "401910181|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 8362
    }
   },
   "401910182|ml": {
