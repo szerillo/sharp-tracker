@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T03:11:04Z",
+ "built": "2026-12-24T03:15:05Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -317,18 +317,18 @@
    "book_ts": "2026-12-24T03:06:41Z",
    "flagged": "2026-12-24T03:06:44Z",
    "recheck": {
-    "t": "2026-12-24T03:11:04Z",
-    "at": "10:11",
-    "mb": 28.9,
+    "t": "2026-12-24T03:15:05Z",
+    "at": "10:15",
+    "mb": 24.9,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV -0.8% below 2%",
+    "why": "EV -2.5% below 2%",
     "fair": 0.5669,
-    "book": "DK",
-    "price": 1.75,
-    "ev": -0.8,
-    "ev_strict": -0.8
+    "book": "Caesars",
+    "price": 1.72,
+    "ev": -2.5,
+    "ev_strict": -2.5
    },
    "rechecks": [
     {
@@ -374,7 +374,7 @@
      "ev_strict": -0.8
     }
    ],
-   "recheck_text": "Edge rechecked 10:07 / 10:11: still 7.1% / gone (EV -0.8% below 2%)",
+   "recheck_text": "Edge rechecked 10:07 / 10:11 / 10:15: still 7.1% / gone / gone (EV -2.5% below 2%)",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -407,9 +407,9 @@
    "book_ts": "2026-12-24T03:06:41Z",
    "flagged": "2026-12-24T03:06:44Z",
    "recheck": {
-    "t": "2026-12-24T03:11:04Z",
-    "at": "10:11",
-    "mb": 28.9,
+    "t": "2026-12-24T03:15:05Z",
+    "at": "10:15",
+    "mb": 24.9,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -464,11 +464,13 @@
      "ev_strict": -1.0
     }
    ],
-   "recheck_text": "Edge rechecked 10:07 / 10:11: still 10.2% / gone (EV -1.0% below 2%)",
+   "recheck_text": "Edge rechecked 10:07 / 10:11 / 10:15: still 10.2% / gone / gone (EV -1.0% below 2%)",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
-   "size_u": 0.5
+   "size_u": 0.5,
+   "not_fillable": true,
+   "not_fillable_why": "not fillable: limited market, we could not get it down (no exchange at or inside the price limit 0.5087; novig: eff 0.52467 > cap 0.5087; kalshi: eff 0.5354 > cap 0.5087; polymarket: eff 0.51923 > cap 0.5087; prophetx: eff 0.61297 > cap 0.5087)"
   },
   {
    "key": "p17:nba_threes_under_dog_b2b:27f9cdb61e3a6efa81053e42f017fbf4|player_threes|Daniss Jenkins|under",
@@ -3955,24 +3957,31 @@
      "fair": 0.5855,
      "price": 1.81,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-24T03:15:05Z",
+     "mb": 24.9,
+     "fair": 0.5855,
+     "price": 1.77,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 21 of 100 (lane +3.56u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-24T03:11:04Z",
-    "at": "10:11",
-    "mb": 28.9,
+    "t": "2026-12-24T03:15:05Z",
+    "at": "10:15",
+    "mb": 24.9,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.5855,
     "book": "DK",
-    "price": 1.81,
-    "ev": 6.0,
-    "pin_age_min": 0.6
+    "price": 1.77,
+    "ev": 3.6,
+    "pin_age_min": 0.2
    },
    "rechecks": [
     {
@@ -4017,12 +4026,14 @@
      "pin_age_min": 0.6
     }
    ],
-   "recheck_text": "Edge rechecked 10:07 / 10:11: still 4.8% / 6.0%",
+   "recheck_text": "Edge rechecked 10:07 / 10:11 / 10:15: still 4.8% / 6.0% / 3.6%",
    "espn": "401910186",
    "close_fair": 0.5855,
-   "close_mb": 28.9,
+   "close_mb": 24.9,
    "clv": 2.68,
-   "beat_fair": 0.0
+   "beat_fair": 0.0,
+   "not_fillable": true,
+   "not_fillable_why": "not fillable: limited market, we could not get it down (no exchange at or inside the price limit 0.6087; novig: eff 0.64847 > cap 0.6087; kalshi: no 4.5 line for Max Strus (Kalshi lines: 1.5, 3.5, 5.5, 7.5); polymarket: no matching market; prophetx: heavy favorite: price 0.7598 is worse than -250 and our fair 0.5855 does not beat it (Sean 12/17 rule: ski)"
   }
  ],
  "lanes": {
