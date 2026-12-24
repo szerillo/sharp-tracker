@@ -13,9 +13,9 @@ class T(unittest.TestCase):
             self.assertIsNone(BL.corr_family(m), m)
 
     def test_prop_ctx(self):
-        self.assertEqual(BL.prop_ctx({'kalshi_move': 'against', 'big_money': 'against'}), {'big_money': 'against', 'game_kmove': 'moved'})
+        self.assertEqual(BL.prop_ctx({'kalshi_move': 'against', 'big_money': 'against'}), {'game_big_money': 'present', 'game_kmove': 'moved'})   # 12/23: game big money is a neutral note on a prop
         self.assertEqual(BL.prop_ctx({'kalshi_move': 'with'}), {'game_kmove': 'moved'})
-        self.assertEqual(BL.prop_ctx({'big_money': 'with'}), {'big_money': 'with'})
+        self.assertEqual(BL.prop_ctx({'big_money': 'with'}), {'game_big_money': 'present'})   # 12/23: no direction on a prop
         self.assertIsNone(BL.prop_ctx(None))
 
     def test_prop_not_held_after_clean(self):

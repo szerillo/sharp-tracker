@@ -67,11 +67,21 @@ def corr_family(m):
     return 'total' if ('total' in m or base.startswith('tt_')) else ('side' if base in ('ml', 'spread') else None)
 
 
+# 12/23 (Sean: "sharp on the other side isn't direct on that prop ... shouldn't count as signal against on a prop"): the game's sharp
+# accounts (sharps_with / sharps_against, read from the game's ml/spread/total) and big money are not on the player's prop either. A prop's
+# over/under never equals a game side, so every game sharp read 'against'. Kept only as game-level notes (game_sharps_with /
+# game_sharps_against / game_big_money), shown as 'game-level only, not on this prop', never a direction for or against the prop.
+PROP_GAME_KEYS = {'sharps_with': 'game_sharps_with', 'sharps_against': 'game_sharps_against', 'big_money': 'game_big_money'}
+
+
 def prop_ctx(ctx):
-    """A prop row's ctx with any whole-game Kalshi direction (kalshi_move with/against) turned into the neutral game_kmove note."""
-    if not isinstance(ctx, dict) or 'kalshi_move' not in ctx: return ctx
-    c = {k: v for k, v in ctx.items() if k != 'kalshi_move'}
-    c['game_kmove'] = 'moved'
+    """A prop row's ctx with whole-game signals made neutral: kalshi_move -> game_kmove 'moved'; sharps_with / sharps_against /
+    big_money -> game_* notes (12/23). Idempotent (also cleans ctx carried from older builds)."""
+    if not isinstance(ctx, dict) or not ({'kalshi_move'} | set(PROP_GAME_KEYS)) & set(ctx): return ctx
+    c = {k: v for k, v in ctx.items() if k != 'kalshi_move' and k not in PROP_GAME_KEYS}
+    if 'kalshi_move' in ctx: c['game_kmove'] = 'moved'
+    for k, g in PROP_GAME_KEYS.items():
+        if ctx.get(k): c[g] = 'present' if k == 'big_money' else ctx[k]
     return c
 def soccer_sharp_live(cat, sport, start, against=False):
     return cat in ('sharp A', 'sharp B') and sport == 'soccer' and not (against and kalshi_blocks(start)) and (start or '') >= SOCCER_SHARP_LIVE_FROM
@@ -1171,6 +1181,9 @@ def sharps_against(bets, S):
     n = 0
     for b in bets:
         if b['src'] == 'tennis' or not b.get('event_id') or not b.get('side'): continue
+        # 12/23 (Sean): the sharp fills here are game ml/spread/total bets only (no player-prop market), so they are never with or against a
+        # player prop: a prop's over/under never matched a team side, so every game sharp counted 'against' it. No opp / with on props.
+        if is_prop_market(b.get('market')) or b['src'] == 'props': continue
         e = raw.get(b['event_id'])
         if not e: continue
         A_, H_ = e.get('away_team'), e.get('home_team')

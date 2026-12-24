@@ -1895,6 +1895,11 @@ function blFlagExtra(b) {
   if (c.big_money) cp.push(`big money ${c.big_money}`);
   if (c.kalshi_move) cp.push(`Kalshi move ${c.kalshi_move}`);
   if (cp.length) s += `<div class="dim">At the flag: ${cp.join(', ')}</div>`;
+  const gp = [];   // 12/23 (Sean): on a prop these are whole-game signals, never for or against the prop
+  if (c.game_sharps_with || c.game_sharps_against) gp.push(`sharp accounts on the game (${[c.game_sharps_with ? c.game_sharps_with + ' one side' : '', c.game_sharps_against ? c.game_sharps_against + ' other side' : ''].filter(Boolean).join(', ')})`);
+  if (c.game_big_money) gp.push('big money on the game');
+  if (c.game_kmove) gp.push('Kalshi moved on the game');
+  if (gp.length) s += `<div class="dim">Game-level only, not on this prop: ${gp.join(', ')}</div>`;
   return s;
 }
 function blClose(b) {
