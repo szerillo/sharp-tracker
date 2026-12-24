@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T03:27:04Z",
+ "built": "2026-12-24T03:31:38Z",
  "record": {
   "n": 200,
   "won": 91,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 101,
+   "n": 103,
    "avg": -0.13,
    "positive": 0
   },
   "clv": {
-   "n": 145,
-   "avg": 1.47,
-   "beat": 134,
+   "n": 147,
+   "avg": 1.51,
+   "beat": 136,
    "by_rule": {
     "anytime td": {
      "n": 48,
@@ -72,16 +72,16 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 41,
-     "avg": 1.73,
-     "beat": 36,
+     "n": 43,
+     "avg": 1.85,
+     "beat": 38,
      "moved_n": 17,
      "moved_avg": 0.58,
      "moved_ok": true
     }
    },
    "moved_n": 38,
-   "flat_n": 107,
+   "flat_n": 109,
    "moved_avg": 0.71,
    "moved_ok": true
   }
@@ -403,6 +403,12 @@
     }
    ],
    "recheck_text": "Edge rechecked 10:07 / 10:11 / 10:23 / 10:27: still 7.1% / gone / gone / gone (EV -1.4% below 2%)",
+   "close_ts": "2026-12-24T03:31:38Z",
+   "close_line": 2.5,
+   "close_fair": 0.5669,
+   "clv": 3.78,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -521,6 +527,12 @@
     }
    ],
    "recheck_text": "Edge rechecked 10:07 / 10:11 / 10:23 / 10:27: still 10.2% / gone / gone / gone (EV 0.6% below 2%)",
+   "close_ts": "2026-12-24T03:31:38Z",
+   "close_line": 1.5,
+   "close_fair": 0.5053,
+   "clv": 4.66,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
