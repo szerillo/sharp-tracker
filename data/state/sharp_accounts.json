@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T01:58:57Z",
+ "built": "2026-12-24T02:06:41Z",
  "rows": [
   {
    "cond": "0x018c4524d8967efab92a1741aec0c10fdd000000000000000000000000000000",
@@ -272,7 +272,7 @@
    "best_rank": 42,
    "usd": 5290,
    "paid": 0.538,
-   "ask": 0.56,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-phx-2026-12-23",
    "other": null,
@@ -294,7 +294,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5364,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-24T01:04:44Z",
     "fair": 0.5364,
@@ -322,7 +322,7 @@
    "best_rank": 104,
    "usd": 239,
    "paid": 0.45,
-   "ask": 0.47,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-ind-phx-2026-12-23",
    "other": null,
@@ -363,7 +363,7 @@
    "best_rank": 49,
    "usd": 9498,
    "paid": 0.57,
-   "ask": 0.6,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cfb-librty-nmx-2026-12-23",
    "other": null,
@@ -980,6 +980,14 @@
     "best_rank": 119,
     "usd": 6069
    }
+  },
+  "401910185:nba_momentum:total": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 792
+   }
   }
  },
  "by_event": {
@@ -1009,20 +1017,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 1500
-   }
-  },
-  "401910183|ml": {
-   "home": {
-    "n": 3,
-    "best_rank": 42,
-    "usd": 5290
-   }
-  },
-  "401910183|total": {
-   "under": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 710
    }
   },
   "401910184|ml": {
@@ -1070,20 +1064,6 @@
     "n": 2,
     "best_rank": 104,
     "usd": 493
-   }
-  },
-  "401874414|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 198
-   }
-  },
-  "401874414|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 49,
-    "usd": 9498
    }
   }
  },
