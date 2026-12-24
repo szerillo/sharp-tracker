@@ -1,5 +1,5 @@
 {
- "built": "2026-12-24T22:50:21Z",
+ "built": "2026-12-24T23:02:21Z",
  "info_only": true,
  "lines": {
   "t": "2026-12-24T03:23:04Z",
@@ -43,7 +43,28 @@
    "laclippers|goldenstatewarriors": "away"
   }
  },
- "queue": [],
+ "queue": [
+  {
+   "event_id": "401909097",
+   "game": "San Antonio Spurs @ New York Knicks",
+   "home": "New York Knicks",
+   "away": "San Antonio Spurs",
+   "start": "2026-12-25T17:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-25T15:30:00Z",
+   "confirm_at": "2026-12-25T16:00:00Z"
+  }
+ ],
  "checks": {},
  "errors": [],
  "rule": "T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag."
