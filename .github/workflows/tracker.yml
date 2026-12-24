@@ -23,9 +23,13 @@ jobs:
     env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
       PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
       FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
-    timeout-minutes: 45   # build_db alone takes about 12 min now; the 20-min limit killed every run from 11/3 midday
+    # 12/23: 45 -> 65. Healthy runs now take 35-43 min (checkout 2-5, price db 5-8, grade 6-7, systems 3-5, weights 2-6, export 6-10,
+    # commit 1-6); a slightly slow runner crossed 45 and was cut inside the commit step, so the run's work never landed (runs
+    # 51466231376, 51230672630, 50928059571, 50412521034). Dispatches are hourly, so 65 still never overlaps two runs' work.
+    timeout-minutes: 65   # build_db alone takes about 12 min now; the 20-min limit killed every run from 11/3 midday
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 12   # 12/23: normally 2-5 min (5.2 GB tree); a hung checkout fails fast instead of eating the job
         with: {ref: main}   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}

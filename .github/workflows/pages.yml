@@ -38,8 +38,21 @@ jobs:
           [ -n "$last" ] || exit 0
           age=$(( $(date -u +%s) - $(date -u -d "$last" +%s) )); wait=$(( 240 - age ))
           [ "$wait" -gt 0 ] && { echo "last publish ${age}s ago, waiting ${wait}s"; sleep "$wait"; } || true
+      # 12/23: sparse checkout, only what the site is assembled from (about 95 MB instead of the 5.2 GB tree, which took ~3 min a publish).
+      # This job never commits. If 'assemble site' starts copying something new, add it here too.
       - uses: actions/checkout@v4
-        with: {ref: main}
+        timeout-minutes: 5
+        with:
+          ref: main
+          sparse-checkout: |
+            /index.html
+            /record_card.html
+            /data/state/*.json
+            /data/research/poly_pinnacle.json
+            /docs/
+            /portal/
+            /sharp/
+          sparse-checkout-cone-mode: false
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -101,7 +114,7 @@ jobs:
   check:
     needs: deploy
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12   # 12/23: was 10; the install below now has its own bounded retry
     permissions:
       contents: write     # 11/8: commits the Grade C sharp rows the check reads off the page (data/state/sharp_c_paper.jsonl)
     steps:
@@ -116,8 +129,14 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with: {node-version: '20'}
+      # 12/23: normally under 1 min, but run 51405811595 hung here 10 min (apt mirror) and the job timed out. Each try is capped at
+      # 3 min (npm 90 s); a second try usually lands on a healthy mirror.
       - name: install the browser
-        run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
+        timeout-minutes: 7
+        run: |
+          timeout 90 npm i --no-save playwright@1.48.2 || timeout 90 npm i --no-save playwright@1.48.2
+          for i in 1 2; do timeout 180 npx playwright install --with-deps chromium && exit 0; echo "browser install try $i failed or hung, retrying"; sleep 5; done
+          exit 1
       - name: board check (every sized open bet visible on the live page)
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: sleep 45 && node sharp/board_check.js "${{ needs.deploy.outputs.page_url || 'https://szerillo.github.io/sharp-tracker/' }}"
