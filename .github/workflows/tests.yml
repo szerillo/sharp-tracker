@@ -17,11 +17,33 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # 12/24: leave out the raw price logs and archives (about 4.8 of 5.2 GB; checkout was 4.5 min of a 6-min run). Everything else under
+      # data/ still comes down. Traced 12/24: none of the 742 tests opens a file in these folders. A new test that needs one: drop its line.
       - uses: actions/checkout@v4
+        timeout-minutes: 8
         with:
           sparse-checkout: |
             /*
             !/data/oddsapi/
+            !/data/archive/
+            !/data/*/ticks/
+            !/data/*/ticks5/
+            !/data/*/ticks_px/
+            !/data/*/live/
+            !/data/*/weather/
+            !/data/novig/trades5/
+            !/data/novig/daily/
+            !/data/novig/catalog/
+            !/data/kalshi/trades5/
+            !/data/kalshi/trades5_soft/
+            !/data/tennis/poly_hist/
+            !/data/tennis/kalshi_hist/
+            !/data/tennis/ta/
+            !/data/mma/oddsapi_live.jsonl
+            !/data/polymarket/_markets.json
+            !/data/state/closes.jsonl.gz
+            !/data/state/offers_paper.jsonl
+            !/data/state/parlays_paper.jsonl
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-python@v5
