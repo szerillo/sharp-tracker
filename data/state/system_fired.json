@@ -16956,7 +16956,11 @@
 "price": -107,
 "fair": 0.50034,
 "edge_pts": -1.72,
-"why": "PHI +7.5 at home"
+"why": "PHI +7.5 at home",
+"void": true,
+"void_why": "Untracked: systems conflict (nfl_home_dog_7510 vs xch_homedog_fade)",
+"void_at": "2026-12-25T00:02:01Z",
+"untracked": "nfl_home_dog_7510 vs xch_homedog_fade"
 },
 "401873145:nfl_home_dog_7510": {
 "tag": "nfl_home_dog_7510",
@@ -17954,5 +17958,22 @@
 "market": "total",
 "side": "under",
 "why": "Houston Texans @ Philadelphia Eagles: rain chance 100% in the game window (GFS MOS KPHL, 12/24 12Z run, 13 h before kickoff, 49-59F); full-game under 0.25u (same bet already taken by a higher-priority rule)"
+},
+"401873140:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "5ee391a87dd6",
+"ts": "2026-12-24T23:57:39Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -272,
+"fair": 0.72518,
+"edge_pts": -0.58,
+"why": "Novig home side mid 0.278 inside T-1.3h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nfl_home_dog_7510)",
+"void_at": "2026-12-25T00:02:01Z",
+"untracked": "xch_homedog_fade vs nfl_home_dog_7510"
 }
 }
