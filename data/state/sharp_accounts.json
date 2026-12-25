@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T23:21:34Z",
+ "built": "2026-12-25T23:29:27Z",
  "rows": [
   {
    "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
@@ -272,15 +272,15 @@
    "inside_fair": false,
    "fair_board": 0.5964,
    "books": {
-    "at": "2026-12-25T21:43:03Z",
-    "fair": 0.6278,
+    "at": "2026-12-25T22:23:39Z",
+    "fair": 0.624,
     "q": {
-     "Novig": 0.637,
+     "Novig": 0.632,
+     "Kalshi": 0.6365,
      "Caesars": 0.6454,
-     "Kalshi": 0.6463,
      "DK": 0.6491
     },
-    "age_min": 98.5,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -321,7 +321,7 @@
    "fair_board": 0.5039,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-25T21:43:14Z",
+    "at": "2026-12-25T22:23:39Z",
     "fair": 0.5039,
     "q": {
      "Novig": 0.5175,
@@ -329,7 +329,7 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 98.3,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -367,18 +367,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.5796,
+   "fair_board": 0.5805,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-25T21:43:14Z",
-    "fair": 0.5796,
+    "at": "2026-12-25T22:23:39Z",
+    "fair": 0.5805,
     "q": {
      "Novig": 0.5973,
      "DK": 0.6,
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 98.3,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -398,7 +398,7 @@
    "best_rank": 104,
    "usd": 664,
    "paid": 0.47,
-   "ask": 0.59,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-was-2026-12-26",
    "other": null,
@@ -457,13 +457,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-25T21:43:03Z",
+    "at": "2026-12-25T22:23:39Z",
     "fair": null,
     "q": {
-     "Novig": 0.5973,
-     "Kalshi": 0.6168
+     "Novig": 0.6469,
+     "Kalshi": 0.6561
     },
-    "age_min": 98.5,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -504,13 +504,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-25T21:43:03Z",
+    "at": "2026-12-25T22:23:39Z",
     "fair": null,
     "q": {
-     "Novig": 0.4223,
-     "Kalshi": 0.4371
+     "Novig": 0.4624,
+     "Kalshi": 0.4874
     },
-    "age_min": 98.5,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -554,13 +554,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-25T21:43:03Z",
+    "at": "2026-12-25T22:23:39Z",
     "fair": null,
     "q": {
-     "Novig": 0.5923,
+     "Novig": 0.5873,
      "Kalshi": 0.6069
     },
-    "age_min": 98.5,
+    "age_min": 65.8,
     "stale": true
    }
   },
@@ -604,9 +604,65 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.4534,
+   "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01e5b3d190e6e0cc258856319c94640d3c000000000000000000000000000000",
+   "slug": "nba-phx-dal-2026-12-26",
+   "title": "Suns vs. Mavericks",
+   "mtype": "ml",
+   "start": "2026-12-27T01:00:00Z",
+   "bet": "Suns ML",
+   "side": "Suns",
+   "flagged": "2026-12-25T23:24:22Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 464,
+   "paid": 0.37,
+   "ask": 0.37,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
+   "other": null,
+   "kalshi_against": {
+    "move": 5.0,
+    "now": 64.5,
+    "state": "reversed"
+   },
+   "logged": true,
+   "event_id": "401910193",
+   "sport": "nba",
+   "league": null,
+   "away": "PHX",
+   "home": "DAL",
+   "away_name": "Phoenix Suns",
+   "home_name": "Dallas Mavericks",
+   "game_start": "2026-12-27T01:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-25T22:23:39Z",
+    "fair": null,
+    "q": {
+     "Kalshi": 0.3761,
+     "Novig": 0.377
+    },
+    "age_min": 65.8,
+    "stale": true
+   }
   },
   {
    "cond": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
@@ -654,15 +710,15 @@
    "inside_fair": false,
    "fair_board": 0.6014,
    "books": {
-    "at": "2026-12-25T21:43:00Z",
-    "fair": 0.6079,
+    "at": "2026-12-25T22:23:43Z",
+    "fair": 0.611,
     "q": {
-     "Novig": 0.6171,
      "Caesars": 0.6212,
      "FD": 0.6212,
+     "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 98.6,
+    "age_min": 65.7,
     "stale": true
    }
   },
@@ -822,6 +878,13 @@
     "n": 1,
     "best_rank": 4,
     "usd": 112
+   }
+  },
+  "401910193|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 464
    }
   },
   "401910197|ml": {
