@@ -201,7 +201,7 @@ def unmatched(b):
                 and (b.get('flagged') or '') >= UNMATCHED_FROM)
 
 
-PAST_250 = 250 / 350
+PAST_250 = 250 / 350      # exactly -250 is allowed; stored prices are rounded (0.7143), hence the 5e-5 below
 PAST_250_NOTE = 'flag price is past -250 and our fair price does not beat it: the -250 rule skips it (pings, auto-placement) unless the price comes back'
 def past_250(b):
     """12/25 (sharp tool check): Sean's 12/17 rule is never a real bet of ours at an after-fee price worse than -250 unless our fair price
@@ -209,7 +209,7 @@ def past_250(b):
     (22 xch_homedog_fade; 18-11, -17% at the flag price). This is a NOTE on the row only: the call, the size and the
     record are unchanged (changing them is a lane decision for Sean). Props and tennis have their own price rules and are left alone."""
     p, f = b.get('price'), b.get('fair_at_flag')
-    return bool(p is not None and p > PAST_250 + 1e-9 and not (f is not None and f > p) and b.get('src') not in ('props', 'tennis') and not is_prop_market(b.get('market')))
+    return bool(p is not None and p > PAST_250 + 5e-5 and not (f is not None and f > p) and b.get('src') not in ('props', 'tennis') and not is_prop_market(b.get('market')))
 
 
 def bad_price(p, rule):
@@ -442,7 +442,7 @@ def board_status(bets):
         # so system rows the gate refused still showed as 'bet' (IND@PHI 1H u21.5, KC@CIN 1H u23.5). Same signal now holds the row here.
         elif str((b.get('ctx') or {}).get('kalshi_move', '')).lower() in ('against', 'opp', 'opposed') and kalshi_blocks(st_): st, why = 'held', 'Kalshi moved the other way'
         elif b.get('rule') in WIND_TAGS and st_ and (dt.datetime.fromisoformat(st_.replace('Z', '+00:00')) - NOW).total_seconds() > 12 * 3600: st, why = 'wait', 'wind rules wait until 12h before kickoff'
-        if st == 'bet' and past_250(b): why = (why + '; ' if why else '') + PAST_250_NOTE      # 12/25: a note, never the call
+        if st == 'bet' and not b.get('_held_note') and past_250(b): why = (why + '; ' if why else '') + PAST_250_NOTE      # 12/25: a note, never the call; not on a bet we already hold
         if b.pop('_held_note', None):
             h = b['holding']; base = f"we hold this ({h.get('venue')} @ {h.get('price')}, {h.get('size')}u)"
             b['board_status'] = 'bet'; b.pop('held', None)            # a hold on the row is a note now, not the call
