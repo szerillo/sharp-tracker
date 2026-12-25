@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T01:04:33Z",
+ "built": "2026-12-25T01:12:05Z",
  "rows": [
   {
    "cond": "0x01ef6602f769b2242fb044c791dc3cf55b000000000000000000000000000000",
@@ -88,6 +88,44 @@
      "DK": 0.7481
     }
    }
+  },
+  {
+   "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
+   "slug": "nba-phi-lal-2026-12-25",
+   "title": "76ers vs. Lakers",
+   "mtype": "total",
+   "start": "2026-12-25T22:00:00Z",
+   "bet": "Under 220.5",
+   "side": "Under",
+   "flagged": "2026-12-25T01:07:46Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 2646,
+   "paid": 0.49,
+   "ask": 0.51,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phi-lal-2026-12-25",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401909099",
+   "sport": "nba",
+   "league": null,
+   "away": "PHI",
+   "home": "LAL",
+   "away_name": "Philadelphia 76ers",
+   "home_name": "Los Angeles Lakers",
+   "game_start": "2026-12-25T22:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000",
@@ -446,6 +484,50 @@
    "books": null
   },
   {
+   "cond": "0x0186080780e092f5c47099afa45bdb3e8f000000000000000000000000000000",
+   "slug": "nba-phi-lal-2026-12-25",
+   "title": "76ers vs. Lakers",
+   "mtype": "ml",
+   "start": "2026-12-25T22:00:00Z",
+   "bet": "76ers ML",
+   "side": "76ers",
+   "flagged": "2026-12-25T01:05:11Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 1314,
+   "paid": 0.411,
+   "ask": 0.51,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-phi-lal-2026-12-25",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 42,
+    "usd": 632,
+    "first": "2026-12-25T01:07:59Z"
+   },
+   "exit_bid": 0.5,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401909099",
+   "sport": "nba",
+   "league": null,
+   "away": "PHI",
+   "home": "LAL",
+   "away_name": "Philadelphia 76ers",
+   "home_name": "Los Angeles Lakers",
+   "game_start": "2026-12-25T22:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.4029,
+   "inside_fair": false,
+   "books": null
+  },
+  {
    "cond": "0x01bf3dec6371f9433dcc2335e33ec7bb7d000000000000000000000000000000",
    "slug": "nba-ind-uta-2026-12-26",
    "title": "Pacers vs. Jazz",
@@ -631,9 +713,21 @@
   },
   "401909099|ml": {
    "away": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 1314
+   },
+   "home": {
     "n": 1,
-    "best_rank": 132,
-    "usd": 311
+    "best_rank": 42,
+    "usd": 632
+   }
+  },
+  "401909099|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 2646
    }
   },
   "401909100|total": {
