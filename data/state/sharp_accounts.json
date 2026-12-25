@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T17:56:00Z",
+ "built": "2026-12-25T18:03:34Z",
  "rows": [
   {
    "cond": "0x0123720170f7e109f30ccb73a3021cc237000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 143,
    "usd": 11115,
    "paid": 0.55,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
    "other": null,
@@ -60,7 +60,7 @@
    "best_rank": 143,
    "usd": 3100,
    "paid": 0.26,
-   "ask": 0.26,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
    "other": null,
@@ -79,7 +79,7 @@
     "Kalshi bet back"
    ],
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "A",
    "fair_board": null,
    "inside_fair": null,
@@ -324,7 +324,7 @@
      "Novig": 0.4675,
      "Kalshi": 0.4874
     },
-    "age_min": 95.0,
+    "age_min": 102.6,
     "stale": true
    }
   },
@@ -373,7 +373,7 @@
      "DK": 0.6564,
      "FD": 0.6644
     },
-    "age_min": 95.1,
+    "age_min": 102.7,
     "stale": true
    }
   },
@@ -422,7 +422,7 @@
      "FD": 0.5349,
      "Kalshi": 0.5375
     },
-    "age_min": 94.8,
+    "age_min": 102.4,
     "stale": true
    }
   },
@@ -471,7 +471,7 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 94.8,
+    "age_min": 102.4,
     "stale": true
    }
   },
@@ -518,7 +518,7 @@
      "Novig": 0.6618,
      "Kalshi": 0.6757
     },
-    "age_min": 95.1,
+    "age_min": 102.7,
     "stale": true
    }
   },
@@ -565,7 +565,7 @@
      "Novig": 0.4173,
      "Kalshi": 0.4269
     },
-    "age_min": 95.1,
+    "age_min": 102.7,
     "stale": true
    }
   },
@@ -615,7 +615,7 @@
      "Novig": 0.5774,
      "Kalshi": 0.6069
     },
-    "age_min": 95.1,
+    "age_min": 102.7,
     "stale": true
    }
   },
@@ -673,7 +673,7 @@
    "best_rank": 143,
    "usd": 763,
    "paid": 0.47,
-   "ask": 0.46,
+   "ask": null,
    "status": "other side",
    "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
    "other": {
@@ -682,7 +682,7 @@
     "usd": 53102,
     "first": "2026-12-24T12:43:45Z"
    },
-   "exit_bid": 0.45,
+   "exit_bid": null,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401873141",
@@ -695,7 +695,8 @@
    "game_start": "2026-12-25T18:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi move"
+    "Kalshi move",
+    "big money"
    ],
    "cancel": [
     "Kalshi move"
@@ -807,7 +808,7 @@
      "Caesars": 0.6063,
      "FD": 0.6063
     },
-    "age_min": 95.0,
+    "age_min": 102.6,
     "stale": true
    }
   }
@@ -857,44 +858,8 @@
   "clv_venue": 0.87,
   "clv_poly_same": -0.37
  },
- "sys_tags": {
-  "401873141:wind1014_1h": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 11115
-   }
-  },
-  "401873141:wind1014_cold": {
-   "with": null,
-   "against": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 11115
-   }
-  }
- },
+ "sys_tags": {},
  "by_event": {
-  "401873141|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 763
-   },
-   "away": {
-    "n": 2,
-    "best_rank": 58,
-    "usd": 53102
-   }
-  },
-  "401873141|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 143,
-    "usd": 11115
-   }
-  },
   "401873143|spread": {
    "home": {
     "n": 1,
