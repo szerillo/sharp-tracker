@@ -246,6 +246,19 @@ def units(p, won, size=SIZE):
     return round(size * (1 - p) / p if won else -size, 3)
 
 
+VENUE_MAX_AGE_MIN = 45     # 12/25: same limit the bet log uses for a price (bet_log.MAX_AGE)
+
+
+def board_age(at, now=None):
+    """(minutes old, stale) for a board's price time. 12/25 (sharp tool check): the venue prices and the fair attached to a new flag come
+    from dashboard_<sport>.json, which the tracker job rebuilds hourly from 9 AM to 9 PM ET and takes ~40 minutes to build. Over the last
+    30 days they were 67 minutes old at the median when the flag was logged, 10+ hours for one flag in ten (overnight), with nothing on the
+    row saying so; the 'paid less than fair' badge and the record 'at the venue price' were built on them. An unreadable time counts as stale."""
+    try: age = ((NOW if now is None else now) - epoch(at)) / 60
+    except Exception: return None, True
+    return round(age, 1), not (-5 <= age <= VENUE_MAX_AGE_MIN)
+
+
 _BOARD = {}
 def venue_prices(r, board=None):
     """Best bettable price per venue (Novig, Kalshi with fee, FD, Caesars, DK) for the flagged side, from the tracker's latest board
@@ -267,8 +280,24 @@ def venue_prices(r, board=None):
             if m['market'] != r.get('mtype') or m['side'] != side or (line is not None and m.get('line') != line) or (line is None and m.get('line') not in (None, 0)): continue
             q = {b['venue']: round(b['cost'], 4) for b in m.get('best') or []}
             if not q: return None
-            return dict(at=g_.get('priced_at') or B.get('built'), fair=m.get('fair'), q=q)
+            out = dict(at=g_.get('priced_at') or B.get('built'), fair=m.get('fair'), q=q)
+            if board is None: out['age_min'], out['stale'] = board_age(out['at'])     # 12/25: live path only (a backfill passes the board of that moment)
+            return out
     return None
+
+
+def inside_fair(a, vp):
+    """True / False when the ask is under / over the board's fair for the side; None when there is no fair or the board is too old to say (12/25)."""
+    fair_ = (vp or {}).get('fair')
+    if fair_ is None or a is None or (vp or {}).get('stale'): return None
+    return a < fair_
+
+
+def venue_quotes(p):
+    """Venue prices a paper row may be graded at: none when the board they came from was stale at the flag (12/25). DK is left out (low limits)."""
+    v = p.get('venues') or {}
+    if v.get('stale'): return {}
+    return {k: c for k, c in (v.get('q') or {}).items() if k != 'DK'}
 
 
 _SCHED = None
@@ -396,7 +425,7 @@ def main():
         if cond not in logged and lkey(row['slug'], row['mtype'], side) in logged_k: row['ladder'] = True   # another line of a logged bet
         elif cond not in logged and start > NOW and a and not opp:      # a flag first seen after a sharp already took the other side is not logged
             map_rows([row]); conflicts([row])
-            vp = venue_prices(row); fair_ = (vp or {}).get('fair'); row['fair_board'] = fair_; row['inside_fair'] = (a < fair_) if (fair_ is not None and a is not None) else None
+            vp = venue_prices(row); fair_ = (vp or {}).get('fair'); row['fair_board'] = fair_; row['inside_fair'] = inside_fair(a, vp)
             paper.append(dict(grade=row.get('grade'), venues=vp, inside_fair=row['inside_fair'], event_id=row.get('event_id'), cond=cond, slug=row['slug'], bet=row['bet'], side=side, mtype=row['mtype'], start=row['start'], flagged=row['flagged'],
                               logged=dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), price=a, why=row['why'], best_rank=row['best_rank'],
                               kalshi_against=bool(row['kalshi_against']), money_with=bool(row.get('money_with'))))
@@ -429,7 +458,7 @@ def main():
         if (p.get('slug') or '').split('-')[0] in ('ucl', 'epl', 'mls', 'bun') and p.get('grade') in ('A', 'B') and (not p.get('kalshi_against') or '2026-11-24T19:00:00Z' <= (p.get('start') or '') < '2026-11-24T21:45:00Z') and (p.get('start') or '') >= '2026-11-21T18:45:00Z': sz = 0.25   # 11/21 (Sean): soccer A/B real at 0.25u; 11/24: Kalshi against is a warning
         if (p.get('slug') or '').split('-')[0] == 'nba' and p.get('grade') == 'B' and not p.get('money_with') and not p.get('kalshi_against') and (p.get('start') or '') >= '2026-11-24T19:00:00Z': sz = 0.25   # 11/24 (Sean): NBA B live test; 0.25u is the minimum live size
         p['u'] = units(p['price'], won, sz)   # soccer 0.25u at any grade (Sean, 11/4)                                                 # Sean's sizing (0.25u to win / to risk) at the Polymarket ask
-        vq = {k: v for k, v in ((p.get('venues') or {}).get('q') or {}).items() if k != 'DK'}      # where Sean bets (DK excluded: low limits)
+        vq = venue_quotes(p)      # where Sean bets (DK excluded: low limits); 12/25: not from a board that was stale at the flag
         if vq: bv = min(vq, key=vq.get); p['best_venue'] = bv; p['best_cost'] = vq[bv]; p['u_venue'] = units(vq[bv], won, sz)
         cm = close_mid(p['cond'], epoch(p['start']))
         if cm is not None:
