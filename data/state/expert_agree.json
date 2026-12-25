@@ -1,6 +1,6 @@
 {
-"built": "2026-12-24T13:30:33Z",
-"experts_fetched": "2026-12-24T13:30:31Z",
+"built": "2026-12-25T13:35:01Z",
+"experts_fetched": "2026-12-25T13:35:00Z",
 "rows": {
 "c:401911478|total|under": {
 "experts": [
@@ -96,7 +96,9 @@
 },
 "kfd:401873140:spread:away": {
 "experts": [
-"Doug Ziefel"
+"Doug Ziefel",
+"Sandy Plashkes",
+"Vegas Refund"
 ],
 "game": "HOU @ PHI",
 "key": "401873140|spread|away",
@@ -107,57 +109,52 @@
 "expert": "Doug Ziefel",
 "odds": -112,
 "play": "HOU -7"
+},
+{
+"at": "2026-12-24T16:39:46.975Z",
+"expert": "Sandy Plashkes",
+"odds": -110,
+"play": "HOU -6.5"
+},
+{
+"at": "2026-12-24T22:39:48.282Z",
+"expert": "Vegas Refund",
+"odds": -105,
+"play": "HOU -6.5"
 }
 ],
 "start": "2026-12-25T01:15:00Z"
 },
-"kfd:401910160:ml:home": {
+"kfd:401873153:spread:away": {
 "experts": [
-"Wags Wins",
-"Buckets Podcast",
-"Matt Moore"
+"Doug Ziefel",
+"Action Pod NFL Picks",
+"Doug Kezirian"
 ],
-"game": "NY @ CLE",
-"key": "401910160|ml|home",
+"game": "SF @ KC",
+"key": "401873153|spread|away",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T07:29:17.978Z",
-"expert": "Wags Wins",
-"odds": -130,
-"play": "CLE -130"
-},
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -122,
-"play": "CLE -122"
-},
-{
-"at": "2026-12-21T15:18:51.197Z",
-"expert": "Matt Moore",
-"odds": -120,
-"play": "CLE -120"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"kfd:401910168:total:over": {
-"experts": [
-"Picks Office"
-],
-"game": "DEN @ LAC",
-"key": "401910168|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T02:45:24.638Z",
-"expert": "Picks Office",
+"at": "2026-12-22T17:48:49.797Z",
+"expert": "Doug Ziefel",
 "odds": -110,
-"play": "Over 231.5"
+"play": "SF -3"
+},
+{
+"at": "2026-12-23T23:01:05.380Z",
+"expert": "Action Pod NFL Picks",
+"odds": -118,
+"play": "SF -3"
+},
+{
+"at": "2026-12-24T02:11:24.356Z",
+"expert": "Doug Kezirian",
+"odds": -115,
+"play": "SF -3"
 }
 ],
-"start": "2026-12-22T03:30:00Z"
+"start": "2026-12-27T21:25:00Z"
 },
 "kfd:401910169:ml:home": {
 "experts": [
@@ -210,23 +207,6 @@
 ],
 "start": "2026-12-22T22:00:00Z"
 },
-"kfd:401921829:total:under": {
-"experts": [
-"Picks Office"
-],
-"game": "MILW @ VAN",
-"key": "401921829|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T21:08:15.912Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 154.5"
-}
-],
-"start": "2026-12-21T22:00:00Z"
-},
 "kfd:401925903:spread:away": {
 "experts": [
 "Sam",
@@ -268,36 +248,22 @@
 ],
 "start": "2026-12-24T03:00:00Z"
 },
-"p:0x011541af8fad55e6e26f0c7e7cc146a3e5000000000000000000000000000000": {
+"p:0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000": {
 "experts": [
-"Wags Wins",
-"Buckets Podcast",
-"Matt Moore"
+"nbaWatts"
 ],
-"game": "NY @ CLE",
-"key": "401910160|ml|home",
-"live": true,
+"game": "PHI @ LAL",
+"key": "401909099|total|under",
+"live": false,
 "picks": [
 {
-"at": "2026-12-21T07:29:17.978Z",
-"expert": "Wags Wins",
-"odds": -130,
-"play": "CLE -130"
-},
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -122,
-"play": "CLE -122"
-},
-{
-"at": "2026-12-21T15:18:51.197Z",
-"expert": "Matt Moore",
-"odds": -120,
-"play": "CLE -120"
+"at": "2026-12-25T10:52:17.309Z",
+"expert": "nbaWatts",
+"odds": -116,
+"play": "Under 220.5"
 }
 ],
-"start": "2026-12-22T00:00:00Z"
+"start": "2026-12-25T22:00:00Z"
 },
 "p:0x0120ebad7ec1732e727977149abb275df8000000000000000000000000000000": {
 "experts": [
@@ -350,57 +316,6 @@
 ],
 "start": "2026-12-22T21:00:00Z"
 },
-"p:0x0145504e9cfef3f13ebfb114e7bb93462c000000000000000000000000000000": {
-"experts": [
-"Picks Office"
-],
-"game": "MIL @ SA",
-"key": "401910166|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:09:12.630Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 225.5"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"p:0x01559b5ded6e8efefc9f37e4c73fd369d6000000000000000000000000000000": {
-"experts": [
-"Austin Pendergrass"
-],
-"game": "STL @ FLA",
-"key": "401892979|ml|home",
-"live": true,
-"picks": [
-{
-"at": "2026-12-21T17:03:40.108Z",
-"expert": "Austin Pendergrass",
-"odds": -130,
-"play": "FLA -130"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"p:0x015cd9085203665636a05d06bd540a3f12000000000000000000000000000000": {
-"experts": [
-"Picks Office"
-],
-"game": "SAC @ ORL",
-"key": "401910161|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T23:23:23.039Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "Under 216.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
 "p:0x016148c9c1e5ad769f6ce5ce42bacf4d9c000000000000000000000000000000": {
 "experts": [
 "Brian Bitler ",
@@ -442,22 +357,29 @@
 ],
 "start": "2026-12-23T00:00:00Z"
 },
-"p:0x01826884f7bfb45c3b4504c9a84a493ea8000000000000000000000000000000": {
+"p:0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000": {
 "experts": [
-"Picks Office"
+"nbaWatts",
+"Wags Wins"
 ],
-"game": "POR @ BKN",
-"key": "401910162|total|under",
+"game": "OKC @ MIN",
+"key": "401909100|total|under",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T23:48:58.271Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 221"
+"at": "2026-12-24T08:22:10.154Z",
+"expert": "nbaWatts",
+"odds": -109,
+"play": "Under 226.5"
+},
+{
+"at": "2026-12-25T07:08:38.323Z",
+"expert": "Wags Wins",
+"odds": -113,
+"play": "Under 224.5"
 }
 ],
-"start": "2026-12-22T00:30:00Z"
+"start": "2026-12-26T01:00:00Z"
 },
 "p:0x0197eb19e56ff62a50396646ecf2e48aca000000000000000000000000000000": {
 "experts": [
@@ -476,53 +398,46 @@
 ],
 "start": "2026-12-24T02:00:00Z"
 },
-"p:0x01a9696337a651b23e60c37fe465762890000000000000000000000000000000": {
+"p:0x01b44d6673e83736ba07f22fabf73fe3e1000000000000000000000000000000": {
 "experts": [
-"tonysartori99",
-"The Degenerates",
-"Stefano Fusaro"
+"Buckets Podcast",
+"nbaWatts"
 ],
-"game": "UTA @ VAN",
-"key": "401892981|spread|away",
-"live": true,
-"picks": [
-{
-"at": "2026-12-21T13:06:19.375Z",
-"expert": "tonysartori99",
-"odds": -112,
-"play": "UTA -1.5"
-},
-{
-"at": "2026-12-21T21:59:18.572Z",
-"expert": "The Degenerates",
-"odds": -110,
-"play": "UTA -1.5"
-},
-{
-"at": "2026-12-21T23:13:52.226Z",
-"expert": "Stefano Fusaro",
-"odds": -113,
-"play": "UTA -1.5"
-}
-],
-"start": "2026-12-22T02:00:00Z"
-},
-"p:0x01c99e4d7e0632908b01500b59453c27e4000000000000000000000000000000": {
-"experts": [
-"Buckets Podcast"
-],
-"game": "NY @ CLE",
-"key": "401910160|total|under",
+"game": "DEN @ GS",
+"key": "401909101|ml|away",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T14:58:09.939Z",
+"at": "2026-12-25T01:24:39.841Z",
 "expert": "Buckets Podcast",
-"odds": -113,
-"play": "Under 219.5"
+"odds": -115,
+"play": "DEN -115"
+},
+{
+"at": "2026-12-25T05:16:36.305Z",
+"expert": "nbaWatts",
+"odds": -150,
+"play": "DEN -150"
 }
 ],
-"start": "2026-12-22T00:00:00Z"
+"start": "2026-12-26T03:30:00Z"
+},
+"p:0x01c58c18eefa48e8dfbe34351354eeb3ab000000000000000000000000000000": {
+"experts": [
+"Kyle Murray"
+],
+"game": "LAR @ SEA",
+"key": "401873143|spread|home",
+"live": true,
+"picks": [
+{
+"at": "2026-12-25T05:31:06.643Z",
+"expert": "Kyle Murray",
+"odds": -110,
+"play": "SEA -3.5"
+}
+],
+"start": "2026-12-26T01:15:00Z"
 },
 "p:0x01cd7f209a931f3c49560203b2a78917d2000000000000000000000000000000": {
 "experts": [
@@ -610,22 +525,87 @@
 ],
 "start": "2026-12-24T00:30:00Z"
 },
-"p:0x01e2c1b07b5b672dc428513df0f74332f6000000000000000000000000000000": {
+"p:0x01ef6602f769b2242fb044c791dc3cf55b000000000000000000000000000000": {
 "experts": [
-"Nick Griffith"
+"Big Bets On Campus (CFB)",
+"Collin Wilson",
+"Ryan Minion",
+"Mike Calabrese",
+"YBK Picks.com",
+"Picks Office"
 ],
-"game": "CAR @ VGK",
-"key": "401892982|ml|home",
+"game": "SDSU @ UNLV",
+"key": "401874416|spread|home",
 "live": true,
 "picks": [
 {
-"at": "2026-12-21T05:37:12.221Z",
-"expert": "Nick Griffith",
-"odds": 138,
-"play": "VGK +138"
+"at": "2026-12-21T15:30:21.094Z",
+"expert": "Big Bets On Campus (CFB)",
+"odds": -109,
+"play": "UNLV -2.5"
+},
+{
+"at": "2026-12-24T04:24:53.936Z",
+"expert": "Collin Wilson",
+"odds": -124,
+"play": "UNLV -2.5"
+},
+{
+"at": "2026-12-24T20:41:36.305Z",
+"expert": "Ryan Minion",
+"odds": -125,
+"play": "UNLV -2.5"
+},
+{
+"at": "2026-12-24T21:04:18.090Z",
+"expert": "Mike Calabrese",
+"odds": -102,
+"play": "UNLV -5.5"
+},
+{
+"at": "2026-12-24T21:07:08.941Z",
+"expert": "Mike Calabrese",
+"odds": 198,
+"play": "UNLV -13.5"
+},
+{
+"at": "2026-12-24T21:07:46.332Z",
+"expert": "Mike Calabrese",
+"odds": 272,
+"play": "UNLV -16.5"
+},
+{
+"at": "2026-12-24T21:08:19.783Z",
+"expert": "Mike Calabrese",
+"odds": 421,
+"play": "UNLV -20.5"
+},
+{
+"at": "2026-12-24T21:08:55.193Z",
+"expert": "Mike Calabrese",
+"odds": 564,
+"play": "UNLV -23.5"
+},
+{
+"at": "2026-12-24T21:09:26.604Z",
+"expert": "Mike Calabrese",
+"odds": 860,
+"play": "UNLV -27.5"
+},
+{
+"at": "2026-12-24T22:22:34.246Z",
+"expert": "YBK Picks.com",
+"odds": -105,
+"play": "UNLV -6.5"
+},
+{
+"at": "2026-12-24T23:12:43.515Z",
+"expert": "Picks Office",
+"odds": -105,
+"play": "UNLV -4.5"
 }
 ],
-"start": "2026-12-22T03:00:00Z"
+"start": "2026-12-25T00:00:00Z"
 },
 "p:0x01f93219eafa2c8d3a8f1f3f62a5d2299d000000000000000000000000000000": {
 "experts": [
@@ -653,7 +633,10 @@
 },
 "s:28cab5744052": {
 "experts": [
-"Collin Wilson"
+"Collin Wilson",
+"Mjaybrod",
+"Anders",
+"Kyle Murray"
 ],
 "game": "GB @ CHI",
 "key": "401873141|total|under",
@@ -663,6 +646,24 @@
 "at": "2026-12-24T04:27:33.636Z",
 "expert": "Collin Wilson",
 "odds": -115,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T03:07:10.556Z",
+"expert": "Mjaybrod",
+"odds": -113,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:02:31.006Z",
+"expert": "Anders",
+"odds": -110,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:51:04.123Z",
+"expert": "Kyle Murray",
+"odds": -110,
 "play": "Under 48.5"
 }
 ],
@@ -708,6 +709,37 @@
 }
 ],
 "start": "2026-12-24T00:30:00Z"
+},
+"s:457c533608d6": {
+"experts": [
+"Joe Dellera",
+"Doug Kezirian",
+"Brandon Kravitz"
+],
+"game": "PHI @ LAL",
+"key": "401909099|spread|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-24T14:07:39.690Z",
+"expert": "Joe Dellera",
+"odds": -110,
+"play": "LAL -3.5"
+},
+{
+"at": "2026-12-25T00:39:57.754Z",
+"expert": "Doug Kezirian",
+"odds": -105,
+"play": "LAL -3.5"
+},
+{
+"at": "2026-12-25T11:42:10.035Z",
+"expert": "Brandon Kravitz",
+"odds": -109,
+"play": "LAL +1.5"
+}
+],
+"start": "2026-12-25T22:00:00Z"
 },
 "s:4d9aa8078591": {
 "experts": [
@@ -774,23 +806,6 @@
 ],
 "start": "2026-12-24T00:00:00Z"
 },
-"s:70b4890abea2": {
-"experts": [
-"nbaWatts"
-],
-"game": "DEN @ LAC",
-"key": "401910168|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:05:16.732Z",
-"expert": "nbaWatts",
-"odds": -114,
-"play": "Under 231.5"
-}
-],
-"start": "2026-12-22T03:30:00Z"
-},
 "s:7f89ae1e4222": {
 "experts": [
 "Brandon Kravitz"
@@ -807,6 +822,29 @@
 }
 ],
 "start": "2026-12-27T18:00:00Z"
+},
+"s:8037bf422758": {
+"experts": [
+"Buckets Podcast"
+],
+"game": "MIA @ BOS",
+"key": "401909098|total|over",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T01:21:12.721Z",
+"expert": "Buckets Podcast",
+"odds": -115,
+"play": "Over 226.5"
+},
+{
+"at": "2026-12-25T01:24:39.841Z",
+"expert": "Buckets Podcast",
+"odds": -115,
+"play": "Over 226.5"
+}
+],
+"start": "2026-12-25T19:30:00Z"
 },
 "s:954b0eb24da0": {
 "experts": [
@@ -866,54 +904,6 @@
 ],
 "start": "2026-12-24T03:00:00Z"
 },
-"s:b0bec9ecabf0": {
-"experts": [
-"Tyler Shoemaker",
-"Action CBB Model",
-"Sean Zerillo"
-],
-"game": "LIN @ KSU",
-"key": "401909805|total|under",
-"live": true,
-"picks": [
-{
-"at": "2026-12-21T02:16:30.967Z",
-"expert": "Tyler Shoemaker",
-"odds": -110,
-"play": "Under 155.5"
-},
-{
-"at": "2026-12-21T16:51:09.483Z",
-"expert": "Action CBB Model",
-"odds": -105,
-"play": "Under 152.5"
-},
-{
-"at": "2026-12-22T00:39:40.173Z",
-"expert": "Sean Zerillo",
-"odds": -123,
-"play": "Under 153.5"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"s:c8dfa0224d49": {
-"experts": [
-"Austin Pendergrass"
-],
-"game": "UTA @ VAN",
-"key": "401892981|ml|away",
-"live": true,
-"picks": [
-{
-"at": "2026-12-21T17:04:03.984Z",
-"expert": "Austin Pendergrass",
-"odds": -165,
-"play": "UTA -165"
-}
-],
-"start": "2026-12-22T02:00:00Z"
-},
 "s:cd57e15d3c2f": {
 "experts": [
 "nbaWatts"
@@ -930,6 +920,30 @@
 }
 ],
 "start": "2026-12-24T00:00:00Z"
+},
+"s:d256a912198d": {
+"experts": [
+"YBK Picks.com",
+"Ryan Minion"
+],
+"game": "HOU @ PHI",
+"key": "401873140|total|under",
+"live": true,
+"picks": [
+{
+"at": "2026-12-24T22:22:44.305Z",
+"expert": "YBK Picks.com",
+"odds": -105,
+"play": "Under 35.5"
+},
+{
+"at": "2026-12-25T00:17:13.247Z",
+"expert": "Ryan Minion",
+"odds": -110,
+"play": "Under 36.5"
+}
+],
+"start": "2026-12-25T01:15:00Z"
 },
 "s:df3f44fe0deb": {
 "experts": [
@@ -948,84 +962,13 @@
 ],
 "start": "2026-12-23T00:00:00Z"
 },
-"s:e8f1c9621623": {
-"experts": [
-"Picks Office"
-],
-"game": "MIL @ SA",
-"key": "401910166|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:09:59.191Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "SAS -14"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"s:ec5b4a8eeed6": {
-"experts": [
-"Doug Ziefel"
-],
-"game": "HOU @ PHI",
-"key": "401873140|spread|home",
-"live": true,
-"picks": [
-{
-"at": "2026-12-22T17:44:12.854Z",
-"expert": "Doug Ziefel",
-"odds": -105,
-"play": "PHI +7"
-}
-],
-"start": "2026-12-25T01:15:00Z"
-},
-"s:ed4e4ac403a6": {
-"experts": [
-"Bet Labs"
-],
-"game": "NE @ KC",
-"key": "401873139|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:04:15.437Z",
-"expert": "Bet Labs",
-"odds": -110,
-"play": "NE +10.5"
-}
-],
-"start": "2026-12-22T01:15:00Z"
-},
-"w:401873139|total|kmove": {
-"experts": [
-"YBK Picks.com",
-"Picks Office"
-],
-"game": "NE @ KC",
-"key": "401873139|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T22:34:34.904Z",
-"expert": "YBK Picks.com",
-"odds": -105,
-"play": "Under 36.5"
-},
-{
-"at": "2026-12-22T00:11:21.692Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 39"
-}
-],
-"start": "2026-12-22T01:15:00Z"
-},
 "w:401873140|spread|back": {
 "experts": [
-"Doug Ziefel"
+"Doug Ziefel",
+"Brandon Anderson",
+"Mjaybrod",
+"Picks Office",
+"Ryan Minion"
 ],
 "game": "HOU @ PHI",
 "key": "401873140|spread|home",
@@ -1036,28 +979,107 @@
 "expert": "Doug Ziefel",
 "odds": -105,
 "play": "PHI +7"
+},
+{
+"at": "2026-12-24T16:14:09.042Z",
+"expert": "Brandon Anderson",
+"odds": -115,
+"play": "PHI +7"
+},
+{
+"at": "2026-12-24T23:34:45.329Z",
+"expert": "Mjaybrod",
+"odds": -102,
+"play": "PHI +7"
+},
+{
+"at": "2026-12-25T00:12:36.893Z",
+"expert": "Picks Office",
+"odds": -110,
+"play": "PHI +7"
+},
+{
+"at": "2026-12-25T00:17:00.876Z",
+"expert": "Ryan Minion",
+"odds": -115,
+"play": "PHI +7"
 }
 ],
 "start": "2026-12-25T01:15:00Z"
 },
-"w:401873140|spread|kmove": {
+"w:401873140|total|kmove": {
 "experts": [
-"Doug Ziefel"
+"YBK Picks.com",
+"Ryan Minion"
 ],
 "game": "HOU @ PHI",
-"key": "401873140|spread|away",
+"key": "401873140|total|under",
 "live": false,
 "picks": [
 {
-"at": "2026-12-23T16:29:54.319Z",
-"expert": "Doug Ziefel",
-"odds": -112,
-"play": "HOU -7"
+"at": "2026-12-24T22:22:44.305Z",
+"expert": "YBK Picks.com",
+"odds": -105,
+"play": "Under 35.5"
+},
+{
+"at": "2026-12-25T00:17:13.247Z",
+"expert": "Ryan Minion",
+"odds": -110,
+"play": "Under 36.5"
 }
 ],
 "start": "2026-12-25T01:15:00Z"
 },
 "w:401873141|spread|back": {
+"experts": [
+"Ryan Minion",
+"Mike McNamara"
+],
+"game": "GB @ CHI",
+"key": "401873141|spread|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-24T01:29:19.849Z",
+"expert": "Ryan Minion",
+"odds": -130,
+"play": "CHI -2.5"
+},
+{
+"at": "2026-12-24T03:40:32.762Z",
+"expert": "Mike McNamara",
+"odds": -125,
+"play": "CHI -3"
+}
+],
+"start": "2026-12-25T18:00:00Z"
+},
+"w:401873141|spread|big": {
+"experts": [
+"Brandon Kravitz",
+"Sandy Plashkes"
+],
+"game": "GB @ CHI",
+"key": "401873141|spread|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-21T01:58:49.049Z",
+"expert": "Brandon Kravitz",
+"odds": -110,
+"play": "GB +4.5"
+},
+{
+"at": "2026-12-21T15:16:53.747Z",
+"expert": "Sandy Plashkes",
+"odds": -110,
+"play": "GB +3.5"
+}
+],
+"start": "2026-12-25T18:00:00Z"
+},
+"w:401873141|spread|kmove": {
 "experts": [
 "Brandon Kravitz",
 "Sandy Plashkes"
@@ -1083,7 +1105,10 @@
 },
 "w:401873141|total|big": {
 "experts": [
-"Collin Wilson"
+"Collin Wilson",
+"Mjaybrod",
+"Anders",
+"Kyle Murray"
 ],
 "game": "GB @ CHI",
 "key": "401873141|total|under",
@@ -1094,13 +1119,34 @@
 "expert": "Collin Wilson",
 "odds": -115,
 "play": "Under 48.5"
+},
+{
+"at": "2026-12-25T03:07:10.556Z",
+"expert": "Mjaybrod",
+"odds": -113,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:02:31.006Z",
+"expert": "Anders",
+"odds": -110,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:51:04.123Z",
+"expert": "Kyle Murray",
+"odds": -110,
+"play": "Under 48.5"
 }
 ],
 "start": "2026-12-25T18:00:00Z"
 },
 "w:401873141|total|kmove": {
 "experts": [
-"Collin Wilson"
+"Collin Wilson",
+"Mjaybrod",
+"Anders",
+"Kyle Murray"
 ],
 "game": "GB @ CHI",
 "key": "401873141|total|under",
@@ -1110,6 +1156,24 @@
 "at": "2026-12-24T04:27:33.636Z",
 "expert": "Collin Wilson",
 "odds": -115,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T03:07:10.556Z",
+"expert": "Mjaybrod",
+"odds": -113,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:02:31.006Z",
+"expert": "Anders",
+"odds": -110,
+"play": "Under 48.5"
+},
+{
+"at": "2026-12-25T05:51:04.123Z",
+"expert": "Kyle Murray",
+"odds": -110,
 "play": "Under 48.5"
 }
 ],
@@ -1134,7 +1198,8 @@
 },
 "w:401873142|spread|back": {
 "experts": [
-"Brandon Kravitz"
+"Brandon Kravitz",
+"Mjaybrod"
 ],
 "game": "BUF @ DEN",
 "key": "401873142|spread|home",
@@ -1144,6 +1209,12 @@
 "at": "2026-12-22T23:15:28.234Z",
 "expert": "Brandon Kravitz",
 "odds": 101,
+"play": "DEN +3"
+},
+{
+"at": "2026-12-25T03:01:57.370Z",
+"expert": "Mjaybrod",
+"odds": 102,
 "play": "DEN +3"
 }
 ],
@@ -1183,42 +1254,13 @@
 ],
 "start": "2026-12-26T01:15:00Z"
 },
-"w:401873143|total|back": {
-"experts": [
-"Anthony Dabbundo",
-"Stuck \ud83d\udea8",
-"Mike McNamara"
-],
-"game": "LAR @ SEA",
-"key": "401873143|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-23T22:28:37.647Z",
-"expert": "Anthony Dabbundo",
-"odds": -108,
-"play": "Under 40.5"
-},
-{
-"at": "2026-12-24T02:41:55.234Z",
-"expert": "Stuck \ud83d\udea8",
-"odds": -110,
-"play": "Under 40.5"
-},
-{
-"at": "2026-12-24T03:41:39.967Z",
-"expert": "Mike McNamara",
-"odds": -110,
-"play": "Under 40"
-}
-],
-"start": "2026-12-26T01:15:00Z"
-},
 "w:401873143|total|kmove": {
 "experts": [
 "Anthony Dabbundo",
 "Stuck \ud83d\udea8",
-"Mike McNamara"
+"Mike McNamara",
+"Action Pod NFL Picks",
+"Brandon Anderson"
 ],
 "game": "LAR @ SEA",
 "key": "401873143|total|under",
@@ -1241,6 +1283,18 @@
 "expert": "Mike McNamara",
 "odds": -110,
 "play": "Under 40"
+},
+{
+"at": "2026-12-24T15:15:42.324Z",
+"expert": "Action Pod NFL Picks",
+"odds": -111,
+"play": "Under 40.5"
+},
+{
+"at": "2026-12-24T19:03:53.813Z",
+"expert": "Brandon Anderson",
+"odds": 100,
+"play": "Under 40.5"
 }
 ],
 "start": "2026-12-26T01:15:00Z"
@@ -1327,6 +1381,23 @@
 ],
 "start": "2026-12-27T18:00:00Z"
 },
+"w:401873151|ml|big": {
+"experts": [
+"Stuck \ud83d\udea8"
+],
+"game": "NE @ NYJ",
+"key": "401873151|ml|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-23T19:05:03.812Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -125,
+"play": "NYJ -125"
+}
+],
+"start": "2026-12-27T18:00:00Z"
+},
 "w:401873151|spread|back": {
 "experts": [
 "Action Pod NFL Picks"
@@ -1378,6 +1449,44 @@
 ],
 "start": "2026-12-27T18:00:00Z"
 },
+"w:401873152|spread|kmove": {
+"experts": [
+"Stuck \ud83d\udea8",
+"Doug Ziefel",
+"Action Pod NFL Picks",
+"Mike McNamara"
+],
+"game": "TEN @ LV",
+"key": "401873152|spread|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-21T22:16:10.122Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -120,
+"play": "LV -2.5"
+},
+{
+"at": "2026-12-22T17:47:54.466Z",
+"expert": "Doug Ziefel",
+"odds": -120,
+"play": "LV -2.5"
+},
+{
+"at": "2026-12-23T23:01:05.380Z",
+"expert": "Action Pod NFL Picks",
+"odds": -103,
+"play": "LV -3"
+},
+{
+"at": "2026-12-24T03:43:58.256Z",
+"expert": "Mike McNamara",
+"odds": -120,
+"play": "LV -2.5"
+}
+],
+"start": "2026-12-27T21:05:00Z"
+},
 "w:401873153|spread|kmove": {
 "experts": [
 "Doug Ziefel",
@@ -1409,9 +1518,27 @@
 ],
 "start": "2026-12-27T21:25:00Z"
 },
+"w:401873154|spread|back": {
+"experts": [
+"Kyle Murray"
+],
+"game": "JAX @ DAL",
+"key": "401873154|spread|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-23T07:54:49.841Z",
+"expert": "Kyle Murray",
+"odds": -114,
+"play": "JAC -3.5"
+}
+],
+"start": "2026-12-28T01:20:00Z"
+},
 "w:401873154|total|move": {
 "experts": [
-"Doug Ziefel"
+"Doug Ziefel",
+"Action Pod NFL Picks"
 ],
 "game": "JAX @ DAL",
 "key": "401873154|total|over",
@@ -1422,54 +1549,33 @@
 "expert": "Doug Ziefel",
 "odds": -110,
 "play": "Over 54"
+},
+{
+"at": "2026-12-24T15:20:48.622Z",
+"expert": "Action Pod NFL Picks",
+"odds": -110,
+"play": "Over 54.5"
+},
+{
+"at": "2026-12-24T15:21:13.780Z",
+"expert": "Action Pod NFL Picks",
+"odds": 220,
+"play": "Over 62.5"
+},
+{
+"at": "2026-12-24T15:21:35.248Z",
+"expert": "Action Pod NFL Picks",
+"odds": 497,
+"play": "Over 69.5"
+},
+{
+"at": "2026-12-24T15:21:55.049Z",
+"expert": "Action Pod NFL Picks",
+"odds": 1220,
+"play": "Over 79.5"
 }
 ],
 "start": "2026-12-28T01:20:00Z"
-},
-"w:401874408|spread|kmove": {
-"experts": [
-"Stuck \ud83d\udea8",
-"John Feltman",
-"Road to CFB",
-"Ryan Minion",
-"Picks Office"
-],
-"game": "WMU @ TXST",
-"key": "401874408|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-07T22:31:28.030Z",
-"expert": "Stuck \ud83d\udea8",
-"odds": -107,
-"play": "TXST -8"
-},
-{
-"at": "2026-12-08T10:51:07.907Z",
-"expert": "John Feltman",
-"odds": -125,
-"play": "TXST -9.5"
-},
-{
-"at": "2026-12-20T16:13:11.244Z",
-"expert": "Road to CFB",
-"odds": -112,
-"play": "TXST -13.5"
-},
-{
-"at": "2026-12-21T17:32:38.561Z",
-"expert": "Ryan Minion",
-"odds": -110,
-"play": "TXST -13.5"
-},
-{
-"at": "2026-12-21T18:47:53.567Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "TXST -13.5"
-}
-],
-"start": "2026-12-21T19:30:00Z"
 },
 "w:401874410|spread|kmove": {
 "experts": [
@@ -1703,7 +1809,9 @@
 },
 "w:401874415|ml|kmove": {
 "experts": [
-"Colby Marchio"
+"Colby Marchio",
+"Charlie DiSturco",
+"Bet Labs"
 ],
 "game": "WYO @ TULN",
 "key": "401874415|ml|home",
@@ -1714,6 +1822,18 @@
 "expert": "Colby Marchio",
 "odds": 112,
 "play": "TULN +112"
+},
+{
+"at": "2026-12-24T16:19:21.724Z",
+"expert": "Charlie DiSturco",
+"odds": -105,
+"play": "TULN -105"
+},
+{
+"at": "2026-12-24T17:43:01.519Z",
+"expert": "Bet Labs",
+"odds": 106,
+"play": "TULN +106"
 }
 ],
 "start": "2026-12-24T19:30:00Z"
@@ -1735,7 +1855,7 @@
 ],
 "start": "2026-12-24T19:30:00Z"
 },
-"w:401874415|spread|kmove": {
+"w:401874415|spread|big": {
 "experts": [
 "Big Bets On Campus (CFB)",
 "Stuck \ud83d\udea8",
@@ -1807,7 +1927,11 @@
 "w:401874416|spread|kmove": {
 "experts": [
 "Big Bets On Campus (CFB)",
-"Collin Wilson"
+"Collin Wilson",
+"Ryan Minion",
+"Mike Calabrese",
+"YBK Picks.com",
+"Picks Office"
 ],
 "game": "SDSU @ UNLV",
 "key": "401874416|spread|home",
@@ -1824,33 +1948,80 @@
 "expert": "Collin Wilson",
 "odds": -124,
 "play": "UNLV -2.5"
+},
+{
+"at": "2026-12-24T20:41:36.305Z",
+"expert": "Ryan Minion",
+"odds": -125,
+"play": "UNLV -2.5"
+},
+{
+"at": "2026-12-24T21:04:18.090Z",
+"expert": "Mike Calabrese",
+"odds": -102,
+"play": "UNLV -5.5"
+},
+{
+"at": "2026-12-24T21:07:08.941Z",
+"expert": "Mike Calabrese",
+"odds": 198,
+"play": "UNLV -13.5"
+},
+{
+"at": "2026-12-24T21:07:46.332Z",
+"expert": "Mike Calabrese",
+"odds": 272,
+"play": "UNLV -16.5"
+},
+{
+"at": "2026-12-24T21:08:19.783Z",
+"expert": "Mike Calabrese",
+"odds": 421,
+"play": "UNLV -20.5"
+},
+{
+"at": "2026-12-24T21:08:55.193Z",
+"expert": "Mike Calabrese",
+"odds": 564,
+"play": "UNLV -23.5"
+},
+{
+"at": "2026-12-24T21:09:26.604Z",
+"expert": "Mike Calabrese",
+"odds": 860,
+"play": "UNLV -27.5"
+},
+{
+"at": "2026-12-24T22:22:34.246Z",
+"expert": "YBK Picks.com",
+"odds": -105,
+"play": "UNLV -6.5"
+},
+{
+"at": "2026-12-24T23:12:43.515Z",
+"expert": "Picks Office",
+"odds": -105,
+"play": "UNLV -4.5"
 }
 ],
 "start": "2026-12-25T00:00:00Z"
 },
-"w:401874417|ml|move": {
+"w:401874416|total|big": {
 "experts": [
-"Stuck \ud83d\udea8",
-"Colby Marchio"
+"Brian Bitler "
 ],
-"game": "UVA @ NU",
-"key": "401874417|ml|home",
+"game": "SDSU @ UNLV",
+"key": "401874416|total|under",
 "live": false,
 "picks": [
 {
-"at": "2026-12-18T19:59:45.149Z",
-"expert": "Stuck \ud83d\udea8",
-"odds": -121,
-"play": "NW -121"
-},
-{
-"at": "2026-12-23T15:53:37.464Z",
-"expert": "Colby Marchio",
-"odds": -135,
-"play": "NW -135"
+"at": "2026-12-24T13:29:50.127Z",
+"expert": "Brian Bitler ",
+"odds": -111,
+"play": "Under 51.5"
 }
 ],
-"start": "2026-12-26T17:00:00Z"
+"start": "2026-12-25T00:00:00Z"
 },
 "w:401874419|total|kmove": {
 "experts": [
@@ -1921,56 +2092,67 @@
 ],
 "start": "2026-12-26T22:30:00Z"
 },
-"w:401892979|ml|kmove": {
+"w:401874426|spread|kmove": {
 "experts": [
-"Austin Pendergrass"
+"Stuck \ud83d\udea8",
+"John Feltman",
+"Big Bets On Campus (CFB)",
+"Mike McNamara"
 ],
-"game": "STL @ FLA",
-"key": "401892979|ml|home",
+"game": "HOU @ ORE",
+"key": "401874426|spread|away",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T17:03:40.108Z",
-"expert": "Austin Pendergrass",
-"odds": -130,
-"play": "FLA -130"
-}
-],
-"start": "2026-12-22T00:00:00Z"
+"at": "2026-12-18T12:05:13.524Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -115,
+"play": "HOU +3.5"
 },
-"w:401892979|ml|move": {
-"experts": [
-"Austin Pendergrass"
-],
-"game": "STL @ FLA",
-"key": "401892979|ml|home",
-"live": false,
-"picks": [
 {
-"at": "2026-12-21T17:03:40.108Z",
-"expert": "Austin Pendergrass",
-"odds": -130,
-"play": "FLA -130"
-}
-],
-"start": "2026-12-22T00:00:00Z"
+"at": "2026-12-20T14:30:42.140Z",
+"expert": "John Feltman",
+"odds": -115,
+"play": "HOU +3.5"
 },
-"w:401892982|ml|big": {
-"experts": [
-"Nick Griffith"
+{
+"at": "2026-12-23T15:48:35.421Z",
+"expert": "Big Bets On Campus (CFB)",
+"odds": -116,
+"play": "HOU +3.5"
+},
+{
+"at": "2026-12-24T03:57:38.019Z",
+"expert": "Mike McNamara",
+"odds": -110,
+"play": "HOU +3.5"
+}
 ],
-"game": "CAR @ VGK",
-"key": "401892982|ml|home",
+"start": "2026-12-30T02:00:00Z"
+},
+"w:401874428|spread|kmove": {
+"experts": [
+"Big Bets On Campus (CFB)",
+"Stuck \ud83d\udea8"
+],
+"game": "PSU @ UK",
+"key": "401874428|spread|home",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T05:37:12.221Z",
-"expert": "Nick Griffith",
-"odds": 138,
-"play": "VGK +138"
+"at": "2026-12-23T15:48:35.421Z",
+"expert": "Big Bets On Campus (CFB)",
+"odds": -110,
+"play": "UK -3"
+},
+{
+"at": "2026-12-24T16:54:15.719Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -112,
+"play": "UK -3"
 }
 ],
-"start": "2026-12-22T03:00:00Z"
+"start": "2026-12-30T20:00:00Z"
 },
 "w:401892986|ml|big": {
 "experts": [
@@ -2023,10 +2205,59 @@
 ],
 "start": "2026-12-23T01:30:00Z"
 },
+"w:401909099|ml|kmove": {
+"experts": [
+"Ryan Minion"
+],
+"game": "PHI @ LAL",
+"key": "401909099|ml|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T12:43:20.720Z",
+"expert": "Ryan Minion",
+"odds": 135,
+"play": "PHI +135"
+}
+],
+"start": "2026-12-25T22:00:00Z"
+},
+"w:401909099|spread|big": {
+"experts": [
+"Joe Dellera",
+"Doug Kezirian",
+"Brandon Kravitz"
+],
+"game": "PHI @ LAL",
+"key": "401909099|spread|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-24T14:07:39.690Z",
+"expert": "Joe Dellera",
+"odds": -110,
+"play": "LAL -3.5"
+},
+{
+"at": "2026-12-25T00:39:57.754Z",
+"expert": "Doug Kezirian",
+"odds": -105,
+"play": "LAL -3.5"
+},
+{
+"at": "2026-12-25T11:42:10.035Z",
+"expert": "Brandon Kravitz",
+"odds": -109,
+"play": "LAL +1.5"
+}
+],
+"start": "2026-12-25T22:00:00Z"
+},
 "w:401909099|spread|kmove": {
 "experts": [
 "Doug Kezirian",
-"Matt Moore"
+"Matt Moore",
+"Buckets Podcast"
 ],
 "game": "PHI @ LAL",
 "key": "401909099|spread|away",
@@ -2043,74 +2274,138 @@
 "expert": "Matt Moore",
 "odds": -113,
 "play": "PHI +7.5"
+},
+{
+"at": "2026-12-25T01:21:12.721Z",
+"expert": "Buckets Podcast",
+"odds": -110,
+"play": "PHI +7.5"
 }
 ],
 "start": "2026-12-25T22:00:00Z"
 },
-"w:401909692|ml|big": {
+"w:401909099|total|kmove": {
 "experts": [
-"Colby Marchio",
-"Sam"
+"nbaWatts"
 ],
-"game": "DUKE @ TTU",
-"key": "401909692|ml|home",
+"game": "PHI @ LAL",
+"key": "401909099|total|under",
 "live": false,
 "picks": [
 {
-"at": "2026-12-20T20:17:45.621Z",
-"expert": "Colby Marchio",
-"odds": -155,
-"play": "DUKE -155"
-},
-{
-"at": "2026-12-21T13:55:03.348Z",
-"expert": "Sam",
-"odds": -170,
-"play": "DUKE -170"
+"at": "2026-12-25T10:52:17.309Z",
+"expert": "nbaWatts",
+"odds": -116,
+"play": "Under 220.5"
 }
 ],
-"start": "2026-12-22T00:00:00Z"
+"start": "2026-12-25T22:00:00Z"
 },
-"w:401909692|spread|back": {
+"w:401909100|ml|kmove": {
 "experts": [
-"Carter Elliott",
-"The Degenerates"
+"Ryan Minion"
 ],
-"game": "DUKE @ TTU",
-"key": "401909692|spread|home",
+"game": "OKC @ MIN",
+"key": "401909100|ml|home",
 "live": false,
 "picks": [
 {
-"at": "2026-12-21T21:09:30.248Z",
-"expert": "Carter Elliott",
-"odds": 106,
-"play": "DUKE -3.5"
+"at": "2026-12-25T12:45:38.719Z",
+"expert": "Ryan Minion",
+"odds": -205,
+"play": "MIN -205"
+}
+],
+"start": "2026-12-26T01:00:00Z"
+},
+"w:401909100|total|kmove": {
+"experts": [
+"nbaWatts",
+"Wags Wins"
+],
+"game": "OKC @ MIN",
+"key": "401909100|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-24T08:22:10.154Z",
+"expert": "nbaWatts",
+"odds": -109,
+"play": "Under 226.5"
 },
 {
-"at": "2026-12-21T21:59:32.354Z",
-"expert": "The Degenerates",
+"at": "2026-12-25T07:08:38.323Z",
+"expert": "Wags Wins",
+"odds": -113,
+"play": "Under 224.5"
+}
+],
+"start": "2026-12-26T01:00:00Z"
+},
+"w:401909101|ml|big": {
+"experts": [
+"Buckets Podcast",
+"nbaWatts"
+],
+"game": "DEN @ GS",
+"key": "401909101|ml|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T01:24:39.841Z",
+"expert": "Buckets Podcast",
+"odds": -115,
+"play": "DEN -115"
+},
+{
+"at": "2026-12-25T05:16:36.305Z",
+"expert": "nbaWatts",
+"odds": -150,
+"play": "DEN -150"
+}
+],
+"start": "2026-12-26T03:30:00Z"
+},
+"w:401909101|ml|kmove": {
+"experts": [
+"Buckets Podcast",
+"nbaWatts"
+],
+"game": "DEN @ GS",
+"key": "401909101|ml|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T01:24:39.841Z",
+"expert": "Buckets Podcast",
+"odds": -115,
+"play": "DEN -115"
+},
+{
+"at": "2026-12-25T05:16:36.305Z",
+"expert": "nbaWatts",
+"odds": -150,
+"play": "DEN -150"
+}
+],
+"start": "2026-12-26T03:30:00Z"
+},
+"w:401909101|spread|kmove": {
+"experts": [
+"Wags Wins"
+],
+"game": "DEN @ GS",
+"key": "401909101|spread|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T07:10:11.453Z",
+"expert": "Wags Wins",
 "odds": -110,
-"play": "DUKE -3.5"
+"play": "DEN -4.5"
 }
 ],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401909781|spread|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "NAU @ ISU",
-"key": "401909781|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T22:10:44.399Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "NAU +27.5"
-}
-],
-"start": "2026-12-21T23:00:00Z"
+"start": "2026-12-26T03:30:00Z"
 },
 "w:401909794|spread|kmove": {
 "experts": [
@@ -2142,283 +2437,6 @@
 }
 ],
 "start": "2026-12-22T23:00:00Z"
-},
-"w:401910159|spread|big": {
-"experts": [
-"Mjaybrod"
-],
-"game": "PHI @ CHA",
-"key": "401910159|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T23:40:15.742Z",
-"expert": "Mjaybrod",
-"odds": -107,
-"play": "CHA +1.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910159|total|kmove": {
-"experts": [
-"nbaWatts",
-"Buckets Podcast",
-"Picks Office"
-],
-"game": "PHI @ CHA",
-"key": "401910159|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T09:41:51.197Z",
-"expert": "nbaWatts",
-"odds": -108,
-"play": "Over 212.5"
-},
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -113,
-"play": "Over 211.5"
-},
-{
-"at": "2026-12-21T23:22:40.693Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "Over 212.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910160|ml|kmove": {
-"experts": [
-"Wags Wins",
-"Buckets Podcast",
-"Matt Moore"
-],
-"game": "NY @ CLE",
-"key": "401910160|ml|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T07:29:17.978Z",
-"expert": "Wags Wins",
-"odds": -130,
-"play": "CLE -130"
-},
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -122,
-"play": "CLE -122"
-},
-{
-"at": "2026-12-21T15:18:51.197Z",
-"expert": "Matt Moore",
-"odds": -120,
-"play": "CLE -120"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910160|spread|back": {
-"experts": [
-"Brian Bitler "
-],
-"game": "NY @ CLE",
-"key": "401910160|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T14:59:47.230Z",
-"expert": "Brian Bitler ",
-"odds": -102,
-"play": "CLE -1.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910160|total|back": {
-"experts": [
-"Buckets Podcast"
-],
-"game": "NY @ CLE",
-"key": "401910160|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -113,
-"play": "Under 219.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910161|spread|kmove": {
-"experts": [
-"Brandon Kravitz"
-],
-"game": "SAC @ ORL",
-"key": "401910161|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T18:00:38.475Z",
-"expert": "Brandon Kravitz",
-"odds": -107,
-"play": "ORL -11.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401910162|total|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "POR @ BKN",
-"key": "401910162|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T23:48:58.271Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 221"
-}
-],
-"start": "2026-12-22T00:30:00Z"
-},
-"w:401910163|spread|kmove": {
-"experts": [
-"Picks Office",
-"nbaWatts"
-],
-"game": "CHI @ MIA",
-"key": "401910163|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T23:48:24.542Z",
-"expert": "Picks Office",
-"odds": -115,
-"play": "CHI +8.5"
-},
-{
-"at": "2026-12-21T23:49:11.250Z",
-"expert": "nbaWatts",
-"odds": -101,
-"play": "CHI +7.5"
-}
-],
-"start": "2026-12-22T00:30:00Z"
-},
-"w:401910165|total|back": {
-"experts": [
-"Buckets Podcast",
-"Picks Office"
-],
-"game": "MEM @ NO",
-"key": "401910165|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T14:58:09.939Z",
-"expert": "Buckets Podcast",
-"odds": -110,
-"play": "Over 226.5"
-},
-{
-"at": "2026-12-22T00:10:50.912Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Over 225.5"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"w:401910166|total|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "MIL @ SA",
-"key": "401910166|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:09:12.630Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 225.5"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"w:401910167|spread|move": {
-"experts": [
-"Matt Moore",
-"nbaWatts",
-"Bet Labs"
-],
-"game": "IND @ LAL",
-"key": "401910167|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T15:24:04.232Z",
-"expert": "Matt Moore",
-"odds": -110,
-"play": "IND +10"
-},
-{
-"at": "2026-12-21T23:11:17.599Z",
-"expert": "nbaWatts",
-"odds": -110,
-"play": "IND +10"
-},
-{
-"at": "2026-12-22T02:48:01.997Z",
-"expert": "Bet Labs",
-"odds": -106,
-"play": "IND +10.5"
-}
-],
-"start": "2026-12-22T03:00:00Z"
-},
-"w:401910168|spread|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "DEN @ LAC",
-"key": "401910168|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T02:45:49.163Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "DEN -9.5"
-}
-],
-"start": "2026-12-22T03:30:00Z"
-},
-"w:401910168|total|back": {
-"experts": [
-"nbaWatts"
-],
-"game": "DEN @ LAC",
-"key": "401910168|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-22T00:05:16.732Z",
-"expert": "nbaWatts",
-"odds": -114,
-"play": "Under 231.5"
-}
-],
-"start": "2026-12-22T03:30:00Z"
 },
 "w:401910169|ml|kmove": {
 "experts": [
@@ -3258,123 +3276,6 @@
 ],
 "start": "2026-12-24T03:30:00Z"
 },
-"w:401911216|spread|back": {
-"experts": [
-"Colby Marchio",
-"Action CBB Model",
-"Ryan Minion",
-"The Degenerates"
-],
-"game": "GW @ USU",
-"key": "401911216|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-20T21:33:29.097Z",
-"expert": "Colby Marchio",
-"odds": -105,
-"play": "USU -8.5"
-},
-{
-"at": "2026-12-21T16:43:07.051Z",
-"expert": "Action CBB Model",
-"odds": -117,
-"play": "USU -8.5"
-},
-{
-"at": "2026-12-21T18:16:16.903Z",
-"expert": "Ryan Minion",
-"odds": -115,
-"play": "USU -8"
-},
-{
-"at": "2026-12-21T21:59:42.260Z",
-"expert": "The Degenerates",
-"odds": -107,
-"play": "USU -9.5"
-}
-],
-"start": "2026-12-21T23:30:00Z"
-},
-"w:401911216|spread|kmove": {
-"experts": [
-"OldSchool0909",
-"Mike Calabrese",
-"Carter Elliott"
-],
-"game": "GW @ USU",
-"key": "401911216|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T01:35:16.371Z",
-"expert": "OldSchool0909",
-"odds": -102,
-"play": "GW +8.5"
-},
-{
-"at": "2026-12-21T08:36:54.984Z",
-"expert": "Mike Calabrese",
-"odds": -104,
-"play": "GW +9.5"
-},
-{
-"at": "2026-12-21T21:09:30.248Z",
-"expert": "Carter Elliott",
-"odds": -102,
-"play": "GW +9.5"
-}
-],
-"start": "2026-12-21T23:30:00Z"
-},
-"w:401911216|total|back": {
-"experts": [
-"Action CBB Model",
-"Picks Office"
-],
-"game": "GW @ USU",
-"key": "401911216|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T16:56:33.434Z",
-"expert": "Action CBB Model",
-"odds": -110,
-"play": "Over 155"
-},
-{
-"at": "2026-12-21T23:16:43.554Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "Over 155"
-}
-],
-"start": "2026-12-21T23:30:00Z"
-},
-"w:401911216|total|big": {
-"experts": [
-"Action CBB Model",
-"Picks Office"
-],
-"game": "GW @ USU",
-"key": "401911216|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T16:56:33.434Z",
-"expert": "Action CBB Model",
-"odds": -110,
-"play": "Over 155"
-},
-{
-"at": "2026-12-21T23:16:43.554Z",
-"expert": "Picks Office",
-"odds": -105,
-"play": "Over 155"
-}
-],
-"start": "2026-12-21T23:30:00Z"
-},
 "w:401911387|total|kmove": {
 "experts": [
 "Colby Marchio",
@@ -3751,23 +3652,6 @@
 ],
 "start": "2026-12-23T23:00:00Z"
 },
-"w:401917677|ml|back": {
-"experts": [
-"Mike Calabrese"
-],
-"game": "SF @ TLSA",
-"key": "401917677|ml|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T08:36:25.628Z",
-"expert": "Mike Calabrese",
-"odds": 153,
-"play": "SF +153"
-}
-],
-"start": "2026-12-21T21:00:00Z"
-},
 "w:401918082|total|back": {
 "experts": [
 "Action CBB Model",
@@ -3856,30 +3740,6 @@
 }
 ],
 "start": "2026-12-23T00:00:00Z"
-},
-"w:401919027|spread|kmove": {
-"experts": [
-"Picks Office",
-"Bet Labs"
-],
-"game": "UNCA @ UAB",
-"key": "401919027|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T19:08:24.426Z",
-"expert": "Picks Office",
-"odds": -115,
-"play": "UNCA +11.5"
-},
-{
-"at": "2026-12-21T19:11:35.373Z",
-"expert": "Bet Labs",
-"odds": -106,
-"play": "UNCA +10.5"
-}
-],
-"start": "2026-12-21T20:00:00Z"
 },
 "w:401919054|total|kmove": {
 "experts": [
@@ -4166,115 +4026,6 @@
 ],
 "start": "2026-12-22T18:00:00Z"
 },
-"w:401921829|total|back": {
-"experts": [
-"Colby Marchio"
-],
-"game": "MILW @ VAN",
-"key": "401921829|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-20T20:52:17.245Z",
-"expert": "Colby Marchio",
-"odds": -115,
-"play": "Over 154.8"
-}
-],
-"start": "2026-12-21T22:00:00Z"
-},
-"w:401921829|total|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "MILW @ VAN",
-"key": "401921829|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T21:08:15.912Z",
-"expert": "Picks Office",
-"odds": -110,
-"play": "Under 154.5"
-}
-],
-"start": "2026-12-21T22:00:00Z"
-},
-"w:401922518|total|kmove": {
-"experts": [
-"Picks Office"
-],
-"game": "BRAD @ UNI",
-"key": "401922518|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T23:20:00.737Z",
-"expert": "Picks Office",
-"odds": -115,
-"play": "Over 135.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
-"w:401923310|total|back": {
-"experts": [
-"Duck"
-],
-"game": "MRMK @ ME",
-"key": "401923310|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T18:19:26.391Z",
-"expert": "Duck",
-"odds": -111,
-"play": "Under 128.5"
-}
-],
-"start": "2026-12-21T19:00:00Z"
-},
-"w:401923310|total|move": {
-"experts": [
-"Duck"
-],
-"game": "MRMK @ ME",
-"key": "401923310|total|under",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T18:19:26.391Z",
-"expert": "Duck",
-"odds": -111,
-"play": "Under 128.5"
-}
-],
-"start": "2026-12-21T19:00:00Z"
-},
-"w:401924943|spread|move": {
-"experts": [
-"TipoffLabs",
-"OldSchool0909"
-],
-"game": "BUCK @ HOF",
-"key": "401924943|spread|home",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T14:21:22.533Z",
-"expert": "TipoffLabs",
-"odds": -108,
-"play": "HOF -6.5"
-},
-{
-"at": "2026-12-21T23:48:40.716Z",
-"expert": "OldSchool0909",
-"odds": -110,
-"play": "HOF -6.5"
-}
-],
-"start": "2026-12-22T00:00:00Z"
-},
 "w:401925666|total|back": {
 "experts": [
 "Action CBB Model"
@@ -4390,102 +4141,6 @@
 }
 ],
 "start": "2026-12-22T23:00:00Z"
-},
-"w:401928392|spread|back": {
-"experts": [
-"OldSchool0909",
-"Mike Calabrese"
-],
-"game": "APP @ GRAM",
-"key": "401928392|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T01:33:59.001Z",
-"expert": "OldSchool0909",
-"odds": -136,
-"play": "APP -2.5"
-},
-{
-"at": "2026-12-21T08:35:28.298Z",
-"expert": "Mike Calabrese",
-"odds": 102,
-"play": "APP -4.5"
-}
-],
-"start": "2026-12-21T19:00:00Z"
-},
-"w:401928810|total|kmove": {
-"experts": [
-"Action CBB Model"
-],
-"game": "GB @ SDST",
-"key": "401928810|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T16:54:22.786Z",
-"expert": "Action CBB Model",
-"odds": -110,
-"play": "Over 144"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"w:401929194|ml|move": {
-"experts": [
-"Mike Calabrese",
-"Mjaybrod",
-"Ryan Minion",
-"The Pick Don"
-],
-"game": "UNM @ ORST",
-"key": "401929194|ml|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T08:39:34.685Z",
-"expert": "Mike Calabrese",
-"odds": -110,
-"play": "UNM -110"
-},
-{
-"at": "2026-12-21T18:17:15.576Z",
-"expert": "Mjaybrod",
-"odds": -119,
-"play": "UNM -119"
-},
-{
-"at": "2026-12-21T18:18:33.491Z",
-"expert": "Ryan Minion",
-"odds": -110,
-"play": "UNM -110"
-},
-{
-"at": "2026-12-21T23:27:35.228Z",
-"expert": "The Pick Don",
-"odds": -115,
-"play": "UNM -115"
-}
-],
-"start": "2026-12-22T01:00:00Z"
-},
-"w:401929194|spread|move": {
-"experts": [
-"Sam"
-],
-"game": "UNM @ ORST",
-"key": "401929194|spread|away",
-"live": false,
-"picks": [
-{
-"at": "2026-12-21T20:33:22.651Z",
-"expert": "Sam",
-"odds": -112,
-"play": "UNM -1.5"
-}
-],
-"start": "2026-12-22T01:00:00Z"
 }
 },
 "rule": "a tracker row on the same game, market (full-game spread / total / moneyline) and side as any Action expert's public pick (start within 2 h, team names match); tools/betting/consensus_log.py agree_hit",
@@ -4493,21 +4148,21 @@
 "bar": "collecting",
 "bar_n": 100,
 "clv_90": [
-0.82,
-3.16
+0.84,
+3.09
 ],
-"clv_avg_pts": 1.99,
-"clv_n": 25,
+"clv_avg_pts": 1.96,
+"clv_n": 26,
 "combo": "system_expert",
 "counted_in_record": false,
-"graded": 52,
-"instances": 56,
+"graded": 54,
+"instances": 58,
 "l": 19,
 "p": 0,
 "paper": true,
-"roi_pct": 20.5,
+"roi_pct": 23.2,
 "since": "2026-12-07",
-"units": 10.66,
-"w": 33
+"units": 12.53,
+"w": 35
 }
 }
