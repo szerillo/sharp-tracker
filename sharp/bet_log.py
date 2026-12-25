@@ -188,6 +188,30 @@ def mismatch(b):
                 and (b.get('flagged') or '') >= MISMATCH_FROM and f - p >= MISMATCH_PTS - 1e-9)
 
 
+UNMATCHED_FROM = '2026-12-25T12:00:00Z'
+UNMATCHED_WHY = 'game not matched to our schedule: no fair price and no check for signals against, so not a bet'
+def unmatched(b):
+    """12/25 (sharp tool check): a Polymarket sharp flag whose game never matched our schedule has no game id and no side, so the row
+    carries no fair price and nothing on the other side can be tagged on it (a Kalshi move against, a system against: the two things that
+    hold a flag). The board still called it a bet: 18 graded board bets since Oct 29 (4 in the last 30 days, 3 with our money on them),
+    mostly soccer 'end in a draw: No' markets and lower-division games; one was priced 89c (-826) ten minutes before kickoff. The soccer
+    rule is already 'no fair price on the row = no bet' at the placer. New rows only; a row that matches later is a bet again; a bet we
+    hold keeps its 'bet' call (board_status puts this in the note)."""
+    return bool(b.get('src') == 'sharp' and str(b.get('id') or '').startswith('p:') and (not b.get('event_id') or b.get('side') is None)
+                and (b.get('flagged') or '') >= UNMATCHED_FROM)
+
+
+PAST_250 = 250 / 350
+PAST_250_NOTE = 'flag price is past -250 and our fair price does not beat it: the -250 rule skips it (pings, auto-placement) unless the price comes back'
+def past_250(b):
+    """12/25 (sharp tool check): Sean's 12/17 rule is never a real bet of ours at an after-fee price worse than -250 unless our fair price
+    beats it. The placer follows it; the board said 'bet' with nothing on the row: 29 such game-line board bets in the last 30 days
+    (22 xch_homedog_fade; 18-11, -17% at the flag price). This is a NOTE on the row only: the call, the size and the
+    record are unchanged (changing them is a lane decision for Sean). Props and tennis have their own price rules and are left alone."""
+    p, f = b.get('price'), b.get('fair_at_flag')
+    return bool(p is not None and p > PAST_250 + 1e-9 and not (f is not None and f > p) and b.get('src') not in ('props', 'tennis') and not is_prop_market(b.get('market')))
+
+
 def bad_price(p, rule):
     return p is not None and (p > 0.95 or ('dog' in (rule or '') and p > 0.90))
 
@@ -400,6 +424,7 @@ def board_status(bets):
         if b.get('excluded') or b.get('lapsed'): st, why = 'dropped', b.get('excluded') or 'trigger lapsed'
         elif b.get('counted') is False: st, why = 'dropped', 'conflicting systems cancel'
         elif b['cat'] == 'watch' or (b.get('cat') or '').startswith('paper') or not b.get('size'): st, why = 'paper', 'paper or watch only: not a bet'   # 11/24 fix: paper rows carry a paper size; never 'bet'
+        elif unmatched(b): st, why = 'held', UNMATCHED_WHY      # 12/25: no game match = no fair, no against check
         elif b.get('src') == 'sharp':
             r = SAR.get(b['id'][2:]) if b['id'].startswith('p:') else None
             ag = [t.replace(' against', '') for t in HOLD_TAGS if t in tg] + (['Kalshi move'] if 'Kalshi move against' in tg and kalshi_blocks(st_) else [])
@@ -417,6 +442,7 @@ def board_status(bets):
         # so system rows the gate refused still showed as 'bet' (IND@PHI 1H u21.5, KC@CIN 1H u23.5). Same signal now holds the row here.
         elif str((b.get('ctx') or {}).get('kalshi_move', '')).lower() in ('against', 'opp', 'opposed') and kalshi_blocks(st_): st, why = 'held', 'Kalshi moved the other way'
         elif b.get('rule') in WIND_TAGS and st_ and (dt.datetime.fromisoformat(st_.replace('Z', '+00:00')) - NOW).total_seconds() > 12 * 3600: st, why = 'wait', 'wind rules wait until 12h before kickoff'
+        if st == 'bet' and past_250(b): why = (why + '; ' if why else '') + PAST_250_NOTE      # 12/25: a note, never the call
         if b.pop('_held_note', None):
             h = b['holding']; base = f"we hold this ({h.get('venue')} @ {h.get('price')}, {h.get('size')}u)"
             b['board_status'] = 'bet'; b.pop('held', None)            # a hold on the row is a note now, not the call

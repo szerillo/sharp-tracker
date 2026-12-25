@@ -674,6 +674,19 @@ def _skip(why):
     return None
 
 
+NO_PUCK_SPORTS = ('nfl', 'cfb', 'nba', 'cbb', 'wnba', 'wncaab')     # +-1.5 is an ordinary spread here, priced near even like any other
+def price_guard(sport, market, line, imp, fair):
+    """Why a fill at implied price `imp` is refused, or None. The two 11/7 rules: a main spread / total never prices past -150 / +150,
+    and never more than 8 points worse than fair. Puck lines and run lines (+-1.5) are exempt because their prices really are lopsided.
+    12/25 (sharp tool check): the exemption looked at the number alone, so a football or basketball spread of exactly 1.5 skipped both
+    rules: nfl_fade_fav_bye logged NFL +1.5 at 98c, 95c and 75c against fairs of 70c, 71c and 49c from thin exchange orders a week out
+    (5 of the 11 rows priced 12+ points over their own fair in the last 30 days). The exemption now needs a sport where 1.5 is the puck or run line."""
+    puck = market == 'spread' and line is not None and abs(line) == 1.5 and sport not in NO_PUCK_SPORTS
+    if market in ('spread', 'total', '1h_spread', '1h_total') and not puck and not (0.40 <= imp <= 0.60): return 'past -150/+150 on a main line'
+    if fair is not None and imp - fair > 0.08 and not puck: return 'more than 8 points worse than fair'
+    return None
+
+
 def paper_fill(conn, eq, ev, start, market, line, side, part, tag, stake, note, venue=None, min_h=None):
     LAST_SKIP[0] = None
     ttk = (N.parse_ts(start) - NOW).total_seconds() / 3600
@@ -690,9 +703,8 @@ def paper_fill(conn, eq, ev, start, market, line, side, part, tag, stake, note, 
     imp = b['cost']; price = N.prob_to_american(imp)
     # 11/7: a main spread / total never prices past -150 / +150 at a book; days out the only quote can be a thin exchange order (Novig 75c
     # on a CFB total a week ahead, Kalshi 98c). Refuse those and fill later at a real price. Puck lines / run lines (+-1.5) are exempt.
-    puck = market == 'spread' and line is not None and abs(line) == 1.5
-    if market in ('spread', 'total', '1h_spread', '1h_total') and not puck and not (0.40 <= imp <= 0.60): return _skip(f"best bettable price {price:+d} ({b['venue']}) is past -150/+150 on a main line")
-    if fr.get('fair') is not None and imp - fr['fair'] > 0.08 and not puck: return _skip(f"best bettable price {price:+d} ({b['venue']}) is more than 8 points worse than fair")
+    why_ = price_guard(getattr(eq, 'sport', None), market, line, imp, fr.get('fair'))
+    if why_: return _skip(f"best bettable price {price:+d} ({b['venue']}) is {why_}")
     row = dict(fill_id=uuid.uuid4().hex[:12], ts_utc=NOW_S, event_id=ev, start_utc=start, market=market, mclass='game', participant=part, player_name=None,
                line=line, side=side, venue=b['venue'], price_american=price, price_decimal=round(1 / imp, 4), implied=round(imp, 5), stake=stake,
                rule_tag=f'paper:{tag}', fair_at_fill=round(fr['fair'], 5) if fr['fair'] is not None else None, fair_at_fill_status=fr['status'],
