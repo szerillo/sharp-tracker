@@ -1,5 +1,5 @@
 {
- "built": "2026-12-25T16:35:19Z",
+ "built": "2026-12-25T16:43:09Z",
  "rows": [
   {
    "cond": "0x0123720170f7e109f30ccb73a3021cc237000000000000000000000000000000",
@@ -46,6 +46,47 @@
    "books": null
   },
   {
+   "cond": "0x01074ff577d6962641134bf85019fea50f000000000000000000000000000000",
+   "slug": "nfl-gb-chi-2026-12-25",
+   "title": "Packers vs. Bears",
+   "mtype": "spread",
+   "start": "2026-12-25T18:00:00Z",
+   "bet": "Packers -3.5",
+   "side": "Packers",
+   "flagged": "2026-12-25T16:36:52Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3100,
+   "paid": 0.26,
+   "ask": 0.27,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-gb-chi-2026-12-25",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873141",
+   "sport": "nfl",
+   "league": null,
+   "away": "GB",
+   "home": "CHI",
+   "away_name": "Green Bay Packers",
+   "home_name": "Chicago Bears",
+   "game_start": "2026-12-25T18:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
    "slug": "nba-phi-lal-2026-12-25",
    "title": "76ers vs. Lakers",
@@ -61,7 +102,7 @@
    "best_rank": 104,
    "usd": 2646,
    "paid": 0.49,
-   "ask": 0.51,
+   "ask": 0.52,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-lal-2026-12-25",
    "other": null,
@@ -281,7 +322,7 @@
      "Novig": 0.4675,
      "Kalshi": 0.4874
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -330,7 +371,7 @@
      "DK": 0.6564,
      "FD": 0.6644
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -379,7 +420,7 @@
      "FD": 0.5349,
      "Kalshi": 0.5375
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -399,7 +440,7 @@
    "best_rank": 31,
    "usd": 746,
    "paid": 0.54,
-   "ask": 0.58,
+   "ask": 0.59,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-bre-2026-12-26",
    "other": null,
@@ -428,7 +469,7 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -475,7 +516,7 @@
      "Novig": 0.6667,
      "Kalshi": 0.6757
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -522,7 +563,7 @@
      "Novig": 0.4223,
      "Kalshi": 0.4269
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -572,7 +613,7 @@
      "Novig": 0.5774,
      "Kalshi": 0.6069
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   },
@@ -765,7 +806,7 @@
      "Caesars": 0.6063,
      "FD": 0.6063
     },
-    "age_min": 87.9,
+    "age_min": 95.8,
     "stale": true
    }
   }
@@ -831,6 +872,14 @@
     "best_rank": 143,
     "usd": 11115
    }
+  },
+  "401909097:nba_momentum:total": {
+   "with": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 6865
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -865,6 +914,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 1500
+   }
+  },
+  "401909097|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 6865
    }
   },
   "401909099|ml": {
