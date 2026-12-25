@@ -24,11 +24,16 @@ jobs:
           n=$(printf '%s\n' '^origin/main' HEAD | git pack-objects --revs --thin --stdout -q | wc -c)
           { echo "pack that would be pushed: $n bytes; commits ahead $(git rev-list --count origin/main..HEAD)"; git diff --name-status origin/main HEAD; } > /tmp/check.txt
           python3 -I - >> /tmp/check.txt <<'P'
-          import subprocess as S
+          import collections, gzip, subprocess as S
           r = lambda *a: S.run(['git', *a], capture_output=True).stdout
+          mb = r('merge-base', 'origin/main', 'HEAD').decode().strip()
+          print('based on newest main:', mb == r('rev-parse', 'origin/main').decode().strip())
           for f in r('diff', '--name-only', 'origin/main', 'HEAD').decode().split():
               a, b = r('show', 'origin/main:' + f), r('show', 'HEAD:' + f)
-              print(f, len(a), '->', len(b), 'old bytes kept' if b.startswith(a) else 'REWRITTEN')
+              if '.jsonl' not in f: print(f, len(a), '->', len(b), 'state file'); continue
+              if f.endswith('.gz'): a, b = gzip.decompress(a) if a else a, gzip.decompress(b)
+              A, B = collections.Counter(a.splitlines()), collections.Counter(b.splitlines())
+              print(f, 'rows', sum(A.values()), '->', sum(B.values()), '| rows on main missing from ours:', sum((A - B).values()))
           P
           C
       # 12/24: sparse checkout, same method as the lines job below (12/23). The full 5.2 GB tree took 2.6 min (median) to 4.7 min to check
@@ -64,7 +69,12 @@ jobs:
       - run: python3 loggers/mlb/game_lines.py || true
       - run: python3 loggers/mlb/kalshi_props.py || true
       - run: python3 loggers/mlb/novig.py || true
-      - run: python3 loggers/mlb/an_props.py || true
+      # 12/24: takes about 95 s (retry waits when Action Network has no MLB slate). Runs next to the Polymarket / Novig catalog / weather steps,
+      # which use other sites and other files; the wait step below collects it before the tennis step (the next Action Network caller).
+      - name: MLB props at Action Network (in the background)
+        run: |
+          nohup timeout 420 python3 loggers/mlb/an_props.py > "$RUNNER_TEMP/an_props.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/an_props.pid"
       - run: python3 loggers/mlb/pinnacle_props.py || true
       - name: Polymarket (Gamma + CLOB books + public trades; every sport tag, games inside 36h)
         timeout-minutes: 5          # 11/6: a slow step must never keep the commit from running
@@ -85,6 +95,8 @@ jobs:
         continue-on-error: true
         run: |
           if [ "$(date -u +%M)" -lt 20 ]; then python3 loggers/nfl/mos.py || true; fi
+      - name: wait for the MLB props
+        run: timeout 430 tail --pid="$(cat "$RUNNER_TEMP/an_props.pid")" -f /dev/null || true; cat "$RUNNER_TEMP/an_props.log"
       - name: tennis lines (Pinnacle, Kalshi, Novig; match, first set, games)
         timeout-minutes: 3
         continue-on-error: true
@@ -117,93 +129,46 @@ jobs:
       - name: report
         if: always()
         run: |
-          echo "::notice title=commit check::$( (cat /tmp/check.txt; echo; git count-objects -vH; du -sh .git .) | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
-  after_snap_trace:      # same checkout, scripts under strace: any tracked file they look for and do not find = a hole in the pattern
-    needs: after_snap
-    if: always()
+          echo "::notice title=commit check::$( (cat /tmp/check.txt; echo; cat $RUNNER_TEMP/an_props.log; git count-objects -vH; du -sh .git .) | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
+  after_tests:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
-      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
-    timeout-minutes: 20
     steps:
-      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
-        id: sparse
-        run: |
-          {
-            echo 'pat<<EOF_PAT'
-            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
-              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
-              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
-              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
-              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
-            for o in -1 0 1; do
-              d=$(TZ=America/New_York date -d "$o day" +%F)
-              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
-            done
-            echo 'EOF_PAT'
-          } >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-        timeout-minutes: 5
+        timeout-minutes: 8
         with:
-          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
-          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout: |
+            /*
+            !/data/oddsapi/
+            !/data/archive/
+            !/data/*/ticks/
+            !/data/*/ticks5/
+            !/data/*/ticks_px/
+            !/data/*/live/
+            !/data/*/weather/
+            !/data/novig/trades5/
+            !/data/novig/daily/
+            !/data/novig/catalog/
+            !/data/kalshi/trades5/
+            !/data/kalshi/trades5_soft/
+            !/data/tennis/poly_hist/
+            !/data/tennis/kalshi_hist/
+            !/data/tennis/ta/
+            !/data/mma/oddsapi_live.jsonl
+            !/data/polymarket/_markets.json
+            !/data/state/closes.jsonl.gz
+            !/data/state/offers_paper.jsonl
+            !/data/state/parlays_paper.jsonl
           sparse-checkout-cone-mode: false
-      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
-        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
+          filter: blob:none
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - run: sudo apt-get install -y -q strace >/dev/null; pip install -q cryptography
-      - name: run
-        run: |
-          cat > /tmp/snap <<'L'
-          loggers/mlb/game_lines.py
-          loggers/mlb/kalshi_props.py
-          loggers/mlb/novig.py
-          loggers/mlb/an_props.py
-          loggers/mlb/pinnacle_props.py
-          loggers/polymarket.py
-          loggers/novig_catalog.py
-          loggers/nfl/weather.py
-          loggers/nfl/weather.py --sport cfb
-          loggers/msw_weather.py --sport nfl
-          loggers/msw_weather.py --sport cfb
-          loggers/nfl/mos.py
-          loggers/tennis_lines.py
-          -m sharp.fetch_health gate --job prices-snap
-          -m sharp.fetch_health check --job prices-snap
-          L
-          i=0
-          while IFS= read -r c <&3; do
-            i=$((i+1)); t=$(date +%s)
-            timeout 480 strace -f -y -s 400 -e trace=%file -o /tmp/tr.$i python3 $c > /tmp/out.$i 2>&1; rc=$?
-            echo "$(( $(date +%s) - t ))s rc=$rc | $c | $(tail -n 1 /tmp/out.$i | cut -c1-200)" >> /tmp/summary
-          done 3< /tmp/snap
-          cat > /tmp/holes.py <<'P'
-          import glob, os, re, subprocess
-          W = os.environ['GITHUB_WORKSPACE']; miss, dirs = set(), set()
-          for f in glob.glob('/tmp/tr.*'):
-              for l in open(f, errors='replace'):
-                  if 'execve(' in l or W not in l: continue
-                  b = re.search(r'AT_FDCWD<([^>]+)>', l) or re.search(r'at\d?\(\d+<([^>]+)>', l); b = b.group(1) if b else W
-                  for q in re.findall(r'"((?:[^"\\]|\\.)*)"', l):
-                      p = os.path.normpath(os.path.join(b, q))
-                      if p.startswith(W + '/'):
-                          if 'ENOENT' in l: miss.add(p[len(W) + 1:])
-                          elif 'O_DIRECTORY' in l: dirs.add(p[len(W) + 1:])
-          skipped = [x[2:] for x in subprocess.run(['git', 'ls-files', '-t'], capture_output=True, text=True).stdout.splitlines() if x.startswith('S ')]
-          first = set(open(os.environ['RUNNER_TEMP'] + '/sparse_skipped.txt').read().split('\n')) | set(skipped)
-          par = {'/'.join(x.split('/')[:i]) for x in first if x for i in range(1, x.count('/') + 1)}
-          print('looked for, on main, NOT checked out (must be empty):', sorted(miss & first))
-          print('folders looked for that are only on main (must be empty):', sorted(x for x in miss & par if not os.path.isdir(W + '/' + x)))
-          print('folders listed that are only partly checked out:', sorted(d for d in dirs if d.startswith('data') and any(x.startswith(d + '/') for x in first)))
-          print('all missing lookups under data/:', sorted(x for x in miss if x.startswith('data'))[:40])
-          P
-          python3 -I /tmp/holes.py >> /tmp/summary; git status --porcelain -uall >> /tmp/summary
-          echo "::notice title=after trace::$(sed 's/%/%25/g' /tmp/summary | awk '{printf "%s%%0A",$0}')"
+      - run: pip install -q numpy pandas
+      - run: |
+          python3 -W ignore -m unittest discover -s tests -v > /tmp/o 2>&1; echo rc=$? >> /tmp/o
+          echo "::notice title=tests::$(grep -E "skipped '|^Ran |^(FAIL|ERROR):|^rc=|^OK|^FAILED" /tmp/o | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')"
   timing:      # checkout only, one after another
     runs-on: ubuntu-latest
-    strategy: {max-parallel: 2, matrix: {n: [1, 2, 3]}}
+    strategy: {max-parallel: 2, matrix: {n: [1, 2, 3, 4, 5]}}
     steps:
       - name: sparse checkout pattern (code + the files the snap loggers read or append to)
         id: sparse
@@ -261,5 +226,5 @@ jobs:
           sparse-checkout-cone-mode: false
           filter: blob:none
       - uses: actions/setup-python@v5
-        with: {python-version: '3.12', cache: pip, cache-dependency-path: .github/workflows/tests.yml}
+        with: {python-version: '3.12'}
       - run: pip install -q numpy pandas
