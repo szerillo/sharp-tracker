@@ -293,6 +293,18 @@ def inside_fair(a, vp):
     return a < fair_
 
 
+def fill_inside_fair(rows, paper):
+    """Already-logged flags: keep the inside-fair read from when they were logged (the paper row), else read the board now, under the same
+    age limit (12/25 review: without it the badge a stale board was refused at the flag came back on the next run, 5 minutes later)."""
+    PF = {p['cond']: p for p in paper}
+    for row in rows:
+        if 'inside_fair' in row: continue
+        pr = PF.get(row.get('cond'))
+        if pr and pr.get('inside_fair') is not None: row['inside_fair'] = pr['inside_fair']; row['fair_board'] = (pr.get('venues') or {}).get('fair'); continue
+        vp = venue_prices(row) if row.get('event_id') and row.get('side_std') else None
+        row['fair_board'] = (vp or {}).get('fair'); row['inside_fair'] = inside_fair(row.get('ask') or row.get('price'), vp)
+
+
 def venue_quotes(p):
     """Venue prices a paper row may be graded at: none when the board they came from was stale at the flag (12/25). DK is left out (low limits)."""
     v = p.get('venues') or {}
@@ -478,14 +490,7 @@ def main():
                n_venue=len(GV), units_venue=round(sum(p['u_venue'] for p in GV), 2), clv_venue=avg(GV, 'clv_venue'), clv_poly_same=avg(GV, 'clv'))
     map_rows(rows)
     conflicts(rows)
-    # already-logged flags: keep the inside-fair read from when they were logged (the paper row), else read the board now
-    PF = {p['cond']: p for p in paper}
-    for row in rows:
-        if 'inside_fair' in row: continue
-        pr = PF.get(row.get('cond'))
-        if pr and pr.get('inside_fair') is not None: row['inside_fair'] = pr['inside_fair']; row['fair_board'] = (pr.get('venues') or {}).get('fair'); continue
-        vp = venue_prices(row) if row.get('event_id') and row.get('side_std') else None; fair_ = (vp or {}).get('fair'); a_ = row.get('ask') or row.get('price')
-        row['fair_board'] = fair_; row['inside_fair'] = (a_ < fair_) if (fair_ is not None and a_ is not None) else None
+    fill_inside_fair(rows, paper)
     for r in rows: r['books'] = venue_prices(r) if r['status'] == 'live' else None     # best Novig / Kalshi / FD / Caesars / DK now (11/2)
     alerts(rows)
     BE = by_event(F)

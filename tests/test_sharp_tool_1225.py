@@ -54,13 +54,19 @@ class Unmatched(unittest.TestCase):
         sysrow = lambda **k: dict(dict(id='s:x', src='system', cat='lean C', size=0.25, start=LATER, tags=[], rule='xch_homedog_fade', event_id='401', side='away', market='ml', flagged='2026-12-26T13:40:00Z'), **k)
         r = sysrow(price=0.75562, fair_at_flag=0.7497); st, why = self.call(r); self.assertEqual(st, 'bet'); self.assertIn('-250 rule skips it', why); self.assertEqual(r['size'], 0.25)
         self.assertEqual(self.call(sysrow(price=0.75562, fair_at_flag=0.78)), ('bet', ''))        # our fair beats the price: the rule allows it
-        self.assertEqual(self.call(sysrow(price=0.7142, fair_at_flag=0.70)), ('bet', ''))          # -250 itself is fine
+        for p in (0.7142, 0.7143, 0.71429): self.assertEqual(self.call(sysrow(price=p, fair_at_flag=0.70)), ('bet', ''), p)          # -250 itself is fine, as stored
+        self.assertIn('-250 rule skips it', self.call(sysrow(price=0.7151, fair_at_flag=0.70))[1])          # -251
         self.assertEqual(self.call(sysrow(price=0.52, fair_at_flag=0.50)), ('bet', ''))
         st, why = self.call(sysrow(price=0.80, fair_at_flag=None)); self.assertIn('-250 rule skips it', why)      # no fair = nothing beats the price
         st, why = self.call(sysrow(price=0.80, fair_at_flag=0.79, ctx=dict(kalshi_move='against'))); self.assertEqual(st, 'held'); self.assertNotIn('-250', why)      # only a bet row gets the note
         self.assertFalse(B.past_250(dict(src='props', market='prop_threes', price=0.80))); self.assertFalse(B.past_250(dict(src='tennis', market='ml', price=0.80)))
         st, why = self.call(flag(event_id='401', side='home', price=0.892, fair_at_flag=None, tags=['bet back against']))
         self.assertEqual(st, 'bet'); self.assertTrue(why.startswith('shown, not a hold: bet back against; flag price is past -250'))
+
+
+    def test_no_minus_250_note_on_a_bet_we_hold(self):
+        st, why = self.call(flag(event_id='401', side='home', price=0.80), placed=dict(id='f:1', match='p:0xabc', venue='Novig', price=0.77, size=0.25, placed='2026-12-26'))
+        self.assertEqual(st, 'bet'); self.assertIn('we hold this', why); self.assertNotIn('-250', why)
 
 
 class StaleBoard(unittest.TestCase):
@@ -83,6 +89,16 @@ class StaleBoard(unittest.TestCase):
         for m in (46, 67, 640):
             v = self.live(m); self.assertTrue(v['stale'], m); self.assertEqual(v['q']['Novig'], 0.565)      # the prices stay on the row, with their age
             self.assertIsNone(SL.inside_fair(0.55, v)); self.assertEqual(SL.venue_quotes(dict(venues=v)), {})
+
+    def test_the_badge_does_not_come_back_on_the_next_run(self):
+        now = NOW.timestamp(); saved = (SL.NOW, dict(SL._BOARD)); SL.NOW = now
+        try:
+            for m, want in ((20, True), (46, None), (640, None)):
+                SL._BOARD.clear(); SL._BOARD['nba'] = self.board(dt.datetime.fromtimestamp(now - 60 * m, dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+                row = dict(self.ROW, cond='0x1', ask=0.55); SL.fill_inside_fair([row], [dict(cond='0x1', inside_fair=None)]); self.assertIs(row['inside_fair'], want, m)
+            row = dict(self.ROW, cond='0x1', ask=0.55); SL.fill_inside_fair([row], [dict(cond='0x1', inside_fair=False, venues=dict(fair=0.5))]); self.assertIs(row['inside_fair'], False)      # the read at the flag is kept
+        finally: SL.NOW = saved[0]; SL._BOARD.clear(); SL._BOARD.update(saved[1])
+        self.assertIn('fill_inside_fair(rows, paper)', inspect.getsource(SL.main))
 
     def test_unreadable_time_is_stale(self):
         self.assertEqual(SL.board_age(None), (None, True)); self.assertEqual(SL.board_age('soon'), (None, True))
