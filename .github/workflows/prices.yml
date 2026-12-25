@@ -50,7 +50,12 @@ jobs:
       - run: python3 loggers/mlb/game_lines.py || true
       - run: python3 loggers/mlb/kalshi_props.py || true
       - run: python3 loggers/mlb/novig.py || true
-      - run: python3 loggers/mlb/an_props.py || true
+      # 12/24: takes about 95 s (retry waits when Action Network has no MLB slate). Runs next to the Polymarket / Novig catalog / weather steps,
+      # which use other sites and other files; the wait step below collects it before the tennis step (the next Action Network caller).
+      - name: MLB props at Action Network (in the background)
+        run: |
+          nohup timeout 420 python3 loggers/mlb/an_props.py > "$RUNNER_TEMP/an_props.log" 2>&1 &
+          echo $! > "$RUNNER_TEMP/an_props.pid"
       - run: python3 loggers/mlb/pinnacle_props.py || true
       - name: Polymarket (Gamma + CLOB books + public trades; every sport tag, games inside 36h)
         timeout-minutes: 5          # 11/6: a slow step must never keep the commit from running
@@ -71,6 +76,8 @@ jobs:
         continue-on-error: true
         run: |
           if [ "$(date -u +%M)" -lt 20 ]; then python3 loggers/nfl/mos.py || true; fi
+      - name: wait for the MLB props
+        run: timeout 430 tail --pid="$(cat "$RUNNER_TEMP/an_props.pid")" -f /dev/null || true; cat "$RUNNER_TEMP/an_props.log"
       - name: tennis lines (Pinnacle, Kalshi, Novig; match, first set, games)
         timeout-minutes: 3
         continue-on-error: true
