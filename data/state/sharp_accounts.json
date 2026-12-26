@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T00:41:48Z",
+ "built": "2026-12-26T01:09:37Z",
  "rows": [
   {
    "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
@@ -172,7 +172,7 @@
    "best_rank": 104,
    "usd": 134,
    "paid": 0.22,
-   "ask": 0.26,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-okc-min-2026-12-25",
    "other": null,
@@ -280,8 +280,8 @@
      "Kalshi": 0.6463,
      "DK": 0.6491
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
   },
   {
@@ -319,7 +319,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5039,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-26T00:13:16Z",
     "fair": 0.5039,
@@ -329,8 +329,8 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
   },
   {
@@ -368,7 +368,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5805,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-26T00:13:16Z",
     "fair": 0.5805,
@@ -378,8 +378,8 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
   },
   {
@@ -398,7 +398,7 @@
    "best_rank": 104,
    "usd": 664,
    "paid": 0.47,
-   "ask": 0.64,
+   "ask": 0.58,
    "status": "live",
    "link": "https://polymarket.us/event/nba-por-was-2026-12-26",
    "other": null,
@@ -436,7 +436,7 @@
    "best_rank": 104,
    "usd": 315,
    "paid": 0.605,
-   "ask": 0.64,
+   "ask": 0.65,
    "status": "live",
    "link": "https://polymarket.us/event/nba-cha-atl-2026-12-26",
    "other": null,
@@ -463,8 +463,8 @@
      "Novig": 0.642,
      "Kalshi": 0.6561
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
   },
   {
@@ -513,9 +513,47 @@
      "Novig": 0.5873,
      "Kalshi": 0.6069
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
+  },
+  {
+   "cond": "0x013571678c9b0f2701e47f4b36abc6cfe7000000000000000000000000000000",
+   "slug": "nba-cha-mia-2026-12-27",
+   "title": "Hornets vs. Heat",
+   "mtype": "ml",
+   "start": "2026-12-27T23:00:00Z",
+   "bet": "Heat ML",
+   "side": "Heat",
+   "flagged": "2026-12-25T06:24:05Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 195,
+   "paid": 0.69,
+   "ask": 0.69,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-cha-mia-2026-12-27",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910197",
+   "sport": "nba",
+   "league": null,
+   "away": "CHA",
+   "home": "MIA",
+   "away_name": "Charlotte Hornets",
+   "home_name": "Miami Heat",
+   "game_start": "2026-12-27T23:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x0186080780e092f5c47099afa45bdb3e8f000000000000000000000000000000",
@@ -621,7 +659,7 @@
    "best_rank": 104,
    "usd": 464,
    "paid": 0.37,
-   "ask": 0.37,
+   "ask": 0.39,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
    "other": null,
@@ -657,8 +695,8 @@
      "Kalshi": 0.3761,
      "Novig": 0.377
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
   },
   {
@@ -715,56 +753,9 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 28.5,
-    "stale": false
+    "age_min": 56.4,
+    "stale": true
    }
-  },
-  {
-   "cond": "0x013571678c9b0f2701e47f4b36abc6cfe7000000000000000000000000000000",
-   "slug": "nba-cha-mia-2026-12-27",
-   "title": "Hornets vs. Heat",
-   "mtype": "ml",
-   "start": "2026-12-27T23:00:00Z",
-   "bet": "Heat ML",
-   "side": "Heat",
-   "flagged": "2026-12-25T06:24:05Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 195,
-   "paid": 0.69,
-   "ask": 0.66,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-cha-mia-2026-12-27",
-   "other": null,
-   "kalshi_against": {
-    "move": 5.5,
-    "now": 37.5,
-    "state": "held"
-   },
-   "logged": true,
-   "event_id": "401910197",
-   "sport": "nba",
-   "league": null,
-   "away": "CHA",
-   "home": "MIA",
-   "away_name": "Charlotte Hornets",
-   "home_name": "Miami Heat",
-   "game_start": "2026-12-27T23:00Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
   }
  ],
  "record": {
@@ -782,7 +773,7 @@
     "clv": -0.01
    }
   },
-  "n": 932,
+  "n": 933,
   "won": 463,
   "units": -15.15,
   "by_grade": {
@@ -799,14 +790,14 @@
     "clv": -0.81
    },
    "watch": {
-    "n": 140,
+    "n": 141,
     "won": 69,
     "units": -2.09,
-    "clv": -0.12
+    "clv": -0.09
    }
   },
-  "units_1u": -17.16,
-  "clv": -0.17,
+  "units_1u": -18.16,
+  "clv": -0.16,
   "n_venue": 522,
   "units_venue": -6.01,
   "clv_venue": 0.86,
@@ -826,20 +817,6 @@
     "n": 1,
     "best_rank": 49,
     "usd": 1500
-   }
-  },
-  "401909100|total": {
-   "under": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 760
-   }
-  },
-  "401909100|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 3732
    }
   },
   "401909101|ml": {
