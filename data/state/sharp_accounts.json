@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T01:50:29Z",
+ "built": "2026-12-26T01:58:14Z",
  "rows": [
   {
    "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
@@ -277,7 +277,7 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 45.1,
+    "age_min": 52.9,
     "stale": true
    }
   },
@@ -326,7 +326,7 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 45.1,
+    "age_min": 52.9,
     "stale": true
    }
   },
@@ -411,7 +411,7 @@
      "Novig": 0.6469,
      "Kalshi": 0.6561
     },
-    "age_min": 45.1,
+    "age_min": 52.9,
     "stale": true
    }
   },
@@ -461,7 +461,7 @@
      "Novig": 0.5873,
      "Kalshi": 0.6069
     },
-    "age_min": 45.1,
+    "age_min": 52.9,
     "stale": true
    }
   },
@@ -502,6 +502,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01e5b3d190e6e0cc258856319c94640d3c000000000000000000000000000000",
+   "slug": "nba-phx-dal-2026-12-26",
+   "title": "Suns vs. Mavericks",
+   "mtype": "ml",
+   "start": "2026-12-27T01:00:00Z",
+   "bet": "Suns ML",
+   "side": "Suns",
+   "flagged": "2026-12-25T23:24:22Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 464,
+   "paid": 0.37,
+   "ask": 0.41,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910193",
+   "sport": "nba",
+   "league": null,
+   "away": "PHX",
+   "home": "DAL",
+   "away_name": "Phoenix Suns",
+   "home_name": "Dallas Mavericks",
+   "game_start": "2026-12-27T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-26T01:05:21Z",
+    "fair": null,
+    "q": {
+     "Kalshi": 0.3761,
+     "Novig": 0.377
+    },
+    "age_min": 52.9,
+    "stale": true
+   }
   },
   {
    "cond": "0x016cffa93eb1ac4a569c5ce9f3b14cb645000000000000000000000000000000",
@@ -678,7 +725,7 @@
    "best_rank": 40,
    "usd": 5110,
    "paid": 0.6,
-   "ask": 0.61,
+   "ask": 0.6,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-gsw-2026-12-25",
    "other": {
@@ -687,7 +734,7 @@
     "usd": 8010,
     "first": "2026-12-26T01:48:55Z"
    },
-   "exit_bid": 0.6,
+   "exit_bid": 0.59,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401909101",
@@ -751,62 +798,6 @@
    "books": null
   },
   {
-   "cond": "0x01e5b3d190e6e0cc258856319c94640d3c000000000000000000000000000000",
-   "slug": "nba-phx-dal-2026-12-26",
-   "title": "Suns vs. Mavericks",
-   "mtype": "ml",
-   "start": "2026-12-27T01:00:00Z",
-   "bet": "Suns ML",
-   "side": "Suns",
-   "flagged": "2026-12-25T23:24:22Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 464,
-   "paid": 0.37,
-   "ask": 0.41,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
-   "other": null,
-   "kalshi_against": {
-    "move": 5.0,
-    "now": 64.5,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401910193",
-   "sport": "nba",
-   "league": null,
-   "away": "PHX",
-   "home": "DAL",
-   "away_name": "Phoenix Suns",
-   "home_name": "Dallas Mavericks",
-   "game_start": "2026-12-27T01:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-26T01:05:21Z",
-    "fair": null,
-    "q": {
-     "Kalshi": 0.3761,
-     "Novig": 0.377
-    },
-    "age_min": 45.1,
-    "stale": true
-   }
-  },
-  {
    "cond": "0x01637a892feef949402cd59822d9f35307000000000000000000000000000000",
    "slug": "nfl-tb-atl-2026-12-27",
    "title": "Buccaneers vs. Falcons",
@@ -860,7 +851,7 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 45.1,
+    "age_min": 52.9,
     "stale": true
    }
   }
