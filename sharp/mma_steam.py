@@ -11,7 +11,7 @@ open for an event is Pinnacle's first appearance, found once per new event by st
 Price for the bet: best US book in the snapshot (no BetMGM) or Kalshi / Novig from our ticks, whichever is cheaper.
 Paper log data/mma/steam_paper.jsonl, graded from ESPN (data/mma/schedule.json winner flags, then data/state/hist_schedule.json) ->
 data/mma/steam_graded.json. View: data/state/mma_steam.json (rows, record)."""
-import os, sys, json, glob, gzip, math, re, unicodedata, datetime as dt, urllib.request
+import os, sys, json, glob, gzip, itertools, math, re, unicodedata, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import constants as C   # 12/2: Novig taker fee
 MD = os.path.join(ROOT, 'data', 'mma'); LIVE = os.path.join(MD, 'oddsapi_live.jsonl'); OPEN = os.path.join(MD, 'oddsapi_open.json')
@@ -30,6 +30,15 @@ def same(a, b):
     """Fighter names match when the last tokens agree and a first token agrees (Odds API 'Jon Jones' vs ESPN 'Jonathan Jones' fails; rare)."""
     A, B = norm(a), norm(b)
     return bool(A and B) and A[-1] == B[-1] and (A[0] == B[0] or A[0][:3] == B[0][:3])
+
+
+def same_written(a, b):
+    """12/26: one source writes the whole name as one word, in either order (Odds API 'Heili Alateng', ESPN 'Alatengheili'). GRADING ONLY:
+    flagging keeps same(), so this can never change which fights are flagged."""
+    A, B = norm(a), norm(b)
+    if same(a, b): return True
+    if len(A) > len(B): A, B = B, A
+    return len(A) == 1 and len(B) in (2, 3) and any(A[0] == ''.join(x) for x in itertools.permutations(B))
 
 
 def get(url):
@@ -213,6 +222,10 @@ def main():
             for h in H.values():
                 if h.get('winner') and ((same(h.get('p1'), p['fav_name']) and same(h.get('p2'), p['dog_name'])) or (same(h.get('p2'), p['fav_name']) and same(h.get('p1'), p['dog_name']))):
                     won = same(h['winner'], p['fav_name']); break
+        if won is None:      # 12/26: Juan Diaz over Alatengheili (UFC 334) sat ungraded for 6 weeks on a one-word name; same card only (2 days)
+            m = [h for h in H.values() if h.get('winner') and h.get('start') and abs((ts(h['start']) - ts(p['start'])).total_seconds()) <= 2 * 86400
+                 and any(same_written(h.get(x), p['fav_name']) and same_written(h.get(y), p['dog_name']) for x, y in (('p1', 'p2'), ('p2', 'p1')))]
+            if len(m) == 1: won = same_written(m[0]['winner'], p['fav_name'])
         if won is None: continue
         graded.append(dict(p, won=won, pnl=round((1 - p['price']) / p['price'] if won else -1.0, 3)))
     json.dump(graded, open(GRADED, 'w'), separators=(',', ':'))
