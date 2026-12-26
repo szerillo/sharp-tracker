@@ -275,7 +275,7 @@
   </div>
   <div id="view"></div>
 </div>
-<script src="portal/act_now.js?v=1220"></script>
+<script src="portal/act_now.js?v=1225"></script>
 <script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -1341,11 +1341,13 @@ function renderToday() {
   const plOutc = (r, o) => r.scratched === true ? {...o, gone: true, size: '', status: ['gone', 'Scratched: ' + (r.scratch_why || 'Kalshi moved against this player\'s line')],
       sub: o.sub + ' · <b>scratched, not in the record</b>', why: o.why + `<div class="small">${esc(r.scratch_why || '')}. Kept on paper so the scratch rule can be graded.</div>`}
     : r.not_fillable === true ? {...o, sub: o.sub + ' · <b>not fillable so far, not in the record</b>', why: o.why + `<div class="small">${esc(r.not_fillable_why || '')}. A fill later still counts.</div>`} : o;
+  // 12/25 (Sean 12/24, review r3): NHL assists are shown with their filters and never bet. Same test as the action view (portal/act_now.js).
+  const plTrack = r => !!(window.ActNow && ActNow.watchOnly && ActNow.watchOnly({lane: r.lane, market: r.market, sport: r.sport, key: r.key}));
   const plRow = r => { const PLr = window._PL && window._PL.record;
     if (r.rule === 'outlier book') return plOutRow(r);
     if (r.rule === 'anytime td') return plTdRow(r);
     return sRow(plOutc(r, {id: `pl|${r.key}`, mk: 'prop|' + r.key, tier: 'C', flagged: r.flagged || r.ts, ev: r.espn, side: (r.side || 'under'), start: r.start, sportLabel: (r.sport || '').toUpperCase(), game: esc(r.game), bet: `${esc(r.player)} ${esc(r.side || 'under')} ${r.line} ${PLN[r.market] || r.market}`, sub: `Player prop · price gap at ${VS(r.book)}, ${plLive(r) ? 'tier C' : 'paper'}`,
-      gone: !plLive(r), status: plLive(r) ? null : ['gone', 'Paper: prop price-gap lean, no units until it has a forward record'], size: plLive(r) ? unitText(r.size_u ? UNIT * r.size_u : SLIP.small, 1 / r.price) : '', price: `<b>${toAm(1 / r.price)}</b> <span class="small dim">${VS(r.book)}</span>`, link: '',
+      gone: !plLive(r) || plTrack(r), status: plTrack(r) ? ['gone', 'tracking, not bet'] : plLive(r) ? null : ['gone', 'Paper: prop price-gap lean, no units until it has a forward record'], size: plLive(r) && !plTrack(r) ? unitText(r.size_u ? UNIT * r.size_u : SLIP.small, 1 / r.price) : '', price: `<b>${toAm(1 / r.price)}</b> <span class="small dim">${VS(r.book)}</span>`, link: '',
       why: `${VS(r.book)} ${esc(r.side || 'under')} ${toAm(1 / r.price)} vs Pinnacle's no-vig ${(100 * r.fair).toFixed(1)}% (${r.ev > 0 ? '+' : ''}${r.ev}% EV); Pinnacle ${esc(r.side || 'under')} ${toAm(1 / ((r.side === 'over' ? r.pin_over : r.pin_under) || r.price))}${r.recheck_text ? `<div class="small">${esc(r.recheck_text)}</div>` : ''}`,
       rec: lbl('Backtest', ({player_threes: 'NBA threes unders at FD/Caesars/DK 2023-26: 1087-938, +8.2%, 4 of 4 seasons', player_total_saves: 'NHL saves unders 99-54 (+24.9%)', player_shots_on_goal: 'NHL shots-on-goal unders 1098-1075 (+5.3%)', player_assists: 'NHL assists, Shin EV 4%+: 247 bets, +14.6% (all gaps 654, +10.4%)'})[r.market] || 'see lane notes') + ' ' + trkLblM(r.market, (() => { const x = PLr && PLr.by_market && PLr.by_market[r.market]; return x && x.n ? `${x.won}-${x.lost}, ${x.units > 0 ? '+' : ''}${x.units}u (this stat)` : (PLr && PLr.by_market ? 'no graded picks yet (this stat)' : 'per-stat record pending'); })()) + (PLr && PLr.clv && PLr.clv.n ? ' ' + lbl('Closing line', `beat Pinnacle's close on ${PLr.clv.beat} of ${PLr.clv.n}, average ${PLr.clv.avg > 0 ? '+' : ''}${PLr.clv.avg} pts`) : ''),
       detail: facts([['Rule', 'Prop price gap (docs/props_2026-11-06.md, 11/8 update): FD, Caesars or DK price the under better than Pinnacle\'s no-vig fair at the same line, inside an hour of the start; NBA threes need 4%+ EV on the stricter of the proportional and power fairs (holds at both the 10- and 60-minute windows), NHL 2%+; first time per player and line.']])})); };

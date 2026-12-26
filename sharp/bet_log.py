@@ -451,6 +451,24 @@ def board_status(bets):
             continue
         b['board_status'], b['board_why'] = st, why
         if st == 'held': b['held'] = True
+    track_only_status(bets)
+
+
+# 12/25 (Sean 12/24: "continue to show them on the tracker with the filters in place so I can monitor what pops up, definitely don't
+# auto-bet those anymore"): an NHL assists row whose game starts from TRACK_ONLY_FROM (midnight ET Dec 26) is never the board's 'bet' call:
+# status 'paper', reason TRACK_ONLY_WHY. It stays on the board with every filter. Rows that started earlier keep the call they had, and a
+# row we really hold stays 'bet' (the held-fill rule above). Same test as tools/betting autobet_scope.watch_only and portal/act_now.js.
+TRACK_ONLY_FROM = '2026-12-26T05:00:00Z'
+TRACK_ONLY_WHY = 'tracking, not bet (Sean 12/24)'
+def track_only(b):
+    lane = str(b.get('lane') or b.get('rec_lane') or b.get('rule') or '')
+    mk = str(b.get('market') or ''); sp = str(b.get('sport') or '').lower()
+    assists = mk in ('player_assists', 'prop_assists') or 'player_assists' in str(b.get('id') or '').split('|')
+    return lane.startswith('nhl_assists') or (assists and sp in ('nhl', ''))
+def track_only_status(bets):
+    for b in bets:
+        if b.get('board_status') == 'bet' and not b.get('holding') and (b.get('start') or '') >= TRACK_ONLY_FROM and track_only(b):
+            b['board_status'], b['board_why'] = 'paper', TRACK_ONLY_WHY
 
 
 # 11/24 (Kirk, research for Sean; docs/cancel_and_sharp_signal_2026-11-24.md): the sample to decide what should cancel a system play.
