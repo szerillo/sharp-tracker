@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T23:31:32Z",
+ "built": "2026-12-26T23:35:32Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -142,9 +142,9 @@
    "book_ts": "2026-12-26T23:00:07Z",
    "flagged": "2026-12-26T23:01:05Z",
    "recheck": {
-    "t": "2026-12-26T23:31:32Z",
-    "at": "6:31",
-    "mb": 28.5,
+    "t": "2026-12-26T23:35:32Z",
+    "at": "6:35",
+    "mb": 24.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -241,7 +241,7 @@
      "ev_strict": 2.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:13 / 6:15 / 6:27 / 6:31: still 2.6% / 2.6% / 2.6% / 2.6%"
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:35: still 2.6% / 2.6% / 2.6% / 2.6%"
   },
   {
    "key": "70b95f3850ff4ba8618fb4864097e523|player_shots_on_goal|Luke Hughes|2.5",
@@ -269,9 +269,9 @@
    "book_ts": "2026-12-26T23:05:00Z",
    "flagged": "2026-12-26T23:05:05Z",
    "recheck": {
-    "t": "2026-12-26T23:31:32Z",
-    "at": "6:31",
-    "mb": 28.5,
+    "t": "2026-12-26T23:35:32Z",
+    "at": "6:35",
+    "mb": 24.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -354,7 +354,7 @@
      "ev_strict": 3.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:07 / 6:15 / 6:27 / 6:31: still 3.7% / 3.7% / 3.7% / 3.7%"
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:35: still 3.7% / 3.7% / 3.7% / 3.7%"
   },
   {
    "key": "7188f7b47ab2edcafc4395f30da31e56|player_total_saves|Jesper Wallstedt|21.5",
@@ -382,9 +382,9 @@
    "book_ts": "2026-12-26T23:11:23Z",
    "flagged": "2026-12-26T23:11:32Z",
    "recheck": {
-    "t": "2026-12-26T23:31:32Z",
-    "at": "6:31",
-    "mb": 28.5,
+    "t": "2026-12-26T23:35:32Z",
+    "at": "6:35",
+    "mb": 24.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -467,7 +467,7 @@
      "ev_strict": 2.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:13 / 6:15 / 6:27 / 6:31: still 2.1% / 2.1% / 2.1% / 2.1%",
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:35: still 2.1% / 2.1% / 2.1% / 2.1%",
    "lane": "nhl_saves_under_gap",
    "tier": "live",
    "live": true,
@@ -501,9 +501,9 @@
    "fresh": true,
    "stale_why": null,
    "recheck": {
-    "t": "2026-12-26T23:31:32Z",
-    "at": "6:31",
-    "mb": 28.5,
+    "t": "2026-12-26T23:35:32Z",
+    "at": "6:35",
+    "mb": 24.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -606,7 +606,7 @@
      "ev_shin": 4.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:13 / 6:15 / 6:27 / 6:31: still 9.2% / 9.2% / 9.2% / 9.2%",
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:35: still 9.2% / 9.2% / 9.2% / 9.2%",
    "espn": "401892995",
    "nhl_ctx": {
     "pos": "F",
@@ -676,24 +676,31 @@
      "fair": 0.4866,
      "price": 1.94,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-26T23:35:32Z",
+     "mb": 34.5,
+     "fair": 0.4866,
+     "price": 1.91,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 23 of 100 (lane +3.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-26T23:31:32Z",
-    "at": "6:31",
-    "mb": 38.5,
+    "t": "2026-12-26T23:35:32Z",
+    "at": "6:35",
+    "mb": 34.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV -5.6% below 2%",
+    "why": "EV -7.1% below 2%",
     "fair": 0.4866,
-    "book": "DK",
-    "price": 1.94,
-    "ev": -5.6,
-    "pin_age_min": 0.4
+    "book": "Caesars",
+    "price": 1.91,
+    "ev": -7.1,
+    "pin_age_min": 0.9
    },
    "rechecks": [
     {
@@ -724,10 +731,10 @@
      "pin_age_min": 0.4
     }
    ],
-   "recheck_text": "Edge rechecked 6:31: gone (EV -5.6% below 2%)",
+   "recheck_text": "Edge rechecked 6:31 / 6:35: gone / gone (EV -7.1% below 2%)",
    "espn": "401910191",
    "close_fair": 0.4866,
-   "close_mb": 38.5,
+   "close_mb": 34.5,
    "clv": -0.36,
    "beat_fair": -2.81,
    "start_odds": "2026-12-27T00:10:00Z",
