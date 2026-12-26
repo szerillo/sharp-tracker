@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T01:41:22Z",
+ "built": "2026-12-26T01:50:29Z",
  "rows": [
   {
    "cond": "0x010d3ca09ccbbf25de44e8787e0f901769000000000000000000000000000000",
@@ -233,55 +233,6 @@
    "books": null
   },
   {
-   "cond": "0x01b44d6673e83736ba07f22fabf73fe3e1000000000000000000000000000000",
-   "slug": "nba-den-gsw-2026-12-25",
-   "title": "Nuggets vs. Warriors",
-   "mtype": "ml",
-   "start": "2026-12-26T03:30:00Z",
-   "bet": "Nuggets ML",
-   "side": "Nuggets",
-   "flagged": "2026-12-25T00:30:04Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 40,
-   "usd": 5110,
-   "paid": 0.6,
-   "ask": 0.63,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-den-gsw-2026-12-25",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401909101",
-   "sport": "nba",
-   "league": null,
-   "away": "DEN",
-   "home": "GS",
-   "away_name": "Denver Nuggets",
-   "home_name": "Golden State Warriors",
-   "game_start": "2026-12-26T03:30Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": true,
-   "grade": "watch",
-   "inside_fair": false,
-   "fair_board": 0.5964,
-   "books": {
-    "at": "2026-12-26T01:05:21Z",
-    "fair": 0.625,
-    "q": {
-     "Novig": 0.632,
-     "Caesars": 0.6454,
-     "Kalshi": 0.6463,
-     "DK": 0.6491
-    },
-    "age_min": 36.0,
-    "stale": false
-   }
-  },
-  {
    "cond": "0x02660046a7e8ef02797c91737d0c54dca1000300000000000000000000000000",
    "slug": "epl-eve-sun-2026-12-26",
    "title": "Everton FC vs. Sunderland AFC",
@@ -316,7 +267,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5039,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-26T01:05:21Z",
     "fair": 0.5039,
@@ -326,8 +277,8 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
   },
   {
@@ -365,7 +316,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5805,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2026-12-26T01:05:21Z",
     "fair": 0.5805,
@@ -375,8 +326,8 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
   },
   {
@@ -460,8 +411,8 @@
      "Novig": 0.6469,
      "Kalshi": 0.6561
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
   },
   {
@@ -510,9 +461,124 @@
      "Novig": 0.5873,
      "Kalshi": 0.6069
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
+  },
+  {
+   "cond": "0x01ed74f13f3629cec39a0ae1f12b1825d6000000000000000000000000000000",
+   "slug": "nba-nop-bkn-2026-12-26",
+   "title": "Pelicans vs. Nets",
+   "mtype": "total",
+   "start": "2026-12-26T23:00:00Z",
+   "bet": "Under 222.5",
+   "side": "Under",
+   "flagged": "2026-12-26T01:41:38Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 1272,
+   "paid": 0.44,
+   "ask": 0.45,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nop-bkn-2026-12-26",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910190",
+   "sport": "nba",
+   "league": null,
+   "away": "NO",
+   "home": "BKN",
+   "away_name": "New Orleans Pelicans",
+   "home_name": "Brooklyn Nets",
+   "game_start": "2026-12-26T23:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x016cffa93eb1ac4a569c5ce9f3b14cb645000000000000000000000000000000",
+   "slug": "nba-phx-dal-2026-12-26",
+   "title": "Suns vs. Mavericks",
+   "mtype": "total",
+   "start": "2026-12-27T01:00:00Z",
+   "bet": "Under 220.5",
+   "side": "Under",
+   "flagged": "2026-12-26T01:41:52Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 1298,
+   "paid": 0.44,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910193",
+   "sport": "nba",
+   "league": null,
+   "away": "PHX",
+   "home": "DAL",
+   "away_name": "Phoenix Suns",
+   "home_name": "Dallas Mavericks",
+   "game_start": "2026-12-27T01:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01798a20121935f6e4a3db379974dfef8a000000000000000000000000000000",
+   "slug": "nba-phx-dal-2026-12-26",
+   "title": "Suns vs. Mavericks",
+   "mtype": "total",
+   "start": "2026-12-27T01:00:00Z",
+   "bet": "Under 224.5",
+   "side": "Under",
+   "flagged": "2026-12-26T01:41:55Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 1062,
+   "paid": 0.53,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "ladder": true,
+   "event_id": "401910193",
+   "sport": "nba",
+   "league": null,
+   "away": "PHX",
+   "home": "DAL",
+   "away_name": "Phoenix Suns",
+   "home_name": "Dallas Mavericks",
+   "game_start": "2026-12-27T01:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x013571678c9b0f2701e47f4b36abc6cfe7000000000000000000000000000000",
@@ -594,6 +660,50 @@
    "grade": "B",
    "fair_board": null,
    "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01b44d6673e83736ba07f22fabf73fe3e1000000000000000000000000000000",
+   "slug": "nba-den-gsw-2026-12-25",
+   "title": "Nuggets vs. Warriors",
+   "mtype": "ml",
+   "start": "2026-12-26T03:30:00Z",
+   "bet": "Nuggets ML",
+   "side": "Nuggets",
+   "flagged": "2026-12-25T00:30:04Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 5110,
+   "paid": 0.6,
+   "ask": 0.61,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-den-gsw-2026-12-25",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 40,
+    "usd": 8010,
+    "first": "2026-12-26T01:48:55Z"
+   },
+   "exit_bid": 0.6,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401909101",
+   "sport": "nba",
+   "league": null,
+   "away": "DEN",
+   "home": "GS",
+   "away_name": "Denver Nuggets",
+   "home_name": "Golden State Warriors",
+   "game_start": "2026-12-26T03:30Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": true,
+   "grade": "watch",
+   "inside_fair": false,
+   "fair_board": 0.5964,
    "books": null
   },
   {
@@ -692,8 +802,8 @@
      "Kalshi": 0.3761,
      "Novig": 0.377
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
   },
   {
@@ -750,8 +860,8 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 36.0,
-    "stale": false
+    "age_min": 45.1,
+    "stale": true
    }
   }
  ],
@@ -814,6 +924,11 @@
     "n": 1,
     "best_rank": 40,
     "usd": 5110
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 2632
    }
   },
   "401910187|total": {
@@ -849,11 +964,25 @@
     "usd": 112
    }
   },
+  "401910190|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 1272
+   }
+  },
   "401910193|ml": {
    "away": {
     "n": 1,
     "best_rank": 104,
     "usd": 464
+   }
+  },
+  "401910193|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 1298
    }
   },
   "401910197|ml": {
