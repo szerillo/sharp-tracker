@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T23:39:32Z",
+ "built": "2026-12-26T23:43:32Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -142,9 +142,9 @@
    "book_ts": "2026-12-26T23:00:07Z",
    "flagged": "2026-12-26T23:01:05Z",
    "recheck": {
-    "t": "2026-12-26T23:39:32Z",
-    "at": "6:39",
-    "mb": 20.5,
+    "t": "2026-12-26T23:43:32Z",
+    "at": "6:43",
+    "mb": 16.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -239,9 +239,23 @@
      "price": 2.15,
      "ev": 2.6,
      "ev_strict": 2.1
+    },
+    {
+     "t": "2026-12-26T23:43:32Z",
+     "at": "6:43",
+     "mb": 16.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4773,
+     "book": "DK",
+     "price": 2.15,
+     "ev": 2.6,
+     "ev_strict": 2.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:39: still 2.6% / 2.6% / 2.6% / 2.6%"
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:43: still 2.6% / 2.6% / 2.6% / 2.6%"
   },
   {
    "key": "70b95f3850ff4ba8618fb4864097e523|player_shots_on_goal|Luke Hughes|2.5",
@@ -269,9 +283,9 @@
    "book_ts": "2026-12-26T23:05:00Z",
    "flagged": "2026-12-26T23:05:05Z",
    "recheck": {
-    "t": "2026-12-26T23:39:32Z",
-    "at": "6:39",
-    "mb": 20.5,
+    "t": "2026-12-26T23:43:32Z",
+    "at": "6:43",
+    "mb": 16.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -352,9 +366,23 @@
      "price": 1.77,
      "ev": 3.7,
      "ev_strict": 3.7
+    },
+    {
+     "t": "2026-12-26T23:43:32Z",
+     "at": "6:43",
+     "mb": 16.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5859,
+     "book": "DK",
+     "price": 1.77,
+     "ev": 3.7,
+     "ev_strict": 3.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:39: still 3.7% / 3.7% / 3.7% / 3.7%"
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:43: still 3.7% / 3.7% / 3.7% / 3.7%"
   },
   {
    "key": "7188f7b47ab2edcafc4395f30da31e56|player_total_saves|Jesper Wallstedt|21.5",
@@ -382,9 +410,9 @@
    "book_ts": "2026-12-26T23:11:23Z",
    "flagged": "2026-12-26T23:11:32Z",
    "recheck": {
-    "t": "2026-12-26T23:39:32Z",
-    "at": "6:39",
-    "mb": 20.5,
+    "t": "2026-12-26T23:43:32Z",
+    "at": "6:43",
+    "mb": 16.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -481,7 +509,7 @@
      "ev_strict": 0.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:39: still 2.1% / 2.1% / 2.1% / gone (EV 0.1% below 2%)",
+   "recheck_text": "Edge rechecked 6:27 / 6:31 / 6:39 / 6:43: still 2.1% / 2.1% / gone / gone (EV 0.1% below 2%)",
    "lane": "nhl_saves_under_gap",
    "tier": "live",
    "live": true,
@@ -515,9 +543,9 @@
    "fresh": true,
    "stale_why": null,
    "recheck": {
-    "t": "2026-12-26T23:39:32Z",
-    "at": "6:39",
-    "mb": 20.5,
+    "t": "2026-12-26T23:43:32Z",
+    "at": "6:43",
+    "mb": 16.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -618,9 +646,24 @@
      "ev": 9.2,
      "ev_strict": 2.1,
      "ev_shin": 4.7
+    },
+    {
+     "t": "2026-12-26T23:43:32Z",
+     "at": "6:43",
+     "mb": 16.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.3119,
+     "book": "DK",
+     "price": 3.5,
+     "ev": 9.2,
+     "ev_strict": 2.1,
+     "ev_shin": 4.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:39: still 9.2% / 9.2% / 9.2% / 9.2%",
+   "recheck_text": "Edge rechecked 6:15 / 6:27 / 6:31 / 6:43: still 9.2% / 9.2% / 9.2% / 9.2%",
    "espn": "401892995",
    "nhl_ctx": {
     "pos": "F",
@@ -704,15 +747,22 @@
      "fair": 0.4866,
      "price": 1.91,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-26T23:43:32Z",
+     "mb": 26.5,
+     "fair": 0.4866,
+     "price": 1.91,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 23 of 100 (lane +3.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-26T23:39:32Z",
-    "at": "6:39",
-    "mb": 30.5,
+    "t": "2026-12-26T23:43:32Z",
+    "at": "6:43",
+    "mb": 26.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -721,7 +771,7 @@
     "book": "Caesars",
     "price": 1.91,
     "ev": -7.1,
-    "pin_age_min": 0.4
+    "pin_age_min": 1.1
    },
    "rechecks": [
     {
@@ -750,12 +800,26 @@
      "price": 1.94,
      "ev": -5.6,
      "pin_age_min": 0.4
+    },
+    {
+     "t": "2026-12-26T23:43:32Z",
+     "at": "6:43",
+     "mb": 26.5,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -7.1% below 2%",
+     "fair": 0.4866,
+     "book": "Caesars",
+     "price": 1.91,
+     "ev": -7.1,
+     "pin_age_min": 1.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:31 / 6:39: gone / gone (EV -7.1% below 2%)",
+   "recheck_text": "Edge rechecked 6:31 / 6:43: gone / gone (EV -7.1% below 2%)",
    "espn": "401910191",
    "close_fair": 0.4866,
-   "close_mb": 30.5,
+   "close_mb": 26.5,
    "clv": -0.36,
    "beat_fair": -2.81,
    "start_odds": "2026-12-27T00:10:00Z",
