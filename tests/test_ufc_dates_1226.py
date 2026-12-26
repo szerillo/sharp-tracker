@@ -44,9 +44,9 @@ class CardDate(unittest.TestCase):
 class RoundTotals(unittest.TestCase):
     NEW = dict(event_id='9', status='final', home_score=1, away_score=0, sport='mma', total_in='rounds', players=dict(_rounds=3.0))
 
-    def test_new_rows_use_rounds_older_rows_and_other_sports_do_not_move(self):
+    def test_every_ufc_row_uses_rounds_other_sports_do_not_move(self):
         self.assertEqual([S.game_total(r) for r in (self.NEW, dict(self.NEW, players=json.dumps(dict(_rounds=1.2))), dict(self.NEW, players={}))], [3.0, 1.2, None])
-        self.assertEqual([S.game_total(r) for r in (dict(self.NEW, total_in=None), dict(home_score=20, away_score=17))], [1, 37])
+        self.assertEqual([S.game_total(r) for r in (dict(self.NEW, total_in=None), dict(home_score=20, away_score=17))], [3.0, 37])
 
     def test_signal_grade(self):
         g = lambda r, m, side, line=None: (lambda s: SG.grade(m, side, line, *s) if s else None)(SG.score(r, m))
