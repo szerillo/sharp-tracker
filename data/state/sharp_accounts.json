@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T20:18:55Z",
+ "built": "2026-12-26T20:29:00Z",
  "rows": [
   {
    "cond": "0x010160e6a58076e3a640a5450e7ce990bf000000000000000000000000000000",
@@ -288,15 +288,23 @@
    "home_name": "Newcastle United",
    "game_start": "2026-12-26T20:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": null,
+   "fair_board": 0.3944,
    "inside_fair": null,
-   "books": null
+   "books": {
+    "at": "2026-12-26T19:24:24Z",
+    "fair": 0.3944,
+    "q": {
+     "Novig": 0.4022,
+     "FD": 0.4167,
+     "Kalshi": 0.4168,
+     "DK": 0.4255
+    },
+    "age_min": 64.6,
+    "stale": true
+   }
   },
   {
    "cond": "0x012ea48a04644257329825c59fca72c512000000000000000000000000000000",
@@ -330,26 +338,12 @@
    "home_name": "Newcastle United",
    "game_start": "2026-12-26T20:00Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi bet back"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5993,
+   "fair_board": null,
    "inside_fair": null,
-   "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.5993,
-    "q": {
-     "Novig": 0.6072,
-     "DK": 0.6154,
-     "Kalshi": 0.6267,
-     "FD": 0.6296
-    },
-    "age_min": 67.1,
-    "stale": true
-   }
+   "books": null
   },
   {
    "cond": "0x0118e6c4e4de754d34cc211a4634d2cfde000000000000000000000000000000",
@@ -385,18 +379,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.6581,
+   "fair_board": 0.6604,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.6581,
+    "at": "2026-12-26T19:24:27Z",
+    "fair": 0.6604,
     "q": {
      "Novig": 0.6667,
-     "DK": 0.6721,
      "FD": 0.6774,
-     "Caesars": 0.6805
+     "Caesars": 0.6805,
+     "DK": 0.6835
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -432,23 +426,24 @@
    "game_start": "2026-12-26T23:00Z",
    "side_std": "home",
    "conflict": [
-    "Kalshi bet back"
+    "Kalshi bet back",
+    "big money"
    ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5524,
+   "fair_board": 0.552,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.5524,
+    "at": "2026-12-26T19:24:27Z",
+    "fair": 0.552,
     "q": {
      "Novig": 0.5624,
+     "FD": 0.569,
      "Caesars": 0.5726,
-     "FD": 0.5726,
      "DK": 0.5745
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -527,7 +522,7 @@
    "fair_board": 0.441,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
+    "at": "2026-12-26T19:24:27Z",
     "fair": 0.441,
     "q": {
      "Novig": 0.4524,
@@ -535,7 +530,7 @@
      "DK": 0.4566,
      "FD": 0.463
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -573,18 +568,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.5065,
+   "fair_board": 0.5094,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.5065,
+    "at": "2026-12-26T19:24:27Z",
+    "fair": 0.5094,
     "q": {
-     "Novig": 0.5175,
+     "Novig": 0.5225,
+     "FD": 0.5238,
      "Kalshi": 0.5275,
-     "DK": 0.5305,
-     "Caesars": 0.5349
+     "DK": 0.5305
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -705,7 +700,7 @@
    "fair_board": 0.3931,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
+    "at": "2026-12-26T19:24:25Z",
     "fair": 0.3931,
     "q": {
      "Novig": 0.4022,
@@ -713,7 +708,7 @@
      "DK": 0.4167,
      "FD": 0.4167
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -830,18 +825,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6951,
+   "fair_board": 0.6955,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.6951,
+    "at": "2026-12-26T19:24:24Z",
+    "fair": 0.6955,
     "q": {
-     "Novig": 0.7112,
+     "Novig": 0.7063,
      "Kalshi": 0.7147,
      "DK": 0.7222,
      "FD": 0.7222
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -879,18 +874,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4051,
+   "fair_board": 0.4047,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
-    "fair": 0.4051,
+    "at": "2026-12-26T19:24:25Z",
+    "fair": 0.4047,
     "q": {
      "Novig": 0.4122,
      "FD": 0.4274,
      "Caesars": 0.431,
-     "DK": 0.431
+     "DK": 0.4348
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -931,13 +926,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
+    "at": "2026-12-26T19:24:27Z",
     "fair": null,
     "q": {
-     "Novig": 0.7605,
-     "Kalshi": 0.7728
+     "Novig": 0.7704,
+     "Kalshi": 0.7824
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   },
@@ -1046,7 +1041,7 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.424,
+   "fair_board": 0.4232,
    "inside_fair": null,
    "books": null
   },
@@ -1071,8 +1066,8 @@
    "link": "https://polymarket.us/event/nfl-tb-atl-2026-12-27",
    "other": null,
    "kalshi_against": {
-    "move": 5.5,
-    "now": 39.5,
+    "move": 5.0,
+    "now": 39.0,
     "state": "reversed"
    },
    "logged": true,
@@ -1096,7 +1091,7 @@
    "inside_fair": false,
    "fair_board": 0.6014,
    "books": {
-    "at": "2026-12-26T19:11:51Z",
+    "at": "2026-12-26T19:24:25Z",
     "fair": 0.6113,
     "q": {
      "FD": 0.6212,
@@ -1104,7 +1099,7 @@
      "Caesars": 0.6296,
      "DK": 0.6337
     },
-    "age_min": 67.1,
+    "age_min": 64.6,
     "stale": true
    }
   }
