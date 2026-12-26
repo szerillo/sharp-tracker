@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T23:51:32Z",
+ "built": "2026-12-26T23:55:32Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -576,6 +576,70 @@
    "size_u": 0.5
   },
   {
+   "key": "a6fc2e76df6f3a0287aa5dd686ed7adf|player_threes|Ja'Kobe Walter|1.5",
+   "sport": "nba",
+   "odds_id": "a6fc2e76df6f3a0287aa5dd686ed7adf",
+   "espn": "401910191",
+   "game": "Toronto Raptors @ Orlando Magic",
+   "favdog": "dog",
+   "start": "2026-12-27T00:00:00Z",
+   "market": "player_threes",
+   "player": "Ja'Kobe Walter",
+   "line": 1.5,
+   "side": "under",
+   "book": "FD",
+   "price": 2.44,
+   "fair": 0.4368,
+   "ev": 6.6,
+   "pin_under": 2.14,
+   "pin_over": 1.66,
+   "book_over": 1.54,
+   "fair_power": 0.43,
+   "book_fair": 0.3869,
+   "fair_gap": 5.0,
+   "ev_strict": 4.9,
+   "pin_ts": "2026-12-26T23:55:12Z",
+   "book_ts": "2026-12-26T23:54:36Z",
+   "flagged": "2026-12-26T23:55:32Z",
+   "recheck": {
+    "t": "2026-12-26T23:55:32Z",
+    "at": "6:55",
+    "mb": 19.5,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4368,
+    "book": "FD",
+    "price": 2.44,
+    "ev": 6.6,
+    "ev_strict": 4.9
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-26T23:55:32Z",
+     "at": "6:55",
+     "mb": 19.5,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4368,
+     "book": "FD",
+     "price": 2.44,
+     "ev": 6.6,
+     "ev_strict": 4.9
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "lane": "nba_threes_under_gap",
+   "tier": "live",
+   "live": true,
+   "size_u": 0.5,
+   "start_odds": "2026-12-27T00:15:00Z",
+   "start_espn": "2026-12-27T00:00:00Z"
+  },
+  {
    "key": "pl:93c0f4b947b1a354841affcf8e99b8ae|player_assists|Victor Eklund|0.5|over",
    "lane": "nhl_assists_gap",
    "tier": "live",
@@ -849,15 +913,22 @@
      "fair": 0.4866,
      "price": 1.91,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-26T23:55:32Z",
+     "mb": 19.5,
+     "fair": 0.4866,
+     "price": 1.91,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 23 of 100 (lane +3.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-26T23:51:32Z",
-    "at": "6:51",
-    "mb": 18.5,
+    "t": "2026-12-26T23:55:32Z",
+    "at": "6:55",
+    "mb": 14.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -866,7 +937,7 @@
     "book": "Caesars",
     "price": 1.91,
     "ev": -7.1,
-    "pin_age_min": 1.0
+    "pin_age_min": 0.3
    },
    "rechecks": [
     {
@@ -909,12 +980,26 @@
      "price": 1.91,
      "ev": -7.1,
      "pin_age_min": 1.1
+    },
+    {
+     "t": "2026-12-26T23:55:32Z",
+     "at": "6:55",
+     "mb": 14.5,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -7.1% below 2%",
+     "fair": 0.4866,
+     "book": "Caesars",
+     "price": 1.91,
+     "ev": -7.1,
+     "pin_age_min": 0.3
     }
    ],
-   "recheck_text": "Edge rechecked 6:31 / 6:43 / 6:51: gone / gone / gone (EV -7.1% below 2%)",
+   "recheck_text": "Edge rechecked 6:31 / 6:43 / 6:55: gone / gone / gone (EV -7.1% below 2%)",
    "espn": "401910191",
    "close_fair": 0.4866,
-   "close_mb": 23.5,
+   "close_mb": 19.5,
    "clv": -0.36,
    "beat_fair": -2.81,
    "start_odds": "2026-12-27T00:10:00Z",
