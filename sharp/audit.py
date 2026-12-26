@@ -10,6 +10,7 @@ banner) and on the phone (ntfy, when NTFY_TOPIC is set) the run it happens, inst
   tennis picks   every open set-1 pick in the paper log is on the tennis watch
   duplicates     one live fill per rule per game x market; one tennis pick per match
   bet tracker    every flagged bet in the three records is in the bet tracker
+  graded         every bet on a finished game has a result a day later, or a written reason (12/26; ungraded() below)
   data feeds     ESPN, Pinnacle and Action Network answered this job's requests (12/3; data/state/fetch_health_<job>.json)
 Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails.
 Usage: python3 sharp/audit.py"""
@@ -33,6 +34,48 @@ def load(p, default=None):
 def jl(p):
     try: return [json.loads(l) for l in open(os.path.join(ROOT, p)) if l.strip()]
     except Exception: return []
+
+
+# 12/26: bets with no result to come, each looked up by hand (ESPN status; Polymarket refunded every college market below at 50-50)
+NO_RESULT = {
+    'p:0xec3b02fe35bb08085008e73d1fe8cd380b2f1a55a720d6ec286629b06f113921': 'Oral Roberts @ Creighton 12/1 canceled',
+    'p:0x851e0c5fc2bd239af2ff1fde68825e3afcdef1ee3427972bd4fd23e3ebd348bb': 'Pepperdine @ Oregon 11/15 canceled',
+    'p:0x89bf7e74a1a559240e7a60604cd58864c0b55e2f8c925382309148abfae055c4': 'Pepperdine @ Oregon 11/15 canceled',
+    'p:0x51e7cd917fffae7e290f691042eaba4110f0c394cb3c560a628295a1cc4de85a': 'Pepperdine @ Oregon 11/15 canceled',
+    'p:0x9736660f379ff17f8997b40e0bcfadde20d43c1f26347aef8206ee6ee9252395': 'Washington @ Utah 11/14 moved to 12/5, market refunded',
+    'p:0x3973b1825585afc8ab2a6c2a2323937be97b911ceec9075d945a36ebce0b77b9': 'Louisiana @ UNCW 11/14 postponed',
+    'p:0x023fe2801e367dbc1d3c14f891273d40e90f5ebbfbadc2b75316bb5fd03a32f5': 'UNC Greensboro @ Cornell 11/14 postponed',
+    'f:20261127:01a21a8d-68e': 'Erjavec v Monnet 11/27 walkover, never played',
+}
+GRADE_BY_H = 28      # hours after the listed start: a day after the final whistle (no game we bet runs over 4 hours)
+
+
+def ungraded(bl, now=None):
+    """Bets with no result GRADE_BY_H hours after the start: board bets, rows in the public record, and our own fills. A row left out by rule
+    says so in `excluded` (lapsed wind, roof, void, bad price) and is not a missing grade. -> [(id, label, is a real bet)]"""
+    now = now or NOW; out = []; rows = bl.get('rows') or []; by = {r.get('id'): r for r in rows}
+    def late(r):
+        for k in ('start', 'flagged', 'placed'):      # no readable start: go by when it was logged, never skip it
+            try:
+                t = ts(r.get(k))
+                if t: return (now - (t if t.tzinfo else t.replace(tzinfo=dt.timezone.utc))).total_seconds() > GRADE_BY_H * 3600
+            except ValueError: continue
+        return True
+    for r in rows:
+        bet = r.get('board_status') == 'bet'
+        if r.get('won') is None and (bet or r.get('in_record')) and not r.get('excluded') and r.get('id') not in NO_RESULT and late(r):
+            out.append((r.get('id'), f"{r.get('rule')} {r.get('game')}", bet))
+    for f in (bl.get('placed') or {}).get('rows') or []:
+        m = by.get(f.get('match')) or {}
+        if f.get('won') is None and not str(m.get('excluded') or '').startswith('void') and f.get('id') not in NO_RESULT and late(f):
+            out.append((f.get('id'), f"our fill {f.get('game')} {f.get('market')}", True))
+    return out
+
+
+def newly_failing(checks, prev):
+    """Checks to alert on: failing now and fine last time, or (a check that names its rows in `ids`) failing on a row not named last time."""
+    old = {c['name']: set(c.get('ids') or []) for c in prev.get('checks') or [] if not c['ok']}
+    return [c for c in checks if not c['ok'] and (c['name'] not in old or set(c.get('ids') or []) - old[c['name']])]
 
 
 def main():
@@ -89,6 +132,10 @@ def main():
         if k not in _seen: _seen.add(k); want.add('p:' + p['cond'])
     gap = want - ids
     check('bet tracker has every flagged bet', not gap, f"{len(want)} in the records, {len(gap)} missing from the tracker", level='warn' if len(gap) <= 3 else 'error')
+    ug = ungraded(bl)
+    check('every finished bet is graded', not ug, f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game" + (': ' + ', '.join(l for _, l, _ in ug[:5]) if ug else ''),
+          level='error' if any(b for _, _, b in ug) else 'warn')
+    C[-1]['ids'] = [i for i, _, _ in ug]
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
     nosp = [r.get('id') for r in bl.get('rows') or [] if not r.get('sport')]
     check('every bet-tracker row has a sport', not nosp, f"{len(nosp)} rows with no sport" + (': ' + ', '.join(str(i) for i in nosp[:5]) if nosp else ''))
@@ -117,8 +164,7 @@ def main():
     except Exception as e: print(f"[audit] feed health failed: {e}")
     ok = all(c['ok'] or c['level'] == 'warn' for c in C)
     prev = load('data/state/audit.json') or {}
-    prev_bad = {c['name'] for c in prev.get('checks') or [] if not c['ok']}
-    new_bad = [c for c in C if not c['ok'] and c['name'] not in prev_bad]
+    new_bad = newly_failing(C, prev)
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), ok=ok, checks=C), open(OUT, 'w'), indent=1)
     topic = os.environ.get('NTFY_TOPIC')
     if new_bad and topic:
