@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T23:11:32Z",
+ "built": "2026-12-26T23:13:32Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -142,9 +142,9 @@
    "book_ts": "2026-12-26T23:00:07Z",
    "flagged": "2026-12-26T23:01:05Z",
    "recheck": {
-    "t": "2026-12-26T23:11:32Z",
-    "at": "6:11",
-    "mb": 48.5,
+    "t": "2026-12-26T23:13:32Z",
+    "at": "6:13",
+    "mb": 46.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -183,9 +183,23 @@
      "price": 2.15,
      "ev": 2.6,
      "ev_strict": 2.1
+    },
+    {
+     "t": "2026-12-26T23:13:32Z",
+     "at": "6:13",
+     "mb": 46.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4773,
+     "book": "DK",
+     "price": 2.15,
+     "ev": 2.6,
+     "ev_strict": 2.1
     }
    ],
-   "recheck_text": "Edge rechecked 6:03 / 6:11: still 2.6% / 2.6%"
+   "recheck_text": "Edge rechecked 6:03 / 6:13: still 2.6% / 2.6%"
   },
   {
    "key": "70b95f3850ff4ba8618fb4864097e523|player_shots_on_goal|Luke Hughes|2.5",
@@ -213,9 +227,9 @@
    "book_ts": "2026-12-26T23:05:00Z",
    "flagged": "2026-12-26T23:05:05Z",
    "recheck": {
-    "t": "2026-12-26T23:11:32Z",
-    "at": "6:11",
-    "mb": 48.5,
+    "t": "2026-12-26T23:13:32Z",
+    "at": "6:13",
+    "mb": 46.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -256,7 +270,7 @@
      "ev_strict": 3.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:07 / 6:11: still 3.7% / 3.7%"
+   "recheck_text": "Edge rechecked 6:07 / 6:13: still 3.7% / 3.7%"
   },
   {
    "key": "7188f7b47ab2edcafc4395f30da31e56|player_total_saves|Jesper Wallstedt|21.5",
@@ -284,10 +298,10 @@
    "book_ts": "2026-12-26T23:11:23Z",
    "flagged": "2026-12-26T23:11:32Z",
    "recheck": {
-    "t": "2026-12-26T23:11:32Z",
-    "at": "6:11",
-    "mb": 48.5,
-    "kind": "flag",
+    "t": "2026-12-26T23:13:32Z",
+    "at": "6:13",
+    "mb": 46.5,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
@@ -311,9 +325,23 @@
      "price": 2.02,
      "ev": 2.1,
      "ev_strict": 2.1
+    },
+    {
+     "t": "2026-12-26T23:13:32Z",
+     "at": "6:13",
+     "mb": 46.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5054,
+     "book": "FD",
+     "price": 2.02,
+     "ev": 2.1,
+     "ev_strict": 2.1
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 6:13: still 2.1%",
    "lane": "nhl_saves_under_gap",
    "tier": "live",
    "live": true,
@@ -347,9 +375,9 @@
    "fresh": true,
    "stale_why": null,
    "recheck": {
-    "t": "2026-12-26T23:11:32Z",
-    "at": "6:11",
-    "mb": 48.5,
+    "t": "2026-12-26T23:13:32Z",
+    "at": "6:13",
+    "mb": 46.5,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -390,9 +418,24 @@
      "ev": 9.2,
      "ev_strict": 2.1,
      "ev_shin": 4.7
+    },
+    {
+     "t": "2026-12-26T23:13:32Z",
+     "at": "6:13",
+     "mb": 46.5,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.3119,
+     "book": "DK",
+     "price": 3.5,
+     "ev": 9.2,
+     "ev_strict": 2.1,
+     "ev_shin": 4.7
     }
    ],
-   "recheck_text": "Edge rechecked 6:03 / 6:11: still 9.2% / 9.2%",
+   "recheck_text": "Edge rechecked 6:03 / 6:13: still 9.2% / 9.2%",
    "espn": "401892995",
    "nhl_ctx": {
     "pos": "F",
