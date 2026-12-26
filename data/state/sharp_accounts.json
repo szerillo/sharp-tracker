@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T03:09:06Z",
+ "built": "2026-12-26T03:21:42Z",
  "rows": [
   {
    "cond": "0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000",
@@ -112,9 +112,9 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5044,
-   "inside_fair": null,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
+    "at": "2026-12-26T03:02:49Z",
     "fair": 0.5044,
     "q": {
      "Novig": 0.5175,
@@ -122,8 +122,8 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   },
   {
@@ -161,9 +161,9 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.5805,
-   "inside_fair": null,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
+    "at": "2026-12-26T03:02:49Z",
     "fair": 0.5805,
     "q": {
      "Novig": 0.5973,
@@ -171,8 +171,8 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   },
   {
@@ -247,17 +247,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.6364,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
-    "fair": null,
+    "at": "2026-12-26T03:02:49Z",
+    "fair": 0.6364,
     "q": {
-     "Novig": 0.6618,
-     "Kalshi": 0.6757
+     "DK": 0.6403,
+     "Novig": 0.6469,
+     "Caesars": 0.6552,
+     "Kalshi": 0.6659
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   },
   {
@@ -297,17 +299,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.5653,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
-    "fair": null,
+    "at": "2026-12-26T03:02:49Z",
+    "fair": 0.5653,
     "q": {
-     "Novig": 0.5823,
-     "Kalshi": 0.6069
+     "Novig": 0.5774,
+     "Caesars": 0.5781,
+     "Kalshi": 0.5872,
+     "DK": 0.5885
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   },
   {
@@ -382,17 +386,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.3969,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
-    "fair": null,
+    "at": "2026-12-26T03:02:49Z",
+    "fair": 0.3969,
     "q": {
+     "Novig": 0.4072,
+     "Caesars": 0.4132,
      "Kalshi": 0.4168,
-     "Novig": 0.4173
+     "DK": 0.4274
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   },
   {
@@ -553,7 +559,7 @@
    "best_rank": 40,
    "usd": 5110,
    "paid": 0.6,
-   "ask": 0.6,
+   "ask": 0.59,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-den-gsw-2026-12-25",
    "other": {
@@ -562,7 +568,7 @@
     "usd": 8010,
     "first": "2026-12-26T01:48:55Z"
    },
-   "exit_bid": 0.59,
+   "exit_bid": 0.58,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401909101",
@@ -621,8 +627,8 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
+   "fair_board": 0.411,
+   "inside_fair": false,
    "books": null
   },
   {
@@ -671,7 +677,7 @@
    "inside_fair": false,
    "fair_board": 0.6014,
    "books": {
-    "at": "2026-12-26T02:06:28Z",
+    "at": "2026-12-26T03:02:49Z",
     "fair": 0.6112,
     "q": {
      "Caesars": 0.6212,
@@ -679,8 +685,8 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 62.6,
-    "stale": true
+    "age_min": 18.9,
+    "stale": false
    }
   }
  ],
@@ -740,6 +746,14 @@
     "n": 1,
     "best_rank": 40,
     "usd": 5110
+   }
+  },
+  "401910190:nba_roadtrip_over": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 1272
    }
   }
  },
