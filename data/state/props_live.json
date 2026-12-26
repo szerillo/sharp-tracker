@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T00:39:24Z",
+ "built": "2026-12-26T00:43:24Z",
  "record": {
   "n": 211,
   "won": 96,
@@ -146,6 +146,30 @@
    "beat_fair": 0.0
   },
   {
+   "key": "f1af9705dbd2bbe4f1555f080ad06ba2|player_anytime_td|AJ Barner|yes",
+   "sport": "nfl",
+   "odds_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
+   "espn": "401873143",
+   "game": "Los Angeles Rams @ Seattle Seahawks",
+   "start": "2026-12-26T01:15:00Z",
+   "market": "player_anytime_td",
+   "player": "AJ Barner",
+   "line": 0.5,
+   "side": "over",
+   "book": "FD",
+   "price": 3.2,
+   "rule": "anytime td",
+   "fair": 0.3333,
+   "fair_power": 0.3189,
+   "ev": 6.7,
+   "ev_strict": 2.0,
+   "pin_yes": 2.84,
+   "pin_no": 1.42,
+   "pin_ts": "2026-12-26T00:42:42Z",
+   "book_ts": "2026-12-26T00:43:08Z",
+   "flagged": "2026-12-26T00:43:24Z"
+  },
+  {
    "key": "p17:nba_reb_under_star_home_or_dog:2b7218aa25cf98318a40e6f2469a5c5d|player_rebounds|Isaiah Hartenstein|under",
    "lane": "nba_reb_under_star_home_or_dog",
    "lane_n": 3,
@@ -203,24 +227,31 @@
      "fair": 0.5277,
      "price": 1.94,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-26T00:43:24Z",
+     "mb": 26.6,
+     "fair": 0.5277,
+     "price": 1.9,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 22 of 100 (lane +2.65u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-26T00:39:24Z",
-    "at": "7:39",
-    "mb": 30.6,
+    "t": "2026-12-26T00:43:24Z",
+    "at": "7:43",
+    "mb": 26.6,
     "kind": "recheck",
-    "state": "pass",
-    "ok": true,
-    "why": null,
+    "state": "gone",
+    "ok": false,
+    "why": "EV 0.3% below 2%",
     "fair": 0.5277,
     "book": "FD",
-    "price": 1.94,
-    "ev": 2.4,
-    "pin_age_min": 0.3
+    "price": 1.9,
+    "ev": 0.3,
+    "pin_age_min": 0.9
    },
    "rechecks": [
     {
@@ -249,12 +280,26 @@
      "price": 1.94,
      "ev": 2.4,
      "pin_age_min": 0.3
+    },
+    {
+     "t": "2026-12-26T00:43:24Z",
+     "at": "7:43",
+     "mb": 26.6,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV 0.3% below 2%",
+     "fair": 0.5277,
+     "book": "FD",
+     "price": 1.9,
+     "ev": 0.3,
+     "pin_age_min": 0.9
     }
    ],
-   "recheck_text": "Edge rechecked 7:39: still 2.4%",
+   "recheck_text": "Edge rechecked 7:39 / 7:43: still 2.4% / gone (EV 0.3% below 2%)",
    "espn": "401909100",
    "close_fair": 0.5277,
-   "close_mb": 30.6,
+   "close_mb": 26.6,
    "clv": 1.22,
    "beat_fair": 0.0,
    "start_odds": "2026-12-26T01:10:00Z",
