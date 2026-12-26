@@ -15,7 +15,7 @@ banner) and on the phone (ntfy, when NTFY_TOPIC is set) the run it happens, inst
 Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails; the graded check once
 per row (data/state/audit_alerted.jsonl).
 Usage: python3 sharp/audit.py"""
-import os, sys, json, subprocess, datetime as dt, urllib.request
+import os, sys, json, hashlib, subprocess, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'audit.json')
 NOW = dt.datetime.now(dt.timezone.utc); ET = __import__('zoneinfo').ZoneInfo('America/New_York')
@@ -37,24 +37,31 @@ def jl(p):
     except Exception: return []
 
 
-# 12/26: bets with no result to come, each looked up by hand (ESPN status; Polymarket refunded every college market below at 50-50)
+def pub(i):
+    """The form of a bet's id in the public files this writes: the same for every kind of bet. The Mac's watcher (tools/betting/tracker_ci_watch.py) makes
+    the same form from each id in the bet log to find the row, so change both together."""
+    return 'b:' + hashlib.sha256(str(i).encode()).hexdigest()[:16]
+
+
+# 12/26: bets (as pub(id)) with no result to come, each looked up by hand (ESPN status; Polymarket refunded every college market below at 50-50)
 NO_RESULT = {
-    'p:0xec3b02fe35bb08085008e73d1fe8cd380b2f1a55a720d6ec286629b06f113921': 'Oral Roberts @ Creighton 12/1 canceled',
-    'p:0x851e0c5fc2bd239af2ff1fde68825e3afcdef1ee3427972bd4fd23e3ebd348bb': 'Pepperdine @ Oregon 11/15 canceled',
-    'p:0x89bf7e74a1a559240e7a60604cd58864c0b55e2f8c925382309148abfae055c4': 'Pepperdine @ Oregon 11/15 canceled',
-    'p:0x51e7cd917fffae7e290f691042eaba4110f0c394cb3c560a628295a1cc4de85a': 'Pepperdine @ Oregon 11/15 canceled',
-    'p:0x9736660f379ff17f8997b40e0bcfadde20d43c1f26347aef8206ee6ee9252395': 'Washington @ Utah 11/14 moved to 12/5, market refunded',
-    'p:0x3973b1825585afc8ab2a6c2a2323937be97b911ceec9075d945a36ebce0b77b9': 'Louisiana @ UNCW 11/14 postponed',
-    'p:0x023fe2801e367dbc1d3c14f891273d40e90f5ebbfbadc2b75316bb5fd03a32f5': 'UNC Greensboro @ Cornell 11/14 postponed',
-    'f:20261127:01a21a8d-68e': 'Erjavec v Monnet 11/27 walkover, never played',
+    'b:e6acf8137c0011ae': 'Oral Roberts @ Creighton 12/1 canceled',
+    'b:faec6a32c78180b3': 'Pepperdine @ Oregon 11/15 canceled',
+    'b:f397ba54390f025f': 'Pepperdine @ Oregon 11/15 canceled',
+    'b:025619990c0d57d3': 'Pepperdine @ Oregon 11/15 canceled',
+    'b:800f8ed0aaa8d1d7': 'Washington @ Utah 11/14 moved to 12/5, market refunded',
+    'b:113223180387881f': 'Louisiana @ UNCW 11/14 postponed',
+    'b:d2d12af6b81c38a1': 'UNC Greensboro @ Cornell 11/14 postponed',
+    'b:faa09327eee7c3d8': 'Erjavec v Monnet 11/27 walkover, never played',
 }
 GRADE_BY_H = 28      # hours after the listed start: a day after the final whistle (no game we bet runs over 4 hours)
 
 
 def ungraded(bl, now=None):
     """Bets with no result GRADE_BY_H hours after the start: board bets, rows in the public record, and our own fills. A row left out by rule
-    says so in `excluded` (lapsed wind, roof, void, bad price) and is not a missing grade. -> [(id, label, is a real bet)]"""
+    says so in `excluded` (lapsed wind, roof, void, bad price) and is not a missing grade. -> [(id, is a real bet)]"""
     now = now or NOW; out = []; rows = bl.get('rows') or []; by = {r.get('id'): r for r in rows}
+    held = {f.get('match') for f in (bl.get('placed') or {}).get('rows') or [] if f.get('won') is None}      # a paper row with an open real bet on it counts as a real bet
     def late(r):
         for k in ('start', 'flagged', 'placed'):      # no readable start: go by when it was logged, never skip it
             try:
@@ -64,17 +71,17 @@ def ungraded(bl, now=None):
         return True
     for r in rows:
         bet = r.get('board_status') == 'bet'
-        if r.get('won') is None and (bet or r.get('in_record')) and not r.get('excluded') and r.get('id') not in NO_RESULT and late(r):
-            out.append((r.get('id'), f"{r.get('rule')} {r.get('game')}", bet))
+        if r.get('won') is None and (bet or r.get('in_record')) and not r.get('excluded') and pub(r.get('id')) not in NO_RESULT and late(r):
+            out.append((r.get('id'), bet or r.get('id') in held))
     for f in (bl.get('placed') or {}).get('rows') or []:
         m = by.get(f.get('match')) or {}
         if m and m.get('won') is None and not m.get('excluded') and (m.get('board_status') == 'bet' or m.get('in_record')): continue   # same bet: its row speaks for it
-        if f.get('won') is None and not str(m.get('excluded') or '').startswith('void') and f.get('id') not in NO_RESULT and late(f):
-            out.append((f.get('id'), f"our fill {f.get('game')} {f.get('market')}", True))
+        if f.get('won') is None and not str(m.get('excluded') or '').startswith('void') and pub(f.get('id')) not in NO_RESULT and late(f):
+            out.append((f.get('id'), True))
     return out
 
 
-ALERTED = 'data/state/audit_alerted.jsonl'      # {id, at}: every row already sent to the phone. A row log, so when two jobs push at once git
+ALERTED = 'data/state/audit_alerted.jsonl'      # {pub(id), at}: every row already sent to the phone. A row log, so when two jobs push at once git
 KEEP_DAYS = 90                                    # keeps both jobs' rows (append_merge.py); inside audit.json 21 of 27 test merges lost one
 
 
@@ -163,10 +170,11 @@ def main():
     gap = want - ids
     check('bet tracker has every flagged bet', not gap, f"{len(want)} in the records, {len(gap)} missing from the tracker", level='warn' if len(gap) <= 3 else 'error')
     try: ug = ungraded(bl); ug_err = None
-    except Exception as e: ug = []; ug_err = f"could not read the bet log rows ({type(e).__name__}: {e})"      # never stops the other checks
-    check('every finished bet is graded', not ug and not ug_err, ug_err or f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game" + (': ' + ', '.join(l for _, l, _ in ug[:5]) if ug else ''),
-          level='error' if any(b for _, _, b in ug) else 'warn')
-    C[-1]['ids'] = [i for i, _, _ in ug]
+    except Exception as e: ug = []; ug_err = f"could not read the bet log rows ({type(e).__name__})"      # never stops the other checks
+    check('every finished bet is graded', not ug and not ug_err, ug_err or f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game",
+          level='error' if ug else 'warn')      # one level for every kind of row: paper = warn, ours = error would tell a visitor which paper rows we bet
+    C[-1]['ids'] = sorted(pub(i) for i, _ in ug)      # public file: a count and neutral ids, nothing that names a bet, tells one kind from another or (sorted) shows where it came from
+    check('bet log rows readable', not ug_err, ug_err or 'read')      # its own error: the graded check above can only say warn when it could not look
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
     nosp = [r.get('id') for r in bl.get('rows') or [] if not r.get('sport')]
     check('every bet-tracker row has a sport', not nosp, f"{len(nosp)} rows with no sport" + (': ' + ', '.join(str(i) for i in nosp[:5]) if nosp else ''))
@@ -180,7 +188,8 @@ def main():
         fresh = ts(bp.get('pulled')) and (NOW - ts(bp['pulled'])).total_seconds() / 3600 <= 16
         if fresh:
             miss = LM.unmatched(bp.get('picks'), view.get('games'))
-            check('Bet Labs list games on the board', not miss, f"{len(miss)} of today's list-bet listings not on the board" + (': ' + '; '.join(f"{r} {g} ({w})" for r, g, w in miss[:4]) if miss else ''), level='warn')
+            check('Bet Labs list games on the board', not miss, f"{len(miss)} of today's list-bet listings not on the board" + (': ' + '; '.join(f"{r} {g} ({w})" for r, g, w in miss[:4]) if miss else ''),
+                  level='error' if any(w.startswith('not on the board') for _, _, w in miss) else 'warn')      # no game matched = the bet is lost; a rule that did not trigger can be right
     except Exception as e: print(f"[audit] labs match failed: {e}")
     try:                                              # 11/27 td_append_guard: a push that drops paper-ledger rows (sharp/ledger_watch.py)
         import ledger_watch as LW
@@ -195,16 +204,16 @@ def main():
     except Exception as e: print(f"[audit] feed health failed: {e}")
     ok = all(c['ok'] or c['level'] == 'warn' for c in C)
     prev = load('data/state/audit.json') or {}
-    told = alerted_rows(); new_bad = newly_failing(C, prev, told); lab = {i: l for i, l, _ in ug}
+    told = alerted_rows(); new_bad = newly_failing(C, prev, told)
     for c in new_bad:
-        if c.get('new'): c['detail'] = f"{len(c['new'])} new with no result: " + ', '.join(lab[i] for i in c['new'][:5])
+        if c.get('new'): c['detail'] = f"{len(c['new'])} new with no result"
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), ok=ok, checks=C), open(OUT, 'w'), indent=1)
     topic = os.environ.get('NTFY_TOPIC')
     if new_bad and topic:
         msg = '\n'.join(f"{c['name']}: {c['detail']}" for c in new_bad)
         try:
             urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method='POST', headers={'Title': 'Board check failed', 'Tags': 'warning', 'Priority': 'default'}), timeout=15)
-            save_alerted(told, [i for c in new_bad for i in c['new']], {i for i, _, _ in ug})      # only once sent: a failed send is tried again
+            save_alerted(told, [i for c in new_bad for i in c['new']], {pub(i) for i, _ in ug})      # only once sent: a failed send is tried again
         except Exception as e: print(f"[audit] ntfy failed: {e}")
     print(f"[audit] {'OK' if ok else 'PROBLEMS'}: " + '; '.join(f"{c['name']}={'ok' if c['ok'] else c['detail']}" for c in C))
 

@@ -122,7 +122,8 @@ jobs:
             git push -q origin HEAD:main && { echo "pushed board $mine"; exit 0; }
             sleep 3
           done
-          echo "::warning::board push lost 5 races"
+          # 12/26: red, not green: nothing was saved. Dec 19-25: 5,194 green runs, 5,203 board commits, so a busy moment does not get here; a refusal by GitHub does
+          echo "::error::board push refused 5 times; this build was not saved"; exit 1
       - name: phone alert on a failure
         if: failure() || cancelled()      # 12/16 review: a run that hits the time limit is cancelled, not failed
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', GH_TOKEN: '${{ github.token }}'}
