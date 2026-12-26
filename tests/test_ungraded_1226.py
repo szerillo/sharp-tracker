@@ -87,7 +87,7 @@ class Ungraded(unittest.TestCase):
     def test_stricter_checks(self):
         g = lambda c, n: next(x for x in c if x['name'] == n); paper = row('c:1', board_status='paper', sport='nfl'); f = dict(id='f:1', game='x', market='ml', start=OLD, won=None, match='c:1'); N = 'every finished bet is graded'
         lev = lambda **k: g(self.audit(dict(built='x', **k))[0], N)['level']
-        self.assertEqual([lev(rows=[paper]), lev(rows=[paper], placed=dict(rows=[f])), lev(rows=[paper], placed=dict(rows=[dict(f, won=1)]))], ['warn', 'error', 'warn'])
+        self.assertEqual([lev(rows=[paper]), lev(rows=[paper], placed=dict(rows=[f])), lev(rows=[paper], placed=dict(rows=[dict(f, won=1)]))], ['error', 'error', 'error'])      # the same with and without our bet
         c = g(self.audit(dict(built='x', rows=[row(sport='nfl')], placed=dict(rows=[None])))[0], 'bet log rows readable'); self.assertEqual((c['ok'], c['level']), (False, 'error'))
         self.assertTrue(g(self.audit(dict(built='x', rows=[]))[0], 'bet log rows readable')['ok'])
         for why, want in (('not on the board: no tool game matched', 'error'), ('matched a tool game, but the rule did not trigger', 'warn')):

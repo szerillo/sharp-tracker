@@ -172,7 +172,7 @@ def main():
     try: ug = ungraded(bl); ug_err = None
     except Exception as e: ug = []; ug_err = f"could not read the bet log rows ({type(e).__name__})"      # never stops the other checks
     check('every finished bet is graded', not ug and not ug_err, ug_err or f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game",
-          level='error' if any(b for _, b in ug) else 'warn')
+          level='error' if ug else 'warn')      # one level for every kind of row: paper = warn, ours = error would tell a visitor which paper rows we bet
     C[-1]['ids'] = sorted(pub(i) for i, _ in ug)      # public file: a count and neutral ids, nothing that names a bet, tells one kind from another or (sorted) shows where it came from
     check('bet log rows readable', not ug_err, ug_err or 'read')      # its own error: the graded check above can only say warn when it could not look
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
