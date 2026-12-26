@@ -1,6 +1,6 @@
 """Results for the registry sports from the ESPN summary endpoint: final score, 1H / 1Q scores (stored in the f5_* columns and the
 players json under '_periods'), and per-player box stats keyed by player_key with the canonical stat codes used by the prop markets."""
-import json, time, urllib.request
+import datetime as dt, json, time, urllib.request
 from sharp import norm as N
 from sharp import sports as SP
 
@@ -82,9 +82,9 @@ def pull_fight(event_id):
     sched = json.load(open(sched_p)) if os.path.exists(sched_p) else {}
     e = sched.get(str(event_id))
     if not e: return None
-    day = e['start'][:10].replace('-', '')
-    x = g(f"https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates={day}")
-    for card in x.get('events', []):
+    # 12/26: ESPN files a card under its US date, so a fight at 00:00Z or later is on the day before (0 of 29 such fights since 10/31 had a result)
+    d0 = dt.date.fromisoformat(e['start'][:10]); days = [d0 - dt.timedelta(1), d0] if e['start'][11:13] < '10' else [d0]
+    for card in (c for d in days for c in g(f"https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates={d:%Y%m%d}").get('events', [])):
         for c in card.get('competitions', []):
             if str(c['id']) != str(event_id): continue
             st = (c.get('status') or {}); typ = st.get('type') or {}
@@ -110,7 +110,7 @@ def pull_fight(event_id):
                 players[player_key(nm)] = {'MOV_DEC': k_(method == 'DEC'), 'MOV_KO': k_(method == 'KO'), 'MOV_SUB': k_(method == 'SUB'), 'ITD': k_(method in ('KO', 'SUB'))}
             players['_fight'] = {'DIST': int(method == 'DEC') if method else None, **{f'STARTR{n}': int((per or 0) >= n) for n in (2, 3, 4, 5)}}
             return dict(event_id=str(event_id), status='final', actual_start=c.get('date'), home_score=1 if w.get('home') else 0, away_score=1 if w.get('away') else 0,
-                        f5_home=None, f5_away=None, rfi=None, players=players, sport='mma')
+                        f5_home=None, f5_away=None, rfi=None, players=players, sport='mma', total_in='rounds')      # settle.game_total
     return None
 
 

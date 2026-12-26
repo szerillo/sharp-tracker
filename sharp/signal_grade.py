@@ -17,6 +17,8 @@ points (sharp/signal_log.py records it at freeze). Snapshots with CLV but no fin
 Writes data/research/signal_grade.json. Usage: python3 sharp/signal_grade.py"""
 import os, sys, json, sqlite3, collections
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, ROOT)
+from sharp import settle as S
 LOG = os.path.join(ROOT, 'data', 'research', 'signal_log.jsonl'); OUT = os.path.join(ROOT, 'data', 'research', 'signal_grade.json')
 PRICE = ('move', 'kmove', 'back')
 # 11/23 checkpoint (docs/checkpoint_2026-11-23.md): Kalshi 4+ pt movers met the promote line (150+ CLV-graded with CLV z 2+ and ROI not
@@ -44,6 +46,13 @@ def grade(market, side, line, hs, as_):
     return None
 
 
+def score(r, market):
+    """(home, away) for grade(); a UFC total is rounds, not the winner flags (settle.game_total), passed as (rounds, 0)."""
+    if not r: return None
+    if market != 'total': return r['home_score'], r['away_score']
+    t = S.game_total(r); return None if t is None else (t, 0)
+
+
 def main():
     if not os.path.exists(LOG): print('[signal_grade] no log yet'); return
     rows = [json.loads(l) for l in open(LOG) if l.strip()]
@@ -51,11 +60,11 @@ def main():
     for l in open(os.path.join(ROOT, 'data', 'state', 'results.jsonl')):       # same source as day_review.py
         try: r_ = json.loads(l)
         except Exception: continue
-        if r_.get('status') == 'final' and r_.get('home_score') is not None: res[r_['event_id']] = (r_['home_score'], r_['away_score'])
+        if r_.get('status') == 'final' and r_.get('home_score') is not None: res[r_['event_id']] = r_
     T = collections.defaultdict(lambda: dict(W=0, L=0, P=0, prices=[], clv=[]))
     graded = 0
     for r in rows:
-        sc = res.get(r['event_id'])
+        sc = score(res.get(r['event_id']), r['market'])
         hs, as_ = sc if sc else (None, None); sig = r['signals']; mk = r['market']
         ps = {k: v for k, v in sig.items() if k in PRICE}; mo = sig.get('big')
         psides = {v['side'] for v in ps.values()}
@@ -82,7 +91,7 @@ def main():
     for r in rows:
         v = r['signals'].get('kmove'); s_ = r['start'] if len(r['start']) > 17 else r['start'].replace('Z', ':00Z')
         if not KMOVE_PAPER_FROM or not v or v.get('ask') is None or s_ < KMOVE_PAPER_FROM: continue
-        sc = res.get(r['event_id']); g = grade(r['market'], v['side'], v.get('line'), *sc) if sc else None
+        sc = score(res.get(r['event_id']), r['market']); g = grade(r['market'], v['side'], v.get('line'), *sc) if sc else None
         if not g: continue
         p = v['ask'] / 100; pe = p + 0.07 * p * (1 - p)
         kp.append(dict(event_id=r['event_id'], market=r['market'], side=v['side'], line=v.get('line'), start=r['start'], ask=v['ask'], result=g,
