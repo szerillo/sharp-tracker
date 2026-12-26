@@ -18065,7 +18065,11 @@
 "price": -101,
 "fair": 0.49089,
 "edge_pts": -1.16,
-"why": "NO off 5 straight home games, first road game: over (Bet Labs filter)"
+"why": "NO off 5 straight home games, first road game: over (Bet Labs filter)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_roadtrip_over vs nba_momentum)",
+"void_at": "2026-12-26T21:32:56Z",
+"untracked": "nba_roadtrip_over vs nba_momentum"
 },
 "401910187:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -18171,5 +18175,53 @@
 "fair": 0.51148,
 "edge_pts": -1.6,
 "why": "Novig total mid 0.515 at T-6h -> 0.485 now (-3.0c); continuation (audit section 3, NBA only)"
+},
+"401874420:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "d5bda0abf8ba",
+"ts": "2026-12-26T21:07:22Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -229,
+"fair": 0.68843,
+"edge_pts": -0.8,
+"why": "Novig home side mid 0.315 inside T-1.4h; audit band 20-35c",
+"restored": true
+},
+"401910190:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "3e8ece379d75",
+"ts": "2026-12-26T21:32:56Z",
+"market": "total",
+"side": "under",
+"line": 223.5,
+"venue": "Novig",
+"price": -105,
+"fair": 0.50344,
+"edge_pts": -0.91,
+"why": "Novig total mid 0.547 at T-6h -> 0.497 now (-5.0c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_roadtrip_over)",
+"void_at": "2026-12-26T21:32:56Z",
+"untracked": "nba_momentum vs nba_roadtrip_over"
+},
+"401892994:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "023232f1aa12",
+"ts": "2026-12-26T21:32:56Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -252,
+"fair": 0.70851,
+"edge_pts": -0.77,
+"why": "Novig home side mid 0.292 inside T-1.5h; audit band 20-35c",
+"now": {
+"venue": "Novig",
+"price": -252
+}
 }
 }
