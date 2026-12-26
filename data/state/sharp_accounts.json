@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T16:52:01Z",
+ "built": "2026-12-26T17:02:46Z",
  "rows": [
   {
    "cond": "0x02660046a7e8ef02797c91737d0c54dca1000300000000000000000000000000",
@@ -93,7 +93,7 @@
    "best_rank": 58,
    "usd": 460,
    "paid": 0.54,
-   "ask": 0.57,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cfb-vir-nw-2026-12-26",
    "other": null,
@@ -108,6 +108,9 @@
    "home_name": "Northwestern Wildcats",
    "game_start": "2026-12-26T17:00Z",
    "side_std": "over",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -122,7 +125,7 @@
      "DK": 0.5238,
      "FD": 0.5238
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -157,12 +160,7 @@
    "home_name": "Hull City",
    "game_start": "2026-12-26T17:30Z",
    "side_std": "under",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
+   "cancel": null,
    "money_with": false,
    "grade": "A",
    "fair_board": 0.5493,
@@ -176,7 +174,7 @@
      "Kalshi": 0.5673,
      "FD": 0.5833
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -196,7 +194,7 @@
    "best_rank": 149,
    "usd": 4220,
    "paid": 0.62,
-   "ask": 0.65,
+   "ask": 0.66,
    "status": "live",
    "link": "https://polymarket.us/event/epl-hul-liv-2026-12-26-more-markets",
    "other": null,
@@ -228,7 +226,7 @@
      "DK": 0.6154,
      "FD": 0.6241
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -269,6 +267,58 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x018c5912c1b32f2a5a84ca5ccf31d1816a000000000000000000000000000000",
+   "slug": "nba-por-was-2026-12-26",
+   "title": "Trail Blazers vs. Wizards",
+   "mtype": "ml",
+   "start": "2026-12-26T18:00:00Z",
+   "bet": "Trail Blazers ML",
+   "side": "Trail Blazers",
+   "flagged": "2026-12-26T17:00:05Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 40,
+   "usd": 3385,
+   "paid": 0.709,
+   "ask": 0.74,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-por-was-2026-12-26",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910187",
+   "sport": "nba",
+   "league": null,
+   "away": "POR",
+   "home": "WSH",
+   "away_name": "Portland Trail Blazers",
+   "home_name": "Washington Wizards",
+   "game_start": "2026-12-26T18:00Z",
+   "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.6754,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-26T15:24:20Z",
+    "fair": 0.6754,
+    "q": {
+     "Novig": 0.6816,
+     "FD": 0.6923,
+     "Kalshi": 0.6952,
+     "Caesars": 0.7015
+    },
+    "age_min": 98.4,
+    "stale": true
+   }
   },
   {
    "cond": "0x01937f26a4253418c3f210d5e213b849ca000000000000000000000000000000",
@@ -353,7 +403,7 @@
      "DK": 0.6835,
      "Kalshi": 0.6855
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -406,7 +456,7 @@
      "Caesars": 0.5726,
      "DK": 0.5745
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -493,7 +543,7 @@
      "FD": 0.4348,
      "Novig": 0.4374
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -619,7 +669,7 @@
      "Novig": 0.5275,
      "DK": 0.5283
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -677,7 +727,7 @@
    "best_rank": 132,
    "usd": 1035,
    "paid": 0.42,
-   "ask": 0.42,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/epl-mun-not-2026-12-27-more-markets",
    "other": null,
@@ -744,7 +794,7 @@
      "DK": 0.7222,
      "FD": 0.7222
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -793,7 +843,7 @@
      "Caesars": 0.431,
      "DK": 0.431
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -840,7 +890,7 @@
      "Kalshi": 0.7631,
      "Novig": 0.7655
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   },
@@ -1051,7 +1101,7 @@
      "FD": 0.6324,
      "DK": 0.6337
     },
-    "age_min": 87.7,
+    "age_min": 98.4,
     "stale": true
    }
   }
@@ -1109,6 +1159,22 @@
     "best_rank": 104,
     "usd": 1272
    }
+  },
+  "401910187:xch_homedog_fade:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 3385
+   },
+   "against": null
+  },
+  "401910187:nba_momentum:total": {
+   "with": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 664
+   },
+   "against": null
   }
  },
  "by_event": {
@@ -1131,6 +1197,20 @@
     "n": 1,
     "best_rank": 104,
     "usd": 664
+   }
+  },
+  "401910187|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 3385
+   }
+  },
+  "401910187|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 154,
+    "usd": 10679
    }
   },
   "401910188|ml": {
@@ -1225,13 +1305,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 110
-   }
-  },
-  "401874417|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 460
    }
   },
   "401878733|total": {
