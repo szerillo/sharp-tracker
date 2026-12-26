@@ -18222,5 +18222,39 @@
 "venue": "Novig",
 "price": -252
 }
+},
+"401893000:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "a1821deb1818",
+"ts": "2026-12-26T22:30:04Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -214,
+"fair": 0.67096,
+"edge_pts": -1.06,
+"why": "Novig home side mid 0.328 inside T-1.5h; audit band 20-35c",
+"now": {
+"venue": "Novig",
+"price": -214
+}
+},
+"401892995:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "4743c9fe80c3",
+"ts": "2026-12-26T22:30:04Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -219,
+"fair": 0.67892,
+"edge_pts": -0.76,
+"why": "Novig home side mid 0.323 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-26T22:30:04Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 }
 }
