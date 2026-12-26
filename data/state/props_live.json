@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:39:07Z",
+ "built": "2026-12-26T17:43:07Z",
  "record": {
   "n": 214,
   "won": 99,
@@ -114,18 +114,18 @@
    "book_ts": "2026-12-26T17:22:49Z",
    "flagged": "2026-12-26T17:23:07Z",
    "recheck": {
-    "t": "2026-12-26T17:39:07Z",
-    "at": "12:39",
-    "mb": 30.9,
+    "t": "2026-12-26T17:43:07Z",
+    "at": "12:43",
+    "mb": 26.9,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV -4.5% below 2%",
-    "fair": 0.508,
+    "why": "EV -7.0% below 2%",
+    "fair": 0.4947,
     "book": "Caesars",
     "price": 1.88,
-    "ev": -4.5,
-    "ev_strict": -4.5
+    "ev": -7.0,
+    "ev_strict": -7.1
    },
    "rechecks": [
     {
@@ -169,9 +169,23 @@
      "price": 1.9,
      "ev": -3.5,
      "ev_strict": -3.5
+    },
+    {
+     "t": "2026-12-26T17:43:07Z",
+     "at": "12:43",
+     "mb": 26.9,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -7.0% below 2%",
+     "fair": 0.4947,
+     "book": "Caesars",
+     "price": 1.88,
+     "ev": -7.0,
+     "ev_strict": -7.1
     }
    ],
-   "recheck_text": "Edge rechecked 12:27 / 12:31 / 12:39: still 13.6% / gone / gone (EV -4.5% below 2%)",
+   "recheck_text": "Edge rechecked 12:27 / 12:31 / 12:43: still 13.6% / gone / gone (EV -7.0% below 2%)",
    "lane": "nba_threes_under_gap",
    "tier": "paper",
    "live": false,
