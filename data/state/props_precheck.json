@@ -1,8 +1,8 @@
 {
- "built": "2026-12-26T16:04:53Z",
+ "built": "2026-12-26T16:16:52Z",
  "info_only": true,
  "lines": {
-  "t": "2026-12-26T16:04:53Z",
+  "t": "2026-12-26T16:16:52Z",
   "favs": {
    "brooklynnets|washingtonwizards": "home",
    "torontoraptors|houstonrockets": "away",
@@ -218,7 +218,239 @@
    "confirm_at": "2026-12-27T02:30:00Z"
   }
  ],
- "checks": {},
+ "checks": {
+  "401910187": {
+   "start": "2026-12-26T18:00:00Z",
+   "game": "Portland Trail Blazers @ Washington Wizards",
+   "odds_id": "de67d90d643a0a3e7b6c41da95a1a0a5",
+   "at": "2026-12-26T16:16:52Z",
+   "minutes_before": 113.1,
+   "rows": [
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "AJ Dybantsa",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 6.5,
+     "side": "under",
+     "fair": 0.5,
+     "pin_under": 1.88,
+     "pin_over": 1.88,
+     "pin_age_min": 0.6,
+     "best_book": "Caesars",
+     "best_price": 1.93,
+     "ev": -3.5,
+     "books": {
+      "DK": 1.91,
+      "Caesars": 1.93,
+      "FD": 1.87
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Kyshawn George",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 4.5,
+     "side": "under",
+     "fair": 0.508,
+     "pin_under": 1.84,
+     "pin_over": 1.9,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 1.88,
+     "ev": -4.5,
+     "books": {
+      "DK": 1.86,
+      "Caesars": 1.83,
+      "FD": 1.88
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Trae Young",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 2.5,
+     "side": "under",
+     "fair": 0.5,
+     "pin_under": 1.87,
+     "pin_over": 1.87,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 1.88,
+     "ev": -6.0,
+     "books": {
+      "DK": 1.82,
+      "FD": 1.88
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Alex Sarr",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 5.5,
+     "side": "under",
+     "fair": 0.445,
+     "pin_under": 2.12,
+     "pin_over": 1.7,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 2.1,
+     "ev": -6.5,
+     "books": {
+      "DK": 2.06,
+      "Caesars": 2.05,
+      "FD": 2.1
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "bench",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_reb_under_star_home_or_dog",
+     "player": "Anthony Davis",
+     "team": "home",
+     "market": "player_rebounds",
+     "line": 10.5,
+     "side": "under",
+     "fair": 0.4509,
+     "pin_under": 2.07,
+     "pin_over": 1.7,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 2.06,
+     "ev": -7.1,
+     "books": {
+      "DK": 2.05,
+      "Caesars": 2.04,
+      "FD": 2.06
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "star",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "Kyshawn George",
+     "team": "home",
+     "market": "player_threes",
+     "line": 1.5,
+     "side": "under",
+     "fair": 0.3893,
+     "pin_under": 2.4,
+     "pin_over": 1.53,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 2.52,
+     "ev": -1.9,
+     "books": {
+      "DK": 2.32,
+      "Caesars": 2.37,
+      "FD": 2.52
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "Alex Sarr",
+     "team": "home",
+     "market": "player_threes",
+     "line": 1.5,
+     "side": "under",
+     "fair": 0.6437,
+     "pin_under": 1.45,
+     "pin_over": 2.62,
+     "pin_age_min": 0.6,
+     "best_book": "DK",
+     "best_price": 1.48,
+     "ev": -4.7,
+     "books": {
+      "DK": 1.48,
+      "Caesars": 1.46,
+      "FD": 1.48
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "bench",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "AJ Dybantsa",
+     "team": "home",
+     "market": "player_threes",
+     "line": 1.5,
+     "side": "under",
+     "fair": 0.6698,
+     "pin_under": 1.41,
+     "pin_over": 2.86,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 1.42,
+     "ev": -4.9,
+     "books": {
+      "FD": 1.42
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    },
+    {
+     "lane": "nba_threes_under_gap",
+     "player": "Trae Young",
+     "team": "home",
+     "market": "player_threes",
+     "line": 1.5,
+     "side": "under",
+     "fair": 0.3869,
+     "pin_under": 2.44,
+     "pin_over": 1.54,
+     "pin_age_min": 0.6,
+     "best_book": "FD",
+     "best_price": 2.44,
+     "ev": -5.6,
+     "books": {
+      "DK": 2.39,
+      "FD": 2.44
+     },
+     "qualifies_now": false,
+     "why": "edge under 2%",
+     "tier": "starter",
+     "favdog": "dog",
+     "rest": "rested"
+    }
+   ],
+   "note": ""
+  }
+ },
  "errors": [],
  "rule": "T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag."
 }
