@@ -10,7 +10,7 @@ OLD, NEW = '2026-12-20T18:00:00Z', '2026-12-25T18:00:00Z'      # 135 hours and 1
 
 
 def row(i='s:1', **k): return dict(dict(id=i, rule='wind1014', game='BAL @ PIT', start=OLD, won=None, board_status='bet', in_record=True), **k)
-def ids(rows=(), placed=()): return [i for i, _, _ in A.ungraded(dict(rows=list(rows), placed=dict(rows=list(placed))), NOW)]
+def ids(rows=(), placed=()): return [i for i, _ in A.ungraded(dict(rows=list(rows), placed=dict(rows=list(placed))), NOW)]
 
 
 class Ungraded(unittest.TestCase):
@@ -36,7 +36,7 @@ class Ungraded(unittest.TestCase):
         self.assertEqual(ids([lapsed, void], [f('f:1'), f('f:2', won=1), f('f:3', match='t:1'), f('f:4', match='gone')]), ['f:1', 'f:4'])   # a lapsed bet we hold still pays
 
     def test_checked_by_hand_rows_are_quiet(self):
-        self.assertEqual(ids([row(next(iter(A.NO_RESULT)))]), [])
+        self.assertEqual(ids([row('p:0xec3b02fe35bb08085008e73d1fe8cd380b2f1a55a720d6ec286629b06f113921')]), [])      # Oral Roberts @ Creighton
 
     def test_a_fill_on_an_open_row_is_not_a_second_alert(self):
         self.assertEqual(ids([row()], [dict(id='f:1', game='x', market='total', start=OLD, won=None, match='s:1')]), ['s:1'])
@@ -93,10 +93,24 @@ class Ungraded(unittest.TestCase):
                 json.dump(b, open(os.path.join(d, 'data/state/bet_log.json'), 'w')); A.main()
         return json.load(open(out))['checks'], sent
 
+    def test_public_files_never_tell_a_fill_from_a_board_row(self):
+        """The same audit with one board bet, or with one fill of ours that has no board row, writes the same text; ids carry one form and no order."""
+        fill = dict(id='f:20261220:01', game='Lakers @ Suns', market='spread', start=OLD, won=None, match=None, size=0.25, price=0.535, venue='Novig', bet='Lakers +4.5')
+        def files(**k):
+            seen = []; real = A.save_alerted
+            with mock.patch.object(A, 'save_alerted', lambda *a: (real(*a), seen.append(open(os.path.join(A.SD, 'audit_alerted.jsonl')).read()))): c, sent = self.audit(dict(built='x', **k))
+            return json.dumps(c), sent, seen[0]
+        a, b, both = files(rows=[row(sport='nfl')]), files(rows=[], placed=dict(rows=[fill])), files(rows=[row(sport='nfl')], placed=dict(rows=[fill]))
+        strip = lambda t: __import__('re').sub(r'b:[0-9a-f]{16}', 'ID', t)
+        self.assertEqual([strip(a[0]), strip(a[2])], [strip(b[0]), strip(b[2])]); self.assertEqual(a[1], b[1])
+        for t in (*b, *both):
+            for bad in ('f:2', 'Lakers', 'our fill', 'fill"', '0.535', 'Novig', '0.25', '4.5', 'BAL'): self.assertNotIn(bad, str(t))
+        got = [c for c in json.loads(both[0]) if c.get('ids')][0]['ids']; self.assertEqual(got, sorted([A.pub('s:1'), A.pub('f:20261220:01')]))
+
     def test_the_whole_audit_reports_and_alerts_once(self):
         L = dict(built='2026-12-26T08:50:00Z', rows=[row(sport='nfl')]); checks, sent = self.audit(L, L, dict(L, rows=[]), L)
         c = [x for x in checks if x['name'] == 'every finished bet is graded'][0]
-        self.assertEqual((c['ok'], c['level'], c['ids']), (False, 'error', ['s:1']))
+        self.assertEqual((c['ok'], c['level'], c['ids']), (False, 'error', [A.pub('s:1')]))
         self.assertEqual(sum('every finished bet is graded' in s for s in sent), 1)
 
 
