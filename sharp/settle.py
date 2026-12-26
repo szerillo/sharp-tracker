@@ -87,6 +87,14 @@ def outcome(market, line, side, participant, res, venue=None, event=None):
     return 'void'
 
 
+def game_total(r):
+    """What a full-game total is measured against, from a results.jsonl row; None = cannot be graded. A UFC row's scores are 1/0 winner flags,
+    so its total is the rounds fought. 12/26: only rows that say so (total_in, written from 12/26): the 49 older rows keep the grade they had."""
+    if r.get('total_in') != 'rounds': return r['home_score'] + r['away_score']
+    p = r.get('players') or {}
+    return (json.loads(p) if isinstance(p, str) else p).get('_rounds')
+
+
 def pnl(result, implied, stake=1.0):
     """Units won/lost for `stake` units risked at a price with implied cost `implied` (books: 1/decimal; exchanges: ask incl. fee)."""
     if result == 'void' or result is None: return 0.0

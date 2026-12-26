@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.pat
 from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
+from sharp import settle as ST       # 12/26: what a full-game total is measured in (UFC = rounds)
 from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
 from sharp import kalshi_flow as KFL   # 12/24: a logged row's side in today's schedule (as_scheduled)
@@ -876,7 +877,10 @@ def main():
             if r.get('source') and b['won'] is None: b['pending_why'] = r.get('backup_note')    # 12/3: a backup final has no half-time score
             continue
         base = re.sub(r'^(1h|1q|1p)_', '', m); L = float(b['line'] or 0)
-        if base == 'total': b['margin'] = round((L - (h_ + a_)) if b['side'] == 'under' else ((h_ + a_) - L), 1)
+        if base == 'total':
+            t_ = ST.game_total(r) if m == 'total' else h_ + a_      # 12/26: UFC totals are rounds
+            if t_ is None: continue
+            b['margin'] = round((L - t_) if b['side'] == 'under' else (t_ - L), 3 if r.get('total_in') == 'rounds' else 1)      # 1.49 rounds is under 1.5, not a push
         elif base == 'spread': b['margin'] = round(((h_ - a_) if b['side'] == 'home' else (a_ - h_)) + L, 1)
         elif base == 'ml': b['margin'] = (h_ - a_) if b['side'] == 'home' else (a_ - h_)
         b['unit_name'] = UNIT.get(b['sport'], 'points')
@@ -1103,8 +1107,9 @@ def main():
                 m = f['market']; h_, a_ = (r.get('f5_home'), r.get('f5_away')) if m.startswith('1h_') else (r.get('home_score'), r.get('away_score'))
                 if h_ is not None and a_ is not None:
                     base = re.sub(r'^(1h|1q|1p)_', '', m); L = float(f.get('line') or 0)
-                    mg = ((L - (h_ + a_)) if f['side'] == 'under' else ((h_ + a_) - L)) if base == 'total' else (((h_ - a_) if f['side'] == 'home' else (a_ - h_)) + L) if base == 'spread' else ((h_ - a_) if f['side'] == 'home' else (a_ - h_))
-                    won = 1 if mg > 0 else 0 if mg < 0 else 0.5
+                    t_ = ST.game_total(r) if m == 'total' else h_ + a_
+                    mg = None if base == 'total' and t_ is None else ((L - t_) if f['side'] == 'under' else (t_ - L)) if base == 'total' else (((h_ - a_) if f['side'] == 'home' else (a_ - h_)) + L) if base == 'spread' else ((h_ - a_) if f['side'] == 'home' else (a_ - h_))
+                    won = None if mg is None else 1 if mg > 0 else 0 if mg < 0 else 0.5
             placed.append(dict(f, won=won, units=units(f['price'], won, f.get('size', 0.25)), tracker=dict(id=mb.get('id'), cat=mb.get('cat'), rule=mb.get('rule'), price=mb.get('price'), line=mb.get('line')) if mb else None))
             if won is None and mb.get('won') in (0, 1, 0.5): unjoined.append(f.get('id'))
     # 12/23 (Sean, [bets tab soccer grade]): fail loud. A fill whose tracker row is graded but which is itself still ungraded means the
