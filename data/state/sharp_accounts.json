@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T02:29:34Z",
+ "built": "2026-12-26T02:37:31Z",
  "rows": [
   {
    "cond": "0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000",
@@ -122,7 +122,7 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   },
@@ -171,7 +171,7 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   },
@@ -256,7 +256,7 @@
      "Novig": 0.6618,
      "Kalshi": 0.6757
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   },
@@ -306,7 +306,7 @@
      "Novig": 0.5823,
      "Kalshi": 0.6069
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   },
@@ -391,7 +391,7 @@
      "Kalshi": 0.4168,
      "Novig": 0.4173
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   },
@@ -411,7 +411,7 @@
    "best_rank": 104,
    "usd": 1298,
    "paid": 0.44,
-   "ask": 0.44,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
    "other": null,
@@ -575,7 +575,7 @@
    "game_start": "2026-12-26T03:30Z",
    "side_std": "away",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "watch",
    "inside_fair": false,
    "fair_board": 0.5964,
@@ -679,7 +679,7 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 23.1,
+    "age_min": 31.1,
     "stale": false
    }
   }
@@ -729,7 +729,20 @@
   "clv_venue": 0.86,
   "clv_poly_same": -0.38
  },
- "sys_tags": {},
+ "sys_tags": {
+  "401909101:nba_momentum:ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 2632
+   },
+   "against": {
+    "n": 1,
+    "best_rank": 40,
+    "usd": 5110
+   }
+  }
+ },
  "by_event": {
   "401873146|ml": {
    "away": {
