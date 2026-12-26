@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T04:27:49Z",
+ "built": "2026-12-26T04:36:44Z",
  "rows": [
   {
    "cond": "0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000",
@@ -122,7 +122,7 @@
      "Kalshi": 0.5275,
      "FD": 0.5349
     },
-    "age_min": 54.4,
+    "age_min": 63.3,
     "stale": true
    }
   },
@@ -171,7 +171,7 @@
      "FD": 0.6,
      "Kalshi": 0.6069
     },
-    "age_min": 54.4,
+    "age_min": 63.3,
     "stale": true
    }
   },
@@ -258,7 +258,7 @@
      "Novig": 0.6469,
      "Caesars": 0.6552
     },
-    "age_min": 104.2,
+    "age_min": 113.1,
     "stale": true
    }
   },
@@ -311,7 +311,7 @@
      "DK": 0.5851,
      "Kalshi": 0.5872
     },
-    "age_min": 104.2,
+    "age_min": 113.1,
     "stale": true
    }
   },
@@ -398,7 +398,7 @@
      "Kalshi": 0.4168,
      "DK": 0.4255
     },
-    "age_min": 104.2,
+    "age_min": 113.1,
     "stale": true
    }
   },
@@ -478,6 +478,55 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x015bc0c35353fe61223639d10dd25b2da2000000000000000000000000000000",
+   "slug": "nfl-sf-kc-2026-12-27",
+   "title": "49ers vs. Chiefs",
+   "mtype": "ml",
+   "start": "2026-12-27T21:25:00Z",
+   "bet": "Chiefs ML",
+   "side": "Chiefs",
+   "flagged": "2026-12-26T04:28:34Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 796,
+   "paid": 0.4,
+   "ask": 0.41,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-sf-kc-2026-12-27",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873153",
+   "sport": "nfl",
+   "league": null,
+   "away": "SF",
+   "home": "KC",
+   "away_name": "San Francisco 49ers",
+   "home_name": "Kansas City Chiefs",
+   "game_start": "2026-12-27T21:25Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4014,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-26T02:43:38Z",
+    "fair": 0.4014,
+    "q": {
+     "Novig": 0.4072,
+     "Kalshi": 0.4168,
+     "FD": 0.4274,
+     "Caesars": 0.431
+    },
+    "age_min": 113.1,
+    "stale": true
+   }
   },
   {
    "cond": "0x013571678c9b0f2701e47f4b36abc6cfe7000000000000000000000000000000",
@@ -686,7 +735,7 @@
      "Novig": 0.6221,
      "Kalshi": 0.6267
     },
-    "age_min": 104.2,
+    "age_min": 113.1,
     "stale": true
    }
   }
@@ -752,6 +801,13 @@
     "n": 1,
     "best_rank": 49,
     "usd": 1500
+   }
+  },
+  "401873153|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 796
    }
   },
   "401910187|total": {
