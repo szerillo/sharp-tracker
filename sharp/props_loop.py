@@ -15,13 +15,18 @@ Usage: python3 sharp/props_loop.py  (env: ODDS_API_KEY; optional PROPS_EVERY, PR
 import datetime as dt, json, os, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
+# 12/25 (review r1): the job starts this file as `python3 sharp/props_loop.py`, so only sharp/ is on the path and `from sharp import ...`
+# inside this process failed every time (caught and printed, exit 0). That is why the prop news log has never written a record since
+# Dec 19, and it would have kept the Kalshi reference stamp from ever running. props_live.py runs as its own process and was never hit.
+if ROOT not in sys.path: sys.path.insert(0, ROOT)
 SD = os.path.join(ROOT, 'data', 'state')
 FILES = ['data/state/props_live.json', 'data/state/props_paper.jsonl', 'data/state/props_paper_lanes.jsonl',   # 12/9: + paper lanes log
          'data/state/props_threes_3h.jsonl',   # 12/16 (Sean): NBA threes 3-hour window, paper only (sharp/props_threes_3h.py)
          'data/state/props_paper_1217.jsonl', 'data/state/props_threes_tags_1217.jsonl',   # 12/17 (Sean): nine paper lanes (sharp/props_paper_1217.py)
          'data/state/prop_news_log.jsonl',   # 12/19 (Sean): news at each NBA / NHL prop flag, logging only (sharp/prop_news_log.py)
          'data/state/props_precheck.json',   # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py)
-         'data/state/props_recheck.jsonl']   # 12/23 (Sean): every edge recheck, research log only (sharp/props_recheck.py)
+         'data/state/props_recheck.jsonl',   # 12/23 (Sean): every edge recheck, research log only (sharp/props_recheck.py)
+         'data/state/props_kalshi_ref.jsonl']   # 12/25: Kalshi midpoint + both quote times at each prop flag, paper only (sharp/props_kalshi_ref.py)
 CYCLE = os.path.join(SD, 'props_cycle.jsonl')
 SPORTS = ('nba', 'nhl', 'nfl', 'mlb')      # 12/17: + mlb for the paper strikeouts lane (skipped while data/mlb/schedule.json is absent)
 # 12/19 (Sean): check every PROPS_FAST_EVERY (120 s) instead of PROPS_EVERY while a live-props game (props_live PLAN: NBA / NHL / NFL)
@@ -182,6 +187,28 @@ def run_news_log(budget_s=30):
     return prop_news_log.run(budget_s=max(1.0, min(float(budget_s), float(os.environ.get('PROP_NEWS_BUDGET_S', 30)))))
 
 
+KALSHI_REF_MAX_S = 8      # 12/25: the Kalshi stamp's share of the spare time after a push; the news log gets what is left
+
+
+def run_after_push(budget_s=30):
+    """12/25: the logging-only steps that follow a push: the Kalshi reference stamp first (sharp/props_kalshi_ref.py: Kalshi's midpoint and
+    both quote times on each new prop flag, PAPER ONLY, writes one research log and nothing else), then the prop news log with the time
+    that is left. Each is skipped by its own switch (PROP_KALSHI_REF_OFF / PROP_NEWS_OFF). Never raises; returns records written."""
+    n = 0; t0 = time.time(); e = os.environ
+    if not e.get('PROP_KALSHI_REF_OFF'):
+        try:
+            from sharp import props_kalshi_ref
+            n += int(props_kalshi_ref.run(budget_s=max(1.0, min(float(budget_s) - 2, KALSHI_REF_MAX_S))) or 0)
+        except BaseException as ex:
+            print(f'[props_loop] Kalshi reference stamp failed (nothing else affected): {ex!r}')
+    if not e.get('PROP_NEWS_OFF'):
+        left = float(budget_s) - (time.time() - t0)
+        if left >= 5:
+            try: n += int(run_news_log(left) or 0)
+            except BaseException as ex: print(f'[props_loop] prop news log failed (nothing else affected): {ex!r}')
+    return n
+
+
 def run_props_live():
     r = subprocess.run([sys.executable, os.path.join(ROOT, 'sharp', 'props_live.py')], cwd=ROOT)
     return r.returncode == 0
@@ -206,7 +233,7 @@ def main():
     fast = int(e.get('PROPS_FAST_EVERY', 120)) if fast_allowed(e, c0) else None
     cycles = loop(run_props_live, push_fn, every=int(e.get('PROPS_EVERY', 240)), minutes=float(e.get('PROPS_LOOP_MIN', 55)),
                   lookahead=float(e.get('PROPS_LOOKAHEAD_MIN', 65)), fast_every=fast,
-                  after_fn=None if e.get('PROP_NEWS_OFF') else run_news_log)
+                  after_fn=None if (e.get('PROP_NEWS_OFF') and e.get('PROP_KALSHI_REF_OFF')) else run_after_push)
     if any(not c.get('idle') for c in cycles or []):     # a slate loop ran: log the credits it used (one line per job run)
         c1 = credits_left()
         rec = dict(kind='credits', start=iso(t0), end=iso(utc()), every=int(e.get('PROPS_EVERY', 240)), fast_every=fast,

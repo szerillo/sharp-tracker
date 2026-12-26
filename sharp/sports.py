@@ -33,12 +33,16 @@ KALSHI_PROPS = {'nfl': {'PASSYDS': 'PASSYDS', 'RSHYDS': 'RUSHYDS', 'RECYDS': 'RE
                         'RSHATT': 'RUSHATT', 'PASSATT': 'PASSATT', 'PASSCOMP': 'PASSCOMP', 'PASSINT': 'INT', 'RRYDS': 'RUSHRECYDS'},
                 'nba': {'PTS': 'PTS', 'REB': 'REB', 'AST': 'AST', 'PRA': 'PRA', 'PR': 'PR', 'PA': 'PA', 'RA': 'RA', '3PT': '3PM', 'STL': 'STL', 'BLK': 'BLK', 'FTM': 'FTM'},
                 'cfb': {}, 'cbb': {}, 'wnba': {},
-                'nhl': {'GOAL': 'GOALS', 'PTS': 'PTS', 'AST': 'AST', 'SAVES': 'SAVES', 'SOG': 'SOG', 'SHOTS': 'SOG'}, 'soccer': {}, 'mma': {}}
+                # 12/25: Kalshi's goalie-saves series is KXNHLSAVE (suffix 'SAVE'). 'SAVES' (KXNHLSAVES) exists but has never held a market, so no
+                # Kalshi saves price was ever stored. Both are read; the dead one costs one empty call a pass.
+                'nhl': {'GOAL': 'GOALS', 'PTS': 'PTS', 'AST': 'AST', 'SAVE': 'SAVES', 'SAVES': 'SAVES', 'SOG': 'SOG', 'SHOTS': 'SOG'}, 'soccer': {}, 'mma': {}}
 NOVIG_PROPS = {'nfl': {'PASSING_YARDS': 'PASSYDS', 'RUSHING_YARDS': 'RUSHYDS', 'RECEIVING_YARDS': 'RECYDS', 'RECEPTIONS': 'REC', 'PASSING_TOUCHDOWNS': 'PASSTD',
                        'TOUCHDOWNS': 'ANYTD', 'RUSHING_ATTEMPTS': 'RUSHATT', 'PASSING_ATTEMPTS': 'PASSATT', 'PASSING_COMPLETIONS': 'PASSCOMP',
                        'INTERCEPTIONS': 'INT', 'RUSHING_AND_RECEIVING_YARDS': 'RUSHRECYDS', 'PASSING_AND_RUSHING_YARDS': 'PASSRUSHYDS'},
                'nba': {'POINTS': 'PTS', 'REBOUNDS': 'REB', 'ASSISTS': 'AST', 'POINTS_REBOUNDS_ASSISTS': 'PRA', 'POINTS_REBOUNDS': 'PR', 'POINTS_ASSISTS': 'PA',
-                       'REBOUNDS_ASSISTS': 'RA', 'THREE_POINTERS': '3PM', 'STEALS': 'STL', 'BLOCKS': 'BLK'},
+                       # 12/25: Novig's type is THREE_POINTERS_MADE. 'THREE_POINTERS' matched nothing, so no Novig threes price was ever stored
+                       # (0 rows since October; 157 of our 157 threes flags had no Novig quote to join) and our Novig threes fills had no stat.
+                       'REBOUNDS_ASSISTS': 'RA', 'THREE_POINTERS_MADE': '3PM', 'THREE_POINTERS': '3PM', 'STEALS': 'STL', 'BLOCKS': 'BLK'},
                'cfb': {}, 'cbb': {}, 'wnba': {},
                'nhl': {'GOALS': 'GOALS', 'ANYTIME_GOAL': 'GOALS', 'POINTS': 'PTS', 'ASSISTS': 'AST', 'SAVES': 'SAVES', 'SHOTS_ON_GOAL': 'SOG', 'SHOTS': 'SOG'},
                'soccer': {'PLAYER_GOALS': 'GOALS', 'SHOTS_ON_TARGET': 'SOT', 'ASSISTS': 'AST', 'SAVES': 'SAVES'}, 'mma': {}}
