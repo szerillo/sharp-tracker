@@ -9,7 +9,22 @@
 (function (root) {
   'use strict';
   const STAKE_TIERS = new Set(['system A', 'system B', 'sharp A', 'sharp B', 'tennis']);
-  const LEAN_C_BET_LANES = new Set(['nba_threes_under_gap', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nhl_prop_under_gap', 'nhl_assists_gap', 'nfl_pass_td_gap']);
+  const LEAN_C_BET_LANES = new Set(['nba_threes_under_gap', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nhl_prop_under_gap', 'nfl_pass_td_gap']);
+  // 12/25 (Sean 12/24: "continue to show them on the tracker with the filters in place so I can monitor what pops up, definitely don't
+  // auto-bet those anymore"): NHL assists rows stay on the board with every filter, labelled TRACK_WORDS, and never reach ACT NOW.
+  // Same test as tools/betting autobet_scope.watch_only: the lane name, or the stat itself on an NHL row.
+  const TRACK_WORDS = 'tracking, not bet';
+  // review r1: the label must carry the filter result. "every filter passed" only when the latest edge recheck passed; else the reason.
+  function trackWords(pl) {
+    const eg = edgeOf(pl);
+    return {reason: eg.ok ? TRACK_WORDS + ' (NHL assists: every filter passed, edge still there)' : `${TRACK_WORDS}; ${eg.reason}`, edge: eg.text};
+  }
+  function watchOnly(r) {
+    const ln = String(r.lane || lane(r) || ''), mk = String(r.market || ''), parts = String(r.id || r.key || '').split('|');
+    const assists = mk === 'player_assists' || mk === 'prop_assists' || parts.includes('player_assists');
+    const sp = String(r.sport || '').toLowerCase();      // review r1: an assists row with no sport is treated as NHL (never a bet by accident)
+    return ln.startsWith('nhl_assists') || (assists && (sp === 'nhl' || sp === ''));
+  }
   const BOARD_PAPER_LANES = new Set(['kalshi_nhl_flow']);
   const NO_ALERT_LANES = new Set(['sharp A nhl', 'nba_momentum', 'tennis_hot_fav']);
   const OPP_SYSTEM = ['s:', 'cv:', 'kf:', 'ms:'];
@@ -98,9 +113,11 @@
     if (!cat || cat.startsWith('paper') || cat.endsWith('watch') || r.src === 'watch') return [null, `paper/watch row (${cat || 'no cat'})`];
     if (r.alert_off || NO_ALERT_LANES.has(lane(r))) return [null, `lane ${lane(r)}: alerts off (Sean 12/16)`];
     if (String(r.market || '').startsWith('1q')) return [null, '1Q market (paper only)'];
-    const bs = boardStatus(r);
-    if (bs !== 'bet') return [null, `board says ${bs}` + (r.board_why ? `: ${r.board_why}` : '')];
-    if (!(parseFloat(r.size || 0) > 0)) return [null, 'no size on the board'];
+    // 12/25 (review r3): asked BEFORE the board's own call, which reads 'paper' for these rows from Dec 26 (sharp/bet_log.py track_only_status),
+    // so the row keeps its label and its filter result instead of falling into the paper list.
+    const bs = boardStatus(r), track = watchOnly(r) && !r.holding && (bs === 'bet' || (bs === 'paper' && String(r.board_why || '').startsWith(TRACK_WORDS)));
+    if (bs !== 'bet' && !track) return [null, `board says ${bs}` + (r.board_why ? `: ${r.board_why}` : '')];
+    if (!(parseFloat(r.size || 0) > 0) && !track) return [null, 'no size on the board'];
     if (!isProp(r) && kalshiAgainst(r.ctx || {})) return [null, 'Kalshi move against'];
     const ha = hardFlags(r);
     if (ha.length) return [null, (ha[0].startsWith('Kalshi') ? 'Kalshi move against: ' : 'against: ') + ha.join('; ')];
@@ -110,6 +127,7 @@
     if (BOARD_PAPER_LANES.has(ln)) return [null, `lane ${ln}: the board shows it only as a paper rule`];
     if (rid.startsWith('pr:')) { if (!C.props) return [null, 'props_live unreadable: fail closed']; const p = C.props[rid.slice(3)]; if (!p || p.live !== true) return [null, 'prop not live on the board now (props_live)']; }
     if (rid.startsWith('cv:')) { if (!C.curve) return [null, 'curve_live unreadable: fail closed']; const c = C.curve[rid.slice(3)]; if (!c || !['A', 'B', 'C'].includes(c.tier) || !((c.stake || 0) > 0)) return [null, 'curve row no longer on the board (curve_live)']; }
+    if (watchOnly(r)) return ['WATCHING', `${TRACK_WORDS}: NHL assists are shown with every filter and never auto-bet (Sean 12/24)`];
     if (cat === 'tennis' && C.tennis_paused) return ['WATCHING', 'tennis lane live but TENNIS_PAUSED (Sean 12/2): not auto-staked'];
     if (STAKE_TIERS.has(cat) || (cat.startsWith('lean') && LEAN_C_BET_LANES.has(ln))) return ['BET', `${cat} ${ln}: bet tier`];
     return ['WATCHING', `${cat} ${ln}: on the board, not a bet tier`];
@@ -170,7 +188,7 @@
   const LANE_WORDS = {
     nba_threes_under_dog_b2b: 'NBA 3-pointers under: underdog on a back-to-back', nba_threes_under_gap: 'NBA 3-pointers under: price gap (underdogs)',
     nba_reb_under_star_home_or_dog: 'NBA rebounds under: underdog or star at home', nhl_saves_under_gap: 'NHL goalie saves under: price gap',
-    nhl_sog_under_gap: 'NHL shots on goal under (paper since Dec 19)', nhl_assists_gap: 'NHL assists: price gap', nfl_pass_td_gap: 'NFL passing TDs: price gap',
+    nhl_sog_under_gap: 'NHL shots on goal under (paper since Dec 19)', nhl_assists_gap: 'NHL assists: price gap (tracking, not bet)', nfl_pass_td_gap: 'NFL passing TDs: price gap',
     nba_threes_under_gap_fav_paper: 'NBA 3-pointers under on favourites (paper)'};
   function laneWords(ln, rules) {
     if (!ln) return 'Market watch signals';
@@ -228,6 +246,7 @@
         item.auto = fam === 'props';
         act[fam === 'watch' ? 'systems' : fam].push(item); continue;
       }
+      if (a.verdict === 'WATCHING' && String(a.why || '').startsWith(TRACK_WORDS)) { const tw = trackWords(C.props && C.props[id.slice(3)]); put(fam, a.lane || '—', Object.assign(item, tw)); continue; }
       put(fam, a.lane || '—', Object.assign(item, {reason: reasonWords(a, r)}));
     }
     // live prop rows the bet log has not picked up yet (the placer reads props_live directly)
@@ -239,7 +258,8 @@
                     bet: `${p.player} ${p.side || 'under'} ${p.line} ${PROP_STAT[p.market] || p.market}`, size: +p.size_u || 0, price: p.price ? 1 / p.price : null, venue: p.book, soft: [], hard: []};
       if (placedMatch.has(key) || placedMatch.has(id)) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
       const laneLive = C.lanes && Array.isArray(C.lanes.live) && C.lanes.live.includes(p.lane);
-      if (p.live === true && laneLive && p.scratched !== true && !p.paper_only && !p.reference_only) {
+      const pw = watchOnly({lane: p.lane, market: p.market, sport: p.sport, key});      // 12/25: NHL assists are tracking only
+      if (p.live === true && laneLive && p.scratched !== true && !p.paper_only && !p.reference_only && !pw) {
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
         const eg = edgeOf(p);
         if (!eg.ok) { put('props', ln, Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
@@ -248,6 +268,7 @@
         item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag';
         act.props.push(item); continue;
       }
+      if (pw && p.live === true && laneLive && p.scratched !== true && !p.paper_only) { put('props', ln, Object.assign(item, trackWords(p))); continue; }
       put('props', ln, Object.assign(item, {reason: p.scratched === true ? ('scratched: ' + (p.scratch_why || "Kalshi moved against this player's line")) : p.not_fillable === true ? 'not fillable so far (a later fill still counts)'
         : p.dup_player ? 'one bet per player: another line of this player is the bet' : p.yielded_to_pilot ? 'the back-to-back lane has this player' : !laneLive || p.paper_only ? 'paper lane (logged, never bet)' : 'not live on the board'}));
     }
@@ -283,6 +304,7 @@
   function reasonWords(a, r) {
     const v = a.verdict, why = String(a.why || '');
     if (v === 'BLOCKED') return (a.hard && a.hard.length ? a.hard : [why]).map(h => h.replace(/^board says (held|dropped|pass|wait|paper)(: )?/, (m0, s) => ({held: 'held by the board', dropped: 'dropped by the board', pass: 'passed by the board', wait: 'waiting (not a bet yet)', paper: 'paper'})[s] + (m0.endsWith(': ') ? ': ' : ''))).join('; ');
+    if (v === 'WATCHING' && why.startsWith(TRACK_WORDS)) return TRACK_WORDS + ' (NHL assists)';
     if (v === 'WATCHING') return 'watching only (live lane, not a bet tier)' + (/TENNIS_PAUSED/.test(why) ? ': tennis paused' : '');
     if (v === 'PAPER') {
       if (r.lane_tier === 'tracked') return 'tracked only (counted in the record, never bet)';
@@ -300,6 +322,6 @@
     return best;
   }
 
-  const api = {verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
+  const api = {watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
 })(typeof window !== 'undefined' ? window : this);
