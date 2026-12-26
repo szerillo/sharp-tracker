@@ -14,7 +14,7 @@ banner) and on the phone (ntfy, when NTFY_TOPIC is set) the run it happens, inst
   data feeds     ESPN, Pinnacle and Action Network answered this job's requests (12/3; data/state/fetch_health_<job>.json)
 Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails.
 Usage: python3 sharp/audit.py"""
-import os, sys, json, datetime as dt, urllib.request
+import os, sys, json, subprocess, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'audit.json')
 NOW = dt.datetime.now(dt.timezone.utc); ET = __import__('zoneinfo').ZoneInfo('America/New_York')
@@ -67,15 +67,30 @@ def ungraded(bl, now=None):
             out.append((r.get('id'), f"{r.get('rule')} {r.get('game')}", bet))
     for f in (bl.get('placed') or {}).get('rows') or []:
         m = by.get(f.get('match')) or {}
+        if m and m.get('won') is None and not m.get('excluded') and (m.get('board_status') == 'bet' or m.get('in_record')): continue   # same bet: its row speaks for it
         if f.get('won') is None and not str(m.get('excluded') or '').startswith('void') and f.get('id') not in NO_RESULT and late(f):
             out.append((f.get('id'), f"our fill {f.get('game')} {f.get('market')}", True))
     return out
 
 
-def newly_failing(checks, prev):
-    """Checks to alert on: failing now and fine last time, or (a check that names its rows in `ids`) failing on a row not named last time."""
-    old = {c['name']: set(c.get('ids') or []) for c in prev.get('checks') or [] if not c['ok']}
-    return [c for c in checks if not c['ok'] and (c['name'] not in old or set(c.get('ids') or []) - old[c['name']])]
+def on_main():
+    """The audit.json on main now (the ledger check just fetched it): another job may have alerted since this run's checkout."""
+    try: return json.loads(subprocess.run(['git', 'show', 'origin/main:data/state/audit.json'], cwd=ROOT, capture_output=True, text=True, timeout=60).stdout)
+    except Exception: return {}
+
+
+def newly_failing(checks, prev, main=None):
+    """Checks to alert on: failing now and fine last time. A check that names its rows in `ids` alerts once per row, ever: `alerted` keeps
+    every row already sent, so a row that drops out of the bet log and comes back is not sent again. `new` = the rows to name."""
+    old = {c['name'] for c in prev.get('checks') or [] if not c['ok']}; out = []
+    for c in checks:
+        if 'ids' not in c:
+            if not c['ok'] and c['name'] not in old: out.append(c)
+            continue
+        told = {i for p in (prev, main or {}) for x in p.get('checks') or [] if x['name'] == c['name'] for i in (x.get('ids') or []) + (x.get('alerted') or [])}
+        new = [i for i in c['ids'] if i not in told]; c['alerted'] = sorted(told | set(c['ids']), key=str)
+        if new or (not c['ok'] and not c['ids'] and c['name'] not in old): out.append(dict(c, new=new))
+    return out
 
 
 def main():
@@ -132,8 +147,9 @@ def main():
         if k not in _seen: _seen.add(k); want.add('p:' + p['cond'])
     gap = want - ids
     check('bet tracker has every flagged bet', not gap, f"{len(want)} in the records, {len(gap)} missing from the tracker", level='warn' if len(gap) <= 3 else 'error')
-    ug = ungraded(bl)
-    check('every finished bet is graded', not ug, f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game" + (': ' + ', '.join(l for _, l, _ in ug[:5]) if ug else ''),
+    try: ug = ungraded(bl); ug_err = None
+    except Exception as e: ug = []; ug_err = f"could not read the bet log rows ({type(e).__name__}: {e})"      # never stops the other checks
+    check('every finished bet is graded', not ug and not ug_err, ug_err or f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game" + (': ' + ', '.join(l for _, l, _ in ug[:5]) if ug else ''),
           level='error' if any(b for _, _, b in ug) else 'warn')
     C[-1]['ids'] = [i for i, _, _ in ug]
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
@@ -164,7 +180,9 @@ def main():
     except Exception as e: print(f"[audit] feed health failed: {e}")
     ok = all(c['ok'] or c['level'] == 'warn' for c in C)
     prev = load('data/state/audit.json') or {}
-    new_bad = newly_failing(C, prev)
+    new_bad = newly_failing(C, prev, on_main()); lab = {i: l for i, l, _ in ug}
+    for c in new_bad:
+        if c.get('new'): c['detail'] = f"{len(c['new'])} new with no result: " + ', '.join(lab[i] for i in c['new'][:5])
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), ok=ok, checks=C), open(OUT, 'w'), indent=1)
     topic = os.environ.get('NTFY_TOPIC')
     if new_bad and topic:

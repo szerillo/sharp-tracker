@@ -38,21 +38,35 @@ class Ungraded(unittest.TestCase):
     def test_checked_by_hand_rows_are_quiet(self):
         self.assertEqual(ids([row(next(iter(A.NO_RESULT)))]), [])
 
-    def test_a_second_ungraded_bet_alerts_while_the_first_is_still_open(self):
-        c = lambda *i: dict(name='every finished bet is graded', ok=not i, ids=list(i)); o = dict(name='other', ok=False)
-        self.assertEqual(A.newly_failing([c('a')], {}), [c('a')])
-        self.assertEqual(A.newly_failing([c('a'), o], dict(checks=[c('a'), o])), [])          # same row again: no repeat
-        self.assertEqual(A.newly_failing([c('a', 'b')], dict(checks=[c('a')])), [c('a', 'b')])
-        self.assertEqual(A.newly_failing([c('b')], dict(checks=[c('a', 'b')])), [])           # one of two graded: no alert
+    def test_a_fill_on_an_open_row_is_not_a_second_alert(self):
+        self.assertEqual(ids([row()], [dict(id='f:1', game='x', market='total', start=OLD, won=None, match='s:1')]), ['s:1'])
+
+    def test_each_row_alerts_once_ever(self):
+        N = 'every finished bet is graded'; o = dict(name='other', ok=False); state = [{}]
+        def run(*i, main=None):
+            c = dict(name=N, ok=not i, ids=list(i)); out = A.newly_failing([c, dict(o)], state[0], main); state[0] = dict(checks=[c, o])
+            return [x.get('new') for x in out if x['name'] == N]
+        self.assertEqual([run('a'), run('a'), run('a', 'b'), run('b')], [[['a']], [], [['b']], []])      # only the new row is named
+        self.assertEqual([run(), run('a', 'b')], [[], []])                      # gone from the bet log and back (Dec 13-17): no repeat
+        state[0] = {}
+        self.assertEqual(run('a', main=dict(checks=[dict(name=N, ok=False, ids=['a'])])), [])            # another job sent it since our checkout
+
+    def test_a_bad_row_never_stops_the_other_checks(self):
+        c = self.audit(dict(built='x', rows=[row(sport='nfl')], placed=dict(rows=[None])))[0]
+        self.assertIn('could not read', [x for x in c if x['name'] == 'every finished bet is graded'][0]['detail'])
+
+    def audit(self, *logs):
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data/state')); sent = []; out = os.path.join(d, 'data/state/audit.json')
+        with mock.patch.multiple(A, ROOT=d, SD=os.path.join(d, 'data/state'), OUT=out, NOW=NOW, ACTIVE=False), mock.patch.dict(os.environ, NTFY_TOPIC='t'), \
+                mock.patch.dict(sys.modules, ledger_watch=mock.Mock(check=lambda: {})), \
+                mock.patch.object(A.urllib.request, 'urlopen', lambda r, timeout: sent.append(r.data.decode())):      # no real git fetch or phone
+            for b in logs:
+                json.dump(b, open(os.path.join(d, 'data/state/bet_log.json'), 'w')); A.main()
+        return json.load(open(out))['checks'], sent
 
     def test_the_whole_audit_reports_and_alerts_once(self):
-        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data/state')); sent = []
-        json.dump(dict(built='2026-12-26T08:50:00Z', rows=[row(sport='nfl')]), open(os.path.join(d, 'data/state/bet_log.json'), 'w'))
-        out = os.path.join(d, 'data/state/audit.json')
-        with mock.patch.multiple(A, ROOT=d, SD=os.path.join(d, 'data/state'), OUT=out, NOW=NOW, ACTIVE=False), mock.patch.dict(os.environ, NTFY_TOPIC='t'), \
-                mock.patch.object(A.urllib.request, 'urlopen', lambda r, timeout: sent.append(r.data.decode())):
-            A.main(); A.main()
-        c = [x for x in json.load(open(out))['checks'] if x['name'] == 'every finished bet is graded'][0]
+        L = dict(built='2026-12-26T08:50:00Z', rows=[row(sport='nfl')]); checks, sent = self.audit(L, L, dict(L, rows=[]), L)
+        c = [x for x in checks if x['name'] == 'every finished bet is graded'][0]
         self.assertEqual((c['ok'], c['level'], c['ids']), (False, 'error', ['s:1']))
         self.assertEqual(sum('every finished bet is graded' in s for s in sent), 1)
 
