@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:27:07Z",
+ "built": "2026-12-26T17:31:07Z",
  "record": {
   "n": 214,
   "won": 99,
@@ -114,18 +114,18 @@
    "book_ts": "2026-12-26T17:22:49Z",
    "flagged": "2026-12-26T17:23:07Z",
    "recheck": {
-    "t": "2026-12-26T17:27:07Z",
-    "at": "12:27",
-    "mb": 42.9,
+    "t": "2026-12-26T17:31:07Z",
+    "at": "12:31",
+    "mb": 38.9,
     "kind": "recheck",
-    "state": "pass",
-    "ok": true,
-    "why": null,
-    "fair": 0.5979,
+    "state": "gone",
+    "ok": false,
+    "why": "EV -3.5% below 2%",
+    "fair": 0.508,
     "book": "Caesars",
     "price": 1.9,
-    "ev": 13.6,
-    "ev_strict": 13.6
+    "ev": -3.5,
+    "ev_strict": -3.5
    },
    "rechecks": [
     {
@@ -155,13 +155,29 @@
      "price": 1.9,
      "ev": 13.6,
      "ev_strict": 13.6
+    },
+    {
+     "t": "2026-12-26T17:31:07Z",
+     "at": "12:31",
+     "mb": 38.9,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -3.5% below 2%",
+     "fair": 0.508,
+     "book": "Caesars",
+     "price": 1.9,
+     "ev": -3.5,
+     "ev_strict": -3.5
     }
    ],
-   "recheck_text": "Edge rechecked 12:27: still 13.6%",
+   "recheck_text": "Edge rechecked 12:27 / 12:31: still 13.6% / gone (EV -3.5% below 2%)",
    "lane": "nba_threes_under_gap",
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "size_u": 0.5,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before we bet it (Kalshi moved toward the Over 20.0 pts (Alex Sarr Under 1.5 (NO 2+): YES mid 30.5 -> 50.5, KXNBA3PT-26DEC26PORWAS-WASASARR20-2)",
    "start_odds": "2026-12-26T18:10:00Z",
    "start_espn": "2026-12-26T18:00:00Z"
   }
