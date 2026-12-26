@@ -1,16 +1,16 @@
 {
- "built": "2026-12-26T04:40:35Z",
+ "built": "2026-12-26T04:45:39Z",
  "record": {
-  "n": 213,
-  "won": 98,
+  "n": 214,
+  "won": 99,
   "lost": 115,
-  "units": 2.83,
+  "units": 3.38,
   "by_market": {
    "player_anytime_td": {
-    "n": 65,
-    "won": 22,
+    "n": 66,
+    "won": 23,
     "lost": 43,
-    "units": 0.55
+    "units": 1.1
    },
    "player_rush_yds": {
     "n": 5,
@@ -86,222 +86,7 @@
    "moved_ok": true
   }
  },
- "rows": [
-  {
-   "key": "f1af9705dbd2bbe4f1555f080ad06ba2|player_anytime_td|AJ Barner|yes",
-   "sport": "nfl",
-   "odds_id": "f1af9705dbd2bbe4f1555f080ad06ba2",
-   "espn": "401873143",
-   "game": "Los Angeles Rams @ Seattle Seahawks",
-   "start": "2026-12-26T01:15:00Z",
-   "market": "player_anytime_td",
-   "player": "AJ Barner",
-   "line": 0.5,
-   "side": "over",
-   "book": "FD",
-   "price": 3.2,
-   "rule": "anytime td",
-   "fair": 0.3333,
-   "fair_power": 0.3189,
-   "ev": 6.7,
-   "ev_strict": 2.0,
-   "pin_yes": 2.84,
-   "pin_no": 1.42,
-   "pin_ts": "2026-12-26T00:42:42Z",
-   "book_ts": "2026-12-26T00:43:08Z",
-   "flagged": "2026-12-26T00:43:24Z",
-   "close_ts": "2026-12-26T01:03:44Z",
-   "close_fair": 0.2939,
-   "close_line": 0.5,
-   "clv": -1.86,
-   "beat_fair": -3.94
-  },
-  {
-   "key": "p17:nba_reb_under_star_home_or_dog:2b7218aa25cf98318a40e6f2469a5c5d|player_rebounds|Isaiah Hartenstein|under",
-   "lane": "nba_reb_under_star_home_or_dog",
-   "lane_n": 3,
-   "tier": "live",
-   "live": true,
-   "paper_only": false,
-   "reference_only": false,
-   "sport": "nba",
-   "odds_id": "2b7218aa25cf98318a40e6f2469a5c5d",
-   "game": "Oklahoma City Thunder @ Minnesota Timberwolves",
-   "start": "2026-12-26T01:00:00Z",
-   "market": "player_rebounds",
-   "player": "Isaiah Hartenstein",
-   "line": 11.5,
-   "side": "under",
-   "book": "FD",
-   "price": 1.94,
-   "fair": 0.5277,
-   "ev": 2.4,
-   "pin_over": 2.0,
-   "pin_under": 1.79,
-   "pin_ts": "2026-12-26T00:34:37Z",
-   "pin_age_min": 0.8,
-   "book_ts": "2026-12-26T00:34:40Z",
-   "minutes_before": 34.6,
-   "flagged": "2026-12-26T00:35:24Z",
-   "tags": {
-    "homeaway": "away",
-    "total": 223.5,
-    "total_tier": "mid",
-    "postseason": false,
-    "rest": "rested",
-    "favdog": "dog",
-    "points_line": 9.5,
-    "tier": "bench",
-    "line": 11.5,
-    "price_bucket": "1.67-1.99"
-   },
-   "book_prices": {
-    "FD": 1.94,
-    "DK": 1.83,
-    "Caesars": 1.85
-   },
-   "looks": [
-    {
-     "t": "2026-12-26T00:35:24Z",
-     "mb": 34.6,
-     "fair": 0.5277,
-     "price": 1.94,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:39:24Z",
-     "mb": 30.6,
-     "fair": 0.5277,
-     "price": 1.94,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:43:24Z",
-     "mb": 26.6,
-     "fair": 0.5277,
-     "price": 1.9,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:47:24Z",
-     "mb": 22.6,
-     "fair": 0.5263,
-     "price": 1.9,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:51:24Z",
-     "mb": 18.6,
-     "fair": 0.5263,
-     "price": 1.93,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:51:44Z",
-     "mb": 18.3,
-     "fair": 0.5263,
-     "price": 1.93,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:55:44Z",
-     "mb": 14.3,
-     "fair": 0.5263,
-     "price": 1.9,
-     "book": "FD"
-    },
-    {
-     "t": "2026-12-26T00:59:44Z",
-     "mb": 10.3,
-     "fair": 0.5263,
-     "price": 1.93,
-     "book": "FD"
-    }
-   ],
-   "pilot_live": true,
-   "pilot_why": "live pilot row 22 of 100 (lane +2.65u at 1u flat so far)",
-   "size_u": 0.25,
-   "recheck": {
-    "t": "2026-12-26T00:59:44Z",
-    "at": "7:59",
-    "mb": 10.3,
-    "kind": "recheck",
-    "state": "gone",
-    "ok": false,
-    "why": "EV 1.6% below 2%",
-    "fair": 0.5263,
-    "book": "FD",
-    "price": 1.93,
-    "ev": 1.6,
-    "pin_age_min": 0.4
-   },
-   "rechecks": [
-    {
-     "t": "2026-12-26T00:35:24Z",
-     "at": "7:35",
-     "mb": 34.6,
-     "kind": "flag",
-     "state": "pass",
-     "ok": true,
-     "why": null,
-     "fair": 0.5277,
-     "book": "FD",
-     "price": 1.94,
-     "ev": 2.4
-    },
-    {
-     "t": "2026-12-26T00:39:24Z",
-     "at": "7:39",
-     "mb": 30.6,
-     "kind": "recheck",
-     "state": "pass",
-     "ok": true,
-     "why": null,
-     "fair": 0.5277,
-     "book": "FD",
-     "price": 1.94,
-     "ev": 2.4,
-     "pin_age_min": 0.3
-    },
-    {
-     "t": "2026-12-26T00:43:24Z",
-     "at": "7:43",
-     "mb": 26.6,
-     "kind": "recheck",
-     "state": "gone",
-     "ok": false,
-     "why": "EV 0.3% below 2%",
-     "fair": 0.5277,
-     "book": "FD",
-     "price": 1.9,
-     "ev": 0.3,
-     "pin_age_min": 0.9
-    },
-    {
-     "t": "2026-12-26T00:55:44Z",
-     "at": "7:55",
-     "mb": 14.3,
-     "kind": "recheck",
-     "state": "gone",
-     "ok": false,
-     "why": "EV 0.0% below 2%",
-     "fair": 0.5263,
-     "book": "FD",
-     "price": 1.9,
-     "ev": 0.0,
-     "pin_age_min": 0.8
-    }
-   ],
-   "recheck_text": "Edge rechecked 7:39 / 7:43 / 7:55 / 7:59: still 2.4% / gone / gone / gone (EV 1.6% below 2%)",
-   "espn": "401909100",
-   "close_fair": 0.5263,
-   "close_mb": 10.3,
-   "clv": 1.08,
-   "beat_fair": -0.14,
-   "start_odds": "2026-12-26T01:10:00Z",
-   "start_espn": "2026-12-26T01:00:00Z"
-  }
- ],
+ "rows": [],
  "lanes": {
   "live": [
    "awfuldog",
