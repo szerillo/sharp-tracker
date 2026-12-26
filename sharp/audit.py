@@ -61,6 +61,7 @@ def ungraded(bl, now=None):
     """Bets with no result GRADE_BY_H hours after the start: board bets, rows in the public record, and our own fills. A row left out by rule
     says so in `excluded` (lapsed wind, roof, void, bad price) and is not a missing grade. -> [(id, is a real bet)]"""
     now = now or NOW; out = []; rows = bl.get('rows') or []; by = {r.get('id'): r for r in rows}
+    held = {f.get('match') for f in (bl.get('placed') or {}).get('rows') or [] if f.get('won') is None}      # a paper row with an open real bet on it counts as a real bet
     def late(r):
         for k in ('start', 'flagged', 'placed'):      # no readable start: go by when it was logged, never skip it
             try:
@@ -71,7 +72,7 @@ def ungraded(bl, now=None):
     for r in rows:
         bet = r.get('board_status') == 'bet'
         if r.get('won') is None and (bet or r.get('in_record')) and not r.get('excluded') and pub(r.get('id')) not in NO_RESULT and late(r):
-            out.append((r.get('id'), bet))
+            out.append((r.get('id'), bet or r.get('id') in held))
     for f in (bl.get('placed') or {}).get('rows') or []:
         m = by.get(f.get('match')) or {}
         if m and m.get('won') is None and not m.get('excluded') and (m.get('board_status') == 'bet' or m.get('in_record')): continue   # same bet: its row speaks for it
@@ -173,6 +174,7 @@ def main():
     check('every finished bet is graded', not ug and not ug_err, ug_err or f"{len(ug)} with no result {GRADE_BY_H - 4} hours after the game",
           level='error' if any(b for _, b in ug) else 'warn')
     C[-1]['ids'] = sorted(pub(i) for i, _ in ug)      # public file: a count and neutral ids, nothing that names a bet, tells one kind from another or (sorted) shows where it came from
+    check('bet log rows readable', not ug_err, ug_err or 'read')      # its own error: the graded check above can only say warn when it could not look
     # 12/16 (Duet 9.5d): rows with no sport land in an 'Other' bucket and drop off every sport tab (923 did, from the 5-minute board job)
     nosp = [r.get('id') for r in bl.get('rows') or [] if not r.get('sport')]
     check('every bet-tracker row has a sport', not nosp, f"{len(nosp)} rows with no sport" + (': ' + ', '.join(str(i) for i in nosp[:5]) if nosp else ''))
@@ -186,7 +188,8 @@ def main():
         fresh = ts(bp.get('pulled')) and (NOW - ts(bp['pulled'])).total_seconds() / 3600 <= 16
         if fresh:
             miss = LM.unmatched(bp.get('picks'), view.get('games'))
-            check('Bet Labs list games on the board', not miss, f"{len(miss)} of today's list-bet listings not on the board" + (': ' + '; '.join(f"{r} {g} ({w})" for r, g, w in miss[:4]) if miss else ''), level='warn')
+            check('Bet Labs list games on the board', not miss, f"{len(miss)} of today's list-bet listings not on the board" + (': ' + '; '.join(f"{r} {g} ({w})" for r, g, w in miss[:4]) if miss else ''),
+                  level='error' if any(w.startswith('not on the board') for _, _, w in miss) else 'warn')      # no game matched = the bet is lost; a rule that did not trigger can be right
     except Exception as e: print(f"[audit] labs match failed: {e}")
     try:                                              # 11/27 td_append_guard: a push that drops paper-ledger rows (sharp/ledger_watch.py)
         import ledger_watch as LW

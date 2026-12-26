@@ -84,6 +84,17 @@ class Ungraded(unittest.TestCase):
         c = self.audit(dict(built='x', rows=[row(sport='nfl')], placed=dict(rows=[None])))[0]
         self.assertIn('could not read', [x for x in c if x['name'] == 'every finished bet is graded'][0]['detail'])
 
+    def test_stricter_checks(self):
+        g = lambda c, n: next(x for x in c if x['name'] == n); paper = row('c:1', board_status='paper', sport='nfl'); f = dict(id='f:1', game='x', market='ml', start=OLD, won=None, match='c:1'); N = 'every finished bet is graded'
+        lev = lambda **k: g(self.audit(dict(built='x', **k))[0], N)['level']
+        self.assertEqual([lev(rows=[paper]), lev(rows=[paper], placed=dict(rows=[f])), lev(rows=[paper], placed=dict(rows=[dict(f, won=1)]))], ['warn', 'error', 'warn'])
+        c = g(self.audit(dict(built='x', rows=[row(sport='nfl')], placed=dict(rows=[None])))[0], 'bet log rows readable'); self.assertEqual((c['ok'], c['level']), (False, 'error'))
+        self.assertTrue(g(self.audit(dict(built='x', rows=[]))[0], 'bet log rows readable')['ok'])
+        for why, want in (('not on the board: no tool game matched', 'error'), ('matched a tool game, but the rule did not trigger', 'warn')):
+            real = A.load; picks = lambda p, d=None: dict(pulled=NOW.isoformat(), picks=[]) if 'betlabs_picks' in p else real(p, d)
+            with mock.patch.object(A, 'load', picks), mock.patch.dict(sys.modules, labs_match=mock.Mock(unmatched=lambda *a: [('wind1014', 'A @ B', why)])):
+                self.assertEqual(g(self.audit(dict(built='x', rows=[]))[0], 'Bet Labs list games on the board')['level'], want)
+
     def audit(self, *logs, before_send=lambda: None):
         d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data/state')); sent = []; out = os.path.join(d, 'data/state/audit.json')
         with mock.patch.multiple(A, ROOT=d, SD=os.path.join(d, 'data/state'), OUT=out, NOW=NOW, ACTIVE=False), mock.patch.dict(os.environ, NTFY_TOPIC='t'), \
