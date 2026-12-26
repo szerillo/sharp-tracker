@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:55:27Z",
+ "built": "2026-12-26T17:59:27Z",
  "record": {
   "n": 214,
   "won": 99,
@@ -38,13 +38,13 @@
    }
   },
   "line_value": {
-   "n": 103,
-   "avg": -0.13,
+   "n": 104,
+   "avg": -0.12,
    "positive": 0
   },
   "clv": {
-   "n": 156,
-   "avg": 1.49,
+   "n": 157,
+   "avg": 1.47,
    "beat": 144,
    "by_rule": {
     "anytime td": {
@@ -72,17 +72,17 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 43,
-     "avg": 1.85,
+     "n": 44,
+     "avg": 1.76,
      "beat": 38,
-     "moved_n": 17,
-     "moved_avg": 0.58,
+     "moved_n": 18,
+     "moved_avg": 0.45,
      "moved_ok": true
     }
    },
-   "moved_n": 41,
+   "moved_n": 42,
    "flat_n": 115,
-   "moved_avg": 0.68,
+   "moved_avg": 0.62,
    "moved_ok": true
   }
  },
@@ -114,18 +114,18 @@
    "book_ts": "2026-12-26T17:22:49Z",
    "flagged": "2026-12-26T17:23:07Z",
    "recheck": {
-    "t": "2026-12-26T17:55:27Z",
-    "at": "12:55",
-    "mb": 14.5,
+    "t": "2026-12-26T17:59:27Z",
+    "at": "12:59",
+    "mb": 10.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV -6.0% below 2%",
-    "fair": 0.4947,
+    "why": "EV -3.0% below 2%",
+    "fair": 0.5107,
     "book": "Caesars",
     "price": 1.9,
-    "ev": -6.0,
-    "ev_strict": -6.1
+    "ev": -3.0,
+    "ev_strict": -3.0
    },
    "rechecks": [
     {
@@ -199,7 +199,13 @@
      "ev_strict": -6.1
     }
    ],
-   "recheck_text": "Edge rechecked 12:27 / 12:31 / 12:43 / 12:55: still 13.6% / gone / gone / gone (EV -6.0% below 2%)",
+   "recheck_text": "Edge rechecked 12:31 / 12:43 / 12:55 / 12:59: gone / gone / gone / gone (EV -3.0% below 2%)",
+   "close_ts": "2026-12-26T17:59:27Z",
+   "close_line": 1.5,
+   "close_fair": 0.5107,
+   "clv": -1.84,
+   "beat_fair": -8.72,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "paper",
    "live": false,
