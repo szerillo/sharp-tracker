@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:13:07Z",
+ "built": "2026-12-26T17:23:07Z",
  "record": {
   "n": 214,
   "won": 99,
@@ -86,7 +86,72 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "de67d90d643a0a3e7b6c41da95a1a0a5|player_threes|Alex Sarr|1.5",
+   "sport": "nba",
+   "odds_id": "de67d90d643a0a3e7b6c41da95a1a0a5",
+   "espn": "401910187",
+   "game": "Portland Trail Blazers @ Washington Wizards",
+   "favdog": "dog",
+   "start": "2026-12-26T18:00:00Z",
+   "market": "player_threes",
+   "player": "Alex Sarr",
+   "line": 1.5,
+   "side": "under",
+   "book": "Caesars",
+   "price": 1.89,
+   "fair": 0.5979,
+   "ev": 13.0,
+   "pin_under": 1.56,
+   "pin_over": 2.32,
+   "book_over": 1.83,
+   "fair_power": 0.6089,
+   "book_fair": 0.4919,
+   "fair_gap": 10.6,
+   "ev_strict": 13.0,
+   "pin_ts": "2026-12-26T17:22:06Z",
+   "book_ts": "2026-12-26T17:22:49Z",
+   "flagged": "2026-12-26T17:23:07Z",
+   "recheck": {
+    "t": "2026-12-26T17:23:07Z",
+    "at": "12:23",
+    "mb": 46.9,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5979,
+    "book": "Caesars",
+    "price": 1.89,
+    "ev": 13.0,
+    "ev_strict": 13.0
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-26T17:23:07Z",
+     "at": "12:23",
+     "mb": 46.9,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5979,
+     "book": "Caesars",
+     "price": 1.89,
+     "ev": 13.0,
+     "ev_strict": 13.0
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "lane": "nba_threes_under_gap",
+   "tier": "live",
+   "live": true,
+   "size_u": 0.5,
+   "start_odds": "2026-12-26T18:10:00Z",
+   "start_espn": "2026-12-26T18:00:00Z"
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
