@@ -2196,7 +2196,8 @@ function draw() {
   for (const id of ['#sub', '#banners', '#strip']) $(id).style.display = tab === 'research' ? '' : 'none';   // build details and model caveats only on the research pages
   const R = {edges: renderEdges, props: renderProps, venues: renderVenues, weekly: renderWeekly, ledger: renderLedger, health: renderHealth, constants: renderConstants};
   const R2 = {...R, board: renderBoard};
-  const bad = AU ? (AU.checks || []).filter(c => !c.ok) : [];
+  const PUB = n => /^(fresh: |sharp feed: |outside data feeds$)/.test(n);   // 12/26: visitors see only 'is this data current'; bookkeeping checks (ungraded or missing bets) go to Kirk
+  const bad = AU ? (AU.checks || []).filter(c => !c.ok && PUB(c.name)) : [];
   const audit = bad.length ? `<div class="banner ${bad.some(c => c.level === 'error') ? 'red' : ''}"><b>Board check (${ET(AU.built)} ET):</b> ${bad.map(c => `${esc(c.name)}: ${esc(c.detail)}`).join(' · ')}</div>` : '';
   $('#view').innerHTML = audit + (['today', 'tracker', 'systems'].includes(tab) ? RF_LEGEND() : '') + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
 }
