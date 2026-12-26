@@ -880,7 +880,7 @@ def main():
         if base == 'total':
             t_ = ST.game_total(r) if m == 'total' else h_ + a_      # 12/26: UFC totals are rounds
             if t_ is None: continue
-            b['margin'] = round((L - t_) if b['side'] == 'under' else (t_ - L), 3 if r.get('total_in') == 'rounds' else 1)      # 1.49 rounds is under 1.5, not a push
+            b['margin'] = round((L - t_) if b['side'] == 'under' else (t_ - L), 3 if r.get('sport') == 'mma' else 1)      # 1.49 rounds is under 1.5, not a push
         elif base == 'spread': b['margin'] = round(((h_ - a_) if b['side'] == 'home' else (a_ - h_)) + L, 1)
         elif base == 'ml': b['margin'] = (h_ - a_) if b['side'] == 'home' else (a_ - h_)
         b['unit_name'] = UNIT.get(b['sport'], 'points')
