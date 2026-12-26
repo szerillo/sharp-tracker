@@ -1,6 +1,6 @@
 {
-"built": "2026-12-26T04:59:49Z",
-"experts_fetched": "2026-12-26T04:59:48Z",
+"built": "2026-12-26T13:30:27Z",
+"experts_fetched": "2026-12-26T13:30:26Z",
 "rows": {
 "kfd:401873140:spread:away": {
 "experts": [
@@ -346,6 +346,23 @@
 ],
 "start": "2026-12-27T21:25:00Z"
 },
+"p:0x016f474d0c3a44623ffa77b1b8fd6be29e000000000000000000000000000000": {
+"experts": [
+"nbaWatts"
+],
+"game": "MEM @ LAC",
+"key": "401910194|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T09:54:01.397Z",
+"expert": "nbaWatts",
+"odds": -110,
+"play": "Under 220.5"
+}
+],
+"start": "2026-12-27T03:30:00Z"
+},
 "p:0x0194bf54a3c37c79376b36503b4b6cbd61000000000000000000000000000000": {
 "experts": [
 "nbaWatts",
@@ -424,6 +441,40 @@
 }
 ],
 "start": "2026-12-26T03:30:00Z"
+},
+"p:0x01bd7280ddfc0022c17424acd258b8f297000000000000000000000000000000": {
+"experts": [
+"Matt Moore"
+],
+"game": "DET @ CHI",
+"key": "401910192|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T08:03:34.223Z",
+"expert": "Matt Moore",
+"odds": -105,
+"play": "Under 226.5"
+}
+],
+"start": "2026-12-27T01:00:00Z"
+},
+"p:0x01bf3dec6371f9433dcc2335e33ec7bb7d000000000000000000000000000000": {
+"experts": [
+"Matt Moore"
+],
+"game": "IND @ UTAH",
+"key": "401910189|ml|home",
+"live": true,
+"picks": [
+{
+"at": "2026-12-26T07:36:08.522Z",
+"expert": "Matt Moore",
+"odds": 134,
+"play": "UTA +134"
+}
+],
+"start": "2026-12-26T22:00:00Z"
 },
 "p:0x01c58c18eefa48e8dfbe34351354eeb3ab000000000000000000000000000000": {
 "experts": [
@@ -585,6 +636,23 @@
 }
 ],
 "start": "2026-12-25T18:00:00Z"
+},
+"s:180df68a2f7d": {
+"experts": [
+"Wags Wins"
+],
+"game": "VAN @ CGY",
+"key": "401893002|total|over",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T08:03:20.882Z",
+"expert": "Wags Wins",
+"odds": -104,
+"play": "Over 6.5"
+}
+],
+"start": "2026-12-27T03:00:00Z"
 },
 "s:23149b5bc9b5": {
 "experts": [
@@ -981,6 +1049,23 @@
 }
 ],
 "start": "2026-12-25T01:15:00Z"
+},
+"s:e4ddb80efd94": {
+"experts": [
+"Matt Moore"
+],
+"game": "IND @ UTAH",
+"key": "401910189|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T07:36:12.963Z",
+"expert": "Matt Moore",
+"odds": -110,
+"play": "Under 233.5"
+}
+],
+"start": "2026-12-26T22:00:00Z"
 },
 "s:f904eb3714e8": {
 "experts": [
@@ -1548,23 +1633,6 @@
 ],
 "start": "2026-12-27T18:00:00Z"
 },
-"w:401873145|total|kmove": {
-"experts": [
-"Doug Kezirian"
-],
-"game": "CIN @ IND",
-"key": "401873145|total|over",
-"live": false,
-"picks": [
-{
-"at": "2026-12-24T02:11:56.230Z",
-"expert": "Doug Kezirian",
-"odds": -109,
-"play": "Over 53.5"
-}
-],
-"start": "2026-12-26T21:30:00Z"
-},
 "w:401873147|total|back": {
 "experts": [
 "Doug Ziefel"
@@ -1578,6 +1646,30 @@
 "expert": "Doug Ziefel",
 "odds": -109,
 "play": "Over 42.5"
+}
+],
+"start": "2026-12-27T01:00:00Z"
+},
+"w:401873147|total|big": {
+"experts": [
+"Anthony Dabbundo",
+"Mike McNamara"
+],
+"game": "WSH @ MIN",
+"key": "401873147|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-23T22:28:45.362Z",
+"expert": "Anthony Dabbundo",
+"odds": -110,
+"play": "Under 42.5"
+},
+{
+"at": "2026-12-24T03:42:30.518Z",
+"expert": "Mike McNamara",
+"odds": -110,
+"play": "Under 42.5"
 }
 ],
 "start": "2026-12-27T01:00:00Z"
@@ -1711,6 +1803,23 @@
 }
 ],
 "start": "2026-12-27T21:05:00Z"
+},
+"w:401873153|spread|back": {
+"experts": [
+"Stuck \ud83d\udea8"
+],
+"game": "SF @ KC",
+"key": "401873153|spread|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-25T23:55:27.182Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -118,
+"play": "KC +3"
+}
+],
+"start": "2026-12-27T21:25:00Z"
 },
 "w:401873153|spread|big": {
 "experts": [
@@ -2110,13 +2219,69 @@
 ],
 "start": "2026-12-26T19:00:00Z"
 },
+"w:401874418|spread|kmove": {
+"experts": [
+"Duck",
+"Big Bets On Campus (CFB)",
+"Road to CFB"
+],
+"game": "JMU @ PITT",
+"key": "401874418|spread|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-22T16:31:23.520Z",
+"expert": "Duck",
+"odds": -110,
+"play": "JMU -4.5"
+},
+{
+"at": "2026-12-23T15:48:35.421Z",
+"expert": "Big Bets On Campus (CFB)",
+"odds": -114,
+"play": "JMU -4.5"
+},
+{
+"at": "2026-12-24T00:00:25.766Z",
+"expert": "Road to CFB",
+"odds": -113,
+"play": "JMU -4"
+}
+],
+"start": "2026-12-26T19:00:00Z"
+},
+"w:401874418|total|kmove": {
+"experts": [
+"Stuck \ud83d\udea8",
+"Wags Wins"
+],
+"game": "JMU @ PITT",
+"key": "401874418|total|under",
+"live": false,
+"picks": [
+{
+"at": "2026-12-23T19:05:03.812Z",
+"expert": "Stuck \ud83d\udea8",
+"odds": -110,
+"play": "Under 51.5"
+},
+{
+"at": "2026-12-26T07:35:03.009Z",
+"expert": "Wags Wins",
+"odds": -121,
+"play": "Under 51.5"
+}
+],
+"start": "2026-12-26T19:00:00Z"
+},
 "w:401874419|total|kmove": {
 "experts": [
 "Big Bets On Campus (CFB)",
 "Stuck \ud83d\udea8",
 "Colby Marchio",
 "Collin Wilson",
-"Mike McNamara"
+"Mike McNamara",
+"Wags Wins"
 ],
 "game": "ILL @ UNC",
 "key": "401874419|total|under",
@@ -2149,6 +2314,12 @@
 {
 "at": "2026-12-24T05:26:11.823Z",
 "expert": "Mike McNamara",
+"odds": -110,
+"play": "Under 47.5"
+},
+{
+"at": "2026-12-26T07:36:46.287Z",
+"expert": "Wags Wins",
 "odds": -110,
 "play": "Under 47.5"
 }
@@ -2271,6 +2442,23 @@
 }
 ],
 "start": "2026-12-30T20:00:00Z"
+},
+"w:401874430|ml|big": {
+"experts": [
+"Mike McNamara"
+],
+"game": "USC @ MISS",
+"key": "401874430|ml|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-24T03:58:37.129Z",
+"expert": "Mike McNamara",
+"odds": -110,
+"play": "USC -110"
+}
+],
+"start": "2026-12-31T20:45:00Z"
 },
 "w:401909098|total|big": {
 "experts": [
@@ -3179,6 +3367,23 @@
 ],
 "start": "2026-12-24T03:30:00Z"
 },
+"w:401910187|ml|kmove": {
+"experts": [
+"Matt Moore"
+],
+"game": "POR @ WSH",
+"key": "401910187|ml|away",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T06:58:16.914Z",
+"expert": "Matt Moore",
+"odds": -215,
+"play": "POR -215"
+}
+],
+"start": "2026-12-26T18:00:00Z"
+},
 "w:401910188|ml|back": {
 "experts": [
 "nbaWatts"
@@ -3212,6 +3417,23 @@
 }
 ],
 "start": "2026-12-26T20:30:00Z"
+},
+"w:401910189|ml|back": {
+"experts": [
+"Matt Moore"
+],
+"game": "IND @ UTAH",
+"key": "401910189|ml|home",
+"live": false,
+"picks": [
+{
+"at": "2026-12-26T07:36:08.522Z",
+"expert": "Matt Moore",
+"odds": 134,
+"play": "UTA +134"
+}
+],
+"start": "2026-12-26T22:00:00Z"
 },
 "w:401915245|ml|back": {
 "experts": [
@@ -3512,7 +3734,7 @@
 "combo": "system_expert",
 "counted_in_record": false,
 "graded": 58,
-"instances": 61,
+"instances": 62,
 "l": 20,
 "p": 0,
 "paper": true,
