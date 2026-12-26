@@ -1,6 +1,6 @@
 """12/26: every finished bet gets a result or a written reason, and the board audit says so when one does not.
 Run: python3 -m unittest tests.test_ungraded_1226"""
-import datetime as dt, json, os, sys, tempfile, unittest
+import datetime as dt, json, os, shutil, subprocess, sys, tempfile, unittest
 from unittest import mock
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..')); sys.path.insert(0, ROOT)
 from sharp import audit as A, mma_steam as M
@@ -42,24 +42,53 @@ class Ungraded(unittest.TestCase):
         self.assertEqual(ids([row()], [dict(id='f:1', game='x', market='total', start=OLD, won=None, match='s:1')]), ['s:1'])
 
     def test_each_row_alerts_once_ever(self):
-        N = 'every finished bet is graded'; o = dict(name='other', ok=False); state = [{}]
-        def run(*i, main=None):
-            c = dict(name=N, ok=not i, ids=list(i)); out = A.newly_failing([c, dict(o)], state[0], main); state[0] = dict(checks=[c, o])
-            return [x.get('new') for x in out if x['name'] == N]
+        N = 'every finished bet is graded'; o = dict(name='other', ok=False); told = set(); prev = [{}]
+        def run(*i):
+            c = dict(name=N, ok=not i, ids=list(i)); out = A.newly_failing([c, dict(o)], prev[0], told); prev[0] = dict(checks=[c, o]); told.update(x for n in out for x in n['new'])
+            return [x['new'] for x in out if x['name'] == N]
         self.assertEqual([run('a'), run('a'), run('a', 'b'), run('b')], [[['a']], [], [['b']], []])      # only the new row is named
         self.assertEqual([run(), run('a', 'b')], [[], []])                      # gone from the bet log and back (Dec 13-17): no repeat
-        state[0] = {}
-        self.assertEqual(run('a', main=dict(checks=[dict(name=N, ok=False, ids=['a'])])), [])            # another job sent it since our checkout
+
+    def test_the_sent_list_is_pruned_but_never_while_the_row_is_open(self):
+        d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data/state')); told = {i: dict(id=i, at=a) for i, a in (('old', '2026-09-01T00:00:00Z'), ('old_open', '2026-09-01T00:00:00Z'), ('recent', '2026-12-01T00:00:00Z'))}
+        with mock.patch.multiple(A, ROOT=d, SD=os.path.join(d, 'data/state'), NOW=NOW):
+            A.save_alerted(told, ['new'], {'old_open', 'new'}); self.assertEqual(set(A.alerted_rows()), {'old_open', 'recent', 'new'})
+            open(os.path.join(d, A.ALERTED), 'a').write('not json\n[]\n'); self.assertEqual(len(A.alerted_rows()), 3)
+
+    def test_two_jobs_pushing_at_once_keep_both_alerts(self):
+        """The real workflow merge: two clones alert on different rows, the second one rebases with -X theirs and the rowlog driver."""
+        d = tempfile.mkdtemp(); g = lambda r, *a: subprocess.run(['git', *a], cwd=r, capture_output=True, text=True, check=True)
+        o, a, b = (os.path.join(d, x) for x in 'oab'); g(d, 'init', '-q', '--bare', '-b', 'main', o); g(d, 'init', '-q', '-b', 'main', a)
+        def setup(r):
+            for k, v in (('user.email', 't@t'), ('user.name', 't'), ('merge.rowlog.driver', f'"{sys.executable}" "{ROOT}/sharp/append_merge.py" %O %A %B %P')): g(r, 'config', k, v)
+        def alert(r, i):
+            with mock.patch.multiple(A, ROOT=r, SD=os.path.join(r, 'data/state'), NOW=NOW): A.save_alerted(A.alerted_rows(), [i], {i})
+            g(r, 'add', '-A'); g(r, 'commit', '-qm', i)
+        setup(a); os.makedirs(os.path.join(a, 'data/state')); shutil.copy(os.path.join(ROOT, '.gitattributes'), a); alert(a, 'first'); g(a, 'remote', 'add', 'origin', o); g(a, 'push', '-q', 'origin', 'main')
+        g(d, 'clone', '-q', o, b); setup(b)
+        alert(a, 's:2'); g(a, 'push', '-q', 'origin', 'main'); alert(b, 's:5'); g(b, 'pull', '-q', '--rebase', '-X', 'theirs', '--no-tags', 'origin', 'main')
+        with mock.patch.multiple(A, ROOT=b, SD=os.path.join(b, 'data/state')): self.assertEqual(set(A.alerted_rows()), {'first', 's:2', 's:5'})
+        g(b, 'reset', '-q', '--hard', 'HEAD~1'); open(os.path.join(b, A.ALERTED), 'w').close(); g(b, 'fetch', '-q')
+        with mock.patch.multiple(A, ROOT=b, SD=os.path.join(b, 'data/state')): self.assertIn('s:2', A.alerted_rows())      # an old checkout still sees what main has
+
+    def test_both_jobs_commit_the_sent_list(self):
+        self.assertIn(A.ALERTED, open(os.path.join(ROOT, '.github/workflows/signals.yml')).read())      # tracker.yml adds all of data/state
+
+    def test_a_failed_send_is_tried_again(self):
+        L = dict(built='x', rows=[row(sport='nfl')]); fail = [True]
+        def flaky():
+            if fail.pop() if fail else False: raise OSError('no network')
+        sent = self.audit(L, L, L, before_send=flaky)[1]; self.assertEqual(sum('every finished bet' in s or '1 new' in s for s in sent), 1)
 
     def test_a_bad_row_never_stops_the_other_checks(self):
         c = self.audit(dict(built='x', rows=[row(sport='nfl')], placed=dict(rows=[None])))[0]
         self.assertIn('could not read', [x for x in c if x['name'] == 'every finished bet is graded'][0]['detail'])
 
-    def audit(self, *logs):
+    def audit(self, *logs, before_send=lambda: None):
         d = tempfile.mkdtemp(); os.makedirs(os.path.join(d, 'data/state')); sent = []; out = os.path.join(d, 'data/state/audit.json')
         with mock.patch.multiple(A, ROOT=d, SD=os.path.join(d, 'data/state'), OUT=out, NOW=NOW, ACTIVE=False), mock.patch.dict(os.environ, NTFY_TOPIC='t'), \
                 mock.patch.dict(sys.modules, ledger_watch=mock.Mock(check=lambda: {})), \
-                mock.patch.object(A.urllib.request, 'urlopen', lambda r, timeout: sent.append(r.data.decode())):      # no real git fetch or phone
+                mock.patch.object(A.urllib.request, 'urlopen', lambda r, timeout: (before_send(), sent.append(r.data.decode()))):      # no real git fetch or phone
             for b in logs:
                 json.dump(b, open(os.path.join(d, 'data/state/bet_log.json'), 'w')); A.main()
         return json.load(open(out))['checks'], sent

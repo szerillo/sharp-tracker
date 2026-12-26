@@ -12,7 +12,8 @@ banner) and on the phone (ntfy, when NTFY_TOPIC is set) the run it happens, inst
   bet tracker    every flagged bet in the three records is in the bet tracker
   graded         every bet on a finished game has a result a day later, or a written reason (12/26; ungraded() below)
   data feeds     ESPN, Pinnacle and Action Network answered this job's requests (12/3; data/state/fetch_health_<job>.json)
-Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails.
+Writes data/state/audit.json: {built, ok, checks: [{name, ok, level, detail}]}. Alerts only when a check newly fails; the graded check once
+per row (data/state/audit_alerted.jsonl).
 Usage: python3 sharp/audit.py"""
 import os, sys, json, subprocess, datetime as dt, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
@@ -73,23 +74,37 @@ def ungraded(bl, now=None):
     return out
 
 
-def on_main():
-    """The audit.json on main now (the ledger check just fetched it): another job may have alerted since this run's checkout."""
-    try: return json.loads(subprocess.run(['git', 'show', 'origin/main:data/state/audit.json'], cwd=ROOT, capture_output=True, text=True, timeout=60).stdout)
-    except Exception: return {}
+ALERTED = 'data/state/audit_alerted.jsonl'      # {id, at}: every row already sent to the phone. A row log, so when two jobs push at once git
+KEEP_DAYS = 90                                    # keeps both jobs' rows (append_merge.py); inside audit.json 21 of 27 test merges lost one
 
 
-def newly_failing(checks, prev, main=None):
-    """Checks to alert on: failing now and fine last time. A check that names its rows in `ids` alerts once per row, ever: `alerted` keeps
-    every row already sent, so a row that drops out of the bet log and comes back is not sent again. `new` = the rows to name."""
+def alerted_rows():
+    """The rows already sent: this checkout's list plus main's now (the ledger check just fetched it; another job may have alerted since)."""
+    try: mine = open(os.path.join(SD, os.path.basename(ALERTED))).read()
+    except OSError: mine = ''
+    try: main_ = subprocess.run(['git', 'show', f'origin/main:{ALERTED}'], cwd=ROOT, capture_output=True, text=True, timeout=60).stdout
+    except Exception: main_ = ''
+    out = {}
+    for l in (mine + '\n' + main_).split('\n'):
+        try: r = json.loads(l); out.setdefault(r['id'], r)
+        except (ValueError, KeyError, TypeError): continue
+    return out
+
+
+def save_alerted(told, sent, still_open):
+    """Add the rows just sent. A row stays KEEP_DAYS, or for as long as it still has no result, so the list cannot grow without limit."""
+    told = dict(told, **{i: dict(id=i, at=NOW.strftime('%Y-%m-%dT%H:%M:%SZ')) for i in sent}); old = (NOW - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
+    with open(os.path.join(SD, os.path.basename(ALERTED)), 'w') as f:
+        f.writelines(json.dumps(r) + '\n' for i, r in told.items() if i in still_open or str(r.get('at') or '') >= old)
+
+
+def newly_failing(checks, prev, told=()):
+    """Checks to alert on: failing now and fine last time. A check that names its rows in `ids` alerts once per row, ever (`told` = rows
+    already sent), so a row that drops out of the bet log and comes back is not sent again. `new` = the rows to name."""
     old = {c['name'] for c in prev.get('checks') or [] if not c['ok']}; out = []
     for c in checks:
-        if 'ids' not in c:
-            if not c['ok'] and c['name'] not in old: out.append(c)
-            continue
-        told = {i for p in (prev, main or {}) for x in p.get('checks') or [] if x['name'] == c['name'] for i in (x.get('ids') or []) + (x.get('alerted') or [])}
-        new = [i for i in c['ids'] if i not in told]; c['alerted'] = sorted(told | set(c['ids']), key=str)
-        if new or (not c['ok'] and not c['ids'] and c['name'] not in old): out.append(dict(c, new=new))
+        new = [i for i in c.get('ids') or [] if i not in told]
+        if new or (not c['ok'] and not c.get('ids') and c['name'] not in old): out.append(dict(c, new=new))
     return out
 
 
@@ -180,14 +195,16 @@ def main():
     except Exception as e: print(f"[audit] feed health failed: {e}")
     ok = all(c['ok'] or c['level'] == 'warn' for c in C)
     prev = load('data/state/audit.json') or {}
-    new_bad = newly_failing(C, prev, on_main()); lab = {i: l for i, l, _ in ug}
+    told = alerted_rows(); new_bad = newly_failing(C, prev, told); lab = {i: l for i, l, _ in ug}
     for c in new_bad:
         if c.get('new'): c['detail'] = f"{len(c['new'])} new with no result: " + ', '.join(lab[i] for i in c['new'][:5])
     json.dump(dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), ok=ok, checks=C), open(OUT, 'w'), indent=1)
     topic = os.environ.get('NTFY_TOPIC')
     if new_bad and topic:
         msg = '\n'.join(f"{c['name']}: {c['detail']}" for c in new_bad)
-        try: urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method='POST', headers={'Title': 'Board check failed', 'Tags': 'warning', 'Priority': 'default'}), timeout=15)
+        try:
+            urllib.request.urlopen(urllib.request.Request(f"https://ntfy.sh/{topic}", data=msg.encode(), method='POST', headers={'Title': 'Board check failed', 'Tags': 'warning', 'Priority': 'default'}), timeout=15)
+            save_alerted(told, [i for c in new_bad for i in c['new']], {i for i, _, _ in ug})      # only once sent: a failed send is tried again
         except Exception as e: print(f"[audit] ntfy failed: {e}")
     print(f"[audit] {'OK' if ok else 'PROBLEMS'}: " + '; '.join(f"{c['name']}={'ok' if c['ok'] else c['detail']}" for c in C))
 
