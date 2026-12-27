@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T00:51:53Z",
+ "built": "2026-12-27T00:55:53Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -772,9 +772,9 @@
    "book_ts": "2026-12-27T00:13:29Z",
    "flagged": "2026-12-27T00:13:53Z",
    "recheck": {
-    "t": "2026-12-27T00:51:53Z",
-    "at": "7:51",
-    "mb": 18.1,
+    "t": "2026-12-27T00:55:53Z",
+    "at": "7:55",
+    "mb": 14.1,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -855,9 +855,23 @@
      "price": 2.1,
      "ev": -2.3,
      "ev_strict": -3.0
+    },
+    {
+     "t": "2026-12-27T00:55:53Z",
+     "at": "7:55",
+     "mb": 14.1,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -2.3% below 2%",
+     "fair": 0.4654,
+     "book": "Caesars",
+     "price": 2.1,
+     "ev": -2.3,
+     "ev_strict": -3.0
     }
    ],
-   "recheck_text": "Edge rechecked 7:27 / 7:35 / 7:43 / 7:51: still 5.2% / gone / gone / gone (EV -2.3% below 2%)",
+   "recheck_text": "Edge rechecked 7:27 / 7:35 / 7:43 / 7:55: still 5.2% / gone / gone / gone (EV -2.3% below 2%)",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
