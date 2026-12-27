@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T00:01:32Z",
+ "built": "2026-12-27T00:03:32Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -38,13 +38,13 @@
    }
   },
   "line_value": {
-   "n": 107,
+   "n": 108,
    "avg": -0.12,
    "positive": 0
   },
   "clv": {
-   "n": 161,
-   "avg": 1.47,
+   "n": 162,
+   "avg": 1.45,
    "beat": 148,
    "by_rule": {
     "anytime td": {
@@ -72,17 +72,17 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 44,
-     "avg": 1.76,
+     "n": 45,
+     "avg": 1.68,
      "beat": 38,
-     "moved_n": 18,
-     "moved_avg": 0.45,
+     "moved_n": 19,
+     "moved_avg": 0.31,
      "moved_ok": true
     }
    },
-   "moved_n": 42,
+   "moved_n": 43,
    "flat_n": 119,
-   "moved_avg": 0.62,
+   "moved_avg": 0.56,
    "moved_ok": true
   }
  },
@@ -602,9 +602,9 @@
    "book_ts": "2026-12-26T23:54:36Z",
    "flagged": "2026-12-26T23:55:32Z",
    "recheck": {
-    "t": "2026-12-27T00:01:32Z",
-    "at": "7:01",
-    "mb": 13.5,
+    "t": "2026-12-27T00:03:32Z",
+    "at": "7:03",
+    "mb": 11.5,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -657,9 +657,29 @@
      "price": 2.44,
      "ev": -5.0,
      "ev_strict": -8.0
+    },
+    {
+     "t": "2026-12-27T00:03:32Z",
+     "at": "7:03",
+     "mb": 11.5,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -5.0% below 2%",
+     "fair": 0.3893,
+     "book": "FD",
+     "price": 2.44,
+     "ev": -5.0,
+     "ev_strict": -8.0
     }
    ],
-   "recheck_text": "Edge rechecked 6:59 / 7:01: gone / gone (EV -5.0% below 2%)",
+   "recheck_text": "Edge rechecked 6:59 / 7:01 / 7:03: gone / gone / gone (EV -5.0% below 2%)",
+   "close_ts": "2026-12-27T00:03:32Z",
+   "close_line": 1.5,
+   "close_fair": 0.3893,
+   "clv": -2.05,
+   "beat_fair": -4.75,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -1003,6 +1023,13 @@
      "fair": 0.508,
      "price": 1.91,
      "book": "Caesars"
+    },
+    {
+     "t": "2026-12-27T00:01:32Z",
+     "mb": 13.5,
+     "fair": 0.508,
+     "price": 1.91,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
@@ -1082,7 +1109,7 @@
    "recheck_text": "Edge rechecked 6:31 / 6:43 / 6:55 / 6:59: gone / gone / gone / gone (EV -3.0% below 2%)",
    "espn": "401910191",
    "close_fair": 0.508,
-   "close_mb": 15.5,
+   "close_mb": 13.5,
    "clv": 1.78,
    "beat_fair": -0.67,
    "start_odds": "2026-12-27T00:10:00Z",
