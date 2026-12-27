@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T00:47:53Z",
+ "built": "2026-12-27T00:51:53Z",
  "record": {
   "n": 215,
   "won": 99,
@@ -43,16 +43,16 @@
    "positive": 0
   },
   "clv": {
-   "n": 162,
-   "avg": 1.45,
-   "beat": 148,
+   "n": 165,
+   "avg": 1.41,
+   "beat": 150,
    "by_rule": {
     "anytime td": {
-     "n": 58,
-     "avg": 1.28,
-     "beat": 56,
-     "moved_n": 13,
-     "moved_avg": 0.77,
+     "n": 61,
+     "avg": 1.2,
+     "beat": 58,
+     "moved_n": 14,
+     "moved_avg": 0.49,
      "moved_ok": false
     },
     "nhl under": {
@@ -80,9 +80,9 @@
      "moved_ok": true
     }
    },
-   "moved_n": 43,
-   "flat_n": 119,
-   "moved_avg": 0.56,
+   "moved_n": 44,
+   "flat_n": 121,
+   "moved_avg": 0.48,
    "moved_ok": true
   }
  },
@@ -709,7 +709,12 @@
    "pin_no": 1.65,
    "pin_ts": "2026-12-27T00:01:12Z",
    "book_ts": "2026-12-27T00:00:47Z",
-   "flagged": "2026-12-27T00:01:32Z"
+   "flagged": "2026-12-27T00:01:32Z",
+   "close_ts": "2026-12-27T00:51:53Z",
+   "close_fair": 0.386,
+   "close_line": 0.5,
+   "clv": -3.07,
+   "beat_fair": -3.93
   },
   {
    "key": "cf5cefa5556bcd0156bd394171ef6c8e|player_anytime_td|Jordan Mason|yes",
@@ -733,7 +738,12 @@
    "pin_no": 1.51,
    "pin_ts": "2026-12-27T00:01:12Z",
    "book_ts": "2026-12-27T00:00:47Z",
-   "flagged": "2026-12-27T00:01:32Z"
+   "flagged": "2026-12-27T00:01:32Z",
+   "close_ts": "2026-12-27T00:51:53Z",
+   "close_fair": 0.3738,
+   "close_line": 0.5,
+   "clv": 1.02,
+   "beat_fair": 0.0
   },
   {
    "key": "c93e7c4124dedbbbdae8c014f49b46ce|player_threes|Miles Bridges|1.5",
@@ -762,9 +772,9 @@
    "book_ts": "2026-12-27T00:13:29Z",
    "flagged": "2026-12-27T00:13:53Z",
    "recheck": {
-    "t": "2026-12-27T00:47:53Z",
-    "at": "7:47",
-    "mb": 22.1,
+    "t": "2026-12-27T00:51:53Z",
+    "at": "7:51",
+    "mb": 18.1,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -847,7 +857,7 @@
      "ev_strict": -3.0
     }
    ],
-   "recheck_text": "Edge rechecked 7:27 / 7:35 / 7:43 / 7:47: still 5.2% / gone / gone / gone (EV -2.3% below 2%)",
+   "recheck_text": "Edge rechecked 7:27 / 7:35 / 7:43 / 7:51: still 5.2% / gone / gone / gone (EV -2.3% below 2%)",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -877,7 +887,12 @@
    "pin_no": 1.38,
    "pin_ts": "2026-12-27T00:43:05Z",
    "book_ts": "2026-12-27T00:42:04Z",
-   "flagged": "2026-12-27T00:43:53Z"
+   "flagged": "2026-12-27T00:43:53Z",
+   "close_ts": "2026-12-27T00:51:53Z",
+   "close_fair": 0.3144,
+   "close_line": 0.5,
+   "clv": 0.67,
+   "beat_fair": 0.0
   },
   {
    "key": "pl:93c0f4b947b1a354841affcf8e99b8ae|player_assists|Victor Eklund|0.5|over",
