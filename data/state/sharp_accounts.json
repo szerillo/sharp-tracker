@@ -1,5 +1,5 @@
 {
- "built": "2026-12-27T00:59:49Z",
+ "built": "2026-12-27T01:07:44Z",
  "rows": [
   {
    "cond": "0x01d4676b8ce3b46aab0b8d76371d98056c000000000000000000000000000000",
@@ -122,7 +122,7 @@
      "FD": 0.3968,
      "DK": 0.4
     },
-    "age_min": 94.6,
+    "age_min": 102.5,
     "stale": true
    }
   },
@@ -142,7 +142,7 @@
    "best_rank": 104,
    "usd": 464,
    "paid": 0.37,
-   "ask": 0.43,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
    "other": null,
@@ -171,7 +171,7 @@
      "DK": 0.4484,
      "Caesars": 0.4545
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -191,7 +191,7 @@
    "best_rank": 104,
    "usd": 1298,
    "paid": 0.44,
-   "ask": 0.51,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
    "other": null,
@@ -220,7 +220,7 @@
      "Kalshi": 0.5275,
      "DK": 0.5305
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -240,7 +240,7 @@
    "best_rank": 104,
    "usd": 1062,
    "paid": 0.53,
-   "ask": 0.6,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phx-dal-2026-12-26",
    "other": null,
@@ -279,7 +279,7 @@
    "best_rank": 104,
    "usd": 483,
    "paid": 0.46,
-   "ask": 0.47,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-det-chi-2026-12-26",
    "other": null,
@@ -301,6 +301,44 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x017f63f5d18773111e27c79dc6560f6846000000000000000000000000000000",
+   "slug": "nfl-was-min-2026-12-27",
+   "title": "Commanders vs. Vikings",
+   "mtype": "spread",
+   "start": "2026-12-27T01:00:00Z",
+   "bet": "Vikings -14.5",
+   "side": "Vikings",
+   "flagged": "2026-12-27T00:59:50Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3724,
+   "paid": 0.28,
+   "ask": null,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-was-min-2026-12-27",
+   "other": null,
+   "kalshi_against": null,
+   "logged": false,
+   "event_id": "401873147",
+   "sport": "nfl",
+   "league": null,
+   "away": "WSH",
+   "home": "MIN",
+   "away_name": "Washington Commanders",
+   "home_name": "Minnesota Vikings",
+   "game_start": "2026-12-27T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -350,7 +388,7 @@
      "DK": 0.4167,
      "FD": 0.4167
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -478,7 +516,7 @@
      "FD": 0.7222,
      "Kalshi": 0.7244
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -530,7 +568,7 @@
      "Caesars": 0.7468,
      "Kalshi": 0.8779
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -579,7 +617,7 @@
      "Caesars": 0.431,
      "DK": 0.4329
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -626,7 +664,7 @@
      "Novig": 0.8293,
      "Kalshi": 0.8399
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -669,6 +707,53 @@
    "books": null
   },
   {
+   "cond": "0x015443f61d87c444d8373e05abd7d20f38000000000000000000000000000000",
+   "slug": "nba-mem-lal-2026-12-27",
+   "title": "Grizzlies vs. Lakers",
+   "mtype": "ml",
+   "start": "2026-12-28T02:00:00Z",
+   "bet": "Grizzlies ML",
+   "side": "Grizzlies",
+   "flagged": "2026-12-27T01:00:05Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 520,
+   "paid": 0.43,
+   "ask": 0.46,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-mem-lal-2026-12-27",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910206",
+   "sport": "nba",
+   "league": null,
+   "away": "MEM",
+   "home": "LAL",
+   "away_name": "Memphis Grizzlies",
+   "home_name": "Los Angeles Lakers",
+   "game_start": "2026-12-28T02:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-27T00:06:50Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.3921,
+     "Kalshi": 0.4067
+    },
+    "age_min": 60.9,
+    "stale": true
+   }
+  },
+  {
    "cond": "0x01eadde3fafa637781e48ef5d51ce07a6a000000000000000000000000000000",
    "slug": "nba-gsw-phx-2026-12-28",
    "title": "Warriors vs. Suns",
@@ -684,7 +769,7 @@
    "best_rank": 104,
    "usd": 110,
    "paid": 0.49,
-   "ask": 0.69,
+   "ask": 0.71,
    "status": "live",
    "link": "https://polymarket.us/event/nba-gsw-phx-2026-12-28",
    "other": null,
@@ -831,7 +916,7 @@
      "Caesars": 0.6296,
      "DK": 0.631
     },
-    "age_min": 53.0,
+    "age_min": 60.9,
     "stale": true
    }
   },
@@ -898,12 +983,12 @@
     "clv": -0.01
    }
   },
-  "n": 947,
+  "n": 948,
   "won": 467,
   "units": -16.7,
   "by_grade": {
    "A": {
-    "n": 595,
+    "n": 596,
     "won": 278,
     "units": -15.82,
     "clv": 0.02
@@ -921,7 +1006,7 @@
     "clv": -0.09
    }
   },
-  "units_1u": -25.39,
+  "units_1u": -26.39,
   "clv": -0.17,
   "n_venue": 523,
   "units_venue": -6.01,
@@ -944,27 +1029,6 @@
     "usd": 796
    }
   },
-  "401910192|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 483
-   }
-  },
-  "401910193|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 464
-   }
-  },
-  "401910193|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 1298
-   }
-  },
   "401910194|total": {
    "under": {
     "n": 1,
@@ -975,6 +1039,13 @@
     "n": 1,
     "best_rank": 58,
     "usd": 480
+   }
+  },
+  "401910194|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 431
    }
   },
   "401910195|ml": {
@@ -1015,6 +1086,13 @@
     "n": 1,
     "best_rank": 42,
     "usd": 225
+   }
+  },
+  "401910206|ml": {
+   "away": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 520
    }
   },
   "401910209|ml": {
