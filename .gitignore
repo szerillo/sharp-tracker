@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+# derived views, rebuilt from the logs on every run
+data/state/sharp.sqlite
+data/state/closes.jsonl
+data/novig/tape/
+data/novig/markets/
+data/kalshi/history/
+data/state/exchange_features.csv.gz
+data/state/exchange_hourly.csv.gz
+data/polymarket/history/
+data/state/soon.sqlite
+data/oddsapi/odds.sqlite

@@ -1,0 +1,30 @@
+name: size guard (no file over 80 MB)
+# 12/9: GitHub refuses files over 100 MB (GH001); data/cfb/weather/msw.jsonl reached 100.00 MB and every prices push was rejected.
+# Every push and pull request: list the commit's whole tree with sizes (GitHub trees API, no multi-GB checkout) and fail on any file
+# over 80 MB (tools/size_guard.sh). Bot commit steps also run tools/size_guard.sh --pushing right before their own git push.
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: size-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+          filter: blob:none
+          fetch-depth: 1
+      - name: no file over 80 MB in this commit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+        run: bash tools/size_guard.sh --remote "$REPO" "$SHA"

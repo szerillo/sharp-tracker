@@ -1,0 +1,66 @@
+name: tennis odds history (tennis-data.co.uk)
+# Sean, 11/4: historical tour-level results WITH closing odds (Pinnacle PSW/PSL, Bet365, market max/avg) from tennis-data.co.uk,
+# ATP and WTA, one workbook a year. With the Tennis Abstract database this is what turns a structural finding (rust, layoffs,
+# serve profiles, Elo) into an edge test against the closing price. Fetched on GitHub's runner, stored in data/tennis/odds/.
+# Monthly: the current year's file grows through the season.
+on:
+  schedule:
+    - cron: '41 8 3 * *'       # 3rd of the month, 3:41 AM ET
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: tennis-odds
+  cancel-in-progress: false
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+      - name: download each year's workbook (xlsx, else xls)
+        run: |
+          mkdir -p data/tennis/odds
+          for y in $(seq 2010 2026); do
+            for t in atp wta; do
+              [ "$t" = "atp" ] && d="$y" || d="${y}w"
+              out="data/tennis/odds/${t}_${y}"
+              for ext in xlsx xls; do
+                code=$(curl -sL -m 60 -A "Mozilla/5.0" -o "$out.$ext" -w '%{http_code}' "http://www.tennis-data.co.uk/$d/$y.$ext" || true)
+                echo "$t $y .$ext -> $code $(stat -c %s "$out.$ext" 2>/dev/null)"
+                if [ "$code" = "200" ] && [ -s "$out.$ext" ] && ! head -c 200 "$out.$ext" | grep -qi "<html"; then break; else rm -f "$out.$ext"; fi
+              done
+            done
+          done
+          ls -la data/tennis/odds; du -sh data/tennis/odds
+      - name: fallback to the deuce R package (github.com/skoval/deuce) which bundles tennis-data.co.uk odds tables, converted to CSV
+        if: always()
+        run: |
+          set -e
+          n=$(ls data/tennis/odds/*.xls* 2>/dev/null | wc -l)
+          if [ "$n" -lt 10 ]; then
+            git clone -q --depth 1 --filter=blob:none --sparse https://github.com/skoval/deuce /tmp/deuce && (cd /tmp/deuce && git sparse-checkout set data)
+            ls -la /tmp/deuce/data | head -40
+            pip install -q pyreadr pandas
+            python3 - <<'PY'
+          import pyreadr, glob, os, gzip
+          for f in glob.glob('/tmp/deuce/data/*odds*.rda') + glob.glob('/tmp/deuce/data/*odds*.RData'):
+              for name, df in pyreadr.read_r(f).items():
+                  out = f'data/tennis/odds/{name}.csv.gz'
+                  with gzip.open(out, 'wt') as fh: df.to_csv(fh, index=False)
+                  print(name, df.shape, list(df.columns)[:40], out)
+          PY
+          fi
+          ls -la data/tennis/odds
+      - name: commit
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          git add -A data/tennis/odds
+          git commit -q -m "tennis odds history (tennis-data.co.uk) $(date -u +%Y-%m-%d)" || exit 0
+          for i in 1 2 3 4 5; do
+            if git pull -q --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push -q; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1

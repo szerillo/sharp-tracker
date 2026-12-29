@@ -1,0 +1,173 @@
+name: prices (20-minute price log)
+# The venue loggers on their own schedule and concurrency group, no sleeps. Every 20 min, 10 AM to 1:59 AM ET (cron is UTC, EDT = UTC-4).
+on:
+  schedule:
+    - cron: '0,20,40 14-23,0-6 * * *'   # UTC; covers 10 AM-2 AM ET in both EDT and EST (pulse.yml is the main driver)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    timeout-minutes: 15
+    steps:
+      # 12/24: sparse checkout, same method as the lines job below (12/23). The full 5.2 GB tree took 2.6 min (median) to 4.7 min to check
+      # out; these loggers open about 0.3 GB of it. Dated logs: ET yesterday/today/tomorrow, so a run across midnight still has its file.
+      # A NEW logger or a new data file in this job must be added here AND to the git add line; the commit step fails loudly if a file that
+      # exists on main but was not checked out gets written.
+      - name: sparse checkout pattern (code + the files the snap loggers read or append to)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
+              '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
+            for o in -1 0 1; do
+              d=$(TZ=America/New_York date -d "$o day" +%F)
+              for p in mlb/kalshi_oblog mlb/novig_log mlb/an_props_log polymarket tennis/ticks; do echo "/data/$p/$d*"; done
+            done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: python3 loggers/mlb/game_lines.py || true
+      - run: python3 loggers/mlb/kalshi_props.py || true
+      - run: python3 loggers/mlb/novig.py || true
+      - run: python3 loggers/mlb/an_props.py || true
+      - run: python3 loggers/mlb/pinnacle_props.py || true
+      - name: Polymarket (Gamma + CLOB books + public trades; every sport tag, games inside 36h)
+        timeout-minutes: 5          # 11/6: a slow step must never keep the commit from running
+        continue-on-error: true
+        run: python3 loggers/polymarket.py || true
+      - name: Novig catalog snapshot (every league; makes the public tape decodable)
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 loggers/novig_catalog.py || true
+      - name: NFL kickoff weather forecasts (Open-Meteo; pre-registered wind 10-14 under tests)
+        run: |
+          python3 loggers/nfl/weather.py || true
+          python3 loggers/nfl/weather.py --sport cfb || true
+          python3 loggers/msw_weather.py --sport nfl || true
+          python3 loggers/msw_weather.py --sport cfb || true
+      - name: NFL GFS MOS rain forecasts (12/18 rain-under lane, sharp/rain_under.py; hourly, IEM rate-limits bursts)
+        timeout-minutes: 4
+        continue-on-error: true
+        run: |
+          if [ "$(date -u +%M)" -lt 20 ]; then python3 loggers/nfl/mos.py || true; fi
+      - name: tennis lines (Pinnacle, Kalshi, Novig; match, first set, games)
+        timeout-minutes: 3
+        continue-on-error: true
+        env:
+          NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
+          NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
+        run: |
+          pip install -q cryptography || true
+          python3 loggers/tennis_lines.py || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_prices-snap.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job prices-snap || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 12/24 sparse guard (same as the lines job): a file that exists on main but was not checked out and got written anyway holds only
+          # this run's rows; committing it would replace the real file. Drop it, put the skip flag back, commit the rest and fail the run.
+          guard=0
+          while IFS= read -r f; do
+            if [ -e "$f" ]; then echo "::error::sparse guard: $f was written but not checked out; dropped so main keeps the full file"; rm -f "$f"; git update-index --skip-worktree -- "$f"; guard=1; fi
+          done < "$RUNNER_TEMP/sparse_skipped.txt"
+          # --sparse: also stage a new file outside the checkout pattern. Files that were not checked out are never staged as deleted.
+          git add --sparse data/state/fetch_health_prices-snap.json data/mlb data/novig/catalog data/polymarket data/tennis data/kalshi/fast_meta_tennis.json data/nfl/weather data/cfb/weather && git commit -m "prices $(date -u +%Y-%m-%dT%H:%M)" || exit $guard
+          for i in 1 2 3 4 5; do
+            if git pull --rebase --autostash -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit $guard; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job prices-snap
+  lines:
+    runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        sport: [nfl, nba, cfb, cbb, wnba, nhl, soccer, mma]
+    steps:
+      # 12/23: sparse checkout. The full tree is 5.2 GB and took 2.5-11 min to check out (runs 51134593217, 51462884623: lines (cfb) spent
+      # 7-11 min in checkout, then hit the 14-min job limit mid-log). loggers/lines.py only reads/writes data/<sport>/*.json and
+      # data/<sport>/{ticks,live}/<ET date>.jsonl.gz, plus data/state/fetch_health_*. Those files (ET yesterday/today/tomorrow, so a run
+      # across midnight still has its file) + the code come down; nothing else. Files outside the pattern stay in the commit untouched.
+      - name: sparse checkout pattern (code + this sport's top-level files + ET yesterday/today/tomorrow ticks)
+        id: sparse
+        run: |
+          {
+            echo 'pat<<EOF_PAT'
+            printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
+              '/data/${{ matrix.sport }}/*' '!/data/${{ matrix.sport }}/*/'
+            for o in -1 0 1; do d=$(TZ=America/New_York date -d "$o day" +%F); echo "/data/${{ matrix.sport }}/ticks/$d*"; echo "/data/${{ matrix.sport }}/live/$d*"; done
+            echo 'EOF_PAT'
+          } >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        timeout-minutes: 5
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: ${{ steps.sparse.outputs.pat }}
+          sparse-checkout-cone-mode: false
+      - name: list the files this checkout left out (the commit step refuses to overwrite any of them)
+        run: git ls-files -t -- data/${{ matrix.sport }} | awk '$1=="S"{print substr($0,3)}' > "$RUNNER_TEMP/sparse_skipped.txt"; wc -l < "$RUNNER_TEMP/sparse_skipped.txt"
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: ${{ matrix.sport }} game lines + props (Pinnacle, Kalshi, Action Network, Novig) -> normalised ticks
+        timeout-minutes: 9
+        env:
+          LINES_BUDGET_S: '420'
+          NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
+          NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
+        run: pip install -q cryptography && python3 loggers/lines.py --sport ${{ matrix.sport }} || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_prices-${{ matrix.sport }}.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job prices-${{ matrix.sport }} || true
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 12/23 sparse guard: a file that exists on main but was not checked out and got written anyway holds only this run's rows; committing
+          # it would replace the real file. Drop it (git un-hides such a file once it appears, so put the skip flag back) and fail the run.
+          guard=0
+          while IFS= read -r f; do
+            if [ -e "$f" ]; then echo "::error::sparse guard: $f was written but not checked out; dropped so main keeps the full file"; rm -f "$f"; git update-index --skip-worktree -- "$f"; guard=1; fi
+          done < "$RUNNER_TEMP/sparse_skipped.txt"
+          # --sparse: also stage a file the logger created outside the checkout pattern (plain add refuses and the || exit 0 skipped the
+          # commit). Files that were not checked out are never staged as deleted (tested 12/23).
+          git add --sparse data/state/fetch_health_prices-${{ matrix.sport }}.json data/${{ matrix.sport }} && git commit -m "lines ${{ matrix.sport }} $(date -u +%Y-%m-%dT%H:%M)" || exit $guard
+          # 11/10: pull main only. A plain pull also fetched the backup branch pushed 11/9 with its whole history (11.5 minutes a run),
+          # which pushed every sport job past its time limit and made board prices 10 to 20 minutes late. Same change in every workflow.
+          for i in 1 2 3 4 5 6; do
+            if git pull --rebase --autostash -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit $guard; fi   # 11/7: autostash, files a timed-out step left unstaged blocked the pull
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job prices-${{ matrix.sport }}

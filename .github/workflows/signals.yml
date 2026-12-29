@@ -1,0 +1,146 @@
+name: signals (market and sharp board, every 10 minutes)
+# Sean, 11/4: systems only need a couple of pulls a day; the market and Polymarket sharp information needs to update all day.
+# This job refreshes everything on the board that comes from the live tapes, without the price-database rebuild the systems engine
+# needs: the big-money / Kalshi-move watch, the tennis set-1 watch, the move tape, the duplicate cleanup and the bet tracker.
+# (Polymarket sharp flags already refresh every 5 minutes in prices_fast.) The full tracker (systems engine) runs 3 times a day.
+on:
+  workflow_dispatch:
+    inputs:
+      fast: {description: "'true' = on-demand board refresh (11/22): systems near pass, Bet Labs matches, bet tracker and publish only; the side feeds (offers, parlays, props, curve, stale-book, women's CBB) wait for the next 10-minute run", default: 'false', required: false}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: signals-${{ inputs.fast == 'true' && 'fast' || 'main' }}     # 11/22: an on-demand refresh never queues behind (or gets cancelled by) the 10-minute runs
+  cancel-in-progress: false
+jobs:
+  signals:
+    runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    timeout-minutes: 30   # 11/7: runs reached 20 min and were cut off before the commit (no board update 2:10-3:30 PM ET)
+    steps:
+      - uses: actions/checkout@v4     # 11/8: skip the Odds API history (about 540 MB; nothing in this job reads it), checkout was ~2 min
+        with:
+          ref: main   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+          sparse-checkout: |
+            /*
+            !/data/oddsapi/
+          sparse-checkout-cone-mode: false
+          filter: blob:none      # fetch only the files checked out (the full fetch was ~2 min)
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q numpy pandas
+      - name: read the latest system-bet files from main (owned by the tracker job; this checkout may predate its last commit)
+        run: git fetch -q origin main && git checkout -q origin/main -- data/state/system_fires.json data/state/system_fired.json data/state/fills.jsonl data/state/sharp_accounts.json data/state/sharp_paper.jsonl || true
+      # 11/7 (Sean: "have it update quicker"): these steps read different inputs and write different files, so they run at the same time
+      # 11/8: the move tape (the slowest, ~4.5 min) runs in its own job, moves.yml, at the same time. (Was one after another: about 7 minutes of a 20-minute run; now about as long as the slowest, the move tape). Each one's output is
+      # printed after, in order; a failure in one never stops the others (each was '|| true' before too).
+      - name: exchange money split, tape check, tennis, MMA steam and the late pass, in parallel
+        env: {MOVES_DAYS: '3', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: |
+          mkdir -p /tmp/par; T0=$SECONDS
+          ( python3 sharp/flow_live.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/1_flow.log 2>&1 &
+          ( python3 sharp/tape_health.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/3_tape.log 2>&1 &
+          ( python3 loggers/tennis_scores.py --days-back 2 && python3 sharp/tennis_watch.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/4_tennis.log 2>&1 &
+          ( python3 sharp/mma_steam.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/5_mma.log 2>&1 &
+          ( BUILD_DB=data/state/soon.sqlite BUILD_SOON_H=12 python3 sharp/build_db.py && BUILD_SOON_H=12 python3 sharp/near_pass.py && python3 sharp/late_pass.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/6_late.log 2>&1 &
+          wait
+          for f in /tmp/par/*.log; do echo "::group::$(basename $f)"; cat "$f"; echo "::endgroup::"; done
+          for f in /tmp/par/*.log; do grep -q Traceback "$f" && echo "::error::$(basename $f .log) crashed (see its log group above)"; done; true
+      - name: remove duplicate bets from the records
+        run: python3 sharp/dedupe_fills.py || true
+      - name: stale-book paper lean (a bettable venue 2%+ better than Pinnacle's fair right after Pinnacle moved toward the side; 11/6)
+        if: ${{ inputs.fast != 'true' }}
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |
+          if ! python3 sharp/stale_live.py; then
+            echo "::error::Stale-book feed failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Stale-book feed failed" -H "Priority: default" -d "Stale-book feed crashed in run $GITHUB_RUN_ID; its flags did not update" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+          fi
+      - name: offers to rest (Kalshi and Novig sides whose best bid is 3c+ under Pinnacle's fair; paper, 11/10)
+        if: ${{ inputs.fast != 'true' }}
+        run: |
+          python3 sharp/offers_live.py || echo "::warning::offers scan failed"
+          python3 sharp/offers_grade.py || echo "::warning::offers grade failed"
+      - name: women's college basketball spreads, two paper rules (dogs +7 to +10, follow a 1+ point move; one Odds API credit a pull, every 18 minutes at most; 11/10)
+        if: ${{ inputs.fast != 'true' }}
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: |
+          timeout 180 python3 loggers/wncaab_live.py || echo "::warning::women's college basketball pull failed"
+      - name: parlay prices against their legs (two- and three-leg Kalshi parlays off the trade feed; paper, 11/10)
+        if: ${{ inputs.fast != 'true' }}
+        run: |
+          timeout 240 python3 sharp/parlay_live.py 60 || echo "::warning::parlay sample failed"
+          timeout 240 python3 sharp/parlay_grade.py || echo "::warning::parlay grade failed"
+      # 12/4: the props step moved to its own 2-minute job (.github/workflows/props.yml, sharp/props_loop.py); same script, same files.
+      - name: derivatives off the curve (CBB first-half totals, CFB first-quarter and team-total unders; 11/6)
+        if: ${{ inputs.fast != 'true' }}
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: |
+          if ! python3 sharp/curve_live.py; then
+            echo "::error::Curve feed failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Curve feed failed" -H "Priority: default" -d "Curve feed crashed in run $GITHUB_RUN_ID; its flags did not update" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+          fi
+      - name: missed Bet Labs pull alert (scheduled pulls run through Sean's Chrome; phone alert once per missed slot; 11/22)
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: python3 sharp/betlabs_watch.py || echo "::warning::Bet Labs watch failed"
+      - name: newest sharp signals for the bet tracker and audit (read only; 11/28, the copy from the start of the run is about 15 minutes old)
+        run: git fetch -q origin main && git show origin/main:data/state/sharp_accounts.json > data/state/sharp_accounts.json.new && mv data/state/sharp_accounts.json.new data/state/sharp_accounts.json || true
+      - name: bet tracker
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |     # 11/6: a crash used to pass silently; now it alerts, and the job still commits everything else
+          if ! python3 sharp/bet_log.py; then
+            echo "::error::Bet tracker failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Bet tracker failed" -H "Priority: high" -d "Bet tracker crashed in run $GITHUB_RUN_ID; the board keeps the previous build" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+          fi
+      - name: Pages publishing alert and stale state files (11/25-26; phone alert once an hour if the live board is 30+ min behind main, or tennis_watch/props_live trail this bet log by 30+ min)
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: python3 sharp/pages_watch.py || echo "::warning::Pages watch failed"
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_signals.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job signals || true
+      - name: board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: python3 sharp/audit.py || true
+      - name: commit
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 11/6: the tracker job owns system_fires.json / system_fired.json. If it committed a newer build while this job ran, take its
+          # files instead of this job's (older) copies; the late pass redoes its small edits on the next run 20 minutes later.
+          git fetch -q origin main && python3 - <<'PY' || true
+          import json, subprocess
+          def built(txt):
+              try: return json.loads(txt).get('built') or ''
+              except Exception: return ''
+          remote = subprocess.run(['git', 'show', 'origin/main:data/state/system_fires.json'], capture_output=True, text=True).stdout
+          local = open('data/state/system_fires.json').read()
+          if built(remote) > built(local):
+              print(f"[commit] tracker build {built(remote)} on main is newer than this job's {built(local)}: keeping main's system files")
+              subprocess.run(['git', 'checkout', '-q', 'origin/main', '--', 'data/state/system_fires.json', 'data/state/system_fired.json'])
+          PY
+          python3 sharp/merge_state.py origin/main || true     # 11/7: keep every fill / fire either job logged (no more whole-file overwrites)
+          for f in data/state/flow_live.json data/state/tape_health.json data/state/fetch_health_signals.json \
+                   data/state/system_fired.json data/state/system_fires.json data/state/fills.jsonl data/state/tennis_watch.json data/tennis/fs_paper.jsonl data/tennis/fs_graded.json data/tennis/hot_paper.jsonl data/tennis/hot_graded.json data/tennis/serve_paper.jsonl data/tennis/serve_graded.json data/tennis/kalshi_match_results.json data/tennis/hotdog_paper.jsonl data/tennis/hotdog_graded.json data/state/mma_steam.json data/mma/oddsapi_live.jsonl data/mma/oddsapi_open.json data/mma/steam_paper.jsonl data/mma/steam_graded.json data/tennis/results.jsonl data/tennis/schedule.json data/state/bet_log.json data/state/against_panel.json data/state/lapsed_fills.json data/state/betlabs_watch.json data/state/pages_watch.json data/state/bet_paths.json data/state/audit.json data/state/audit_alerted.jsonl \
+                   data/kalshi/steam_rev_paper.jsonl data/kalshi/steam_rev_results.json data/state/stale_paper.jsonl data/state/stale_live.json data/state/props_paper.jsonl data/state/kalshi_fade_paper.jsonl data/state/props_paper_lanes.jsonl data/state/props_paper_1217.jsonl data/state/props_threes_tags_1217.jsonl data/state/props_live.json data/state/curve_paper.jsonl data/state/curve_live.json data/state/offers.json data/state/offers_paper.jsonl data/state/offers_record.json data/state/parlays_paper.jsonl data/state/parlays_results.json data/state/parlays_record.json data/state/wncaab_paper.jsonl data/state/wncaab_record.json data/wncaab data/state/ledger_watch.json data/state/price_path; do [ -e "$f" ] && git add -A "$f"; done
+          # 11/28: the read step above checks these two out from main, which also STAGES them; this job only reads them (prices_fast and
+          # tracker own them), so never commit this job's start-of-run copy over a newer one (it reverted sharp_accounts.json 19:36 -> 19:20)
+          git reset -q -- data/state/sharp_accounts.json data/state/sharp_paper.jsonl || true
+          git commit -q -m "signals $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          git stash -u -q || true
+          for i in 1 2 3 4 5 6 7 8; do     # 12/17: 5 tries ran out 3x on a busy push morning; 8 like the archive jobs
+            if git pull -q --rebase -X theirs --no-tags origin main && python3 sharp/keep_newer_fires.py origin/main && bash tools/size_guard.sh --pushing && git push -q; then
+              GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" -f ref=main || true
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
+      - name: "rebuild the board now (12/13, Sean wants the board as fast as possible; board.yml takes about 25 s)"
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/board.yml/dispatches" -f ref=main >/dev/null 2>&1 || true
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job signals

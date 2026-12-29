@@ -1,0 +1,112 @@
+name: tracker (fold, grade, export)
+# Rebuilds the tracker view from the price logs, pulls results, grades fills, refits weights (gated), exports data/state/dashboard.json.
+# 11/7: hourly at :40 from 9:40 AM to 9:40 PM ET, dispatched by pulse.yml (12/20: 7:30 AM ET, then hourly 8:40 AM to 9:40 PM ET) (11/4 to 11/6: three times a day). The live market / sharp / tennis board and the bet tracker refresh every
+# 20 minutes in signals.yml, without the price-database rebuild.
+on:
+  schedule:
+    - cron: '41 15,19,22 * * *'   # UTC: backup clock for 10:41 AM, 2:41 PM, 5:41 PM ET (pulse dispatches these; 11/4: systems a few times a day)
+  push:      # 12/10: manual GRADE-ONLY trigger without an actions-scoped token: a commit to this marker file starts one run (no new bets)
+    branches: [main]
+    paths: ['.github/tracker_run.txt']
+  workflow_dispatch:
+    inputs:
+      grade_only: {description: "'true' = pull results and grade only; skip the systems engine and signal snapshots, so no new bets are logged off schedule (11/14)", default: 'false', required: false}
+permissions:
+  contents: write
+  actions: write      # publishes Pages itself once the board is pushed (the pulse's Pages slot fired mid-run and shipped the previous board)
+concurrency:
+  group: tracker
+  cancel-in-progress: false
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    env:      # 12/3: record every request to ESPN / Pinnacle / Action Network (sharp/fetch_health.py; a block used to be silent)
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    # 12/23: 45 -> 65. Healthy runs now take 35-43 min (checkout 2-5, price db 5-8, grade 6-7, systems 3-5, weights 2-6, export 6-10,
+    # commit 1-6); a slightly slow runner crossed 45 and was cut inside the commit step, so the run's work never landed (runs
+    # 51466231376, 51230672630, 50928059571, 50412521034). Dispatches are hourly, so 65 still never overlaps two runs' work.
+    timeout-minutes: 65   # build_db alone takes about 12 min now; the 20-min limit killed every run from 11/3 midday
+    steps:
+      - uses: actions/checkout@v4
+        timeout-minutes: 12   # 12/23: normally 2-5 min (5.2 GB tree); a hung checkout fails fast instead of eating the job
+        with: {ref: main}   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q cryptography numpy pandas
+      - name: Novig settled-market history -> catalog (needs NOVIG_* secrets; skips without them)
+        env:
+          NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
+          NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
+        run: python3 loggers/novig_history.py --all --max-pages 4 || true
+      - name: Novig public tape (new days only; publishes after midnight ET)
+        run: python3 loggers/novig_tape.py --days 2 || true
+      - name: tennis schedule and set-by-set results (ESPN ATP/WTA)
+        run: python3 loggers/tennis_scores.py --days-back 2 || true
+      - name: price database from the last 4 days of ticks (the full 10-day build took 27 min)
+        env: {BUILD_DAYS: '4'}
+        run: python3 sharp/build_db.py
+      - name: final scores (ESPN; NHL API / Odds API backup when ESPN has none after 6 hours, 12/3)
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        run: python3 sharp/results.py
+      - run: python3 sharp/grade.py
+      - name: season logs (ESPN scores + DK close) for the systems engine
+        run: python3 -m sharp.season nfl nhl nba cfb cbb || true
+      - name: systems engine (pre-registered rules -> paper fills)
+        if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |     # 11/6: a crash used to pass silently; now it alerts, and the job still commits everything else
+          if ! python3 sharp/systems.py; then
+            echo "::error::Systems engine failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Systems engine failed" -H "Priority: high" -d "Systems engine crashed in run $GITHUB_RUN_ID; the board keeps the previous build" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+          fi
+      - run: python3 -m sharp.fills grade
+      - name: move-based sharp signals (Pinnacle steam, exchange lead, juice, timing, limits) on the tick log
+        if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
+        run: python3 sharp/move_signals.py || true
+      - name: signal snapshot per game x market (agree vs conflict, graded later)
+        if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
+        run: python3 sharp/signal_log.py || true
+      - name: remove duplicate bets from the records (one fill per rule per game, one tennis pick per match)
+        run: python3 sharp/dedupe_fills.py || true
+      - run: python3 sharp/weights_fit.py
+        if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
+      - run: python3 sharp/export.py
+      - name: roll off raw ticks older than 10 days to the raw-archive release
+        env: {GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}', GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: python3 sharp/rolloff.py || true
+      # 12/10: a plain fetch here hung 19.5 min (run 48483382652) while props_archive pushed big data to main, and the job hit its
+      # 45-min limit. --filter=blob:none skips the file contents of every commit in between (6 files are pulled on demand). No --depth:
+      # a depth-1 fetch cuts the link to this checkout, so the commit step's pull --rebase finds no merge base and replays the whole tree.
+      - name: read the latest signal files from main (owned by the signals and prices jobs)
+        timeout-minutes: 5
+        continue-on-error: true
+        run: timeout 240 git fetch -q --filter=blob:none origin main && git checkout -q origin/main -- data/state/flow_live.json data/state/tennis_watch.json data/state/bet_log.json data/state/sharp_accounts.json data/state/sharp_paper.jsonl data/tennis/fs_paper.jsonl || true
+      - name: feed health (ESPN / Pinnacle / Action Network blocked or failing this run -> data/state/fetch_health_tracker.json; the audit shows it)
+        run: python3 -m sharp.fetch_health gate --job tracker || true
+      - name: board audit (open bets on the board, freshness, duplicates, feeds; red banner + phone alert on a new failure)
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: python3 sharp/audit.py || true
+      - name: commit
+        timeout-minutes: 15   # 12/10: normally under 1 min; a hung fetch must not eat the job. 12/20: 12 push retries (run 50590525583 lost all 5: each push uploads the 54 MB closes.jsonl.gz for ~20-30 s and other bot jobs move main meanwhile)
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          timeout 240 git fetch -q --filter=blob:none origin main && python3 sharp/merge_state.py origin/main || true     # 11/7: keep every fill / fire the signals job logged meanwhile
+          for d in data/*/ticks5 data/kalshi/trades5 data/novig/trades5; do [ -d "$d" ] && git add -A "$d"; done
+          git add -A data/state data/tennis data/kalshi/steam_rev_paper.jsonl data/kalshi/steam_rev_results.json data/research/signal_log.jsonl data/novig/daily data/novig/catalog data/novig/_history_state.json data/nfl/season.json data/nfl/ticks data/nba/ticks data/cfb/ticks data/nhl/ticks data/soccer/ticks data/mma/ticks data/nhl/season.json data/nba/season.json data/cfb/season.json data/cbb/season.json data/polymarket && git commit -m "tracker $(date -u +%Y-%m-%dT%H:%M)" || exit 0
+          for i in $(seq 1 12); do
+            if git pull --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then
+              GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/pages.yml/dispatches" -f ref=main || true
+              exit 0
+            fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
+      - name: "rebuild the board now (12/13, Sean wants the board as fast as possible; board.yml takes about 25 s)"
+        if: always()
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/board.yml/dispatches" -f ref=main >/dev/null 2>&1 || true
+      - name: fail the run if ESPN / Pinnacle / Action Network were blocked (after the commit, so the data above still lands; 12/3)
+        if: always()
+        run: python3 -m sharp.fetch_health check --job tracker

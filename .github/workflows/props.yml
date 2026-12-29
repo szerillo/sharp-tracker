@@ -1,0 +1,76 @@
+name: props (fast path, every 4 minutes in the slate window)
+# 12/4 (Sean: capture late prop lines). The props step used to sit ~8 minutes into the 22-minute signals run, and the auto-bettor read the
+# Pages copy (published every 20 minutes): flag to Pages p50 35 min, p95 47 (12/1-12/4). This job runs the unchanged sharp/props_live.py
+# every 4 minutes (Sean 12/4: 240 s, half the Odds API credits of 120 s) for up to 55 minutes and pushes props_live.json / props_paper.jsonl to main when the open rows change (10-minute
+# heartbeat otherwise). The auto-bettor reads main directly. pulse.yml dispatches it; it exits in seconds when no NBA / NHL / NFL game
+# starts within PROPS_LOOKAHEAD_MIN (185 since 12/16, for the paper NBA threes 3-hour window), so a dispatch outside the slate spends no Odds API credits.
+on:
+  workflow_dispatch:
+    inputs:
+      every: {description: 'seconds between checks', default: '240'}
+permissions:
+  contents: write
+concurrency:
+  group: props
+  cancel-in-progress: false     # a dispatch while a loop runs waits (one pending at most) and starts when it ends
+jobs:
+  props:
+    runs-on: ubuntu-latest
+    timeout-minutes: 62
+    env:
+      PYTHONPATH: ${{ github.workspace }}/tools/fetch_health
+      FETCH_HEALTH_LOG: /tmp/fetch_health.jsonl
+    steps:
+      - uses: actions/checkout@v4     # only what props_live reads and writes: seconds, not the signals job's 4 minutes
+        with:
+          ref: main
+          sparse-checkout: |
+            /.gitattributes
+            /sharp/
+            /loggers/box_scores.py
+            /tools/fetch_health/
+            /data/state/props_live.json
+            /data/state/props_paper.jsonl
+            /data/state/props_paper_lanes.jsonl
+            /data/state/props_threes_3h.jsonl
+            /data/state/props_paper_1217.jsonl
+            /data/state/props_threes_tags_1217.jsonl
+            /data/mlb/schedule.json
+            /data/state/props_cycle.jsonl
+            # 12/19 (Sean): news at each NBA / NHL prop flag, logging only (sharp/prop_news_log.py)
+            /data/state/prop_news_log.jsonl
+            # 12/26: prop rows left out of the record (sharp/record_outcomes.py)
+            # 12/19 review: a trailing comment on a pattern line broke the pattern (neither file was checked out), so comments sit on their own lines.
+            /data/state/record_off.json
+            # 12/20 (Sean): prop queue + T-90 pre-check, page only (sharp/props_precheck.py); kept so a new run does not re-check a game
+            /data/state/props_precheck.json
+            # 12/23 (Sean): every edge recheck of an open prop row, research log only (sharp/props_recheck.py)
+            /data/state/props_recheck.jsonl
+            # 12/25: Kalshi midpoint + both quote times at each prop flag, paper only (sharp/props_kalshi_ref.py); absent until the first one
+            /data/state/props_kalshi_ref.jsonl
+            # 12/24: hand settlements for prop rows with no clear player match (sharp/player_match.py); absent until the first one
+            /data/state/prop_player_fix.json
+            /data/nba/schedule.json
+            /data/nhl/schedule.json
+            /data/nfl/schedule.json
+            # 12/19 (Sean, split hunt): paper tag 'opponent allows a lot of threes' (props_paper_1217.opp_threes_allowed), ~3 MB
+            /data/boxscores/nba.jsonl.gz
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: props every ${{ inputs.every || '240' }} s while a game starts within 185 minutes
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PROPS_EVERY: '${{ inputs.every || 240 }}', PROPS_LOOKAHEAD_MIN: '185'}   # 12/16 (Sean): loop from 3 h out so the paper-only NBA threes 3-hour window (sharp/props_threes_3h.py) is scanned; live lanes still price only inside 1 h (props_live PROPS_H)
+        run: |
+          git config user.name "props-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          # 12/19: PDF reader for the prop news log (sharp/prop_news_log.py, logging only), installed in the BACKGROUND so the first board
+          # check never waits on it; until it lands the news log notes 'pdfplumber not installed'. A failure here changes nothing.
+          (timeout 120 pip install -q pdfplumber==0.11.11 >/dev/null 2>&1 || true) &
+          if ! python3 sharp/props_loop.py; then
+            echo "::error::Props loop failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Props loop failed" -d "Props fast path crashed in run $GITHUB_RUN_ID" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+            exit 1
+          fi
+      - name: feed health
+        if: always()
+        run: python3 -m sharp.fetch_health gate --job props || true

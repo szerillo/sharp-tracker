@@ -1,0 +1,74 @@
+name: backfill missed tracker runs
+# Replays the systems engine and the tennis set-1 watch at every 20-minute step of a window when the tracker did not complete
+# (11/3: the 20-minute job limit killed every run from about 8:30 AM to 11 PM ET). Each step uses only prices logged up to that
+# moment (SYSTEMS_NOW / TENNIS_NOW); fills already on file are never refired. Replayed fills are marked backfill=1.
+# Inputs are UTC times: from=2026-11-03T12:30:00Z to=2026-11-04T03:30:00Z.
+on:
+  workflow_dispatch:
+    inputs:
+      from: {description: 'first replay time (UTC, ISO)', required: true}
+      to: {description: 'last replay time (UTC, ISO)', required: true}
+      step_min: {description: 'minutes between replays', required: false, default: '20'}
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: backfill      # its own group: a pending run in the tracker group is cancelled by the next scheduled tracker run
+  cancel-in-progress: false
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}   # 11/28: queued runs start from main as it is now, not the commit they were triggered on (td_append_guard)
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q cryptography numpy pandas
+      - run: python3 sharp/build_db.py
+      - run: python3 sharp/results.py
+      - run: python3 -m sharp.season nfl nhl nba cfb cbb || true
+      - name: replay the systems engine and the tennis watch
+        env: {FROM: '${{ github.event.inputs.from }}', TO: '${{ github.event.inputs.to }}', STEP: '${{ github.event.inputs.step_min }}'}
+        run: |
+          python3 - <<'EOF'
+          import os, subprocess, datetime as dt
+          t = dt.datetime.fromisoformat(os.environ['FROM'].replace('Z', '+00:00')); end = dt.datetime.fromisoformat(os.environ['TO'].replace('Z', '+00:00'))
+          step = dt.timedelta(minutes=int(os.environ.get('STEP') or 20))
+          while t <= end:
+              s = t.strftime('%Y-%m-%dT%H:%M:%SZ')
+              for script, var in (('sharp/systems.py', 'SYSTEMS_NOW'), ('sharp/tennis_watch.py', 'TENNIS_NOW')):
+                  env = dict(os.environ, **{var: s, 'SYSTEMS_BACKFILL': '1'})
+                  r = subprocess.run(['python3', script], env=env, capture_output=True, text=True)
+                  print(s, script, (r.stdout.strip().splitlines() or [''])[-1][:200], r.stderr.strip()[-300:])
+              t += step
+          EOF
+      - name: commit only the replayed bets, appended to the latest records (never overwrite files the tracker has moved on)
+        run: |
+          git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"
+          python3 -c "import json; F=[json.loads(l) for l in open('data/state/fills.jsonl')]; T=[json.loads(l) for l in open('data/tennis/fs_paper.jsonl')]; json.dump(dict(f=[r for r in F if r.get('backfill')], t=[p for p in T if p.get('backfill')]), open('/tmp/bf.json','w'))"
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 - <<'EOF'
+          import json
+          B = json.load(open('/tmp/bf.json'))
+          have = {json.loads(l)['fill_id'] for l in open('data/state/fills.jsonl') if l.strip()}
+          with open('data/state/fills.jsonl', 'a') as f:
+              for r in B['f']:
+                  if r['fill_id'] not in have: f.write(json.dumps(r) + '\n')
+          T = [json.loads(l) for l in open('data/tennis/fs_paper.jsonl') if l.strip()]
+          keys = {(frozenset((p.get('fav_name'), p.get('opp_name'))), p['start'][:10]) for p in T} | {p['event_id'] for p in T}
+          with open('data/tennis/fs_paper.jsonl', 'a') as f:
+              for p in B['t']:
+                  if p['event_id'] not in keys and (frozenset((p.get('fav_name'), p.get('opp_name'))), p['start'][:10]) not in keys: f.write(json.dumps(p) + '\n')
+          EOF
+            python3 sharp/dedupe_fills.py || true
+            git add data/state/fills.jsonl data/tennis/fs_paper.jsonl
+            git commit -q -m "backfill ${{ github.event.inputs.from }} to ${{ github.event.inputs.to }}" || exit 0
+            if bash tools/size_guard.sh --pushing && git push -q; then
+              GH_TOKEN="${{ secrets.GITHUB_TOKEN }}" gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/tracker.yml/dispatches" -f ref=main || true
+              exit 0
+            fi
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
