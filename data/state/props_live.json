@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T23:04:11Z",
+ "built": "2026-12-29T23:10:11Z",
  "record": {
   "n": 234,
   "won": 109,
@@ -86,7 +86,67 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "7403b7533f0b37572dcc9e58e54b7bff|player_shots_on_goal|Nikita Kucherov|3.5",
+   "sport": "nhl",
+   "odds_id": "7403b7533f0b37572dcc9e58e54b7bff",
+   "espn": "401893021",
+   "game": "Nashville Predators @ Tampa Bay Lightning",
+   "start": "2026-12-30T00:00:00Z",
+   "market": "player_shots_on_goal",
+   "player": "Nikita Kucherov",
+   "line": 3.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.91,
+   "fair": 0.5503,
+   "ev": 5.1,
+   "pin_under": 1.7,
+   "pin_over": 2.08,
+   "book_over": 1.8,
+   "fair_power": 0.5556,
+   "book_fair": 0.4852,
+   "fair_gap": 6.5,
+   "ev_strict": 5.1,
+   "pin_ts": "2026-12-29T23:09:10Z",
+   "book_ts": "2026-12-29T23:10:06Z",
+   "flagged": "2026-12-29T23:10:11Z",
+   "recheck": {
+    "t": "2026-12-29T23:10:11Z",
+    "at": "6:10",
+    "mb": 59.8,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5503,
+    "book": "DK",
+    "price": 1.91,
+    "ev": 5.1,
+    "ev_strict": 5.1
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T23:10:11Z",
+     "at": "6:10",
+     "mb": 59.8,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5503,
+     "book": "DK",
+     "price": 1.91,
+     "ev": 5.1,
+     "ev_strict": 5.1
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "start_odds": "2026-12-30T00:10:00Z",
+   "start_espn": "2026-12-30T00:00:00Z"
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
