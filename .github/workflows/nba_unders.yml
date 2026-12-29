@@ -1,5 +1,5 @@
 name: NBA unders v BetOnline (two readings, 5 minutes apart)
-# 12/29 (Sean: a small test). pulse.yml starts it every 5 minutes, 11 AM to 1 AM ET. With no NBA game inside 75 minutes it ends in seconds and costs nothing
+# 12/29 (Sean: a small test). pulse.yml starts it every 5 minutes, 10 AM to 10:59 PM ET. With no NBA game inside 75 minutes it ends in seconds and costs nothing
 # (the games list is free). Otherwise it stays and holds the clock itself: reading 1 at 65 minutes before tip, reading 2 five minutes later (sharp/nba_unders.py).
 # 5 to 10 Odds API credits a game. Off: disable this workflow on GitHub, or delete its line in pulse.yml.
 on:

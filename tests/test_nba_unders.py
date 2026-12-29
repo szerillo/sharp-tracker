@@ -103,5 +103,13 @@ class Two(unittest.TestCase):
         finally: PM.GameBox, PT.summary_same_game, PT.stat = real
 
 
+class Hours(unittest.TestCase):
+    def test_the_workflow_says_the_hours_pulse_really_runs_it(self):
+        import re
+        W = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.github', 'workflows')
+        with open(os.path.join(W, 'pulse.yml')) as f: lo, hi = map(int, re.search(r'\$hh -ge (\d+) \] && \[ \$hh -le (\d+) \]; then fire nba_unders', f.read()).groups())
+        with open(os.path.join(W, 'nba_unders.yml')) as f: self.assertIn(f'every 5 minutes, {lo} AM to {hi - 12}:59 PM ET', f.read())
+
+
 ANS = [None]
 if __name__ == '__main__': unittest.main()
