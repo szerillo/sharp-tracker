@@ -99,5 +99,7 @@ jobs:
           END=$(( $(date +%s) + 20400 )); fail=0
           pull t15 || fail=1
           pull core60 --early 60 --tag core --since 2025-01-01 --markets "${{ matrix.core }}" || fail=1
+          # 12/29 (Sean OK): NBA, the same five markets 55 minutes before the start: does the price flagged at 60 still stand 5 minutes later? (paper log NBA-BOL-UNDER v1)
+          if [ "$sp" = nba ]; then pull core55 --early 55 --tag core --since 2026-06-14 --markets player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists || fail=1; fi
           if [ -n "${{ matrix.extra }}" ]; then pull extra --tag extra --since 2026-09-01 --markets "${{ matrix.extra }}" || fail=1; fi
           exit $fail
