@@ -19199,19 +19199,16 @@
 },
 "401893033:nhl_pl_fav_gap": {
 "tag": "nhl_pl_fav_gap",
-"fill_id": "be9749a2353f",
-"ts": "2026-12-29T12:54:12Z",
+"fill_id": "9e6b11b1afbf",
+"ts": "2026-12-29T18:03:21Z",
 "market": "spread",
 "side": "home",
 "line": -1.5,
 "venue": "Kalshi",
 "price": 208,
-"fair": 0.3,
-"edge_pts": -2.5,
-"why": "favorite VAN is 19% (8-33) but opponent SEA is 41% (15-21): opponent's win% higher by 22 pts",
-"void": true,
-"void_why": "trigger no longer holds on current season records (2026-12-29T16:58:27Z)",
-"void_at": "2026-12-29T16:58:27Z"
+"fair": 0.29638,
+"edge_pts": -2.86,
+"why": "favorite VAN is 19% (8-33) but opponent SEA is 41% (15-21): opponent's win% higher by 22 pts"
 },
 "401873159:vrest8_1h": {
 "tag": "vrest8_1h",
@@ -19310,5 +19307,26 @@
 "market": "1h_total",
 "side": "under",
 "why": "Monday night (same bet already taken by a higher-priority rule)"
+},
+"401873163:wind1014_1h": {
+"tag": "wind1014_1h",
+"stacked": true,
+"market": "1h_total",
+"side": "under",
+"why": "Bet Labs wind 10 mph (pull Mon 5:45 PM ET) (pull 19 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 8 mph, gusts 15 (same bet already taken by a higher-priority rule)"
+},
+"401873161:wind1014_1h": {
+"tag": "wind1014_1h",
+"stacked": true,
+"market": "1h_total",
+"side": "under",
+"why": "Bet Labs wind 10 mph (pull Mon 5:45 PM ET) (pull 19 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 9 mph, gusts 14 (same bet already taken by a higher-priority rule)"
+},
+"401873157:wind1014_1h": {
+"tag": "wind1014_1h",
+"stacked": true,
+"market": "1h_total",
+"side": "under",
+"why": "Bet Labs wind 10 mph (pull Mon 5:45 PM ET) (pull 19 h old, still the latest: Bet Labs decides); cross-check MySportsWeather 5 mph, gusts 10 (same bet already taken by a higher-priority rule)"
 }
 }
