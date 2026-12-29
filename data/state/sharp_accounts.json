@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T08:02:43Z",
+ "built": "2026-12-29T08:17:28Z",
  "rows": [
   {
    "cond": "0x012a7eb5e6538dd002b6634d85edeab0c6000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "Novig": 0.5425,
      "FD": 0.5455
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
@@ -133,7 +133,7 @@
      "DK": 0.7059,
      "Caesars": 0.7101
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
@@ -183,7 +183,7 @@
      "Novig": 0.281,
      "Kalshi": 0.2941
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
@@ -234,7 +234,7 @@
      "Kalshi": 0.5375,
      "FD": 0.5536
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
@@ -269,7 +269,12 @@
    "home_name": "Los Angeles Lakers",
    "game_start": "2026-12-30T03:30Z",
    "side_std": "under",
-   "cancel": null,
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
    "money_with": false,
    "grade": "watch",
    "fair_board": null,
@@ -321,7 +326,7 @@
      "Kalshi": 0.6757,
      "FD": 0.6774
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
@@ -368,7 +373,7 @@
      "Novig": 0.632,
      "Kalshi": 0.6365
     },
-    "age_min": 287.6,
+    "age_min": 302.4,
     "stale": true
    }
   },
