@@ -23,6 +23,7 @@ from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on 
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
 from sharp import kalshi_flow as KFL   # 12/24: a logged row's side in today's schedule (as_scheduled)
 from sharp import kalshi_fade as KF    # 12/19: Kalshi fade PAPER lane (bets the side a Kalshi move against took)
+from sharp import probe_lanes as PB    # 12/29 (Sean): small NBA test lanes: fade the momentum rule; follow Kalshi moves (paper)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
 VENUES = ('Novig', 'Kalshi', 'FD', 'Caesars', 'DK'); REF = ('Pinnacle', 'AN_Consensus')
@@ -650,6 +651,14 @@ def main():
     # after ctx below). Paper only: never live, never in the record, size 0.
     try: bets += KF.bet_rows(KF.load())
     except Exception as e_: print(f'[bet_log] kalshi fade log unreadable: {type(e_).__name__}: {e_}')
+    # ---- 12/29 the small NBA test lanes (sharp/probe_lanes.py, log data/state/probe_lanes.jsonl; new entries are appended after
+    # ctx below). Paper rows in every rule here (cat 'paper P'), with their own board call 'probe' stamped after board_status().
+    try:
+        from sharp import nba_unders as NU      # 12/29: NBA unders v BetOnline, confirmed flags (its own job writes the log)
+        bets += NU.bet_rows()
+    except Exception as e_: print(f'[bet_log] nba unders log unreadable: {type(e_).__name__}: {e_}')
+    try: bets += PB.bet_rows(PB.load())
+    except Exception as e_: print(f'[bet_log] probe lane log unreadable: {type(e_).__name__}: {e_}')
     # ---- 11/6 leans with their own logs: derivatives off the curve, prop price gaps, stale books (graded in their own logs)
     W_ = lambda w: w if w in (0, 0.5, 1) else None
     cp = os.path.join(SD, 'curve_paper.jsonl')
@@ -941,6 +950,11 @@ def main():
         bets += KF.bet_rows(kf_new)
         if kf_new: print(f"[bet_log] kalshi fade (paper): {len(kf_new)} new row(s)")
     except Exception as e_: print(f'[bet_log] kalshi fade paper rows skipped: {type(e_).__name__}: {e_}')
+    try:      # 12/29: after the Kalshi fade, so a test-lane row never starts a Kalshi fade row (kalshi_fade.candidates skips them too)
+        pb_new = PB.log_new(bets, FLv.get('moves') or [], NOW)
+        bets += PB.bet_rows(pb_new)
+        if pb_new: print(f"[bet_log] small NBA test lanes: {len(pb_new)} new row(s)")
+    except Exception as e_: print(f'[bet_log] small test lane rows skipped: {type(e_).__name__}: {e_}')
     # ---- sharps against (Sean, 11/4: "note on the tracker when an NBA under got opposed by sharp money and would have been taken off the
     # board, so how they perform is easy to see; backfill tonight's"). Recomputed from the whole Polymarket sharp-fill log every run, so it
     # covers every bet back to 10/10. Top-200 accounts only (specialists excluded), the same full-game market family, opposite side, before
@@ -955,6 +969,7 @@ def main():
         b['bet_type'] = b['market'].replace('1s_ml', 'set1_ml')
         b['size'] = LT.size(b, size_units(b['cat'], b.get('rule'), b.get('sport'), b.get('flagged'), b.get('start'), b.get('against'), b.get('money_with'))); b['units'] = units(b['price'], b['won'], b['size'])
         if b.get('rule') == KF.LANE: b['size'] = 0.0; b['units'] = units(b['price'], b['won'], 0.0)   # 12/19: Kalshi fade is paper, never real money
+        if PB.is_probe(b): b['size'] = 0.0; b['units'] = units(b['price'], b['won'], 0.0)   # 12/29: the board carries no stake for a test row
         if b['src'] == 'system' and b['id'][2:] in LAP_EFF:
             b['lapsed'] = True; b['excluded'] = 'lapsed: the trigger no longer held before the start (forecast or line moved), so not a bet'
             if b['id'][2:] not in LAPSED or b['id'][2:] in WVD: b['excluded'] = f"lapsed: Bet Labs did not count this game ({WV.why(b['id'][2:], WVD)}), so not a bet"
@@ -1060,6 +1075,7 @@ def main():
         if 'Kalshi move against' in tg: b['kalshi_warn'] = True
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
     board_status(bets)
+    PB.stamp_status(bets)      # 12/29: a test row's own call ('probe'), never 'bet'
     # 12/19 ~8:45 PM (Sean, [scratch / not fillable]): data/state/record_off.json takes live prop rows out of the record that were scratched
     # on the player's own Kalshi line or had no market at the price (sharp/record_outcomes.py).
     try:
@@ -1105,6 +1121,7 @@ def main():
     # units_1u is None wherever units is None (excluded / lapsed / conflict rows stay out of every record).
     for b in out.get('rows') or []:
         b['units_1u'] = units(b.get('price'), b.get('won'), 1.0) if b.get('units') is not None else None
+    out['probe_lanes'] = PB.summary(out.get('rows') or [], units)      # 12/29: each test lane's record from its first flag under this rule
     PV.check_board(out)        # 12/26: stops the build, and so the commit, if a private field ever comes back
     json.dump(out, open(OUT, 'w'), separators=(',', ':'), default=str)
     try: against_panel(bets)

@@ -94,6 +94,7 @@ def candidates(bets, moves, now, logged=()):
     seen = set(logged); out = []
     for b in sorted(bets, key=lambda b: str(b.get('flagged') or '')):
         if b.get('rule') == LANE or str(b.get('id') or '').startswith(ID_PREFIX) or is_prop(b): continue
+        if str(b.get('id') or '').startswith(('pbf:', 'pbk:')): continue      # 12/29: a test-lane row (sharp/probe_lanes.py) never starts a fade
         if str((b.get('ctx') or {}).get('kalshi_move', '')).lower() != 'against': continue
         fl, st = _ts(b.get('flagged')), _ts(b.get('start'))
         if not fl or not st or st <= now or not (0 <= (now - fl).total_seconds() <= SNAP_S): continue

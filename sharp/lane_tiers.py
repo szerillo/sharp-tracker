@@ -272,6 +272,12 @@ PAPER_LANES_1217.update({
     'nba_pts_under_ot_last': 'paper 12/19 (Sean): NBA points unders, team played overtime last night, Pinnacle main line, FD/Caesars price, 2+ US books',
 })
 LIVE_LANES = frozenset(set(LIVE_LANES) - set(MOVED_TO_PAPER_1219) - {ASSISTS_CUT_PAPER, REB_THIN_PAPER, 'nba_ast_under_playoffs', 'nba_pts_under_ot_last'})
+# 12/29: the small NBA test lanes (sharp/probe_lanes.py). Paper rows in every rule here. Subtracted from LIVE_LANES so no edit above can make one a live
+# lane by accident; their record is out['probe_lanes'] in the bet log, counted from the first flag under the rule.
+PROBE_LANES_1229 = {'nba_fade_momentum': 'test from 12/29: the other side of every NBA momentum flag, at the other side plus up to 3 cents before the fee',
+                    'nba_unders_bol': 'test from 12/29: NBA player unders 2%+ over the BetOnline fair price at FanDuel or Caesars, read twice',
+                    'nba_kalshi_follow': 'paper from 12/29: with an NBA Kalshi move, at the Kalshi ask plus fee or better'}
+LIVE_LANES = frozenset(set(LIVE_LANES) - set(PROBE_LANES_1229))
 
 
 # 18. 12/19 (Sean, [sharp tracked]: "turn all non-NHL sharp stuff back on in the bet tracker, just to see how it continues to trend ... put

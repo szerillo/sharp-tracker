@@ -1,0 +1,40 @@
+name: NBA unders v BetOnline (two readings, 5 minutes apart)
+# 12/29 (Sean: a small test). pulse.yml starts it every 5 minutes, 11 AM to 1 AM ET. With no NBA game inside 75 minutes it ends in seconds and costs nothing
+# (the games list is free). Otherwise it stays and holds the clock itself: reading 1 at 65 minutes before tip, reading 2 five minutes later (sharp/nba_unders.py).
+# 5 to 10 Odds API credits a game. Off: disable this workflow on GitHub, or delete its line in pulse.yml.
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: nba_unders
+  cancel-in-progress: false     # a start while one runs waits and takes over when it ends
+jobs:
+  unders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /.gitattributes
+            /sharp/
+            /loggers/box_scores.py
+            /data/state/nba_unders_live.json
+            /data/state/nba_unders.jsonl
+            /data/state/prop_player_fix.json
+            /data/nba/schedule.json
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: read, wait five minutes, read again
+        env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |
+          git config user.name "props-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
+          if ! python3 sharp/nba_unders.py run; then
+            echo "::error::NBA unders job failed"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: NBA unders job failed" -d "Run $GITHUB_RUN_ID" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+            exit 1
+          fi
