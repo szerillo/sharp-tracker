@@ -1,0 +1,522 @@
+{
+ "games": 4150,
+ "calibration": {
+  "spreads_1st_5_innings": {
+   "n": 3509,
+   "logloss_curve": 0.7013,
+   "logloss_pinnacle": 0.6751
+  },
+  "team_totals": {
+   "n": 8286,
+   "logloss_curve": 0.696,
+   "logloss_pinnacle": 0.6895
+  },
+  "totals_1st_1_innings": {
+   "n": 4137,
+   "logloss_curve": 0.6934,
+   "logloss_pinnacle": 0.6893
+  },
+  "totals_1st_5_innings": {
+   "n": 3890,
+   "logloss_curve": 0.6973,
+   "logloss_pinnacle": 0.6925
+  }
+ },
+ "blend": {
+  "spreads_1st_5_innings": {
+   "n": 3509,
+   "b_pinnacle": 1.119,
+   "c_curve": -0.08,
+   "z_curve": -1.0
+  },
+  "team_totals": {
+   "n": 8286,
+   "b_pinnacle": 1.156,
+   "c_curve": -0.075,
+   "z_curve": -0.75
+  },
+  "totals_1st_1_innings": {
+   "n": 4137,
+   "b_pinnacle": 1.485,
+   "c_curve": -0.371,
+   "z_curve": -1.53
+  },
+  "totals_1st_5_innings": {
+   "n": 3890,
+   "b_pinnacle": 0.872,
+   "c_curve": 0.036,
+   "z_curve": 0.21
+  }
+ },
+ "bets": {
+  "all": {
+   "n": 75899,
+   "w": 34033,
+   "l": 37957,
+   "roi": -6.8,
+   "ev": 10.8
+  },
+  "market h2h_1st_5_innings": {
+   "n": 18160,
+   "w": 7511,
+   "l": 8065,
+   "roi": -7.0,
+   "ev": 14.5
+  },
+  "book DK": {
+   "n": 5984,
+   "w": 2699,
+   "l": 2871,
+   "roi": -7.8,
+   "ev": 11.5
+  },
+  "edge 10%+": {
+   "n": 31148,
+   "w": 12647,
+   "l": 16187,
+   "roi": -9.1,
+   "ev": 17.6
+  },
+  "market h2h_1st_5_innings | book DK": {
+   "n": 2901,
+   "w": 1191,
+   "l": 1296,
+   "roi": -7.8,
+   "ev": 14.2
+  },
+  "market h2h_1st_5_innings | season 2025": {
+   "n": 8851,
+   "w": 3633,
+   "l": 3909,
+   "roi": -5.4,
+   "ev": 13.2
+  },
+  "longer price": {
+   "n": 23215,
+   "w": 9767,
+   "l": 12105,
+   "roi": -8.8,
+   "ev": 12.2
+  },
+  "book FD": {
+   "n": 10021,
+   "w": 4673,
+   "l": 4920,
+   "roi": -6.5,
+   "ev": 10.1
+  },
+  "market h2h_1st_5_innings | book FD": {
+   "n": 3071,
+   "w": 1272,
+   "l": 1371,
+   "roi": -7.2,
+   "ev": 14.2
+  },
+  "book BetRivers": {
+   "n": 10893,
+   "w": 5054,
+   "l": 5407,
+   "roi": -5.2,
+   "ev": 10.5
+  },
+  "market h2h_1st_5_innings | book BetRivers": {
+   "n": 2988,
+   "w": 1225,
+   "l": 1331,
+   "roi": -7.9,
+   "ev": 13.7
+  },
+  "main-ish price (1.70-2.30)": {
+   "n": 52684,
+   "w": 24266,
+   "l": 25852,
+   "roi": -6.0,
+   "ev": 10.1
+  },
+  "book BetOnline": {
+   "n": 10943,
+   "w": 4932,
+   "l": 5381,
+   "roi": -5.7,
+   "ev": 11.2
+  },
+  "market h2h_1st_5_innings | book BetOnline": {
+   "n": 3301,
+   "w": 1358,
+   "l": 1459,
+   "roi": -5.4,
+   "ev": 15.3
+  },
+  "book Caesars": {
+   "n": 15673,
+   "w": 6444,
+   "l": 8663,
+   "roi": -10.5,
+   "ev": 10.2
+  },
+  "market h2h_1st_5_innings | book Caesars": {
+   "n": 1617,
+   "w": 688,
+   "l": 705,
+   "roi": -6.1,
+   "ev": 14.9
+  },
+  "market totals_1st_1_innings": {
+   "n": 3442,
+   "w": 1612,
+   "l": 1830,
+   "roi": -8.1,
+   "ev": 6.2
+  },
+  "edge 3-6%": {
+   "n": 23577,
+   "w": 11505,
+   "l": 11343,
+   "roi": -5.0,
+   "ev": 4.4
+  },
+  "market totals_1st_1_innings | book Caesars": {
+   "n": 503,
+   "w": 222,
+   "l": 281,
+   "roi": -10.2,
+   "ev": 6.0
+  },
+  "market totals_1st_1_innings | season 2025": {
+   "n": 2529,
+   "w": 1169,
+   "l": 1360,
+   "roi": -9.8,
+   "ev": 6.4
+  },
+  "book Bovada": {
+   "n": 8763,
+   "w": 3980,
+   "l": 4213,
+   "roi": -7.6,
+   "ev": 10.4
+  },
+  "market h2h_1st_5_innings | book Bovada": {
+   "n": 2903,
+   "w": 1198,
+   "l": 1294,
+   "roi": -7.9,
+   "ev": 13.8
+  },
+  "market spreads_1st_5_innings": {
+   "n": 10256,
+   "w": 4522,
+   "l": 5216,
+   "roi": -6.5,
+   "ev": 12.2
+  },
+  "market spreads_1st_5_innings | book Bovada": {
+   "n": 1177,
+   "w": 525,
+   "l": 612,
+   "roi": -10.9,
+   "ev": 9.4
+  },
+  "market spreads_1st_5_innings | season 2025": {
+   "n": 5320,
+   "w": 2332,
+   "l": 2692,
+   "roi": -6.4,
+   "ev": 11.7
+  },
+  "book Pinnacle": {
+   "n": 10743,
+   "w": 4996,
+   "l": 5111,
+   "roi": -3.6,
+   "ev": 11.0
+  },
+  "market spreads_1st_5_innings | book Pinnacle": {
+   "n": 3347,
+   "w": 1398,
+   "l": 1472,
+   "roi": -4.0,
+   "ev": 15.8
+  },
+  "market totals_1st_1_innings | book Pinnacle": {
+   "n": 1208,
+   "w": 567,
+   "l": 641,
+   "roi": -6.4,
+   "ev": 6.0
+  },
+  "market totals_1st_5_innings": {
+   "n": 6727,
+   "w": 3060,
+   "l": 3149,
+   "roi": -5.2,
+   "ev": 8.6
+  },
+  "market totals_1st_5_innings | book Pinnacle": {
+   "n": 1975,
+   "w": 911,
+   "l": 905,
+   "roi": -2.8,
+   "ev": 8.9
+  },
+  "market totals_1st_5_innings | season 2025": {
+   "n": 3416,
+   "w": 1521,
+   "l": 1587,
+   "roi": -6.0,
+   "ev": 8.6
+  },
+  "market team_totals": {
+   "n": 35329,
+   "w": 16315,
+   "l": 18725,
+   "roi": -7.2,
+   "ev": 9.5
+  },
+  "market team_totals | book DK": {
+   "n": 3083,
+   "w": 1508,
+   "l": 1575,
+   "roi": -7.8,
+   "ev": 9.0
+  },
+  "market team_totals | season 2025": {
+   "n": 20248,
+   "w": 9591,
+   "l": 10657,
+   "roi": -6.4,
+   "ev": 9.6
+  },
+  "edge 6-10%": {
+   "n": 21174,
+   "w": 9881,
+   "l": 10427,
+   "roi": -5.8,
+   "ev": 7.8
+  },
+  "market team_totals | book BetRivers": {
+   "n": 7015,
+   "w": 3369,
+   "l": 3646,
+   "roi": -4.3,
+   "ev": 9.8
+  },
+  "market team_totals | book BetOnline": {
+   "n": 3130,
+   "w": 1556,
+   "l": 1574,
+   "roi": -6.2,
+   "ev": 8.9
+  },
+  "market totals_1st_5_innings | book BetOnline": {
+   "n": 1711,
+   "w": 775,
+   "l": 790,
+   "roi": -4.2,
+   "ev": 9.0
+  },
+  "market team_totals | book Pinnacle": {
+   "n": 4213,
+   "w": 2120,
+   "l": 2093,
+   "roi": -2.8,
+   "ev": 9.6
+  },
+  "market team_totals | book Bovada": {
+   "n": 3081,
+   "w": 1534,
+   "l": 1547,
+   "roi": -5.1,
+   "ev": 8.9
+  },
+  "market spreads_1st_5_innings | book FD": {
+   "n": 1676,
+   "w": 807,
+   "l": 869,
+   "roi": -6.8,
+   "ev": 9.7
+  },
+  "market team_totals | book FD": {
+   "n": 3281,
+   "w": 1617,
+   "l": 1664,
+   "roi": -6.1,
+   "ev": 8.8
+  },
+  "market spreads_1st_5_innings | book Caesars": {
+   "n": 884,
+   "w": 393,
+   "l": 490,
+   "roi": -7.1,
+   "ev": 10.9
+  },
+  "market team_totals | book Caesars": {
+   "n": 11526,
+   "w": 4611,
+   "l": 6626,
+   "roi": -11.7,
+   "ev": 9.9
+  },
+  "market totals_1st_5_innings | book Caesars": {
+   "n": 648,
+   "w": 284,
+   "l": 312,
+   "roi": -8.9,
+   "ev": 8.9
+  },
+  "market spreads_1st_5_innings | book BetOnline": {
+   "n": 2317,
+   "w": 1023,
+   "l": 1294,
+   "roi": -6.5,
+   "ev": 11.1
+  },
+  "market totals_1st_5_innings | book Bovada": {
+   "n": 1261,
+   "w": 560,
+   "l": 582,
+   "roi": -7.4,
+   "ev": 8.2
+  },
+  "market totals_1st_3_innings": {
+   "n": 1985,
+   "w": 1013,
+   "l": 972,
+   "roi": -3.6,
+   "ev": 6.6
+  },
+  "market totals_1st_3_innings | book FD": {
+   "n": 951,
+   "w": 490,
+   "l": 461,
+   "roi": -2.8,
+   "ev": 6.6
+  },
+  "market totals_1st_3_innings | season 2025": {
+   "n": 697,
+   "w": 353,
+   "l": 344,
+   "roi": -4.1,
+   "ev": 6.3
+  },
+  "market totals_1st_5_innings | book FD": {
+   "n": 487,
+   "w": 230,
+   "l": 257,
+   "roi": -10.1,
+   "ev": 6.2
+  },
+  "market totals_1st_1_innings | book FD": {
+   "n": 555,
+   "w": 257,
+   "l": 298,
+   "roi": -8.2,
+   "ev": 5.9
+  },
+  "market totals_1st_3_innings | book Caesars": {
+   "n": 495,
+   "w": 246,
+   "l": 249,
+   "roi": -5.2,
+   "ev": 7.1
+  },
+  "market totals_1st_1_innings | book BetOnline": {
+   "n": 484,
+   "w": 220,
+   "l": 264,
+   "roi": -4.8,
+   "ev": 7.3
+  },
+  "market totals_1st_1_innings | book Bovada": {
+   "n": 341,
+   "w": 163,
+   "l": 178,
+   "roi": -18.4,
+   "ev": 6.9
+  },
+  "market totals_1st_1_innings | book BetRivers": {
+   "n": 351,
+   "w": 183,
+   "l": 168,
+   "roi": -4.8,
+   "ev": 5.3
+  },
+  "market totals_1st_3_innings | book BetRivers": {
+   "n": 539,
+   "w": 277,
+   "l": 262,
+   "roi": -3.7,
+   "ev": 6.0
+  },
+  "market h2h_1st_5_innings | season 2024": {
+   "n": 9309,
+   "w": 3878,
+   "l": 4156,
+   "roi": -8.6,
+   "ev": 15.8
+  },
+  "market team_totals | season 2024": {
+   "n": 15081,
+   "w": 6724,
+   "l": 8068,
+   "roi": -8.4,
+   "ev": 9.4
+  },
+  "book LowVig": {
+   "n": 2879,
+   "w": 1255,
+   "l": 1391,
+   "roi": -6.0,
+   "ev": 13.4
+  },
+  "market h2h_1st_5_innings | book LowVig": {
+   "n": 1379,
+   "w": 579,
+   "l": 609,
+   "roi": -6.3,
+   "ev": 16.8
+  },
+  "market spreads_1st_5_innings | season 2024": {
+   "n": 4936,
+   "w": 2190,
+   "l": 2524,
+   "roi": -6.5,
+   "ev": 12.7
+  },
+  "market totals_1st_1_innings | season 2024": {
+   "n": 913,
+   "w": 443,
+   "l": 470,
+   "roi": -3.4,
+   "ev": 5.5
+  },
+  "market totals_1st_5_innings | season 2024": {
+   "n": 3311,
+   "w": 1539,
+   "l": 1562,
+   "roi": -4.5,
+   "ev": 8.5
+  },
+  "market totals_1st_5_innings | book LowVig": {
+   "n": 645,
+   "w": 300,
+   "l": 303,
+   "roi": -3.5,
+   "ev": 9.0
+  },
+  "market spreads_1st_5_innings | book LowVig": {
+   "n": 855,
+   "w": 376,
+   "l": 479,
+   "roi": -7.5,
+   "ev": 11.3
+  },
+  "market totals_1st_3_innings | season 2024": {
+   "n": 1288,
+   "w": 660,
+   "l": 628,
+   "roi": -3.4,
+   "ev": 6.7
+  }
+ }
+}

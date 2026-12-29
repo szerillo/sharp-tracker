@@ -1,0 +1,978 @@
+[
+ {
+  "rule": "wind1014",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1772775,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 537,
+   "l": 380,
+   "roi": 13.1
+  },
+  "bl_to2020": {
+   "w": 384,
+   "l": 293,
+   "roi": 10.1
+  },
+  "bl_since2021": {
+   "w": 153,
+   "l": 87,
+   "roi": 21.8
+  },
+  "p_all": 1.5260393270599693e-05,
+  "p_to2020": 0.003142782340820327,
+  "p_since2021": 0.00011796800189256551,
+  "rebuild": {
+   "n_in": 211,
+   "roi_in": 0.1468341232227488,
+   "n_hold": 22,
+   "roi_hold": 0.57,
+   "wf_n": 104,
+   "wf_roi": 0.28298076923076915,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.056
+  },
+  "live": {
+   "w": 8,
+   "l": 4,
+   "p": 0,
+   "units": 3.594000000000001,
+   "risk": 12.0,
+   "first": "2026-10-31T14:17:53Z",
+   "n": 12,
+   "roi": 0.29950000000000004
+  },
+  "old_tier": "B",
+  "base": "A",
+  "tier": "A",
+  "notes": [
+   "Meets every Tier A bar on the full Bet Labs backtest."
+  ],
+  "rebuild_flag": "Our rebuild used Open-Meteo archive wind, not Bet Labs' wind.",
+  "reproduces": "yes"
+ },
+ {
+  "rule": "wind1014_1h",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 769171,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 407,
+   "l": 303,
+   "roi": 9.2
+  },
+  "bl_to2020": {
+   "w": 291,
+   "l": 212,
+   "roi": 11.9
+  },
+  "bl_since2021": {
+   "w": 116,
+   "l": 91,
+   "roi": 6.6
+  },
+  "p_all": 0.004637091906708024,
+  "p_to2020": 0.0026002789209942367,
+  "p_since2021": 0.15727340413851976,
+  "rebuild": {
+   "n_in": 82,
+   "roi_in": -0.08890243902439024,
+   "n_hold": 25,
+   "roi_hold": 0.08359999999999998,
+   "wf_n": 25,
+   "wf_roi": 0.08359999999999998,
+   "seasons": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "1H line 10 min before kickoff: Pinnacle, else US-book median",
+   "p_single": 0.381
+  },
+  "live": {
+   "w": 7,
+   "l": 2,
+   "p": 0,
+   "units": 2.3388000000000004,
+   "risk": 4.5,
+   "first": "2026-10-31T14:17:53Z",
+   "n": 9,
+   "roi": 0.5197333333333334
+  },
+  "old_tier": "C",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because the Mar 2021 on era (116-91, +6.6%) is not significant on its own (p 0.16)."
+  ],
+  "rebuild_flag": "Our rebuild used Open-Meteo wind and a Pinnacle or US-book 1H line from 2023 only.",
+  "reproduces": "no"
+ },
+ {
+  "rule": "cfb_wind14",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1783043,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 557,
+   "l": 403,
+   "roi": 12.2
+  },
+  "bl_to2020": {
+   "w": 423,
+   "l": 307,
+   "roi": 12.6
+  },
+  "bl_since2021": {
+   "w": 134,
+   "l": 96,
+   "roi": 10.9
+  },
+  "p_all": 3.735702831131338e-05,
+  "p_to2020": 0.00019341706685604976,
+  "p_since2021": 0.03911360956177756,
+  "rebuild": {
+   "n_in": 186,
+   "roi_in": 0.0011827956989246965,
+   "n_hold": 4,
+   "roi_hold": 0.9274999999999999,
+   "wf_n": 128,
+   "wf_roi": -0.04156250000000003,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.306
+  },
+  "live": {
+   "w": 13,
+   "l": 3,
+   "p": 0,
+   "units": 9.8956,
+   "risk": 16.0,
+   "first": "2026-10-30T19:16:21Z",
+   "n": 16,
+   "roi": 0.618475
+  },
+  "old_tier": "C",
+  "base": "A",
+  "tier": "A",
+  "notes": [
+   "Meets every Tier A bar on the full Bet Labs backtest.",
+   "Flag, no move: our blind walk-forward was -4.2% on 128 bets."
+  ],
+  "rebuild_flag": "Our rebuild used Open-Meteo archive wind, not Bet Labs' wind.",
+  "reproduces": "partly"
+ },
+ {
+  "rule": "cfb_hot_over_low_total",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1792204,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 175,
+   "l": 120,
+   "roi": 14.2
+  },
+  "bl_to2020": {
+   "w": 122,
+   "l": 81,
+   "roi": 15.9
+  },
+  "bl_since2021": {
+   "w": 53,
+   "l": 39,
+   "roi": 10.1
+  },
+  "p_all": 0.00495346150724596,
+  "p_to2020": 0.008223818787771453,
+  "p_since2021": 0.15250913287479384,
+  "rebuild": {
+   "n_in": 69,
+   "roi_in": 0.20028985507246375,
+   "n_hold": 27,
+   "roi_hold": 0.20703703703703702,
+   "wf_n": 119,
+   "wf_roi": 0.17823529411764708,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.038
+  },
+  "live": {},
+  "old_tier": "B",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because only 295 all-time bets and the Mar 2021 on era (53-39, +10.1%) is not significant on its own (p 0.15)."
+  ],
+  "rebuild_flag": "Our rebuild used Open-Meteo archive temperature and wind, not Bet Labs' weather.",
+  "reproduces": "yes"
+ },
+ {
+  "rule": "awfuldog",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1772776,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 254,
+   "l": 164,
+   "roi": 17.2
+  },
+  "bl_to2020": {
+   "w": 203,
+   "l": 133,
+   "roi": 16.8
+  },
+  "bl_since2021": {
+   "w": 51,
+   "l": 31,
+   "roi": 18.6
+  },
+  "p_all": 9.420036261653664e-05,
+  "p_to2020": 0.0005623797667546615,
+  "p_since2021": 0.03426217992380198,
+  "rebuild": {
+   "n_in": 62,
+   "roi_in": 0.06741935483870964,
+   "n_hold": 29,
+   "roi_hold": 0.12034482758620688,
+   "wf_n": 70,
+   "wf_roi": 0.1271428571428571,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.245
+  },
+  "live": {
+   "w": 0,
+   "l": 4,
+   "p": 0,
+   "units": -2.0,
+   "risk": 2.0,
+   "first": "2026-11-05T20:13:53Z",
+   "n": 4,
+   "roi": -1.0
+  },
+  "old_tier": "C",
+  "base": "A",
+  "tier": "A",
+  "notes": [
+   "Meets every Tier A bar on the full Bet Labs backtest."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "partly"
+ },
+ {
+  "rule": "nfl_home_dog_7510",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799433,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 119,
+   "l": 87,
+   "roi": 9.6
+  },
+  "bl_to2020": {
+   "w": 83,
+   "l": 67,
+   "roi": 4.9
+  },
+  "bl_since2021": {
+   "w": 36,
+   "l": 20,
+   "roi": 22.1
+  },
+  "p_all": 0.07073925868349362,
+  "p_to2020": 0.2621443690052927,
+  "p_since2021": 0.03459191930680072,
+  "rebuild": {
+   "n_in": 57,
+   "roi_in": 0.21263157894736845,
+   "n_hold": 6,
+   "roi_hold": 0.25166666666666665,
+   "wf_n": 36,
+   "wf_roi": 0.12361111111111112,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.053
+  },
+  "live": {
+   "w": 0,
+   "l": 4,
+   "p": 0,
+   "units": -2.0,
+   "risk": 2.0,
+   "first": "2026-11-05T20:13:53Z",
+   "n": 4,
+   "roi": -1.0
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' all-time record (119-87, +9.6%) is not strong enough to rule out luck (p 0.071)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "vrest8_1h",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1772962,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 459,
+   "l": 364,
+   "roi": 6.8
+  },
+  "bl_to2020": {
+   "w": 319,
+   "l": 271,
+   "roi": 4.5
+  },
+  "bl_since2021": {
+   "w": 140,
+   "l": 93,
+   "roi": 14.5
+  },
+  "p_all": 0.020127134621014786,
+  "p_to2020": 0.12822211776300585,
+  "p_since2021": 0.008852803122629926,
+  "rebuild": {
+   "n_in": 79,
+   "roi_in": -0.01658227848101267,
+   "n_hold": 24,
+   "roi_hold": 0.3741666666666666,
+   "wf_n": 24,
+   "wf_roi": 0.3741666666666666,
+   "seasons": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "1H line 10 min before kickoff: Pinnacle, else US-book median",
+   "p_single": 0.157
+  },
+  "live": {
+   "w": 3,
+   "l": 5,
+   "p": 0,
+   "units": -1.0305,
+   "risk": 4.0,
+   "first": "2026-11-01T19:41:01Z",
+   "n": 8,
+   "roi": -0.257625
+  },
+  "old_tier": "C",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because all-time p 0.020, above 0.01.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": "Our rebuild used Pinnacle or US-book 1H line from 2023 only.",
+  "reproduces": "no"
+ },
+ {
+  "rule": "mnf_1h",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1772963,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 169,
+   "l": 120,
+   "roi": 11.7
+  },
+  "bl_to2020": {
+   "w": 122,
+   "l": 87,
+   "roi": 11.4
+  },
+  "bl_since2021": {
+   "w": 47,
+   "l": 33,
+   "roi": 12.6
+  },
+  "p_all": 0.017293130255721323,
+  "p_to2020": 0.03989419111126713,
+  "p_since2021": 0.11615038530857613,
+  "rebuild": {
+   "n_in": 29,
+   "roi_in": -0.12310344827586209,
+   "n_hold": 25,
+   "roi_hold": 0.24119999999999997,
+   "wf_n": 25,
+   "wf_roi": 0.24119999999999997,
+   "seasons": [
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "1H line 10 min before kickoff: Pinnacle, else US-book median",
+   "p_single": 0.508
+  },
+  "live": {},
+  "old_tier": "C",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because only 289 all-time bets and all-time p 0.017, above 0.01 and the Mar 2021 on era (47-33, +12.6%) is not significant on its own (p 0.12).",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": "Our rebuild used Pinnacle or US-book 1H line from 2023 only.",
+  "reproduces": "no"
+ },
+ {
+  "rule": "cfb_homefav_7510_under",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799440,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 617,
+   "l": 529,
+   "roi": 4
+  },
+  "bl_to2020": {
+   "w": 436,
+   "l": 395,
+   "roi": 2.0
+  },
+  "bl_since2021": {
+   "w": 181,
+   "l": 134,
+   "roi": 9.5
+  },
+  "p_all": 0.07983880589874015,
+  "p_to2020": 0.2763070121175679,
+  "p_since2021": 0.03676055112098253,
+  "rebuild": {
+   "n_in": 212,
+   "roi_in": 0.10788679245283016,
+   "n_hold": 37,
+   "roi_hold": 0.35810810810810806,
+   "wf_n": 180,
+   "wf_roi": 0.08677777777777773,
+   "seasons": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.007
+  },
+  "live": {
+   "w": 4,
+   "l": 6,
+   "p": 0,
+   "units": -1.0989000000000002,
+   "risk": 5.0,
+   "first": "2026-11-05T20:13:53Z",
+   "n": 10,
+   "roi": -0.21978
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' all-time record (617-529, +4.0%) is not strong enough to rule out luck (p 0.080)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nba_bigfav_over",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799443,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 1349,
+   "l": 1343,
+   "roi": -2.7
+  },
+  "bl_to2020": {
+   "w": 1045,
+   "l": 1068,
+   "roi": -3.5
+  },
+  "bl_since2021": {
+   "w": 304,
+   "l": 275,
+   "roi": 0.4
+  },
+  "p_all": 0.9254851261041511,
+  "p_to2020": 0.9504426499376126,
+  "p_since2021": 0.459856872905408,
+  "rebuild": {
+   "n_in": 446,
+   "roi_in": 0.0823094170403587,
+   "n_hold": 136,
+   "roi_hold": 0.10139705882352938,
+   "wf_n": 370,
+   "wf_roi": 0.027189189189189146,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.018
+  },
+  "live": {
+   "w": 5,
+   "l": 4,
+   "p": 0,
+   "units": 0.3748000000000001,
+   "risk": 4.5,
+   "first": "2026-11-05T21:52:25Z",
+   "n": 9,
+   "roi": 0.08328888888888891
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' own record before 2021 is 1045-1068, -3.5%: the edge exists only from 2020 on, which is the same window it was found in.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nba_badteams_under",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799442,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 978,
+   "l": 950,
+   "roi": -1.2
+  },
+  "bl_to2020": {
+   "w": 808,
+   "l": 807,
+   "roi": -2.2
+  },
+  "bl_since2021": {
+   "w": 170,
+   "l": 143,
+   "roi": 3.8
+  },
+  "p_all": 0.7057840659029979,
+  "p_to2020": 0.8171516287292786,
+  "p_since2021": 0.2400383861207389,
+  "rebuild": {
+   "n_in": 308,
+   "roi_in": 0.021590909090909067,
+   "n_hold": 72,
+   "roi_hold": 0.036249999999999984,
+   "wf_n": 193,
+   "wf_roi": 0.037357512953367845,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.121
+  },
+  "live": {
+   "w": 3,
+   "l": 1,
+   "p": 0,
+   "units": 0.7296,
+   "risk": 2.0,
+   "first": "2026-11-07T23:51:02Z",
+   "n": 4,
+   "roi": 0.3648
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' own record before 2021 is 808-807, -2.2%: the edge exists only from 2020 on, which is the same window it was found in.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nba_ats_hot_home",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799432,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 880,
+   "l": 854,
+   "roi": -1.5
+  },
+  "bl_to2020": {
+   "w": 644,
+   "l": 665,
+   "roi": -4.0
+  },
+  "bl_since2021": {
+   "w": 236,
+   "l": 189,
+   "roi": 6.1
+  },
+  "p_all": 0.7401190746432343,
+  "p_to2020": 0.931030616456353,
+  "p_since2021": 0.09267760469955433,
+  "rebuild": {
+   "n_in": 432,
+   "roi_in": 0.11138888888888886,
+   "n_hold": 12,
+   "roi_hold": -0.01833333333333335,
+   "wf_n": 74,
+   "wf_roi": 0.032162162162162125,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.0
+  },
+  "live": {
+   "w": 9,
+   "l": 6,
+   "p": 0,
+   "units": 1.0267,
+   "risk": 7.5,
+   "first": "2026-11-05T21:52:25Z",
+   "n": 15,
+   "roi": 0.13689333333333334
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' own record before 2021 is 644-665, -4.0%: the edge exists only from 2020 on, which is the same window it was found in.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nba_under_good_home_over",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1789285,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 756,
+   "l": 581,
+   "roi": 9.8
+  },
+  "bl_to2020": {
+   "w": 575,
+   "l": 439,
+   "roi": 10.6
+  },
+  "bl_since2021": {
+   "w": 181,
+   "l": 142,
+   "roi": 7.1
+  },
+  "p_all": 9.853767175205252e-05,
+  "p_to2020": 0.00023900902316575934,
+  "p_since2021": 0.08929113053139992,
+  "rebuild": {
+   "n_in": 246,
+   "roi_in": 0.054186991869918655,
+   "n_hold": 16,
+   "roi_hold": -0.385625,
+   "wf_n": 65,
+   "wf_roi": -0.11553846153846159,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.04
+  },
+  "live": {
+   "w": 9,
+   "l": 4,
+   "p": 0,
+   "units": 2.2553,
+   "risk": 6.5,
+   "first": "2026-11-01T06:37:03Z",
+   "n": 13,
+   "roi": 0.3469692307692308
+  },
+  "old_tier": "C",
+  "base": "A",
+  "tier": "A",
+  "notes": [
+   "Meets every Tier A bar on the full Bet Labs backtest.",
+   "Flag, no move: our blind walk-forward was -11.6% on 65 bets."
+  ],
+  "rebuild_flag": "Our rebuild used the tool's 1.5-point total drop (the screen starts at 0.5).",
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nhl_early_home_fav_qual",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1789284,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 1185,
+   "l": 763,
+   "roi": 3.7
+  },
+  "bl_to2020": {
+   "w": 880,
+   "l": 591,
+   "roi": 3.0
+  },
+  "bl_since2021": {
+   "w": 305,
+   "l": 172,
+   "roi": 6.0
+  },
+  "p_all": 0.024850919212922484,
+  "p_to2020": 0.08642043246607667,
+  "p_since2021": 0.04985830146423664,
+  "rebuild": {
+   "n_in": 328,
+   "roi_in": 0.10140243902439024,
+   "n_hold": 65,
+   "roi_hold": 0.17861538461538462,
+   "wf_n": 222,
+   "wf_roi": 0.09279279279279276,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.012
+  },
+  "live": {
+   "w": 12,
+   "l": 10,
+   "p": 0,
+   "units": -1.0025,
+   "risk": 11.0,
+   "first": "2026-10-31T17:20:10Z",
+   "n": 22,
+   "roi": -0.09113636363636365
+  },
+  "old_tier": "B",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because all-time p 0.025, above 0.01."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nhl_bounce_home_ml",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799430,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 878,
+   "l": 593,
+   "roi": 1.5
+  },
+  "bl_to2020": {
+   "w": 580,
+   "l": 410,
+   "roi": -0.4
+  },
+  "bl_since2021": {
+   "w": 298,
+   "l": 183,
+   "roi": 5.4
+  },
+  "p_all": 0.24519580886610115,
+  "p_to2020": 0.5597334859267132,
+  "p_since2021": 0.07580539086922644,
+  "rebuild": {
+   "n_in": 387,
+   "roi_in": 0.0793798449612403,
+   "n_hold": 13,
+   "roi_hold": 0.52,
+   "wf_n": 114,
+   "wf_roi": 0.03289473684210528,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle full-game close",
+   "p_single": 0.012
+  },
+  "live": {
+   "w": 2,
+   "l": 4,
+   "p": 0,
+   "units": -1.3192000000000002,
+   "risk": 3.0,
+   "first": "2026-11-05T21:52:25Z",
+   "n": 6,
+   "roi": -0.4397333333333333
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' own record before 2021 is 580-410, -0.4%: the edge exists only from 2020 on, which is the same window it was found in.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "nhl_skid_fade_road",
+  "origin": "mined from our 2020-26 data, screen saved 10/28 to 11/3",
+  "screen": 1799431,
+  "screen_status": "DIFFERENT FILTERS",
+  "bl_all": {
+   "w": 864,
+   "l": 890,
+   "roi": -3
+  },
+  "bl_to2020": {
+   "w": 607,
+   "l": 660,
+   "roi": -6.6
+  },
+  "bl_since2021": {
+   "w": 257,
+   "l": 230,
+   "roi": 6.3
+  },
+  "p_all": 0.8990614502522318,
+  "p_to2020": 0.9920710369872732,
+  "p_since2021": 0.08340458839994636,
+  "rebuild": {
+   "n_in": 447,
+   "roi_in": 0.07246085011185682,
+   "n_hold": 19,
+   "roi_hold": -0.4878947368421053,
+   "wf_n": 169,
+   "wf_roi": 0.08011834319526628,
+   "seasons": [
+    "2020-21",
+    "2021-22",
+    "2022-23",
+    "2023-24",
+    "2024-25",
+    "2025-26"
+   ],
+   "price": "Pinnacle close on the main NHL spread (puck line)",
+   "p_single": 0.05
+  },
+  "live": {
+   "w": 6,
+   "l": 1,
+   "p": 0,
+   "units": 3.5152,
+   "risk": 3.5,
+   "first": "2026-11-05T21:52:25Z",
+   "n": 7,
+   "roi": 1.0043428571428572
+  },
+  "old_tier": "C",
+  "base": "C",
+  "tier": "C",
+  "notes": [
+   "Bet Labs' own record before 2021 is 607-660, -6.6%: the edge exists only from 2020 on, which is the same window it was found in.",
+   "Flag, no move: the tool's live filter differs from this saved screen (11/18 inventory)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": "yes"
+ },
+ {
+  "rule": "cbb_bigloss_vs_top5",
+  "origin": "Sean's Bet Labs screen",
+  "screen": 1789287,
+  "screen_status": "MATCHES",
+  "bl_all": {
+   "w": 151,
+   "l": 92,
+   "roi": 20.3
+  },
+  "bl_to2020": {
+   "w": 113,
+   "l": 65,
+   "roi": 23.4
+  },
+  "bl_since2021": {
+   "w": 38,
+   "l": 27,
+   "roi": 11.8
+  },
+  "p_all": 0.00037585990087696253,
+  "p_to2020": 0.0004253511006142574,
+  "p_since2021": 0.15636718617250922,
+  "rebuild": null,
+  "live": {},
+  "old_tier": "C",
+  "base": "B",
+  "tier": "B",
+  "notes": [
+   "Reduced size because only 243 all-time bets and the Mar 2021 on era (38-27, +11.8%) is not significant on its own (p 0.16)."
+  ],
+  "rebuild_flag": null,
+  "reproduces": null
+ }
+]

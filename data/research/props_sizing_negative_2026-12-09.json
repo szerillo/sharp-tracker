@@ -1,0 +1,354 @@
+{
+ "auto_fills": 90,
+ "bankroll_units_assumed": 100.0,
+ "bar": {
+  "bets": 500,
+  "drawdown_u": 20.0,
+  "min_n": 200,
+  "p": 0.05,
+  "paths": 5000,
+  "seed": 1209
+ },
+ "bet_log_built": "2026-12-09T07:43:26Z",
+ "fills": 118,
+ "negative": "NHL shots on goal under",
+ "options": {
+  "(a) flat 0.25u (today)": {
+   "at_shrunk_edge": {
+    "expected_units": 0.62,
+    "max_dd_median": 6.67,
+    "max_dd_worst_5pct": 13.04,
+    "median_units": 0.68,
+    "p_down_20u": 0.001,
+    "p_finish_below_0": 0.459
+   },
+   "at_zero_edge": {
+    "expected_units": 0.05,
+    "max_dd_median": 6.88,
+    "max_dd_worst_5pct": 13.47,
+    "median_units": 0.12,
+    "p_down_20u": 0.0012,
+    "p_finish_below_0": 0.492
+   },
+   "stakes": {
+    "NBA threes under": 0.25,
+    "NHL saves under": 0.25,
+    "NHL shots on goal under": 0.25
+   }
+  },
+  "(b) RCK on the shrunk edge": {
+   "at_shrunk_edge": {
+    "expected_units": 1.39,
+    "max_dd_median": 9.83,
+    "max_dd_worst_5pct": 19.65,
+    "median_units": 1.12,
+    "p_down_20u": 0.045,
+    "p_finish_below_0": 0.449
+   },
+   "at_zero_edge": {
+    "expected_units": 0.05,
+    "max_dd_median": 10.39,
+    "max_dd_worst_5pct": 20.61,
+    "median_units": -0.06,
+    "p_down_20u": 0.059,
+    "p_finish_below_0": 0.505
+   },
+   "stakes": {
+    "NBA threes under": 0.6,
+    "NHL saves under": 0.35,
+    "NHL shots on goal under": 0.0
+   }
+  },
+  "(c) half of (b)": {
+   "at_shrunk_edge": {
+    "expected_units": 0.69,
+    "max_dd_median": 4.89,
+    "max_dd_worst_5pct": 9.72,
+    "median_units": 0.56,
+    "p_down_20u": 0.0,
+    "p_finish_below_0": 0.449
+   },
+   "at_zero_edge": {
+    "expected_units": 0.03,
+    "max_dd_median": 5.16,
+    "max_dd_worst_5pct": 10.21,
+    "median_units": -0.02,
+    "p_down_20u": 0.0,
+    "p_finish_below_0": 0.501
+   },
+   "stakes": {
+    "NBA threes under": 0.3,
+    "NHL saves under": 0.15,
+    "NHL shots on goal under": 0.0
+   }
+  }
+ },
+ "pooled_auto_slope": {
+  "clv": {
+   "ci90": [
+    0.17,
+    0.53
+   ],
+   "n": 37,
+   "slope": 0.339
+  },
+  "first_half_realized": {
+   "ci90": [
+    -6.53,
+    4.85
+   ],
+   "n": 45,
+   "slope": -0.963
+  },
+  "full_realized": {
+   "ci90": [
+    -3.4,
+    4.43
+   ],
+   "n": 90,
+   "slope": 0.541
+  },
+  "realized": {
+   "ci90": [
+    -3.38,
+    7.05
+   ],
+   "n": 45,
+   "slope": 1.795
+  },
+  "used": 0.339
+ },
+ "same_game_correlation": 0.0,
+ "same_game_pairs": 17,
+ "strict_prereg": false,
+ "sub_markets": {
+  "NBA threes under": {
+   "call": "HOLD at today's stake: n under 200",
+   "clv_edge_pct": 3.27,
+   "full_kelly_pct": 0.954,
+   "mean_decimal": 2.065,
+   "n": 35,
+   "n_close": 21,
+   "own_slope": 0.632,
+   "raw_edge_pct": 5.97,
+   "rck_fraction_of_kelly": 0.638,
+   "rck_stake_u": 0.6,
+   "rck_stake_u_exact": 0.609,
+   "roi": {
+    "ci90": [
+     -3.7,
+     45.8
+    ],
+    "n": 35,
+    "record": "21-14",
+    "roi": 20.8
+   },
+   "shrunk_edge_pct": 1.015,
+   "slope": {
+    "clv": {
+     "ci90": [
+      0.32,
+      0.95
+     ],
+     "n": 13,
+     "slope": 0.632
+    },
+    "first_half_realized": {
+     "ci90": [
+      -5.18,
+      9.33
+     ],
+     "n": 17,
+     "slope": 1.501
+    },
+    "full_realized": {
+     "ci90": [
+      -0.6,
+      7.76
+     ],
+     "n": 35,
+     "slope": 3.482
+    },
+    "realized": {
+     "ci90": [
+      -0.79,
+      11.41
+     ],
+     "n": 18,
+     "slope": 5.25
+    },
+    "used": 0.632
+   },
+   "slope_used": 0.17,
+   "small_sample_flag": true,
+   "today_u": 0.25
+  },
+  "NFL anytime TD (paper)": {
+   "call": "HOLD at today's stake: n under 200",
+   "clv_edge_pct": 5.16,
+   "full_kelly_pct": 0.367,
+   "mean_decimal": 3.262,
+   "n": 28,
+   "n_close": 19,
+   "own_slope": 1.0,
+   "raw_edge_pct": 4.88,
+   "rck_fraction_of_kelly": 0.638,
+   "rck_stake_u": 0.0,
+   "rck_stake_u_exact": 0.0,
+   "roi": {
+    "ci90": [
+     -57.6,
+     31.6
+    ],
+    "n": 28,
+    "record": "8-20",
+    "roi": -15.0
+   },
+   "shrunk_edge_pct": 0.829,
+   "slope": {
+    "clv": {
+     "ci90": [
+      1.0,
+      1.0
+     ],
+     "n": 6,
+     "slope": 1.0
+    },
+    "first_half_realized": {
+     "ci90": [
+      -16.84,
+      2.94
+     ],
+     "n": 14,
+     "slope": -7.689
+    },
+    "full_realized": {
+     "ci90": [
+      -11.35,
+      6.91
+     ],
+     "n": 28,
+     "slope": -3.075
+    },
+    "realized": {
+     "ci90": [
+      -11.79,
+      22.58
+     ],
+     "n": 14,
+     "slope": 2.615
+    },
+    "used": 1.0
+   },
+   "slope_used": 0.17,
+   "small_sample_flag": true,
+   "today_u": 0.0
+  },
+  "NHL saves under": {
+   "call": "HOLD at today's stake: n under 200",
+   "clv_edge_pct": 1.89,
+   "full_kelly_pct": 0.579,
+   "mean_decimal": 1.856,
+   "n": 5,
+   "n_close": 2,
+   "own_slope": 0.0,
+   "raw_edge_pct": 2.92,
+   "rck_fraction_of_kelly": 0.638,
+   "rck_stake_u": 0.35,
+   "rck_stake_u_exact": 0.369,
+   "roi": {
+    "ci90": [
+     -25.2,
+     87.0
+    ],
+    "n": 5,
+    "record": "4-1",
+    "roi": 48.2
+   },
+   "shrunk_edge_pct": 0.496,
+   "slope": {
+    "clv": null,
+    "first_half_realized": null,
+    "full_realized": {
+     "ci90": [
+      -7.79,
+      39.8
+     ],
+     "n": 5,
+     "slope": 16.525
+    },
+    "realized": null,
+    "used": 0.0
+   },
+   "slope_used": 0.17,
+   "small_sample_flag": true,
+   "today_u": 0.25
+  },
+  "NHL shots on goal under": {
+   "call": "RETIRE TO PAPER: shrunk edge <= 0",
+   "clv_edge_pct": 0.0,
+   "full_kelly_pct": 0.0,
+   "mean_decimal": 2.141,
+   "n": 50,
+   "n_close": 50,
+   "own_slope": 0.0,
+   "raw_edge_pct": 3.84,
+   "rck_fraction_of_kelly": 0.638,
+   "rck_stake_u": 0.0,
+   "rck_stake_u_exact": 0.0,
+   "roi": {
+    "ci90": [
+     -40.8,
+     10.6
+    ],
+    "n": 50,
+    "record": "20-30",
+    "roi": -14.9
+   },
+   "shrunk_edge_pct": 0.0,
+   "slope": {
+    "clv": {
+     "ci90": [
+      0.0,
+      0.0
+     ],
+     "n": 25,
+     "slope": 0.0
+    },
+    "first_half_realized": {
+     "ci90": [
+      -12.35,
+      8.53
+     ],
+     "n": 25,
+     "slope": -2.666
+    },
+    "full_realized": {
+     "ci90": [
+      -10.61,
+      2.74
+     ],
+     "n": 50,
+     "slope": -3.87
+    },
+    "realized": {
+     "ci90": [
+      -14.5,
+      4.53
+     ],
+     "n": 25,
+     "slope": -4.755
+    },
+    "used": 0.0
+   },
+   "slope_used": 0.0,
+   "small_sample_flag": true,
+   "today_u": 0.25
+  }
+ },
+ "venues": {
+  "Caesars": 3,
+  "DK": 85,
+  "FD": 30
+ }
+}

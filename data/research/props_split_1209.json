@@ -1,0 +1,347 @@
+{
+ "nhl_split": [
+  {
+   "rule": "saves under",
+   "market": "player_total_saves",
+   "side": "under",
+   "forward": {
+    "n": 5,
+    "w": 4,
+    "l": 1,
+    "p": 0,
+    "units": 2.85,
+    "roi": 48.7,
+    "ci95": [
+     -25.2,
+     87.0
+    ],
+    "mid": 30.9,
+    "eligible": false,
+    "why": "n under 30",
+    "clusters": 5
+   },
+   "clv": {
+    "n": 2,
+    "mean": 1.01,
+    "beat": 1
+   },
+   "backtest_us": {
+    "n": 77,
+    "roi": 21.9,
+    "books": {
+     "FD": "29-12 +36.6%",
+     "DK": "15-10 +14.6%",
+     "Caesars": "5-6 -16.3%"
+    },
+    "seasons": {
+     "2023": "30-18 +20.5%",
+     "2024": "43-16 +38.5%",
+     "2025": "13-11 +10.3%",
+     "2026": "13-9 +13.8%"
+    },
+    "positive_seasons": [
+     4,
+     4
+    ]
+   },
+   "call": "paper (props are paper from 12/9)"
+  },
+  {
+   "rule": "saves over",
+   "market": "player_total_saves",
+   "side": "over",
+   "forward": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "clv": {
+    "n": 0,
+    "mean": null,
+    "beat": 0
+   },
+   "backtest_us": {
+    "n": 73,
+    "roi": -3.7,
+    "books": {
+     "FD": "24-21 +2.6%",
+     "Caesars": "8-8 -9.6%",
+     "DK": "5-7 -19.6%"
+    },
+    "seasons": {
+     "2023": "7-6 +2.1%",
+     "2024": "19-18 -2.6%",
+     "2025": "27-16 +17.0%",
+     "2026": "20-22 -7.8%"
+    },
+    "positive_seasons": [
+     2,
+     4
+    ]
+   },
+   "call": "paper (props are paper from 12/9); new rule, no forward rows: the scanner flags unders only"
+  },
+  {
+   "rule": "SOG under",
+   "market": "player_shots_on_goal",
+   "side": "under",
+   "forward": {
+    "n": 52,
+    "w": 28,
+    "l": 24,
+    "p": 0,
+    "units": 7.66,
+    "roi": 13.9,
+    "ci95": [
+     -14.4,
+     42.0
+    ],
+    "mid": 13.8,
+    "eligible": true,
+    "why": "passes: n >= 30 and the CI is not centered below 0",
+    "clusters": 43
+   },
+   "clv": {
+    "n": 25,
+    "mean": 1.55,
+    "beat": 23
+   },
+   "backtest_us": {
+    "n": 854,
+    "roi": 4.9,
+    "books": {
+     "DK": "211-212 +4.7%",
+     "FD": "194-185 +5.1%",
+     "Caesars": "26-26 +4.6%"
+    },
+    "seasons": {
+     "2023": "493-408 +14.2%",
+     "2024": "377-365 +4.7%",
+     "2025": "136-192 -12.1%",
+     "2026": "92-110 -4.2%"
+    },
+    "positive_seasons": [
+     2,
+     4
+    ]
+   },
+   "call": "paper (props are paper from 12/9)"
+  },
+  {
+   "rule": "SOG over",
+   "market": "player_shots_on_goal",
+   "side": "over",
+   "forward": {
+    "n": 0,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "units": 0.0,
+    "roi": null,
+    "ci95": null,
+    "mid": null,
+    "eligible": false,
+    "why": "no graded rows"
+   },
+   "clv": {
+    "n": 0,
+    "mean": null,
+    "beat": 0
+   },
+   "backtest_us": {
+    "n": 1159,
+    "roi": -7.4,
+    "books": {
+     "FD": "406-483 -6.0%",
+     "DK": "104-142 -14.0%",
+     "Caesars": "13-11 +10.8%"
+    },
+    "seasons": {
+     "2023": "281-326 -6.4%",
+     "2024": "307-408 -9.8%",
+     "2025": "365-430 -5.9%",
+     "2026": "182-169 +10.7%"
+    },
+    "positive_seasons": [
+     1,
+     4
+    ]
+   },
+   "call": "paper (props are paper from 12/9); new rule, no forward rows: the scanner flags unders only"
+  }
+ ],
+ "candidates": [
+  {
+   "sport": "nba",
+   "cell": "B all markets | price gap under",
+   "n": 10617,
+   "roi": 1.7,
+   "books": {
+    "DK": "2172-1993 +2.5%",
+    "FD": "1960-1844 +2.1%",
+    "Caesars": "1336-1312 -0.3%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_points | price gap",
+   "n": 4849,
+   "roi": 0.5,
+   "books": {
+    "FD": "1153-1045 +2.5%",
+    "DK": "818-764 +0.4%",
+    "Caesars": "522-547 -3.6%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_points | price gap EV 2-4%",
+   "n": 3239,
+   "roi": 1.7,
+   "books": {
+    "FD": "816-695 +5.2%",
+    "DK": "547-502 +0.8%",
+    "Caesars": "331-348 -4.8%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_points | price gap under",
+   "n": 2535,
+   "roi": 2.3,
+   "books": {
+    "DK": "506-465 +1.4%",
+    "FD": "481-398 +6.5%",
+    "Caesars": "340-345 -1.9%"
+   },
+   "positive_seasons": [
+    3,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_threes | price gap",
+   "n": 5227,
+   "roi": 1.8,
+   "books": {
+    "FD": "1171-1262 +2.2%",
+    "DK": "998-1012 +2.3%",
+    "Caesars": "377-407 -1.0%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_threes | price gap EV 4%+",
+   "n": 2119,
+   "roi": 4.3,
+   "books": {
+    "FD": "478-507 +8.2%",
+    "DK": "412-434 +4.3%",
+    "Caesars": "122-166 -8.7%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nba",
+   "cell": "B player_threes | price gap under",
+   "n": 2551,
+   "roi": 8.2,
+   "books": {
+    "DK": "585-493 +8.7%",
+    "FD": "544-478 +8.1%",
+    "Caesars": "239-212 +7.0%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  },
+  {
+   "sport": "nfl",
+   "cell": "B player_pass_tds | price gap",
+   "n": 234,
+   "roi": 6.9,
+   "books": {
+    "FD": "67-66 +15.9%",
+    "DK": "36-41 +3.2%",
+    "Caesars": "8-16 -30.8%"
+   },
+   "positive_seasons": [
+    3,
+    4
+   ]
+  },
+  {
+   "sport": "nfl",
+   "cell": "B player_rush_yds | price gap",
+   "n": 236,
+   "roi": 1.1,
+   "books": {
+    "DK": "55-43 +7.9%",
+    "FD": "40-37 -0.5%",
+    "Caesars": "29-32 -7.9%"
+   },
+   "positive_seasons": [
+    3,
+    4
+   ]
+  },
+  {
+   "sport": "nhl",
+   "cell": "B all markets | price gap under",
+   "n": 1484,
+   "roi": 3.1,
+   "books": {
+    "DK": "374-384 +3.4%",
+    "FD": "328-335 +2.9%",
+    "Caesars": "31-32 +0.9%"
+   },
+   "positive_seasons": [
+    3,
+    4
+   ]
+  },
+  {
+   "sport": "nhl",
+   "cell": "B player_assists | price gap EV 4%+",
+   "n": 489,
+   "roi": 19.2,
+   "books": {
+    "DK": "125-185 +15.8%",
+    "Caesars": "41-61 +27.1%",
+    "FD": "33-44 +22.4%"
+   },
+   "positive_seasons": [
+    4,
+    4
+   ]
+  }
+ ]
+}

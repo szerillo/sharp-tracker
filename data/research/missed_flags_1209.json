@@ -1,0 +1,1173 @@
+{
+ "window": [
+  "2026-10-10",
+  "2026-12-09"
+ ],
+ "snapshots": 408,
+ "rules": {
+  "nhl_bounce_home_ml": {
+   "games_checked": 422,
+   "replay_triggers": 33,
+   "filled": 10,
+   "missed": 23,
+   "fills_in_window": 25,
+   "causes": {
+    "before the rule existed": 15,
+    "filter": 8
+   },
+   "missed_rows": [
+    {
+     "event_id": "401892472",
+     "start": "2026-10-10T23:00Z",
+     "game": "UTA @ BUF",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.6,
+     "home_games": 4,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.6,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 0,
+     "price": null
+    },
+    {
+     "event_id": "401892497",
+     "start": "2026-10-14T00:15Z",
+     "game": "MIN @ WPG",
+     "home_win_pct": 0.6,
+     "away_win_pct": 0.667,
+     "home_games": 5,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.167,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": null
+    },
+    {
+     "event_id": "401892514",
+     "start": "2026-10-16T00:00Z",
+     "game": "STL @ MIN",
+     "home_win_pct": 0.571,
+     "away_win_pct": 0.5,
+     "home_games": 7,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.667,
+     "total": 5.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": null
+    },
+    {
+     "event_id": "401892547",
+     "start": "2026-10-21T01:40Z",
+     "game": "DET @ SEA",
+     "home_win_pct": 0.556,
+     "away_win_pct": 0.375,
+     "home_games": 9,
+     "home_last_margin": -5.0,
+     "away_over_pct": 0.5,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": null
+    },
+    {
+     "event_id": "401892569",
+     "start": "2026-10-24T23:00Z",
+     "game": "NYR @ OTT",
+     "home_win_pct": 0.636,
+     "away_win_pct": 0.583,
+     "home_games": 11,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.583,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": null
+    },
+    {
+     "event_id": "401892571",
+     "start": "2026-10-24T23:00Z",
+     "game": "BUF @ WSH",
+     "home_win_pct": 0.556,
+     "away_win_pct": 0.4,
+     "home_games": 9,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.6,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": null
+    },
+    {
+     "event_id": "401892582",
+     "start": "2026-10-26T23:00Z",
+     "game": "LA @ NYR",
+     "home_win_pct": 0.538,
+     "away_win_pct": 0.222,
+     "home_games": 13,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.333,
+     "total": 5.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 0,
+     "price": null
+    },
+    {
+     "event_id": "401892598",
+     "start": "2026-10-29T01:00Z",
+     "game": "NJ @ COL",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.667,
+     "home_games": 12,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.5,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": 0.5952,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-10-28T23:55:36Z"
+    },
+    {
+     "event_id": "401892599",
+     "start": "2026-10-29T02:00Z",
+     "game": "TOR @ SEA",
+     "home_win_pct": 0.583,
+     "away_win_pct": 0.5,
+     "home_games": 12,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.643,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": 0.4608,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-10-28T23:55:36Z"
+    },
+    {
+     "event_id": "401892606",
+     "start": "2026-10-30T00:00Z",
+     "game": "MTL @ DAL",
+     "home_win_pct": 0.583,
+     "away_win_pct": 0.583,
+     "home_games": 12,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.583,
+     "total": 5.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 0,
+     "price": 0.6369,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-10-29T23:55:36Z"
+    },
+    {
+     "event_id": "401892614",
+     "start": "2026-10-31T17:00Z",
+     "game": "CHI @ BOS",
+     "home_win_pct": 0.643,
+     "away_win_pct": 0.308,
+     "home_games": 14,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.462,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": 0.6849,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-10-31T02:55:36Z"
+    },
+    {
+     "event_id": "401892622",
+     "start": "2026-11-01T00:00Z",
+     "game": "CBJ @ DAL",
+     "home_win_pct": 0.538,
+     "away_win_pct": 0.455,
+     "home_games": 13,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.455,
+     "total": 5.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": 0.6494,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-10-31T23:55:36Z"
+    },
+    {
+     "event_id": "401892627",
+     "start": "2026-11-01T23:00Z",
+     "game": "EDM @ NYR",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.714,
+     "home_games": 14,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.571,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 0,
+     "price": 0.5495,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-11-01T02:55:36Z"
+    },
+    {
+     "event_id": "401892640",
+     "start": "2026-11-04T00:00Z",
+     "game": "DAL @ WSH",
+     "home_win_pct": 0.615,
+     "away_win_pct": 0.571,
+     "home_games": 13,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.214,
+     "total": 5.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 0,
+     "price": 0.5236,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-11-03T23:55:36Z"
+    },
+    {
+     "event_id": "401892647",
+     "start": "2026-11-05T03:00Z",
+     "game": "CGY @ SEA",
+     "home_win_pct": 0.571,
+     "away_win_pct": 0.467,
+     "home_games": 14,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.467,
+     "total": 6.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nhl_bounce_home_ml at 2026-11-05T19:20:52Z",
+     "replay": true,
+     "won": 1,
+     "price": 0.5682,
+     "price_src": "best of DK / FD / Caesars in the Odds API snapshot at 2026-11-05T02:55:36Z"
+    },
+    {
+     "event_id": "401892746",
+     "start": "2026-11-20T00:00Z",
+     "game": "BUF @ WSH",
+     "home_win_pct": 0.526,
+     "away_win_pct": 0.381,
+     "home_games": 19,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.524,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 0,
+     "price": 0.59,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892751",
+     "start": "2026-11-20T02:00Z",
+     "game": "ANA @ COL",
+     "home_win_pct": 0.545,
+     "away_win_pct": 0.5,
+     "home_games": 22,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.636,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 1,
+     "price": 0.55,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892752",
+     "start": "2026-11-20T02:40Z",
+     "game": "VAN @ SEA",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.217,
+     "home_games": 18,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.435,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs nhl_skid_fade_road)",
+     "replay": true,
+     "won": 1,
+     "price": 0.65,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892756",
+     "start": "2026-11-21T23:00Z",
+     "game": "BUF @ FLA",
+     "home_win_pct": 0.522,
+     "away_win_pct": 0.409,
+     "home_games": 23,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.545,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 1,
+     "price": 0.62,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892757",
+     "start": "2026-11-21T23:00Z",
+     "game": "PIT @ NSH",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.333,
+     "home_games": 22,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.619,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 1,
+     "price": 0.56,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892810",
+     "start": "2026-11-28T21:00Z",
+     "game": "MTL @ VGK",
+     "home_win_pct": 0.556,
+     "away_win_pct": 0.538,
+     "home_games": 27,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.5,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 1,
+     "price": 0.545,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892841",
+     "start": "2026-12-03T01:00Z",
+     "game": "PIT @ STL",
+     "home_win_pct": 0.519,
+     "away_win_pct": 0.333,
+     "home_games": 27,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.63,
+     "total": 6.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 0,
+     "price": 0.55,
+     "price_src": "the voided fill's own price"
+    },
+    {
+     "event_id": "401892878",
+     "start": "2026-12-08T00:00Z",
+     "game": "CBJ @ TB",
+     "home_win_pct": 0.607,
+     "away_win_pct": 0.444,
+     "home_games": 28,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.407,
+     "total": 5.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+     "replay": true,
+     "won": 0,
+     "price": 0.64691,
+     "price_src": "the voided fill's own price"
+    }
+   ],
+   "filled_rows": [
+    {
+     "event_id": "401892652",
+     "start": "2026-11-06T00:00Z",
+     "game": "CAR @ NYI",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.706,
+     "home_games": 14,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.412,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-05T21:52:25Z",
+       "result": "L",
+       "price": 170,
+       "implied": 0.37
+      }
+     ]
+    },
+    {
+     "event_id": "401892658",
+     "start": "2026-11-06T02:30Z",
+     "game": "NSH @ COL",
+     "home_win_pct": 0.562,
+     "away_win_pct": 0.4,
+     "home_games": 16,
+     "home_last_margin": -5.0,
+     "away_over_pct": 0.533,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-05T21:52:25Z",
+       "result": "L",
+       "price": -203,
+       "implied": 0.67
+      }
+     ]
+    },
+    {
+     "event_id": "401892714",
+     "start": "2026-11-15T00:00Z",
+     "game": "NJ @ WSH",
+     "home_win_pct": 0.588,
+     "away_win_pct": 0.7,
+     "home_games": 17,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.6,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-13T02:53:28Z",
+       "result": "L",
+       "price": -104,
+       "implied": 0.51
+      }
+     ]
+    },
+    {
+     "event_id": "401892717",
+     "start": "2026-11-15T01:00Z",
+     "game": "BUF @ DAL",
+     "home_win_pct": 0.556,
+     "away_win_pct": 0.421,
+     "home_games": 18,
+     "home_last_margin": -5.0,
+     "away_over_pct": 0.526,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-13T14:52:35Z",
+       "result": "W",
+       "price": -150,
+       "implied": 0.6
+      }
+     ]
+    },
+    {
+     "event_id": "401892723",
+     "start": "2026-11-16T01:00Z",
+     "game": "CGY @ ANA",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.45,
+     "home_games": 20,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.45,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-15T07:22:14Z",
+       "result": "W",
+       "price": -144,
+       "implied": 0.59
+      }
+     ]
+    },
+    {
+     "event_id": "401892737",
+     "start": "2026-11-18T03:00Z",
+     "game": "DAL @ VGK",
+     "home_win_pct": 0.591,
+     "away_win_pct": 0.6,
+     "home_games": 22,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.3,
+     "total": 5.5,
+     "fill": [
+      {
+       "ts": "2026-11-16T08:26:32Z",
+       "result": "L",
+       "price": -138,
+       "implied": 0.58
+      }
+     ]
+    },
+    {
+     "event_id": "401892830",
+     "start": "2026-12-01T02:30Z",
+     "game": "MTL @ UTA",
+     "home_win_pct": 0.5,
+     "away_win_pct": 0.519,
+     "home_games": 28,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.519,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-11-29T05:59:17Z",
+       "result": "W",
+       "price": -125,
+       "implied": 0.555
+      }
+     ]
+    },
+    {
+     "event_id": "401892846",
+     "start": "2026-12-04T00:00Z",
+     "game": "SJ @ NYR",
+     "home_win_pct": 0.519,
+     "away_win_pct": 0.4,
+     "home_games": 27,
+     "home_last_margin": -5.0,
+     "away_over_pct": 0.533,
+     "total": 6.5,
+     "fill": [
+      {
+       "ts": "2026-12-02T00:53:06Z",
+       "result": "W",
+       "price": -174,
+       "implied": 0.635
+      }
+     ]
+    },
+    {
+     "event_id": "401892859",
+     "start": "2026-12-05T18:00Z",
+     "game": "DET @ BOS",
+     "home_win_pct": 0.593,
+     "away_win_pct": 0.357,
+     "home_games": 27,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.357,
+     "total": 5.5,
+     "fill": [
+      {
+       "ts": "2026-12-04T00:51:42Z",
+       "result": "W",
+       "price": -168,
+       "implied": 0.62707
+      }
+     ]
+    },
+    {
+     "event_id": "401892864",
+     "start": "2026-12-06T00:00Z",
+     "game": "TB @ OTT",
+     "home_win_pct": 0.6,
+     "away_win_pct": 0.63,
+     "home_games": 30,
+     "home_last_margin": -4.0,
+     "away_over_pct": 0.519,
+     "total": 5.5,
+     "fill": [
+      {
+       "ts": "2026-12-04T02:55:04Z",
+       "result": "W",
+       "price": -126,
+       "implied": 0.55743
+      }
+     ]
+    }
+   ]
+  },
+  "nba_badteams_under": {
+   "games_checked": 342,
+   "replay_triggers": 13,
+   "filled": 9,
+   "missed": 4,
+   "fills_in_window": 10,
+   "causes": {
+    "rule drift / input": 3,
+    "filter": 1
+   },
+   "missed_rows": [
+    {
+     "event_id": "401909950",
+     "start": "2026-11-09T02:00Z",
+     "game": "NO @ LAC",
+     "home_win_pct": 0.125,
+     "away_win_pct": 0.444,
+     "home_games": 8,
+     "home_last_margin": -1.0,
+     "away_over_pct": 0.667,
+     "total": 226.5,
+     "cause": "rule drift / input",
+     "why": "definition changed 11/14 to Bet Labs 1799442 exactly (home win% 0-40 with 8+ games, visitor 30-45%); before that it was visitor margin -7 to -2 and home win% at home under 40%, which this game did not meet",
+     "replay": true,
+     "won": 0,
+     "price": 0.5238,
+     "price_src": "DK closing total at a standard -110 (ESPN pickcenter); labelled, not a fill"
+    },
+    {
+     "event_id": "401909973",
+     "start": "2026-11-12T02:00Z",
+     "game": "ORL @ UTAH",
+     "home_win_pct": 0.091,
+     "away_win_pct": 0.3,
+     "home_games": 11,
+     "home_last_margin": -6.0,
+     "away_over_pct": 0.4,
+     "total": 215.5,
+     "cause": "rule drift / input",
+     "why": "definition changed 11/14 to Bet Labs 1799442 exactly (home win% 0-40 with 8+ games, visitor 30-45%); before that it was visitor margin -7 to -2 and home win% at home under 40%, which this game did not meet",
+     "replay": true,
+     "won": 0,
+     "price": 0.5238,
+     "price_src": "DK closing total at a standard -110 (ESPN pickcenter); labelled, not a fill"
+    },
+    {
+     "event_id": "401909979",
+     "start": "2026-11-13T02:00Z",
+     "game": "CHA @ PHX",
+     "home_win_pct": 0.4,
+     "away_win_pct": 0.364,
+     "home_games": 10,
+     "home_last_margin": 23.0,
+     "away_over_pct": 0.364,
+     "total": 214.5,
+     "cause": "rule drift / input",
+     "why": "definition changed 11/14 to Bet Labs 1799442 exactly (home win% 0-40 with 8+ games, visitor 30-45%); before that it was visitor margin -7 to -2 and home win% at home under 40%, which this game did not meet",
+     "replay": true,
+     "won": 1,
+     "price": 0.5238,
+     "price_src": "DK closing total at a standard -110 (ESPN pickcenter); labelled, not a fill"
+    },
+    {
+     "event_id": "401910061",
+     "start": "2026-12-01T00:00Z",
+     "game": "WSH @ CHA",
+     "home_win_pct": 0.222,
+     "away_win_pct": 0.35,
+     "home_games": 18,
+     "home_last_margin": -2.0,
+     "away_over_pct": 0.35,
+     "total": 213.5,
+     "cause": "filter",
+     "why": "flagged, then voided: Untracked: systems conflict (nba_badteams_under vs nba_roadtrip_over)",
+     "replay": true,
+     "won": 0,
+     "price": 0.485,
+     "price_src": "the voided fill's own price"
+    }
+   ],
+   "filled_rows": [
+    {
+     "event_id": "401909951",
+     "start": "2026-11-09T02:00Z",
+     "game": "MIA @ SAC",
+     "home_win_pct": 0.111,
+     "away_win_pct": 0.333,
+     "home_games": 9,
+     "home_last_margin": -15.0,
+     "away_over_pct": 0.444,
+     "total": 235.5,
+     "fill": [
+      {
+       "ts": "2026-11-07T23:51:02Z",
+       "result": "W",
+       "price": -115,
+       "implied": 0.53488
+      }
+     ]
+    },
+    {
+     "event_id": "401909963",
+     "start": "2026-11-11T02:00Z",
+     "game": "MIA @ UTAH",
+     "home_win_pct": 0.1,
+     "away_win_pct": 0.4,
+     "home_games": 10,
+     "home_last_margin": -15.0,
+     "away_over_pct": 0.4,
+     "total": 227.5,
+     "fill": [
+      {
+       "ts": "2026-11-10T01:52:58Z",
+       "result": "W",
+       "price": -108,
+       "implied": 0.52
+      }
+     ]
+    },
+    {
+     "event_id": "401909966",
+     "start": "2026-11-12T00:00Z",
+     "game": "WSH @ IND",
+     "home_win_pct": 0.273,
+     "away_win_pct": 0.364,
+     "home_games": 11,
+     "home_last_margin": -3.0,
+     "away_over_pct": 0.273,
+     "total": 227.5,
+     "fill": [
+      {
+       "ts": "2026-11-10T21:36:43Z",
+       "result": "W",
+       "price": -150,
+       "implied": 0.6
+      }
+     ]
+    },
+    {
+     "event_id": "401909987",
+     "start": "2026-11-15T21:30Z",
+     "game": "CHA @ LAC",
+     "home_win_pct": 0.273,
+     "away_win_pct": 0.333,
+     "home_games": 11,
+     "home_last_margin": 1.0,
+     "away_over_pct": 0.333,
+     "total": 214.5,
+     "fill": [
+      {
+       "ts": "2026-11-15T07:22:14Z",
+       "result": "L",
+       "price": -102,
+       "implied": 0.505
+      }
+     ]
+    },
+    {
+     "event_id": "401909306",
+     "start": "2026-11-21T00:30Z",
+     "game": "ORL @ BKN",
+     "home_win_pct": 0.214,
+     "away_win_pct": 0.429,
+     "home_games": 14,
+     "home_last_margin": -30.0,
+     "away_over_pct": 0.5,
+     "total": 224.5,
+     "fill": [
+      {
+       "ts": "2026-11-20T00:52:32Z",
+       "result": "L",
+       "price": -106,
+       "implied": 0.51456
+      }
+     ]
+    },
+    {
+     "event_id": "401909309",
+     "start": "2026-11-21T01:00Z",
+     "game": "WSH @ CHI",
+     "home_win_pct": 0.286,
+     "away_win_pct": 0.312,
+     "home_games": 14,
+     "home_last_margin": 30.0,
+     "away_over_pct": 0.375,
+     "total": 237.5,
+     "fill": [
+      {
+       "ts": "2026-11-20T01:54:59Z",
+       "result": "W",
+       "price": 102,
+       "implied": 0.495
+      }
+     ]
+    },
+    {
+     "event_id": "401910046",
+     "start": "2026-11-28T22:00Z",
+     "game": "ORL @ WSH",
+     "home_win_pct": 0.368,
+     "away_win_pct": 0.412,
+     "home_games": 19,
+     "home_last_margin": -15.0,
+     "away_over_pct": 0.412,
+     "total": 219.5,
+     "fill": [
+      {
+       "ts": "2026-11-28T01:00:17Z",
+       "result": "W",
+       "price": -110,
+       "implied": 0.52381
+      }
+     ]
+    },
+    {
+     "event_id": "401910048",
+     "start": "2026-11-29T01:00Z",
+     "game": "IND @ CHI",
+     "home_win_pct": 0.333,
+     "away_win_pct": 0.316,
+     "home_games": 18,
+     "home_last_margin": 2.0,
+     "away_over_pct": 0.421,
+     "total": 230.5,
+     "fill": [
+      {
+       "ts": "2026-11-28T01:00:17Z",
+       "result": "W",
+       "price": -110,
+       "implied": 0.52381
+      }
+     ]
+    },
+    {
+     "event_id": "401910087",
+     "start": "2026-12-04T01:00Z",
+     "game": "CLE @ CHI",
+     "home_win_pct": 0.4,
+     "away_win_pct": 0.429,
+     "home_games": 20,
+     "home_last_margin": 6.0,
+     "away_over_pct": 0.571,
+     "total": 236.5,
+     "fill": [
+      {
+       "ts": "2026-12-03T13:14:24Z",
+       "result": "W",
+       "price": -109,
+       "implied": 0.52153
+      }
+     ]
+    }
+   ]
+  },
+  "nba_1h_under_hot_over": {
+   "games_checked": 342,
+   "replay_triggers": 18,
+   "filled": 6,
+   "missed": 12,
+   "fills_in_window": 6,
+   "causes": {
+    "before the rule existed": 11,
+    "rule drift / input": 1
+   },
+   "missed_rows": [
+    {
+     "event_id": "401909843",
+     "start": "2026-10-23T23:00Z",
+     "game": "ATL @ CHA",
+     "home_win_pct": 1.0,
+     "away_win_pct": 1.0,
+     "home_games": 1,
+     "home_last_margin": 7.0,
+     "away_over_pct": 1.0,
+     "total": 226.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909844",
+     "start": "2026-10-23T23:00Z",
+     "game": "DAL @ IND",
+     "home_win_pct": 1.0,
+     "away_win_pct": 0.0,
+     "home_games": 1,
+     "home_last_margin": 3.0,
+     "away_over_pct": 1.0,
+     "total": 241.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909847",
+     "start": "2026-10-24T00:00Z",
+     "game": "DET @ MIA",
+     "home_win_pct": 0.0,
+     "away_win_pct": 1.0,
+     "home_games": 1,
+     "home_last_margin": -25.0,
+     "away_over_pct": 1.0,
+     "total": 235.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909096",
+     "start": "2026-10-24T01:30Z",
+     "game": "HOU @ SA",
+     "home_win_pct": 0.0,
+     "away_win_pct": 1.0,
+     "home_games": 1,
+     "home_last_margin": -12.0,
+     "away_over_pct": 1.0,
+     "total": 224.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909849",
+     "start": "2026-10-24T01:30Z",
+     "game": "NO @ UTAH",
+     "home_win_pct": 0.0,
+     "away_win_pct": 0.0,
+     "home_games": 1,
+     "home_last_margin": -20.0,
+     "away_over_pct": 1.0,
+     "total": 238.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909855",
+     "start": "2026-10-24T23:30Z",
+     "game": "MIL @ PHI",
+     "home_win_pct": 1.0,
+     "away_win_pct": 0.0,
+     "home_games": 2,
+     "home_last_margin": 8.0,
+     "away_over_pct": 1.0,
+     "total": 234.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909859",
+     "start": "2026-10-25T01:00Z",
+     "game": "NO @ DEN",
+     "home_win_pct": 0.0,
+     "away_win_pct": 0.0,
+     "home_games": 1,
+     "home_last_margin": -12.0,
+     "away_over_pct": 1.0,
+     "total": 239.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909866",
+     "start": "2026-10-25T23:30Z",
+     "game": "DET @ PHI",
+     "home_win_pct": 1.0,
+     "away_win_pct": 1.0,
+     "home_games": 3,
+     "home_last_margin": 11.0,
+     "away_over_pct": 1.0,
+     "total": 228.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909887",
+     "start": "2026-10-29T00:00Z",
+     "game": "HOU @ MIL",
+     "home_win_pct": 0.25,
+     "away_win_pct": 1.0,
+     "home_games": 4,
+     "home_last_margin": 8.0,
+     "away_over_pct": 0.75,
+     "total": 226.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909892",
+     "start": "2026-10-29T02:30Z",
+     "game": "LAL @ LAC",
+     "home_win_pct": 0.333,
+     "away_win_pct": 0.75,
+     "home_games": 3,
+     "home_last_margin": -7.0,
+     "away_over_pct": 0.75,
+     "total": 224.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909894",
+     "start": "2026-10-30T00:00Z",
+     "game": "SAC @ NO",
+     "home_win_pct": 0.0,
+     "away_win_pct": 0.0,
+     "home_games": 4,
+     "home_last_margin": -13.0,
+     "away_over_pct": 0.75,
+     "total": 234.5,
+     "cause": "before the rule existed",
+     "why": "the engine first fired nba_1h_under_hot_over at 2026-10-30T08:16:30Z",
+     "replay": true,
+     "won": null,
+     "price": null
+    },
+    {
+     "event_id": "401909283",
+     "start": "2026-10-31T00:00Z",
+     "game": "HOU @ DAL",
+     "home_win_pct": 0.6,
+     "away_win_pct": 1.0,
+     "home_games": 5,
+     "home_last_margin": 24.0,
+     "away_over_pct": 0.8,
+     "total": 223.5,
+     "cause": "rule drift / input",
+     "why": "the engine never showed this trigger before the start (definition or season log differed at run time); see per-row note",
+     "replay": true,
+     "won": null,
+     "price": null
+    }
+   ],
+   "filled_rows": [
+    {
+     "event_id": "401909899",
+     "start": "2026-11-01T00:00Z",
+     "game": "SAC @ MEM",
+     "home_win_pct": 1.0,
+     "away_win_pct": 0.0,
+     "home_games": 5,
+     "home_last_margin": 21.0,
+     "away_over_pct": 0.8,
+     "total": 229.5,
+     "fill": [
+      {
+       "ts": "2026-10-31T08:05:40Z",
+       "result": "L",
+       "price": -115,
+       "implied": 0.53488
+      }
+     ]
+    },
+    {
+     "event_id": "401909913",
+     "start": "2026-11-03T01:00Z",
+     "game": "SAC @ DAL",
+     "home_win_pct": 0.667,
+     "away_win_pct": 0.0,
+     "home_games": 6,
+     "home_last_margin": 5.0,
+     "away_over_pct": 0.833,
+     "total": 232.5,
+     "fill": [
+      {
+       "ts": "2026-11-02T04:14:49Z",
+       "result": "W",
+       "price": -108,
+       "implied": 0.51923
+      }
+     ]
+    },
+    {
+     "event_id": "401909915",
+     "start": "2026-11-03T01:00Z",
+     "game": "MIL @ MIN",
+     "home_win_pct": 0.571,
+     "away_win_pct": 0.167,
+     "home_games": 7,
+     "home_last_margin": -10.0,
+     "away_over_pct": 0.833,
+     "total": 233.5,
+     "fill": [
+      {
+       "ts": "2026-11-02T04:14:49Z",
+       "result": "W",
+       "price": -112,
+       "implied": 0.5283
+      }
+     ]
+    },
+    {
+     "event_id": "401909919",
+     "start": "2026-11-03T03:00Z",
+     "game": "PHX @ GS",
+     "home_win_pct": 0.571,
+     "away_win_pct": 0.25,
+     "home_games": 7,
+     "home_last_margin": 12.0,
+     "away_over_pct": 0.75,
+     "total": 227.5,
+     "fill": [
+      {
+       "ts": "2026-11-02T04:34:04Z",
+       "result": "W",
+       "price": -114,
+       "implied": 0.53271
+      }
+     ]
+    },
+    {
+     "event_id": "401909924",
+     "start": "2026-11-05T00:30Z",
+     "game": "MIL @ BOS",
+     "home_win_pct": 0.714,
+     "away_win_pct": 0.143,
+     "home_games": 7,
+     "home_last_margin": -16.0,
+     "away_over_pct": 0.714,
+     "total": 222.5,
+     "fill": [
+      {
+       "ts": "2026-11-04T08:13:07Z",
+       "result": "W",
+       "price": -110,
+       "implied": 0.52381
+      }
+     ]
+    },
+    {
+     "event_id": "401910025",
+     "start": "2026-11-22T01:00Z",
+     "game": "LAC @ DAL",
+     "home_win_pct": 0.533,
+     "away_win_pct": 0.286,
+     "home_games": 15,
+     "home_last_margin": 22.0,
+     "away_over_pct": 0.714,
+     "total": 230.5,
+     "fill": [
+      {
+       "ts": "2026-11-21T14:58:03Z",
+       "result": "W",
+       "price": -111,
+       "implied": 0.525
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

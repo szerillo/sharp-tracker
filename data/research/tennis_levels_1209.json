@@ -1,0 +1,1532 @@
+{
+ "assigned_by": {
+  "ATP main via event": 5,
+  "ATP main via kalshi": 59,
+  "Challenger via event": 7,
+  "Challenger via event+kalshi list": 74,
+  "Challenger via kalshi": 224,
+  "Qualifying via event": 4,
+  "Qualifying via kalshi": 29,
+  "Team event via kalshi": 12,
+  "Unknown via none": 46,
+  "WTA main via event+kalshi list": 1,
+  "WTA main via kalshi": 25
+ },
+ "eligible_levels": [
+  "ATP main"
+ ],
+ "graded": 433,
+ "lanes": {
+  "tennis_fs_fav": {
+   "all": {
+    "ci95": [
+     -6.3,
+     27.6
+    ],
+    "clusters": 56,
+    "eligible": true,
+    "l": 17,
+    "mid": 10.7,
+    "n": 56,
+    "p": 0,
+    "roi": 11.4,
+    "units": 12.03,
+    "w": 39,
+    "why": "passes: n >= 30 and the CI is not centered below 0"
+   },
+   "level": {
+    "ATP main": {
+     "ci95": [
+      -2.2,
+      36.5
+     ],
+     "clusters": 32,
+     "eligible": true,
+     "l": 7,
+     "mid": 17.1,
+     "n": 32,
+     "p": 0,
+     "roi": 18.4,
+     "units": 12.42,
+     "w": 25,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    },
+    "Challenger": {
+     "ci95": [
+      -23.1,
+      69.9
+     ],
+     "clusters": 9,
+     "eligible": false,
+     "l": 2,
+     "mid": 23.4,
+     "n": 9,
+     "p": 0,
+     "roi": 27.1,
+     "units": 4.2,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Qualifying": {
+     "ci95": [
+      -100.0,
+      85.2
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 1,
+     "mid": -7.4,
+     "n": 3,
+     "p": 0,
+     "roi": 18.1,
+     "units": 0.67,
+     "w": 2,
+     "why": "n under 30"
+    },
+    "Unknown": {
+     "ci95": null,
+     "eligible": false,
+     "l": 0,
+     "mid": null,
+     "n": 0,
+     "p": 0,
+     "roi": null,
+     "units": 0.0,
+     "w": 0,
+     "why": "no graded rows"
+    },
+    "WTA main": {
+     "ci95": [
+      -72.8,
+      13.6
+     ],
+     "clusters": 12,
+     "eligible": false,
+     "l": 7,
+     "mid": -29.6,
+     "n": 12,
+     "p": 0,
+     "roi": -28.3,
+     "units": -5.26,
+     "w": 5,
+     "why": "n under 30"
+    }
+   },
+   "level_x_surface": {
+    "ATP main | Hard": {
+     "ci95": [
+      -2.2,
+      36.5
+     ],
+     "clusters": 32,
+     "eligible": true,
+     "l": 7,
+     "mid": 17.1,
+     "n": 32,
+     "p": 0,
+     "roi": 18.4,
+     "units": 12.42,
+     "w": 25,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    },
+    "Challenger | Clay": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -1.6,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Challenger | Hard": {
+     "ci95": null,
+     "eligible": false,
+     "l": 0,
+     "mid": null,
+     "n": 0,
+     "p": 0,
+     "roi": null,
+     "units": 0.0,
+     "w": 0,
+     "why": "no graded rows"
+    },
+    "Challenger | Unknown": {
+     "ci95": [
+      2.3,
+      81.4
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 1,
+     "mid": 41.8,
+     "n": 8,
+     "p": 0,
+     "roi": 41.7,
+     "units": 5.8,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Qualifying | Hard": {
+     "ci95": [
+      -100.0,
+      85.2
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 1,
+     "mid": -7.4,
+     "n": 3,
+     "p": 0,
+     "roi": 18.1,
+     "units": 0.67,
+     "w": 2,
+     "why": "n under 30"
+    },
+    "Unknown | Unknown": {
+     "ci95": null,
+     "eligible": false,
+     "l": 0,
+     "mid": null,
+     "n": 0,
+     "p": 0,
+     "roi": null,
+     "units": 0.0,
+     "w": 0,
+     "why": "no graded rows"
+    },
+    "WTA main | Hard": {
+     "ci95": [
+      -72.8,
+      13.6
+     ],
+     "clusters": 12,
+     "eligible": false,
+     "l": 7,
+     "mid": -29.6,
+     "n": 12,
+     "p": 0,
+     "roi": -28.3,
+     "units": -5.26,
+     "w": 5,
+     "why": "n under 30"
+    }
+   },
+   "surface": {
+    "Clay": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -1.6,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Hard": {
+     "ci95": [
+      -11.0,
+      26.0
+     ],
+     "clusters": 47,
+     "eligible": true,
+     "l": 15,
+     "mid": 7.5,
+     "n": 47,
+     "p": 0,
+     "roi": 8.7,
+     "units": 7.83,
+     "w": 32,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    },
+    "Unknown": {
+     "ci95": [
+      2.3,
+      81.4
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 1,
+     "mid": 41.8,
+     "n": 8,
+     "p": 0,
+     "roi": 41.7,
+     "units": 5.8,
+     "w": 7,
+     "why": "n under 30"
+    }
+   }
+  },
+  "tennis_hot_dog": {
+   "all": {
+    "ci95": [
+     -44.4,
+     20.7
+    ],
+    "clusters": 55,
+    "eligible": false,
+    "l": 36,
+    "mid": -11.8,
+    "n": 55,
+    "p": 0,
+    "roi": -12.9,
+    "units": -7.13,
+    "w": 19,
+    "why": "the 95% CI is centered below 0"
+   },
+   "level": {
+    "ATP main": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 3,
+     "mid": -100.0,
+     "n": 3,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Challenger": {
+     "ci95": [
+      -37.8,
+      34.1
+     ],
+     "clusters": 46,
+     "eligible": false,
+     "l": 28,
+     "mid": -1.9,
+     "n": 46,
+     "p": 0,
+     "roi": -2.5,
+     "units": -1.16,
+     "w": 18,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Team event": {
+     "ci95": [
+      -100.0,
+      203.0
+     ],
+     "clusters": 2,
+     "eligible": false,
+     "l": 1,
+     "mid": 51.5,
+     "n": 2,
+     "p": 0,
+     "roi": 51.5,
+     "units": 1.03,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "Unknown": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -1.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "WTA main": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 3,
+     "mid": -100.0,
+     "n": 3,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    }
+   },
+   "level_x_surface": {
+    "ATP main | Hard": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 3,
+     "mid": -100.0,
+     "n": 3,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Challenger | Clay": {
+     "ci95": [
+      -100.0,
+      49.2
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 6,
+     "mid": -25.4,
+     "n": 8,
+     "p": 0,
+     "roi": -37.0,
+     "units": -2.96,
+     "w": 2,
+     "why": "n under 30"
+    },
+    "Challenger | Hard": {
+     "ci95": [
+      -62.0,
+      35.3
+     ],
+     "clusters": 22,
+     "eligible": false,
+     "l": 14,
+     "mid": -13.4,
+     "n": 22,
+     "p": 0,
+     "roi": -15.5,
+     "units": -3.44,
+     "w": 8,
+     "why": "n under 30"
+    },
+    "Challenger | Unknown": {
+     "ci95": [
+      -33.7,
+      100.2
+     ],
+     "clusters": 16,
+     "eligible": false,
+     "l": 8,
+     "mid": 33.3,
+     "n": 16,
+     "p": 0,
+     "roi": 32.7,
+     "units": 5.25,
+     "w": 8,
+     "why": "n under 30"
+    },
+    "Team event | Unknown": {
+     "ci95": [
+      -100.0,
+      203.0
+     ],
+     "clusters": 2,
+     "eligible": false,
+     "l": 1,
+     "mid": 51.5,
+     "n": 2,
+     "p": 0,
+     "roi": 51.5,
+     "units": 1.03,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "Unknown | Unknown": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -1.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "WTA main | Hard": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 3,
+     "eligible": false,
+     "l": 3,
+     "mid": -100.0,
+     "n": 3,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    }
+   },
+   "surface": {
+    "Clay": {
+     "ci95": [
+      -100.0,
+      49.2
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 6,
+     "mid": -25.4,
+     "n": 8,
+     "p": 0,
+     "roi": -37.0,
+     "units": -2.96,
+     "w": 2,
+     "why": "n under 30"
+    },
+    "Hard": {
+     "ci95": [
+      -71.0,
+      7.4
+     ],
+     "clusters": 28,
+     "eligible": false,
+     "l": 20,
+     "mid": -31.8,
+     "n": 28,
+     "p": 0,
+     "roi": -33.5,
+     "units": -9.44,
+     "w": 8,
+     "why": "n under 30"
+    },
+    "Unknown": {
+     "ci95": [
+      -34.8,
+      91.8
+     ],
+     "clusters": 19,
+     "eligible": false,
+     "l": 10,
+     "mid": 28.5,
+     "n": 19,
+     "p": 0,
+     "roi": 27.7,
+     "units": 5.28,
+     "w": 9,
+     "why": "n under 30"
+    }
+   }
+  },
+  "tennis_hot_fav": {
+   "all": {
+    "ci95": [
+     -27.5,
+     2.9
+    ],
+    "clusters": 62,
+    "eligible": false,
+    "l": 23,
+    "mid": -12.3,
+    "n": 62,
+    "p": 0,
+    "roi": -11.6,
+    "units": -22.09,
+    "w": 39,
+    "why": "the 95% CI is centered below 0"
+   },
+   "level": {
+    "ATP main": {
+     "ci95": [
+      -39.4,
+      31.5
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 3,
+     "mid": -4.0,
+     "n": 10,
+     "p": 0,
+     "roi": 0.7,
+     "units": 0.19,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Challenger": {
+     "ci95": [
+      -32.5,
+      1.6
+     ],
+     "clusters": 48,
+     "eligible": false,
+     "l": 19,
+     "mid": -15.4,
+     "n": 48,
+     "p": 0,
+     "roi": -14.5,
+     "units": -22.28,
+     "w": 29,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Team event": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Unknown": {
+     "ci95": [
+      46.0,
+      46.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 0,
+     "mid": 46.0,
+     "n": 1,
+     "p": 0,
+     "roi": 46.0,
+     "units": 1.0,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "WTA main": {
+     "ci95": [
+      42.9,
+      44.9
+     ],
+     "clusters": 2,
+     "eligible": false,
+     "l": 0,
+     "mid": 43.9,
+     "n": 2,
+     "p": 0,
+     "roi": 43.9,
+     "units": 2.0,
+     "w": 2,
+     "why": "n under 30"
+    }
+   },
+   "level_x_surface": {
+    "ATP main | Hard": {
+     "ci95": [
+      -39.4,
+      31.5
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 3,
+     "mid": -4.0,
+     "n": 10,
+     "p": 0,
+     "roi": 0.7,
+     "units": 0.19,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Challenger | Clay": {
+     "ci95": [
+      -45.6,
+      20.9
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 4,
+     "mid": -12.4,
+     "n": 10,
+     "p": 0,
+     "roi": -5.8,
+     "units": -1.72,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Challenger | Hard": {
+     "ci95": [
+      -53.6,
+      -0.2
+     ],
+     "clusters": 23,
+     "eligible": false,
+     "l": 11,
+     "mid": -26.9,
+     "n": 23,
+     "p": 0,
+     "roi": -25.8,
+     "units": -18.25,
+     "w": 12,
+     "why": "n under 30"
+    },
+    "Challenger | Unknown": {
+     "ci95": [
+      -35.0,
+      21.9
+     ],
+     "clusters": 15,
+     "eligible": false,
+     "l": 4,
+     "mid": -6.6,
+     "n": 15,
+     "p": 0,
+     "roi": -4.3,
+     "units": -2.31,
+     "w": 11,
+     "why": "n under 30"
+    },
+    "Team event | Unknown": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Unknown | Unknown": {
+     "ci95": [
+      46.0,
+      46.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 0,
+     "mid": 46.0,
+     "n": 1,
+     "p": 0,
+     "roi": 46.0,
+     "units": 1.0,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "WTA main | Hard": {
+     "ci95": [
+      42.9,
+      44.9
+     ],
+     "clusters": 2,
+     "eligible": false,
+     "l": 0,
+     "mid": 43.9,
+     "n": 2,
+     "p": 0,
+     "roi": 43.9,
+     "units": 2.0,
+     "w": 2,
+     "why": "n under 30"
+    }
+   },
+   "surface": {
+    "Clay": {
+     "ci95": [
+      -45.6,
+      20.9
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 4,
+     "mid": -12.4,
+     "n": 10,
+     "p": 0,
+     "roi": -5.8,
+     "units": -1.72,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Hard": {
+     "ci95": [
+      -38.3,
+      4.8
+     ],
+     "clusters": 35,
+     "eligible": false,
+     "l": 14,
+     "mid": -16.7,
+     "n": 35,
+     "p": 0,
+     "roi": -15.7,
+     "units": -16.06,
+     "w": 21,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Unknown": {
+     "ci95": [
+      -37.1,
+      18.4
+     ],
+     "clusters": 17,
+     "eligible": false,
+     "l": 5,
+     "mid": -9.3,
+     "n": 17,
+     "p": 0,
+     "roi": -7.3,
+     "units": -4.31,
+     "w": 12,
+     "why": "n under 30"
+    }
+   }
+  },
+  "tennis_serve_dog": {
+   "all": {
+    "ci95": [
+     -21.7,
+     10.9
+    ],
+    "clusters": 169,
+    "eligible": false,
+    "l": 94,
+    "mid": -5.4,
+    "n": 169,
+    "p": 0,
+    "roi": -5.5,
+    "units": -9.56,
+    "w": 75,
+    "why": "the 95% CI is centered below 0"
+   },
+   "level": {
+    "ATP main": {
+     "ci95": [
+      101.5,
+      133.1
+     ],
+     "clusters": 6,
+     "eligible": false,
+     "l": 0,
+     "mid": 117.3,
+     "n": 6,
+     "p": 0,
+     "roi": 116.4,
+     "units": 7.08,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Challenger": {
+     "ci95": [
+      -26.3,
+      11.9
+     ],
+     "clusters": 123,
+     "eligible": false,
+     "l": 69,
+     "mid": -7.2,
+     "n": 123,
+     "p": 0,
+     "roi": -7.5,
+     "units": -9.39,
+     "w": 54,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Qualifying": {
+     "ci95": [
+      -88.7,
+      -10.6
+     ],
+     "clusters": 18,
+     "eligible": false,
+     "l": 14,
+     "mid": -49.7,
+     "n": 18,
+     "p": 0,
+     "roi": -54.7,
+     "units": -10.0,
+     "w": 4,
+     "why": "n under 30"
+    },
+    "Team event": {
+     "ci95": null,
+     "eligible": false,
+     "l": 0,
+     "mid": null,
+     "n": 0,
+     "p": 0,
+     "roi": null,
+     "units": 0.0,
+     "w": 0,
+     "why": "no graded rows"
+    },
+    "Unknown": {
+     "ci95": [
+      -46.9,
+      61.0
+     ],
+     "clusters": 17,
+     "eligible": false,
+     "l": 9,
+     "mid": 7.0,
+     "n": 17,
+     "p": 0,
+     "roi": 6.5,
+     "units": 1.12,
+     "w": 8,
+     "why": "n under 30"
+    },
+    "WTA main": {
+     "ci95": [
+      -60.6,
+      127.1
+     ],
+     "clusters": 5,
+     "eligible": false,
+     "l": 2,
+     "mid": 33.2,
+     "n": 5,
+     "p": 0,
+     "roi": 32.5,
+     "units": 1.64,
+     "w": 3,
+     "why": "n under 30"
+    }
+   },
+   "level_x_surface": {
+    "ATP main | Hard": {
+     "ci95": [
+      101.5,
+      133.1
+     ],
+     "clusters": 6,
+     "eligible": false,
+     "l": 0,
+     "mid": 117.3,
+     "n": 6,
+     "p": 0,
+     "roi": 116.4,
+     "units": 7.08,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Challenger | Clay": {
+     "ci95": [
+      -75.5,
+      19.2
+     ],
+     "clusters": 18,
+     "eligible": false,
+     "l": 12,
+     "mid": -28.1,
+     "n": 18,
+     "p": 0,
+     "roi": -29.4,
+     "units": -5.36,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Challenger | Hard": {
+     "ci95": [
+      -35.0,
+      12.0
+     ],
+     "clusters": 80,
+     "eligible": false,
+     "l": 47,
+     "mid": -11.5,
+     "n": 80,
+     "p": 0,
+     "roi": -11.9,
+     "units": -9.65,
+     "w": 33,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Challenger | Unknown": {
+     "ci95": [
+      -20.8,
+      63.3
+     ],
+     "clusters": 25,
+     "eligible": false,
+     "l": 10,
+     "mid": 21.3,
+     "n": 25,
+     "p": 0,
+     "roi": 21.1,
+     "units": 5.62,
+     "w": 15,
+     "why": "n under 30"
+    },
+    "Qualifying | Clay": {
+     "ci95": [
+      -100.0,
+      57.9
+     ],
+     "clusters": 4,
+     "eligible": false,
+     "l": 3,
+     "mid": -21.1,
+     "n": 4,
+     "p": 0,
+     "roi": -47.4,
+     "units": -1.89,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "Qualifying | Hard": {
+     "ci95": [
+      -100.0,
+      27.6
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 6,
+     "mid": -36.2,
+     "n": 8,
+     "p": 0,
+     "roi": -48.7,
+     "units": -3.9,
+     "w": 2,
+     "why": "n under 30"
+    },
+    "Qualifying | Unknown": {
+     "ci95": [
+      -100.0,
+      -1.7
+     ],
+     "clusters": 6,
+     "eligible": false,
+     "l": 5,
+     "mid": -50.8,
+     "n": 6,
+     "p": 0,
+     "roi": -66.9,
+     "units": -4.21,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "Team event | Unknown": {
+     "ci95": null,
+     "eligible": false,
+     "l": 0,
+     "mid": null,
+     "n": 0,
+     "p": 0,
+     "roi": null,
+     "units": 0.0,
+     "w": 0,
+     "why": "no graded rows"
+    },
+    "Unknown | Unknown": {
+     "ci95": [
+      -46.9,
+      61.0
+     ],
+     "clusters": 17,
+     "eligible": false,
+     "l": 9,
+     "mid": 7.0,
+     "n": 17,
+     "p": 0,
+     "roi": 6.5,
+     "units": 1.12,
+     "w": 8,
+     "why": "n under 30"
+    },
+    "WTA main | Hard": {
+     "ci95": [
+      -60.6,
+      127.1
+     ],
+     "clusters": 5,
+     "eligible": false,
+     "l": 2,
+     "mid": 33.2,
+     "n": 5,
+     "p": 0,
+     "roi": 32.5,
+     "units": 1.64,
+     "w": 3,
+     "why": "n under 30"
+    }
+   },
+   "surface": {
+    "Clay": {
+     "ci95": [
+      -72.0,
+      8.4
+     ],
+     "clusters": 22,
+     "eligible": false,
+     "l": 15,
+     "mid": -31.8,
+     "n": 22,
+     "p": 0,
+     "roi": -32.7,
+     "units": -7.25,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Hard": {
+     "ci95": [
+      -26.0,
+      16.6
+     ],
+     "clusters": 99,
+     "eligible": false,
+     "l": 55,
+     "mid": -4.7,
+     "n": 99,
+     "p": 0,
+     "roi": -4.8,
+     "units": -4.83,
+     "w": 44,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Unknown": {
+     "ci95": [
+      -25.7,
+      36.6
+     ],
+     "clusters": 48,
+     "eligible": true,
+     "l": 24,
+     "mid": 5.4,
+     "n": 48,
+     "p": 0,
+     "roi": 5.1,
+     "units": 2.53,
+     "w": 24,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    }
+   }
+  },
+  "tennis_serve_fav": {
+   "all": {
+    "ci95": [
+     -7.9,
+     13.8
+    ],
+    "clusters": 91,
+    "eligible": true,
+    "l": 19,
+    "mid": 3.0,
+    "n": 91,
+    "p": 0,
+    "roi": 3.4,
+    "units": 10.57,
+    "w": 72,
+    "why": "passes: n >= 30 and the CI is not centered below 0"
+   },
+   "level": {
+    "ATP main": {
+     "ci95": [
+      -22.8,
+      31.0
+     ],
+     "clusters": 11,
+     "eligible": false,
+     "l": 2,
+     "mid": 4.1,
+     "n": 11,
+     "p": 0,
+     "roi": 8.1,
+     "units": 3.11,
+     "w": 9,
+     "why": "n under 30"
+    },
+    "Challenger": {
+     "ci95": [
+      -12.1,
+      15.3
+     ],
+     "clusters": 58,
+     "eligible": true,
+     "l": 13,
+     "mid": 1.6,
+     "n": 58,
+     "p": 0,
+     "roi": 2.3,
+     "units": 4.45,
+     "w": 45,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    },
+    "Qualifying": {
+     "ci95": [
+      -41.8,
+      29.8
+     ],
+     "clusters": 9,
+     "eligible": false,
+     "l": 2,
+     "mid": -6.0,
+     "n": 9,
+     "p": 0,
+     "roi": -0.4,
+     "units": -0.11,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "Team event": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Unknown": {
+     "ci95": [
+      -32.0,
+      33.3
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 1,
+     "mid": 0.6,
+     "n": 8,
+     "p": 0,
+     "roi": 7.6,
+     "units": 2.12,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "WTA main": {
+     "ci95": [
+      23.1,
+      37.9
+     ],
+     "clusters": 4,
+     "eligible": false,
+     "l": 0,
+     "mid": 30.5,
+     "n": 4,
+     "p": 0,
+     "roi": 30.8,
+     "units": 4.0,
+     "w": 4,
+     "why": "n under 30"
+    }
+   },
+   "level_x_surface": {
+    "ATP main | Hard": {
+     "ci95": [
+      -22.8,
+      31.0
+     ],
+     "clusters": 11,
+     "eligible": false,
+     "l": 2,
+     "mid": 4.1,
+     "n": 11,
+     "p": 0,
+     "roi": 8.1,
+     "units": 3.11,
+     "w": 9,
+     "why": "n under 30"
+    },
+    "Challenger | Clay": {
+     "ci95": [
+      0.0,
+      33.4
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 1,
+     "mid": 16.7,
+     "n": 10,
+     "p": 0,
+     "roi": 20.8,
+     "units": 6.67,
+     "w": 9,
+     "why": "n under 30"
+    },
+    "Challenger | Hard": {
+     "ci95": [
+      -24.4,
+      15.7
+     ],
+     "clusters": 33,
+     "eligible": false,
+     "l": 9,
+     "mid": -4.3,
+     "n": 33,
+     "p": 0,
+     "roi": -3.1,
+     "units": -3.41,
+     "w": 24,
+     "why": "the 95% CI is centered below 0"
+    },
+    "Challenger | Unknown": {
+     "ci95": [
+      -25.3,
+      25.9
+     ],
+     "clusters": 15,
+     "eligible": false,
+     "l": 3,
+     "mid": 0.3,
+     "n": 15,
+     "p": 0,
+     "roi": 2.1,
+     "units": 1.2,
+     "w": 12,
+     "why": "n under 30"
+    },
+    "Qualifying | Hard": {
+     "ci95": [
+      -43.6,
+      29.8
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 2,
+     "mid": -6.9,
+     "n": 8,
+     "p": 0,
+     "roi": -4.0,
+     "units": -1.11,
+     "w": 6,
+     "why": "n under 30"
+    },
+    "Qualifying | Unknown": {
+     "ci95": [
+      29.0,
+      29.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 0,
+     "mid": 29.0,
+     "n": 1,
+     "p": 0,
+     "roi": 29.0,
+     "units": 1.0,
+     "w": 1,
+     "why": "n under 30"
+    },
+    "Team event | Unknown": {
+     "ci95": [
+      -100.0,
+      -100.0
+     ],
+     "clusters": 1,
+     "eligible": false,
+     "l": 1,
+     "mid": -100.0,
+     "n": 1,
+     "p": 0,
+     "roi": -100.0,
+     "units": -3.0,
+     "w": 0,
+     "why": "n under 30"
+    },
+    "Unknown | Unknown": {
+     "ci95": [
+      -32.0,
+      33.3
+     ],
+     "clusters": 8,
+     "eligible": false,
+     "l": 1,
+     "mid": 0.6,
+     "n": 8,
+     "p": 0,
+     "roi": 7.6,
+     "units": 2.12,
+     "w": 7,
+     "why": "n under 30"
+    },
+    "WTA main | Hard": {
+     "ci95": [
+      23.1,
+      37.9
+     ],
+     "clusters": 4,
+     "eligible": false,
+     "l": 0,
+     "mid": 30.5,
+     "n": 4,
+     "p": 0,
+     "roi": 30.8,
+     "units": 4.0,
+     "w": 4,
+     "why": "n under 30"
+    }
+   },
+   "surface": {
+    "Clay": {
+     "ci95": [
+      0.0,
+      33.4
+     ],
+     "clusters": 10,
+     "eligible": false,
+     "l": 1,
+     "mid": 16.7,
+     "n": 10,
+     "p": 0,
+     "roi": 20.8,
+     "units": 6.67,
+     "w": 9,
+     "why": "n under 30"
+    },
+    "Hard": {
+     "ci95": [
+      -13.7,
+      14.9
+     ],
+     "clusters": 56,
+     "eligible": true,
+     "l": 13,
+     "mid": 0.6,
+     "n": 56,
+     "p": 0,
+     "roi": 1.4,
+     "units": 2.59,
+     "w": 43,
+     "why": "passes: n >= 30 and the CI is not centered below 0"
+    },
+    "Unknown": {
+     "ci95": [
+      -20.9,
+      20.9
+     ],
+     "clusters": 25,
+     "eligible": false,
+     "l": 5,
+     "mid": -0.0,
+     "n": 25,
+     "p": 0,
+     "roi": 1.5,
+     "units": 1.31,
+     "w": 20,
+     "why": "n under 30"
+    }
+   }
+  }
+ },
+ "pooled_by_level": {
+  "ATP main": {
+   "ci95": [
+    -1.1,
+    27.3
+   ],
+   "clusters": 62,
+   "eligible": true,
+   "l": 15,
+   "mid": 13.1,
+   "n": 62,
+   "p": 0,
+   "roi": 13.9,
+   "units": 19.79,
+   "w": 47,
+   "why": "passes: n >= 30 and the CI is not centered below 0"
+  },
+  "Challenger": {
+   "ci95": [
+    -13.4,
+    4.4
+   ],
+   "clusters": 284,
+   "eligible": false,
+   "l": 131,
+   "mid": -4.5,
+   "n": 284,
+   "p": 0,
+   "roi": -4.5,
+   "units": -24.17,
+   "w": 153,
+   "why": "the 95% CI is centered below 0"
+  },
+  "Qualifying": {
+   "ci95": [
+    -46.4,
+    7.6
+   ],
+   "clusters": 30,
+   "eligible": false,
+   "l": 17,
+   "mid": -19.4,
+   "n": 30,
+   "p": 0,
+   "roi": -17.7,
+   "units": -9.44,
+   "w": 13,
+   "why": "the 95% CI is centered below 0"
+  },
+  "Team event": {
+   "ci95": [
+    -100.0,
+    51.5
+   ],
+   "clusters": 4,
+   "eligible": false,
+   "l": 3,
+   "mid": -24.2,
+   "n": 4,
+   "p": 0,
+   "roi": -62.1,
+   "units": -4.97,
+   "w": 1,
+   "why": "n under 30"
+  },
+  "Unknown": {
+   "ci95": [
+    -24.8,
+    35.2
+   ],
+   "clusters": 27,
+   "eligible": false,
+   "l": 11,
+   "mid": 5.2,
+   "n": 27,
+   "p": 0,
+   "roi": 6.7,
+   "units": 3.23,
+   "w": 16,
+   "why": "n under 30"
+  },
+  "WTA main": {
+   "ci95": [
+    -31.1,
+    23.5
+   ],
+   "clusters": 26,
+   "eligible": false,
+   "l": 12,
+   "mid": -3.8,
+   "n": 26,
+   "p": 0,
+   "roi": -1.4,
+   "units": -0.62,
+   "w": 14,
+   "why": "n under 30"
+  }
+ },
+ "rows": 486
+}

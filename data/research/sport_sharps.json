@@ -1,0 +1,1777 @@
+{
+ "1": {
+  "train_before": "2025-07-01",
+  "test_until": "2025-11-01",
+  "sports": {
+   "mlb": {
+    "scored_in_sport": 172,
+    "test_markets": 1012,
+    "overlap_sport50_general200": 39,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 952,
+      "clv": 0.64,
+      "clv_z": 8.3,
+      "roi": 0.9,
+      "roi_z": 0.26,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 907,
+      "clv": 0.5,
+      "clv_z": 7.24,
+      "roi": 2.0,
+      "roi_z": 0.6,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 987,
+      "clv": 0.49,
+      "clv_z": 7.16,
+      "roi": 3.3,
+      "roi_z": 1.01,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 223,
+      "clv": 0.18,
+      "clv_z": 1.52,
+      "roi": -8.1,
+      "roi_z": -1.25,
+      "members": 11
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 895,
+      "clv": 0.49,
+      "clv_z": 7.27,
+      "roi": 2.2,
+      "roi_z": 0.64,
+      "members": 39
+     },
+     "SPORT bottom 50": {
+      "n": 816,
+      "clv": -0.22,
+      "clv_z": -2.46,
+      "roi": 3.6,
+      "roi_z": 1.02,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 139,
+     "r": 0.331
+    },
+    "persistence_general_score": {
+     "n": 172,
+     "r": 0.314
+    }
+   },
+   "wnba": {
+    "scored_in_sport": 10,
+    "test_markets": 158,
+    "overlap_sport50_general200": 5,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 121,
+      "clv": 1.43,
+      "clv_z": 4.75,
+      "roi": 9.1,
+      "roi_z": 0.95,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 131,
+      "clv": 0.18,
+      "clv_z": 0.62,
+      "roi": 0.4,
+      "roi_z": 0.03,
+      "members": 10
+     },
+     "SPORT top 100": {
+      "n": 131,
+      "clv": 0.18,
+      "clv_z": 0.62,
+      "roi": 0.4,
+      "roi_z": 0.03,
+      "members": 10
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 109,
+      "clv": -0.65,
+      "clv_z": -2.73,
+      "roi": 7.2,
+      "roi_z": 0.44,
+      "members": 5
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 62,
+      "clv": 1.32,
+      "clv_z": 2.99,
+      "roi": -3.1,
+      "roi_z": -0.26,
+      "members": 5
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 11,
+     "r": 0.388
+    },
+    "persistence_general_score": {
+     "n": 26,
+     "r": 0.668
+    }
+   },
+   "nba": {
+    "scored_in_sport": 353,
+    "test_markets": 333,
+    "overlap_sport50_general200": 44,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 289,
+      "clv": 1.57,
+      "clv_z": 4.5,
+      "roi": -2.7,
+      "roi_z": -0.44,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 183,
+      "clv": 2.49,
+      "clv_z": 5.36,
+      "roi": -12.7,
+      "roi_z": -1.61,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 266,
+      "clv": 1.61,
+      "clv_z": 4.36,
+      "roi": -0.4,
+      "roi_z": -0.06,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 7,
+      "members": 6
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 181,
+      "clv": 2.51,
+      "clv_z": 5.35,
+      "roi": -11.7,
+      "roi_z": -1.48,
+      "members": 44
+     },
+     "SPORT bottom 50": {
+      "n": 44,
+      "clv": 0.29,
+      "clv_z": 0.45,
+      "roi": -0.1,
+      "roi_z": -0.01,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 50,
+     "r": 0.35
+    },
+    "persistence_general_score": {
+     "n": 63,
+     "r": 0.214
+    }
+   },
+   "nfl": {
+    "scored_in_sport": 151,
+    "test_markets": 404,
+    "overlap_sport50_general200": 31,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 360,
+      "clv": 1.08,
+      "clv_z": 4.38,
+      "roi": 2.2,
+      "roi_z": 0.37,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 146,
+      "clv": 0.9,
+      "clv_z": 1.99,
+      "roi": 2.6,
+      "roi_z": 0.3,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 173,
+      "clv": 0.44,
+      "clv_z": 0.97,
+      "roi": -0.1,
+      "roi_z": -0.02,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 40,
+      "clv": -0.12,
+      "clv_z": -0.48,
+      "roi": 19.1,
+      "roi_z": 0.98,
+      "members": 19
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 136,
+      "clv": 1.07,
+      "clv_z": 2.23,
+      "roi": 6.0,
+      "roi_z": 0.64,
+      "members": 31
+     },
+     "SPORT bottom 50": {
+      "n": 138,
+      "clv": -0.45,
+      "clv_z": -2.37,
+      "roi": 0.2,
+      "roi_z": 0.02,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 40,
+     "r": 0.34
+    },
+    "persistence_general_score": {
+     "n": 119,
+     "r": 0.269
+    }
+   },
+   "cfb": {
+    "scored_in_sport": 0,
+    "test_markets": 341,
+    "overlap_sport50_general200": 0,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 256,
+      "clv": 0.48,
+      "clv_z": 3.85,
+      "roi": 3.0,
+      "roi_z": 0.38,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT top 100": {
+      "n": 0,
+      "members": 0
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 0,
+      "members": 0
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 0
+    },
+    "persistence_general_score": {
+     "n": 38,
+     "r": 0.264
+    }
+   },
+   "nhl": {
+    "scored_in_sport": 132,
+    "test_markets": 208,
+    "overlap_sport50_general200": 43,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 199,
+      "clv": 0.66,
+      "clv_z": 3.55,
+      "roi": 0.5,
+      "roi_z": 0.07,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 180,
+      "clv": 0.72,
+      "clv_z": 3.69,
+      "roi": 8.2,
+      "roi_z": 1.03,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 198,
+      "clv": 0.64,
+      "clv_z": 3.47,
+      "roi": -2.0,
+      "roi_z": -0.26,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 33,
+      "clv": 0.9,
+      "clv_z": 2.24,
+      "roi": 0.1,
+      "roi_z": 0.01,
+      "members": 7
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 180,
+      "clv": 0.71,
+      "clv_z": 3.68,
+      "roi": 9.5,
+      "roi_z": 1.19,
+      "members": 43
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 29,
+     "r": 0.657
+    },
+    "persistence_general_score": {
+     "n": 45,
+     "r": -0.039
+    }
+   }
+  }
+ },
+ "2": {
+  "train_before": "2025-11-01",
+  "test_until": "2026-03-01",
+  "sports": {
+   "nba": {
+    "scored_in_sport": 453,
+    "test_markets": 5386,
+    "overlap_sport50_general200": 41,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 5012,
+      "clv": 0.59,
+      "clv_z": 7.76,
+      "roi": 4.4,
+      "roi_z": 3.02,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 3417,
+      "clv": 0.72,
+      "clv_z": 7.86,
+      "roi": 4.0,
+      "roi_z": 2.15,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 4816,
+      "clv": 0.62,
+      "clv_z": 7.85,
+      "roi": 4.9,
+      "roi_z": 3.27,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 975,
+      "clv": 0.52,
+      "clv_z": 3.04,
+      "roi": 2.1,
+      "roi_z": 0.61,
+      "members": 9
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 3187,
+      "clv": 0.66,
+      "clv_z": 7.14,
+      "roi": 3.8,
+      "roi_z": 1.98,
+      "members": 41
+     },
+     "SPORT bottom 50": {
+      "n": 1773,
+      "clv": 0.2,
+      "clv_z": 1.9,
+      "roi": 3.0,
+      "roi_z": 1.07,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 222,
+     "r": 0.143
+    },
+    "persistence_general_score": {
+     "n": 333,
+     "r": 0.312
+    }
+   },
+   "cfb": {
+    "scored_in_sport": 86,
+    "test_markets": 870,
+    "overlap_sport50_general200": 28,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 739,
+      "clv": 0.65,
+      "clv_z": 5.75,
+      "roi": 1.9,
+      "roi_z": 0.45,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 782,
+      "clv": 0.57,
+      "clv_z": 5.37,
+      "roi": -3.3,
+      "roi_z": -0.86,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 834,
+      "clv": 0.44,
+      "clv_z": 4.29,
+      "roi": -6.5,
+      "roi_z": -1.85,
+      "members": 86
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 494,
+      "clv": 0.22,
+      "clv_z": 1.94,
+      "roi": -3.3,
+      "roi_z": -0.72,
+      "members": 22
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 717,
+      "clv": 0.63,
+      "clv_z": 5.54,
+      "roi": 0.7,
+      "roi_z": 0.16,
+      "members": 28
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 97,
+     "r": 0.353
+    },
+    "persistence_general_score": {
+     "n": 155,
+     "r": 0.499
+    }
+   },
+   "mlb": {
+    "scored_in_sport": 468,
+    "test_markets": 7,
+    "overlap_sport50_general200": 37,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 5,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 5,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 6,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 5,
+      "members": 13
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 4,
+      "members": 37
+     },
+     "SPORT bottom 50": {
+      "n": 3,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 3
+    },
+    "persistence_general_score": {
+     "n": 4
+    }
+   },
+   "nhl": {
+    "scored_in_sport": 223,
+    "test_markets": 1414,
+    "overlap_sport50_general200": 32,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 1207,
+      "clv": 0.56,
+      "clv_z": 8.01,
+      "roi": 2.5,
+      "roi_z": 0.84,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 1121,
+      "clv": 0.52,
+      "clv_z": 7.11,
+      "roi": 1.4,
+      "roi_z": 0.47,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 1292,
+      "clv": 0.54,
+      "clv_z": 7.58,
+      "roi": 2.5,
+      "roi_z": 0.87,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 543,
+      "clv": 0.36,
+      "clv_z": 3.4,
+      "roi": -2.1,
+      "roi_z": -0.47,
+      "members": 18
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 1021,
+      "clv": 0.6,
+      "clv_z": 7.96,
+      "roi": 4.6,
+      "roi_z": 1.4,
+      "members": 32
+     },
+     "SPORT bottom 50": {
+      "n": 763,
+      "clv": -0.23,
+      "clv_z": -3.24,
+      "roi": -1.7,
+      "roi_z": -0.46,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 144,
+     "r": 0.27
+    },
+    "persistence_general_score": {
+     "n": 218,
+     "r": 0.322
+    }
+   },
+   "nfl": {
+    "scored_in_sport": 369,
+    "test_markets": 844,
+    "overlap_sport50_general200": 26,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 742,
+      "clv": 0.85,
+      "clv_z": 7.61,
+      "roi": -2.2,
+      "roi_z": -0.57,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 557,
+      "clv": 0.94,
+      "clv_z": 8.45,
+      "roi": 1.4,
+      "roi_z": 0.31,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 765,
+      "clv": 0.7,
+      "clv_z": 6.67,
+      "roi": -1.1,
+      "roi_z": -0.28,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 328,
+      "clv": 0.51,
+      "clv_z": 3.86,
+      "roi": 5.8,
+      "roi_z": 0.99,
+      "members": 24
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 447,
+      "clv": 0.98,
+      "clv_z": 7.92,
+      "roi": 3.5,
+      "roi_z": 0.7,
+      "members": 26
+     },
+     "SPORT bottom 50": {
+      "n": 339,
+      "clv": -0.35,
+      "clv_z": -2.79,
+      "roi": 2.3,
+      "roi_z": 0.4,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 228,
+     "r": 0.396
+    },
+    "persistence_general_score": {
+     "n": 278,
+     "r": 0.553
+    }
+   },
+   "cbb": {
+    "scored_in_sport": 0,
+    "test_markets": 648,
+    "overlap_sport50_general200": 0,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 423,
+      "clv": 0.39,
+      "clv_z": 3.04,
+      "roi": 0.0,
+      "roi_z": 0.0,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT top 100": {
+      "n": 0,
+      "members": 0
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 0,
+      "members": 0
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 0
+    },
+    "persistence_general_score": {
+     "n": 33,
+     "r": 0.38
+    }
+   },
+   "ufc": {
+    "scored_in_sport": 0,
+    "test_markets": 94,
+    "overlap_sport50_general200": 0,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 63,
+      "clv": 0.39,
+      "clv_z": 1.66,
+      "roi": 11.6,
+      "roi_z": 0.83,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT top 100": {
+      "n": 0,
+      "members": 0
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 0,
+      "members": 0
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 0
+    },
+    "persistence_general_score": {
+     "n": 28,
+     "r": 0.379
+    }
+   },
+   "soccer": {
+    "scored_in_sport": 0,
+    "test_markets": 818,
+    "overlap_sport50_general200": 0,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 749,
+      "clv": 0.39,
+      "clv_z": 4.04,
+      "roi": 4.5,
+      "roi_z": 0.91,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT top 100": {
+      "n": 0,
+      "members": 0
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 0,
+      "members": 0
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 0
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 0
+    },
+    "persistence_general_score": {
+     "n": 92,
+     "r": 0.365
+    }
+   }
+  }
+ },
+ "A": {
+  "train_before": "2026-03-01",
+  "test_until": "2026-09-01",
+  "sports": {
+   "nba": {
+    "scored_in_sport": 2213,
+    "test_markets": 2105,
+    "overlap_sport50_general200": 36,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 1178,
+      "clv": 0.94,
+      "clv_z": 7.15,
+      "roi": -3.5,
+      "roi_z": -1.11,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 362,
+      "clv": 0.93,
+      "clv_z": 4.29,
+      "roi": 7.6,
+      "roi_z": 1.35,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 590,
+      "clv": 1.11,
+      "clv_z": 6.0,
+      "roi": 2.7,
+      "roi_z": 0.59,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 21,
+      "clv": -0.56,
+      "clv_z": -1.36,
+      "roi": -11.2,
+      "roi_z": -0.57,
+      "members": 14
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 347,
+      "clv": 1.0,
+      "clv_z": 4.46,
+      "roi": 8.8,
+      "roi_z": 1.53,
+      "members": 36
+     },
+     "SPORT bottom 50": {
+      "n": 247,
+      "clv": -0.28,
+      "clv_z": -0.82,
+      "roi": 7.2,
+      "roi_z": 1.1,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 572,
+     "r": 0.171
+    },
+    "persistence_general_score": {
+     "n": 594,
+     "r": 0.223
+    }
+   },
+   "nhl": {
+    "scored_in_sport": 751,
+    "test_markets": 812,
+    "overlap_sport50_general200": 19,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 361,
+      "clv": 0.83,
+      "clv_z": 4.51,
+      "roi": 4.5,
+      "roi_z": 0.83,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 413,
+      "clv": 0.91,
+      "clv_z": 4.73,
+      "roi": 9.8,
+      "roi_z": 1.93,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 489,
+      "clv": 0.86,
+      "clv_z": 5.11,
+      "roi": 4.0,
+      "roi_z": 0.87,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 322,
+      "clv": 0.68,
+      "clv_z": 3.33,
+      "roi": 11.8,
+      "roi_z": 2.03,
+      "members": 31
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 250,
+      "clv": 0.94,
+      "clv_z": 4.43,
+      "roi": 6.9,
+      "roi_z": 1.04,
+      "members": 19
+     },
+     "SPORT bottom 50": {
+      "n": 157,
+      "clv": -0.6,
+      "clv_z": -2.89,
+      "roi": -8.2,
+      "roi_z": -0.99,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 195,
+     "r": 0.239
+    },
+    "persistence_general_score": {
+     "n": 247,
+     "r": 0.209
+    }
+   },
+   "cbb": {
+    "scored_in_sport": 71,
+    "test_markets": 200,
+    "overlap_sport50_general200": 5,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 87,
+      "clv": 0.37,
+      "clv_z": 1.3,
+      "roi": 16.8,
+      "roi_z": 1.56,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 168,
+      "clv": 0.18,
+      "clv_z": 0.5,
+      "roi": 7.0,
+      "roi_z": 0.92,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 179,
+      "clv": 0.2,
+      "clv_z": 0.6,
+      "roi": 1.6,
+      "roi_z": 0.22,
+      "members": 71
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 165,
+      "clv": 0.12,
+      "clv_z": 0.33,
+      "roi": 7.5,
+      "roi_z": 0.99,
+      "members": 45
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 67,
+      "clv": 0.43,
+      "clv_z": 1.3,
+      "roi": 8.5,
+      "roi_z": 0.68,
+      "members": 5
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 41,
+     "r": 0.359
+    },
+    "persistence_general_score": {
+     "n": 84,
+     "r": 0.033
+    }
+   },
+   "soccer": {
+    "scored_in_sport": 467,
+    "test_markets": 747,
+    "overlap_sport50_general200": 15,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 359,
+      "clv": 0.69,
+      "clv_z": 4.61,
+      "roi": 10.1,
+      "roi_z": 1.6,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 339,
+      "clv": 0.66,
+      "clv_z": 4.52,
+      "roi": 10.8,
+      "roi_z": 1.66,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 472,
+      "clv": 0.61,
+      "clv_z": 5.02,
+      "roi": 2.5,
+      "roi_z": 0.46,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 55,
+      "clv": 0.93,
+      "clv_z": 2.38,
+      "roi": -10.7,
+      "roi_z": -0.84,
+      "members": 35
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 338,
+      "clv": 0.59,
+      "clv_z": 4.05,
+      "roi": 13.1,
+      "roi_z": 2.0,
+      "members": 15
+     },
+     "SPORT bottom 50": {
+      "n": 255,
+      "clv": -0.21,
+      "clv_z": -1.23,
+      "roi": -1.9,
+      "roi_z": -0.22,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 181,
+     "r": 0.435
+    },
+    "persistence_general_score": {
+     "n": 225,
+     "r": 0.419
+    }
+   },
+   "mlb": {
+    "scored_in_sport": 473,
+    "test_markets": 911,
+    "overlap_sport50_general200": 16,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 322,
+      "clv": 0.63,
+      "clv_z": 4.93,
+      "roi": 6.3,
+      "roi_z": 1.08,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 53,
+      "clv": 1.43,
+      "clv_z": 5.92,
+      "roi": 2.8,
+      "roi_z": 0.18,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 243,
+      "clv": 0.57,
+      "clv_z": 3.76,
+      "roi": 6.9,
+      "roi_z": 1.0,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 9,
+      "members": 34
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 44,
+      "clv": 1.45,
+      "clv_z": 6.03,
+      "roi": -2.9,
+      "roi_z": -0.17,
+      "members": 16
+     },
+     "SPORT bottom 50": {
+      "n": 41,
+      "clv": 0.14,
+      "clv_z": 0.49,
+      "roi": 4.2,
+      "roi_z": 0.27,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 31,
+     "r": 0.504
+    },
+    "persistence_general_score": {
+     "n": 157,
+     "r": 0.345
+    }
+   },
+   "ufc": {
+    "scored_in_sport": 33,
+    "test_markets": 278,
+    "overlap_sport50_general200": 1,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 125,
+      "clv": 0.44,
+      "clv_z": 3.02,
+      "roi": 1.6,
+      "roi_z": 0.14,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 127,
+      "clv": 0.99,
+      "clv_z": 4.69,
+      "roi": -8.0,
+      "roi_z": -0.81,
+      "members": 33
+     },
+     "SPORT top 100": {
+      "n": 127,
+      "clv": 0.99,
+      "clv_z": 4.69,
+      "roi": -8.0,
+      "roi_z": -0.81,
+      "members": 33
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 126,
+      "clv": 1.08,
+      "clv_z": 5.28,
+      "roi": -8.5,
+      "roi_z": -0.87,
+      "members": 32
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 7,
+      "members": 1
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 21,
+     "r": 0.546
+    },
+    "persistence_general_score": {
+     "n": 52,
+     "r": 0.091
+    }
+   },
+   "wnba": {
+    "scored_in_sport": 30,
+    "test_markets": 1008,
+    "overlap_sport50_general200": 5,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 321,
+      "clv": 1.17,
+      "clv_z": 5.59,
+      "roi": 0.6,
+      "roi_z": 0.1,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 266,
+      "clv": 0.64,
+      "clv_z": 3.67,
+      "roi": 8.4,
+      "roi_z": 1.34,
+      "members": 30
+     },
+     "SPORT top 100": {
+      "n": 266,
+      "clv": 0.64,
+      "clv_z": 3.67,
+      "roi": 8.4,
+      "roi_z": 1.34,
+      "members": 30
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 241,
+      "clv": 0.51,
+      "clv_z": 3.0,
+      "roi": 6.5,
+      "roi_z": 0.97,
+      "members": 25
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 26,
+      "clv": 1.81,
+      "clv_z": 2.31,
+      "roi": 29.3,
+      "roi_z": 1.75,
+      "members": 5
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 5
+    },
+    "persistence_general_score": {
+     "n": 76,
+     "r": 0.472
+    }
+   },
+   "nfl": {
+    "scored_in_sport": 829,
+    "test_markets": 104,
+    "overlap_sport50_general200": 23,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 9,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 34,
+      "clv": 1.19,
+      "clv_z": 1.32,
+      "roi": 12.2,
+      "roi_z": 0.69,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 34,
+      "clv": 1.19,
+      "clv_z": 1.32,
+      "roi": 12.2,
+      "roi_z": 0.69,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 33,
+      "clv": 1.71,
+      "clv_z": 1.96,
+      "roi": 4.9,
+      "roi_z": 0.27,
+      "members": 27
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 6,
+      "members": 23
+     },
+     "SPORT bottom 50": {
+      "n": 2,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 9
+    },
+    "persistence_general_score": {
+     "n": 15,
+     "r": -0.24
+    }
+   },
+   "cfb": {
+    "scored_in_sport": 251,
+    "test_markets": 14,
+    "overlap_sport50_general200": 10,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 0,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 0,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 2,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 0,
+      "members": 40
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 10
+     },
+     "SPORT bottom 50": {
+      "n": 3,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 0
+    },
+    "persistence_general_score": {
+     "n": 0
+    }
+   }
+  }
+ },
+ "B": {
+  "train_before": "2026-09-01",
+  "test_until": "2099-01-01",
+  "sports": {
+   "ufc": {
+    "scored_in_sport": 125,
+    "test_markets": 149,
+    "overlap_sport50_general200": 8,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 78,
+      "clv": -2.69,
+      "clv_z": -1.35,
+      "roi": -19.2,
+      "roi_z": -1.55,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 95,
+      "clv": -0.47,
+      "clv_z": -0.23,
+      "roi": 0.8,
+      "roi_z": 0.07,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 130,
+      "clv": -1.3,
+      "clv_z": -0.85,
+      "roi": 21.6,
+      "roi_z": 1.58,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 84,
+      "clv": 2.65,
+      "clv_z": 1.21,
+      "roi": 9.9,
+      "roi_z": 0.8,
+      "members": 42
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 39,
+      "clv": -3.48,
+      "clv_z": -0.96,
+      "roi": -1.9,
+      "roi_z": -0.1,
+      "members": 8
+     },
+     "SPORT bottom 50": {
+      "n": 0,
+      "members": 0
+     }
+    },
+    "persistence_sport_score": {
+     "n": 38,
+     "r": 0.055
+    },
+    "persistence_general_score": {
+     "n": 43,
+     "r": 0.125
+    }
+   },
+   "cfb": {
+    "scored_in_sport": 252,
+    "test_markets": 1396,
+    "overlap_sport50_general200": 5,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 628,
+      "clv": 0.51,
+      "clv_z": 6.16,
+      "roi": 4.9,
+      "roi_z": 1.09,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 539,
+      "clv": 0.59,
+      "clv_z": 3.44,
+      "roi": 0.4,
+      "roi_z": 0.08,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 616,
+      "clv": 0.61,
+      "clv_z": 4.01,
+      "roi": -0.3,
+      "roi_z": -0.06,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 539,
+      "clv": 0.59,
+      "clv_z": 3.44,
+      "roi": 0.4,
+      "roi_z": 0.08,
+      "members": 45
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 0,
+      "members": 5
+     },
+     "SPORT bottom 50": {
+      "n": 150,
+      "clv": -0.01,
+      "clv_z": -0.06,
+      "roi": 13.8,
+      "roi_z": 1.63,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 30,
+     "r": 0.345
+    },
+    "persistence_general_score": {
+     "n": 117,
+     "r": 0.578
+    }
+   },
+   "soccer": {
+    "scored_in_sport": 829,
+    "test_markets": 742,
+    "overlap_sport50_general200": 25,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 546,
+      "clv": 1.06,
+      "clv_z": 9.45,
+      "roi": 6.9,
+      "roi_z": 1.03,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 490,
+      "clv": 1.15,
+      "clv_z": 9.9,
+      "roi": 9.0,
+      "roi_z": 1.25,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 608,
+      "clv": 1.03,
+      "clv_z": 9.22,
+      "roi": 5.3,
+      "roi_z": 0.82,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 35,
+      "clv": 1.34,
+      "clv_z": 3.36,
+      "roi": 11.9,
+      "roi_z": 0.49,
+      "members": 25
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 483,
+      "clv": 1.14,
+      "clv_z": 9.74,
+      "roi": 7.3,
+      "roi_z": 1.03,
+      "members": 25
+     },
+     "SPORT bottom 50": {
+      "n": 67,
+      "clv": -0.1,
+      "clv_z": -0.37,
+      "roi": 30.3,
+      "roi_z": 1.61,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 123,
+     "r": 0.373
+    },
+    "persistence_general_score": {
+     "n": 132,
+     "r": 0.47
+    }
+   },
+   "nfl": {
+    "scored_in_sport": 839,
+    "test_markets": 1127,
+    "overlap_sport50_general200": 14,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 540,
+      "clv": 0.78,
+      "clv_z": 8.08,
+      "roi": 0.4,
+      "roi_z": 0.09,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 789,
+      "clv": 0.4,
+      "clv_z": 4.53,
+      "roi": -1.6,
+      "roi_z": -0.42,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 808,
+      "clv": 0.41,
+      "clv_z": 4.76,
+      "roi": -0.1,
+      "roi_z": -0.02,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 786,
+      "clv": 0.3,
+      "clv_z": 3.39,
+      "roi": -1.5,
+      "roi_z": -0.4,
+      "members": 36
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 69,
+      "clv": 1.53,
+      "clv_z": 2.98,
+      "roi": 14.0,
+      "roi_z": 1.12,
+      "members": 14
+     },
+     "SPORT bottom 50": {
+      "n": 52,
+      "clv": -0.35,
+      "clv_z": -1.48,
+      "roi": 1.8,
+      "roi_z": 0.11,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 117,
+     "r": 0.351
+    },
+    "persistence_general_score": {
+     "n": 217,
+     "r": 0.451
+    }
+   },
+   "wnba": {
+    "scored_in_sport": 208,
+    "test_markets": 202,
+    "overlap_sport50_general200": 21,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 109,
+      "clv": 1.42,
+      "clv_z": 3.94,
+      "roi": 1.5,
+      "roi_z": 0.15,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 149,
+      "clv": 1.03,
+      "clv_z": 3.39,
+      "roi": 4.5,
+      "roi_z": 0.45,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 181,
+      "clv": 0.72,
+      "clv_z": 2.46,
+      "roi": -3.0,
+      "roi_z": -0.4,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 110,
+      "clv": 0.78,
+      "clv_z": 2.53,
+      "roi": -5.7,
+      "roi_z": -0.58,
+      "members": 29
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 105,
+      "clv": 1.46,
+      "clv_z": 3.99,
+      "roi": 7.7,
+      "roi_z": 0.62,
+      "members": 21
+     },
+     "SPORT bottom 50": {
+      "n": 66,
+      "clv": -0.34,
+      "clv_z": -0.69,
+      "roi": 7.8,
+      "roi_z": 0.67,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 38,
+     "r": 0.408
+    },
+    "persistence_general_score": {
+     "n": 39,
+     "r": 0.413
+    }
+   },
+   "nhl": {
+    "scored_in_sport": 1041,
+    "test_markets": 503,
+    "overlap_sport50_general200": 22,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 181,
+      "clv": 0.62,
+      "clv_z": 3.72,
+      "roi": 3.7,
+      "roi_z": 0.47,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 104,
+      "clv": 0.78,
+      "clv_z": 2.61,
+      "roi": 16.7,
+      "roi_z": 1.72,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 196,
+      "clv": 0.64,
+      "clv_z": 3.83,
+      "roi": 0.5,
+      "roi_z": 0.07,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 97,
+      "clv": 0.68,
+      "clv_z": 2.26,
+      "roi": 16.3,
+      "roi_z": 1.64,
+      "members": 28
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 11,
+      "clv": 1.77,
+      "clv_z": 1.71,
+      "roi": -6.9,
+      "roi_z": -0.21,
+      "members": 22
+     },
+     "SPORT bottom 50": {
+      "n": 15,
+      "clv": -2.23,
+      "clv_z": -1.71,
+      "roi": 37.2,
+      "roi_z": 1.21,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 50,
+     "r": 0.621
+    },
+    "persistence_general_score": {
+     "n": 68,
+     "r": 0.363
+    }
+   },
+   "mlb": {
+    "scored_in_sport": 739,
+    "test_markets": 351,
+    "overlap_sport50_general200": 13,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 115,
+      "clv": 0.9,
+      "clv_z": 3.84,
+      "roi": -6.4,
+      "roi_z": -0.67,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 158,
+      "clv": 0.56,
+      "clv_z": 2.9,
+      "roi": 1.3,
+      "roi_z": 0.17,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 242,
+      "clv": 0.83,
+      "clv_z": 5.29,
+      "roi": -1.1,
+      "roi_z": -0.17,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 141,
+      "clv": 0.51,
+      "clv_z": 3.23,
+      "roi": 4.0,
+      "roi_z": 0.47,
+      "members": 37
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 36,
+      "clv": 0.47,
+      "clv_z": 0.78,
+      "roi": 8.2,
+      "roi_z": 0.49,
+      "members": 13
+     },
+     "SPORT bottom 50": {
+      "n": 1,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 34,
+     "r": 0.334
+    },
+    "persistence_general_score": {
+     "n": 62,
+     "r": 0.499
+    }
+   },
+   "nba": {
+    "scored_in_sport": 3071,
+    "test_markets": 1145,
+    "overlap_sport50_general200": 38,
+    "groups": {
+     "GENERAL top 200": {
+      "n": 506,
+      "clv": 0.92,
+      "clv_z": 4.65,
+      "roi": 4.4,
+      "roi_z": 0.96,
+      "members": 200
+     },
+     "SPORT top 50": {
+      "n": 20,
+      "clv": 1.01,
+      "clv_z": 1.58,
+      "roi": 1.8,
+      "roi_z": 0.08,
+      "members": 50
+     },
+     "SPORT top 100": {
+      "n": 240,
+      "clv": 0.85,
+      "clv_z": 3.13,
+      "roi": 5.7,
+      "roi_z": 0.88,
+      "members": 100
+     },
+     "SPECIALIST (sport top 50, not general)": {
+      "n": 3,
+      "members": 12
+     },
+     "BOTH (sport top 50 and general)": {
+      "n": 17,
+      "clv": 1.28,
+      "clv_z": 1.74,
+      "roi": 12.2,
+      "roi_z": 0.52,
+      "members": 38
+     },
+     "SPORT bottom 50": {
+      "n": 140,
+      "clv": -0.25,
+      "clv_z": -1.0,
+      "roi": -10.2,
+      "roi_z": -1.19,
+      "members": 50
+     }
+    },
+    "persistence_sport_score": {
+     "n": 180,
+     "r": 0.215
+    },
+    "persistence_general_score": {
+     "n": 205,
+     "r": 0.224
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,2871 @@
+{
+ "built": "2026-11-29T05:51:01Z",
+ "prereg": "b89d972471",
+ "sports": {
+  "cfb": {
+   "games": 4687,
+   "all": {
+    "fav team over vs fav covers": {
+     "n": 4548,
+     "phi": 0.5182,
+     "lo": 0.4966,
+     "hi": 0.5391,
+     "pA": 0.504,
+     "pB": 0.4947,
+     "joint": {
+      "A&B": 0.3788,
+      "A&notB": 0.1251,
+      "notA&B": 0.1159,
+      "notA&notB": 0.3802
+     },
+     "indep": {
+      "A&B": 0.2493,
+      "A&notB": 0.2546,
+      "notA&B": 0.2454,
+      "notA&notB": 0.2506
+     },
+     "lift_B_given_A": 0.257,
+     "lift_notB_given_notA": 0.2611
+    },
+    "fav team over vs fav ML": {
+     "n": 4652,
+     "phi": 0.3709,
+     "lo": 0.3458,
+     "hi": 0.3954,
+     "pA": 0.5026,
+     "pB": 0.7317,
+     "joint": {
+      "A&B": 0.4499,
+      "A&notB": 0.0527,
+      "notA&B": 0.2818,
+      "notA&notB": 0.2156
+     },
+     "indep": {
+      "A&B": 0.3678,
+      "A&notB": 0.1348,
+      "notA&B": 0.364,
+      "notA&notB": 0.1334
+     },
+     "lift_B_given_A": 0.1635,
+     "lift_notB_given_notA": 0.1652
+    },
+    "fav team over vs dog covers": {
+     "n": 4548,
+     "phi": -0.5182,
+     "lo": -0.5391,
+     "hi": -0.4966,
+     "pA": 0.504,
+     "pB": 0.5053,
+     "joint": {
+      "A&B": 0.1251,
+      "A&notB": 0.3788,
+      "notA&B": 0.3802,
+      "notA&notB": 0.1159
+     },
+     "indep": {
+      "A&B": 0.2546,
+      "A&notB": 0.2493,
+      "notA&B": 0.2506,
+      "notA&notB": 0.2454
+     },
+     "lift_B_given_A": -0.257,
+     "lift_notB_given_notA": -0.2611
+    },
+    "dog team over vs dog covers": {
+     "n": 4537,
+     "phi": 0.4856,
+     "lo": 0.4631,
+     "hi": 0.5076,
+     "pA": 0.4858,
+     "pB": 0.5052,
+     "joint": {
+      "A&B": 0.3668,
+      "A&notB": 0.119,
+      "notA&B": 0.1384,
+      "notA&notB": 0.3758
+     },
+     "indep": {
+      "A&B": 0.2454,
+      "A&notB": 0.2404,
+      "notA&B": 0.2598,
+      "notA&notB": 0.2544
+     },
+     "lift_B_given_A": 0.2498,
+     "lift_notB_given_notA": 0.236
+    },
+    "dog team over vs dog ML": {
+     "n": 4641,
+     "phi": 0.3778,
+     "lo": 0.3529,
+     "hi": 0.4022,
+     "pA": 0.4848,
+     "pB": 0.2687,
+     "joint": {
+      "A&B": 0.214,
+      "A&notB": 0.2708,
+      "notA&B": 0.0547,
+      "notA&notB": 0.4605
+     },
+     "indep": {
+      "A&B": 0.1303,
+      "A&notB": 0.3545,
+      "notA&B": 0.1384,
+      "notA&notB": 0.3768
+     },
+     "lift_B_given_A": 0.1726,
+     "lift_notB_given_notA": 0.1625
+    },
+    "dog team over vs fav covers": {
+     "n": 4537,
+     "phi": -0.4856,
+     "lo": -0.5076,
+     "hi": -0.4631,
+     "pA": 0.4858,
+     "pB": 0.4948,
+     "joint": {
+      "A&B": 0.119,
+      "A&notB": 0.3668,
+      "notA&B": 0.3758,
+      "notA&notB": 0.1384
+     },
+     "indep": {
+      "A&B": 0.2404,
+      "A&notB": 0.2454,
+      "notA&B": 0.2544,
+      "notA&notB": 0.2598
+     },
+     "lift_B_given_A": -0.2498,
+     "lift_notB_given_notA": -0.236
+    },
+    "var_ratio": {
+     "fav team over vs fav covers": 1.5182,
+     "fav team over vs dog covers": 0.4818,
+     "dog team over vs dog covers": 1.4856,
+     "dog team over vs fav covers": 0.5144,
+     "fav team over + fav ML": 1.3484,
+     "dog team over + dog ML": 1.2492
+    }
+   },
+   "bands": {
+    "-100 to -200": {
+     "fav team over vs fav covers": {
+      "n": 1596,
+      "phi": 0.4744,
+      "lo": 0.4355,
+      "hi": 0.5115,
+      "pA": 0.4862,
+      "pB": 0.4793,
+      "joint": {
+       "A&B": 0.3515,
+       "A&notB": 0.1347,
+       "notA&B": 0.1278,
+       "notA&notB": 0.386
+      },
+      "indep": {
+       "A&B": 0.2331,
+       "A&notB": 0.2532,
+       "notA&B": 0.2463,
+       "notA&notB": 0.2675
+      },
+      "lift_B_given_A": 0.2436,
+      "lift_notB_given_notA": 0.2305
+     },
+     "fav team over vs fav ML": {
+      "n": 1638,
+      "phi": 0.4577,
+      "lo": 0.4185,
+      "hi": 0.4952,
+      "pA": 0.486,
+      "pB": 0.5751,
+      "joint": {
+       "A&B": 0.3926,
+       "A&notB": 0.0934,
+       "notA&B": 0.1825,
+       "notA&notB": 0.3315
+      },
+      "indep": {
+       "A&B": 0.2795,
+       "A&notB": 0.2065,
+       "notA&B": 0.2956,
+       "notA&notB": 0.2184
+      },
+      "lift_B_given_A": 0.2327,
+      "lift_notB_given_notA": 0.22
+     },
+     "fav team over vs dog covers": {
+      "n": 1596,
+      "phi": -0.4744,
+      "lo": -0.5115,
+      "hi": -0.4355,
+      "pA": 0.4862,
+      "pB": 0.5207,
+      "joint": {
+       "A&B": 0.1347,
+       "A&notB": 0.3515,
+       "notA&B": 0.386,
+       "notA&notB": 0.1278
+      },
+      "indep": {
+       "A&B": 0.2532,
+       "A&notB": 0.2331,
+       "notA&B": 0.2675,
+       "notA&notB": 0.2463
+      },
+      "lift_B_given_A": -0.2436,
+      "lift_notB_given_notA": -0.2305
+     },
+     "dog team over vs dog covers": {
+      "n": 1593,
+      "phi": 0.4833,
+      "lo": 0.4447,
+      "hi": 0.5201,
+      "pA": 0.4984,
+      "pB": 0.521,
+      "joint": {
+       "A&B": 0.3804,
+       "A&notB": 0.118,
+       "notA&B": 0.1406,
+       "notA&notB": 0.361
+      },
+      "indep": {
+       "A&B": 0.2597,
+       "A&notB": 0.2387,
+       "notA&B": 0.2613,
+       "notA&notB": 0.2402
+      },
+      "lift_B_given_A": 0.2422,
+      "lift_notB_given_notA": 0.2407
+     },
+     "dog team over vs dog ML": {
+      "n": 1635,
+      "phi": 0.4564,
+      "lo": 0.4172,
+      "hi": 0.494,
+      "pA": 0.4979,
+      "pB": 0.4257,
+      "joint": {
+       "A&B": 0.3248,
+       "A&notB": 0.1731,
+       "notA&B": 0.1009,
+       "notA&notB": 0.4012
+      },
+      "indep": {
+       "A&B": 0.2119,
+       "A&notB": 0.2859,
+       "notA&B": 0.2138,
+       "notA&notB": 0.2884
+      },
+      "lift_B_given_A": 0.2266,
+      "lift_notB_given_notA": 0.2247
+     },
+     "dog team over vs fav covers": {
+      "n": 1593,
+      "phi": -0.4833,
+      "lo": -0.5201,
+      "hi": -0.4447,
+      "pA": 0.4984,
+      "pB": 0.479,
+      "joint": {
+       "A&B": 0.118,
+       "A&notB": 0.3804,
+       "notA&B": 0.361,
+       "notA&notB": 0.1406
+      },
+      "indep": {
+       "A&B": 0.2387,
+       "A&notB": 0.2597,
+       "notA&B": 0.2402,
+       "notA&notB": 0.2613
+      },
+      "lift_B_given_A": -0.2422,
+      "lift_notB_given_notA": -0.2407
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.4744,
+      "fav team over vs dog covers": 0.5256,
+      "dog team over vs dog covers": 1.4833,
+      "dog team over vs fav covers": 0.5167,
+      "fav team over + fav ML": 1.4534,
+      "dog team over + dog ML": 1.4487
+     }
+    },
+    "-200 to -400": {
+     "fav team over vs fav covers": {
+      "n": 1362,
+      "phi": 0.4873,
+      "lo": 0.4457,
+      "hi": 0.5268,
+      "pA": 0.511,
+      "pB": 0.5088,
+      "joint": {
+       "A&B": 0.3818,
+       "A&notB": 0.1292,
+       "notA&B": 0.127,
+       "notA&notB": 0.362
+      },
+      "indep": {
+       "A&B": 0.26,
+       "A&notB": 0.251,
+       "notA&B": 0.2488,
+       "notA&notB": 0.2402
+      },
+      "lift_B_given_A": 0.2383,
+      "lift_notB_given_notA": 0.2491
+     },
+     "fav team over vs fav ML": {
+      "n": 1395,
+      "phi": 0.4053,
+      "lo": 0.3605,
+      "hi": 0.4483,
+      "pA": 0.509,
+      "pB": 0.7233,
+      "joint": {
+       "A&B": 0.4588,
+       "A&notB": 0.0502,
+       "notA&B": 0.2645,
+       "notA&notB": 0.2265
+      },
+      "indep": {
+       "A&B": 0.3681,
+       "A&notB": 0.1408,
+       "notA&B": 0.3552,
+       "notA&notB": 0.1359
+      },
+      "lift_B_given_A": 0.1781,
+      "lift_notB_given_notA": 0.1846
+     },
+     "fav team over vs dog covers": {
+      "n": 1362,
+      "phi": -0.4873,
+      "lo": -0.5268,
+      "hi": -0.4457,
+      "pA": 0.511,
+      "pB": 0.4912,
+      "joint": {
+       "A&B": 0.1292,
+       "A&notB": 0.3818,
+       "notA&B": 0.362,
+       "notA&notB": 0.127
+      },
+      "indep": {
+       "A&B": 0.251,
+       "A&notB": 0.26,
+       "notA&B": 0.2402,
+       "notA&notB": 0.2488
+      },
+      "lift_B_given_A": -0.2383,
+      "lift_notB_given_notA": -0.2491
+     },
+     "dog team over vs dog covers": {
+      "n": 1364,
+      "phi": 0.5148,
+      "lo": 0.4747,
+      "hi": 0.5528,
+      "pA": 0.4641,
+      "pB": 0.4912,
+      "joint": {
+       "A&B": 0.3563,
+       "A&notB": 0.1078,
+       "notA&B": 0.1349,
+       "notA&notB": 0.401
+      },
+      "indep": {
+       "A&B": 0.228,
+       "A&notB": 0.2361,
+       "notA&B": 0.2632,
+       "notA&notB": 0.2727
+      },
+      "lift_B_given_A": 0.2766,
+      "lift_notB_given_notA": 0.2395
+     },
+     "dog team over vs dog ML": {
+      "n": 1397,
+      "phi": 0.4291,
+      "lo": 0.3853,
+      "hi": 0.4709,
+      "pA": 0.4631,
+      "pB": 0.277,
+      "joint": {
+       "A&B": 0.2241,
+       "A&notB": 0.2391,
+       "notA&B": 0.053,
+       "notA&notB": 0.4839
+      },
+      "indep": {
+       "A&B": 0.1283,
+       "A&notB": 0.3348,
+       "notA&B": 0.1487,
+       "notA&notB": 0.3881
+      },
+      "lift_B_given_A": 0.2067,
+      "lift_notB_given_notA": 0.1784
+     },
+     "dog team over vs fav covers": {
+      "n": 1364,
+      "phi": -0.5148,
+      "lo": -0.5528,
+      "hi": -0.4747,
+      "pA": 0.4641,
+      "pB": 0.5088,
+      "joint": {
+       "A&B": 0.1078,
+       "A&notB": 0.3563,
+       "notA&B": 0.401,
+       "notA&notB": 0.1349
+      },
+      "indep": {
+       "A&B": 0.2361,
+       "A&notB": 0.228,
+       "notA&B": 0.2727,
+       "notA&notB": 0.2632
+      },
+      "lift_B_given_A": -0.2766,
+      "lift_notB_given_notA": -0.2395
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.4873,
+      "fav team over vs dog covers": 0.5127,
+      "dog team over vs dog covers": 1.5148,
+      "dog team over vs fav covers": 0.4852,
+      "fav team over + fav ML": 1.3633,
+      "dog team over + dog ML": 1.3737
+     }
+    },
+    "-400+": {
+     "fav team over vs fav covers": {
+      "n": 1590,
+      "phi": 0.5878,
+      "lo": 0.5547,
+      "hi": 0.6191,
+      "pA": 0.5157,
+      "pB": 0.4981,
+      "joint": {
+       "A&B": 0.4038,
+       "A&notB": 0.1119,
+       "notA&B": 0.0943,
+       "notA&notB": 0.3899
+      },
+      "indep": {
+       "A&B": 0.2569,
+       "A&notB": 0.2588,
+       "notA&B": 0.2412,
+       "notA&notB": 0.2431
+      },
+      "lift_B_given_A": 0.2848,
+      "lift_notB_given_notA": 0.3033
+     },
+     "fav team over vs fav ML": {
+      "n": 1619,
+      "phi": 0.2579,
+      "lo": 0.2119,
+      "hi": 0.3028,
+      "pA": 0.5139,
+      "pB": 0.8975,
+      "joint": {
+       "A&B": 0.5003,
+       "A&notB": 0.0136,
+       "notA&B": 0.3972,
+       "notA&notB": 0.0889
+      },
+      "indep": {
+       "A&B": 0.4612,
+       "A&notB": 0.0527,
+       "notA&B": 0.4363,
+       "notA&notB": 0.0498
+      },
+      "lift_B_given_A": 0.0761,
+      "lift_notB_given_notA": 0.0804
+     },
+     "fav team over vs dog covers": {
+      "n": 1590,
+      "phi": -0.5878,
+      "lo": -0.6191,
+      "hi": -0.5547,
+      "pA": 0.5157,
+      "pB": 0.5019,
+      "joint": {
+       "A&B": 0.1119,
+       "A&notB": 0.4038,
+       "notA&B": 0.3899,
+       "notA&notB": 0.0943
+      },
+      "indep": {
+       "A&B": 0.2588,
+       "A&notB": 0.2569,
+       "notA&B": 0.2431,
+       "notA&notB": 0.2412
+      },
+      "lift_B_given_A": -0.2848,
+      "lift_notB_given_notA": -0.3033
+     },
+     "dog team over vs dog covers": {
+      "n": 1580,
+      "phi": 0.4621,
+      "lo": 0.4224,
+      "hi": 0.5001,
+      "pA": 0.4918,
+      "pB": 0.5013,
+      "joint": {
+       "A&B": 0.362,
+       "A&notB": 0.1297,
+       "notA&B": 0.1392,
+       "notA&notB": 0.369
+      },
+      "indep": {
+       "A&B": 0.2465,
+       "A&notB": 0.2453,
+       "notA&B": 0.2548,
+       "notA&notB": 0.2535
+      },
+      "lift_B_given_A": 0.2349,
+      "lift_notB_given_notA": 0.2273
+     },
+     "dog team over vs dog ML": {
+      "n": 1609,
+      "phi": 0.2818,
+      "lo": 0.2362,
+      "hi": 0.3262,
+      "pA": 0.4904,
+      "pB": 0.1019,
+      "joint": {
+       "A&B": 0.0926,
+       "A&notB": 0.3978,
+       "notA&B": 0.0093,
+       "notA&notB": 0.5003
+      },
+      "indep": {
+       "A&B": 0.05,
+       "A&notB": 0.4404,
+       "notA&B": 0.0519,
+       "notA&notB": 0.4577
+      },
+      "lift_B_given_A": 0.0869,
+      "lift_notB_given_notA": 0.0836
+     },
+     "dog team over vs fav covers": {
+      "n": 1580,
+      "phi": -0.4621,
+      "lo": -0.5001,
+      "hi": -0.4224,
+      "pA": 0.4918,
+      "pB": 0.4987,
+      "joint": {
+       "A&B": 0.1297,
+       "A&notB": 0.362,
+       "notA&B": 0.369,
+       "notA&notB": 0.1392
+      },
+      "indep": {
+       "A&B": 0.2453,
+       "A&notB": 0.2465,
+       "notA&B": 0.2535,
+       "notA&notB": 0.2548
+      },
+      "lift_B_given_A": -0.2349,
+      "lift_notB_given_notA": -0.2273
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.5878,
+      "fav team over vs dog covers": 0.4122,
+      "dog team over vs dog covers": 1.4621,
+      "dog team over vs fav covers": 0.5379,
+      "fav team over + fav ML": 1.1685,
+      "dog team over + dog ML": 1.1546
+     }
+    }
+   }
+  },
+  "nfl": {
+   "games": 1346,
+   "all": {
+    "fav team over vs fav covers": {
+     "n": 1290,
+     "phi": 0.4433,
+     "lo": 0.3984,
+     "hi": 0.4861,
+     "pA": 0.4946,
+     "pB": 0.4876,
+     "joint": {
+      "A&B": 0.3519,
+      "A&notB": 0.1426,
+      "notA&B": 0.1357,
+      "notA&notB": 0.3698
+     },
+     "indep": {
+      "A&B": 0.2412,
+      "A&notB": 0.2534,
+      "notA&B": 0.2464,
+      "notA&notB": 0.259
+     },
+     "lift_B_given_A": 0.224,
+     "lift_notB_given_notA": 0.2192
+    },
+    "fav team over vs fav ML": {
+     "n": 1323,
+     "phi": 0.4242,
+     "lo": 0.3789,
+     "hi": 0.4674,
+     "pA": 0.4913,
+     "pB": 0.6674,
+     "joint": {
+      "A&B": 0.4278,
+      "A&notB": 0.0635,
+      "notA&B": 0.2396,
+      "notA&notB": 0.2691
+     },
+     "indep": {
+      "A&B": 0.3279,
+      "A&notB": 0.1634,
+      "notA&B": 0.3395,
+      "notA&notB": 0.1692
+     },
+     "lift_B_given_A": 0.2033,
+     "lift_notB_given_notA": 0.1964
+    },
+    "fav team over vs dog covers": {
+     "n": 1290,
+     "phi": -0.4433,
+     "lo": -0.4861,
+     "hi": -0.3984,
+     "pA": 0.4946,
+     "pB": 0.5124,
+     "joint": {
+      "A&B": 0.1426,
+      "A&notB": 0.3519,
+      "notA&B": 0.3698,
+      "notA&notB": 0.1357
+     },
+     "indep": {
+      "A&B": 0.2534,
+      "A&notB": 0.2412,
+      "notA&B": 0.259,
+      "notA&notB": 0.2464
+     },
+     "lift_B_given_A": -0.224,
+     "lift_notB_given_notA": -0.2192
+    },
+    "dog team over vs dog covers": {
+     "n": 1299,
+     "phi": 0.5242,
+     "lo": 0.4836,
+     "hi": 0.5625,
+     "pA": 0.5058,
+     "pB": 0.5127,
+     "joint": {
+      "A&B": 0.3903,
+      "A&notB": 0.1155,
+      "notA&B": 0.1224,
+      "notA&notB": 0.3718
+     },
+     "indep": {
+      "A&B": 0.2593,
+      "A&notB": 0.2465,
+      "notA&B": 0.2534,
+      "notA&notB": 0.2408
+     },
+     "lift_B_given_A": 0.259,
+     "lift_notB_given_notA": 0.265
+    },
+    "dog team over vs dog ML": {
+     "n": 1332,
+     "phi": 0.425,
+     "lo": 0.3799,
+     "hi": 0.468,
+     "pA": 0.5,
+     "pB": 0.3341,
+     "joint": {
+      "A&B": 0.2673,
+      "A&notB": 0.2327,
+      "notA&B": 0.0668,
+      "notA&notB": 0.4332
+     },
+     "indep": {
+      "A&B": 0.167,
+      "A&notB": 0.333,
+      "notA&B": 0.167,
+      "notA&notB": 0.333
+     },
+     "lift_B_given_A": 0.2005,
+     "lift_notB_given_notA": 0.2005
+    },
+    "dog team over vs fav covers": {
+     "n": 1299,
+     "phi": -0.5242,
+     "lo": -0.5625,
+     "hi": -0.4836,
+     "pA": 0.5058,
+     "pB": 0.4873,
+     "joint": {
+      "A&B": 0.1155,
+      "A&notB": 0.3903,
+      "notA&B": 0.3718,
+      "notA&notB": 0.1224
+     },
+     "indep": {
+      "A&B": 0.2465,
+      "A&notB": 0.2593,
+      "notA&B": 0.2408,
+      "notA&notB": 0.2534
+     },
+     "lift_B_given_A": -0.259,
+     "lift_notB_given_notA": -0.265
+    },
+    "var_ratio": {
+     "fav team over vs fav covers": 1.4433,
+     "fav team over vs dog covers": 0.5567,
+     "dog team over vs dog covers": 1.5242,
+     "dog team over vs fav covers": 0.4758,
+     "fav team over + fav ML": 1.397,
+     "dog team over + dog ML": 1.3737
+    }
+   },
+   "bands": {
+    "-100 to -200": {
+     "fav team over vs fav covers": {
+      "n": 725,
+      "phi": 0.4183,
+      "lo": 0.3564,
+      "hi": 0.4766,
+      "pA": 0.4855,
+      "pB": 0.5034,
+      "joint": {
+       "A&B": 0.349,
+       "A&notB": 0.1366,
+       "notA&B": 0.1545,
+       "notA&notB": 0.36
+      },
+      "indep": {
+       "A&B": 0.2444,
+       "A&notB": 0.2411,
+       "notA&B": 0.259,
+       "notA&notB": 0.2555
+      },
+      "lift_B_given_A": 0.2153,
+      "lift_notB_given_notA": 0.2032
+     },
+     "fav team over vs fav ML": {
+      "n": 746,
+      "phi": 0.4426,
+      "lo": 0.383,
+      "hi": 0.4985,
+      "pA": 0.4786,
+      "pB": 0.5938,
+      "joint": {
+       "A&B": 0.3928,
+       "A&notB": 0.0858,
+       "notA&B": 0.2011,
+       "notA&notB": 0.3204
+      },
+      "indep": {
+       "A&B": 0.2842,
+       "A&notB": 0.1944,
+       "notA&B": 0.3097,
+       "notA&notB": 0.2118
+      },
+      "lift_B_given_A": 0.2269,
+      "lift_notB_given_notA": 0.2082
+     },
+     "fav team over vs dog covers": {
+      "n": 725,
+      "phi": -0.4183,
+      "lo": -0.4766,
+      "hi": -0.3564,
+      "pA": 0.4855,
+      "pB": 0.4966,
+      "joint": {
+       "A&B": 0.1366,
+       "A&notB": 0.349,
+       "notA&B": 0.36,
+       "notA&notB": 0.1545
+      },
+      "indep": {
+       "A&B": 0.2411,
+       "A&notB": 0.2444,
+       "notA&B": 0.2555,
+       "notA&notB": 0.259
+      },
+      "lift_B_given_A": -0.2153,
+      "lift_notB_given_notA": -0.2032
+     },
+     "dog team over vs dog covers": {
+      "n": 731,
+      "phi": 0.5021,
+      "lo": 0.4459,
+      "hi": 0.5545,
+      "pA": 0.5021,
+      "pB": 0.4938,
+      "joint": {
+       "A&B": 0.3735,
+       "A&notB": 0.1286,
+       "notA&B": 0.1204,
+       "notA&notB": 0.3776
+      },
+      "indep": {
+       "A&B": 0.2479,
+       "A&notB": 0.2541,
+       "notA&B": 0.2459,
+       "notA&notB": 0.252
+      },
+      "lift_B_given_A": 0.25,
+      "lift_notB_given_notA": 0.2521
+     },
+     "dog team over vs dog ML": {
+      "n": 752,
+      "phi": 0.4416,
+      "lo": 0.3822,
+      "hi": 0.4974,
+      "pA": 0.4934,
+      "pB": 0.4056,
+      "joint": {
+       "A&B": 0.3085,
+       "A&notB": 0.1848,
+       "notA&B": 0.0971,
+       "notA&notB": 0.4096
+      },
+      "indep": {
+       "A&B": 0.2001,
+       "A&notB": 0.2933,
+       "notA&B": 0.2055,
+       "notA&notB": 0.3012
+      },
+      "lift_B_given_A": 0.2198,
+      "lift_notB_given_notA": 0.214
+     },
+     "dog team over vs fav covers": {
+      "n": 731,
+      "phi": -0.5021,
+      "lo": -0.5545,
+      "hi": -0.4459,
+      "pA": 0.5021,
+      "pB": 0.5062,
+      "joint": {
+       "A&B": 0.1286,
+       "A&notB": 0.3735,
+       "notA&B": 0.3776,
+       "notA&notB": 0.1204
+      },
+      "indep": {
+       "A&B": 0.2541,
+       "A&notB": 0.2479,
+       "notA&B": 0.252,
+       "notA&notB": 0.2459
+      },
+      "lift_B_given_A": -0.25,
+      "lift_notB_given_notA": -0.2521
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.4183,
+      "fav team over vs dog covers": 0.5817,
+      "dog team over vs dog covers": 1.5021,
+      "dog team over vs fav covers": 0.4979,
+      "fav team over + fav ML": 1.4231,
+      "dog team over + dog ML": 1.4351
+     }
+    },
+    "-200 to -400": {
+     "fav team over vs fav covers": {
+      "n": 447,
+      "phi": 0.4464,
+      "lo": 0.3689,
+      "hi": 0.5177,
+      "pA": 0.519,
+      "pB": 0.4541,
+      "joint": {
+       "A&B": 0.3468,
+       "A&notB": 0.1723,
+       "notA&B": 0.1074,
+       "notA&notB": 0.3736
+      },
+      "indep": {
+       "A&B": 0.2357,
+       "A&notB": 0.2833,
+       "notA&B": 0.2184,
+       "notA&notB": 0.2626
+      },
+      "lift_B_given_A": 0.214,
+      "lift_notB_given_notA": 0.2309
+     },
+     "fav team over vs fav ML": {
+      "n": 455,
+      "phi": 0.4471,
+      "lo": 0.3703,
+      "hi": 0.5177,
+      "pA": 0.5231,
+      "pB": 0.7363,
+      "joint": {
+       "A&B": 0.4835,
+       "A&notB": 0.0396,
+       "notA&B": 0.2527,
+       "notA&notB": 0.2242
+      },
+      "indep": {
+       "A&B": 0.3851,
+       "A&notB": 0.138,
+       "notA&B": 0.3511,
+       "notA&notB": 0.1258
+      },
+      "lift_B_given_A": 0.1881,
+      "lift_notB_given_notA": 0.2063
+     },
+     "fav team over vs dog covers": {
+      "n": 447,
+      "phi": -0.4464,
+      "lo": -0.5177,
+      "hi": -0.3689,
+      "pA": 0.519,
+      "pB": 0.5459,
+      "joint": {
+       "A&B": 0.1723,
+       "A&notB": 0.3468,
+       "notA&B": 0.3736,
+       "notA&notB": 0.1074
+      },
+      "indep": {
+       "A&B": 0.2833,
+       "A&notB": 0.2357,
+       "notA&B": 0.2626,
+       "notA&notB": 0.2184
+      },
+      "lift_B_given_A": -0.214,
+      "lift_notB_given_notA": -0.2309
+     },
+     "dog team over vs dog covers": {
+      "n": 449,
+      "phi": 0.5694,
+      "lo": 0.5034,
+      "hi": 0.6288,
+      "pA": 0.5367,
+      "pB": 0.5501,
+      "joint": {
+       "A&B": 0.4365,
+       "A&notB": 0.1002,
+       "notA&B": 0.1136,
+       "notA&notB": 0.3497
+      },
+      "indep": {
+       "A&B": 0.2953,
+       "A&notB": 0.2415,
+       "notA&B": 0.2548,
+       "notA&notB": 0.2084
+      },
+      "lift_B_given_A": 0.2632,
+      "lift_notB_given_notA": 0.3049
+     },
+     "dog team over vs dog ML": {
+      "n": 457,
+      "phi": 0.4458,
+      "lo": 0.3691,
+      "hi": 0.5164,
+      "pA": 0.5361,
+      "pB": 0.2691,
+      "joint": {
+       "A&B": 0.2429,
+       "A&notB": 0.2932,
+       "notA&B": 0.0263,
+       "notA&notB": 0.4376
+      },
+      "indep": {
+       "A&B": 0.1443,
+       "A&notB": 0.3918,
+       "notA&B": 0.1249,
+       "notA&notB": 0.339
+      },
+      "lift_B_given_A": 0.1839,
+      "lift_notB_given_notA": 0.2125
+     },
+     "dog team over vs fav covers": {
+      "n": 449,
+      "phi": -0.5694,
+      "lo": -0.6288,
+      "hi": -0.5034,
+      "pA": 0.5367,
+      "pB": 0.4499,
+      "joint": {
+       "A&B": 0.1002,
+       "A&notB": 0.4365,
+       "notA&B": 0.3497,
+       "notA&notB": 0.1136
+      },
+      "indep": {
+       "A&B": 0.2415,
+       "A&notB": 0.2953,
+       "notA&B": 0.2084,
+       "notA&notB": 0.2548
+      },
+      "lift_B_given_A": -0.2632,
+      "lift_notB_given_notA": -0.3049
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.4464,
+      "fav team over vs dog covers": 0.5536,
+      "dog team over vs dog covers": 1.5694,
+      "dog team over vs fav covers": 0.4306,
+      "fav team over + fav ML": 1.3917,
+      "dog team over + dog ML": 1.3904
+     }
+    },
+    "-400+": {
+     "fav team over vs fav covers": {
+      "n": 118,
+      "phi": 0.6156,
+      "lo": 0.4893,
+      "hi": 0.7166,
+      "pA": 0.4576,
+      "pB": 0.5169,
+      "joint": {
+       "A&B": 0.3898,
+       "A&notB": 0.0678,
+       "notA&B": 0.1271,
+       "notA&notB": 0.4153
+      },
+      "indep": {
+       "A&B": 0.2366,
+       "A&notB": 0.2211,
+       "notA&B": 0.2804,
+       "notA&notB": 0.262
+      },
+      "lift_B_given_A": 0.3349,
+      "lift_notB_given_notA": 0.2826
+     },
+     "fav team over vs fav ML": {
+      "n": 122,
+      "phi": 0.2694,
+      "lo": 0.0963,
+      "hi": 0.4268,
+      "pA": 0.4508,
+      "pB": 0.8607,
+      "joint": {
+       "A&B": 0.4344,
+       "A&notB": 0.0164,
+       "notA&B": 0.4262,
+       "notA&notB": 0.123
+      },
+      "indep": {
+       "A&B": 0.388,
+       "A&notB": 0.0628,
+       "notA&B": 0.4727,
+       "notA&notB": 0.0765
+      },
+      "lift_B_given_A": 0.103,
+      "lift_notB_given_notA": 0.0845
+     },
+     "fav team over vs dog covers": {
+      "n": 118,
+      "phi": -0.6156,
+      "lo": -0.7166,
+      "hi": -0.4893,
+      "pA": 0.4576,
+      "pB": 0.4831,
+      "joint": {
+       "A&B": 0.0678,
+       "A&notB": 0.3898,
+       "notA&B": 0.4153,
+       "notA&notB": 0.1271
+      },
+      "indep": {
+       "A&B": 0.2211,
+       "A&notB": 0.2366,
+       "notA&B": 0.262,
+       "notA&notB": 0.2804
+      },
+      "lift_B_given_A": -0.3349,
+      "lift_notB_given_notA": -0.2826
+     },
+     "dog team over vs dog covers": {
+      "n": 119,
+      "phi": 0.4823,
+      "lo": 0.331,
+      "hi": 0.6094,
+      "pA": 0.4118,
+      "pB": 0.4874,
+      "joint": {
+       "A&B": 0.3193,
+       "A&notB": 0.0924,
+       "notA&B": 0.1681,
+       "notA&notB": 0.4202
+      },
+      "indep": {
+       "A&B": 0.2007,
+       "A&notB": 0.2111,
+       "notA&B": 0.2867,
+       "notA&notB": 0.3015
+      },
+      "lift_B_given_A": 0.2881,
+      "lift_notB_given_notA": 0.2017
+     },
+     "dog team over vs dog ML": {
+      "n": 123,
+      "phi": 0.2921,
+      "lo": 0.1213,
+      "hi": 0.446,
+      "pA": 0.4065,
+      "pB": 0.1382,
+      "joint": {
+       "A&B": 0.1057,
+       "A&notB": 0.3008,
+       "notA&B": 0.0325,
+       "notA&notB": 0.561
+      },
+      "indep": {
+       "A&B": 0.0562,
+       "A&notB": 0.3503,
+       "notA&B": 0.082,
+       "notA&notB": 0.5115
+      },
+      "lift_B_given_A": 0.1218,
+      "lift_notB_given_notA": 0.0834
+     },
+     "dog team over vs fav covers": {
+      "n": 119,
+      "phi": -0.4823,
+      "lo": -0.6094,
+      "hi": -0.331,
+      "pA": 0.4118,
+      "pB": 0.5126,
+      "joint": {
+       "A&B": 0.0924,
+       "A&notB": 0.3193,
+       "notA&B": 0.4202,
+       "notA&notB": 0.1681
+      },
+      "indep": {
+       "A&B": 0.2111,
+       "A&notB": 0.2007,
+       "notA&B": 0.3015,
+       "notA&notB": 0.2867
+      },
+      "lift_B_given_A": -0.2881,
+      "lift_notB_given_notA": -0.2017
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.6156,
+      "fav team over vs dog covers": 0.3844,
+      "dog team over vs dog covers": 1.4822,
+      "dog team over vs fav covers": 0.5178,
+      "fav team over + fav ML": 1.197,
+      "dog team over + dog ML": 1.2006
+     }
+    }
+   }
+  },
+  "nba": {
+   "games": 7317,
+   "all": {
+    "fav team over vs fav covers": {
+     "n": 7135,
+     "phi": 0.4015,
+     "lo": 0.3819,
+     "hi": 0.4208,
+     "pA": 0.5026,
+     "pB": 0.5039,
+     "joint": {
+      "A&B": 0.3536,
+      "A&notB": 0.149,
+      "notA&B": 0.1502,
+      "notA&notB": 0.3472
+     },
+     "indep": {
+      "A&B": 0.2532,
+      "A&notB": 0.2494,
+      "notA&B": 0.2506,
+      "notA&notB": 0.2468
+     },
+     "lift_B_given_A": 0.1997,
+     "lift_notB_given_notA": 0.2018
+    },
+    "fav team over vs fav ML": {
+     "n": 7258,
+     "phi": 0.3919,
+     "lo": 0.3723,
+     "hi": 0.4112,
+     "pA": 0.5029,
+     "pB": 0.6815,
+     "joint": {
+      "A&B": 0.434,
+      "A&notB": 0.0689,
+      "notA&B": 0.2475,
+      "notA&notB": 0.2497
+     },
+     "indep": {
+      "A&B": 0.3427,
+      "A&notB": 0.1602,
+      "notA&B": 0.3388,
+      "notA&notB": 0.1584
+     },
+     "lift_B_given_A": 0.1816,
+     "lift_notB_given_notA": 0.1837
+    },
+    "fav team over vs dog covers": {
+     "n": 7135,
+     "phi": -0.4015,
+     "lo": -0.4208,
+     "hi": -0.3819,
+     "pA": 0.5026,
+     "pB": 0.4961,
+     "joint": {
+      "A&B": 0.149,
+      "A&notB": 0.3536,
+      "notA&B": 0.3472,
+      "notA&notB": 0.1502
+     },
+     "indep": {
+      "A&B": 0.2494,
+      "A&notB": 0.2532,
+      "notA&B": 0.2468,
+      "notA&notB": 0.2506
+     },
+     "lift_B_given_A": -0.1997,
+     "lift_notB_given_notA": -0.2018
+    },
+    "dog team over vs dog covers": {
+     "n": 7129,
+     "phi": 0.4198,
+     "lo": 0.4005,
+     "hi": 0.4387,
+     "pA": 0.5086,
+     "pB": 0.4959,
+     "joint": {
+      "A&B": 0.3571,
+      "A&notB": 0.1515,
+      "notA&B": 0.1387,
+      "notA&notB": 0.3526
+     },
+     "indep": {
+      "A&B": 0.2522,
+      "A&notB": 0.2564,
+      "notA&B": 0.2437,
+      "notA&notB": 0.2477
+     },
+     "lift_B_given_A": 0.2063,
+     "lift_notB_given_notA": 0.2135
+    },
+    "dog team over vs dog ML": {
+     "n": 7252,
+     "phi": 0.3606,
+     "lo": 0.3404,
+     "hi": 0.3804,
+     "pA": 0.5088,
+     "pB": 0.3187,
+     "joint": {
+      "A&B": 0.2461,
+      "A&notB": 0.2627,
+      "notA&B": 0.0725,
+      "notA&notB": 0.4186
+     },
+     "indep": {
+      "A&B": 0.1621,
+      "A&notB": 0.3467,
+      "notA&B": 0.1565,
+      "notA&notB": 0.3347
+     },
+     "lift_B_given_A": 0.1651,
+     "lift_notB_given_notA": 0.171
+    },
+    "dog team over vs fav covers": {
+     "n": 7129,
+     "phi": -0.4198,
+     "lo": -0.4387,
+     "hi": -0.4005,
+     "pA": 0.5086,
+     "pB": 0.5041,
+     "joint": {
+      "A&B": 0.1515,
+      "A&notB": 0.3571,
+      "notA&B": 0.3526,
+      "notA&notB": 0.1387
+     },
+     "indep": {
+      "A&B": 0.2564,
+      "A&notB": 0.2522,
+      "notA&B": 0.2477,
+      "notA&notB": 0.2437
+     },
+     "lift_B_given_A": -0.2063,
+     "lift_notB_given_notA": -0.2135
+    },
+    "var_ratio": {
+     "fav team over vs fav covers": 1.4015,
+     "fav team over vs dog covers": 0.5985,
+     "dog team over vs dog covers": 1.4198,
+     "dog team over vs fav covers": 0.5802,
+     "fav team over + fav ML": 1.366,
+     "dog team over + dog ML": 1.3121
+    }
+   },
+   "bands": {
+    "-100 to -200": {
+     "fav team over vs fav covers": {
+      "n": 3546,
+      "phi": 0.4231,
+      "lo": 0.3957,
+      "hi": 0.4498,
+      "pA": 0.4836,
+      "pB": 0.5062,
+      "joint": {
+       "A&B": 0.3505,
+       "A&notB": 0.1331,
+       "notA&B": 0.1557,
+       "notA&notB": 0.3607
+      },
+      "indep": {
+       "A&B": 0.2448,
+       "A&notB": 0.2388,
+       "notA&B": 0.2614,
+       "notA&notB": 0.255
+      },
+      "lift_B_given_A": 0.2186,
+      "lift_notB_given_notA": 0.2047
+     },
+     "fav team over vs fav ML": {
+      "n": 3610,
+      "phi": 0.4218,
+      "lo": 0.3946,
+      "hi": 0.4482,
+      "pA": 0.4831,
+      "pB": 0.5886,
+      "joint": {
+       "A&B": 0.3881,
+       "A&notB": 0.095,
+       "notA&B": 0.2006,
+       "notA&notB": 0.3163
+      },
+      "indep": {
+       "A&B": 0.2844,
+       "A&notB": 0.1987,
+       "notA&B": 0.3043,
+       "notA&notB": 0.2126
+      },
+      "lift_B_given_A": 0.2147,
+      "lift_notB_given_notA": 0.2006
+     },
+     "fav team over vs dog covers": {
+      "n": 3546,
+      "phi": -0.4231,
+      "lo": -0.4498,
+      "hi": -0.3957,
+      "pA": 0.4836,
+      "pB": 0.4938,
+      "joint": {
+       "A&B": 0.1331,
+       "A&notB": 0.3505,
+       "notA&B": 0.3607,
+       "notA&notB": 0.1557
+      },
+      "indep": {
+       "A&B": 0.2388,
+       "A&notB": 0.2448,
+       "notA&B": 0.255,
+       "notA&notB": 0.2614
+      },
+      "lift_B_given_A": -0.2186,
+      "lift_notB_given_notA": -0.2047
+     },
+     "dog team over vs dog covers": {
+      "n": 3533,
+      "phi": 0.4232,
+      "lo": 0.3958,
+      "hi": 0.4499,
+      "pA": 0.5027,
+      "pB": 0.4945,
+      "joint": {
+       "A&B": 0.3544,
+       "A&notB": 0.1483,
+       "notA&B": 0.1401,
+       "notA&notB": 0.3572
+      },
+      "indep": {
+       "A&B": 0.2486,
+       "A&notB": 0.2541,
+       "notA&B": 0.2459,
+       "notA&notB": 0.2514
+      },
+      "lift_B_given_A": 0.2105,
+      "lift_notB_given_notA": 0.2128
+     },
+     "dog team over vs dog ML": {
+      "n": 3597,
+      "phi": 0.4042,
+      "lo": 0.3765,
+      "hi": 0.4312,
+      "pA": 0.5018,
+      "pB": 0.4123,
+      "joint": {
+       "A&B": 0.3064,
+       "A&notB": 0.1954,
+       "notA&B": 0.1059,
+       "notA&notB": 0.3923
+      },
+      "indep": {
+       "A&B": 0.2069,
+       "A&notB": 0.2949,
+       "notA&B": 0.2054,
+       "notA&notB": 0.2928
+      },
+      "lift_B_given_A": 0.1982,
+      "lift_notB_given_notA": 0.1997
+     },
+     "dog team over vs fav covers": {
+      "n": 3533,
+      "phi": -0.4232,
+      "lo": -0.4499,
+      "hi": -0.3958,
+      "pA": 0.5027,
+      "pB": 0.5055,
+      "joint": {
+       "A&B": 0.1483,
+       "A&notB": 0.3544,
+       "notA&B": 0.3572,
+       "notA&notB": 0.1401
+      },
+      "indep": {
+       "A&B": 0.2541,
+       "A&notB": 0.2486,
+       "notA&B": 0.2514,
+       "notA&notB": 0.2459
+      },
+      "lift_B_given_A": -0.2105,
+      "lift_notB_given_notA": -0.2128
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.4231,
+      "fav team over vs dog covers": 0.5769,
+      "dog team over vs dog covers": 1.4232,
+      "dog team over vs fav covers": 0.5768,
+      "fav team over + fav ML": 1.4139,
+      "dog team over + dog ML": 1.3989
+     }
+    },
+    "-200 to -400": {
+     "fav team over vs fav covers": {
+      "n": 2304,
+      "phi": 0.3943,
+      "lo": 0.3593,
+      "hi": 0.4283,
+      "pA": 0.5117,
+      "pB": 0.4978,
+      "joint": {
+       "A&B": 0.3533,
+       "A&notB": 0.1584,
+       "notA&B": 0.1445,
+       "notA&notB": 0.3438
+      },
+      "indep": {
+       "A&B": 0.2547,
+       "A&notB": 0.257,
+       "notA&B": 0.2431,
+       "notA&notB": 0.2452
+      },
+      "lift_B_given_A": 0.1926,
+      "lift_notB_given_notA": 0.2018
+     },
+     "fav team over vs fav ML": {
+      "n": 2346,
+      "phi": 0.39,
+      "lo": 0.3551,
+      "hi": 0.4238,
+      "pA": 0.5141,
+      "pB": 0.7255,
+      "joint": {
+       "A&B": 0.4599,
+       "A&notB": 0.0541,
+       "notA&B": 0.2656,
+       "notA&notB": 0.2204
+      },
+      "indep": {
+       "A&B": 0.373,
+       "A&notB": 0.1411,
+       "notA&B": 0.3525,
+       "notA&notB": 0.1334
+      },
+      "lift_B_given_A": 0.1692,
+      "lift_notB_given_notA": 0.179
+     },
+     "fav team over vs dog covers": {
+      "n": 2304,
+      "phi": -0.3943,
+      "lo": -0.4283,
+      "hi": -0.3593,
+      "pA": 0.5117,
+      "pB": 0.5022,
+      "joint": {
+       "A&B": 0.1584,
+       "A&notB": 0.3533,
+       "notA&B": 0.3437,
+       "notA&notB": 0.1445
+      },
+      "indep": {
+       "A&B": 0.257,
+       "A&notB": 0.2547,
+       "notA&B": 0.2452,
+       "notA&notB": 0.2431
+      },
+      "lift_B_given_A": -0.1926,
+      "lift_notB_given_notA": -0.2018
+     },
+     "dog team over vs dog covers": {
+      "n": 2310,
+      "phi": 0.4183,
+      "lo": 0.3841,
+      "hi": 0.4514,
+      "pA": 0.5169,
+      "pB": 0.5013,
+      "joint": {
+       "A&B": 0.3636,
+       "A&notB": 0.1532,
+       "notA&B": 0.1377,
+       "notA&notB": 0.3455
+      },
+      "indep": {
+       "A&B": 0.2591,
+       "A&notB": 0.2578,
+       "notA&B": 0.2422,
+       "notA&notB": 0.2409
+      },
+      "lift_B_given_A": 0.2022,
+      "lift_notB_given_notA": 0.2164
+     },
+     "dog team over vs dog ML": {
+      "n": 2352,
+      "phi": 0.3616,
+      "lo": 0.3259,
+      "hi": 0.3962,
+      "pA": 0.5191,
+      "pB": 0.2747,
+      "joint": {
+       "A&B": 0.2232,
+       "A&notB": 0.2959,
+       "notA&B": 0.0514,
+       "notA&notB": 0.4294
+      },
+      "indep": {
+       "A&B": 0.1426,
+       "A&notB": 0.3765,
+       "notA&B": 0.1321,
+       "notA&notB": 0.3488
+      },
+      "lift_B_given_A": 0.1553,
+      "lift_notB_given_notA": 0.1677
+     },
+     "dog team over vs fav covers": {
+      "n": 2310,
+      "phi": -0.4183,
+      "lo": -0.4514,
+      "hi": -0.3841,
+      "pA": 0.5169,
+      "pB": 0.4987,
+      "joint": {
+       "A&B": 0.1532,
+       "A&notB": 0.3636,
+       "notA&B": 0.3455,
+       "notA&notB": 0.1377
+      },
+      "indep": {
+       "A&B": 0.2578,
+       "A&notB": 0.2591,
+       "notA&B": 0.2409,
+       "notA&notB": 0.2422
+      },
+      "lift_B_given_A": -0.2022,
+      "lift_notB_given_notA": -0.2164
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.3943,
+      "fav team over vs dog covers": 0.6057,
+      "dog team over vs dog covers": 1.4183,
+      "dog team over vs fav covers": 0.5817,
+      "fav team over + fav ML": 1.3484,
+      "dog team over + dog ML": 1.3199
+     }
+    },
+    "-400+": {
+     "fav team over vs fav covers": {
+      "n": 1285,
+      "phi": 0.357,
+      "lo": 0.3084,
+      "hi": 0.4038,
+      "pA": 0.5385,
+      "pB": 0.5082,
+      "joint": {
+       "A&B": 0.3626,
+       "A&notB": 0.1759,
+       "notA&B": 0.1455,
+       "notA&notB": 0.316
+      },
+      "indep": {
+       "A&B": 0.2737,
+       "A&notB": 0.2649,
+       "notA&B": 0.2345,
+       "notA&notB": 0.227
+      },
+      "lift_B_given_A": 0.1652,
+      "lift_notB_given_notA": 0.1928
+     },
+     "fav team over vs fav ML": {
+      "n": 1302,
+      "phi": 0.3031,
+      "lo": 0.2529,
+      "hi": 0.3516,
+      "pA": 0.5376,
+      "pB": 0.8594,
+      "joint": {
+       "A&B": 0.5146,
+       "A&notB": 0.023,
+       "notA&B": 0.3449,
+       "notA&notB": 0.1175
+      },
+      "indep": {
+       "A&B": 0.4621,
+       "A&notB": 0.0756,
+       "notA&B": 0.3974,
+       "notA&notB": 0.065
+      },
+      "lift_B_given_A": 0.0977,
+      "lift_notB_given_notA": 0.1136
+     },
+     "fav team over vs dog covers": {
+      "n": 1285,
+      "phi": -0.357,
+      "lo": -0.4038,
+      "hi": -0.3084,
+      "pA": 0.5385,
+      "pB": 0.4918,
+      "joint": {
+       "A&B": 0.1759,
+       "A&notB": 0.3626,
+       "notA&B": 0.316,
+       "notA&notB": 0.1455
+      },
+      "indep": {
+       "A&B": 0.2649,
+       "A&notB": 0.2737,
+       "notA&B": 0.227,
+       "notA&notB": 0.2345
+      },
+      "lift_B_given_A": -0.1652,
+      "lift_notB_given_notA": -0.1928
+     },
+     "dog team over vs dog covers": {
+      "n": 1286,
+      "phi": 0.4127,
+      "lo": 0.3663,
+      "hi": 0.4571,
+      "pA": 0.5101,
+      "pB": 0.4899,
+      "joint": {
+       "A&B": 0.353,
+       "A&notB": 0.1571,
+       "notA&B": 0.1369,
+       "notA&notB": 0.353
+      },
+      "indep": {
+       "A&B": 0.2499,
+       "A&notB": 0.2602,
+       "notA&B": 0.24,
+       "notA&notB": 0.2499
+      },
+      "lift_B_given_A": 0.2022,
+      "lift_notB_given_notA": 0.2105
+     },
+     "dog team over vs dog ML": {
+      "n": 1303,
+      "phi": 0.289,
+      "lo": 0.2384,
+      "hi": 0.338,
+      "pA": 0.5096,
+      "pB": 0.1397,
+      "joint": {
+       "A&B": 0.1213,
+       "A&notB": 0.3883,
+       "notA&B": 0.0184,
+       "notA&notB": 0.472
+      },
+      "indep": {
+       "A&B": 0.0712,
+       "A&notB": 0.4384,
+       "notA&B": 0.0685,
+       "notA&notB": 0.4219
+      },
+      "lift_B_given_A": 0.0983,
+      "lift_notB_given_notA": 0.1021
+     },
+     "dog team over vs fav covers": {
+      "n": 1286,
+      "phi": -0.4127,
+      "lo": -0.4571,
+      "hi": -0.3663,
+      "pA": 0.5101,
+      "pB": 0.5101,
+      "joint": {
+       "A&B": 0.1571,
+       "A&notB": 0.353,
+       "notA&B": 0.353,
+       "notA&notB": 0.1369
+      },
+      "indep": {
+       "A&B": 0.2602,
+       "A&notB": 0.2499,
+       "notA&B": 0.2499,
+       "notA&notB": 0.24
+      },
+      "lift_B_given_A": -0.2022,
+      "lift_notB_given_notA": -0.2105
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.357,
+      "fav team over vs dog covers": 0.643,
+      "dog team over vs dog covers": 1.4127,
+      "dog team over vs fav covers": 0.5873,
+      "fav team over + fav ML": 1.2112,
+      "dog team over + dog ML": 1.2122
+     }
+    }
+   }
+  },
+  "nhl": {
+   "games": 7698,
+   "all": {
+    "fav team over vs fav covers": {
+     "n": 7175,
+     "phi": 0.6092,
+     "lo": 0.5945,
+     "hi": 0.6236,
+     "pA": 0.4332,
+     "pB": 0.3926,
+     "joint": {
+      "A&B": 0.3175,
+      "A&notB": 0.1157,
+      "notA&B": 0.0751,
+      "notA&notB": 0.4917
+     },
+     "indep": {
+      "A&B": 0.1701,
+      "A&notB": 0.2631,
+      "notA&B": 0.2225,
+      "notA&notB": 0.3443
+     },
+     "lift_B_given_A": 0.3403,
+     "lift_notB_given_notA": 0.2601
+    },
+    "fav team over vs fav ML": {
+     "n": 7175,
+     "phi": 0.5658,
+     "lo": 0.5499,
+     "hi": 0.5813,
+     "pA": 0.4332,
+     "pB": 0.598,
+     "joint": {
+      "A&B": 0.3965,
+      "A&notB": 0.0367,
+      "notA&B": 0.2015,
+      "notA&notB": 0.3653
+     },
+     "indep": {
+      "A&B": 0.2591,
+      "A&notB": 0.1741,
+      "notA&B": 0.339,
+      "notA&notB": 0.2278
+     },
+     "lift_B_given_A": 0.3173,
+     "lift_notB_given_notA": 0.2425
+    },
+    "fav team over vs dog covers": {
+     "n": 7175,
+     "phi": -0.6092,
+     "lo": -0.6236,
+     "hi": -0.5945,
+     "pA": 0.4332,
+     "pB": 0.6074,
+     "joint": {
+      "A&B": 0.1157,
+      "A&notB": 0.3175,
+      "notA&B": 0.4917,
+      "notA&notB": 0.0751
+     },
+     "indep": {
+      "A&B": 0.2631,
+      "A&notB": 0.1701,
+      "notA&B": 0.3443,
+      "notA&notB": 0.2225
+     },
+     "lift_B_given_A": -0.3403,
+     "lift_notB_given_notA": -0.2601
+    },
+    "dog team over vs dog covers": {
+     "n": 7262,
+     "phi": 0.5457,
+     "lo": 0.5294,
+     "hi": 0.5617,
+     "pA": 0.5486,
+     "pB": 0.5985,
+     "joint": {
+      "A&B": 0.4614,
+      "A&notB": 0.0872,
+      "notA&B": 0.137,
+      "notA&notB": 0.3144
+     },
+     "indep": {
+      "A&B": 0.3283,
+      "A&notB": 0.2203,
+      "notA&B": 0.2701,
+      "notA&notB": 0.1813
+     },
+     "lift_B_given_A": 0.2427,
+     "lift_notB_given_notA": 0.2949
+    },
+    "dog team over vs dog ML": {
+     "n": 7262,
+     "phi": 0.5797,
+     "lo": 0.5642,
+     "hi": 0.5948,
+     "pA": 0.5486,
+     "pB": 0.3962,
+     "joint": {
+      "A&B": 0.3584,
+      "A&notB": 0.1902,
+      "notA&B": 0.0377,
+      "notA&notB": 0.4137
+     },
+     "indep": {
+      "A&B": 0.2173,
+      "A&notB": 0.3313,
+      "notA&B": 0.1788,
+      "notA&notB": 0.2726
+     },
+     "lift_B_given_A": 0.2572,
+     "lift_notB_given_notA": 0.3126
+    },
+    "dog team over vs fav covers": {
+     "n": 7262,
+     "phi": -0.5457,
+     "lo": -0.5617,
+     "hi": -0.5294,
+     "pA": 0.5486,
+     "pB": 0.4015,
+     "joint": {
+      "A&B": 0.0872,
+      "A&notB": 0.4614,
+      "notA&B": 0.3144,
+      "notA&notB": 0.137
+     },
+     "indep": {
+      "A&B": 0.2203,
+      "A&notB": 0.3283,
+      "notA&B": 0.1813,
+      "notA&notB": 0.2701
+     },
+     "lift_B_given_A": -0.2427,
+     "lift_notB_given_notA": -0.2949
+    },
+    "var_ratio": {
+     "fav team over vs fav covers": 1.6092,
+     "fav team over vs dog covers": 0.3908,
+     "dog team over vs dog covers": 1.5457,
+     "dog team over vs fav covers": 0.4543,
+     "fav team over + fav ML": 1.5519,
+     "dog team over + dog ML": 1.5493
+    }
+   },
+   "bands": {
+    "-100 to -200": {
+     "fav team over vs fav covers": {
+      "n": 5855,
+      "phi": 0.6064,
+      "lo": 0.59,
+      "hi": 0.6224,
+      "pA": 0.4193,
+      "pB": 0.374,
+      "joint": {
+       "A&B": 0.3016,
+       "A&notB": 0.1177,
+       "notA&B": 0.0724,
+       "notA&notB": 0.5083
+      },
+      "indep": {
+       "A&B": 0.1568,
+       "A&notB": 0.2625,
+       "notA&B": 0.2172,
+       "notA&notB": 0.3635
+      },
+      "lift_B_given_A": 0.3453,
+      "lift_notB_given_notA": 0.2493
+     },
+     "fav team over vs fav ML": {
+      "n": 5855,
+      "phi": 0.5697,
+      "lo": 0.5521,
+      "hi": 0.5868,
+      "pA": 0.4193,
+      "pB": 0.5722,
+      "joint": {
+       "A&B": 0.379,
+       "A&notB": 0.0403,
+       "notA&B": 0.1932,
+       "notA&notB": 0.3875
+      },
+      "indep": {
+       "A&B": 0.2399,
+       "A&notB": 0.1794,
+       "notA&B": 0.3323,
+       "notA&notB": 0.2484
+      },
+      "lift_B_given_A": 0.3317,
+      "lift_notB_given_notA": 0.2395
+     },
+     "fav team over vs dog covers": {
+      "n": 5855,
+      "phi": -0.6064,
+      "lo": -0.6224,
+      "hi": -0.59,
+      "pA": 0.4193,
+      "pB": 0.626,
+      "joint": {
+       "A&B": 0.1177,
+       "A&notB": 0.3016,
+       "notA&B": 0.5083,
+       "notA&notB": 0.0724
+      },
+      "indep": {
+       "A&B": 0.2625,
+       "A&notB": 0.1568,
+       "notA&B": 0.3635,
+       "notA&notB": 0.2172
+      },
+      "lift_B_given_A": -0.3453,
+      "lift_notB_given_notA": -0.2493
+     },
+     "dog team over vs dog covers": {
+      "n": 5904,
+      "phi": 0.5525,
+      "lo": 0.5346,
+      "hi": 0.57,
+      "pA": 0.5659,
+      "pB": 0.6179,
+      "joint": {
+       "A&B": 0.4827,
+       "A&notB": 0.0832,
+       "notA&B": 0.1352,
+       "notA&notB": 0.2989
+      },
+      "indep": {
+       "A&B": 0.3497,
+       "A&notB": 0.2162,
+       "notA&B": 0.2682,
+       "notA&notB": 0.1659
+      },
+      "lift_B_given_A": 0.2352,
+      "lift_notB_given_notA": 0.3065
+     },
+     "dog team over vs dog ML": {
+      "n": 5904,
+      "phi": 0.5838,
+      "lo": 0.5667,
+      "hi": 0.6004,
+      "pA": 0.5659,
+      "pB": 0.4229,
+      "joint": {
+       "A&B": 0.3823,
+       "A&notB": 0.1836,
+       "notA&B": 0.0407,
+       "notA&notB": 0.3935
+      },
+      "indep": {
+       "A&B": 0.2393,
+       "A&notB": 0.3266,
+       "notA&B": 0.1836,
+       "notA&notB": 0.2505
+      },
+      "lift_B_given_A": 0.2526,
+      "lift_notB_given_notA": 0.3293
+     },
+     "dog team over vs fav covers": {
+      "n": 5904,
+      "phi": -0.5525,
+      "lo": -0.57,
+      "hi": -0.5346,
+      "pA": 0.5659,
+      "pB": 0.3821,
+      "joint": {
+       "A&B": 0.0832,
+       "A&notB": 0.4827,
+       "notA&B": 0.2989,
+       "notA&notB": 0.1352
+      },
+      "indep": {
+       "A&B": 0.2162,
+       "A&notB": 0.3497,
+       "notA&B": 0.1659,
+       "notA&notB": 0.2682
+      },
+      "lift_B_given_A": -0.2352,
+      "lift_notB_given_notA": -0.3065
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.6063,
+      "fav team over vs dog covers": 0.3937,
+      "dog team over vs dog covers": 1.5524,
+      "dog team over vs fav covers": 0.4476,
+      "fav team over + fav ML": 1.5655,
+      "dog team over + dog ML": 1.5728
+     }
+    },
+    "-200 to -400": {
+     "fav team over vs fav covers": {
+      "n": 1278,
+      "phi": 0.6126,
+      "lo": 0.5771,
+      "hi": 0.6457,
+      "pA": 0.4984,
+      "pB": 0.4734,
+      "joint": {
+       "A&B": 0.3889,
+       "A&notB": 0.1095,
+       "notA&B": 0.0845,
+       "notA&notB": 0.4171
+      },
+      "indep": {
+       "A&B": 0.236,
+       "A&notB": 0.2625,
+       "notA&B": 0.2374,
+       "notA&notB": 0.2641
+      },
+      "lift_B_given_A": 0.3068,
+      "lift_notB_given_notA": 0.3049
+     },
+     "fav team over vs fav ML": {
+      "n": 1278,
+      "phi": 0.5432,
+      "lo": 0.5033,
+      "hi": 0.5807,
+      "pA": 0.4984,
+      "pB": 0.7105,
+      "joint": {
+       "A&B": 0.4773,
+       "A&notB": 0.0211,
+       "notA&B": 0.2332,
+       "notA&notB": 0.2684
+      },
+      "indep": {
+       "A&B": 0.3541,
+       "A&notB": 0.1443,
+       "notA&B": 0.3564,
+       "notA&notB": 0.1452
+      },
+      "lift_B_given_A": 0.2471,
+      "lift_notB_given_notA": 0.2456
+     },
+     "fav team over vs dog covers": {
+      "n": 1278,
+      "phi": -0.6126,
+      "lo": -0.6457,
+      "hi": -0.5771,
+      "pA": 0.4984,
+      "pB": 0.5266,
+      "joint": {
+       "A&B": 0.1095,
+       "A&notB": 0.3889,
+       "notA&B": 0.4171,
+       "notA&notB": 0.0845
+      },
+      "indep": {
+       "A&B": 0.2625,
+       "A&notB": 0.236,
+       "notA&B": 0.2641,
+       "notA&notB": 0.2374
+      },
+      "lift_B_given_A": -0.3068,
+      "lift_notB_given_notA": -0.3049
+     },
+     "dog team over vs dog covers": {
+      "n": 1318,
+      "phi": 0.4969,
+      "lo": 0.4551,
+      "hi": 0.5365,
+      "pA": 0.4772,
+      "pB": 0.5159,
+      "joint": {
+       "A&B": 0.3703,
+       "A&notB": 0.107,
+       "notA&B": 0.1457,
+       "notA&notB": 0.3771
+      },
+      "indep": {
+       "A&B": 0.2462,
+       "A&notB": 0.231,
+       "notA&B": 0.2697,
+       "notA&notB": 0.2531
+      },
+      "lift_B_given_A": 0.2599,
+      "lift_notB_given_notA": 0.2373
+     },
+     "dog team over vs dog ML": {
+      "n": 1318,
+      "phi": 0.5416,
+      "lo": 0.5023,
+      "hi": 0.5786,
+      "pA": 0.4772,
+      "pB": 0.2822,
+      "joint": {
+       "A&B": 0.2564,
+       "A&notB": 0.2208,
+       "notA&B": 0.0258,
+       "notA&notB": 0.497
+      },
+      "indep": {
+       "A&B": 0.1347,
+       "A&notB": 0.3425,
+       "notA&B": 0.1475,
+       "notA&notB": 0.3752
+      },
+      "lift_B_given_A": 0.2551,
+      "lift_notB_given_notA": 0.2329
+     },
+     "dog team over vs fav covers": {
+      "n": 1318,
+      "phi": -0.4969,
+      "lo": -0.5365,
+      "hi": -0.4551,
+      "pA": 0.4772,
+      "pB": 0.4841,
+      "joint": {
+       "A&B": 0.107,
+       "A&notB": 0.3703,
+       "notA&B": 0.3771,
+       "notA&notB": 0.1457
+      },
+      "indep": {
+       "A&B": 0.231,
+       "A&notB": 0.2462,
+       "notA&B": 0.2531,
+       "notA&notB": 0.2697
+      },
+      "lift_B_given_A": -0.2599,
+      "lift_notB_given_notA": -0.2373
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.6126,
+      "fav team over vs dog covers": 0.3874,
+      "dog team over vs dog covers": 1.4969,
+      "dog team over vs fav covers": 0.5031,
+      "fav team over + fav ML": 1.4896,
+      "dog team over + dog ML": 1.484
+     }
+    },
+    "-400+": {
+     "fav team over vs fav covers": {
+      "n": 42,
+      "phi": 0.6498,
+      "lo": 0.431,
+      "hi": 0.7964,
+      "pA": 0.381,
+      "pB": 0.5238,
+      "joint": {
+       "A&B": 0.3571,
+       "A&notB": 0.0238,
+       "notA&B": 0.1667,
+       "notA&notB": 0.4524
+      },
+      "indep": {
+       "A&B": 0.1995,
+       "A&notB": 0.1814,
+       "notA&B": 0.3243,
+       "notA&notB": 0.2948
+      },
+      "lift_B_given_A": 0.4137,
+      "lift_notB_given_notA": 0.2546
+     },
+     "fav team over vs fav ML": {
+      "n": 42,
+      "phi": 0.4097,
+      "lo": 0.1208,
+      "hi": 0.6346,
+      "pA": 0.381,
+      "pB": 0.7857,
+      "joint": {
+       "A&B": 0.381,
+       "A&notB": 0.0,
+       "notA&B": 0.4048,
+       "notA&notB": 0.2143
+      },
+      "indep": {
+       "A&B": 0.2993,
+       "A&notB": 0.0816,
+       "notA&B": 0.4864,
+       "notA&notB": 0.1327
+      },
+      "lift_B_given_A": 0.2143,
+      "lift_notB_given_notA": 0.1319
+     },
+     "fav team over vs dog covers": {
+      "n": 42,
+      "phi": -0.6498,
+      "lo": -0.7964,
+      "hi": -0.431,
+      "pA": 0.381,
+      "pB": 0.4762,
+      "joint": {
+       "A&B": 0.0238,
+       "A&notB": 0.3571,
+       "notA&B": 0.4524,
+       "notA&notB": 0.1667
+      },
+      "indep": {
+       "A&B": 0.1814,
+       "A&notB": 0.1995,
+       "notA&B": 0.2948,
+       "notA&notB": 0.3243
+      },
+      "lift_B_given_A": -0.4137,
+      "lift_notB_given_notA": -0.2546
+     },
+     "dog team over vs dog covers": {
+      "n": 40,
+      "phi": 0.7059,
+      "lo": 0.5055,
+      "hi": 0.834,
+      "pA": 0.35,
+      "pB": 0.45,
+      "joint": {
+       "A&B": 0.325,
+       "A&notB": 0.025,
+       "notA&B": 0.125,
+       "notA&notB": 0.525
+      },
+      "indep": {
+       "A&B": 0.1575,
+       "A&notB": 0.1925,
+       "notA&B": 0.2925,
+       "notA&notB": 0.3575
+      },
+      "lift_B_given_A": 0.4786,
+      "lift_notB_given_notA": 0.2577
+     },
+     "dog team over vs dog ML": {
+      "n": 40,
+      "phi": 0.6814,
+      "lo": 0.4695,
+      "hi": 0.819,
+      "pA": 0.35,
+      "pB": 0.2,
+      "joint": {
+       "A&B": 0.2,
+       "A&notB": 0.15,
+       "notA&B": 0.0,
+       "notA&notB": 0.65
+      },
+      "indep": {
+       "A&B": 0.07,
+       "A&notB": 0.28,
+       "notA&B": 0.13,
+       "notA&notB": 0.52
+      },
+      "lift_B_given_A": 0.3714,
+      "lift_notB_given_notA": 0.2
+     },
+     "dog team over vs fav covers": {
+      "n": 40,
+      "phi": -0.7059,
+      "lo": -0.834,
+      "hi": -0.5055,
+      "pA": 0.35,
+      "pB": 0.55,
+      "joint": {
+       "A&B": 0.025,
+       "A&notB": 0.325,
+       "notA&B": 0.525,
+       "notA&notB": 0.125
+      },
+      "indep": {
+       "A&B": 0.1925,
+       "A&notB": 0.1575,
+       "notA&B": 0.3575,
+       "notA&notB": 0.2925
+      },
+      "lift_B_given_A": -0.4786,
+      "lift_notB_given_notA": -0.2577
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.6495,
+      "fav team over vs dog covers": 0.3505,
+      "dog team over vs dog covers": 1.7053,
+      "dog team over vs fav covers": 0.2947,
+      "fav team over + fav ML": 1.3324,
+      "dog team over + dog ML": 1.5041
+     }
+    }
+   }
+  },
+  "cbb": {
+   "games": 25770,
+   "all": {
+    "fav team over vs fav covers": {
+     "n": 25052,
+     "phi": 0.3758,
+     "lo": 0.3652,
+     "hi": 0.3864,
+     "pA": 0.5086,
+     "pB": 0.4937,
+     "joint": {
+      "A&B": 0.345,
+      "A&notB": 0.1635,
+      "notA&B": 0.1487,
+      "notA&notB": 0.3427
+     },
+     "indep": {
+      "A&B": 0.2511,
+      "A&notB": 0.2575,
+      "notA&B": 0.2426,
+      "notA&notB": 0.2488
+     },
+     "lift_B_given_A": 0.1847,
+     "lift_notB_given_notA": 0.1912
+    },
+    "fav team over vs fav ML": {
+     "n": 25519,
+     "phi": 0.3253,
+     "lo": 0.3143,
+     "hi": 0.3363,
+     "pA": 0.5082,
+     "pB": 0.7119,
+     "joint": {
+      "A&B": 0.4354,
+      "A&notB": 0.0727,
+      "notA&B": 0.2765,
+      "notA&notB": 0.2153
+     },
+     "indep": {
+      "A&B": 0.3618,
+      "A&notB": 0.1464,
+      "notA&B": 0.3502,
+      "notA&notB": 0.1417
+     },
+     "lift_B_given_A": 0.1449,
+     "lift_notB_given_notA": 0.1498
+    },
+    "fav team over vs dog covers": {
+     "n": 25052,
+     "phi": -0.3758,
+     "lo": -0.3864,
+     "hi": -0.3652,
+     "pA": 0.5086,
+     "pB": 0.5063,
+     "joint": {
+      "A&B": 0.1635,
+      "A&notB": 0.345,
+      "notA&B": 0.3427,
+      "notA&notB": 0.1487
+     },
+     "indep": {
+      "A&B": 0.2575,
+      "A&notB": 0.2511,
+      "notA&B": 0.2488,
+      "notA&notB": 0.2426
+     },
+     "lift_B_given_A": -0.1847,
+     "lift_notB_given_notA": -0.1912
+    },
+    "dog team over vs dog covers": {
+     "n": 25037,
+     "phi": 0.4128,
+     "lo": 0.4025,
+     "hi": 0.423,
+     "pA": 0.51,
+     "pB": 0.5065,
+     "joint": {
+      "A&B": 0.3615,
+      "A&notB": 0.1485,
+      "notA&B": 0.145,
+      "notA&notB": 0.345
+     },
+     "indep": {
+      "A&B": 0.2583,
+      "A&notB": 0.2517,
+      "notA&B": 0.2482,
+      "notA&notB": 0.2418
+     },
+     "lift_B_given_A": 0.2023,
+     "lift_notB_given_notA": 0.2106
+    },
+    "dog team over vs dog ML": {
+     "n": 25504,
+     "phi": 0.3501,
+     "lo": 0.3393,
+     "hi": 0.3608,
+     "pA": 0.5096,
+     "pB": 0.289,
+     "joint": {
+      "A&B": 0.2266,
+      "A&notB": 0.283,
+      "notA&B": 0.0624,
+      "notA&notB": 0.428
+     },
+     "indep": {
+      "A&B": 0.1473,
+      "A&notB": 0.3623,
+      "notA&B": 0.1417,
+      "notA&notB": 0.3487
+     },
+     "lift_B_given_A": 0.1557,
+     "lift_notB_given_notA": 0.1618
+    },
+    "dog team over vs fav covers": {
+     "n": 25037,
+     "phi": -0.4128,
+     "lo": -0.423,
+     "hi": -0.4025,
+     "pA": 0.51,
+     "pB": 0.4935,
+     "joint": {
+      "A&B": 0.1485,
+      "A&notB": 0.3615,
+      "notA&B": 0.345,
+      "notA&notB": 0.145
+     },
+     "indep": {
+      "A&B": 0.2517,
+      "A&notB": 0.2583,
+      "notA&B": 0.2418,
+      "notA&notB": 0.2482
+     },
+     "lift_B_given_A": -0.2023,
+     "lift_notB_given_notA": -0.2106
+    },
+    "var_ratio": {
+     "fav team over vs fav covers": 1.3758,
+     "fav team over vs dog covers": 0.6242,
+     "dog team over vs dog covers": 1.4128,
+     "dog team over vs fav covers": 0.5872,
+     "fav team over + fav ML": 1.3077,
+     "dog team over + dog ML": 1.2853
+    }
+   },
+   "bands": {
+    "-100 to -200": {
+     "fav team over vs fav covers": {
+      "n": 11322,
+      "phi": 0.3817,
+      "lo": 0.3659,
+      "hi": 0.3973,
+      "pA": 0.4979,
+      "pB": 0.4936,
+      "joint": {
+       "A&B": 0.3412,
+       "A&notB": 0.1567,
+       "notA&B": 0.1524,
+       "notA&notB": 0.3497
+      },
+      "indep": {
+       "A&B": 0.2458,
+       "A&notB": 0.2521,
+       "notA&B": 0.2479,
+       "notA&notB": 0.2543
+      },
+      "lift_B_given_A": 0.1917,
+      "lift_notB_given_notA": 0.19
+     },
+     "fav team over vs fav ML": {
+      "n": 11545,
+      "phi": 0.3719,
+      "lo": 0.3561,
+      "hi": 0.3875,
+      "pA": 0.4972,
+      "pB": 0.5804,
+      "joint": {
+       "A&B": 0.3803,
+       "A&notB": 0.1168,
+       "notA&B": 0.2001,
+       "notA&notB": 0.3027
+      },
+      "indep": {
+       "A&B": 0.2886,
+       "A&notB": 0.2086,
+       "notA&B": 0.2918,
+       "notA&notB": 0.211
+      },
+      "lift_B_given_A": 0.1846,
+      "lift_notB_given_notA": 0.1825
+     },
+     "fav team over vs dog covers": {
+      "n": 11322,
+      "phi": -0.3817,
+      "lo": -0.3973,
+      "hi": -0.3659,
+      "pA": 0.4979,
+      "pB": 0.5064,
+      "joint": {
+       "A&B": 0.1567,
+       "A&notB": 0.3412,
+       "notA&B": 0.3497,
+       "notA&notB": 0.1524
+      },
+      "indep": {
+       "A&B": 0.2521,
+       "A&notB": 0.2458,
+       "notA&B": 0.2543,
+       "notA&notB": 0.2479
+      },
+      "lift_B_given_A": -0.1917,
+      "lift_notB_given_notA": -0.19
+     },
+     "dog team over vs dog covers": {
+      "n": 11317,
+      "phi": 0.4107,
+      "lo": 0.3953,
+      "hi": 0.4259,
+      "pA": 0.5212,
+      "pB": 0.5076,
+      "joint": {
+       "A&B": 0.3671,
+       "A&notB": 0.154,
+       "notA&B": 0.1405,
+       "notA&notB": 0.3383
+      },
+      "indep": {
+       "A&B": 0.2646,
+       "A&notB": 0.2566,
+       "notA&B": 0.2431,
+       "notA&notB": 0.2358
+      },
+      "lift_B_given_A": 0.1968,
+      "lift_notB_given_notA": 0.2142
+     },
+     "dog team over vs dog ML": {
+      "n": 11540,
+      "phi": 0.4043,
+      "lo": 0.3889,
+      "hi": 0.4194,
+      "pA": 0.52,
+      "pB": 0.421,
+      "joint": {
+       "A&B": 0.3186,
+       "A&notB": 0.2014,
+       "notA&B": 0.1023,
+       "notA&notB": 0.3776
+      },
+      "indep": {
+       "A&B": 0.2189,
+       "A&notB": 0.3011,
+       "notA&B": 0.2021,
+       "notA&notB": 0.2779
+      },
+      "lift_B_given_A": 0.1918,
+      "lift_notB_given_notA": 0.2078
+     },
+     "dog team over vs fav covers": {
+      "n": 11317,
+      "phi": -0.4107,
+      "lo": -0.4259,
+      "hi": -0.3953,
+      "pA": 0.5212,
+      "pB": 0.4924,
+      "joint": {
+       "A&B": 0.154,
+       "A&notB": 0.3671,
+       "notA&B": 0.3383,
+       "notA&notB": 0.1405
+      },
+      "indep": {
+       "A&B": 0.2566,
+       "A&notB": 0.2646,
+       "notA&B": 0.2358,
+       "notA&notB": 0.2431
+      },
+      "lift_B_given_A": -0.1968,
+      "lift_notB_given_notA": -0.2142
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.3817,
+      "fav team over vs dog covers": 0.6183,
+      "dog team over vs dog covers": 1.4107,
+      "dog team over vs fav covers": 0.5893,
+      "fav team over + fav ML": 1.3679,
+      "dog team over + dog ML": 1.3981
+     }
+    },
+    "-200 to -400": {
+     "fav team over vs fav covers": {
+      "n": 7393,
+      "phi": 0.3546,
+      "lo": 0.3345,
+      "hi": 0.3743,
+      "pA": 0.5116,
+      "pB": 0.501,
+      "joint": {
+       "A&B": 0.3449,
+       "A&notB": 0.1666,
+       "notA&B": 0.1561,
+       "notA&notB": 0.3323
+      },
+      "indep": {
+       "A&B": 0.2563,
+       "A&notB": 0.2553,
+       "notA&B": 0.2447,
+       "notA&notB": 0.2437
+      },
+      "lift_B_given_A": 0.1732,
+      "lift_notB_given_notA": 0.1814
+     },
+     "fav team over vs fav ML": {
+      "n": 7527,
+      "phi": 0.3355,
+      "lo": 0.3153,
+      "hi": 0.3554,
+      "pA": 0.5119,
+      "pB": 0.7512,
+      "joint": {
+       "A&B": 0.457,
+       "A&notB": 0.0549,
+       "notA&B": 0.2941,
+       "notA&notB": 0.194
+      },
+      "indep": {
+       "A&B": 0.3845,
+       "A&notB": 0.1274,
+       "notA&B": 0.3666,
+       "notA&notB": 0.1215
+      },
+      "lift_B_given_A": 0.1416,
+      "lift_notB_given_notA": 0.1485
+     },
+     "fav team over vs dog covers": {
+      "n": 7393,
+      "phi": -0.3546,
+      "lo": -0.3743,
+      "hi": -0.3345,
+      "pA": 0.5116,
+      "pB": 0.499,
+      "joint": {
+       "A&B": 0.1666,
+       "A&notB": 0.3449,
+       "notA&B": 0.3323,
+       "notA&notB": 0.1561
+      },
+      "indep": {
+       "A&B": 0.2553,
+       "A&notB": 0.2563,
+       "notA&B": 0.2437,
+       "notA&notB": 0.2447
+      },
+      "lift_B_given_A": -0.1732,
+      "lift_notB_given_notA": -0.1814
+     },
+     "dog team over vs dog covers": {
+      "n": 7388,
+      "phi": 0.4356,
+      "lo": 0.4169,
+      "hi": 0.4539,
+      "pA": 0.503,
+      "pB": 0.498,
+      "joint": {
+       "A&B": 0.3594,
+       "A&notB": 0.1436,
+       "notA&B": 0.1386,
+       "notA&notB": 0.3584
+      },
+      "indep": {
+       "A&B": 0.2505,
+       "A&notB": 0.2525,
+       "notA&B": 0.2475,
+       "notA&notB": 0.2495
+      },
+      "lift_B_given_A": 0.2165,
+      "lift_notB_given_notA": 0.2191
+     },
+     "dog team over vs dog ML": {
+      "n": 7522,
+      "phi": 0.3785,
+      "lo": 0.359,
+      "hi": 0.3977,
+      "pA": 0.5035,
+      "pB": 0.2495,
+      "joint": {
+       "A&B": 0.2075,
+       "A&notB": 0.2959,
+       "notA&B": 0.042,
+       "notA&notB": 0.4545
+      },
+      "indep": {
+       "A&B": 0.1256,
+       "A&notB": 0.3778,
+       "notA&B": 0.1239,
+       "notA&notB": 0.3726
+      },
+      "lift_B_given_A": 0.1627,
+      "lift_notB_given_notA": 0.1649
+     },
+     "dog team over vs fav covers": {
+      "n": 7388,
+      "phi": -0.4356,
+      "lo": -0.4539,
+      "hi": -0.4169,
+      "pA": 0.503,
+      "pB": 0.502,
+      "joint": {
+       "A&B": 0.1436,
+       "A&notB": 0.3594,
+       "notA&B": 0.3584,
+       "notA&notB": 0.1386
+      },
+      "indep": {
+       "A&B": 0.2525,
+       "A&notB": 0.2505,
+       "notA&B": 0.2495,
+       "notA&notB": 0.2475
+      },
+      "lift_B_given_A": -0.2165,
+      "lift_notB_given_notA": -0.2191
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.3546,
+      "fav team over vs dog covers": 0.6454,
+      "dog team over vs dog covers": 1.4356,
+      "dog team over vs fav covers": 0.5644,
+      "fav team over + fav ML": 1.2956,
+      "dog team over + dog ML": 1.3371
+     }
+    },
+    "-400+": {
+     "fav team over vs fav covers": {
+      "n": 6337,
+      "phi": 0.391,
+      "lo": 0.37,
+      "hi": 0.4117,
+      "pA": 0.5242,
+      "pB": 0.4854,
+      "joint": {
+       "A&B": 0.3521,
+       "A&notB": 0.1722,
+       "notA&B": 0.1333,
+       "notA&notB": 0.3424
+      },
+      "indep": {
+       "A&B": 0.2545,
+       "A&notB": 0.2698,
+       "notA&B": 0.2309,
+       "notA&notB": 0.2448
+      },
+      "lift_B_given_A": 0.1862,
+      "lift_notB_given_notA": 0.2051
+     },
+     "fav team over vs fav ML": {
+      "n": 6447,
+      "phi": 0.2481,
+      "lo": 0.2251,
+      "hi": 0.2709,
+      "pA": 0.5235,
+      "pB": 0.9017,
+      "joint": {
+       "A&B": 0.5089,
+       "A&notB": 0.0146,
+       "notA&B": 0.3927,
+       "notA&notB": 0.0838
+      },
+      "indep": {
+       "A&B": 0.472,
+       "A&notB": 0.0515,
+       "notA&B": 0.4296,
+       "notA&notB": 0.0469
+      },
+      "lift_B_given_A": 0.0705,
+      "lift_notB_given_notA": 0.0774
+     },
+     "fav team over vs dog covers": {
+      "n": 6337,
+      "phi": -0.391,
+      "lo": -0.4117,
+      "hi": -0.37,
+      "pA": 0.5242,
+      "pB": 0.5146,
+      "joint": {
+       "A&B": 0.1722,
+       "A&notB": 0.3521,
+       "notA&B": 0.3424,
+       "notA&notB": 0.1333
+      },
+      "indep": {
+       "A&B": 0.2698,
+       "A&notB": 0.2545,
+       "notA&B": 0.2448,
+       "notA&notB": 0.2309
+      },
+      "lift_B_given_A": -0.1862,
+      "lift_notB_given_notA": -0.2051
+     },
+     "dog team over vs dog covers": {
+      "n": 6332,
+      "phi": 0.3903,
+      "lo": 0.3693,
+      "hi": 0.411,
+      "pA": 0.4984,
+      "pB": 0.5144,
+      "joint": {
+       "A&B": 0.3539,
+       "A&notB": 0.1445,
+       "notA&B": 0.1605,
+       "notA&notB": 0.3411
+      },
+      "indep": {
+       "A&B": 0.2564,
+       "A&notB": 0.242,
+       "notA&B": 0.258,
+       "notA&notB": 0.2436
+      },
+      "lift_B_given_A": 0.1957,
+      "lift_notB_given_notA": 0.1945
+     },
+     "dog team over vs dog ML": {
+      "n": 6442,
+      "phi": 0.234,
+      "lo": 0.2108,
+      "hi": 0.257,
+      "pA": 0.4981,
+      "pB": 0.0986,
+      "joint": {
+       "A&B": 0.084,
+       "A&notB": 0.4142,
+       "notA&B": 0.0146,
+       "notA&notB": 0.4873
+      },
+      "indep": {
+       "A&B": 0.0491,
+       "A&notB": 0.449,
+       "notA&B": 0.0495,
+       "notA&notB": 0.4524
+      },
+      "lift_B_given_A": 0.07,
+      "lift_notB_given_notA": 0.0695
+     },
+     "dog team over vs fav covers": {
+      "n": 6332,
+      "phi": -0.3903,
+      "lo": -0.411,
+      "hi": -0.3693,
+      "pA": 0.4984,
+      "pB": 0.4856,
+      "joint": {
+       "A&B": 0.1445,
+       "A&notB": 0.3539,
+       "notA&B": 0.3411,
+       "notA&notB": 0.1605
+      },
+      "indep": {
+       "A&B": 0.242,
+       "A&notB": 0.2564,
+       "notA&B": 0.2436,
+       "notA&notB": 0.258
+      },
+      "lift_B_given_A": -0.1957,
+      "lift_notB_given_notA": -0.1945
+     },
+     "var_ratio": {
+      "fav team over vs fav covers": 1.391,
+      "fav team over vs dog covers": 0.609,
+      "dog team over vs dog covers": 1.3903,
+      "dog team over vs fav covers": 0.6097,
+      "fav team over + fav ML": 1.1561,
+      "dog team over + dog ML": 1.168
+     }
+    }
+   }
+  }
+ }
+}

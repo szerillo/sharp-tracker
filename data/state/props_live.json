@@ -1,0 +1,3205 @@
+{
+ "built": "2026-12-29T02:57:39Z",
+ "record": {
+  "n": 232,
+  "won": 109,
+  "lost": 123,
+  "units": 4.91,
+  "by_market": {
+   "player_anytime_td": {
+    "n": 72,
+    "won": 26,
+    "lost": 46,
+    "units": 1.9
+   },
+   "player_rush_yds": {
+    "n": 7,
+    "won": 6,
+    "lost": 1,
+    "units": 1.08
+   },
+   "player_shots_on_goal": {
+    "n": 84,
+    "won": 41,
+    "lost": 43,
+    "units": 1.05
+   },
+   "player_threes": {
+    "n": 62,
+    "won": 31,
+    "lost": 31,
+    "units": 0.26
+   },
+   "player_total_saves": {
+    "n": 7,
+    "won": 5,
+    "lost": 2,
+    "units": 0.61
+   }
+  },
+  "line_value": {
+   "n": 114,
+   "avg": -0.11,
+   "positive": 0
+  },
+  "clv": {
+   "n": 173,
+   "avg": 1.42,
+   "beat": 158,
+   "by_rule": {
+    "anytime td": {
+     "n": 65,
+     "avg": 1.2,
+     "beat": 62,
+     "moved_n": 15,
+     "moved_avg": 0.59,
+     "moved_ok": true
+    },
+    "nhl under": {
+     "n": 60,
+     "avg": 1.49,
+     "beat": 56,
+     "moved_n": 11,
+     "moved_avg": 0.74,
+     "moved_ok": false
+    },
+    "outlier book": {
+     "n": 1,
+     "avg": -2.93,
+     "beat": 0,
+     "moved_n": 0,
+     "moved_avg": null,
+     "moved_ok": false
+    },
+    "threes under": {
+     "n": 47,
+     "avg": 1.73,
+     "beat": 40,
+     "moved_n": 19,
+     "moved_avg": 0.31,
+     "moved_ok": true
+    }
+   },
+   "moved_n": 45,
+   "flat_n": 128,
+   "moved_avg": 0.51,
+   "moved_ok": true
+  }
+ },
+ "rows": [
+  {
+   "key": "ca92c191ebf7361ea56f9bbc09a5f51b|player_anytime_td|Jameis Winston|yes",
+   "sport": "nfl",
+   "odds_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
+   "espn": "401873155",
+   "game": "New York Giants @ Detroit Lions",
+   "start": "2026-12-29T01:15:00Z",
+   "market": "player_anytime_td",
+   "player": "Jameis Winston",
+   "line": 0.5,
+   "side": "over",
+   "book": "FD",
+   "price": 3.9,
+   "rule": "anytime td",
+   "fair": 0.2665,
+   "fair_power": 0.2458,
+   "ev": 3.9,
+   "ev_strict": -4.1,
+   "pin_yes": 3.55,
+   "pin_no": 1.29,
+   "pin_ts": "2026-12-29T00:15:37Z",
+   "book_ts": "2026-12-29T00:16:23Z",
+   "flagged": "2026-12-29T00:16:36Z",
+   "close_ts": "2026-12-29T01:04:59Z",
+   "close_fair": 0.2758,
+   "close_line": 0.5,
+   "clv": 1.94,
+   "beat_fair": 0.93
+  },
+  {
+   "key": "ca92c191ebf7361ea56f9bbc09a5f51b|player_anytime_td|Jameson Williams|yes",
+   "sport": "nfl",
+   "odds_id": "ca92c191ebf7361ea56f9bbc09a5f51b",
+   "espn": "401873155",
+   "game": "New York Giants @ Detroit Lions",
+   "start": "2026-12-29T01:15:00Z",
+   "market": "player_anytime_td",
+   "player": "Jameson Williams",
+   "line": 0.5,
+   "side": "over",
+   "book": "DK",
+   "price": 2.45,
+   "rule": "anytime td",
+   "fair": 0.4201,
+   "fair_power": 0.413,
+   "ev": 2.9,
+   "ev_strict": 1.2,
+   "pin_yes": 2.25,
+   "pin_no": 1.63,
+   "pin_ts": "2026-12-29T00:38:43Z",
+   "book_ts": "2026-12-29T00:38:40Z",
+   "flagged": "2026-12-29T00:38:59Z",
+   "close_ts": "2026-12-29T01:04:59Z",
+   "close_fair": 0.4201,
+   "close_line": 0.5,
+   "clv": 1.19,
+   "beat_fair": 0.0
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:c8af0d9a043ca46ba977a5446546b950|player_threes|Donovan Mitchell|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "c8af0d9a043ca46ba977a5446546b950",
+   "game": "Cleveland Cavaliers @ Boston Celtics",
+   "start": "2026-12-29T01:00:00Z",
+   "market": "player_threes",
+   "player": "Donovan Mitchell",
+   "line": 2.5,
+   "side": "under",
+   "book": "Caesars",
+   "price": 1.93,
+   "fair": 0.4973,
+   "ev": -4.0,
+   "pin_over": 1.86,
+   "pin_under": 1.88,
+   "pin_ts": "2026-12-29T00:10:30Z",
+   "pin_age_min": 0.1,
+   "book_ts": "2026-12-29T00:10:21Z",
+   "minutes_before": 59.4,
+   "flagged": "2026-12-29T00:10:36Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 222.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 549,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 23.5,
+    "tier": "star",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.9,
+    "DK": 1.85,
+    "Caesars": 1.93
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "mb": 59.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "mb": 57.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:14:36Z",
+     "mb": 55.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:16:36Z",
+     "mb": 53.4,
+     "fair": 0.4973,
+     "price": 1.94,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:18:36Z",
+     "mb": 51.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:20:36Z",
+     "mb": 49.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "mb": 47.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:24:36Z",
+     "mb": 45.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "mb": 43.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:28:36Z",
+     "mb": 41.4,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:28:59Z",
+     "mb": 41.0,
+     "fair": 0.4973,
+     "price": 1.93,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:30:59Z",
+     "mb": 39.0,
+     "fair": 0.4973,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:34:59Z",
+     "mb": 35.0,
+     "fair": 0.4973,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "mb": 31.0,
+     "fair": 0.4973,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "mb": 27.0,
+     "fair": 0.4973,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:46:59Z",
+     "mb": 23.0,
+     "fair": 0.5227,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:50:59Z",
+     "mb": 19.0,
+     "fair": 0.5227,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "mb": 15.0,
+     "fair": 0.5227,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:58:59Z",
+     "mb": 11.0,
+     "fair": 0.5227,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:00:59Z",
+     "mb": 9.0,
+     "fair": 0.5227,
+     "price": 1.85,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.4973,
+    "pin_fair_price": 2.011,
+    "line": 2.5,
+    "best_book": "Caesars",
+    "best_price": 1.93,
+    "gap_pct": -4.02,
+    "dom_fair": 0.4946,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.27,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.9,
+     "DK": 1.85,
+     "Caesars": 1.93
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 74 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T00:58:59Z",
+    "at": "7:58",
+    "mb": 11.0,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5227,
+    "book": "DK",
+    "price": 1.85,
+    "ev": -3.3,
+    "pin_age_min": 0.8
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "at": "7:10",
+     "mb": 59.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4973,
+     "book": "Caesars",
+     "price": 1.93,
+     "ev": -4.0
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "at": "7:12",
+     "mb": 57.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4973,
+     "book": "Caesars",
+     "price": 1.93,
+     "ev": -4.0,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "at": "7:22",
+     "mb": 47.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4973,
+     "book": "FD",
+     "price": 1.93,
+     "ev": -4.0,
+     "pin_age_min": 0.5
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "at": "7:26",
+     "mb": 43.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4973,
+     "book": "FD",
+     "price": 1.93,
+     "ev": -4.0,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:30:59Z",
+     "at": "7:30",
+     "mb": 39.0,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "3 PT B2B Under Trim (Pinnacle under -3.26 pts vs the US books)",
+     "fair": 0.4973,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -8.0,
+     "pin_age_min": 0.0
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "at": "7:42",
+     "mb": 27.0,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "3 PT B2B Under Trim (Pinnacle under -2.79 pts vs the US books)",
+     "fair": 0.4973,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -8.0,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T00:46:59Z",
+     "at": "7:46",
+     "mb": 23.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5227,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.3,
+     "pin_age_min": 0.5
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "at": "7:54",
+     "mb": 15.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5227,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.3,
+     "pin_age_min": 1.3
+    }
+   ],
+   "recheck_text": "Edge rechecked 7:42 / 7:46 / 7:54 / 7:58: gone / still -3.3% / still -3.3% / still -3.3%",
+   "espn": "401910208",
+   "close_fair": 0.5227,
+   "close_mb": 9.0,
+   "clv": 0.46,
+   "beat_fair": 2.54,
+   "start_odds": "2026-12-29T01:10:00Z",
+   "start_espn": "2026-12-29T01:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:c8af0d9a043ca46ba977a5446546b950|player_threes|Evan Mobley|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "c8af0d9a043ca46ba977a5446546b950",
+   "game": "Cleveland Cavaliers @ Boston Celtics",
+   "start": "2026-12-29T01:00:00Z",
+   "market": "player_threes",
+   "player": "Evan Mobley",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.76,
+   "fair": 0.5632,
+   "ev": -0.9,
+   "pin_over": 2.14,
+   "pin_under": 1.66,
+   "pin_ts": "2026-12-29T00:10:30Z",
+   "pin_age_min": 0.1,
+   "book_ts": "2026-12-29T00:10:19Z",
+   "minutes_before": 59.4,
+   "flagged": "2026-12-29T00:10:36Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 222.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 549,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 15.5,
+    "tier": "starter",
+    "line": 1.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.7,
+    "DK": 1.76,
+    "Caesars": 1.57
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "mb": 59.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "mb": 57.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:14:36Z",
+     "mb": 55.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:16:36Z",
+     "mb": 53.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:18:36Z",
+     "mb": 51.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:20:36Z",
+     "mb": 49.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "mb": 47.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:24:36Z",
+     "mb": 45.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "mb": 43.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:28:36Z",
+     "mb": 41.4,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:28:59Z",
+     "mb": 41.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:30:59Z",
+     "mb": 39.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:34:59Z",
+     "mb": 35.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "mb": 31.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "mb": 27.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:46:59Z",
+     "mb": 23.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:50:59Z",
+     "mb": 19.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "mb": 15.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:58:59Z",
+     "mb": 11.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:00:59Z",
+     "mb": 9.0,
+     "fair": 0.5632,
+     "price": 1.76,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 1.5,
+    "pin_fair": 0.5632,
+    "pin_fair_price": 1.776,
+    "line": 1.5,
+    "best_book": "DK",
+    "best_price": 1.76,
+    "gap_pct": -0.88,
+    "dom_fair": 0.5549,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.83,
+    "dom_main_line": 1.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.7,
+     "DK": 1.76,
+     "Caesars": 1.57
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 75 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T00:58:59Z",
+    "at": "7:58",
+    "mb": 11.0,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5632,
+    "book": "DK",
+    "price": 1.76,
+    "ev": -0.9,
+    "pin_age_min": 0.8
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "at": "7:10",
+     "mb": 59.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "at": "7:12",
+     "mb": 57.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "at": "7:22",
+     "mb": 47.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 0.5
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "at": "7:26",
+     "mb": 43.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "at": "7:38",
+     "mb": 31.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 0.4
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "at": "7:42",
+     "mb": 27.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "at": "7:54",
+     "mb": 15.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5632,
+     "book": "DK",
+     "price": 1.76,
+     "ev": -0.9,
+     "pin_age_min": 1.3
+    }
+   ],
+   "recheck_text": "Edge rechecked 7:38 / 7:42 / 7:54 / 7:58: still -0.9% / still -0.9% / still -0.9% / still -0.9%",
+   "espn": "401910208",
+   "close_fair": 0.5632,
+   "close_mb": 9.0,
+   "clv": -0.5,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T01:10:00Z",
+   "start_espn": "2026-12-29T01:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:c8af0d9a043ca46ba977a5446546b950|player_threes|James Harden|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "c8af0d9a043ca46ba977a5446546b950",
+   "game": "Cleveland Cavaliers @ Boston Celtics",
+   "start": "2026-12-29T01:00:00Z",
+   "market": "player_threes",
+   "player": "James Harden",
+   "line": 2.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.85,
+   "fair": 0.5241,
+   "ev": -3.0,
+   "pin_over": 1.96,
+   "pin_under": 1.78,
+   "pin_ts": "2026-12-29T00:10:30Z",
+   "pin_age_min": 0.1,
+   "book_ts": "2026-12-29T00:10:19Z",
+   "minutes_before": 59.4,
+   "flagged": "2026-12-29T00:10:36Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 222.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 549,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 17.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.77,
+    "DK": 1.85,
+    "Caesars": 1.83
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "mb": 59.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "mb": 57.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:14:36Z",
+     "mb": 55.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:16:36Z",
+     "mb": 53.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:18:36Z",
+     "mb": 51.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:20:36Z",
+     "mb": 49.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "mb": 47.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:24:36Z",
+     "mb": 45.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "mb": 43.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:28:36Z",
+     "mb": 41.4,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:28:59Z",
+     "mb": 41.0,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:30:59Z",
+     "mb": 39.0,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:34:59Z",
+     "mb": 35.0,
+     "fair": 0.5241,
+     "price": 1.85,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "mb": 31.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "mb": 27.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:46:59Z",
+     "mb": 23.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:50:59Z",
+     "mb": 19.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "mb": 15.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T00:58:59Z",
+     "mb": 11.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:00:59Z",
+     "mb": 9.0,
+     "fair": 0.5241,
+     "price": 1.88,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.5241,
+    "pin_fair_price": 1.908,
+    "line": 2.5,
+    "best_book": "DK",
+    "best_price": 1.85,
+    "gap_pct": -3.05,
+    "dom_fair": 0.5155,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.86,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.77,
+     "DK": 1.85,
+     "Caesars": 1.83
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 76 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T00:58:59Z",
+    "at": "7:58",
+    "mb": 11.0,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5241,
+    "book": "DK",
+    "price": 1.88,
+    "ev": -1.5,
+    "pin_age_min": 0.8
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "at": "7:10",
+     "mb": 59.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.0
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "at": "7:12",
+     "mb": 57.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.0,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "at": "7:22",
+     "mb": 47.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.0,
+     "pin_age_min": 0.5
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "at": "7:26",
+     "mb": 43.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.85,
+     "ev": -3.0,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "at": "7:38",
+     "mb": 31.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.88,
+     "ev": -1.5,
+     "pin_age_min": 0.4
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "at": "7:42",
+     "mb": 27.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.88,
+     "ev": -1.5,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "at": "7:54",
+     "mb": 15.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5241,
+     "book": "DK",
+     "price": 1.88,
+     "ev": -1.5,
+     "pin_age_min": 1.3
+    }
+   ],
+   "recheck_text": "Edge rechecked 7:38 / 7:42 / 7:54 / 7:58: still -1.5% / still -1.5% / still -1.5% / still -1.5%",
+   "espn": "401910208",
+   "close_fair": 0.5241,
+   "close_mb": 9.0,
+   "clv": -1.64,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T01:10:00Z",
+   "start_espn": "2026-12-29T01:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:c8af0d9a043ca46ba977a5446546b950|player_threes|Sam Merrill|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "c8af0d9a043ca46ba977a5446546b950",
+   "game": "Cleveland Cavaliers @ Boston Celtics",
+   "start": "2026-12-29T01:00:00Z",
+   "market": "player_threes",
+   "player": "Sam Merrill",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.72,
+   "fair": 0.5491,
+   "ev": -5.6,
+   "pin_over": 2.07,
+   "pin_under": 1.7,
+   "pin_ts": "2026-12-29T00:10:30Z",
+   "pin_age_min": 0.1,
+   "book_ts": "2026-12-29T00:09:42Z",
+   "minutes_before": 59.4,
+   "flagged": "2026-12-29T00:10:36Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 222.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 549,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 9.5,
+    "tier": "bench",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.72,
+    "DK": 1.65,
+    "Caesars": 1.72
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "mb": 59.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "mb": 57.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:14:36Z",
+     "mb": 55.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:16:36Z",
+     "mb": 53.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:18:36Z",
+     "mb": 51.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:20:36Z",
+     "mb": 49.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "mb": 47.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:24:36Z",
+     "mb": 45.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "mb": 43.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:28:36Z",
+     "mb": 41.4,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:28:59Z",
+     "mb": 41.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:30:59Z",
+     "mb": 39.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:34:59Z",
+     "mb": 35.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "mb": 31.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "mb": 27.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:46:59Z",
+     "mb": 23.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:50:59Z",
+     "mb": 19.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "mb": 15.0,
+     "fair": 0.5491,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T00:58:59Z",
+     "mb": 11.0,
+     "fair": 0.5529,
+     "price": 1.72,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:00:59Z",
+     "mb": 9.0,
+     "fair": 0.5529,
+     "price": 1.72,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.5491,
+    "pin_fair_price": 1.821,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 1.72,
+    "gap_pct": -5.56,
+    "dom_fair": 0.5527,
+    "dom_fair_n": 3,
+    "pin_minus_dom": -0.36,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.72,
+     "DK": 1.65,
+     "Caesars": 1.72
+    },
+    "teammates": 4,
+    "teammates_both": 6
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 77 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 4,
+    "size_u": 0.25,
+    "why": "4 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T00:58:59Z",
+    "at": "7:58",
+    "mb": 11.0,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5529,
+    "book": "FD",
+    "price": 1.72,
+    "ev": -4.9,
+    "pin_age_min": 0.8
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T00:10:36Z",
+     "at": "7:10",
+     "mb": 59.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "FD",
+     "price": 1.72,
+     "ev": -5.6
+    },
+    {
+     "t": "2026-12-29T00:12:36Z",
+     "at": "7:12",
+     "mb": 57.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "FD",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:22:36Z",
+     "at": "7:22",
+     "mb": 47.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "Caesars",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 0.5
+    },
+    {
+     "t": "2026-12-29T00:26:36Z",
+     "at": "7:26",
+     "mb": 43.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "Caesars",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 1.0
+    },
+    {
+     "t": "2026-12-29T00:38:59Z",
+     "at": "7:38",
+     "mb": 31.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "Caesars",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 0.4
+    },
+    {
+     "t": "2026-12-29T00:42:59Z",
+     "at": "7:42",
+     "mb": 27.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "Caesars",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T00:54:59Z",
+     "at": "7:54",
+     "mb": 15.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5491,
+     "book": "FD",
+     "price": 1.72,
+     "ev": -5.6,
+     "pin_age_min": 1.3
+    }
+   ],
+   "recheck_text": "Edge rechecked 7:38 / 7:42 / 7:54 / 7:58: still -5.6% / still -5.6% / still -5.6% / still -4.9%",
+   "espn": "401910208",
+   "close_fair": 0.5529,
+   "close_mb": 9.0,
+   "clv": -2.85,
+   "beat_fair": 0.38,
+   "start_odds": "2026-12-29T01:10:00Z",
+   "start_espn": "2026-12-29T01:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:df23cf6e2b3e81783be2f4e3a763b484|player_threes|Brandin Podziemski|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "df23cf6e2b3e81783be2f4e3a763b484",
+   "game": "Golden State Warriors @ Phoenix Suns",
+   "start": "2026-12-29T02:00:00Z",
+   "market": "player_threes",
+   "player": "Brandin Podziemski",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.88,
+   "fair": 0.504,
+   "ev": -5.2,
+   "pin_over": 1.88,
+   "pin_under": 1.85,
+   "pin_ts": "2026-12-29T01:10:58Z",
+   "pin_age_min": 0.0,
+   "book_ts": "2026-12-29T01:10:13Z",
+   "minutes_before": 59.0,
+   "flagged": "2026-12-29T01:10:59Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 219.5,
+    "total_tier": "low",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 651,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 17.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.88,
+    "DK": 1.85,
+    "Caesars": 1.88
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "mb": 59.0,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "mb": 57.0,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:14:59Z",
+     "mb": 55.0,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:18:59Z",
+     "mb": 51.0,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "mb": 47.0,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:23:20Z",
+     "mb": 46.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "mb": 42.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:31:20Z",
+     "mb": 38.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:33:20Z",
+     "mb": 36.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:35:20Z",
+     "mb": 34.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "mb": 32.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:39:20Z",
+     "mb": 30.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "mb": 28.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:43:20Z",
+     "mb": 26.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:45:20Z",
+     "mb": 24.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:49:20Z",
+     "mb": 20.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "mb": 16.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "mb": 12.7,
+     "fair": 0.504,
+     "price": 1.88,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.504,
+    "pin_fair_price": 1.984,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 1.88,
+    "gap_pct": -5.24,
+    "dom_fair": 0.5004,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.36,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.88,
+     "DK": 1.85,
+     "Caesars": 1.88
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 78 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T01:57:20Z",
+    "at": "8:57",
+    "mb": 12.7,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.504,
+    "book": "FD",
+    "price": 1.88,
+    "ev": -5.2,
+    "pin_age_min": 0.6
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "at": "8:10",
+     "mb": 59.0,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "at": "8:12",
+     "mb": 57.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "at": "8:22",
+     "mb": 47.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.8
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "at": "8:27",
+     "mb": 42.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "Caesars",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "at": "8:37",
+     "mb": 32.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.7
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "at": "8:41",
+     "mb": 28.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.2
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "at": "8:53",
+     "mb": 16.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.1
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "at": "8:57",
+     "mb": 12.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -5.2,
+     "pin_age_min": 0.6
+    }
+   ],
+   "recheck_text": "Edge rechecked 8:37 / 8:41 / 8:53 / 8:57: still -5.2% / still -5.2% / still -5.2% / still -5.2%",
+   "espn": "401910209",
+   "close_fair": 0.504,
+   "close_mb": 12.7,
+   "clv": -2.79,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T02:10:00Z",
+   "start_espn": "2026-12-29T02:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:df23cf6e2b3e81783be2f4e3a763b484|player_threes|Brandon Williams|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "df23cf6e2b3e81783be2f4e3a763b484",
+   "game": "Golden State Warriors @ Phoenix Suns",
+   "start": "2026-12-29T02:00:00Z",
+   "market": "player_threes",
+   "player": "Brandon Williams",
+   "line": 0.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.06,
+   "fair": 0.4421,
+   "ev": -8.9,
+   "pin_over": 1.68,
+   "pin_under": 2.12,
+   "pin_ts": "2026-12-29T01:10:58Z",
+   "pin_age_min": 0.0,
+   "book_ts": "2026-12-29T01:10:26Z",
+   "minutes_before": 59.0,
+   "flagged": "2026-12-29T01:10:59Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 219.5,
+    "total_tier": "low",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 651,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 11.5,
+    "tier": "bench",
+    "line": 0.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "DK": 2.06
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "mb": 59.0,
+     "fair": 0.4421,
+     "price": 2.06,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "mb": 57.0,
+     "fair": 0.4421,
+     "price": 2.06,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:14:59Z",
+     "mb": 55.0,
+     "fair": 0.4421,
+     "price": 2.06,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:18:59Z",
+     "mb": 51.0,
+     "fair": 0.4421,
+     "price": 2.05,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "mb": 47.0,
+     "fair": 0.4421,
+     "price": 2.04,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:23:20Z",
+     "mb": 46.7,
+     "fair": 0.4421,
+     "price": 2.04,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "mb": 42.7,
+     "fair": 0.4421,
+     "price": 2.04,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:31:20Z",
+     "mb": 38.7,
+     "fair": 0.4421,
+     "price": 2.14,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:33:20Z",
+     "mb": 36.7,
+     "fair": 0.4421,
+     "price": 2.12,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:35:20Z",
+     "mb": 34.7,
+     "fair": 0.4421,
+     "price": 2.1,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "mb": 32.7,
+     "fair": 0.4421,
+     "price": 2.11,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:39:20Z",
+     "mb": 30.7,
+     "fair": 0.4421,
+     "price": 2.11,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "mb": 28.7,
+     "fair": 0.4421,
+     "price": 2.09,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T01:43:20Z",
+     "mb": 26.7,
+     "fair": 0.4421,
+     "price": 2.2,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:45:20Z",
+     "mb": 24.7,
+     "fair": 0.4421,
+     "price": 2.22,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:49:20Z",
+     "mb": 20.7,
+     "fair": 0.4421,
+     "price": 2.2,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "mb": 16.7,
+     "fair": 0.4421,
+     "price": 2.18,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "mb": 12.7,
+     "fair": 0.4421,
+     "price": 2.2,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 0.5,
+    "pin_fair": 0.4421,
+    "pin_fair_price": 2.262,
+    "line": 0.5,
+    "best_book": "DK",
+    "best_price": 2.06,
+    "gap_pct": -8.93,
+    "dom_fair": 0.4536,
+    "dom_fair_n": 1,
+    "pin_minus_dom": -1.15,
+    "dom_main_line": 0.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "DK": 2.06
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 79 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T01:57:20Z",
+    "at": "8:57",
+    "mb": 12.7,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4421,
+    "book": "FD",
+    "price": 2.2,
+    "ev": -2.7,
+    "pin_age_min": 0.6
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "at": "8:10",
+     "mb": 59.0,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.06,
+     "ev": -8.9
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "at": "8:12",
+     "mb": 57.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.06,
+     "ev": -8.9,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "at": "8:22",
+     "mb": 47.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.04,
+     "ev": -9.8,
+     "pin_age_min": 0.8
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "at": "8:27",
+     "mb": 42.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.04,
+     "ev": -9.8,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "at": "8:37",
+     "mb": 32.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.11,
+     "ev": -6.7,
+     "pin_age_min": 0.7
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "at": "8:41",
+     "mb": 28.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "DK",
+     "price": 2.09,
+     "ev": -7.6,
+     "pin_age_min": 0.2
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "at": "8:53",
+     "mb": 16.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "FD",
+     "price": 2.18,
+     "ev": -3.6,
+     "pin_age_min": 0.1
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "at": "8:57",
+     "mb": 12.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4421,
+     "book": "FD",
+     "price": 2.2,
+     "ev": -2.7,
+     "pin_age_min": 0.6
+    }
+   ],
+   "recheck_text": "Edge rechecked 8:37 / 8:41 / 8:53 / 8:57: still -6.7% / still -7.6% / still -3.6% / still -2.7%",
+   "espn": "401910209",
+   "close_fair": 0.4421,
+   "close_mb": 12.7,
+   "clv": -4.33,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T02:10:00Z",
+   "start_espn": "2026-12-29T02:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:df23cf6e2b3e81783be2f4e3a763b484|player_threes|Yaxel Lendeborg|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "df23cf6e2b3e81783be2f4e3a763b484",
+   "game": "Golden State Warriors @ Phoenix Suns",
+   "start": "2026-12-29T02:00:00Z",
+   "market": "player_threes",
+   "player": "Yaxel Lendeborg",
+   "line": 1.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.88,
+   "fair": 0.516,
+   "ev": -3.0,
+   "pin_over": 1.93,
+   "pin_under": 1.81,
+   "pin_ts": "2026-12-29T01:10:58Z",
+   "pin_age_min": 0.0,
+   "book_ts": "2026-12-29T01:10:13Z",
+   "minutes_before": 59.0,
+   "flagged": "2026-12-29T01:10:59Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 219.5,
+    "total_tier": "low",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 651,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 19.5,
+    "tier": "starter",
+    "line": 1.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.88,
+    "DK": 1.86,
+    "Caesars": 1.87
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "mb": 59.0,
+     "fair": 0.516,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "mb": 57.0,
+     "fair": 0.516,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:14:59Z",
+     "mb": 55.0,
+     "fair": 0.516,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:18:59Z",
+     "mb": 51.0,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "mb": 47.0,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:23:20Z",
+     "mb": 46.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "mb": 42.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:31:20Z",
+     "mb": 38.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:33:20Z",
+     "mb": 36.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:35:20Z",
+     "mb": 34.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "mb": 32.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:39:20Z",
+     "mb": 30.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "mb": 28.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:43:20Z",
+     "mb": 26.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:45:20Z",
+     "mb": 24.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "Caesars"
+    },
+    {
+     "t": "2026-12-29T01:49:20Z",
+     "mb": 20.7,
+     "fair": 0.516,
+     "price": 1.88,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "mb": 16.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "mb": 12.7,
+     "fair": 0.516,
+     "price": 1.87,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 1.5,
+    "pin_fair": 0.516,
+    "pin_fair_price": 1.938,
+    "line": 1.5,
+    "best_book": "FD",
+    "best_price": 1.88,
+    "gap_pct": -2.98,
+    "dom_fair": 0.5,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 1.6,
+    "dom_main_line": 1.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.88,
+     "DK": 1.86,
+     "Caesars": 1.87
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 80 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T01:57:20Z",
+    "at": "8:57",
+    "mb": 12.7,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.516,
+    "book": "FD",
+    "price": 1.87,
+    "ev": -3.5,
+    "pin_age_min": 0.6
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T01:10:59Z",
+     "at": "8:10",
+     "mb": 59.0,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -3.0
+    },
+    {
+     "t": "2026-12-29T01:12:59Z",
+     "at": "8:12",
+     "mb": 57.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.88,
+     "ev": -3.0,
+     "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-29T01:22:59Z",
+     "at": "8:22",
+     "mb": 47.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.8
+    },
+    {
+     "t": "2026-12-29T01:27:20Z",
+     "at": "8:27",
+     "mb": 42.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "Caesars",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T01:37:20Z",
+     "at": "8:37",
+     "mb": 32.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "Caesars",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.7
+    },
+    {
+     "t": "2026-12-29T01:41:20Z",
+     "at": "8:41",
+     "mb": 28.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.2
+    },
+    {
+     "t": "2026-12-29T01:53:20Z",
+     "at": "8:53",
+     "mb": 16.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.1
+    },
+    {
+     "t": "2026-12-29T01:57:20Z",
+     "at": "8:57",
+     "mb": 12.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "FD",
+     "price": 1.87,
+     "ev": -3.5,
+     "pin_age_min": 0.6
+    }
+   ],
+   "recheck_text": "Edge rechecked 8:37 / 8:41 / 8:53 / 8:57: still -3.5% / still -3.5% / still -3.5% / still -3.5%",
+   "espn": "401910209",
+   "close_fair": 0.516,
+   "close_mb": 12.7,
+   "clv": -1.59,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T02:10:00Z",
+   "start_espn": "2026-12-29T02:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:0089ab0a60332be8537d525b8b1f2d65|player_threes|Ayo Dosunmu|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "0089ab0a60332be8537d525b8b1f2d65",
+   "game": "Minnesota Timberwolves @ Denver Nuggets",
+   "start": "2026-12-29T03:30:00Z",
+   "market": "player_threes",
+   "player": "Ayo Dosunmu",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.47,
+   "fair": 0.637,
+   "ev": -6.4,
+   "pin_over": 2.58,
+   "pin_under": 1.47,
+   "pin_ts": "2026-12-29T02:41:19Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-29T02:41:39Z",
+   "minutes_before": 58.3,
+   "flagged": "2026-12-29T02:41:39Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 229.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 945,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 18.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "<1.67"
+   },
+   "book_prices": {
+    "FD": 1.47
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "mb": 58.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "mb": 56.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T02:45:39Z",
+     "mb": 54.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T02:49:39Z",
+     "mb": 50.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "mb": 46.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "mb": 42.3,
+     "fair": 0.637,
+     "price": 1.47,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.637,
+    "pin_fair_price": 1.57,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 1.47,
+    "gap_pct": -6.36,
+    "dom_fair": 0.6423,
+    "dom_fair_n": 1,
+    "pin_minus_dom": -0.53,
+    "dom_main_line": 1.5,
+    "lines_differ": true,
+    "dom_prices": {
+     "FD": 1.47
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 81 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T02:57:39Z",
+    "at": "9:57",
+    "mb": 42.3,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.637,
+    "book": "FD",
+    "price": 1.47,
+    "ev": -6.4,
+    "pin_age_min": 1.0
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "at": "9:41",
+     "mb": 58.3,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.637,
+     "book": "FD",
+     "price": 1.47,
+     "ev": -6.4
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "at": "9:43",
+     "mb": 56.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.637,
+     "book": "FD",
+     "price": 1.47,
+     "ev": -6.4,
+     "pin_age_min": 1.1
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "at": "9:53",
+     "mb": 46.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.637,
+     "book": "FD",
+     "price": 1.47,
+     "ev": -6.4,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "at": "9:57",
+     "mb": 42.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.637,
+     "book": "FD",
+     "price": 1.47,
+     "ev": -6.4,
+     "pin_age_min": 1.0
+    }
+   ],
+   "recheck_text": "Edge rechecked 9:43 / 9:53 / 9:57: still -6.4% / still -6.4% / still -6.4%",
+   "espn": "401910210",
+   "close_fair": 0.637,
+   "close_mb": 42.3,
+   "clv": -4.33,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T03:40:00Z",
+   "start_espn": "2026-12-29T03:30:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:0089ab0a60332be8537d525b8b1f2d65|player_threes|Jaden McDaniels|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "0089ab0a60332be8537d525b8b1f2d65",
+   "game": "Minnesota Timberwolves @ Denver Nuggets",
+   "start": "2026-12-29T03:30:00Z",
+   "market": "player_threes",
+   "player": "Jaden McDaniels",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.86,
+   "fair": 0.516,
+   "ev": -4.0,
+   "pin_over": 1.93,
+   "pin_under": 1.81,
+   "pin_ts": "2026-12-29T02:41:19Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-29T02:41:15Z",
+   "minutes_before": 58.3,
+   "flagged": "2026-12-29T02:41:39Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 229.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 945,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 18.5,
+    "tier": "starter",
+    "line": 1.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.8,
+    "DK": 1.86,
+    "Caesars": 1.83
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "mb": 58.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "mb": 56.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:45:39Z",
+     "mb": 54.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:49:39Z",
+     "mb": 50.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "mb": 46.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "mb": 42.3,
+     "fair": 0.516,
+     "price": 1.86,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 1.5,
+    "pin_fair": 0.516,
+    "pin_fair_price": 1.938,
+    "line": 1.5,
+    "best_book": "DK",
+    "best_price": 1.86,
+    "gap_pct": -4.02,
+    "dom_fair": 0.5124,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.36,
+    "dom_main_line": 1.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.8,
+     "DK": 1.86,
+     "Caesars": 1.83
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 82 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T02:57:39Z",
+    "at": "9:57",
+    "mb": 42.3,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.516,
+    "book": "DK",
+    "price": 1.86,
+    "ev": -4.0,
+    "pin_age_min": 1.0
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "at": "9:41",
+     "mb": 58.3,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "DK",
+     "price": 1.86,
+     "ev": -4.0
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "at": "9:43",
+     "mb": 56.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "DK",
+     "price": 1.86,
+     "ev": -4.0,
+     "pin_age_min": 1.1
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "at": "9:53",
+     "mb": 46.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "DK",
+     "price": 1.86,
+     "ev": -4.0,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "at": "9:57",
+     "mb": 42.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "DK",
+     "price": 1.86,
+     "ev": -4.0,
+     "pin_age_min": 1.0
+    }
+   ],
+   "recheck_text": "Edge rechecked 9:43 / 9:53 / 9:57: still -4.0% / still -4.0% / still -4.0%",
+   "espn": "401910210",
+   "close_fair": 0.516,
+   "close_mb": 42.3,
+   "clv": -2.16,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T03:40:00Z",
+   "start_espn": "2026-12-29T03:30:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:0089ab0a60332be8537d525b8b1f2d65|player_threes|LaMelo Ball|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "0089ab0a60332be8537d525b8b1f2d65",
+   "game": "Minnesota Timberwolves @ Denver Nuggets",
+   "start": "2026-12-29T03:30:00Z",
+   "market": "player_threes",
+   "player": "LaMelo Ball",
+   "line": 3.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.81,
+   "fair": 0.5319,
+   "ev": -3.7,
+   "pin_over": 2.0,
+   "pin_under": 1.76,
+   "pin_ts": "2026-12-29T02:41:19Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-29T02:41:15Z",
+   "minutes_before": 58.3,
+   "flagged": "2026-12-29T02:41:39Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 229.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 945,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 21.5,
+    "tier": "star",
+    "line": 3.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.78,
+    "DK": 1.81,
+    "Caesars": 1.73
+   },
+   "looks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "mb": 58.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "mb": 56.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:45:39Z",
+     "mb": 54.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:49:39Z",
+     "mb": 50.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "mb": 46.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "mb": 42.3,
+     "fair": 0.5319,
+     "price": 1.81,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 3.5,
+    "pin_fair": 0.5319,
+    "pin_fair_price": 1.88,
+    "line": 3.5,
+    "best_book": "DK",
+    "best_price": 1.81,
+    "gap_pct": -3.72,
+    "dom_fair": 0.5292,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.27,
+    "dom_main_line": 3.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.78,
+     "DK": 1.81,
+     "Caesars": 1.73
+    },
+    "teammates": 3,
+    "teammates_both": 5
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 83 of 100 (lane -0.99u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 3,
+    "size_u": 0.25,
+    "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2026-12-29T02:57:39Z",
+    "at": "9:57",
+    "mb": 42.3,
+    "kind": "recheck",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5319,
+    "book": "DK",
+    "price": 1.81,
+    "ev": -3.7,
+    "pin_age_min": 1.0
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-29T02:41:39Z",
+     "at": "9:41",
+     "mb": 58.3,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5319,
+     "book": "DK",
+     "price": 1.81,
+     "ev": -3.7
+    },
+    {
+     "t": "2026-12-29T02:43:39Z",
+     "at": "9:43",
+     "mb": 56.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5319,
+     "book": "DK",
+     "price": 1.81,
+     "ev": -3.7,
+     "pin_age_min": 1.1
+    },
+    {
+     "t": "2026-12-29T02:53:39Z",
+     "at": "9:53",
+     "mb": 46.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5319,
+     "book": "DK",
+     "price": 1.81,
+     "ev": -3.7,
+     "pin_age_min": 0.6
+    },
+    {
+     "t": "2026-12-29T02:57:39Z",
+     "at": "9:57",
+     "mb": 42.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5319,
+     "book": "DK",
+     "price": 1.81,
+     "ev": -3.7,
+     "pin_age_min": 1.0
+    }
+   ],
+   "recheck_text": "Edge rechecked 9:43 / 9:53 / 9:57: still -3.7% / still -3.7% / still -3.7%",
+   "espn": "401910210",
+   "close_fair": 0.5319,
+   "close_mb": 42.3,
+   "clv": -2.06,
+   "beat_fair": 0.0,
+   "start_odds": "2026-12-29T03:40:00Z",
+   "start_espn": "2026-12-29T03:30:00Z"
+  }
+ ],
+ "lanes": {
+  "live": [
+   "awfuldog",
+   "bounce15_1h",
+   "cbb_1h_total_curve",
+   "cbb_bigloss_vs_top5",
+   "cbb_under_good_over_drop",
+   "cfb_homefav_7510_under",
+   "cfb_hot_over_low_total",
+   "cfb_road_streak_dog",
+   "cfb_wind14",
+   "mma_steam_fav",
+   "mnf_1h",
+   "nba_1h_under_hot_over",
+   "nba_reb_under_star_home_or_dog",
+   "nba_threes_under_dog_b2b",
+   "nba_threes_under_gap",
+   "nba_under_good_home_over",
+   "nfl_cold_home",
+   "nfl_home_dog_7510",
+   "nfl_rain_under",
+   "nhl_assists_gap",
+   "nhl_early_home_fav_qual",
+   "nhl_p1_spread_curve",
+   "nhl_pl_fav_gap",
+   "nhl_pl_fav_strong_opp",
+   "nhl_saves_under_gap",
+   "sharp A soccer",
+   "sharp B nba",
+   "sharp B soccer",
+   "tennis_fs_fav",
+   "tennis_serve_fav",
+   "vrest8_1h",
+   "wind1014",
+   "wind1014_1h",
+   "wind1014_cold",
+   "xch_homedog_fade"
+  ],
+  "reset_from": "2026-12-10T05:00:00Z"
+ }
+}

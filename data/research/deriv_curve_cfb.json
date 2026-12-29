@@ -1,0 +1,628 @@
+{
+ "games": 2327,
+ "calibration": {
+  "h2h_h1": {
+   "n": 1909,
+   "logloss_curve": 0.5624,
+   "logloss_pinnacle": 0.5597
+  },
+  "spreads_h1": {
+   "n": 2164,
+   "logloss_curve": 0.6942,
+   "logloss_pinnacle": 0.6928
+  },
+  "team_totals": {
+   "n": 4340,
+   "logloss_curve": 0.6915,
+   "logloss_pinnacle": 0.6914
+  },
+  "totals_h1": {
+   "n": 2138,
+   "logloss_curve": 0.6937,
+   "logloss_pinnacle": 0.6929
+  },
+  "totals_q1": {
+   "n": 2105,
+   "logloss_curve": 0.6897,
+   "logloss_pinnacle": 0.6901
+  },
+  "spreads_q1": {
+   "n": 2141,
+   "logloss_curve": 0.6917,
+   "logloss_pinnacle": 0.6861
+  }
+ },
+ "blend": {
+  "h2h_h1": {
+   "n": 1909,
+   "b_pinnacle": 0.956,
+   "c_curve": 0.187,
+   "z_curve": 0.51
+  },
+  "spreads_h1": {
+   "n": 2164,
+   "b_pinnacle": 0.591,
+   "c_curve": 0.225,
+   "z_curve": 0.74
+  },
+  "spreads_q1": {
+   "n": 2141,
+   "b_pinnacle": 1.691,
+   "c_curve": 0.272,
+   "z_curve": 1.42
+  },
+  "team_totals": {
+   "n": 4340,
+   "b_pinnacle": 0.365,
+   "c_curve": 0.453,
+   "z_curve": 2.62
+  },
+  "totals_h1": {
+   "n": 2138,
+   "b_pinnacle": 0.36,
+   "c_curve": 0.356,
+   "z_curve": 1.2
+  },
+  "totals_q1": {
+   "n": 2105,
+   "b_pinnacle": 0.854,
+   "c_curve": 0.489,
+   "z_curve": 1.84
+  }
+ },
+ "bets": {
+  "all": {
+   "n": 28850,
+   "w": 13575,
+   "l": 14746,
+   "roi": -1.6,
+   "ev": 8.0
+  },
+  "market totals_h1": {
+   "n": 3195,
+   "w": 1651,
+   "l": 1486,
+   "roi": 1.7,
+   "ev": 7.0
+  },
+  "book BetOnline": {
+   "n": 3957,
+   "w": 1891,
+   "l": 1970,
+   "roi": -0.4,
+   "ev": 7.9
+  },
+  "edge 3-6%": {
+   "n": 12767,
+   "w": 6159,
+   "l": 6379,
+   "roi": -3.1,
+   "ev": 4.4
+  },
+  "market totals_h1 | book BetOnline": {
+   "n": 578,
+   "w": 303,
+   "l": 263,
+   "roi": 3.3,
+   "ev": 6.8
+  },
+  "market totals_h1 | season 2025": {
+   "n": 1291,
+   "w": 652,
+   "l": 618,
+   "roi": -0.7,
+   "ev": 6.9
+  },
+  "main-ish price (1.70-2.30)": {
+   "n": 22870,
+   "w": 11581,
+   "l": 11010,
+   "roi": -0.1,
+   "ev": 7.6
+  },
+  "market totals_q1": {
+   "n": 4268,
+   "w": 2231,
+   "l": 1981,
+   "roi": 2.6,
+   "ev": 7.5
+  },
+  "market totals_q1 | book BetOnline": {
+   "n": 503,
+   "w": 263,
+   "l": 229,
+   "roi": 3.7,
+   "ev": 7.2
+  },
+  "market totals_q1 | season 2025": {
+   "n": 1338,
+   "w": 674,
+   "l": 655,
+   "roi": -2.0,
+   "ev": 7.1
+  },
+  "book Pinnacle": {
+   "n": 5911,
+   "w": 2794,
+   "l": 2973,
+   "roi": -1.1,
+   "ev": 8.1
+  },
+  "edge 6-10%": {
+   "n": 8975,
+   "w": 4243,
+   "l": 4555,
+   "roi": -2.1,
+   "ev": 7.8
+  },
+  "market totals_q1 | book Pinnacle": {
+   "n": 774,
+   "w": 409,
+   "l": 340,
+   "roi": 3.6,
+   "ev": 7.3
+  },
+  "book Caesars": {
+   "n": 2732,
+   "w": 1276,
+   "l": 1387,
+   "roi": 0.0,
+   "ev": 8.3
+  },
+  "edge 10%+": {
+   "n": 7108,
+   "w": 3173,
+   "l": 3812,
+   "roi": 1.6,
+   "ev": 15.0
+  },
+  "market totals_q1 | book Caesars": {
+   "n": 435,
+   "w": 246,
+   "l": 183,
+   "roi": 9.7,
+   "ev": 7.8
+  },
+  "market spreads_q1": {
+   "n": 5887,
+   "w": 2864,
+   "l": 2956,
+   "roi": -2.2,
+   "ev": 9.5
+  },
+  "book Bovada": {
+   "n": 3359,
+   "w": 1507,
+   "l": 1746,
+   "roi": -4.2,
+   "ev": 8.0
+  },
+  "market spreads_q1 | book Bovada": {
+   "n": 809,
+   "w": 394,
+   "l": 398,
+   "roi": -3.2,
+   "ev": 8.7
+  },
+  "market spreads_q1 | season 2025": {
+   "n": 1997,
+   "w": 1008,
+   "l": 967,
+   "roi": 1.4,
+   "ev": 9.7
+  },
+  "market h2h_h1": {
+   "n": 4421,
+   "w": 1250,
+   "l": 2855,
+   "roi": -10.4,
+   "ev": 9.9
+  },
+  "book DK": {
+   "n": 6964,
+   "w": 3306,
+   "l": 3600,
+   "roi": -1.3,
+   "ev": 8.1
+  },
+  "market h2h_h1 | book DK": {
+   "n": 789,
+   "w": 214,
+   "l": 518,
+   "roi": -11.1,
+   "ev": 11.1
+  },
+  "market h2h_h1 | season 2025": {
+   "n": 1952,
+   "w": 508,
+   "l": 1299,
+   "roi": -19.9,
+   "ev": 10.0
+  },
+  "longer price": {
+   "n": 5980,
+   "w": 1994,
+   "l": 3736,
+   "roi": -7.8,
+   "ev": 9.9
+  },
+  "market spreads_q1 | book DK": {
+   "n": 1192,
+   "w": 567,
+   "l": 625,
+   "roi": -4.8,
+   "ev": 10.0
+  },
+  "book FD": {
+   "n": 3837,
+   "w": 1780,
+   "l": 2020,
+   "roi": -3.3,
+   "ev": 8.3
+  },
+  "market h2h_h1 | book FD": {
+   "n": 550,
+   "w": 135,
+   "l": 379,
+   "roi": -17.8,
+   "ev": 10.4
+  },
+  "market spreads_q1 | book FD": {
+   "n": 756,
+   "w": 383,
+   "l": 373,
+   "roi": 3.2,
+   "ev": 9.8
+  },
+  "market team_totals": {
+   "n": 7594,
+   "w": 3846,
+   "l": 3747,
+   "roi": 0.1,
+   "ev": 7.2
+  },
+  "market team_totals | book FD": {
+   "n": 799,
+   "w": 396,
+   "l": 403,
+   "roi": -4.6,
+   "ev": 7.4
+  },
+  "market team_totals | season 2025": {
+   "n": 1627,
+   "w": 757,
+   "l": 870,
+   "roi": -9.4,
+   "ev": 7.5
+  },
+  "market h2h_h1 | book BetOnline": {
+   "n": 647,
+   "w": 203,
+   "l": 395,
+   "roi": -6.9,
+   "ev": 9.3
+  },
+  "market spreads_q1 | book BetOnline": {
+   "n": 809,
+   "w": 401,
+   "l": 394,
+   "roi": 0.2,
+   "ev": 9.7
+  },
+  "market team_totals | book BetOnline": {
+   "n": 838,
+   "w": 424,
+   "l": 413,
+   "roi": -2.3,
+   "ev": 7.0
+  },
+  "market h2h_h1 | book Caesars": {
+   "n": 596,
+   "w": 173,
+   "l": 381,
+   "roi": -6.1,
+   "ev": 9.5
+  },
+  "market spreads_q1 | book Caesars": {
+   "n": 639,
+   "w": 301,
+   "l": 327,
+   "roi": -5.6,
+   "ev": 9.5
+  },
+  "market h2h_h1 | book Pinnacle": {
+   "n": 825,
+   "w": 234,
+   "l": 530,
+   "roi": -10.7,
+   "ev": 9.4
+  },
+  "market spreads_q1 | book Pinnacle": {
+   "n": 1293,
+   "w": 627,
+   "l": 641,
+   "roi": -2.4,
+   "ev": 9.6
+  },
+  "market team_totals | book Pinnacle": {
+   "n": 1649,
+   "w": 830,
+   "l": 819,
+   "roi": 0.2,
+   "ev": 7.8
+  },
+  "market h2h_h1 | book Bovada": {
+   "n": 745,
+   "w": 209,
+   "l": 483,
+   "roi": -11.2,
+   "ev": 10.1
+  },
+  "market spreads_h1": {
+   "n": 3485,
+   "w": 1733,
+   "l": 1721,
+   "roi": -2.0,
+   "ev": 6.8
+  },
+  "market spreads_h1 | book DK": {
+   "n": 655,
+   "w": 326,
+   "l": 329,
+   "roi": -3.3,
+   "ev": 7.1
+  },
+  "market spreads_h1 | season 2025": {
+   "n": 1365,
+   "w": 699,
+   "l": 658,
+   "roi": 0.7,
+   "ev": 7.3
+  },
+  "market spreads_h1 | book FD": {
+   "n": 451,
+   "w": 229,
+   "l": 222,
+   "roi": 0.5,
+   "ev": 6.8
+  },
+  "market totals_h1 | book FD": {
+   "n": 439,
+   "w": 223,
+   "l": 216,
+   "roi": -1.6,
+   "ev": 7.2
+  },
+  "market spreads_h1 | book BetOnline": {
+   "n": 582,
+   "w": 297,
+   "l": 276,
+   "roi": 0.9,
+   "ev": 6.7
+  },
+  "market spreads_h1 | book Caesars": {
+   "n": 298,
+   "w": 147,
+   "l": 145,
+   "roi": -2.1,
+   "ev": 6.6
+  },
+  "market totals_h1 | book Caesars": {
+   "n": 247,
+   "w": 129,
+   "l": 114,
+   "roi": 2.3,
+   "ev": 6.7
+  },
+  "market spreads_h1 | book Pinnacle": {
+   "n": 770,
+   "w": 381,
+   "l": 378,
+   "roi": -1.3,
+   "ev": 6.8
+  },
+  "market totals_h1 | book Pinnacle": {
+   "n": 600,
+   "w": 313,
+   "l": 265,
+   "roi": 4.8,
+   "ev": 6.9
+  },
+  "market totals_h1 | book Bovada": {
+   "n": 538,
+   "w": 266,
+   "l": 252,
+   "roi": -0.2,
+   "ev": 6.9
+  },
+  "market totals_q1 | book FD": {
+   "n": 842,
+   "w": 414,
+   "l": 427,
+   "roi": -1.8,
+   "ev": 7.6
+  },
+  "market totals_q1 | book DK": {
+   "n": 812,
+   "w": 415,
+   "l": 396,
+   "roi": 1.2,
+   "ev": 8.0
+  },
+  "market spreads_h1 | book Bovada": {
+   "n": 536,
+   "w": 263,
+   "l": 268,
+   "roi": -4.3,
+   "ev": 7.0
+  },
+  "market totals_q1 | book Bovada": {
+   "n": 454,
+   "w": 231,
+   "l": 212,
+   "roi": -2.6,
+   "ev": 6.7
+  },
+  "market totals_h1 | book DK": {
+   "n": 673,
+   "w": 358,
+   "l": 315,
+   "roi": 2.5,
+   "ev": 7.3
+  },
+  "book BetRivers": {
+   "n": 2090,
+   "w": 1021,
+   "l": 1050,
+   "roi": -1.3,
+   "ev": 7.2
+  },
+  "market h2h_h1 | book BetRivers": {
+   "n": 269,
+   "w": 82,
+   "l": 169,
+   "roi": -8.5,
+   "ev": 9.0
+  },
+  "market team_totals | book BetRivers": {
+   "n": 671,
+   "w": 346,
+   "l": 325,
+   "roi": -1.6,
+   "ev": 6.4
+  },
+  "market team_totals | book Caesars": {
+   "n": 517,
+   "w": 280,
+   "l": 237,
+   "roi": 5.5,
+   "ev": 7.4
+  },
+  "market h2h_h1 | season 2024": {
+   "n": 1232,
+   "w": 345,
+   "l": 807,
+   "roi": -5.3,
+   "ev": 10.0
+  },
+  "market spreads_h1 | season 2024": {
+   "n": 1317,
+   "w": 658,
+   "l": 643,
+   "roi": -1.2,
+   "ev": 6.5
+  },
+  "market spreads_q1 | season 2024": {
+   "n": 2242,
+   "w": 1096,
+   "l": 1120,
+   "roi": -1.6,
+   "ev": 9.4
+  },
+  "market spreads_h1 | book BetRivers": {
+   "n": 193,
+   "w": 90,
+   "l": 103,
+   "roi": -9.1,
+   "ev": 5.6
+  },
+  "market spreads_q1 | book BetRivers": {
+   "n": 389,
+   "w": 191,
+   "l": 198,
+   "roi": -1.9,
+   "ev": 8.0
+  },
+  "market team_totals | season 2024": {
+   "n": 3135,
+   "w": 1581,
+   "l": 1554,
+   "roi": 0.8,
+   "ev": 7.0
+  },
+  "market totals_h1 | season 2024": {
+   "n": 1169,
+   "w": 596,
+   "l": 547,
+   "roi": 0.6,
+   "ev": 6.9
+  },
+  "market totals_q1 | season 2024": {
+   "n": 1579,
+   "w": 834,
+   "l": 720,
+   "roi": 4.4,
+   "ev": 7.4
+  },
+  "market totals_h1 | book BetRivers": {
+   "n": 120,
+   "w": 59,
+   "l": 61,
+   "roi": -6.7,
+   "ev": 6.3
+  },
+  "market totals_q1 | book BetRivers": {
+   "n": 448,
+   "w": 253,
+   "l": 194,
+   "roi": 8.6,
+   "ev": 7.5
+  },
+  "market team_totals | book Bovada": {
+   "n": 277,
+   "w": 144,
+   "l": 133,
+   "roi": 0.7,
+   "ev": 6.5
+  },
+  "market team_totals | book DK": {
+   "n": 2843,
+   "w": 1426,
+   "l": 1417,
+   "roi": 1.4,
+   "ev": 7.0
+  },
+  "market spreads_q1 | season 2023": {
+   "n": 1648,
+   "w": 760,
+   "l": 869,
+   "roi": -7.5,
+   "ev": 9.2
+  },
+  "market team_totals | season 2023": {
+   "n": 2832,
+   "w": 1508,
+   "l": 1323,
+   "roi": 4.8,
+   "ev": 7.2
+  },
+  "market totals_q1 | season 2023": {
+   "n": 1351,
+   "w": 723,
+   "l": 606,
+   "roi": 5.0,
+   "ev": 8.1
+  },
+  "market spreads_h1 | season 2023": {
+   "n": 803,
+   "w": 376,
+   "l": 420,
+   "roi": -8.1,
+   "ev": 6.4
+  },
+  "market h2h_h1 | season 2023": {
+   "n": 1237,
+   "w": 397,
+   "l": 749,
+   "roi": -0.7,
+   "ev": 9.8
+  },
+  "market totals_h1 | season 2023": {
+   "n": 735,
+   "w": 403,
+   "l": 321,
+   "roi": 7.4,
+   "ev": 7.2
+  }
+ }
+}

@@ -1,0 +1,960 @@
+{
+ "tennis": {
+  "1a favourite by Pinnacle no-vig band (bet fav)": {
+   "0.5": {
+    "n": 406,
+    "win": 0.574,
+    "pin_nv": 0.555,
+    "edge": 1.9,
+    "se": 2.5,
+    "roi_pin": 0.4,
+    "roi_best_us": -0.3
+   },
+   "0.6": {
+    "n": 421,
+    "win": 0.632,
+    "pin_nv": 0.649,
+    "edge": -1.7,
+    "se": 2.3,
+    "roi_pin": -5.2,
+    "roi_best_us": -5.8
+   },
+   "0.7": {
+    "n": 305,
+    "win": 0.731,
+    "pin_nv": 0.746,
+    "edge": -1.5,
+    "se": 2.5,
+    "roi_pin": -5.0,
+    "roi_best_us": -5.1
+   },
+   "0.8": {
+    "n": 183,
+    "win": 0.885,
+    "pin_nv": 0.846,
+    "edge": 4.0,
+    "se": 2.7,
+    "roi_pin": 1.9,
+    "roi_best_us": 1.5
+   },
+   "0.9": {
+    "n": 108,
+    "win": 0.963,
+    "pin_nv": 0.937,
+    "edge": 2.6,
+    "se": 2.3,
+    "roi_pin": 0.6,
+    "roi_best_us": 0.5
+   }
+  },
+  "1b dog by band (bet dog)": {
+   "0.5": {
+    "n": 406,
+    "win": 0.426,
+    "pin_nv": 0.445,
+    "edge": -1.9,
+    "se": 2.5,
+    "roi_pin": -7.3,
+    "roi_best_us": -7.3
+   },
+   "0.6": {
+    "n": 421,
+    "win": 0.368,
+    "pin_nv": 0.351,
+    "edge": 1.7,
+    "se": 2.3,
+    "roi_pin": 2.8,
+    "roi_best_us": 2.9
+   },
+   "0.7": {
+    "n": 305,
+    "win": 0.269,
+    "pin_nv": 0.254,
+    "edge": 1.5,
+    "se": 2.5,
+    "roi_pin": 1.4,
+    "roi_best_us": 0.2
+   },
+   "0.8": {
+    "n": 183,
+    "win": 0.115,
+    "pin_nv": 0.154,
+    "edge": -4.0,
+    "se": 2.7,
+    "roi_pin": -22.4,
+    "roi_best_us": -21.9
+   },
+   "0.9": {
+    "n": 108,
+    "win": 0.037,
+    "pin_nv": 0.063,
+    "edge": -2.6,
+    "se": 2.3,
+    "roi_pin": -29.4,
+    "roi_best_us": -38.1
+   }
+  },
+  "2 US book price vs Pinnacle no-vig, bet the fav at the best US book": {
+   "book 0-1% under fair": {
+    "n": 127,
+    "win": 0.606,
+    "pin_nv": 0.649,
+    "edge": -4.3,
+    "se": 4.2,
+    "roi_pin": -9.1,
+    "roi_best_us": -7.6
+   },
+   "book 1-2% under fair": {
+    "n": 384,
+    "win": 0.695,
+    "pin_nv": 0.675,
+    "edge": 2.1,
+    "se": 2.4,
+    "roi_pin": -0.4,
+    "roi_best_us": -0.0
+   },
+   "book 2-3% under fair": {
+    "n": 578,
+    "win": 0.699,
+    "pin_nv": 0.698,
+    "edge": 0.1,
+    "se": 1.9,
+    "roi_pin": -2.3,
+    "roi_best_us": -3.1
+   },
+   "book 3%+ under fair": {
+    "n": 309,
+    "win": 0.722,
+    "pin_nv": 0.715,
+    "edge": 0.6,
+    "se": 2.6,
+    "roi_pin": -1.8,
+    "roi_best_us": -4.0
+   }
+  },
+  "2 US book price vs Pinnacle no-vig, bet the dog at the best US book": {
+   "book 0-1% over fair": {
+    "n": 193,
+    "win": 0.223,
+    "pin_nv": 0.246,
+    "edge": -2.4,
+    "se": 3.1,
+    "roi_pin": -20.5,
+    "roi_best_us": -17.0
+   },
+   "book 0-1% under fair": {
+    "n": 436,
+    "win": 0.289,
+    "pin_nv": 0.281,
+    "edge": 0.8,
+    "se": 2.2,
+    "roi_pin": 6.9,
+    "roi_best_us": 5.5
+   },
+   "book 1-2% under fair": {
+    "n": 492,
+    "win": 0.285,
+    "pin_nv": 0.329,
+    "edge": -4.5,
+    "se": 2.1,
+    "roi_pin": -21.9,
+    "roi_best_us": -23.2
+   },
+   "book 2-3% under fair": {
+    "n": 198,
+    "win": 0.449,
+    "pin_nv": 0.382,
+    "edge": 6.8,
+    "se": 3.5,
+    "roi_pin": 15.5,
+    "roi_best_us": 11.4
+   },
+   "book 3%+ under fair": {
+    "n": 56,
+    "win": 0.393,
+    "pin_nv": 0.403,
+    "edge": -1.0,
+    "se": 6.6,
+    "roi_pin": -1.3,
+    "roi_best_us": -10.1
+   },
+   "book pays 1%+ over fair": {
+    "n": 46,
+    "win": 0.304,
+    "pin_nv": 0.216,
+    "edge": 8.8,
+    "se": 6.1,
+    "roi_pin": 1.8,
+    "roi_best_us": 16.9
+   }
+  },
+  "_n": {
+   "rows": 1841,
+   "graded": 1423,
+   "pin": 1689
+  }
+ },
+ "tennis_ta": {
+  "n_odds": 1423,
+  "n_joined": 1219,
+  "unmatched": {
+   "no match": 123,
+   "date/score": 81
+  },
+  "0 market calibration by Pinnacle favourite probability (bet fav)": {
+   "0.50": {
+    "n": 149,
+    "side": "fav",
+    "win_rate": 0.55,
+    "market": 0.527,
+    "edge": 2.3,
+    "se": 4.1,
+    "roi": 1.6,
+    "roi_best_price": 0.8,
+    "elo_vs_market": -1.1
+   },
+   "0.55": {
+    "n": 198,
+    "side": "fav",
+    "win_rate": 0.611,
+    "market": 0.575,
+    "edge": 3.6,
+    "se": 3.5,
+    "roi": 3.2,
+    "roi_best_price": 2.6,
+    "elo_vs_market": -1.1
+   },
+   "0.60": {
+    "n": 189,
+    "side": "fav",
+    "win_rate": 0.63,
+    "market": 0.624,
+    "edge": 0.6,
+    "se": 3.5,
+    "roi": -1.8,
+    "roi_best_price": -2.5,
+    "elo_vs_market": -2.0
+   },
+   "0.65": {
+    "n": 167,
+    "side": "fav",
+    "win_rate": 0.653,
+    "market": 0.676,
+    "edge": -2.4,
+    "se": 3.6,
+    "roi": -6.1,
+    "roi_best_price": -6.4,
+    "elo_vs_market": -2.2
+   },
+   "0.70": {
+    "n": 137,
+    "side": "fav",
+    "win_rate": 0.723,
+    "market": 0.723,
+    "edge": -0.0,
+    "se": 3.8,
+    "roi": -2.9,
+    "roi_best_price": -3.0,
+    "elo_vs_market": -3.5
+   },
+   "0.75": {
+    "n": 118,
+    "side": "fav",
+    "win_rate": 0.771,
+    "market": 0.774,
+    "edge": -0.2,
+    "se": 3.9,
+    "roi": -3.2,
+    "roi_best_price": -3.2,
+    "elo_vs_market": -3.9
+   },
+   "0.80": {
+    "n": 88,
+    "side": "fav",
+    "win_rate": 0.909,
+    "market": 0.827,
+    "edge": 8.2,
+    "se": 4.0,
+    "roi": 6.9,
+    "roi_best_price": 6.5,
+    "elo_vs_market": -3.1
+   },
+   "0.85": {
+    "n": 73,
+    "side": "fav",
+    "win_rate": 0.863,
+    "market": 0.871,
+    "edge": -0.8,
+    "se": 3.9,
+    "roi": -3.5,
+    "roi_best_price": -3.9,
+    "elo_vs_market": -2.7
+   },
+   "0.90": {
+    "n": 71,
+    "side": "fav",
+    "win_rate": 0.958,
+    "market": 0.926,
+    "edge": 3.2,
+    "se": 3.1,
+    "roi": 1.0,
+    "roi_best_price": 0.9,
+    "elo_vs_market": -4.4
+   }
+  },
+  "0b by tour (bet fav)": {
+   "atp": {
+    "n": 643,
+    "side": "fav",
+    "win_rate": 0.709,
+    "market": 0.69,
+    "edge": 1.9,
+    "se": 1.8,
+    "roi": 0.2,
+    "roi_best_price": -0.2,
+    "elo_vs_market": -1.5
+   },
+   "wta": {
+    "n": 576,
+    "side": "fav",
+    "win_rate": 0.701,
+    "market": 0.694,
+    "edge": 0.7,
+    "se": 1.9,
+    "roi": -1.8,
+    "roi_best_price": -2.2,
+    "elo_vs_market": -3.5
+   }
+  },
+  "0c by level (bet fav)": {
+   "atp_tour": {
+    "n": 469,
+    "side": "fav",
+    "win_rate": 0.699,
+    "market": 0.681,
+    "edge": 1.9,
+    "se": 2.2,
+    "roi": 0.0,
+    "roi_best_price": -0.3,
+    "elo_vs_market": -2.0
+   },
+   "atp_tour_bo5": {
+    "n": 172,
+    "side": "fav",
+    "win_rate": 0.733,
+    "market": 0.719,
+    "edge": 1.4,
+    "se": 3.4,
+    "roi": -0.1,
+    "roi_best_price": -0.7,
+    "elo_vs_market": -0.3
+   },
+   "wta_tour": {
+    "n": 576,
+    "side": "fav",
+    "win_rate": 0.701,
+    "market": 0.694,
+    "edge": 0.7,
+    "se": 1.9,
+    "roi": -1.8,
+    "roi_best_price": -2.2,
+    "elo_vs_market": -3.5
+   }
+  },
+  "1 Elo disagrees with the close: bet the side Elo likes, by Elo-market gap": {
+   "Elo likes dog 4-8%": {
+    "n": 186,
+    "side": "dog",
+    "win_rate": 0.242,
+    "market": 0.299,
+    "edge": -5.8,
+    "se": 3.4,
+    "roi": -20.5,
+    "roi_best_price": -21.2,
+    "elo_vs_market": 5.8
+   },
+   "Elo likes dog by 8%+": {
+    "n": 260,
+    "side": "dog",
+    "win_rate": 0.312,
+    "market": 0.313,
+    "edge": -0.1,
+    "se": 2.9,
+    "roi": -6.5,
+    "roi_best_price": -6.2,
+    "elo_vs_market": 14.5
+   },
+   "Elo likes fav 4-8%": {
+    "n": 131,
+    "side": "fav",
+    "win_rate": 0.634,
+    "market": 0.658,
+    "edge": -2.5,
+    "se": 4.1,
+    "roi": -6.8,
+    "roi_best_price": -7.4,
+    "elo_vs_market": 5.7
+   },
+   "Elo likes fav by 8%+": {
+    "n": 102,
+    "side": "fav",
+    "win_rate": 0.647,
+    "market": 0.64,
+    "edge": 0.7,
+    "se": 4.8,
+    "roi": -2.7,
+    "roi_best_price": -2.7,
+    "elo_vs_market": 11.9
+   },
+   "within 4%": {
+    "n": 536,
+    "side": "fav",
+    "win_rate": 0.478,
+    "market": 0.467,
+    "edge": 1.0,
+    "se": 2.2,
+    "roi": -4.9,
+    "roi_best_price": -5.8,
+    "elo_vs_market": 2.0
+   }
+  },
+  "1b same, holdout 2021-2023": {
+   "Elo likes dog by 5%+": {
+    "n": 383,
+    "side": "dog",
+    "win_rate": 0.295,
+    "market": 0.308,
+    "edge": -1.3,
+    "se": 2.4,
+    "roi": -10.2,
+    "roi_best_price": -10.4,
+    "elo_vs_market": 11.9
+   },
+   "Elo likes fav by 5%+": {
+    "n": 190,
+    "side": "fav",
+    "win_rate": 0.642,
+    "market": 0.64,
+    "edge": 0.2,
+    "se": 3.5,
+    "roi": -3.3,
+    "roi_best_price": -3.6,
+    "elo_vs_market": 9.3
+   },
+   "within 5%": {
+    "n": 642,
+    "side": "fav",
+    "win_rate": 0.461,
+    "market": 0.467,
+    "edge": -0.6,
+    "se": 2.0,
+    "roi": -7.4,
+    "roi_best_price": -8.2,
+    "elo_vs_market": 2.4
+   }
+  },
+  "1c Elo picks the other player (Elo dog is the market fav): bet Elo favourite": {
+   "Elo favourite is the market dog": {
+    "n": 145,
+    "side": "dog",
+    "win_rate": 0.386,
+    "market": 0.423,
+    "edge": -3.7,
+    "se": 4.1,
+    "roi": -10.2,
+    "roi_best_price": -8.8,
+    "elo_vs_market": 13.9
+   }
+  },
+  "2 form (last 10), bet the hotter side": {
+   "dog hotter 10-30%": {
+    "n": 154,
+    "side": "dog",
+    "win_rate": 0.409,
+    "market": 0.362,
+    "edge": 4.7,
+    "se": 3.9,
+    "roi": 10.8,
+    "roi_best_price": 10.3,
+    "elo_vs_market": 2.2
+   },
+   "fav hotter 10-30%": {
+    "n": 314,
+    "side": "fav",
+    "win_rate": 0.739,
+    "market": 0.714,
+    "edge": 2.4,
+    "se": 2.5,
+    "roi": 0.9,
+    "roi_best_price": 0.4,
+    "elo_vs_market": -1.9
+   },
+   "fav hotter by 30%+": {
+    "n": 198,
+    "side": "fav",
+    "win_rate": 0.818,
+    "market": 0.767,
+    "edge": 5.1,
+    "se": 3.0,
+    "roi": 3.8,
+    "roi_best_price": 3.7,
+    "elo_vs_market": -3.0
+   },
+   "similar": {
+    "n": 502,
+    "side": "fav",
+    "win_rate": 0.584,
+    "market": 0.587,
+    "edge": -0.3,
+    "se": 2.2,
+    "roi": -2.1,
+    "roi_best_price": -2.1,
+    "elo_vs_market": -0.6
+   }
+  },
+  "2b favourite hotter by 30%+, by year (bet fav)": {
+   "2026": {
+    "n": 198,
+    "side": "fav",
+    "win_rate": 0.818,
+    "market": 0.767,
+    "edge": 5.1,
+    "se": 3.0,
+    "roi": 3.8,
+    "roi_best_price": 3.7,
+    "elo_vs_market": -3.0
+   }
+  },
+  "2c favourite hotter by 30%+, by tour and price (bet fav)": {
+   "atp fav 85%+": {
+    "n": 41,
+    "side": "fav",
+    "win_rate": 0.976,
+    "market": 0.919,
+    "edge": 5.6,
+    "se": 4.3,
+    "roi": 4.0,
+    "roi_best_price": 3.8,
+    "elo_vs_market": -2.7
+   }
+  },
+  "2d favourite hotter by 30%+ and Elo agrees with the market within 5% (bet fav)": {
+   "hot fav, Elo agrees": {
+    "n": 118,
+    "side": "fav",
+    "win_rate": 0.856,
+    "market": 0.79,
+    "edge": 6.6,
+    "se": 3.8,
+    "roi": 6.5,
+    "roi_best_price": 6.3,
+    "elo_vs_market": -0.5
+   },
+   "hot fav, Elo likes the dog 5%+": {
+    "n": 64,
+    "side": "fav",
+    "win_rate": 0.781,
+    "market": 0.732,
+    "edge": 4.9,
+    "se": 5.5,
+    "roi": 2.8,
+    "roi_best_price": 2.4,
+    "elo_vs_market": -10.3
+   }
+  },
+  "3 first match of the event (bet the side that has already played)": {
+   "both first match": {
+    "n": 376,
+    "side": "fav",
+    "win_rate": 0.699,
+    "market": 0.679,
+    "edge": 2.0,
+    "se": 2.4,
+    "roi": 0.7,
+    "roi_best_price": 0.3,
+    "elo_vs_market": -3.5
+   },
+   "both have played": {
+    "n": 506,
+    "side": "fav",
+    "win_rate": 0.694,
+    "market": 0.706,
+    "edge": -1.2,
+    "se": 2.0,
+    "roi": -4.1,
+    "roi_best_price": -4.6,
+    "elo_vs_market": -1.7
+   },
+   "dog first match, fav has played": {
+    "n": 65,
+    "side": "fav",
+    "win_rate": 0.631,
+    "market": 0.602,
+    "edge": 2.9,
+    "se": 6.1,
+    "roi": 3.0,
+    "roi_best_price": 3.0,
+    "elo_vs_market": -8.3
+   },
+   "fav first match, dog has played": {
+    "n": 272,
+    "side": "dog",
+    "win_rate": 0.246,
+    "market": 0.293,
+    "edge": -4.7,
+    "se": 2.8,
+    "roi": -31.4,
+    "roi_best_price": -31.2,
+    "elo_vs_market": 1.0
+   }
+  },
+  "4 layoff 28+ days, both in their first match (bet the rested side's opponent)": {
+   "neither": {
+    "n": 343,
+    "side": "fav",
+    "win_rate": 0.708,
+    "market": 0.677,
+    "edge": 3.1,
+    "se": 2.5,
+    "roi": 2.8,
+    "roi_best_price": 2.3,
+    "elo_vs_market": -3.4
+   }
+  },
+  "5 surface switch, both in their first match (bet the side that did not switch)": {
+   "neither": {
+    "n": 333,
+    "side": "fav",
+    "win_rate": 0.703,
+    "market": 0.68,
+    "edge": 2.3,
+    "se": 2.6,
+    "roi": 1.1,
+    "roi_best_price": 0.7,
+    "elo_vs_market": -3.4
+   }
+  },
+  "5b surface switch, all matches": {
+   "fav switched, dog did not": {
+    "n": 47,
+    "side": "dog",
+    "win_rate": 0.191,
+    "market": 0.298,
+    "edge": -10.6,
+    "se": 6.7,
+    "roi": -51.9,
+    "roi_best_price": -52.6,
+    "elo_vs_market": 2.1
+   }
+  },
+  "6 head-to-head (bet the h2h leader)": {
+   "dog leads h2h": {
+    "n": 184,
+    "side": "dog",
+    "win_rate": 0.353,
+    "market": 0.369,
+    "edge": -1.6,
+    "se": 3.6,
+    "roi": -7.0,
+    "roi_best_price": -8.4,
+    "elo_vs_market": 3.0
+   },
+   "fav leads h2h": {
+    "n": 435,
+    "side": "fav",
+    "win_rate": 0.726,
+    "market": 0.713,
+    "edge": 1.3,
+    "se": 2.2,
+    "roi": -0.4,
+    "roi_best_price": -0.9,
+    "elo_vs_market": -2.0
+   },
+   "no edge / level": {
+    "n": 600,
+    "side": "fav",
+    "win_rate": 0.708,
+    "market": 0.696,
+    "edge": 1.3,
+    "se": 1.9,
+    "roi": -1.3,
+    "roi_best_price": -1.6,
+    "elo_vs_market": -2.6
+   }
+  },
+  "6b dog leads h2h by 2+ (bet dog)": {
+   "dog leads by 2+": {
+    "n": 53,
+    "side": "dog",
+    "win_rate": 0.453,
+    "market": 0.38,
+    "edge": 7.3,
+    "se": 6.7,
+    "roi": 19.4,
+    "roi_best_price": 15.2,
+    "elo_vs_market": 3.7
+   }
+  },
+  "7 entry (bet dog)": {
+   "dog is a lucky loser": {
+    "n": 43,
+    "side": "dog",
+    "win_rate": 0.302,
+    "market": 0.314,
+    "edge": -1.2,
+    "se": 7.1,
+    "roi": 14.1,
+    "roi_best_price": 12.2,
+    "elo_vs_market": 1.2
+   },
+   "dog is a qualifier": {
+    "n": 181,
+    "side": "dog",
+    "win_rate": 0.32,
+    "market": 0.311,
+    "edge": 1.0,
+    "se": 3.4,
+    "roi": -13.1,
+    "roi_best_price": -13.3,
+    "elo_vs_market": -0.1
+   },
+   "dog is a wild card": {
+    "n": 84,
+    "side": "dog",
+    "win_rate": 0.214,
+    "market": 0.299,
+    "edge": -8.5,
+    "se": 5.0,
+    "roi": -28.1,
+    "roi_best_price": -27.9,
+    "elo_vs_market": 3.5
+   },
+   "fav is a qualifier": {
+    "n": 46,
+    "side": "dog",
+    "win_rate": 0.37,
+    "market": 0.392,
+    "edge": -2.2,
+    "se": 7.2,
+    "roi": -5.6,
+    "roi_best_price": -6.3,
+    "elo_vs_market": 11.1
+   }
+  },
+  "8 lefties (bet the lefty)": {
+   "dog lefty vs righty": {
+    "n": 119,
+    "side": "dog",
+    "win_rate": 0.277,
+    "market": 0.318,
+    "edge": -4.0,
+    "se": 4.3,
+    "roi": 8.3,
+    "roi_best_price": 5.4,
+    "elo_vs_market": 1.9
+   },
+   "fav lefty vs righty": {
+    "n": 92,
+    "side": "fav",
+    "win_rate": 0.641,
+    "market": 0.644,
+    "edge": -0.2,
+    "se": 5.0,
+    "roi": -2.7,
+    "roi_best_price": -3.2,
+    "elo_vs_market": -1.5
+   }
+  },
+  "9 serve profile (bet the bigger server)": {
+   "dog holds 3%+ more": {
+    "n": 250,
+    "side": "dog",
+    "win_rate": 0.364,
+    "market": 0.354,
+    "edge": 1.0,
+    "se": 3.0,
+    "roi": 2.1,
+    "roi_best_price": 2.8,
+    "elo_vs_market": 1.5
+   },
+   "fav holds 3%+ more": {
+    "n": 658,
+    "side": "fav",
+    "win_rate": 0.74,
+    "market": 0.726,
+    "edge": 1.4,
+    "se": 1.7,
+    "roi": -1.0,
+    "roi_best_price": -1.2,
+    "elo_vs_market": -2.9
+   },
+   "similar": {
+    "n": 311,
+    "side": "dog",
+    "win_rate": 0.511,
+    "market": 0.526,
+    "edge": -1.4,
+    "se": 2.8,
+    "roi": -9.5,
+    "roi_best_price": -9.9,
+    "elo_vs_market": -0.6
+   }
+  },
+  "9b previous match: long (28+ games) vs short (under 20); bet the fresher side": {
+   "dog long, fav short": {
+    "n": 45,
+    "side": "fav",
+    "win_rate": 0.689,
+    "market": 0.723,
+    "edge": -3.4,
+    "se": 6.7,
+    "roi": -7.3,
+    "roi_best_price": -7.7,
+    "elo_vs_market": -5.0
+   }
+  },
+  "9c previous match: sets played; bet the fresher side": {
+   "fav 2 sets / dog 3 sets": {
+    "n": 107,
+    "side": "fav",
+    "win_rate": 0.692,
+    "market": 0.719,
+    "edge": -2.7,
+    "se": 4.3,
+    "roi": -7.0,
+    "roi_best_price": -7.3,
+    "elo_vs_market": -3.9
+   },
+   "fav 3 sets / dog 2 sets": {
+    "n": 94,
+    "side": "dog",
+    "win_rate": 0.33,
+    "market": 0.324,
+    "edge": 0.6,
+    "se": 4.8,
+    "roi": -1.0,
+    "roi_best_price": -1.2,
+    "elo_vs_market": -0.8
+   }
+  },
+  "9d previous match: came from a set down; bet the other side": {
+   "dog came back, fav did not": {
+    "n": 77,
+    "side": "fav",
+    "win_rate": 0.688,
+    "market": 0.705,
+    "edge": -1.7,
+    "se": 5.2,
+    "roi": -3.4,
+    "roi_best_price": -3.9,
+    "elo_vs_market": -1.9
+   },
+   "fav came back, dog did not": {
+    "n": 74,
+    "side": "dog",
+    "win_rate": 0.392,
+    "market": 0.317,
+    "edge": 7.5,
+    "se": 5.4,
+    "roi": 30.0,
+    "roi_best_price": 29.1,
+    "elo_vs_market": -1.2
+   }
+  },
+  "9e previous match: 5 sets (slams); bet the other side": {},
+  "10 round (bet fav)": {
+   "QF": {
+    "n": 77,
+    "side": "fav",
+    "win_rate": 0.688,
+    "market": 0.701,
+    "edge": -1.3,
+    "se": 5.2,
+    "roi": -2.8,
+    "roi_best_price": -3.2,
+    "elo_vs_market": -2.9
+   },
+   "R128": {
+    "n": 375,
+    "side": "fav",
+    "win_rate": 0.661,
+    "market": 0.666,
+    "edge": -0.5,
+    "se": 2.4,
+    "roi": -3.0,
+    "roi_best_price": -3.4,
+    "elo_vs_market": -3.7
+   },
+   "R16": {
+    "n": 134,
+    "side": "fav",
+    "win_rate": 0.687,
+    "market": 0.703,
+    "edge": -1.7,
+    "se": 3.9,
+    "roi": -6.4,
+    "roi_best_price": -7.1,
+    "elo_vs_market": -1.4
+   },
+   "R32": {
+    "n": 235,
+    "side": "fav",
+    "win_rate": 0.698,
+    "market": 0.709,
+    "edge": -1.1,
+    "se": 3.0,
+    "roi": -4.1,
+    "roi_best_price": -4.3,
+    "elo_vs_market": -1.7
+   },
+   "R64": {
+    "n": 336,
+    "side": "fav",
+    "win_rate": 0.768,
+    "market": 0.702,
+    "edge": 6.5,
+    "se": 2.5,
+    "roi": 6.4,
+    "roi_best_price": 5.9,
+    "elo_vs_market": -2.2
+   }
+  },
+  "10b best-of-5 vs 3 (bet fav)": {
+   "bo3": {
+    "n": 1047,
+    "side": "fav",
+    "win_rate": 0.701,
+    "market": 0.688,
+    "edge": 1.3,
+    "se": 1.4,
+    "roi": -0.8,
+    "roi_best_price": -1.2,
+    "elo_vs_market": -2.8
+   },
+   "bo5": {
+    "n": 172,
+    "side": "fav",
+    "win_rate": 0.733,
+    "market": 0.719,
+    "edge": 1.4,
+    "se": 3.4,
+    "roi": -0.1,
+    "roi_best_price": -0.7,
+    "elo_vs_market": -0.3
+   }
+  },
+  "11 shop: Pinnacle close vs best price in the market (bet fav)": {
+   "fav": {
+    "n": 1219,
+    "side": "fav",
+    "win_rate": 0.705,
+    "market": 0.692,
+    "edge": 1.3,
+    "se": 1.3,
+    "roi": -0.7,
+    "roi_best_price": -1.1,
+    "elo_vs_market": -2.5
+   }
+  }
+ }
+}

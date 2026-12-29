@@ -1,0 +1,81 @@
+{
+ "built": "2026-12-28T23:34:36Z",
+ "results": {
+  "ASOS airport stations (measured)": {
+   "om24": {
+    "games": 149,
+    "mae": 2.79,
+    "bias": 0.96,
+    "band_agree": 0.752
+   },
+   "omL": {
+    "games": 157,
+    "mae": 2.96,
+    "bias": 0.25,
+    "band_agree": 0.822
+   },
+   "msw24": {
+    "games": 145,
+    "mae": 3.09,
+    "bias": 0.65,
+    "band_agree": 0.731
+   },
+   "mswL": {
+    "games": 157,
+    "mae": 2.83,
+    "bias": 0.68,
+    "band_agree": 0.732
+   },
+   "blend24": {
+    "games": 149,
+    "mae": 2.6,
+    "bias": 0.85,
+    "band_agree": 0.812
+   },
+   "blendL": {
+    "games": 157,
+    "mae": 2.66,
+    "bias": 0.47,
+    "band_agree": 0.815
+   }
+  },
+  "Open-Meteo archive (ERA5), NFL": {
+   "om24": {
+    "games": 10,
+    "mae": 2.59,
+    "bias": 1.85,
+    "band_agree": 0.9
+   },
+   "omL": {
+    "games": 11,
+    "mae": 1.78,
+    "bias": 0.25,
+    "band_agree": 0.909
+   },
+   "msw24": {
+    "games": 10,
+    "mae": 2.77,
+    "bias": 1.37,
+    "band_agree": 0.9
+   },
+   "mswL": {
+    "games": 11,
+    "mae": 2.63,
+    "bias": 1.15,
+    "band_agree": 0.818
+   },
+   "blend24": {
+    "games": 10,
+    "mae": 2.32,
+    "bias": 1.66,
+    "band_agree": 0.9
+   },
+   "blendL": {
+    "games": 11,
+    "mae": 1.52,
+    "bias": 0.7,
+    "band_agree": 0.818
+   }
+  }
+ }
+}
