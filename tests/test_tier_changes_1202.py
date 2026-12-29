@@ -26,7 +26,9 @@ class TierChanges1202(unittest.TestCase):
         self.assertEqual(B.tennis_cat('tennis_serve_dog', '2026-11-10T18:00Z', 'paper P'), 'paper P')  # before the 11/17 policy: as logged
         self.assertEqual(B.tennis_cat('tennis_fs_fav', '2026-12-03T18:00Z', 'tennis'), 'paper P')
         html = open(os.path.join(ROOT, 'index.html')).read()
-        self.assertIn('const TENNIS_PAUSED = true;', html)
+        # 12/29: the Detailed view no longer keeps its own pause switch. A tennis row is paper or a bet by its own bet-log row (index.html
+        # tennisCall), which is where the pause above lands (tennis_cat -> 'paper P'). The Action view still passes tennisPaused to act_now.js.
+        self.assertNotIn('const TENNIS_PAUSED', html); self.assertIn('function tennisCall(r, rule, b, lanes)', html); self.assertIn('tennisPaused: true', html)
 
 
 if __name__ == '__main__':

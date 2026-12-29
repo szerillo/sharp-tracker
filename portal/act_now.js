@@ -191,6 +191,8 @@
     nba_reb_under_star_home_or_dog: 'NBA rebounds under: underdog or star at home', nhl_saves_under_gap: 'NHL goalie saves under: price gap',
     nhl_sog_under_gap: 'NHL shots on goal under (paper since Dec 19)', nhl_assists_gap: 'NHL assists: price gap (tracking, not bet)', nfl_pass_td_gap: 'NFL passing TDs: price gap',
     nfl_rain_under: 'NFL rain under: 50%+ rain chance', nfl_rain_under_paper: 'NFL rain under: 50%+ rain chance (paper)',
+    tennis_fs_fav: 'Tennis first-set favourite', tennis_hot_fav_slam: 'Tennis hot favourite, Grand Slams', tennis_hot_fav: 'Tennis hot favourite, other events (paper)',
+    tennis_serve_fav: 'Tennis serve favourite (paper)', tennis_serve_dog: 'Tennis serve dog (paper)', tennis_hot_dog: 'Tennis hot dog (paper)',
     nfl_cold_home: 'NFL cold: home team vs a visitor not used to it', nfl_cold_home_paper: 'NFL cold: home team vs a visitor not used to it (paper)',
     nba_threes_under_gap_fav_paper: 'NBA 3-pointers under on favourites (paper)'};
   function laneWords(ln, rules) {

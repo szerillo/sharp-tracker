@@ -34,6 +34,10 @@ def matches(tour, day):
 
 
 def parse(tour, ev, grp, c):
+    # 12/29 [tennis tour only]: ESPN returns combined events (Brisbane, ASB Classic, Adelaide, the Grand Slams) in BOTH the atp and wta feeds, each
+    # with both draws, and the wta loop writes last, so every men's match there was stamped tour 'wta' (766 of 909 match ids on Jan 4 + Jan 13, 2026).
+    # That made lane_tiers read them as 'WTA (main or 125: not separable)' and tennis_watch.ta_group price men's Grand Slam matches as best of 3.
+    tour = 'atp' if grp.startswith("Men") else 'wta' if grp.startswith("Women") else tour
     st = (c.get('status') or {}).get('type') or {}
     comps = sorted(c.get('competitors', []), key=lambda x: x.get('order', 0))
     if len(comps) != 2: return None

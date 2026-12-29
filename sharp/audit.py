@@ -196,6 +196,11 @@ def main():
         check('paper ledgers kept every row', not drop, 'no ids lost since the last audit' if not drop else
               'rows dropped by a push: ' + ', '.join(f"{os.path.basename(f)} {n}" for f, n in drop.items()), level='warn')
     except Exception as e: print(f"[audit] ledger watch failed: {e}")
+    try:                                              # 12/29 [tennis tour only]: a damaged store = tour bets slowly leave the record; bet_log goes on without it, this check says so
+        import lane_tiers as LT_
+        try: n_ = len(LT_.read_level_store(ROOT)); check('tennis level store', True, f'{n_} matches kept')
+        except LT_.LevelStoreError as e: check('tennis level store', False, f'damaged, not used and not overwritten: {str(e)[-160:]}')
+    except Exception as e: print(f"[audit] tennis level store check failed: {e}")
     try:                                              # 12/3: ESPN / Pinnacle / Action Network blocked or failing (sharp/fetch_health.py)
         import fetch_health as FH
         bad = FH.audit_lines(SD)

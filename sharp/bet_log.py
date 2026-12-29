@@ -753,6 +753,13 @@ def main():
     # LT.LANE_RESET_FROM; every other lane is paper; cfb_q1_under_curve / nhl_p3_under_curve rows are all paper; stale book is retired.
     TE_ = LT.load_tennis_events(ROOT); TL_ = LT.load_tennis_levels(ROOT)   # 12/9 23:40: tennis tour level (Kalshi series first)
     for b in bets: LT.apply(b, TE_, TL_)
+    # 12/29 [tennis tour only]: keep each match's first clear level for good (the inputs roll off after 2-3 weeks). Only the 20-minute job writes the
+    # file; board.yml sets TENNIS_LEVELS_WRITE=0. A damaged or unwritable file never stops the board: the labels fall back to today's inputs (unknown =
+    # paper), the file is left as it is, and the audit's 'tennis level store' check goes red, which reaches Sean's Telegram (tracker_ci_watch.py).
+    if TL_.get('seen_error'): print(f"::error::[bet_log] tennis level store not used: {TL_['seen_error']}")
+    elif os.environ.get('TENNIS_LEVELS_WRITE', '1') != '0':
+        try: print(f"[bet_log] tennis level store: {LT.remember_levels(ROOT, bets)} new or changed")
+        except Exception as e: print(f"::error::[bet_log] tennis level store not saved: {type(e).__name__}: {str(e)[:200]}")
     # ---- price paths
     # 11/7 (Sean: "have it update quicker"): the tape is the slow part (43.7M tick lines a run, 95% of this step). A game 12+ hours past its
     # start has a final close, CLV and line movement, so those fields are kept in data/state/bet_paths.json and its tape is not read again.
@@ -811,6 +818,22 @@ def main():
                         if nv0_ is not None and nvf_ is not None: mv = round(100 * (nvf_ - nv0_), 1)
                 if mv is not None: b['move_at_flag'] = dict(pts=mv, dir='with' if mv > 0 else 'against' if mv < 0 else 'flat', unit='pts' if base == 'ml' or base.endswith('ml') else UNIT.get(b['sport'], 'points'))
             except Exception: pass
+            # 12/29 [tennis kalshi move] (Sean: does "a Kalshi move against = no bet" hold on our tennis systems? log it so it can be tested as we go).
+            # flow_live's Kalshi moves cover team sports only, so no tennis row has ever carried ctx.kalshi_move (0 of 573 rows on 12/29). Same idea off the
+            # tennis tape: Kalshi's two-sided midpoint for our side, first real quote to the flag, in points; 4+ = the tracker's move size. A quote counts
+            # only when both players have a price and the two costs add up to 1.12 or less: a new market's empty book asks 0.99 on both sides, and a first
+            # version that read the ask alone called 15 of 16 real rows "against". LOGGED ONLY: nothing reads it, no tag, no hold, no board change.
+            if b['sport'] == 'tennis' and b['side'] in ('home', 'away'):
+                try:
+                    KK_ = (T.s.get(key) or {}).get('Kalshi') or []; KO_ = (T.s.get((key[0], key[1], 'away' if b['side'] == 'home' else 'home', key[3])) or {}).get('Kalshi') or []
+                    def kmid(t):
+                        x, y = T.last(KK_, t), T.last(KO_, t)
+                        return (x[1] + 1 - y[1]) / 2 if x and y and x[1] + y[1] <= 1.12 else None
+                    k0_ = next(((x[0], kmid(x[0])) for x in KK_ if x[0] <= t0 and kmid(x[0]) is not None), None); k1_ = kmid(t0)
+                    if k0_ and k1_ is not None and k0_[0] < t0 - 60:
+                        kmv = round(100 * (k1_ - k0_[1]), 1)
+                        b['kalshi_move_at_flag'] = dict(pts=kmv, dir='with' if kmv >= 4 else 'against' if kmv <= -4 else 'flat', first=round(k0_[1], 4), at_flag=round(k1_, 4), mins=round((t0 - k0_[0]) / 60))
+                except Exception: pass
             # line movement in points / runs / goals, against the main line at the close (consensus, else Pinnacle)
             base = re.sub(r'^(1h|1q|1p)_', '', b['market'])
             if base in ('spread', 'total') and b['line'] is not None and not (base == 'spread' and b['sport'] in ('nhl', 'mlb')):   # puck / run lines sit at 1.5: the price moves, not the number

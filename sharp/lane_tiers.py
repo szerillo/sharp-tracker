@@ -16,7 +16,7 @@ Rows for games starting before LANE_RESET_FROM keep the call they had (PAPER_ALW
      cfb_tt_under_curve, cfb_road_dog_low_total and tennis_serve_dog (every tour level) go to paper for games from LANE_RESET_FROM
      (MOVED_TO_PAPER). Soccer sharp A/B, sharp B NBA, NHL saves/SOG unders, NBA threes unders, xch_homedog_fade and the small-sample lanes stay live.
 Watch signals are untouched. Re-tiering is Sean's call: edit PRE_RESET_LIVE / PROMOTED / MOVED_TO_PAPER."""
-import json, os
+import json, os, re
 
 LANE_RESET_FROM = '2026-12-10T05:00:00Z'      # 12 AM ET Thu 12/10 (moved up from 10 AM by Kirk 12/9 ~22:30 ET; merge landed ~03:30Z): games starting from here follow this table
 LIVE_SIZE = 0.25
@@ -45,7 +45,37 @@ MOVED_TO_PAPER = {
 TENNIS_LIVE_LEVELS = ('ATP main', 'WTA main')
 TENNIS_RESUME_FROM = '2026-12-10T06:00:00Z'
 TENNIS_MAIN_ONLY = ('tennis_fs_fav', 'tennis_serve_fav', 'tennis_serve_dog')
+# 12/29 [tennis tour only] (Sean: "make sure its running on ATP and WTA matches only (not challenger or anything else)"). Staged by helper tennis-plan-1229.
+# (a) Kalshi files ATP 250 QUALIFYING under KXATPMATCH with titles like "2026 ATP Stockholm Semi Finals" (no 'qualifying' word), so the main series alone
+#     is not proof of main draw. Four Nov 7-8 Stockholm qualifying rows were stamped 'ATP main' through the 12/9 research rows; they are fixed by id here.
+# (b) From TENNIS_ROUND_FROM a main answer also needs a known MAIN-DRAW ROUND from an ESPN record (the match's own or its named twin). No round yet =
+#     'Unknown' (paper) until ESPN lists the match; rows are re-stamped every build, so the label upgrades by itself.
+# (c) Team events and exhibitions named by any source are never main draw (United Cup, Laver Cup, Hopman Cup, ATP Cup were missing from the word list).
+# R2 12/29 (fresh review, REVIEW.md): the store never keeps the ESPN women's "main or 125" answer, holds a WTA label through the 14-to-21-day gap, never
+#     overrides a Kalshi series conflict, is never wiped when damaged; 'canberra' reads Challenger; the round rule starts Dec 29.
+# (d) Level inputs roll off (events.json 3 weeks, fast_meta_tennis 2 weeks). data/tennis/levels_seen.json keeps the first definite answer per event so a
+#     January tour row does not decay to 'Unknown' in February (23 of 26 Dec 10-14 rows had already decayed from Challenger to Unknown on 12/29).
+TENNIS_ROUND_FROM = '2026-12-29T00:00:00Z'      # R2 (review 6): was 2027-01-01, five minutes before Brisbane qualifying could start; Dec 29 changes no label on file
+WTA_UNSEPARABLE = 'WTA (main or 125'            # R2: the start of tennis_level()'s "don't know yet" answer for ESPN women's rows; never a level to keep
+QUAL_FIX_1229 = frozenset({'tv:187449:tennis_serve_fav', 'th:187453', 'th:187454', 'tv:187455:tennis_serve_dog'})   # Stockholm qualifying, ESPN rounds 'Qualifying 1st Round' / 'Qualifying Final'
+TEAM_WORDS = ('billie jean king', 'davis cup', 'united cup', 'laver cup', 'hopman cup', 'atp cup')
+EXHIBITION_WORDS = ('exhibition', 'six kings', 'kooyong', 'world tennis league', 'ultimate tennis showdown', 'battle of the sexes')
+MAIN_ROUND_WORDS = ('round 1', 'round 2', 'round 3', 'round 4', 'round of', 'quarterfinal', 'semifinal', 'final', 'group stage', 'round robin')
+# 12/29 1:21 PM ET (Sean, tennis lanes; helper tennis-board-1229). ATP and WTA main draw only, nothing auto-placed:
+#  - tennis_fs_fav stays live, 0.25u.
+#  - tennis_hot_fav is a bet at GRAND SLAMS ONLY, 0.1u, from the 2027 Australian Open. Those rows get a lane of their own (HOT_FAV_SLAM), so the
+#    record, the pings and the gates follow it by themselves; every other hot favourite stays in the paper lane tennis_hot_fav, alerts off.
+#  - tennis_serve_fav goes to paper for matches starting after his decision (MOVED_TO_PAPER_1229). Serve dog and hot dog stay paper.
+# A Grand Slam is read from the tournament NAME, whole name only (slam_name): 'Exhibition Six Kings Slam', 'US Open Juniors' or no name at all = not a
+# Slam = paper. The main-draw check (row_level) applies on top.
+HOT_FAV_SLAM = 'tennis_hot_fav_slam'
+HOT_FAV_SLAM_FROM = '2027-01-16T00:00:00Z'      # the day before the 2027 Australian Open main draw starts; no Slam is played before it
+SLAM_NAMES = {'australian open': 'Australian Open', 'roland garros': 'Roland Garros', 'french open': 'Roland Garros', 'wimbledon': 'Wimbledon', 'us open': 'US Open'}
+PAPER_1229_FROM = '2026-12-29T18:21:00Z'
+MOVED_TO_PAPER_1229 = {'tennis_serve_fav': 'paper 12/29 (Sean): -3.8% on 337 bets outside the years it was found'}
+LANE_SIZE = {HOT_FAV_SLAM: 0.1}                 # units, live promoted lanes that are not LIVE_SIZE
 PROMOTED = {
+    HOT_FAV_SLAM: dict(cat='tennis', levels=TENNIS_LIVE_LEVELS, start_from=HOT_FAV_SLAM_FROM, why='live 12/29 (Sean): Grand Slams only, 0.1u'),
     'kalshi_nhl_flow': dict(cat='lean C'),
     'tennis_fs_fav': dict(cat='tennis', levels=TENNIS_LIVE_LEVELS),
     'tennis_serve_fav': dict(cat='tennis', levels=TENNIS_LIVE_LEVELS, start_from=TENNIS_RESUME_FROM),
@@ -199,7 +229,7 @@ LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1218))
 # 12/28 (Sean: "would like to implement this immediately"): NFL cold, home team against a visitor not used to it (sharp/cold_home.py, tier C, 0.25u).
 # A lead, not a passed test. Sean decides each bet by reply, never auto-placed. After 25 live bets later fires log as nfl_cold_home_paper.
 LIVE_1228 = {'nfl_cold_home': 'live 12/28 (Sean): 0.25u, his reply per bet; 82-45-4, +24.6% on 131 since 2006 (needed 150: not a passed test); stop after 25 live bets'}
-LIVE_LANES = frozenset(set(LIVE_LANES) | set(LIVE_1228))
+LIVE_LANES = frozenset((set(LIVE_LANES) | set(LIVE_1228)) - set(MOVED_TO_PAPER_1229))      # 12/29 (Sean): serve favourite -> paper
 # 19. 12/19 (Sean: "Paper the fade - a system that bets the Kalshi moves against. Backtest it, then continue to paper track it going forward").
 # kalshi_fade (sharp/kalshi_fade.py): when a tracked game row gets 'Kalshi move against', log the side Kalshi moved toward at its real Kalshi
 # ask at detection. PAPER ONLY: subtracted from LIVE_LANES here (no later edit above can make it live by accident), never in the record,
@@ -359,7 +389,50 @@ def load_tennis_levels(root):
             H[r['id']] = r.get('level')
             if r.get('tournament'): HT[r['id']] = r['tournament']      # 12/20: a named tournament for the whole-history check
     except Exception: pass
-    return dict(kalshi=K, hist=H, hist_tn=HT)
+    S, err = {}, None
+    try: S = read_level_store(root)                                 # 12/29: event_id -> {level, src, start, game, seen}
+    except LevelStoreError as e: S, err = {}, str(e)                # R2 (review 7): readers carry on without the store (labels fail closed); 'seen_error' is for the caller to alert on
+    return dict(kalshi=K, hist=H, hist_tn=HT, seen=S, seen_error=err)
+
+
+class LevelStoreError(ValueError):
+    """R2 (review 7): data/tennis/levels_seen.json exists but cannot be used (not JSON, merge-conflict marker, not an object)."""
+
+
+def read_level_store(root):
+    """The permanent level store as a dict. No file yet -> {}. A file that is there but damaged -> LevelStoreError (never an empty store)."""
+    path = os.path.join(root, 'data', 'tennis', 'levels_seen.json')
+    if not os.path.exists(path): return {}
+    try: S = json.load(open(path))
+    except Exception as e: raise LevelStoreError(f'{path}: unreadable ({type(e).__name__}: {e})')
+    if not isinstance(S, dict) or not all(isinstance(v, dict) for v in S.values()): raise LevelStoreError(f'{path}: not an object of objects')
+    return S
+
+
+def main_round(rd):
+    """12/29: True only for an ESPN round name that is main draw ('Round 1', 'Quarterfinal', 'Group Stage', ...); qualifying or empty -> False."""
+    rd = str(rd or '').lower()
+    return bool(rd) and 'qualif' not in rd and any(k in rd for k in MAIN_ROUND_WORDS)
+
+
+def remember_levels(root, rows, now=None):
+    """12/29: after stamping, keep the first definite level per tennis event in data/tennis/levels_seen.json. A lower level always replaces a main one;
+    a main level never replaces a lower one; 'Unknown', the ESPN women's "main or 125" answer and answers that came from this store are never written.
+    Returns how many entries changed. Raises LevelStoreError, writing nothing, when the file on disk is damaged (R2)."""
+    path = os.path.join(root, 'data', 'tennis', 'levels_seen.json')
+    S = read_level_store(root)              # R2 (review 7): a damaged file raises LevelStoreError here; nothing is written, the old file is left as it is
+    n = 0
+    for b in rows:
+        lv, src = b.get('tour_level'), str(b.get('tour_level_src') or '')
+        if not b.get('event_id') or not lv or lv == 'Unknown' or str(lv).startswith(WTA_UNSEPARABLE) or src.startswith('seen'): continue      # R2 (review 1): "main or 125" is "don't know yet", not a lower level
+        k = str(b['event_id']); old = S.get(k)
+        slam = {'slam': b['slam']} if b.get('slam') and lv in TENNIS_LIVE_LEVELS else {}      # 12/29: the Slam name too, or a January Slam bet turns paper and leaves the record in February
+        if old and slam and old.get('level') == lv and not old.get('slam'): old.update(slam); n += 1
+        if old and (old.get('level') == lv or old.get('level') not in TENNIS_LIVE_LEVELS): continue      # same answer, or a lower level already on file
+        S[k] = dict(level=lv, src=src, start=b.get('start'), game=b.get('game'), seen=now or b.get('flagged'), **slam); n += 1
+    if n:
+        tmp = path + '.tmp'; json.dump(S, open(tmp, 'w'), separators=(',', ':'), sort_keys=True); os.replace(tmp, path)
+    return n
 
 
 def _last(n):
@@ -388,6 +461,24 @@ def _named_twin(ev, tennis_events):
     return {}
 
 
+def _slam_key(n):
+    """A tournament name as SLAM_NAMES spells it: Pinnacle writes 'ATP Australian Open - R1'. Only the tour word and a main-draw round are dropped."""
+    n = ' '.join(str(n).lower().split())
+    return re.sub(r' - (?:r\d+|r(?:ound)? of \d+|round \d+|qf|sf|f|quarter-?finals?|semi-?finals?|finals?)$', '', re.sub(r'^(?:atp|wta) ', '', n))
+
+
+def slam_name(b, tennis_events=None, levels=None):
+    """12/29: the Grand Slam a tennis row belongs to ('Australian Open', ...), False when its event is named and is not one, None when nothing names it.
+    Every name we hold (the match's own record, its named twin, the row) must be the same Slam. The kept store answers only when no record names it."""
+    ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
+    names = [n for n in (ev.get('tournament'), _named_twin(ev, tennis_events).get('tournament'), b.get('tournament')) if n]
+    if names:
+        got = {SLAM_NAMES.get(_slam_key(n)) for n in names}
+        return got.pop() if len(got) == 1 and None not in got else False
+    s = (((levels or {}).get('seen') or {}).get(str(b.get('event_id'))) or {}).get('slam')
+    return s if s in SLAM_NAMES.values() else None
+
+
 def row_level(b, tennis_events=None, levels=None):
     """Tour level of a tennis row: Kalshi market series first, then the 12/9 research rows, then the event record.
     12/10 (Sean, fail closed): from TENNIS_RESUME_FROM a main-tour answer also needs a NAMED main-draw tournament (on the row, its event
@@ -395,12 +486,27 @@ def row_level(b, tennis_events=None, levels=None):
     copies of Challenger / Next Gen matches arrive as tour 'ATP' with no tournament.
     12/20 (Sean, [records tennis nhl]: "No Challenger matches in record"): the named-tournament check covers the WHOLE history, not only rows
     from TENNIS_RESUME_FROM; the 12/9 research row's tournament (its Kalshi title) also counts as a name."""
+    if b.get('id') in QUAL_FIX_1229: return 'Qualifying', 'fix_1229'
     lv, src = _row_level(b, tennis_events, levels)
+    seen = ((levels or {}).get('seen') or {}).get(str(b.get('event_id'))) or {}
+    if seen.get('level') and seen['level'] not in TENNIS_LIVE_LEVELS and lv in TENNIS_LIVE_LEVELS + ('Unknown',):
+        return seen['level'], 'seen:' + str(seen.get('src') or '')                     # a lower level once on file always wins
     if lv in TENNIS_LIVE_LEVELS:
         ev = (tennis_events or {}).get(str(b.get('event_id'))) or {}
+        tw = _named_twin(ev, tennis_events)
         if not (ev.get('tournament') or b.get('tournament') or ((levels or {}).get('hist_tn') or {}).get(b.get('id'))
-                or _named_twin(ev, tennis_events).get('tournament')):
+                or tw.get('tournament')):
+            if seen.get('level') == lv: return lv, 'seen:' + str(seen.get('src') or '')      # R5 (review R4): a Pinnacle-made record leaves events.json after 3 days, Kalshi's list lasts 14: verified while it was readable
             return 'Unknown', f'{src}: tournament unverified'
+        if (b.get('start') or '') >= TENNIS_ROUND_FROM:
+            rounds = [r for r in (ev.get('round') if ev.get('source') == 'espn' else None, tw.get('round') if tw.get('source') == 'espn' else None) if r]
+            if not any(main_round(r) for r in rounds):
+                if seen.get('level') == lv: return lv, 'seen:' + str(seen.get('src') or '')        # verified while the round was readable
+                return 'Unknown', f'{src}: draw round unverified'
+    elif seen.get('level') and ((lv == 'Unknown' and src != 'kalshi') or str(lv).startswith(WTA_UNSEPARABLE)):
+        # R2 (review 2): inputs rolled off (Kalshi's list after 14 days leaves a women's row at "main or 125" before ESPN's goes at 21): keep the answer we had.
+        # R2 (review 3): an 'Unknown' that Kalshi itself gave (two series disagree on the match) is a real answer and is never overridden by the store.
+        return seen['level'], 'seen:' + str(seen.get('src') or '')
     return lv, src
 
 
@@ -414,7 +520,8 @@ def _row_level(b, tennis_events=None, levels=None):
     if 'next gen' in txt: return 'Exhibition', 'event'
     # 12/10 (Sean: Challenger rows showed as ATP on the board): any source that names a lower level wins over a main-tour series, so a
     # mislabelled Kalshi / Pinnacle row can never read as main draw. Fail closed: only positive main-draw evidence makes 'ATP/WTA main'.
-    lower = 'Team event' if ('billie jean king' in txt or 'davis cup' in txt) else 'Qualifying' if 'qualif' in txt else 'Challenger' if ('challenger' in txt or 'wta 125' in txt) else 'ITF' if ('itf' in txt or 'futures' in txt) else None
+    lower = ('Team event' if any(k in txt for k in TEAM_WORDS) else 'Qualifying' if 'qualif' in txt else 'Challenger' if ('challenger' in txt or 'wta 125' in txt or 'canberra' in txt)      # R2 (review 5): Workday Canberra International is a WTA 125 that ESPN lists unmarked
+             else 'ITF' if ('itf' in txt or 'futures' in txt) else 'Exhibition' if any(k in txt for k in EXHIBITION_WORDS) else 'Juniors' if 'junior' in txt else None)
     lv = (L.get('kalshi') or {}).get(str(b.get('event_id')))
     if lv and lv not in TENNIS_LIVE_LEVELS: return lv, 'kalshi'
     if lower: return lower, 'event'
@@ -442,9 +549,11 @@ def apply(b, tennis_events=None, levels=None):
     Marks b['lane'], b['lane_tier'] ('live' / 'paper' / 'retired'), b['lane_why'] on the rows it touches."""
     lane = lane_of(b)
     if lane is None: return b
-    if lane in NO_ALERT_LANES: b['alert_off'] = True                # 12/16: every row (history too) is flagged no-alert; its call is untouched
     if is_tennis_row(b, lane):                                      # 12/20 [records tennis nhl]: every tennis row, whole history, gets its tour level
         lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
+        b['slam'] = slam_name(b, tennis_events, levels)             # 12/29: Grand Slam name / False / None (unknown = not a Slam bet)
+        if lane == 'tennis_hot_fav' and b['slam'] and lv in TENNIS_LIVE_LEVELS and (b.get('start') or '') >= HOT_FAV_SLAM_FROM: lane = HOT_FAV_SLAM
+    if lane in NO_ALERT_LANES: b['alert_off'] = True                # 12/16: every row (history too) is flagged no-alert; its call is untouched
     if b.get('src') == 'sharp' and is_tracked(lane):                # 12/19 [sharp tracked]: label only; the row's own call and size are untouched
         b['lane'] = lane; b['lane_tier'] = 'tracked'; b['lane_why'] = TRACKED_WHY
         return b
@@ -482,6 +591,9 @@ def apply(b, tennis_events=None, levels=None):
     if (b.get('start') or '') >= PAPER_1217_FROM and lane in MOVED_TO_PAPER_1217 and not (lane in RELIVE_1217 and (b.get('start') or '') >= RELIVE_1217[lane]):
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1217[lane]; b['cat'] = 'paper P'
         return b
+    if (b.get('start') or '') >= PAPER_1229_FROM and lane in MOVED_TO_PAPER_1229:      # 12/29 (Sean): earlier matches keep the call they had
+        b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER_1229[lane]; b['cat'] = 'paper P'
+        return b
     if lane in MOVED_TO_PAPER:
         b['lane'] = lane; b['lane_tier'] = 'paper'; b['lane_why'] = MOVED_TO_PAPER[lane]; b['cat'] = 'paper P'
         return b
@@ -491,7 +603,7 @@ def apply(b, tennis_events=None, levels=None):
     b['lane'] = lane
     lv = (b.get('tour_level') or row_level(b, tennis_events, levels)[0]) if spec.get('levels') else None
     if not spec.get('levels') or lv in spec['levels']:
-        b['lane_tier'] = 'live'; b['lane_why'] = 'live 12/9 (Sean list, passed the n >= 30 / CI gate)' + (f'; tour level {lv}' if lv else ''); b['cat'] = spec['cat']
+        b['lane_tier'] = 'live'; b['lane_why'] = spec.get('why', 'live 12/9 (Sean list, passed the n >= 30 / CI gate)') + (f'; tour level {lv}' if lv else ''); b['cat'] = spec['cat']
     else:
         b['lane_tier'] = 'paper'; b['lane_why'] = f'paper 12/9: tour level {lv} is not eligible (only {", ".join(spec["levels"])})'
     return b
@@ -527,7 +639,7 @@ def size(b, size_now):
             and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')): return su
     if (b.get('src') == 'props' and size_now and size_now > 0 and not str(b.get('cat') or '').startswith('paper')
             and live_at(lane_of(b), b.get('start')) and (b.get('flagged') or '') >= PROPS_HALF_FROM): return prop_size_u(lane_of(b), b.get('flagged'))
-    if b.get('lane_tier') == 'live': return LIVE_SIZE
+    if b.get('lane_tier') == 'live': return LANE_SIZE.get(b.get('lane'), LIVE_SIZE)
     return size_now
 
 
@@ -559,7 +671,7 @@ def in_record(b):
     if lane is None or b.get('cat') in ('watch', 'sharp watch'): return False, 'watch signal: never in the record'
     if not counts_in_record(lane):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)
-               or MOVED_TO_PAPER_1218.get(lane) or MOVED_TO_PAPER_1219.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
+               or MOVED_TO_PAPER_1218.get(lane) or MOVED_TO_PAPER_1219.get(lane) or MOVED_TO_PAPER_1229.get(lane) or PROPS_TO_PAPER_1210.get(lane) or NO_ALERT_LANES.get(lane) or PAPER_LANES_1217.get(lane) or SUBLANE_PAPER_1217.get(lane) or PAPER_LANES_1219.get(lane) or 'not a live lane')
         return False, f'lane is paper or retired now ({why}); its whole history is out of the record (Sean 12/19)'
     if is_tennis_row(b, lane) and b.get('tour_level') not in TENNIS_LIVE_LEVELS:      # 12/20 (Sean): ATP/WTA tour only, every tennis lane, whole history
         return False, f"not ATP/WTA tour (tour level {b.get('tour_level') or 'Unknown'}): tennis records count ATP and WTA tour-level matches only (Sean 12/20)"
