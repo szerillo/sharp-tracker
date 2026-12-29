@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T22:16:38Z",
+ "built": "2026-12-29T22:23:45Z",
  "rows": [
   {
    "cond": "0x018aed1692c9a8ad694d50d1c48c939411000000000000000000000000000000",
@@ -113,18 +113,7 @@
    "grade": "A",
    "inside_fair": false,
    "fair_board": 0.1736,
-   "books": {
-    "at": "2026-12-29T20:04:02Z",
-    "fair": 0.1566,
-    "q": {
-     "Novig": 0.164,
-     "FD": 0.1667,
-     "Kalshi": 0.1694,
-     "DK": 0.1739
-    },
-    "age_min": 132.6,
-    "stale": true
-   }
+   "books": null
   },
   {
    "cond": "0x02b6fb49211dc0420fc2c66dcaf9ed3759000300000000000000000000000200",
@@ -161,20 +150,9 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6209,
+   "fair_board": null,
    "inside_fair": null,
-   "books": {
-    "at": "2026-12-29T20:04:02Z",
-    "fair": 0.6209,
-    "q": {
-     "DK": 0.6364,
-     "Novig": 0.637,
-     "Kalshi": 0.6463,
-     "FD": 0.6491
-    },
-    "age_min": 132.6,
-    "stale": true
-   }
+   "books": null
   },
   {
    "cond": "0x01d03e4cff99fdfb81a6ff3767202c8523000000000000000000000000000000",
@@ -210,18 +188,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5009,
+   "fair_board": 0.5005,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:29Z",
-    "fair": 0.5009,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.5005,
     "q": {
      "Novig": 0.5075,
      "Kalshi": 0.5175,
      "Caesars": 0.5238,
      "DK": 0.5283
     },
-    "age_min": 112.2,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -262,18 +240,70 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3296,
+   "fair_board": 0.331,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:29Z",
-    "fair": 0.3296,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.331,
     "q": {
-     "Novig": 0.3417,
      "Kalshi": 0.3455,
+     "Novig": 0.3467,
      "FD": 0.3472,
      "DK": 0.3509
     },
-    "age_min": 112.2,
+    "age_min": 62.8,
+    "stale": true
+   }
+  },
+  {
+   "cond": "0x0124333aa906f63b3e73709ab19f1c5aec000000000000000000000000000000",
+   "slug": "nba-lac-ind-2026-12-29",
+   "title": "Clippers vs. Pacers",
+   "mtype": "ml",
+   "start": "2026-12-30T00:00:00Z",
+   "bet": "Pacers ML",
+   "side": "Pacers",
+   "flagged": "2026-12-29T22:21:12Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 354,
+   "paid": 0.75,
+   "ask": 0.77,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-lac-ind-2026-12-29",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910213",
+   "sport": "nba",
+   "league": null,
+   "away": "LAC",
+   "home": "IND",
+   "away_name": "LA Clippers",
+   "home_name": "Indiana Pacers",
+   "game_start": "2026-12-30T00:00Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi bet back"
+   ],
+   "cancel": null,
+   "money_with": true,
+   "grade": "B",
+   "fair_board": 0.768,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-29T21:20:57Z",
+    "fair": 0.768,
+    "q": {
+     "Novig": 0.7753,
+     "DK": 0.7802,
+     "Kalshi": 0.7824,
+     "Caesars": 0.7917
+    },
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -311,18 +341,18 @@
    "cancel": null,
    "money_with": true,
    "grade": "watch",
-   "fair_board": 0.5384,
+   "fair_board": 0.5404,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:31Z",
-    "fair": 0.5384,
+    "at": "2026-12-29T21:20:57Z",
+    "fair": 0.5404,
     "q": {
      "DK": 0.5495,
      "Novig": 0.5524,
      "Caesars": 0.5556,
      "FD": 0.5575
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -436,18 +466,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5678,
+   "fair_board": 0.5674,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:29Z",
-    "fair": 0.5678,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.5674,
     "q": {
      "Novig": 0.5774,
      "DK": 0.5868,
      "Kalshi": 0.5872,
      "FD": 0.5902
     },
-    "age_min": 112.2,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -485,18 +515,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.3396,
+   "fair_board": 0.3379,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:29Z",
-    "fair": 0.3396,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.3379,
     "q": {
      "Novig": 0.3467,
      "FD": 0.3623,
      "Kalshi": 0.3659,
      "Caesars": 0.369
     },
-    "age_min": 112.2,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -534,18 +564,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.7683,
+   "fair_board": 0.765,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:31Z",
-    "fair": 0.7683,
+    "at": "2026-12-29T21:20:57Z",
+    "fair": 0.765,
     "q": {
-     "Novig": 0.7753,
+     "Novig": 0.7704,
      "Kalshi": 0.7824,
      "FD": 0.7872,
      "DK": 0.7886
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -621,18 +651,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6475,
+   "fair_board": 0.646,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:30Z",
-    "fair": 0.6475,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.646,
     "q": {
+     "DK": 0.661,
      "Novig": 0.6618,
      "Kalshi": 0.6659,
-     "DK": 0.6667,
      "FD": 0.6774
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -673,13 +703,13 @@
    "fair_board": 0.6149,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:30Z",
+    "at": "2026-12-29T21:20:56Z",
     "fair": 0.6149,
     "q": {
      "Novig": 0.6271,
      "Kalshi": 0.6365
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -737,7 +767,7 @@
    "best_rank": 132,
    "usd": 1027,
    "paid": 0.41,
-   "ask": 0.41,
+   "ask": 0.42,
    "status": "live",
    "link": "https://polymarket.us/event/epl-ips-che-2026-12-30-more-markets",
    "other": null,
@@ -758,14 +788,14 @@
    "inside_fair": false,
    "fair_board": 0.4061,
    "books": {
-    "at": "2026-12-29T20:24:30Z",
-    "fair": 0.4076,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.4096,
     "q": {
-     "Novig": 0.4223,
-     "FD": 0.4274,
+     "FD": 0.4237,
+     "Novig": 0.4273,
      "DK": 0.4348
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -803,18 +833,18 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.6075,
+   "fair_board": 0.606,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:29Z",
-    "fair": 0.6075,
+    "at": "2026-12-29T21:20:56Z",
+    "fair": 0.606,
     "q": {
-     "Novig": 0.6171,
+     "Novig": 0.6122,
      "Kalshi": 0.6267,
      "DK": 0.6296,
      "Caesars": 0.6296
     },
-    "age_min": 112.2,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -855,13 +885,13 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-29T20:24:31Z",
+    "at": "2026-12-29T21:20:57Z",
     "fair": null,
     "q": {
      "Novig": 0.5873,
      "Kalshi": 0.5971
     },
-    "age_min": 112.1,
+    "age_min": 62.8,
     "stale": true
    }
   },
@@ -905,7 +935,7 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.4863,
+   "fair_board": 0.4861,
    "inside_fair": null,
    "books": null
   },
@@ -952,7 +982,7 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.3783,
+   "fair_board": 0.3777,
    "inside_fair": null,
    "books": null
   },
@@ -1046,7 +1076,7 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.5238,
+   "fair_board": 0.528,
    "inside_fair": null,
    "books": null
   },
@@ -1066,7 +1096,7 @@
    "best_rank": 40,
    "usd": 2794,
    "paid": 0.659,
-   "ask": 0.75,
+   "ask": 0.74,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-was-tor-2026-12-30",
    "other": {
@@ -1075,7 +1105,7 @@
     "usd": 735,
     "first": "2026-12-29T22:00:06Z"
    },
-   "exit_bid": 0.74,
+   "exit_bid": 0.73,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910221",
@@ -1169,6 +1199,13 @@
     "n": 1,
     "best_rank": 42,
     "usd": 169
+   }
+  },
+  "401910213|ml": {
+   "home": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 354
    }
   },
   "401910214|ml": {
