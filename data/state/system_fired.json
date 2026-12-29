@@ -19364,7 +19364,11 @@
 "price": -114,
 "fair": 0.51304,
 "edge_pts": -1.94,
-"why": "Novig total mid 0.540 at T-6h -> 0.480 now (-6.0c); continuation (audit section 3, NBA only)"
+"why": "Novig total mid 0.540 at T-6h -> 0.480 now (-6.0c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_roadtrip_over)",
+"void_at": "2026-12-29T23:08:24Z",
+"untracked": "nba_momentum vs nba_roadtrip_over"
 },
 "401893019:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
@@ -19390,7 +19394,11 @@
 "price": -224,
 "fair": 0.6866,
 "edge_pts": -0.49,
-"why": "Novig home side mid 0.318 inside T-1.4h; audit band 20-35c"
+"why": "Novig home side mid 0.318 inside T-1.4h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-29T23:08:24Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 },
 "401893023:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -19421,5 +19429,18 @@
 "venue": "Kalshi",
 "price": -199
 }
+},
+"401910212:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "65e8d9402b23",
+"ts": "2026-12-29T23:04:14Z",
+"market": "total",
+"side": "over",
+"line": 204.5,
+"venue": "Novig",
+"price": -101,
+"fair": 0.49386,
+"edge_pts": -0.86,
+"why": "Novig total mid 0.460 at T-6h -> 0.492 now (+3.3c); continuation (audit section 3, NBA only)"
 }
 }
