@@ -19157,5 +19157,44 @@
 "loss": 0.0033
 },
 "key_best": null
+},
+"401893021:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "3713f8ff2810",
+"ts": "2026-12-29T03:02:17Z",
+"market": "total",
+"side": "over",
+"line": 6.5,
+"venue": "DK",
+"price": 114,
+"fair": 0.4561,
+"edge_pts": -1.12,
+"why": "home TB has lost 4 straight, season over rate 46%: over (mined angle)"
+},
+"401893021:nhl_bounce_home_ml": {
+"tag": "nhl_bounce_home_ml",
+"fill_id": "9e52c5b063cf",
+"ts": "2026-12-29T03:02:17Z",
+"market": "ml",
+"side": "home",
+"line": null,
+"venue": "Novig",
+"price": -155,
+"fair": 0.59911,
+"edge_pts": -0.81,
+"why": "home TB lost its last game by 4, record 20-19 (51%): home moneyline (mined angle)"
+},
+"401910219:nba_ats_hot_home": {
+"tag": "nba_ats_hot_home",
+"fill_id": "463cfeb61e73",
+"ts": "2026-12-29T03:02:17Z",
+"market": "spread",
+"side": "home",
+"line": 1.5,
+"venue": "FD",
+"price": -105,
+"fair": 0.4884,
+"edge_pts": -2.38,
+"why": "home LAL covers 62% of spreads this season (32 games), 2 days rest: home spread (mined angle)"
 }
 }
