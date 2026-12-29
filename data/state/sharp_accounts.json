@@ -1,5 +1,5 @@
 {
- "built": "2026-12-29T11:34:14Z",
+ "built": "2026-12-29T11:49:20Z",
  "rows": [
   {
    "cond": "0x012a7eb5e6538dd002b6634d85edeab0c6000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "Novig": 0.5425,
      "FD": 0.5455
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -171,7 +171,7 @@
      "DK": 0.7059,
      "Caesars": 0.7101
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -221,7 +221,7 @@
      "Novig": 0.281,
      "Kalshi": 0.2941
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -272,7 +272,7 @@
      "Kalshi": 0.5375,
      "FD": 0.5536
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -292,7 +292,7 @@
    "best_rank": 104,
    "usd": 110,
    "paid": 0.42,
-   "ask": 0.44,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/nba-hou-lal-2026-12-29",
    "other": null,
@@ -359,7 +359,7 @@
      "Kalshi": 0.6757,
      "FD": 0.6774
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -406,7 +406,7 @@
      "Novig": 0.632,
      "Kalshi": 0.6365
     },
-    "age_min": 499.2,
+    "age_min": 514.3,
     "stale": true
    }
   },
@@ -441,6 +441,44 @@
    "home_name": "Manchester United",
    "game_start": "2026-12-30T19:30Z",
    "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x0171c24270afcf13036622f02f93c47c95000000000000000000000000000000",
+   "slug": "nhl-buf-fla-2026-12-30",
+   "title": "Buffalo Sabres vs. Florida Panthers",
+   "mtype": "ml",
+   "start": "2026-12-31T00:00:00Z",
+   "bet": "Florida Panthers ML",
+   "side": "Florida Panthers",
+   "flagged": "2026-12-29T11:37:26Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 489,
+   "paid": 0.61,
+   "ask": 0.62,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-buf-fla-2026-12-30",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401893031",
+   "sport": "nhl",
+   "league": null,
+   "away": "BUF",
+   "home": "FLA",
+   "away_name": "Buffalo Sabres",
+   "home_name": "Florida Panthers",
+   "game_start": "2026-12-31T00:00Z",
+   "side_std": "home",
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -703,6 +741,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 346
+   }
+  },
+  "401893031|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 197,
+    "usd": 489
    }
   },
   "401913534|total": {
