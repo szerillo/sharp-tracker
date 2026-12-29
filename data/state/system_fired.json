@@ -19355,8 +19355,8 @@
 },
 "401910213:nba_momentum:total": {
 "tag": "nba_momentum",
-"fill_id": "4ec8c07e1208",
-"ts": "2026-12-29T22:33:16Z",
+"fill_id": "67b487a67f34",
+"ts": "2026-12-29T22:34:46Z",
 "market": "total",
 "side": "under",
 "line": 221.5,
@@ -19364,16 +19364,12 @@
 "price": -114,
 "fair": 0.51304,
 "edge_pts": -1.94,
-"why": "Novig total mid 0.540 at T-6h -> 0.480 now (-6.0c); continuation (audit section 3, NBA only)",
-"void": true,
-"void_why": "Untracked: systems conflict (nba_momentum vs nba_roadtrip_over)",
-"void_at": "2026-12-29T22:33:16Z",
-"untracked": "nba_momentum vs nba_roadtrip_over"
+"why": "Novig total mid 0.540 at T-6h -> 0.480 now (-6.0c); continuation (audit section 3, NBA only)"
 },
 "401893019:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
-"fill_id": "9a93820a6d9d",
-"ts": "2026-12-29T22:33:16Z",
+"fill_id": "61cb8bc238a8",
+"ts": "2026-12-29T22:34:46Z",
 "market": "spread",
 "side": "away",
 "line": 1.5,
@@ -19381,16 +19377,12 @@
 "price": -214,
 "fair": 0.67325,
 "edge_pts": -0.83,
-"why": "Novig home side mid 0.328 inside T-1.4h; audit band 20-35c",
-"now": {
-"venue": "Novig",
-"price": -214
-}
+"why": "Novig home side mid 0.328 inside T-1.4h; audit band 20-35c"
 },
 "401893021:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
-"fill_id": "ed34585a1ce8",
-"ts": "2026-12-29T22:33:16Z",
+"fill_id": "fe3c1b094ee2",
+"ts": "2026-12-29T22:34:46Z",
 "market": "spread",
 "side": "away",
 "line": 1.5,
@@ -19398,16 +19390,12 @@
 "price": -224,
 "fair": 0.6866,
 "edge_pts": -0.49,
-"why": "Novig home side mid 0.318 inside T-1.4h; audit band 20-35c",
-"void": true,
-"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
-"void_at": "2026-12-29T22:33:16Z",
-"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
+"why": "Novig home side mid 0.318 inside T-1.4h; audit band 20-35c"
 },
 "401893023:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
-"fill_id": "7a68cfb02730",
-"ts": "2026-12-29T22:33:16Z",
+"fill_id": "fa1dac368098",
+"ts": "2026-12-29T22:34:46Z",
 "market": "ml",
 "side": "away",
 "line": null,
@@ -19415,11 +19403,7 @@
 "price": -209,
 "fair": 0.66913,
 "edge_pts": -0.75,
-"why": "Novig home side mid 0.335 inside T-1.4h; audit band 20-35c",
-"now": {
-"venue": "Novig",
-"price": -209
-}
+"why": "Novig home side mid 0.335 inside T-1.4h; audit band 20-35c"
 },
 "401893020:xch_homedog_fade:spread": {
 "tag": "xch_homedog_fade",
