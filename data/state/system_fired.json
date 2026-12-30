@@ -19667,5 +19667,31 @@
 "edge_pts": -0.99,
 "why": "Novig total mid 0.438 at T-6h -> 0.497 now (+6.0c); continuation (audit section 3, NBA only)",
 "restored": true
+},
+"401910220:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "0c3a72839f9e",
+"ts": "2026-12-30T22:41:49Z",
+"market": "spread",
+"side": "home",
+"line": -10.5,
+"venue": "Kalshi",
+"price": -112,
+"fair": 0.50526,
+"edge_pts": -2.22,
+"why": "Kalshi spread mid 0.475 at T-6h -> 0.505 now (+3.0c); continuation (audit section 3, NBA only)"
+},
+"401910220:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "b2af40ed4b32",
+"ts": "2026-12-30T22:41:49Z",
+"market": "total",
+"side": "under",
+"line": 216.5,
+"venue": "Kalshi",
+"price": -112,
+"fair": 0.50145,
+"edge_pts": -2.6,
+"why": "Kalshi total mid 0.525 at T-6h -> 0.495 now (-3.0c); continuation (audit section 3, NBA only)"
 }
 }
