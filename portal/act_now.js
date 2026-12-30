@@ -21,6 +21,9 @@
   }
   // 12/30: does our own code bet this row? The lane's published state says so; with no states in the bet log, the two game-line lanes with a placer. Such a row never reads
   // 'place it now': that could be a second bet. This page can't see our orders, so it doesn't say whether one was made.
+  // 12/30: a prop on a lane that is a bet (auto or hand) is one, whatever tier the tracker writes on it: 'lean C' back-to-back threes and rebounds read 'watching only' while our code bet
+  // them. Same as tools/betting bet_pings.bet_prop
+  const betProp = (r, ls) => String(r.id || '').startsWith('pr:') && !!ls && ['auto', 'hand'].includes(ls.mode);
   const AUTO_HOW = 'our code bets this one automatically: do not place it now. Bet it by hand only after a "NOT PLACED" ping (this page can\'t see whether it was placed)';
   function ourCodeBets(r, ls, S) {
     if (ls) return ls.mode === 'auto';
@@ -164,7 +167,7 @@
       const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(r.price), f = pr(r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : r.fair_at_flag);      // sharp/pin_age.py limit_of
       if (p == null || (p > 250 / 350 + 5e-5 && !(f != null && f > p))) return ['WATCHING', p == null ? 'heavy favorite check: no price' : 'heavy favorite: worse than -250 and our fair price does not beat it'];
     }
-    const ls = laneSetting(r, C.laneSet), lean = cat.startsWith('lean') && (LEAN_C_BET_LANES.has(ln) || (C.laneSet && isGameLine(r)));
+    const ls = laneSetting(r, C.laneSet), lean = cat.startsWith('lean') && (LEAN_C_BET_LANES.has(ln) || (C.laneSet && isGameLine(r)) || betProp(r, ls));
     if (ls && PAPER_WORDS[ls.mode]) return [null, PAPER_WORDS[ls.mode]];
     if (ls && ls.mode === 'alerts') return ['WATCHING', 'alert only: worth a look, no set bet'];
     if (ls && ls.quiet) return ['WATCHING', 'on the board, not recommended'];
@@ -333,8 +336,8 @@
           if (q.block) { put(fam, a.lane || '—', Object.assign(item, {reason: q.block, books_off: true})); continue; }
           item.price = q.price; item.venue = q.venue; item.cap = q.betTo; item.flag_price = r.price; item.flag_venue = r.venue;
         }
-        item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : ourCodeBets(r, ls, C.laneSet) ? AUTO_HOW : 'place it now';
-        item.auto = fam === 'props' || ourCodeBets(r, ls, C.laneSet);
+        item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : ls && ls.mode === 'hand' ? 'place it now' : AUTO_HOW) : ourCodeBets(r, ls, C.laneSet) ? AUTO_HOW : 'place it now';
+        item.auto = (fam === 'props' && !(ls && ls.mode === 'hand')) || ourCodeBets(r, ls, C.laneSet);
         if (early) item.how = item.auto ? `our code bets this one automatically from ${early}: do not place it now` : `a bet, but not yet: place it from ${early}`;
         act[fam === 'watch' ? 'systems' : fam].push(item); continue;
       }
@@ -364,7 +367,7 @@
           if (q.block) { put('props', ln, Object.assign(item, {reason: q.block, books_off: true})); continue; }
           item.flag_price = item.price; item.flag_venue = item.venue; item.price = q.price; item.venue = q.venue; item.cap = q.betTo;
         }
-        item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag';
+        item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : AUTO_HOW;
         act.props.push(item); continue;
       }
       if (pw && p.live === true && laneLive && p.scratched !== true && !p.paper_only) { put('props', ln, Object.assign(item, trackWords(p))); continue; }

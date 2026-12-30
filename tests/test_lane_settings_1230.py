@@ -96,6 +96,19 @@ class Page(unittest.TestCase):
                 self.assertNotRegex(H[k], r'^place it now')
         self.assertTrue({'p:o', 'p:m', 's:5', 's:6'} <= {x['id'] for x in page(R)['act']})      # by hand: still there, still 'place it now'
 
+    def test_a_prop_our_code_bets_is_an_automatic_bet_whatever_its_tier(self):
+        L = ['nba_threes_under_dog_b2b', 'nba_reb_under_star_home_or_dog', 'nba_threes_under_gap', 'nhl_saves_under_gap']; auto = {k: dict(mode='auto') for k in L}
+        R = [row(i, id=f'pr:{i}', src='props', cat=c, rule=l, sport='nba', market='prop_threes', side='under', bet='A B under 1.5', price=.5) for i, (l, c) in enumerate((l, c) for l in L for c in ('lean C', 'system B'))]
+        js = "const A=require(process.argv[1]),I=JSON.parse(process.argv[2]);I.now=Date.parse(I.now);const M=A.build(I),o={};for(const x of M.act.props)o[x.id]=[x.auto,x.how,x.size,x.placer_cap];for(const g of Object.values(M.notbet.props))for(const x of g.rows)o[x.id]=x.reason;console.log(JSON.stringify(o))"
+        def go(s, BL=R):
+            PL = dict(lanes=LIVE, rows=[dict(key=r['id'][3:], lane=r['rule'], live=True, price=2.0, book='FD', sport='nba', game='A @ B', player=r['id'], side='under', line=1.5, market='player_threes', start=r['start'], recheck=dict(ok=True, state='pass', at='now')) for r in R])
+            o = subprocess.run([NODE, '-e', js, os.path.join(ROOT, 'portal', 'act_now.js'), json.dumps(dict(now=NOW, BL=dict(rows=BL, lane_settings=s), PL=PL))], capture_output=True, text=True, timeout=30); self.assertEqual(o.returncode, 0, o.stderr); return json.loads(o.stdout)
+        for BL in (R, []):      # on the board, and only in the live feed
+            o = go(settings(**auto), BL); self.assertEqual(len(o), 8)
+            for x in o.values(): self.assertEqual((x[0], x[3]), (True, .53)); self.assertIn('our code bets this one automatically', x[1])
+        self.assertEqual({x[2] for x in go(settings(**auto)).values()}, {.25})      # $125 lanes: 0.25u and 3 cents, as before
+        o = go(settings(**dict(auto, nba_threes_under_gap=dict(mode='alerts'), nhl_saves_under_gap=dict(mode='paper'), nba_threes_under_dog_b2b=dict(mode='hand')))); self.assertEqual(o['pr:0'][:2], [False, 'place it now']); self.assertIn('alert only', o['pr:4']); self.assertIn('paper lane', o['pr:6'])
+
     def test_the_states(self):
         j = settings(**{'xch_homedog_fade@nhl': dict(mode='off'), 'vrest8_1h': dict(u=.1, bet_from=180), 'wind1014': dict(mode='auto', bet_from=180), 'cbb_1h_total_curve': dict(mode='alerts')})
         w = dict(cat='system A', sport='nfl', market='total', side='under', price=.5)
