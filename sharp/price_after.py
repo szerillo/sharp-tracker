@@ -182,7 +182,8 @@ def spent(day, log=None): return sum(int(r.get('credits') or 0) for r in jsonl(l
 
 def run(rows, k, now_fn=time.time, sleep=time.sleep, fetch=get, refresh=lambda: None, log=None, run_id=''):
     """price_after.yml. rows = the flags the flagging job sent. refresh() = take main's newest log, so other runs' calls and flags are seen."""
-    log = log or LOG; bad = []; need = {'key', 'sport', 'event_id', 'market', 'side', 'line', 'flagged', 'home', 'away', 'start', 't0'}
+    log = log or LOG; os.makedirs(os.path.dirname(log) or '.', exist_ok=True)      # 12/30: the sparse checkout has no data/state until the first save: every read was paid for and lost
+    bad = []; need = {'key', 'sport', 'event_id', 'market', 'side', 'line', 'flagged', 'home', 'away', 'start', 't0'}
     rows = [r for r in rows if isinstance(r, dict) and need <= set(r) and r['sport'] in SPORT and r['market'] in {**MAIN, **PART}]
     while rows:
         t = min(r['t0'] for r in rows) + AFTER

@@ -73,7 +73,12 @@ class Read(unittest.TestCase):
         k = PA.key('1', 'ml', 'home', None, F); no = lambda u: self.fail('no read expected')
         self.assertEqual(self.go([flag()], no, log=[dict(key=k, t=F)])[:3], (0, [], []))
         self.assertEqual(self.go([flag()], no, log=[dict(key='call|x', t=F, credits=PA.DAY_CAP - 2)])[:3], (1, [], []))
-        self.assertEqual(PA.run([{'key': 'junk'}, 'x'], 'K', lambda: T0, None, no, log='/nonexistent'), 0)
+        self.assertEqual(PA.run([{'key': 'junk'}, 'x'], 'K', lambda: T0, None, no, log=os.path.join(tempfile.gettempdir(), 'pa_none.jsonl')), 0)
+
+    def test_the_first_read_makes_its_own_folder(self):
+        with tempfile.TemporaryDirectory() as d:                              # 12/30: on GitHub data/state did not exist, so the first four reads were lost
+            lg = os.path.join(d, 'data', 'state', 'price_after.jsonl')
+            self.assertEqual(PA.run([], 'K', log=lg), 0); self.assertTrue(os.path.isdir(os.path.dirname(lg)))
 
     def test_the_key_is_never_in_an_error(self):
         with mock.patch('urllib.request.urlopen', side_effect=OSError('https://x?apiKey=SECRET')), mock.patch('time.sleep'):

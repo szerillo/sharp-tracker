@@ -32,7 +32,7 @@ jobs:
           for i in 1 2 3 4 5 6 7 8; do
             [ -s /tmp/mine.jsonl ] || { saved=1; break; }
             git fetch -q --depth 1 origin main && git reset -q --hard origin/main || { sleep 5; continue; }
-            touch data/state/price_after.jsonl
+            mkdir -p data/state; touch data/state/price_after.jsonl
             python3 -c "
           import json
           p = 'data/state/price_after.jsonl'; L = [l for l in open(p).read().splitlines() if l.strip()]; have = {json.loads(l)['key'] for l in L}
