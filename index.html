@@ -231,6 +231,12 @@ tr.trk-sep td{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-tra
   .tb-s{width:170px} .tb-p{width:170px;text-align:right} .tb-list{margin-top:8px;padding-top:6px;border-top:2px solid var(--border)} .tb-sys{padding:3px 0}
   .an-t .an-ag{font-size:12.5px;margin-top:2px}
   .an-ok{font-weight:700}
+  /* 12/30 (Sean): AGREE section and lane states. Words and shapes carry the meaning; black / blue / grey only. */
+  .an-sec.an-agree{border:3px solid var(--rf-blue)}
+  .ag-chip{display:inline-block;font-weight:800;font-size:12px;letter-spacing:.03em;padding:2px 8px;border-radius:6px;background:var(--rf-blue);color:#fff;margin:0 6px 4px 0} [data-theme=dark] .ag-chip{color:#000}
+  .ls-m{display:inline-block;min-width:92px;text-align:center;font-weight:800;font-size:12px;padding:2px 7px;border-radius:5px;border:2px solid var(--text,#111)}
+  .ls-auto{background:var(--rf-black);color:#fff;border-color:var(--rf-black)} .ls-hand{background:var(--rf-blue);color:#fff;border-color:var(--rf-blue)} [data-theme=dark] .ls-hand{color:#000}
+  .ls-paper{border-style:dashed;border-color:var(--rf-grey)} .ls-off{border-color:var(--rf-grey);color:var(--muted);text-decoration:line-through}
   .an-t .an-p{text-align:right;white-space:nowrap}
   .an-skip{font-size:12px;padding:6px 10px;min-height:34px;border-radius:7px;border:1px solid var(--border);background:transparent;color:inherit;cursor:pointer}
   .an-empty{font-size:16px;font-weight:700;padding:6px 0}
@@ -301,7 +307,7 @@ tr.trk-sep td{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-tra
   <div id="view"></div>
 </div>
 <script src="portal/book_filter.js?v=1231"></script>
-<script src="portal/act_now.js?v=1230b"></script>
+<script src="portal/act_now.js?v=1230c"></script>
 <script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -981,7 +987,7 @@ function anActRow(x) {
   const price = x.fam === 'experts'
     ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">placer limit <b>${toAm(cap)}</b></div>`
     : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">bet to <b>${toAm(cap)}</b></div>${x.flag_venue && (x.flag_venue !== x.venue || Math.abs(x.flag_price - p) > 5e-5) ? `<div class="small dim">flagged at ${toAm(x.flag_price)} ${VS(x.flag_venue)}</div>` : ''}${x.fam === 'props' && x.placer_cap && window.TRACKER_PRIVATE ? `<div class="small dim">placer limit ${toAm(x.placer_cap)} (exchange, fee in)</div>` : ''}${window.TRACKER_PRIVATE ? `<div class="small dim">your Max ${toAm(Math.max(x.flag_price || p, Math.min((x.flag_price || p) + 0.06, 0.714)))} (same as the pings)</div>` : ''}`;
-  const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
+  const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(x.words || ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
   return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
     <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${eitherNote(x.either)}${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div>${x.edge ? `<div class="small">${esc(x.edge)}</div>` : ''}</td>
@@ -1049,6 +1055,22 @@ function xaTop() {
   const n = xaOpen();
   return ExpertAgree.summary(window._XA) + `<div class="xa-bar"><span class="small"><b>Expert agrees</b> (${n} row${n === 1 ? '' : 's'}):</span><span class="tabs inline"><button class="${_xaTop ? 'on' : ''}" onclick="_xaTop=true;draw()">Show them first</button><button class="${_xaTop ? '' : 'on'}" onclick="_xaTop=false;draw()">Normal order</button></span></div>`;
 }
+// 12/30 (Sean: "when a system and a sharp or Kalshi signal agree, show it in its own section at the TOP of the board"). Display only: same stake, same call.
+function agreeHtml(L) {
+  if (!L || !L.length) return '';
+  const row = x => `<tr data-agree="1"><td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
+    <td class="an-bet"><span class="ag-chip">${esc(x.signals.map(s => s.kind).join(' + '))}</span><b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${esc(x.words)}</div>${x.signals.slice(1).map(s => `<div class="small">${esc(s.text)}</div>`).join('')}<div class="small dim">${esc(x.call)}</div></td>
+    <td class="an-p"><b>${toAm(x.price)}</b> <span class="small dim">${VS(x.venue || '')}</span></td></tr>`;
+  return `<section class="an-sec an-agree" aria-label="Agree"><div class="an-h"><h2>Agree</h2><span class="meta">a system and a sharp or Kalshi signal on the same side · for tracking only: the stake does not go up, and so far agreement has not made these bets better</span></div><table class="an-t"><tbody>${L.map(row).join('')}</tbody></table></section>`;
+}
+const LS_WORD = {auto: ['AUTO', 'our code bets it'], hand: ['BY HAND', 'a bet, placed by hand'], alerts: ['ALERT ONLY', 'worth a look, no set bet'], paper: ['PAPER', 'tracked, not bet'], off: ['OFF', 'not on the board']};
+function laneStates(S) {
+  const L = S && S.lanes && Object.entries(S.lanes); if (!L || !L.length) return '';
+  const ord = Object.keys(LS_WORD), when = f => f == null || f === 'flag' ? 'at the flag' : f === 125 ? 'any time' : f % 60 ? `from ${f} minutes before` : `from ${f / 60} hour${f === 60 ? '' : 's'} before`;
+  const n = k => L.filter(([, x]) => x.mode === k && !x.quiet).length;
+  return `<details class="an-lane" data-lanes="1" ${window._an_ls ? 'open' : ''} ontoggle="window._an_ls=this.open"><summary><b>What each lane is now</b> <span class="small">${ord.filter(n).map(k => `${n(k)} ${LS_WORD[k][0].toLowerCase()}`).join(' · ')}</span></summary>
+    <table class="an-t"><thead><tr><th>State</th><th>Lane</th><th>Stake</th><th>Can be bet</th></tr></thead><tbody>${L.sort((a, b) => ord.indexOf(a[1].mode) - ord.indexOf(b[1].mode) || a[1].words.localeCompare(b[1].words)).map(([, x]) => `<tr><td><span class="ls-m ls-${x.quiet ? 'paper' : x.mode}" title="${esc(x.quiet ? 'on the board, not recommended' : LS_WORD[x.mode][1])}">${x.quiet ? 'SHOWN ONLY' : LS_WORD[x.mode][0]}</span></td><td>${esc(x.words)}</td><td>${x.u && !x.quiet && !['paper', 'off'].includes(x.mode) ? x.u + 'u' : '—'}</td><td>${['paper', 'off'].includes(x.mode) ? '—' : when(x.bet_from)}</td></tr>`).join('')}</tbody></table></details>`;
+}
 function actBoard() {
   if (!window.ActNow) return '<div class="banner">The action board script did not load; open the Detailed view.</div>';
   const sk = anSkipped();
@@ -1069,6 +1091,7 @@ function actBoard() {
     for (const f of Object.keys(M.act)) M.act[f] = M.act[f].filter(x => isToday(x.start));
     M.coming = M.coming.filter(c => isToday(c.g.start));
     for (const o of Object.values(M.notbet)) for (const [k, g] of Object.entries(o)) { g.rows = g.rows.filter(x => isToday(x.start)); if (!g.rows.length) delete o[k]; }
+    M.agree = M.agree.filter(x => isToday(x.start));
     M.held = M.held.filter(x => isToday(x.start)); M.skipped = M.skipped.filter(x => isToday(x.start));
     M.n = Object.values(M.act).reduce((s, L) => s + L.length, 0);
   }
@@ -1090,11 +1113,11 @@ function actBoard() {
   const nOff = bfOn() ? Object.values(M.notbet).reduce((s, o) => s + Object.values(o).reduce((a, g) => a + g.rows.filter(x => x.books_off).length, 0), 0) + TBF.rows.filter(x => x.books_off).length : 0;
   const offHtml = nOff ? `<div class="bf-note" role="status" style="margin:0 0 8px"><b>${nOff} pick${nOff === 1 ? '' : 's'} on the board ${nOff === 1 ? 'has' : 'have'} no playable price at your books${(window._bf || []).length ? '' : ' (none is switched on)'}.</b> ${nOff === 1 ? 'It is' : 'They are'} listed under Not betting${TBF.rows.some(x => x.books_off) ? ' or in the Tennis block' : ''}, marked NOT AT YOUR BOOKS, with the price and book each was flagged at.</div>` : '';
   return `${err}${whenHtml}<div class="an-sum" role="status"><span><span class="an-k">ACT NOW</span> ${M.n}</span><span><span class="an-k">COMING UP</span> ${M.coming.length} game${M.coming.length === 1 ? '' : 's'}</span><span><span class="an-k">NOT BETTING</span> ${nNot}</span><span><span class="an-k">PLACED</span> ${M.held.length}</span></div>
-    ${offHtml}<section class="an-sec an-now" aria-label="Act now"><div class="an-h"><h2>Act now</h2><span class="meta">real-money bets to make right now: live lane, nothing that blocks it, not started${window.TRACKER_PRIVATE ? ', not placed yet' : ''} · same rule as the alerts (rec_filter)</span>${window.TRACKER_PRIVATE ? '' : '<div class="small"><b>This page does not know what is already bet.</b> Check the Bets chat before placing a row.</div>'}</div>${actHtml}</section>
+    ${agreeHtml(M.agree)}${offHtml}<section class="an-sec an-now" aria-label="Act now"><div class="an-h"><h2>Act now</h2><span class="meta">real-money bets to make right now: live lane, nothing that blocks it, not started${window.TRACKER_PRIVATE ? ', not placed yet' : ''} · same rule as the alerts (rec_filter)</span>${window.TRACKER_PRIVATE ? '' : '<div class="small"><b>This page does not know what is already bet.</b> Check the Bets chat before placing a row.</div>'}</div>${actHtml}</section>
     ${tennisBoard(TBF)}
     <section class="an-sec" aria-label="Coming up"><div class="an-h"><h2>Coming up: props</h2><span class="meta">back-to-back spots all day; every NBA game from 105 minutes out · pre-check about 90 minutes before (price vs fair, which books list it), confirm at the 60-minute flag</span></div>${anComing(M)}</section>
     <section class="an-sec" aria-label="Not betting"><div class="an-h"><h2>Not betting</h2><span class="meta">${nNot} flag${nNot === 1 ? '' : 's'} today, one line per lane with the reason · tap a lane to see its rows · started games drop off</span></div>
-      ${heldHtml}${skHtml}${['systems', 'sharp', 'props', 'experts', 'watch'].map(f => anLanes(f, M.notbet[f])).join('') || '<div class="small dim">Nothing else on the board.</div>'}</section>`;
+      ${heldHtml}${skHtml}${['systems', 'sharp', 'props', 'experts', 'watch'].map(f => anLanes(f, M.notbet[f])).join('') || '<div class="small dim">Nothing else on the board.</div>'}</section>${laneStates(BL && BL.lane_settings)}`;
 }
 function renderToday() {
   if (!SY) return '<div class="banner">Loading…</div>';
@@ -2129,7 +2152,7 @@ const RULE_NAME = {
   mlb_road_over_under: 'MLB over-team under', mma_steam_fav: 'MMA steam favorite',
   tennis_serve_dog: 'Tennis big-serving underdog', tennis_serve_fav: 'Tennis favorite vs bigger server',
   tennis_hot_fav: 'Tennis hot favorite', tennis_hot_dog: 'Tennis hot dog', tennis_fs_fav: 'Tennis first-set favorite',
-  xch_homedog_fade: 'Fade the home dog (exchange)', stale_book: 'Stale book price', stale_book_sb4: 'Stale book moneyline (4%+)'};
+  xch_homedog_fade: 'Late exchange price: road side (NHL: mostly road +1.5)', stale_book: 'Stale book price', stale_book_sb4: 'Stale book moneyline (4%+)'};
 const ruleName = r => RULE_NAME[r] || String(r).replace(/_/g, ' ');
 const recPill = (s, big) => { if (!s || !s.graded) return '<span class="dim">no results yet</span>'; const u = s.units, c = u > 0.004 ? 'rp-pos' : u < -0.004 ? 'rp-neg' : 'rp-flat';
   return `<span class="recpill ${c}${big ? ' big' : ''}"><b>${blRec(s)}</b> ${u > 0 ? '+' : ''}${u.toFixed(2)}u${blRoi(s) != null ? ` · ${blRoi(s) > 0 ? '+' : ''}${blRoi(s).toFixed(1)}%` : ''}</span>`; };

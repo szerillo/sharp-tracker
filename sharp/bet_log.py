@@ -504,6 +504,12 @@ def total_side(p):
     return 'under' if b.startswith('under ') else 'over' if b.startswith('over ') else None
 
 
+def curve_words(mk, p):
+    """A curve bet in words. 12/30: a first-period side was called 'Home 0.5 Boston Bruins team total'."""
+    if mk == '1p_spread': return f"{p.get('team_name') or p['side'].title()} {float(p['line']):+g} first period"
+    return f"{p['side'].title()} {p['line']} " + ({'1h_total': '1H total', '1q_total': '1Q total', '3p_total': '3rd-period total'}.get(mk) or (p.get('team_name') or '') + ' team total')
+
+
 def main():
     S = schedules()
     SF_ = json.load(open(os.path.join(SD, 'system_fires.json')))
@@ -692,7 +698,7 @@ def main():
             bets.append(dict(id=f"cv:{p['key']}", src='curve', cat={'A': 'system A', 'B': 'system B', 'C': 'lean C'}.get(p.get('tier'), 'paper P'), rule=p['rule'], sport=p['sport'], event_id=p.get('espn') or p['key'],
                              game=p['game'], start=p['start'], market=mk, side=p['side'], line=p['line'], flagged=p['flagged'], venue=p.get('book') or 'Pinnacle',
                              price=round(1 / (p.get('price') or p['pin_price']), 4), won=W_(p.get('won')),
-                             bet=f"{p['side'].title()} {p['line']} {({'1h_total': '1H total', '1q_total': '1Q total'}.get(mk) or ((p.get('team_name') or '') + ' team total'))}"))
+                             bet=curve_words(mk, p)))
     def _rc_(p):     # 12/23 (Sean): the edge recheck history in plain words on the prop card (sharp/props_recheck.py); display only
         r = p.get('recheck') if isinstance(p.get('recheck'), dict) else None
         h = dict(pending_why=p.get('grade_note')) if p.get('grade_hold') and p.get('won') is None else {}      # 12/24: no clear player match (sharp/player_match.py)
@@ -1116,6 +1122,9 @@ def main():
         if b['cat'] in ('system A', 'system B', 'lean C', 'tennis') and ('system against' in tg or ('Kalshi move against' in tg and kalshi_blocks(b.get('start')))): b['held'] = True
     board_status(bets)
     PB.stamp_status(bets)      # 12/29: a test row's own call ('probe'), never 'bet'
+    from sharp import lane_settings as LSET      # 12/30: a lane set to paper or off is not a bet
+    lset = LSET.load(); n_ = LSET.apply(bets, lset, LT.lane_of, NOW.strftime('%Y-%m-%dT%H:%M:%SZ'))
+    if n_: print(f'[bet_log] lane settings: {n_} open rows are paper or off')
     # 12/19 ~8:45 PM (Sean, [scratch / not fillable]): data/state/record_off.json takes live prop rows out of the record that were scratched
     # on the player's own Kalshi line or had no market at the price (sharp/record_outcomes.py).
     try:
@@ -1148,6 +1157,7 @@ def main():
                record_lanes=dict(live=sorted(LT.LIVE_LANES), main_tracked=list(LT.MAIN_TRACKED), tracked=sorted(LT.TRACKED_LANES | {b.get('rec_lane') for b in bets if LT.is_tracked(b.get('rec_lane'))}),
                                  rule='a lane live now counts its whole history; a TRACKED lane (sharp, 12/19) counts its whole history at size 0, never bet; a lane paper or retired now counts nothing (Sean 12/19)'),
                rows=sorted(bets, key=lambda b: b['start'], reverse=True))
+    if lset: out['lane_settings'] = lset      # 12/30: the page's lane states and call
     # 11/24 7:10 PM (Sean): watched paper rules, re-read at 25 graded paper bets (from the 11/24 2:00 PM move to paper) on the profit lines
     WR = []
     for rule_ in ('nhl_skid_fade_road', 'nhl_bounce_home_ml'):

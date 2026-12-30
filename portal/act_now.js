@@ -11,6 +11,22 @@
   const STAKE_TIERS = new Set(['system A', 'system B', 'sharp A', 'sharp B', 'tennis']);
   const LEAN_C_BET_LANES = new Set(['nba_threes_under_gap', 'nhl_saves_under_gap', 'nhl_sog_under_gap', 'nhl_prop_under_gap', 'nfl_pass_td_gap',
     'nfl_cold_home']);      // 12/28 (Sean): tier C, his reply per bet
+  // 12/30 (Sean): every side and total the board calls a bet is one, tier C too. A lane's own line (bet_log lane_settings, published from tools/betting/lane_settings.json)
+  // decides: auto / hand = a bet, alerts = watching, paper / off = not on the board. Same as alert_filter.py. An older bet log without it = the list above.
+  const GAME_LINE = /^(?:(?:[12]h|[1-4]q|[1-3]p)_)?(?:ml|spread|total|tt_home|tt_away|team_total)$/;
+  const isGameLine = r => !String(r.id || '').startsWith('pr:') && r.cat !== 'tennis' && !['tennis', 'mma', 'ufc', 'boxing'].includes(String(r.sport || '').toLowerCase()) && GAME_LINE.test(String(r.market || '').toLowerCase());
+  function laneSetting(r, S) {
+    const L = S && S.lanes; if (!L) return null;
+    const ln = lane(r); return L[`${ln}@${String(r.sport || '').toLowerCase()}`] || L[`${ln}#${String(r.side || '').toLowerCase()}`] || L[ln] || null;
+  }
+  // 12/30: does our own code bet this row? The lane's published state says so; with no states in the bet log, the two game-line lanes with a placer. Such a row never reads
+  // 'place it now': that could be a second bet. This page can't see our orders, so it doesn't say whether one was made.
+  const AUTO_HOW = 'our code bets this one automatically: do not place it now. Bet it by hand only after a "NOT PLACED" ping (this page can\'t see whether it was placed)';
+  function ourCodeBets(r, ls, S) {
+    if (ls) return ls.mode === 'auto';
+    return !(S && S.lanes) && (r.rule === 'nfl_rain_under' || (r.src === 'sharp' && String(r.sport).toLowerCase() === 'soccer' && r.market === 'total' && r.side === 'under'));
+  }
+  const PAPER_WORDS = {paper: 'paper lane (tracked, not bet)', off: 'lane is off the board (tracked, not bet)'};
   // 12/25 (Sean 12/24: "continue to show them on the tracker with the filters in place so I can monitor what pops up, definitely don't
   // auto-bet those anymore"): NHL assists rows stay on the board with every filter, labelled TRACK_WORDS, and never reach ACT NOW.
   // Same test as tools/betting autobet_scope.watch_only: the lane name, or the stat itself on an NHL row.
@@ -148,7 +164,15 @@
       const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(r.price), f = pr(r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : r.fair_at_flag);      // sharp/pin_age.py limit_of
       if (p == null || (p > 250 / 350 + 5e-5 && !(f != null && f > p))) return ['WATCHING', p == null ? 'heavy favorite check: no price' : 'heavy favorite: worse than -250 and our fair price does not beat it'];
     }
-    if (STAKE_TIERS.has(cat) || (cat.startsWith('lean') && LEAN_C_BET_LANES.has(ln))) return ['BET', `${cat} ${ln}: bet tier`];
+    const ls = laneSetting(r, C.laneSet), lean = cat.startsWith('lean') && (LEAN_C_BET_LANES.has(ln) || (C.laneSet && isGameLine(r)));
+    if (ls && PAPER_WORDS[ls.mode]) return [null, PAPER_WORDS[ls.mode]];
+    if (ls && ls.mode === 'alerts') return ['WATCHING', 'alert only: worth a look, no set bet'];
+    if (ls && ls.quiet) return ['WATCHING', 'on the board, not recommended'];
+    if (C.laneSet && (STAKE_TIERS.has(cat) || lean) && isGameLine(r) && r.price != null) {      // 12/30: the -250 rule on every side and total, as in the pings
+      const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(r.price), f = pr(r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : r.fair != null ? r.fair : r.fair_at_flag);
+      if (p == null || (p > 250 / 350 + 5e-5 && !(f != null && f > p))) return ['WATCHING', p == null ? 'heavy favorite check: no price' : 'heavy favorite: worse than -250 and our fair price does not beat it'];
+    }
+    if (STAKE_TIERS.has(cat) || lean) return ['BET', `${cat} ${ln}: bet tier`];
     return ['WATCHING', `${cat} ${ln}: on the board, not a bet tier`];
   }
 
@@ -182,16 +206,20 @@
     }
   }
 
-  function context(PL, CV, tennisPaused) {
+  function context(PL, CV, tennisPaused, laneSet) {
     const ok = PL && PL.lanes && typeof PL.lanes === 'object';
-    return {lanes: ok ? PL.lanes : null, props: PL && Array.isArray(PL.rows) ? Object.fromEntries(PL.rows.map(x => [String(x.key), x])) : null,
+    return {laneSet: laneSet && laneSet.lanes ? laneSet : null, lanes: ok ? PL.lanes : null, props: PL && Array.isArray(PL.rows) ? Object.fromEntries(PL.rows.map(x => [String(x.key), x])) : null,
             curve: CV && Array.isArray(CV.rows) ? Object.fromEntries(CV.rows.map(x => [String(x.key), x])) : null, tennis_paused: tennisPaused !== false,
             errors: ok ? [] : ['props_live.json unreadable or has no lanes (LIVE_LANES unknown): every row fails closed']};
   }
 
   // ---------------------------------------------------------------- plain words
   const SIDEW = {home: 'home', away: 'away', over: 'Over', under: 'Under'};
-  const PER = {'1h': '1H ', '1q': '1Q ', '1p': '1st period ', '2h': '2H ', '3p': '3rd period '};
+  // 12/30: a bet on a part of the game says so in the bet itself, in the words of the pings (bet_pings.py PERIODS). '' = the full game. An unknown part is still said.
+  const PER = {'1h': 'FIRST HALF', '2h': 'SECOND HALF', '1q': 'FIRST QUARTER', '2q': 'SECOND QUARTER', '3q': 'THIRD QUARTER', '4q': 'FOURTH QUARTER', '1p': 'FIRST PERIOD', '2p': 'SECOND PERIOD', '3p': 'THIRD PERIOD',
+               '1s': 'FIRST SET', set1: 'FIRST SET', '2s': 'SECOND SET', '3s': 'THIRD SET', f5: 'FIRST 5 INNINGS', '1i': 'FIRST INNING', reg: '60 MINUTES'};
+  const splitMarket = mk => { mk = String(mk || '').toLowerCase(); const m = mk.startsWith('prop') || mk === 'team_total' ? null : /^(\w+?)_(ml|spread|total|tt_home|tt_away|team_total)$/.exec(mk); return m ? [m[1], m[2]] : ['', mk]; };
+  const periodWords = per => !per || per === 'alt' ? '' : `, ${PER[per] || `ONE PART (${per.toUpperCase()})`} only${per === 'reg' ? ' (overtime does not count)' : ''}`;
   function teamOf(r, side) { const g = String(r.game || ''); const [a, h] = g.split(' @ '); return side === 'home' ? (h || 'home') : side === 'away' ? (a || 'away') : side; }
   // 12/29 (Sean): one row that offers a choice (sharp/either_bet.py): the same team's moneyline OR its puck line, never both
   const eitherOf = r => r && !r.bet_on && !r.holding && r.either && typeof r.either === 'object' && r.either.ml ? r.either : null;
@@ -199,17 +227,20 @@
     if (r.bet_on === 'ml') return `${teamOf(r, r.side)} moneyline`;
     if (r.either && r.holding && !r.bet_on) return `${teamOf(r, r.side)} moneyline or ${r.line} (we hold one of the two; record not finished)`;
     if (eitherOf(r)) return `${teamOf(r, r.side)} moneyline or ${teamOf(r, r.side)} ${r.line} (pick one)`;
-    if (r.bet) { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(r.bet); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : String(r.bet); }
-    const mk = String(r.market || ''), pm = /^(1h|1q|1p|2h|3p)_(.*)$/.exec(mk), per = pm ? PER[pm[1]] : '', base = pm ? pm[2] : mk;
+    const [part, base] = splitMarket(r.market), per = periodWords(part);
+    // a part of the game is named from the row's own fields: the log's text calls a first-period side a team total. Tennis has no 'A @ B' game: its text names the player.
+    if (r.bet && !(per && String(r.game || '').includes(' @ ') && base !== 'team_total')) { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(r.bet); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : per ? String(r.bet).replace(/ (?:to win )?set \d$/i, ' to win') + per : String(r.bet); }
+    const mk = String(r.market || '');
     const ln = r.line == null ? '' : ` ${+r.line > 0 && base === 'spread' ? '+' : ''}${r.line}`;
-    if (base === 'total' || /^tt_/.test(base)) return `${per}${base.startsWith('tt_') ? teamOf(r, base.slice(3)) + ' team total ' : ''}${SIDEW[r.side] || r.side}${ln}`;
-    if (base === 'spread') return `${teamOf(r, r.side)}${ln} ${per}`.trim();
-    if (base === 'ml') return `${teamOf(r, r.side)} ${per}moneyline`.replace(/\s+/g, ' ');
+    if (base === 'total' || /^tt_/.test(base)) return `${base.startsWith('tt_') ? teamOf(r, base.slice(3)) + ' team total ' : ''}${SIDEW[r.side] || r.side}${ln}${per}`;
+    if (base === 'spread') return `${teamOf(r, r.side)}${ln}${per}`;
+    if (base === 'ml') return `${teamOf(r, r.side)} moneyline${per}`;
     return `${mk} ${r.side || ''}${ln}`;
   }
   const PROP_STAT = {player_threes: '3-pointers', player_rebounds: 'rebounds', player_assists: 'assists', player_total_saves: 'saves', player_shots_on_goal: 'shots on goal',
                      player_points: 'points', player_pass_tds: 'passing TDs', prop_threes: '3-pointers', prop_rebounds: 'rebounds', prop_assists: 'assists', prop_total_saves: 'saves', prop_shots_on_goal: 'shots on goal'};
   const LANE_WORDS = {
+    xch_homedog_fade: 'Late exchange price: road side (NHL: mostly road +1.5)',
     nba_threes_under_dog_b2b: 'NBA 3-pointers under: underdog on a back-to-back', nba_threes_under_gap: 'NBA 3-pointers under: price gap (underdogs)',
     nba_reb_under_star_home_or_dog: 'NBA rebounds under: underdog or star at home', nhl_saves_under_gap: 'NHL goalie saves under: price gap',
     nhl_sog_under_gap: 'NHL shots on goal under (paper since Dec 19)', nhl_assists_gap: 'NHL assists: price gap (tracking, not bet)', nfl_pass_td_gap: 'NFL passing TDs: price gap',
@@ -240,16 +271,28 @@
   }
   function family(r) { const s = r.src; if (s === 'sharp') return 'sharp'; if (s === 'props') return 'props'; if (s === 'watch') return 'watch'; return 'systems'; }
 
+  // 12/30 (Sean): a system or lean the board shows (not paper, nothing hard against) with a sharp flag, winning accounts or a Kalshi move on the same side. null = no agreement.
+  function agreeOf(r, a, byId) {
+    if (family(r) !== 'systems' || !isGameLine(r) || !['BET', 'WATCHING'].includes(a.verdict)) return null;
+    const same = arr(r.corr_same), ctx = ctxOf(r), out = [{kind: 'SYSTEM', text: ''}];
+    const f = same.filter(x => x.startsWith('p:') || x.startsWith('c:')), n = parseInt(ctx.sharps_with, 10) || 0;
+    if (f.length || n) { const s = f.map(x => byId[x]).find(Boolean); out.push({kind: 'SHARP', text: 'Winning accounts are on this side' + (n ? `: ${n} of them` : s && s.rule ? `: ${s.rule}` : '')}); }
+    if (String(ctx.kalshi_move).toLowerCase() === 'with' || same.some(x => x.startsWith('w:') && x.endsWith('|kmove'))) out.push({kind: 'KALSHI', text: 'Kalshi\'s price moved toward this side'});
+    return out.length > 1 ? out : null;
+  }
+
   // ---------------------------------------------------------------- model
   // inputs: {BL, PL, CV, PC, EX (array of expert picks), now, skipped (Set of ids), tennisPaused, rules}
   function build(I) {
-    const now = I.now || Date.now(), C = context(I.PL, I.CV, I.tennisPaused), skipped = I.skipped || new Set();
+    const now = I.now || Date.now(), C = context(I.PL, I.CV, I.tennisPaused, I.BL && I.BL.lane_settings), skipped = I.skipped || new Set();
     const rows = (I.BL && Array.isArray(I.BL.rows)) ? I.BL.rows : [];
     const placedRows = (I.BL && I.BL.placed && Array.isArray(I.BL.placed.rows)) ? I.BL.placed.rows : [];
+    const byId = Object.fromEntries(rows.filter(r => r && typeof r.id === 'string' && /^[pc]:/.test(r.id)).map(r => [r.id, r]));
     // review r1: a placed bet hides only ITS row (bet id); placed rows with no id match on game|market|side|line, all four present
     const placedMatch = new Set(placedRows.map(p => String(p.match || p.pick || '')).filter(Boolean));
     const pkey = x => (x.event_id && x.market && x.side && x.line != null) ? `${x.event_id}|${x.market}|${x.side}|${x.line}` : null;
     const placedPos = new Set(placedRows.filter(p => !(p.match || p.pick) && Date.parse(p.start) > now).map(pkey).filter(Boolean));
+    const agree = [];
     const act = {systems: [], sharp: [], props: [], experts: []}, notbet = {systems: {}, sharp: {}, props: {}, experts: {}, watch: {}}, held = [], skippedRows = [];
     // 12/29 (Sean: one selector for the whole board): a paper, tracked or test row shows the reader's best price too; with none it says so.
     // Display only: its reason and its place under Not betting stay as they are (books_off marks only the rows that would be a bet).
@@ -269,7 +312,12 @@
       const item = {id, r, a, fam, start: r.start, sport: r.sport, game: r.game, ev: r.event_id, side: r.side, bet: betWords(r), size: +r.size || 0,
                     price: r.price, venue: r.venue, soft: a.soft, hard: a.hard, either: eitherOf(r)};
       if (isPlaced) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
+      const ls = laneSetting(r, C.laneSet);
+      if (fam === 'systems' && ls) { item.words = ls.words; if (ls.u && a.verdict === 'BET') item.size = ls.u; }
+      const ag = agreeOf(r, a, byId); if (ag) agree.push({id, r, start: r.start, sport: r.sport, game: r.game, bet: item.bet, price: r.price, venue: r.venue, words: (ls && ls.words) || laneWords(a.lane, I.rules), signals: ag, call: a.verdict === 'BET' ? 'A bet: see Act now' : 'Not a bet: ' + reasonWords(a, r)});
       if (a.verdict === 'BET') {
+        const from = ls && ls.bet_from, own = typeof from === 'number' && from !== 125;      // 125 = the first ping of a lane without its own time
+        if (own && st - now > from * 60000) { put(fam, a.lane || '—', Object.assign(item, {reason: `waiting: can be bet from ${from % 60 ? from + ' minutes' : from / 60 + (from === 60 ? ' hour' : ' hours')} before the start`})); continue; }
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
         let pl = null; if (fam === 'props') pl = C.props && C.props[id.slice(3)];
         const eg = fam === 'props' ? edgeOf(pl) : null;
@@ -284,8 +332,8 @@
           if (q.block) { put(fam, a.lane || '—', Object.assign(item, {reason: q.block, books_off: true})); continue; }
           item.price = q.price; item.venue = q.venue; item.cap = q.betTo; item.flag_price = r.price; item.flag_venue = r.venue;
         }
-        item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : 'place it now';
-        item.auto = fam === 'props';
+        item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : ourCodeBets(r, ls, C.laneSet) ? AUTO_HOW : 'place it now';
+        item.auto = fam === 'props' || ourCodeBets(r, ls, C.laneSet);
         act[fam === 'watch' ? 'systems' : fam].push(item); continue;
       }
       if (a.verdict === 'WATCHING' && String(a.why || '').startsWith(TRACK_WORDS)) { const tw = trackWords(C.props && C.props[id.slice(3)]); put(fam, a.lane || '—', Object.assign(item, tw)); continue; }
@@ -333,6 +381,7 @@
       if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
       item.how = 'expert job tails it within minutes'; item.auto = true; act.experts.push(item);
     }
+    agree.sort((x, y) => Date.parse(x.start) - Date.parse(y.start));
     for (const k of Object.keys(act)) act[k].sort((x, y) => Date.parse(x.start) - Date.parse(y.start));
     // coming up: the props job's queue + T-90 pre-checks (information only)
     const coming = [];
@@ -347,16 +396,18 @@
       coming.push({g, chk, state, minutes: Math.round(m), confirmed});
     }
     const nextCheck = nextScheduled(I.PC, now);
-    return {act, notbet, held, skipped: skippedRows, coming, nextCheck, errors: C.errors, n: Object.values(act).reduce((s, L) => s + L.length, 0)};
+    return {agree, act, notbet, held, skipped: skippedRows, coming, nextCheck, errors: C.errors, n: Object.values(act).reduce((s, L) => s + L.length, 0)};
   }
 
   function reasonWords(a, r) {
     const v = a.verdict, why = String(a.why || '');
     if (v === 'BLOCKED') return (a.hard && a.hard.length ? a.hard : [why]).map(h => h.replace(/^board says (held|dropped|pass|wait|paper)(: )?/, (m0, s) => ({held: 'held by the board', dropped: 'dropped by the board', pass: 'passed by the board', wait: 'waiting (not a bet yet)', paper: 'paper'})[s] + (m0.endsWith(': ') ? ': ' : ''))).join('; ');
     if (v === 'WATCHING' && why.startsWith(TRACK_WORDS)) return TRACK_WORDS + ' (NHL assists)';
+    if (v === 'WATCHING' && /^(alert only|on the board, not rec)/.test(why)) return why;
     if (v === 'WATCHING') return 'watching only (live lane, not a bet tier)' + (/TENNIS_PAUSED/.test(why) ? ': tennis paused' : /^heavy favorite/.test(why) ? ': ' + why : '');
     if (v === 'PAPER') {
       if (r.lane_tier === 'tracked') return 'tracked only (counted in the record, never bet)';
+      if (/^(paper lane \(tracked|lane is off)/.test(why)) return why;
       if (/1Q market/.test(why)) return '1Q market (paper only)';
       if (/alerts off/.test(why)) return 'lane switched off for bets';
       if (r.src === 'watch') return 'market watch signal (never a bet)';
@@ -371,6 +422,6 @@
     return best;
   }
 
-  const api = {eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
+  const api = {laneSetting, isGameLine, agreeOf, eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
 })(typeof window !== 'undefined' ? window : this);

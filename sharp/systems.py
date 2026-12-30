@@ -187,7 +187,7 @@ DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wi
         'cfb_day_over': 'CFB game kicking off 2-7pm ET with a total of 45-51.5: over (mined 11/5; noon kickoffs dropped. paper: a time slot is not a reason for overs. Tier C 11/18 to 11/21 via the blanket promotion; back to paper 11/21 (Sean). Tomorrow\'s CFB weather replay tests the temperature story)',
         'cfb_homefav_7510_under': 'CFB home favourite of 7.5 to 10: under (mined 11/5)',
         'mlb_road_over_under': 'MLB road team whose games have gone over 60%+ this season (15+ games): under (mined 11/5; fires in season)',
-        'xch_homedog_fade': 'Novig home side two-sided at 20-35c inside T-90m: take the road side on Novig', 'nba_momentum': 'NBA exchange mid moved 3c+ since T-6h: continuation at that exchange',
+        'xch_homedog_fade': 'In the last 90 minutes Novig has the home side at 20 to 35 cents (moneyline first, then the puck line or spread): take the road side on Novig. Not a home-underdog rule: in the NHL that is mostly a small home favorite laying 1.5 goals, so the bet is the road team +1.5 (12/30: 76 of 94 NHL flags)', 'nba_momentum': 'NBA exchange mid moved 3c+ since T-6h: continuation at that exchange',
         'nhl_pl_fav_gap': "NHL favorite -1.5 when the OPPONENT's win% is 22+ points higher than the favorite's (market rates the favorite above its record)", 'nhl_pl_fav_strong_opp': 'NHL favorite when the opponent wins 66%+: moneyline or -1.5, one bet',
         'nhl_pl_dog_bigml': 'NHL dog +1.5 when the dog ML is +181 to +196', 'nba_1h_under_hot_over': 'NBA 1H under when the visitor has gone over 71%+ of the time',
         'nhl_early_home_fav_qual': 'NHL home favorite, game 24 or earlier, vs an opponent winning 51%+: moneyline', 'nba_under_good_home_over': 'NBA under: home team over 58%+, home 1-2 days off, visitor 1-3, total down 1.5+ from open (11/6: was 0.5+)', 'nba_under_good_home_over_small': 'Same NBA under spot with the total down only 0.5-1.0 from open: tier A from 11/25, as on Sean\'s screen (which starts at a 0.5 drop); paper 11/6 to 11/25',
@@ -1382,7 +1382,7 @@ def late_rules(conn, fired, fires_now, view_games):
             if game is None:
                 game = dict(event_id=ev, away=away, home=home, start_utc=start, hours_to_kickoff=round(ttk, 1), spread_home=None, dog=None, triggers={}, fills=[], sport=sport); view_games.append(game)
             game['triggers'][tag] = why; game['fills'].append(rec_)
-        # xch_homedog_fade: Novig home side two-sided at 20-35c -> buy the away side on Novig (section 9 of the audit: +12% at the close, z -2.5 on the home side)
+        # xch_homedog_fade (12/30: the name is wrong and kept only as an id; in the NHL 76 of 94 flags had the home team as the moneyline favorite): Novig home side two-sided at 20-35c -> buy the away side on Novig (section 9 of the audit: +12% at the close, z -2.5 on the home side)
         for market in ('ml', 'spread'):
             line = None
             if market == 'spread':
