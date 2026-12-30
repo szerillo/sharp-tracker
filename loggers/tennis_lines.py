@@ -27,18 +27,21 @@ TD = os.path.join(ROOT, 'data', 'tennis'); OUTD = os.path.join(TD, 'ticks5' if F
 EVENTS = os.path.join(TD, 'events.json'); KMETA = os.path.join(ROOT, 'data', 'kalshi', 'fast_meta_tennis.json')
 NOW = dt.datetime.now(dt.timezone.utc); TS = NOW.strftime('%Y-%m-%dT%H:%M:%SZ'); ET = __import__('zoneinfo').ZoneInfo('America/New_York')
 PIN = "https://guest.api.arcadia.pinnacle.com/0.1"; KAPI = "https://api.elections.kalshi.com/trade-api/v2"; NOVP = "https://api.novig.com/v3/public/catalog"
-from sharp import tennis_timing as timing
+from sharp import tennis_timing as timing, pin_age as PA
 HORIZON_H = 36
 K_MATCH = ['KXATPMATCH', 'KXWTAMATCH', 'KXATPCHALLENGERMATCH', 'KXWTACHALLENGERMATCH', 'KXITFMATCH', 'KXITFWMATCH']
 K_SET = ['KXATPSETWINNER', 'KXWTASETWINNER', 'KXATPCHALLENGERSETWINNER', 'KXWTACHALLENGERSETWINNER', 'KXITFSETWINNER', 'KXITFWSETWINNER']   # 12/19: Kalshi lists set 1 below tour level too (quotes + a set-1 ticker for grading)
 NOVIG_TYPES = {'MONEY': 'ml', 'FIRST_SET_MONEYLINE': '1s_ml', 'SPREAD': 'spread', 'TOTAL': 'total'}
-STATS = collections.Counter(); T0 = time.time()
+STATS = collections.Counter(); T0 = time.time(); PIN_AGE = {}   # Pinnacle address -> seconds its copy was old at TS (None = unknown)
 ROUND_RE = r'\s+(Round of \d+|\d+(st|nd|rd|th) Qualifying Round|Qualif\w*.*|Quarter\w*.*|Semi\w*.*|Final.*|Round \d+.*|R\d+)$'
 
 
 def g(u, tries=3, timeout=25):
     for i in range(tries):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'sharp-tracker'}), timeout=timeout))
+        try:
+            resp = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'sharp-tracker'}), timeout=timeout); r = json.load(resp)
+            if u.startswith(PIN): PIN_AGE[u] = PA.at_ts(PA.copy_age(getattr(resp, 'headers', None)), PA.utc(), NOW)      # 12/29: the stored copy's true age
+            return r
         except urllib.error.HTTPError as e:
             if e.code == 404: return {}
             if e.code == 429: STATS['429'] += 1; time.sleep(3 * (i + 1)); continue
@@ -133,11 +136,13 @@ def tick(ev, market, side, venue, feed, R, line=None, american=None, bid=None, a
     for k, v in (('line', line), ('participant', participant), ('american', american), ('bid', bid), ('ask', ask), ('last', last), ('vol', vol),
                  ('limit', limit), ('flags', flags), ('extra', extra)):
         if v is not None and v != [] and v != {}: r[k] = v
+    if feed == 'pinnacle_guest' and PIN_AGE.get('now') is not None: r['age_s'] = PIN_AGE['now']      # 12/29: absent = age unknown
     ROWS.append(r)
 
 
 def pinnacle(R):
     pm = g(f"{PIN}/sports/33/matchups?brandId=0") or []; pk = g(f"{PIN}/sports/33/markets/straight?primaryOnly=false") or []
+    PIN_AGE['now'] = PIN_AGE.get(f"{PIN}/sports/33/markets/straight?primaryOnly=false")      # the prices page's own age; tick() saves it
     km = collections.defaultdict(list)
     for k in pk:
         if not k.get('isAlternate') and k.get('status') == 'open': km[k['matchupId']].append(k)

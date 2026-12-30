@@ -15,6 +15,7 @@ Writes data/state/bet_log.json (rows + summaries by category x sport x bet type)
 import os, sys, re, json, gzip, glob, math, bisect, collections, datetime as dt
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import constants as C   # 12/2: Novig taker fee (C.exch_fee)
+from sharp import pin_age as PINAGE
 from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-name team matching (the 'St' bug)
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 from sharp import settle as ST       # 12/26: what a full-game total is measured in (UFC = rounds)
@@ -213,7 +214,7 @@ def past_250(b):
     beats it. The placer follows it; the board said 'bet' with nothing on the row: 29 such game-line board bets in the last 30 days
     (22 xch_homedog_fade; 18-11, -17% at the flag price). This is a NOTE on the row only: the call, the size and the
     record are unchanged (changing them is a lane decision for Sean). Props and tennis have their own price rules and are left alone."""
-    p, f = b.get('price'), b.get('fair_at_flag')
+    p, f = b.get('price'), PINAGE.limit_of(b)      # 12/29: an old Pinnacle price does not lift the -250 rule
     return bool(p is not None and p > PAST_250 + 5e-5 and not (f is not None and f > p) and b.get('src') not in ('props', 'tennis') and not is_prop_market(b.get('market')))
 
 
@@ -276,7 +277,8 @@ class Tape:
                         if r['venue'] in REF or r['venue'] == 'Novig':
                             p = implied(r['american']) if r.get('american') is not None else ((r['bid'] + r['ask']) / 2 if r.get('bid') is not None and r.get('ask') is not None else None)
                             if p is not None and 0 < p < 1:
-                                self.raw[key][r['venue']].append((t, p, r.get('limit') or ((r.get('extra') or {}).get('qty_best'))))
+                                self.raw[key][r['venue']].append((t, p, r.get('limit') or ((r.get('extra') or {}).get('qty_best')),
+                                    r.get('age_s') if r['venue'] == 'Pinnacle' else round(r['ask'] - r['bid'], 4) if r.get('bid') is not None and r.get('ask') is not None else None))      # 4th: Pinnacle = seconds old at ts, exchange = its spread
                             if r['venue'] in ('AN_Consensus', 'Pinnacle'): self.lines[(r['event_id'], r['market'], r['side'])][r['venue']].append((t, line))
                         if r['venue'] not in VENUES: continue
                         c = cost(r)
@@ -291,25 +293,43 @@ class Tape:
         i = bisect.bisect_right(L, t, key=lambda x: x[0]) - 1     # 11/7: was building the whole time list on every lookup (the job's slow step)
         return L[i] if i >= 0 and t - L[i][0] <= age else None
 
-    def novig_pin(self, key, t):
-        """No-vig Pinnacle probability of this exact side and line at t (multiplicative, both sides quoted); Novig mid as the fallback."""
-        ev, m, side, line = key
+    def _fair(self, key, t):
+        """-> (no-vig probability of this exact side and line at t, source, the quotes it was made from). Pinnacle (multiplicative, every side quoted); Novig mid as the fallback."""
+        ev, m, side, line = key; none = (None, None, ())
+        n = self.last(self.raw.get(key, {}).get('Novig', []), t); nov = (n[1], 'Novig mid', (n,)) if n else none
         if m == 'ml':
             # 11/9: soccer moneyline is three-way. Devigging home against away alone treated the draw as a push and overstated every
             # soccer ML fair by 10-20 points. When Pinnacle has a draw quote, normalise all three; 'not_home' / 'not_away' = 1 - that side.
             D = {s_: self.last(self.raw.get((ev, m, s_, line), {}).get('Pinnacle', []), t) for s_ in ('home', 'away', 'draw')}
             if D['draw'] or side in ('draw', 'not_home', 'not_away'):
-                if not all(D.values()):
-                    n = self.last(self.raw.get(key, {}).get('Novig', []), t)   # Novig's soccer ML is one Yes/No market per outcome: its mid is already three-way
-                    return (n[1], 'Novig mid') if n else (None, None)
+                if not all(D.values()): return nov      # Novig's soccer ML is one Yes/No market per outcome: its mid is already three-way
                 tot = sum(x[1] for x in D.values()); P = {s_: x[1] / tot for s_, x in D.items()}
                 P['not_home'] = 1 - P['home']; P['not_away'] = 1 - P['away']
-                return (P[side], 'Pinnacle') if side in P else (None, None)
+                return (P[side], 'Pinnacle', tuple(D.values())) if side in P else none
         okey = (ev, m, OTH.get(side), line if (line is None or 'total' in m) else -line)
         a = self.last(self.raw.get(key, {}).get('Pinnacle', []), t); b = self.last(self.raw.get(okey, {}).get('Pinnacle', []), t)
-        if a and b: return a[1] / (a[1] + b[1]), 'Pinnacle'
-        n = self.last(self.raw.get(key, {}).get('Novig', []), t)
-        return (n[1], 'Novig mid') if n else (None, None)
+        return (a[1] / (a[1] + b[1]), 'Pinnacle', (a, b)) if a and b else nov
+
+    def novig_pin(self, key, t):
+        """No-vig Pinnacle probability of this exact side and line at t (multiplicative, both sides quoted); Novig mid as the fallback."""
+        return self._fair(key, t)[:2]
+
+    def limit_fair(self, key, t):
+        """12/29 (sharp/pin_age.py): the fair price that may set a PRICE LIMIT for a flag at t: Pinnacle's when known to be 5 minutes old or less, else
+        Novig's mid under the same 5 minutes and with both sides really there (4 cents apart at most, the ruler's own rule), else p None = no fair price to
+        limit with. Same for a flag that had Novig's price to begin with. None = the flag has no fair price at all.
+        pin_age_s = the oldest Pinnacle quote used: the copy's own age plus the time since that read (None = unknown, or no Pinnacle price).
+        fair_at_flag, edge and the record keep their number either way."""
+        p, src, Q = self._fair(key, t)
+        if src is None: return None
+        age = None
+        if src == 'Pinnacle':
+            ages = [None if q[3] is None else t - q[0] + q[3] for q in Q]; age = None if None in ages else round(max(ages))
+        n = self.last(self.raw.get(key, {}).get('Novig', []), t); nage = round(t - n[0] + PINAGE.NOVIG_COPY_S) if n else None
+        if PINAGE.is_old(age):
+            ok = n and not PINAGE.is_old(nage) and n[3] is not None and n[3] <= C.EXCHANGE_SPREAD_MAX['value'] + 1e-9
+            p, src = (n[1], 'Novig mid') if ok else (None, None)
+        return dict(p=None if p is None else round(p, 4), src=src, pin_age_s=age, novig_age_s=nage)
 
     def depth(self, key, t):
         out = {}
@@ -821,6 +841,9 @@ def main():
             nv, src = T.novig_pin(key, st - 60)
             if nv is not None: b['nv_close'] = round(nv, 4); b['nv_src'] = src; b['clv_nv'] = round(100 * (nv - b['price']), 2)
             # edge at the flag: the fair price then minus the price taken (systems carry their own ruler fair)
+            if b.get('fair_at_flag') is None and b['flagged'] >= PINAGE.FROM and b.get('src') != 'watch':      # 12/29: before fair_at_flag is filled; past flags are never touched
+                lf_ = T.limit_fair(key, t0)
+                if lf_: b['limit_fair'] = lf_
             fa, fsrc = (b['fair_at_flag'], 'ruler') if b.get('fair_at_flag') is not None else T.novig_pin(key, t0)
             if fa is not None: b['fair_at_flag'] = round(fa, 4); b['fair_src'] = fsrc; b['edge'] = round(100 * (fa - b['price']), 2)
             d_ = T.depth(key, t0)
@@ -955,7 +978,7 @@ def main():
             if not o.get('fair3'): o = {k: v for k, v in o.items() if k not in ('nv_close', 'nv_src', 'clv_nv', 'fair_at_flag', 'fair_src', 'edge')}
             b['fair3'] = 1
         for k in ('alt_line', 'best', 'best_venue', 'best_at', 'best_after_min', 'best_before_start_min', 'close_board', 'close', 'clv', 'nv_close', 'nv_src', 'clv_nv',
-                  'fair_at_flag', 'fair_src', 'edge', 'depth', 'close_line', 'open_line', 'line_value', 'keys_crossed', 'ctx'):
+                  'fair_at_flag', 'fair_src', 'limit_fair', 'edge', 'depth', 'close_line', 'open_line', 'line_value', 'keys_crossed', 'ctx'):
             if b.get(k) is None and o.get(k) is not None: b[k] = o[k]
         if b.get('ctx') is None and b['event_id'] and b['side'] and 0 <= (NOW - ts(b['flagged'])).total_seconds() <= 3600: b['ctx'] = ctx(b)
         if is_prop_market(b.get('market')): b['ctx'] = prop_ctx(b.get('ctx'))   # 12/19: also cleans ctx carried from older builds

@@ -11,7 +11,7 @@ NY books; BetMGM excluded), Novig public (book depth, best-bid per outcome). Pol
 Read-only. Places nothing."""
 import urllib.parse, sys, os, json, time, re, datetime as dt, urllib.request, collections, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..'))
-from sharp import sports as S
+from sharp import sports as S, pin_age as PA
 from sharp.norm import player_key, et_date, iso, parse_ts
 
 ARGS = sys.argv[1:]; SPORT = ARGS[ARGS.index('--sport') + 1] if '--sport' in ARGS else 'nfl'; CFG = S.SPORTS[SPORT]
@@ -22,7 +22,7 @@ KAPI = "https://api.elections.kalshi.com/trade-api/v2"; PIN = "https://guest.api
 AN_BOOKS = {'15': 'AN_Consensus', '30': 'AN_Open', '1548': 'DK', '1006': 'FD', '1005': 'Caesars', '972': 'BetRivers', '2789': 'Fanatics', '4621': 'theScore'}
 
 
-T0 = time.time(); BUDGET_S = float(os.environ.get('LINES_BUDGET_S', 420)); STATS = collections.Counter()
+T0 = time.time(); BUDGET_S = float(os.environ.get('LINES_BUDGET_S', 420)); STATS = collections.Counter(); PIN_AGE = {}   # Pinnacle address -> seconds its copy was old at TS (None = unknown)
 FAST = bool(os.environ.get('LINES_FAST'))   # 5-minute logger: game markets only, no props, Novig best-bid from the listing (no book calls)
 
 
@@ -34,7 +34,9 @@ def g(u, tries=2, timeout=20):
     for i in range(tries):
         if over_budget(): STATS['skipped_budget'] += 1; return {}
         try:
-            r = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=timeout)); STATS['ok'] += 1; return r
+            resp = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=timeout); r = json.load(resp); STATS['ok'] += 1
+            if u.startswith(PIN): PIN_AGE[u] = PA.at_ts(PA.copy_age(getattr(resp, 'headers', None)), PA.utc(), NOW)      # 12/29: the stored copy's true age
+            return r
         except urllib.error.HTTPError as e:
             STATS[f'http{e.code}'] += 1
             if e.code == 404: return {}
@@ -150,6 +152,7 @@ def tick(event_id, market, side, venue, feed, line=None, participant=None, playe
     for k, v in (('line', line), ('participant', participant), ('player', player), ('american', american), ('bid', bid), ('ask', ask), ('last', last),
                  ('vol', vol), ('limit', limit), ('flags', flags), ('extra', extra)):
         if v is not None and v != [] and v != {}: r[k] = v
+    if feed == 'pinnacle_guest' and PIN_AGE.get('now') is not None: r['age_s'] = PIN_AGE['now']      # 12/29: absent = age unknown
     if live: LIVE.append(r); STATS['live_kept'] += 1; return     # 11/6 (Sean: "pregame or live"): in-game quotes go to data/<sport>/live/, never the pregame tape
     ROWS.append(r)
 
@@ -169,6 +172,7 @@ def pair(event_id, market, yes_side, no_side, venue, feed, bid, ask, last=None, 
 # ----------------------------------------------------------------- Pinnacle ----
 def pinnacle(M):
     pm = g(f"{PIN}/leagues/{CFG['pinnacle']}/matchups?brandId=0") or []; pk = g(f"{PIN}/leagues/{CFG['pinnacle']}/markets/straight") or []
+    PIN_AGE['now'] = PIN_AGE.get(f"{PIN}/leagues/{CFG['pinnacle']}/markets/straight")      # the prices page's own age (the matchups page is stored apart); tick() saves it
     km = collections.defaultdict(list)
     for k in pk: km[k['matchupId']].append(k)
     games = {}; n = 0

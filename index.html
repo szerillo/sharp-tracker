@@ -684,8 +684,10 @@ const amProb = a => a == null ? null : (a < 0 ? -a / (-a + 100) : 100 / (a + 100
 //    (fail closed): not a main draw, a paper or retired lane, or a row the bet log has not sized yet.
 // The -250 rule for a tennis row, one check for every view and the same as the pings (portal/act_now.js classify, tools/betting/heavy_fav.py):
 // '' = fine; else why it is not a bet. b = the bet-log row; before or after the start makes no difference.
+// The fair price a limit may use (sharp/pin_age.py limit_of): an old Pinnacle price never lifts the -250 rule.
+function limFair(b) { return b && b.limit_fair && typeof b.limit_fair === 'object' ? b.limit_fair.p : b && b.fair_at_flag; }
 function tennisPass(b) {
-  const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(b && b.price), f = pr(b && b.fair_at_flag);
+  const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(b && b.price), f = pr(limFair(b));
   return p == null ? 'PASS, no price' : p > 250 / 350 + 5e-5 && !(f != null && f > p) ? 'PASS, past -250' : '';
 }
 function tennisCall(r, rule, b, lanes) {
@@ -726,7 +728,7 @@ function tennisFlags(rows, act, C, now) {
     const p = q && q.price != null ? q.price : +r.price, past = p > PAST;
     out.rows.push({id: String(r.id), r, p, venue: q && q.price != null ? q.venue : r.venue, off, books_off: bet0 && !bet, start: r.start, started, system: name[r.rule], state: bet ? 'LIVE' : pass ? 'PASS' : lane ? 'NO BET' : 'PAPER', pass, size: bet ? +r.size : null,
       tour: main ? r.tour_level.slice(0, 3) : 'level not confirmed yet', slam: r.slam ? r.slam + ' (Grand Slam)' : r.slam === false ? 'not a Slam' : 'Slam not confirmed',
-      mark: past ? (+r.fair_at_flag > p ? 'past -250, our fair price beats it' : 'past -250') : '', why: bet0 && !bet ? 'not a bet at your books: ' + q.block : pass ? 'not a bet: ' + (pass === 'PASS, no price' ? 'no price to check' : 'worse than -250 and our fair price does not beat it') : lane && !bet ? (act ? act.reasonWords(a, r) : a.why) : ''});
+      mark: past ? (+limFair(r) > p ? 'past -250, our fair price beats it' : 'past -250') : '', why: bet0 && !bet ? 'not a bet at your books: ' + q.block : pass ? 'not a bet: ' + (pass === 'PASS, no price' ? 'no price to check' : 'worse than -250 and our fair price does not beat it') : lane && !bet ? (act ? act.reasonWords(a, r) : a.why) : ''});
   }
   const k = {LIVE: 0, 'NO BET': 1, PASS: 1, PAPER: 2};
   out.rows.sort((x, y) => k[x.state] - k[y.state] || Date.parse(x.start) - Date.parse(y.start));

@@ -145,7 +145,7 @@
     if (watchOnly(r)) return ['WATCHING', `${TRACK_WORDS}: NHL assists are shown with every filter and never auto-bet (Sean 12/24)`];
     if (cat === 'tennis' && C.tennis_paused && r.lane_tier !== 'live') return ['WATCHING', 'tennis row not in a live lane and TENNIS_PAUSED (Sean 12/2): not staked'];      // 12/29 (Sean: pings on for the live lanes); same as alert_filter.py
     if (cat === 'tennis') {      // 12/29: Sean's -250 rule, same as tools/betting/heavy_fav.py
-      const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(r.price), f = pr(r.fair_at_flag);
+      const pr = x => { const v = typeof x === 'boolean' ? NaN : parseFloat(x); return v > 0 && v < 1 ? v : null; }, p = pr(r.price), f = pr(r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : r.fair_at_flag);      // sharp/pin_age.py limit_of
       if (p == null || (p > 250 / 350 + 5e-5 && !(f != null && f > p))) return ['WATCHING', p == null ? 'heavy favorite check: no price' : 'heavy favorite: worse than -250 and our fair price does not beat it'];
     }
     if (STAKE_TIERS.has(cat) || (cat.startsWith('lean') && LEAN_C_BET_LANES.has(ln))) return ['BET', `${cat} ${ln}: bet tier`];
