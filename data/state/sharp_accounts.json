@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T00:01:52Z",
+ "built": "2026-12-30T00:08:25Z",
  "rows": [
   {
    "cond": "0x02b6fb49211dc0420fc2c66dcaf9ed3759000300000000000000000000000000",
@@ -123,7 +123,7 @@
      "Caesars": 0.5238,
      "DK": 0.5283
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -175,7 +175,7 @@
      "FD": 0.3472,
      "DK": 0.3509
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -227,7 +227,7 @@
      "DK": 0.789,
      "FD": 0.7895
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -276,7 +276,7 @@
      "Novig": 0.5574,
      "FD": 0.5575
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -334,7 +334,7 @@
    "best_rank": 104,
    "usd": 116,
    "paid": 0.16,
-   "ask": 0.17,
+   "ask": 0.18,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-mem-2026-12-29",
    "other": null,
@@ -372,7 +372,7 @@
    "best_rank": 79,
    "usd": 275,
    "paid": 0.57,
-   "ask": 0.58,
+   "ask": 0.57,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-stl-col-2026-12-29",
    "other": null,
@@ -401,7 +401,7 @@
      "Kalshi": 0.5872,
      "FD": 0.5902
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -450,7 +450,7 @@
      "Caesars": 0.3636,
      "Kalshi": 0.3659
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -499,7 +499,7 @@
      "DK": 0.7826,
      "Caesars": 0.7917
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -586,7 +586,7 @@
      "Kalshi": 0.6659,
      "FD": 0.6774
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -672,7 +672,7 @@
      "Novig": 0.4273,
      "DK": 0.4348
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -721,7 +721,7 @@
      "DK": 0.6296,
      "Caesars": 0.6296
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -768,7 +768,7 @@
      "Novig": 0.5873,
      "Kalshi": 0.5971
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -815,7 +815,7 @@
      "Novig": 0.6816,
      "Kalshi": 0.6952
     },
-    "age_min": 45.9,
+    "age_min": 52.5,
     "stale": true
    }
   },
@@ -879,16 +879,16 @@
    "best_rank": 42,
    "usd": 875,
    "paid": 0.33,
-   "ask": 0.38,
+   "ask": 0.31,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-sas-mem-2026-12-29",
    "other": {
-    "n_accounts": 2,
-    "best_rank": 42,
-    "usd": 3355,
+    "n_accounts": 4,
+    "best_rank": 40,
+    "usd": 24366,
     "first": "2026-12-28T18:06:25Z"
    },
-   "exit_bid": 0.37,
+   "exit_bid": 0.3,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910215",
@@ -932,7 +932,7 @@
    "other": {
     "n_accounts": 1,
     "best_rank": 154,
-    "usd": 4525,
+    "usd": 6255,
     "first": "2026-12-29T18:13:04Z"
    },
    "exit_bid": 0.23,
@@ -1139,6 +1139,14 @@
   "clv_poly_same": -0.38
  },
  "sys_tags": {
+  "401910215:nba_ats_hot_home": {
+   "with": null,
+   "against": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 8460
+   }
+  },
   "401910219:nba_ats_hot_home": {
    "with": {
     "n": 1,
@@ -1170,9 +1178,9 @@
     "usd": 875
    },
    "away": {
-    "n": 2,
-    "best_rank": 42,
-    "usd": 1550
+    "n": 4,
+    "best_rank": 40,
+    "usd": 20713
    }
   },
   "401910215|total": {
@@ -1180,6 +1188,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 116
+   }
+  },
+  "401910215|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 112,
+    "usd": 8460
    }
   },
   "401910216|total": {
