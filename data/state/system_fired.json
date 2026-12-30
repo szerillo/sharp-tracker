@@ -18915,7 +18915,11 @@
 "price": -101,
 "fair": 0.49,
 "edge_pts": -1.25,
-"why": "home UTA lost its last game by 4, record 20-20 (50%): home moneyline (mined angle)"
+"why": "home UTA lost its last game by 4, record 20-20 (50%): home moneyline (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_bounce_home_ml vs xch_homedog_fade)",
+"void_at": "2026-12-30T00:30:46Z",
+"untracked": "nhl_bounce_home_ml vs xch_homedog_fade"
 },
 "401873167:vrest8_1h": {
 "tag": "vrest8_1h",
@@ -19342,8 +19346,8 @@
 },
 "401893027:nhl_pl_fav_strong_opp": {
 "tag": "nhl_pl_fav_strong_opp",
-"fill_id": "bfbae5b53a62",
-"ts": "2026-12-29T18:58:34Z",
+"fill_id": "398a2daa74d4",
+"ts": "2026-12-29T18:44:32Z",
 "market": "spread",
 "side": "home",
 "line": -1.5,
@@ -19351,7 +19355,12 @@
 "price": 238,
 "fair": 0.28675,
 "edge_pts": -0.94,
-"why": "opponent NJ wins 67% (27-13); favorite UTA -1.5 against a strong team"
+"why": "opponent NJ wins 67% (27-13); favorite UTA -1.5 against a strong team",
+"restored": true,
+"void": true,
+"void_why": "Untracked: systems conflict (nhl_pl_fav_strong_opp vs xch_homedog_fade)",
+"void_at": "2026-12-30T00:30:46Z",
+"untracked": "nhl_pl_fav_strong_opp vs xch_homedog_fade"
 },
 "401910213:nba_momentum:total": {
 "tag": "nba_momentum",
@@ -19455,5 +19464,22 @@
 "fair": 0.67694,
 "edge_pts": -0.96,
 "why": "Novig home side mid 0.325 inside T-1.0h; audit band 20-35c"
+},
+"401893027:xch_homedog_fade:spread": {
+"tag": "xch_homedog_fade",
+"fill_id": "1d967208bd07",
+"ts": "2026-12-30T00:30:46Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "Novig",
+"price": -229,
+"fair": 0.69034,
+"edge_pts": -0.61,
+"why": "Novig home side mid 0.312 inside T-1.5h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2026-12-30T00:30:46Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
 }
 }
