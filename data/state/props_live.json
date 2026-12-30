@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:44:09Z",
+ "built": "2026-12-30T02:46:09Z",
  "record": {
   "n": 234,
   "won": 109,
@@ -589,9 +589,9 @@
    "book_ts": "2026-12-30T02:28:02Z",
    "flagged": "2026-12-30T02:28:09Z",
    "recheck": {
-    "t": "2026-12-30T02:44:09Z",
-    "at": "9:44",
-    "mb": 25.8,
+    "t": "2026-12-30T02:46:09Z",
+    "at": "9:46",
+    "mb": 23.8,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -646,7 +646,7 @@
      "ev_strict": 3.2
     }
    ],
-   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:44: gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
+   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:46: gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -859,6 +859,95 @@
    "beat_fair": 0.0,
    "start_odds": "2026-12-30T00:10:00Z",
    "start_espn": "2026-12-30T00:00:00Z"
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:d71e6cdb6fb61191229763c7fbf314cb|player_rebounds|Luka Doncic|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "d71e6cdb6fb61191229763c7fbf314cb",
+   "game": "Houston Rockets @ Los Angeles Lakers",
+   "start": "2026-12-30T03:30:00Z",
+   "market": "player_rebounds",
+   "player": "Luka Doncic",
+   "line": 5.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.19,
+   "fair": 0.4681,
+   "ev": 2.5,
+   "pin_over": 1.76,
+   "pin_under": 2.0,
+   "pin_ts": "2026-12-30T02:45:26Z",
+   "pin_age_min": 0.7,
+   "book_ts": "2026-12-30T02:45:48Z",
+   "minutes_before": 53.8,
+   "flagged": "2026-12-30T02:46:09Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 225.5,
+    "total_tier": "mid",
+    "postseason": false,
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 32.5,
+    "tier": "star",
+    "line": 5.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.02,
+    "DK": 2.19,
+    "Caesars": 2.05
+   },
+   "looks": [
+    {
+     "t": "2026-12-30T02:46:09Z",
+     "mb": 53.8,
+     "fair": 0.4681,
+     "price": 2.19,
+     "book": "DK"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 28 of 100 (lane +1.59u at 1u flat so far)",
+   "size_u": 0.25,
+   "recheck": {
+    "t": "2026-12-30T02:46:09Z",
+    "at": "9:46",
+    "mb": 53.8,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4681,
+    "book": "DK",
+    "price": 2.19,
+    "ev": 2.5
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-30T02:46:09Z",
+     "at": "9:46",
+     "mb": 53.8,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4681,
+     "book": "DK",
+     "price": 2.19,
+     "ev": 2.5
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401910219",
+   "start_odds": "2026-12-30T03:40:00Z",
+   "start_espn": "2026-12-30T03:30:00Z"
   }
  ],
  "lanes": {
