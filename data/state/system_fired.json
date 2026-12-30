@@ -19064,7 +19064,11 @@
 "price": -121,
 "fair": 0.525,
 "edge_pts": -2.24,
-"why": "home MEM covers 65% of spreads this season (34 games), 2 days rest: home spread (mined angle)"
+"why": "home MEM covers 65% of spreads this season (34 games), 2 days rest: home spread (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_ats_hot_home vs xch_homedog_fade)",
+"void_at": "2026-12-30T00:47:32Z",
+"untracked": "nba_ats_hot_home vs xch_homedog_fade"
 },
 "401893018:xch_homedog_fade:ml": {
 "tag": "xch_homedog_fade",
@@ -19481,5 +19485,56 @@
 "void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
 "void_at": "2026-12-30T00:30:46Z",
 "untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
+},
+"401910215:xch_homedog_fade:ml": {
+"tag": "xch_homedog_fade",
+"fill_id": "0aa2eba71e77",
+"ts": "2026-12-30T00:43:55Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -224,
+"fair": 0.68063,
+"edge_pts": -1.08,
+"why": "Novig home side mid 0.318 inside T-0.3h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nba_ats_hot_home)",
+"void_at": "2026-12-30T00:47:32Z",
+"untracked": "xch_homedog_fade vs nba_ats_hot_home"
+},
+"401910215:nba_momentum:ml": {
+"tag": "nba_momentum",
+"fill_id": "c9b8d56b60a4",
+"ts": "2026-12-30T00:43:55Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": -224,
+"fair": 0.68063,
+"edge_pts": -1.08,
+"why": "Novig ml mid 0.388 at T-6h -> 0.318 now (-7.0c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_ats_hot_home)",
+"void_at": "2026-12-30T00:47:32Z",
+"untracked": "nba_momentum vs nba_ats_hot_home"
+},
+"401910215:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "b103fb940d2e",
+"ts": "2026-12-30T00:43:55Z",
+"market": "spread",
+"side": "away",
+"line": -6.5,
+"venue": "Novig",
+"price": 107,
+"fair": 0.47957,
+"edge_pts": -0.29,
+"why": "Novig spread mid 0.583 at T-6h -> 0.530 now (-5.2c); continuation (audit section 3, NBA only)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_momentum vs nba_ats_hot_home)",
+"void_at": "2026-12-30T00:47:32Z",
+"untracked": "nba_momentum vs nba_ats_hot_home"
 }
 }
