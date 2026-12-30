@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:58:09Z",
+ "built": "2026-12-30T03:02:09Z",
  "record": {
   "n": 234,
   "won": 109,
@@ -1036,25 +1036,26 @@
      "fair": 0.4681,
      "price": 2.17,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-30T03:02:09Z",
+     "mb": 37.8,
+     "price": 2.17,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 28 of 100 (lane +1.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-30T02:58:09Z",
-    "at": "9:58",
-    "mb": 41.8,
+    "t": "2026-12-30T03:02:09Z",
+    "at": "10:02",
+    "mb": 37.8,
     "kind": "recheck",
-    "state": "stale",
+    "state": "pin_off",
     "ok": false,
-    "why": "Pinnacle quote 11.7 min old (needs <= 10)",
-    "fair": 0.4681,
-    "book": "DK",
-    "price": 2.17,
-    "ev": 1.6,
-    "pin_age_min": 11.7,
-    "kept": "kept edge gone from 9:54"
+    "why": "Pinnacle no longer lists Luka Doncic under 5.5",
+    "kept": "kept edge gone from 9:58"
    },
    "rechecks": [
     {
@@ -1098,9 +1099,19 @@
      "ev": 1.6,
      "pin_age_min": 11.7,
      "kept": "kept edge gone from 9:54"
+    },
+    {
+     "t": "2026-12-30T03:02:09Z",
+     "at": "10:02",
+     "mb": 37.8,
+     "kind": "recheck",
+     "state": "pin_off",
+     "ok": false,
+     "why": "Pinnacle no longer lists Luka Doncic under 5.5",
+     "kept": "kept edge gone from 9:58"
     }
    ],
-   "recheck_text": "Edge rechecked 9:50 / 9:58: gone / Pinnacle quote stale (kept gone) (Pinnacle quote 11.7 min old (needs <= 10))",
+   "recheck_text": "Edge rechecked 9:50 / 9:58 / 10:02: gone / Pinnacle quote stale (kept gone) / Pinnacle pulled the line (kept gone) (Pinnacle no longer lists Luka Doncic under 5.5)",
    "espn": "401910219",
    "close_fair": 0.4681,
    "close_mb": 41.8,
