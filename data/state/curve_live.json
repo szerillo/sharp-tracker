@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:22:56Z",
+ "built": "2026-12-30T02:41:23Z",
  "record": {
   "cbb_1h_total_curve": {
    "n": 29,
@@ -58,12 +58,12 @@
    "lost": 42,
    "units": -3.22,
    "clv": {
-    "n": 69,
+    "n": 70,
     "avg": -2.07,
     "beat": 0
    },
    "line_value": {
-    "n": 71,
+    "n": 72,
     "avg": -0.01,
     "better": 0,
     "worse": 2
@@ -88,69 +88,6 @@
   }
  },
  "rows": [
-  {
-   "key": "cfb_q1_under_curve|c19bc0f5ff3f1da6ee3a1f6bc9ea570d||under",
-   "rule": "cfb_q1_under_curve",
-   "tier": "P",
-   "stake": 0.25,
-   "sport": "cfb",
-   "odds_id": "c19bc0f5ff3f1da6ee3a1f6bc9ea570d",
-   "espn": "401874425",
-   "game": "Oklahoma State Cowboys @ Clemson Tigers",
-   "start": "2026-12-29T22:30:00Z",
-   "market": "totals_q1",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 10.5,
-   "curve": 0.61,
-   "pin_fair": 0.558,
-   "gap": 5.2,
-   "full_total": 50.5,
-   "full_spread": -5.0,
-   "pin_price": 1.71,
-   "book": "FD",
-   "price": 1.69,
-   "pin_fair_power": 0.5623,
-   "book_fair": 0.5633,
-   "fair_gap": -0.5,
-   "ev_curve": 3.1,
-   "flagged": "2026-12-29T19:56:40Z",
-   "close_ts": "2026-12-29T22:24:32Z",
-   "close_line": 9.5,
-   "line_value": 1.0
-  },
-  {
-   "key": "cfb_tt_under_curve|c19bc0f5ff3f1da6ee3a1f6bc9ea570d|away|under",
-   "rule": "cfb_tt_under_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "cfb",
-   "odds_id": "c19bc0f5ff3f1da6ee3a1f6bc9ea570d",
-   "espn": "401874425",
-   "game": "Oklahoma State Cowboys @ Clemson Tigers",
-   "start": "2026-12-29T22:30:00Z",
-   "market": "team_totals",
-   "team": "away",
-   "team_name": "Oklahoma State Cowboys",
-   "side": "under",
-   "line": 26.5,
-   "curve": 0.684,
-   "pin_fair": 0.617,
-   "gap": 6.7,
-   "full_total": 49.5,
-   "full_spread": -5.0,
-   "pin_price": 1.56,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-29T21:00:53Z",
-   "close_ts": "2026-12-29T22:24:32Z",
-   "close_line": 26.5,
-   "line_value": 0.0,
-   "close_fair": 0.6394,
-   "clv": -0.16,
-   "beat_fair": 2.24
-  },
   {
    "key": "nhl_p3_under_curve|798ea98ccb0a87fbaea66490a44c118d||under",
    "rule": "nhl_p3_under_curve",
@@ -284,7 +221,13 @@
    "pin_price": 2.14,
    "book": null,
    "price": null,
-   "flagged": "2026-12-30T00:06:02Z"
+   "flagged": "2026-12-30T00:06:02Z",
+   "close_ts": "2026-12-30T02:41:23Z",
+   "close_line": 2.0,
+   "line_value": 0.0,
+   "close_fair": 0.4499,
+   "clv": -1.74,
+   "beat_fair": -0.01
   },
   {
    "key": "cbb_1h_total_curve|0f7d26fc3feaefcf4af8de21b00bdc72||over",
