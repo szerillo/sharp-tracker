@@ -1,55 +1,6 @@
 {
- "built": "2026-12-30T06:47:38Z",
+ "built": "2026-12-30T07:03:37Z",
  "rows": [
-  {
-   "cond": "0x015300b2ac7176216424d62e1a2721f428000000000000000000000000000000",
-   "slug": "nba-bkn-por-2026-12-29",
-   "title": "Nets vs. Trail Blazers",
-   "mtype": "ml",
-   "start": "2026-12-30T03:00:00Z",
-   "bet": "Trail Blazers ML",
-   "side": "Trail Blazers",
-   "flagged": "2026-12-29T01:00:04Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 42,
-   "usd": 1046,
-   "paid": 0.69,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-bkn-por-2026-12-29",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910217",
-   "sport": "nba",
-   "league": null,
-   "away": "BKN",
-   "home": "POR",
-   "away_name": "Brooklyn Nets",
-   "home_name": "Portland Trail Blazers",
-   "game_start": "2026-12-30T03:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.7669,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-30T02:41:40Z",
-    "fair": 0.7669,
-    "q": {
-     "Novig": 0.7753,
-     "Kalshi": 0.7824,
-     "FD": 0.7872,
-     "DK": 0.7881
-    },
-    "age_min": 246.0,
-    "stale": true
-   }
-  },
   {
    "cond": "0x01c46aa1d9ee4a0642678d31baa5d50b14000000000000000000000000000000",
    "slug": "nba-hou-lal-2026-12-29",
@@ -133,7 +84,7 @@
      "Kalshi": 0.6659,
      "FD": 0.6774
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -153,7 +104,7 @@
    "best_rank": 132,
    "usd": 162,
    "paid": 0.42,
-   "ask": 0.44,
+   "ask": 0.45,
    "status": "live",
    "link": "https://polymarket.us/event/epl-mun-sun-2026-12-30-more-markets",
    "other": null,
@@ -220,7 +171,7 @@
      "FD": 0.4762,
      "Kalshi": 0.4774
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -268,7 +219,7 @@
      "FD": 0.431,
      "DK": 0.4348
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -317,7 +268,7 @@
      "DK": 0.6296,
      "Caesars": 0.6296
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -375,7 +326,7 @@
    "best_rank": 104,
    "usd": 177,
    "paid": 0.47,
-   "ask": 0.44,
+   "ask": 0.43,
    "status": "live",
    "link": "https://polymarket.us/event/nba-was-tor-2026-12-30",
    "other": null,
@@ -441,7 +392,7 @@
      "Novig": 0.6171,
      "Kalshi": 0.6267
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -490,7 +441,7 @@
      "DK": 0.5238,
      "Novig": 0.5275
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
   },
@@ -525,6 +476,9 @@
    "home_name": "Golden State Warriors",
    "game_start": "2026-12-31T03:00Z",
    "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -537,53 +491,9 @@
      "Novig": 0.7507,
      "Kalshi": 0.7535
     },
-    "age_min": 195.1,
+    "age_min": 211.1,
     "stale": true
    }
-  },
-  {
-   "cond": "0x0131b822a8e29c7afc5ea20d27a1c416a7000000000000000000000000000000",
-   "slug": "nba-phi-sac-2026-12-29",
-   "title": "76ers vs. Kings",
-   "mtype": "ml",
-   "start": "2026-12-30T03:00:00Z",
-   "bet": "Kings ML",
-   "side": "Kings",
-   "flagged": "2026-12-29T01:03:00Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 42,
-   "usd": 3758,
-   "paid": 0.234,
-   "ask": null,
-   "status": "other side",
-   "link": "https://polymarket.us/event/nba-phi-sac-2026-12-29",
-   "other": {
-    "n_accounts": 2,
-    "best_rank": 42,
-    "usd": 6577,
-    "first": "2026-12-29T18:13:04Z"
-   },
-   "exit_bid": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910218",
-   "sport": "nba",
-   "league": null,
-   "away": "PHI",
-   "home": "SAC",
-   "away_name": "Philadelphia 76ers",
-   "home_name": "Sacramento Kings",
-   "game_start": "2026-12-30T03:00Z",
-   "side_std": "home",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "inside_fair": false,
-   "fair_board": 0.2256,
-   "books": null
   },
   {
    "cond": "0x018f78f3eec9570048b4717d27c892f023000000000000000000000000000000",
