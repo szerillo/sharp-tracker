@@ -96,7 +96,7 @@ class ActNow(unittest.TestCase):
         o = self.run_js()
         self.assertAlmostEqual(o['cap'], round(110 / 210 + 0.03, 4))                 # expert: posted + 3 cents
         self.assertAlmostEqual(o['pcap'], round(1 / 2.15 + 0.05, 4))                 # prop: book + 5 points (PROP_SLACK)
-        self.assertEqual(o['act']['systems'][0]['cap'], 0.5025)                      # game rows: the flag price
+        self.assertEqual(o['act']['systems'][0]['cap'], 0.5325)                      # 12/29 (Sean): game rows: bet to = the flag price + 3 points (was the flag price itself)
 
     def test_placed_bet_hides_only_its_own_row(self):
         js = os.path.join(ROOT, 'tests', '_act_now_runner.js')

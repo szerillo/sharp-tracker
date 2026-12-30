@@ -38,14 +38,14 @@ jobs:
       # 11/8: the move tape (the slowest, ~4.5 min) runs in its own job, moves.yml, at the same time. (Was one after another: about 7 minutes of a 20-minute run; now about as long as the slowest, the move tape). Each one's output is
       # printed after, in order; a failure in one never stops the others (each was '|| true' before too).
       - name: exchange money split, tape check, tennis, MMA steam and the late pass, in parallel
-        env: {MOVES_DAYS: '3', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        env: {MOVES_DAYS: '3', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', PRICE_AFTER_NTFY: '${{ secrets.NTFY_TOPIC }}', PRICE_AFTER_TOKEN: '${{ github.token }}'}
         run: |
           mkdir -p /tmp/par; T0=$SECONDS
           ( python3 sharp/flow_live.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/1_flow.log 2>&1 &
           ( python3 sharp/tape_health.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/3_tape.log 2>&1 &
           ( python3 loggers/tennis_scores.py --days-back 2 && python3 sharp/tennis_watch.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/4_tennis.log 2>&1 &
           ( python3 sharp/mma_steam.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/5_mma.log 2>&1 &
-          ( BUILD_DB=data/state/soon.sqlite BUILD_SOON_H=12 python3 sharp/build_db.py && BUILD_SOON_H=12 python3 sharp/near_pass.py && python3 sharp/late_pass.py ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/6_late.log 2>&1 &
+          ( BUILD_DB=data/state/soon.sqlite BUILD_SOON_H=12 python3 sharp/build_db.py && BUILD_SOON_H=12 python3 sharp/near_pass.py && python3 sharp/late_pass.py ; (python3 sharp/price_after.py ask fills > /tmp/price_after_fills.log 2>&1 &) ; echo "[took $((SECONDS - T0)) s]" ) > /tmp/par/6_late.log 2>&1 &
           wait
           for f in /tmp/par/*.log; do echo "::group::$(basename $f)"; cat "$f"; echo "::endgroup::"; done
           for f in /tmp/par/*.log; do grep -q Traceback "$f" && echo "::error::$(basename $f .log) crashed (see its log group above)"; done; true
@@ -77,12 +77,13 @@ jobs:
       # 12/4: the props step moved to its own 2-minute job (.github/workflows/props.yml, sharp/props_loop.py); same script, same files.
       - name: derivatives off the curve (CBB first-half totals, CFB first-quarter and team-total unders; 11/6)
         if: ${{ inputs.fast != 'true' }}
-        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}', PRICE_AFTER_TOKEN: '${{ github.token }}'}
         run: |
           if ! python3 sharp/curve_live.py; then
             echo "::error::Curve feed failed"
             [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Curve feed failed" -H "Priority: default" -d "Curve feed crashed in run $GITHUB_RUN_ID; its flags did not update" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
           fi
+          (python3 sharp/price_after.py ask curve > /tmp/price_after_curve.log 2>&1 &)      # 12/29
       - name: missed Bet Labs pull alert (scheduled pulls run through Sean's Chrome; phone alert once per missed slot; 11/22)
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: python3 sharp/betlabs_watch.py || echo "::warning::Bet Labs watch failed"

@@ -310,6 +310,27 @@ def is_tracked(lane):
 
 
 TRACKED_LANES = frozenset(l for l in (f'{g} {sp}' for g in TRACKED_GRADES for sp in TRACKED_SPORTS_KNOWN) if is_tracked(l))
+# 21. 12/29 (Sean, [nhl sharp mains]: "NHL Sharp we havent been betting but want to see it with all mains on tracker"). 'Mains' = the lanes
+# the Bet tracker shows first: the Bets tab (By rule table) and the Results by lane cards. A tracked lane listed here gets its own row and
+# its own card there, labelled TRACKED, with its whole-history 1u-flat record. Display only: status, size (0), alerts (off) and the
+# record rule are all unchanged; it is never in the Bets totals and never bet. Published as bet_log record_lanes.main_tracked.
+MAIN_TRACKED = ('sharp A nhl',)
+assert all(is_tracked(l) for l in MAIN_TRACKED), 'MAIN_TRACKED lists a lane that is not tracked'
+# 22. 12/29 (Sean, [bet back paper]: "bet back fine moving to paper yeah"). The college basketball 'bet back' market signal (a price that
+# came back after a move) becomes a PAPER lane of its own: 'bet back cbb'. It was a watch signal (never a lane, never in the record), so by
+# the records rule (section 17: a lane's record = its current status over its whole history) every row, history included, is paper and
+# out of the record; the page shows it under 'Paper / retired (not counted)' with its own line. Never bet, never alerted, size 0. The rows
+# keep src / cat 'watch', so the tags and the market-signal tables that read them are unchanged. Other sports' bet back stays a watch signal.
+PAPER_SIGNAL_LANES_1229 = {
+    'bet back cbb': 'paper 12/29 (Sean): college basketball bet back, -6.9% on 954 at a price we could get (range -13.2% to -1.1%); logged and graded, never bet',
+}
+
+
+def signal_lane(b):
+    """The paper lane of a market-signal row (section 22), or None: '<rule> <sport>' when that is in PAPER_SIGNAL_LANES_1229."""
+    if b.get('src') != 'watch': return None
+    ln = f"{b.get('rule')} {b.get('sport')}"
+    return ln if ln in PAPER_SIGNAL_LANES_1229 else None
 
 
 def counts_in_record(lane):
@@ -554,7 +575,10 @@ def apply(b, tennis_events=None, levels=None):
     at ATP main only), and the NHL props split (b['lane'] names the split lane; the row keeps its call). Every other row is left as it was.
     Marks b['lane'], b['lane_tier'] ('live' / 'paper' / 'retired'), b['lane_why'] on the rows it touches."""
     lane = lane_of(b)
-    if lane is None: return b
+    if lane is None:
+        sl = signal_lane(b)                                         # 12/29 [bet back paper]: label only; the row stays a watch row (size 0, never a bet)
+        if sl: b['lane'] = sl; b['lane_tier'] = 'paper'; b['lane_why'] = PAPER_SIGNAL_LANES_1229[sl]
+        return b
     if is_tennis_row(b, lane):                                      # 12/20 [records tennis nhl]: every tennis row, whole history, gets its tour level
         lv, src = row_level(b, tennis_events, levels); b['tour_level'] = lv; b['tour_level_src'] = src
         b['slam'] = slam_name(b, tennis_events, levels)             # 12/29: Grand Slam name / False / None (unknown = not a Slam bet)
@@ -674,6 +698,8 @@ def record_lane(b):
 def in_record(b):
     """(True/False, why) for one bet_log row (after apply()). See section 17."""
     lane = record_lane(b)
+    if lane in PAPER_SIGNAL_LANES_1229:      # 12/29 [bet back paper]: a market signal that is a paper lane now: its whole history is out
+        return False, f'lane is paper or retired now ({PAPER_SIGNAL_LANES_1229[lane]}); its whole history is out of the record (Sean 12/19)'
     if lane is None or b.get('cat') in ('watch', 'sharp watch'): return False, 'watch signal: never in the record'
     if not counts_in_record(lane):
         why = (RETIRED.get(lane) or PAPER_ALWAYS.get(lane) or MOVED_TO_PAPER.get(lane) or MOVED_TO_PAPER_1216.get(lane) or MOVED_TO_PAPER_1217.get(lane)

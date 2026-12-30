@@ -1,0 +1,49 @@
+name: book prices 5 minutes after a flag
+# 12/29 (docs/PRICE_RULES.md). Started by the job that just made a flag (tracker, signals, prices fast), with the flag in `flags`. That job never waits
+# for this one: this run has its own machine, waits for the five minutes, reads the books (sharp/price_after.py) and makes its own small commit.
+# No concurrency group on purpose: GitHub keeps one waiting run a group, so a third flag would be lost. Off: disable this workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      flags: {description: 'the new flags (JSON)', required: true}
+permissions:
+  contents: write
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: |
+            /.gitattributes
+            /sharp/
+            /data/state/price_after.jsonl
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - name: wait, read, save
+        env: {PRICE_AFTER_KEY: '${{ secrets.ODDS_API_KEY }}', NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', FLAGS: '${{ inputs.flags }}'}
+        run: |
+          git config user.name "prices-bot"; git config user.email "actions@users.noreply.github.com"
+          rc=0; python3 sharp/price_after.py run || rc=1
+          cp data/state/price_after.jsonl /tmp/mine.jsonl 2>/dev/null || true
+          saved=0
+          for i in 1 2 3 4 5 6 7 8; do
+            [ -s /tmp/mine.jsonl ] || { saved=1; break; }
+            git fetch -q --depth 1 origin main && git reset -q --hard origin/main || { sleep 5; continue; }
+            touch data/state/price_after.jsonl
+            python3 -c "
+          import json
+          p = 'data/state/price_after.jsonl'; L = [l for l in open(p).read().splitlines() if l.strip()]; have = {json.loads(l)['key'] for l in L}
+          L += [l for l in open('/tmp/mine.jsonl').read().splitlines() if l.strip() and json.loads(l)['key'] not in have]
+          open(p, 'w').write(''.join(l + chr(10) for l in L))"
+            git add data/state/price_after.jsonl; git diff --cached --quiet && { saved=1; break; }
+            git commit -q -m "prices after $(date -u +%Y-%m-%dT%H:%M)"; git push -q origin HEAD:main && { saved=1; break; }
+            sleep $((RANDOM % 6 + 2))
+          done
+          if [ $rc -ne 0 ] || [ $saved -ne 1 ]; then
+            echo "::error::5-minute price read failed (read $rc, saved $saved)"
+            [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: 5-minute price read failed" -d "Run $GITHUB_RUN_ID: the 20-minute read is used" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
+            exit 1
+          fi

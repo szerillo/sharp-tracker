@@ -33,7 +33,13 @@
   };
   const risk = r => r.price > 0.5 ? r.size * r.price / (1 - r.price) : r.size;
   let BL = null, host = null;
-  function block(name, L, i) {
+  // 12/29 (Sean: "NHL Sharp we havent been betting but want to see it with all mains on tracker"): a TRACKED lane shown as its own card
+  // beside the bet lanes. Never bet, so it has no stake: every flag of its whole history at 1 unit flat (bet_log units_1u), and its rows
+  // leave the 'other sports' card so no flag shows twice. List: bet_log record_lanes.main_tracked (sharp/lane_tiers.MAIN_TRACKED).
+  const mainTracked = () => (BL && BL.record_lanes && Array.isArray(BL.record_lanes.main_tracked)) ? BL.record_lanes.main_tracked : ['sharp A nhl'];
+  const trkName = l => { const m = /^sharp ([ABC]) (\w+)$/.exec(l || ''); return m ? `${m[2].toUpperCase()} sharp ${m[1]}` : String(l).replace(/_/g, ' '); };
+  const TRK_BADGE = () => typeof RF === 'function' ? RF('paper', 'TRACKED', 'Tracked: counted at 1 unit flat to watch how it trends; never bet') : '<span class="pk-stamp pass">TRACKED</span>';
+  function block(name, L, i, trk) {
     const G = L.filter(r => [0, 0.5, 1].includes(r.won) && r.units != null && r.price > 0 && risk(r) > 0);
     const w = G.filter(r => r.won === 1).length, l = G.filter(r => r.won === 0).length, p = G.length - w - l;
     const u = G.reduce((a, r) => a + r.units, 0), rk = G.reduce((a, r) => a + risk(r), 0);
@@ -41,7 +47,7 @@
     const pend = L.length - G.length;
     return `<section class="pk-cardback rd-lane">
   <div class="pk-cb-head"><span class="pk-cb-no">No. ${i + 1}</span><span class="pk-cb-name">${E(name)}</span></div>
-  <p class="pk-cb-bio">${G.length} graded bets · ${pend} ungraded or void · first ${E((G.map(r => r.start).sort()[0] || '').slice(0, 10) || 'n/a')}</p>
+  <p class="pk-cb-bio">${trk ? TRK_BADGE() + ' not bet · every flag at 1 unit flat · ' : ''}${G.length} graded ${trk ? 'flags' : 'bets'} · ${pend} ungraded or void · first ${E((G.map(r => r.start).sort()[0] || '').slice(0, 10) || 'n/a')}</p>
   <div class="pk-tw"><table class="pk-table rd-stat"><thead><tr><th>Record</th><th>Win rate</th><th>Net units</th><th>ROI</th><th>Avg. CLV</th></tr></thead>
   <tbody><tr><td>${w}–${l}${p ? '–' + p : ''}</td><td>${G.length ? (100 * w / Math.max(1, w + l)).toFixed(1) + '%' : '—'}</td>
   <td class="${cls(u)}">${sg(u)}u</td><td class="${cls(u)}">${rk ? sg(100 * u / rk, 1) + '%' : '—'}</td>
@@ -51,18 +57,22 @@
   function render() {
     if (!BL) return;
     // 12/19 (Sean, [records paper fix]): only lanes live now count (bet_log in_record, sharp/lane_tiers.py section 17); old builds keep every 'bet' row
-    const rows = (BL.rows || []).filter(r => r.board_status === 'bet' && r.in_record !== false);
+    // 12/29 (Sean): the reader's book filter (portal/book_filter.js): the same saved choice as the rest of the page; every book on = the rows as built
+    const all = window.BookFilter ? BookFilter.view(BL.rows || [], BookFilter.get()) : (BL.rows || []);
+    const MT = mainTracked();
+    const rows = all.filter(r => r.board_status === 'bet' && r.in_record !== false && !MT.includes(r.rec_lane));
     const by = {}; rows.forEach(r => (by[lane(r)] = by[lane(r)] || []).push(r));
     const names = Object.keys(by).sort((a, b) => by[b].length - by[a].length);
+    const trkCards = MT.map(l => [trkName(l), all.filter(r => r.rec_lane === l && r.in_record === true && r.counted !== false).map(r => Object.assign({}, r, {size: 1, units: r.units_1u}))]).filter(([, L]) => L.length);
     const latest = rows.map(r => r.flagged).filter(Boolean).sort().pop();
     const recent = rows.filter(r => r.flagged).sort((a, b) => b.flagged.localeCompare(a.flagged)).slice(0, 12);
     // 12/17 racing flags: checkered flag + check W, X L, grey dash P (index.html RFres); the old stamps stay as the fallback
     const res = r => typeof RFres === 'function' && [0, 0.5, 1].includes(r.won) ? RFres(r.won) : r.won === 1 ? '<span class="pk-stamp play">W</span>' : r.won === 0 ? '<span class="pk-stamp">L</span>' : r.won === 0.5 ? '<span class="pk-stamp pass">Push</span>' : '<span class="pk-stamp lean">Open</span>';
     const lanesHtml = `<div id="rd-desk" class="rd-desk">
   <p class="rd-wire"><b>Data as of</b> ${E(fmt(BL.built))}<span>·</span><b>Latest bet recorded</b> ${E(fmt(latest))}<span>·</span>Reload for the latest</p>
-  <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together · live lanes only: paper and retired lanes are not counted</small></h2>
+  <section class="pk-mod"><h2>Results by lane <small>each lane stands alone · never added together · live lanes, plus tracked lanes marked TRACKED (never bet): paper and retired lanes are not counted</small></h2>
     <div class="pk-modbd"><p class="rd-rule"><b>Staking rule.</b> Sizes are the board's units as placed. A favorite bets to win its size; plus money risks its size. ROI = net units ÷ units risked. CLV = no-vig closing probability minus the probability we paid, in points; the count of bets with a close is in brackets.</p>
-    <div class="rd-lanes">${names.map((n, i) => block(n, by[n], i)).join('')}</div></div></section>
+    <div class="rd-lanes">${names.map((n, i) => block(n, by[n], i)).join('')}${trkCards.map(([n, L], i) => block(n, L, names.length + i, true)).join('')}</div></div></section>
 </div>`;
     const recHtml = `<div id="rd-rec" class="rd-desk">
   <section class="pk-mod"><h2>Recorded bets <small>newest first · price, venue and time as recorded</small></h2>

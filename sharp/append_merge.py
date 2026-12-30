@@ -33,6 +33,7 @@ KEYS = {
     'data/state/stale_paper.jsonl': ('key',),                       # sharp/stale_live.py
     'data/state/props_paper.jsonl': ('key',),                       # sharp/props_live.py
     'data/state/props_paper_lanes.jsonl': ('key',),
+    'data/state/price_after.jsonl': ('key',),                        # sharp/price_after.py (12/29)
     'data/state/nba_unders.jsonl': ('key',),                         # sharp/nba_unders.py (12/29)
     'data/state/props_paper_1217.jsonl': ('key',),                   # sharp/props_paper_1217.py (12/17 nine paper lanes)
     'data/state/props_threes_tags_1217.jsonl': ('key',),

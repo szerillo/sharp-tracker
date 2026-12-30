@@ -29,11 +29,12 @@ jobs:
         env:
           LINES_BUDGET_S: '50'
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PRICE_AFTER_TOKEN: ${{ github.token }}      # 12/29: read only by sharp/price_after.py
           NOVIG_KEY_ID: ${{ secrets.NOVIG_KEY_ID }}
           NOVIG_PRIVATE_KEY: ${{ secrets.NOVIG_PRIVATE_KEY }}
         run: |
           pip install -q cryptography
-          if [ "${{ matrix.group }}" = "trades" ]; then python3 loggers/poly_sharps.py || true; python3 sharp/sharp_live.py || true; python3 loggers/fast.py --trades || true; python3 sharp/kalshi_flow.py || true
+          if [ "${{ matrix.group }}" = "trades" ]; then python3 loggers/poly_sharps.py || true; python3 sharp/sharp_live.py || true; (python3 sharp/price_after.py ask sharp > /tmp/price_after_sharp.log 2>&1 &); python3 loggers/fast.py --trades || true; python3 sharp/kalshi_flow.py || true
           elif [ "${{ matrix.group }}" = "tennis" ]; then python3 loggers/tennis_lines.py --fast || true
           else python3 loggers/fast.py --sports ${{ matrix.group }} || true; fi
       - name: commit

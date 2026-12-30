@@ -34,7 +34,21 @@
   const EXPERT_NAME = ((typeof globalThis !== 'undefined' ? globalThis : root).TRACKER_PRIVATE || {}).experts || {};     // 12/26: handle -> name, set only by the private copy of this page on Sean's Mac
   const TAILED = new Set(Object.keys(EXPERT_NAME));
   const EXPERT_FRESH_MIN = 30;       // the expert job tails a pick within minutes; after this it has placed it or reported NOT PLACED
-  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.05, DK_SLACK = 0.06;   // tools/betting/fill_rules.py
+  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.05, DK_SLACK = 0.06;   // tools/betting/fill_rules.py (the placer's ORDER limits; not changed 12/29)
+  // 12/29 (Sean: "The public bet [to] I would put +3 instead of +6"): the BET TO shown on every public row = the flag price + 3 points of
+  // price, never past -250; a flag already past -250 shows itself. Advice text only: it gates no order. Same numbers as
+  // portal/book_filter.js and, once installed, bet_pings.good_to (the ping's Max) and action_api_log.BETTO_PTS (the Action note).
+  const BET_TO_PTS = 0.03;
+  const betTo = p => { p = +p; return p > 0 && p < 1 ? (p >= HARD_CEILING ? Math.round(p * 1e4) / 1e4 : Math.round(Math.min(p + BET_TO_PTS, HARD_CEILING) * 1e4) / 1e4) : null; };
+  // 12/29 (Sean): the reader's book filter (portal/book_filter.js). build() gets I.books (the chosen list) only when a filter is on; an
+  // open bet-log row then carries row.bfq (BookFilter.view). A row whose chosen books have no price, or only a price past the bet-to, is
+  // NOT BETTING with that reason; nothing else about the verdict changes (reference books still make the flag).
+  const BF = () => (typeof globalThis !== 'undefined' ? globalThis : root).BookFilter || root.BookFilter;
+  function readerQuote(I, row) {
+    if (!Array.isArray(I.books)) return null;
+    if (row && row.bfq) return row.bfq;
+    const b = BF(); return b ? b.quote(row, I.books) : null;
+  }
 
   const arr = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.map(String) : [];
   const ctxOf = r => (r && r.ctx && typeof r.ctx === 'object' && !Array.isArray(r.ctx)) ? r.ctx : {};
@@ -237,7 +251,13 @@
     const pkey = x => (x.event_id && x.market && x.side && x.line != null) ? `${x.event_id}|${x.market}|${x.side}|${x.line}` : null;
     const placedPos = new Set(placedRows.filter(p => !(p.match || p.pick) && Date.parse(p.start) > now).map(pkey).filter(Boolean));
     const act = {systems: [], sharp: [], props: [], experts: []}, notbet = {systems: {}, sharp: {}, props: {}, experts: {}, watch: {}}, held = [], skippedRows = [];
-    const put = (fam, ln, item) => { const g = notbet[fam][ln] || (notbet[fam][ln] = {lane: ln, words: ln === '—' && fam === 'sharp' ? 'Sharp watch signals (below flag level)' : laneWords(ln === '—' ? null : ln, I.rules), rows: [], why: {}}); g.rows.push(item); g.why[item.reason] = (g.why[item.reason] || 0) + 1; };
+    // 12/29 (Sean: one selector for the whole board): a paper, tracked or test row shows the reader's best price too; with none it says so.
+    // Display only: its reason and its place under Not betting stay as they are (books_off marks only the rows that would be a bet).
+    const shown = item => { if (!Array.isArray(I.books) || item.fam === 'experts' || item.books_off || item.no_book || item.flag_venue) return;
+      const q = readerQuote(I, item.qr || item.r); if (!q || !(item.price > 0)) return;
+      item.flag_price = item.price; item.flag_venue = item.venue;
+      if (q.price != null) { item.price = q.price; item.venue = q.venue; } else item.no_book = true; };
+    const put = (fam, ln, item) => { shown(item); const g = notbet[fam][ln] || (notbet[fam][ln] = {lane: ln, words: ln === '—' && fam === 'sharp' ? 'Sharp watch signals (below flag level)' : laneWords(ln === '—' ? null : ln, I.rules), rows: [], why: {}}); g.rows.push(item); g.why[item.reason] = (g.why[item.reason] || 0) + 1; };
     const seenProp = new Set();
     for (const r of rows) {
       const st = startMs(r);
@@ -255,7 +275,15 @@
         const eg = fam === 'props' ? edgeOf(pl) : null;
         if (eg && !eg.ok) { put(fam, a.lane || '—', Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
         if (eg && eg.text) item.edge = eg.text;
-        item.cap = fam === 'props' ? (pl ? propCap(pl.price, pl.book, pl.sport) : (r.price ? Math.round(Math.min(+r.price + PROP_SLACK, HARD_CEILING) * 1e4) / 1e4 : null)) : (r.price ? +r.price : null);
+        // 12/29: cap = the public bet-to (flag + 3 points). The props placer's own limit (book + 5, DraftKings NHL / NFL + 6) is unchanged
+        // and kept apart as placer_cap (shown on the private copy only).
+        item.cap = betTo(r.price);
+        if (fam === 'props') item.placer_cap = pl ? propCap(pl.price, pl.book, pl.sport) : (r.price ? Math.round(Math.min(+r.price + PROP_SLACK, HARD_CEILING) * 1e4) / 1e4 : null);
+        const q = readerQuote(I, r);
+        if (q) {
+          if (q.block) { put(fam, a.lane || '—', Object.assign(item, {reason: q.block, books_off: true})); continue; }
+          item.price = q.price; item.venue = q.venue; item.cap = q.betTo; item.flag_price = r.price; item.flag_venue = r.venue;
+        }
         item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : 'place it now';
         item.auto = fam === 'props';
         act[fam === 'watch' ? 'systems' : fam].push(item); continue;
@@ -270,6 +298,8 @@
       const id = 'pr:' + key, ln = p.lane || '—';
       const item = {id, r: p, a: null, fam: 'props', start: p.start, sport: p.sport, game: p.game, ev: p.espn || p.odds_id, side: p.side || 'under',
                     bet: `${p.player} ${p.side || 'under'} ${p.line} ${PROP_STAT[p.market] || p.market}`, size: +p.size_u || 0, price: p.price ? 1 / p.price : null, venue: p.book, soft: [], hard: []};
+      const bp = p.book_prices && typeof p.book_prices === 'object' ? Object.fromEntries(Object.entries(p.book_prices).filter(([, d]) => +d > 1).map(([b, d]) => [b, Math.round(1e4 / +d) / 1e4])) : null;
+      item.qr = Object.assign({venue: p.book, price: item.price}, bp ? {px: {flag: {by: bp, read: ['DK', 'FD', 'Caesars']}}} : {});      // decimal prices -> the selector's costs
       if (placedMatch.has(key) || placedMatch.has(id)) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
       const laneLive = C.lanes && Array.isArray(C.lanes.live) && C.lanes.live.includes(p.lane);
       const pw = watchOnly({lane: p.lane, market: p.market, sport: p.sport, key});      // 12/25: NHL assists are tracking only
@@ -278,7 +308,12 @@
         const eg = edgeOf(p);
         if (!eg.ok) { put('props', ln, Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
         if (eg.text) item.edge = eg.text;
-        item.cap = propCap(p.price, p.book, p.sport); item.auto = true;
+        item.cap = betTo(item.price); item.placer_cap = propCap(p.price, p.book, p.sport); item.auto = true;
+        const q = readerQuote(I, item.qr);
+        if (q) {
+          if (q.block) { put('props', ln, Object.assign(item, {reason: q.block, books_off: true})); continue; }
+          item.flag_price = item.price; item.flag_venue = item.venue; item.price = q.price; item.venue = q.venue; item.cap = q.betTo;
+        }
         item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag';
         act.props.push(item); continue;
       }

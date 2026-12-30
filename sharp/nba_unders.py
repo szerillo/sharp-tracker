@@ -265,13 +265,16 @@ def loop(net, now_fn=utc, sleep_fn=time.sleep, minutes=RUN_MIN):
 
 def bet_rows(path=LOG):
     """Board rows for bet_log: confirmed flags only. Paper rows in every rule there, like the other test lane (sharp/probe_lanes.py)."""
+    from sharp import book_filter as BF
     out = []
     for r in load(path).values():
         if r.get('state') != 'confirmed' or not price(r.get('price2')) or not r.get('event_id'): continue
         won = r.get('won')
         out.append(dict(id=r['key'], src='paper', cat='paper P', rule=LANE, sport='nba', event_id=str(r['event_id']), game=r['game'], start=iso(ts(r['start'])), market='prop_' + next(m for m, s in STAT.items() if s == r['stat']).replace('player_', ''),
                         side='under', line=r['line'], flagged=r['t2'], venue={'FanDuel': 'FD'}.get(r['book'], r['book']), price=round(1 / r['price2'], 4), won=won if won in (0, 0.5, 1) else None,
-                        bet=f"{r['player']} under {r['line']:g} {WORD[r['stat']]} (test)", player=r['player'], probe=True, probe_lane=LANE, probe_label='test', tags_test=r.get('tags') or [],
+                        bet=f"{r['player']} under {r['line']:g} {WORD[r['stat']]} (test)", player=r['player'], probe=True, probe_lane=LANE,
+                        px=BF.props_px({b: price((q or [None, None])[1]) for b, q in (r.get('quotes2') or {}).items() if b in BOOKS}, r['t2'], read=('FD', 'Caesars')),      # 12/29: both books' prices, for the book selector
+                        probe_label='test', tags_test=r.get('tags') or [],
                         paper_only=False, lane_note='Two readings 5 minutes apart, both 2%+ over BetOnline\'s fair price. A small test, read again at 100 bets.',
                         **({'excluded': 'void: did not play'} if won == 'void' else {})))
     return out

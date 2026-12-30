@@ -57,7 +57,7 @@ class TrackingNotBet(unittest.TestCase):
         with open(os.path.join(ROOT, 'index.html')) as f: page = f.read()
         self.assertIn("status: plTrack(r) ? ['gone', 'tracking, not bet']", page); self.assertIn("size: plLive(r) && !plTrack(r) ?", page)
         self.assertIn('ActNow.watchOnly({lane: r.lane, market: r.market, sport: r.sport, key: r.key})', page)
-        self.assertIn('portal/act_now.js?v=1228', page)                      # new version tag, so browsers fetch the new file
+        self.assertIn('portal/act_now.js?v=1230', page)                      # new version tag, so browsers fetch the new file
         js = ("const AN = require(process.argv[1]); const f = r => AN.watchOnly({lane: r.lane, market: r.market, sport: r.sport, key: r.key});"
               "console.log(JSON.stringify([f({lane:'nhl_assists_gap',market:'player_assists',sport:'nhl',key:'pl:a|player_assists|X|0.5'}),"
               "f({market:'player_total_saves',sport:'nhl',key:'b|player_total_saves|G|25.5'}), f({lane:'nba_ast_under_b2b',market:'player_assists',sport:'nba',key:'p17:x|player_assists|Y|under'}),"

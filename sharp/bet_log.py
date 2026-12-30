@@ -19,6 +19,7 @@ from sharp.teammatch import hit as team_hit, side as team_side   # 11/7: whole-n
 from sharp import lane_tiers as LT   # 12/9: lane reset (which lanes are real money)
 from sharp import settle as ST       # 12/26: what a full-game total is measured in (UFC = rounds)
 from sharp import private_guard as PV   # 12/26: no bet of ours may be in this public file
+from sharp import book_filter as BF     # 12/29: every book's price at the price rule's moments (row field px; docs/PRICE_RULES.md)
 from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on roofed games are out of the record)
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
 from sharp import kalshi_flow as KFL   # 12/24: a logged row's side in today's schedule (as_scheduled)
@@ -732,6 +733,7 @@ def main():
             bets.append(dict(id=f"pr:{p['key']}", src='props', cat='lean C' if live else 'paper P', rule=p['lane'], sport=p['sport'], paper_only=not live,
                              rule_now_ok=rn_ok, **(dict(rule_now_why=rn_why) if rn_why else {}),
                              pilot_live=live,
+                             **(lambda x_: dict(px=x_) if x_ else {})(BF.props_px(p.get('book_prices'), p.get('flagged'))),   # 12/29 (Sean): all three books' flag prices, for the book filter
                              **(dict(stake_u=P17.row_size_u(p, LT.prop_size_u(p['lane'])), stack=p.get('stack')) if live and p.get('size_u') is not None else {}),   # 12/18 [b2b stack size]
                              **(dict(also_live=p['also_live']) if p.get('also_live') else {}),
                              **(dict(paper_note=p.get('pilot_why') or 'paper: 3 PT B2B Under Trim (Sean 12/18)', trim=p.get('trim')) if p.get('trim') else {}),
@@ -789,6 +791,10 @@ def main():
         if done_ and pk in PATHS and (not s3 or PATHS[pk].get('fair3')): b.update(PATHS[pk]); continue
         snap0[id(b)] = (pk, done_, dict(b)); by[b['sport']].append(b)
         if s3: b['fair3'] = 1                                      # after the snapshot, so the cache entry records it
+    try:      # 12/29: the books' prices read exactly 5 minutes after each flag (sharp/price_after.py); without the file the tape's read stays
+        from sharp import price_after as PA
+        AFTER_ = {r['key']: r for r in PA.jsonl(PA.LOG) if r.get('key')}
+    except Exception as e_: AFTER_ = {}; print(f'[bet_log] 5-minute prices not read: {type(e_).__name__}: {e_}')
     for sp, L in by.items():
         days = sorted({(ts(b['start']) + dt.timedelta(days=i)).astimezone(dt.timezone(dt.timedelta(hours=-5))).date().isoformat() for b in L for i in (-2, -1, 0)})
         T = Tape(sp, {b['event_id'] for b in L}, days)
@@ -800,6 +806,12 @@ def main():
                 if nv0 is None: continue
                 b['price'] = round(nv0, 4); b['venue'] = f"no-vig ({src0})"
             best, close = path(T, key, t0, st)
+            # 12/29 (Sean, the price rule): every tape venue's price at the flag, 5 and 60 minutes after it and one hour before the start.
+            # Stored once (kept with the other path fields in bet_paths.json when the game is 12+ hours old); rows frozen before this
+            # date carry none and are read by the book filter as their one recorded venue.
+            px_ = BF.moments(T.s.get(key) or {}, t0, st, read=VENUES)
+            if AFTER_: px_ = BF.with_after(px_, AFTER_.get(PA.key(b['event_id'], b['market'], b['side'], b['line'], b['flagged'])))
+            if px_: b['px'] = px_
             if best: b.update(best=round(best[0], 4), best_venue=best[2], best_at=dt.datetime.fromtimestamp(best[1], dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                               best_after_min=round((best[1] - t0) / 60), best_before_start_min=round((st - best[1]) / 60))
             if close:
@@ -936,6 +948,7 @@ def main():
     old = {b.get('id'): b for b in (json.load(open(OUT)).get('rows') or [])} if os.path.exists(OUT) else {}
     for b in bets:
         o = old.get(b['id']) or {}
+        if o.get('px') and o.get('flagged') == b.get('flagged') and o.get('line') == b.get('line'): b['px'] = BF.carry(o['px'], b.get('px'))      # 12/29: board.yml has no tape
         # 11/9: soccer ML fairs before the three-way fix were 10-20 pts too high; never carry those forward (a rolled-off one becomes blank)
         s3 = b.get('sport') == 'soccer' and b.get('market') == 'ml'
         if s3:
@@ -1109,7 +1122,7 @@ def main():
     rest['since'] = {k: rest_summ([b for b in bets if fn(b) and (b.get('flagged') or '') >= '2026-11-10T10:00:00Z']) for k, fn in RG.items()}     # the forward test
     out = dict(built=NOW.strftime('%Y-%m-%dT%H:%M:%SZ'), venues=list(VENUES), opposed=opp_summ, watch_kinds=wk, tag_stats=tag_stats, rest=rest,
                summary={k: summ(v) for k, v in sorted(groups.items())},
-               record_lanes=dict(live=sorted(LT.LIVE_LANES), tracked=sorted(LT.TRACKED_LANES | {b.get('rec_lane') for b in bets if LT.is_tracked(b.get('rec_lane'))}),
+               record_lanes=dict(live=sorted(LT.LIVE_LANES), main_tracked=list(LT.MAIN_TRACKED), tracked=sorted(LT.TRACKED_LANES | {b.get('rec_lane') for b in bets if LT.is_tracked(b.get('rec_lane'))}),
                                  rule='a lane live now counts its whole history; a TRACKED lane (sharp, 12/19) counts its whole history at size 0, never bet; a lane paper or retired now counts nothing (Sean 12/19)'),
                rows=sorted(bets, key=lambda b: b['start'], reverse=True))
     # 11/24 7:10 PM (Sean): watched paper rules, re-read at 25 graded paper bets (from the 11/24 2:00 PM move to paper) on the profit lines

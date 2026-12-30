@@ -55,19 +55,23 @@ jobs:
         run: python3 -m sharp.season nfl nhl nba cfb cbb || true
       - name: systems engine (pre-registered rules -> paper fills)
         if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
-        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}', PRICE_AFTER_TOKEN: '${{ github.token }}'}
         run: |     # 11/6: a crash used to pass silently; now it alerts, and the job still commits everything else
           if ! python3 sharp/systems.py; then
             echo "::error::Systems engine failed"
             [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: Systems engine failed" -H "Priority: high" -d "Systems engine crashed in run $GITHUB_RUN_ID; the board keeps the previous build" "https://ntfy.sh/$NTFY_TOPIC" >/dev/null || true
           fi
+          (python3 sharp/price_after.py ask fills > /tmp/price_after_fills.log 2>&1 &)      # 12/29: in the background; this job never waits for it (price_after.yml)
       - run: python3 -m sharp.fills grade
       - name: move-based sharp signals (Pinnacle steam, exchange lead, juice, timing, limits) on the tick log
         if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
         run: python3 sharp/move_signals.py || true
       - name: signal snapshot per game x market (agree vs conflict, graded later)
         if: ${{ inputs.grade_only != 'true' && github.event_name != 'push' }}
-        run: python3 sharp/signal_log.py || true
+        env: {PRICE_AFTER_NTFY: '${{ secrets.NTFY_TOPIC }}', PRICE_AFTER_TOKEN: '${{ github.token }}'}
+        run: |
+          python3 sharp/signal_log.py || true
+          (python3 sharp/price_after.py ask watch > /tmp/price_after_watch.log 2>&1 &)
       - name: remove duplicate bets from the records (one fill per rule per game, one tennis pick per match)
         run: python3 sharp/dedupe_fills.py || true
       - run: python3 sharp/weights_fit.py

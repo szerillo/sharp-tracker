@@ -154,6 +154,25 @@
 .seg button.on{background:var(--black);color:var(--onfg,#fff);box-shadow:inset 0 -3px 0 var(--green)}
 .seg button:focus-visible,.tf select:focus-visible,.tf input:focus-visible,.tf-clear:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .tf-clear{border:0;background:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:500 13px 'Mona Sans',sans-serif}
+/* 12/29 (Sean): book filter. Solid black + check mark = counted; dashed, struck through + cross = left out. Shape and label carry it. */
+.bf-wrap{margin:0 0 12px}
+.bf{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:8px 10px;border:2px solid var(--black,#111);background:var(--panel)}
+.bf-h{font:700 12px Poppins,sans-serif;letter-spacing:.06em;text-transform:uppercase;background:var(--black,#111);color:#fff;padding:5px 8px}
+.bf-g{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.bf-l{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.bf-t,.bf-q{border:1px solid var(--black,#111);background:var(--panel);color:var(--text);padding:5px 9px;min-height:34px;font:600 12.5px 'Mona Sans',sans-serif;cursor:pointer;border-radius:0}
+.bf-t .bf-m{display:inline-block;width:1.15em;font-weight:700;text-decoration:none}
+.bf-t.on{background:var(--black,#111);color:#fff}
+.bf-t:not(.on){color:var(--muted);border-style:dashed;text-decoration:line-through}
+.bf-q{border-color:var(--border);font-weight:500}
+.bf-q.on{border:2px solid #1f5fbf;color:#1f5fbf;font-weight:700}
+.bf-t:focus-visible,.bf-q:focus-visible{outline:2px solid #1f5fbf;outline-offset:2px}
+.bf-info{font-size:12.5px;color:var(--muted);padding:5px 10px 0}
+.bf-note{border-left:5px solid #d9730d;background:var(--panel);padding:7px 10px;margin:6px 0 0;font-size:13px;color:var(--text)}
+.bf-note b{font-weight:700}
+.bf-off{font-size:12px;font-weight:600;color:#a85608}
+tr.trk-sep td{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border-top:2px solid var(--black,#111);padding-top:7px}
+@media (max-width:600px){.bf{padding:6px;gap:6px 8px} .bf-t,.bf-q{min-height:44px;padding:5px 8px} .bf-g{width:100%}}
 .tsum{border:1px solid var(--border);border-radius:10px;background:var(--panel);padding:12px 16px;margin:0 0 12px}
 .tsum-what{font-size:13px;color:var(--muted)} .tsum-big{font:700 24px Poppins,sans-serif;margin:2px 0} .tsum-big .sep{color:var(--faint);font-weight:400}
 .tierl{display:inline-block;font:600 11px 'Mona Sans',sans-serif;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px}
@@ -281,7 +300,8 @@
   </div>
   <div id="view"></div>
 </div>
-<script src="portal/act_now.js?v=1228b"></script>
+<script src="portal/book_filter.js?v=1231"></script>
+<script src="portal/act_now.js?v=1230"></script>
 <script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -675,6 +695,7 @@ function tennisCall(r, rule, b, lanes) {
   if (!b) return {live: false, size: null, letter: 'P', text: laneLive ? 'live lane · not sized yet (waiting for the bet log)' : 'paper, no units'};
   const cat = String(b.cat || ''), paperCall = cat.startsWith('paper') || b.lane_tier === 'paper' || b.lane_tier === 'retired';
   if (!paperCall && b.board_status === 'bet' && tennisPass(b)) return {live: false, size: null, letter: 'P', text: tennisPass(b)};
+  if (!paperCall && b.board_status === 'bet' && b.bfq && b.bfq.block) return {live: false, size: null, letter: 'P', text: `PASS, ${b.bfq.block}`};      // 12/29: the reader's books
   if (b.board_status === 'bet' && +b.size > 0 && !paperCall) { const m = /^system ([AB])$/.exec(cat);
     return {live: true, size: +b.size, letter: m ? m[1] : 'C', text: `live lane · ${+b.size}u`}; }
   if (paperCall) return {live: false, size: null, letter: 'P', text: 'paper, no units'};
@@ -698,11 +719,14 @@ function tennisFlags(rows, act, C, now) {
     const main = ['ATP main', 'WTA main'].includes(r.tour_level), unknown = !r.tour_level || r.tour_level === 'Unknown' || /^WTA \(main or 125/.test(r.tour_level);
     if (!main && !unknown) { out.lower++; continue; }
     const a = act ? act.verdict(r, C, now) : {verdict: 'BLOCKED', why: 'the bet rules did not load'}, started = st <= now, lane = r.lane_tier === 'live' && main, pass = lane ? tennisPass(r) : '';
-    const bet = lane && !pass && (a.verdict === 'BET' || a.verdict === 'HELD' || (started && r.board_status === 'bet'));
-    const p = +r.price, past = p > PAST;
-    out.rows.push({id: String(r.id), r, start: r.start, started, system: name[r.rule], state: bet ? 'LIVE' : pass ? 'PASS' : lane ? 'NO BET' : 'PAPER', pass, size: bet ? +r.size : null,
+    // 12/29: the reader's books (r.bfq is there only while some book is off). The live / paper / -250 call stays on the flag price; a live bet with no
+    // price at the chosen books, or only one past the bet-to, is not a bet for this reader.
+    const q = r.bfq || null, off = q && q.price == null ? 'no price at your books' : '';
+    const bet0 = lane && !pass && (a.verdict === 'BET' || a.verdict === 'HELD' || (started && r.board_status === 'bet')), bet = bet0 && !(q && q.block);
+    const p = q && q.price != null ? q.price : +r.price, past = p > PAST;
+    out.rows.push({id: String(r.id), r, p, venue: q && q.price != null ? q.venue : r.venue, off, books_off: bet0 && !bet, start: r.start, started, system: name[r.rule], state: bet ? 'LIVE' : pass ? 'PASS' : lane ? 'NO BET' : 'PAPER', pass, size: bet ? +r.size : null,
       tour: main ? r.tour_level.slice(0, 3) : 'level not confirmed yet', slam: r.slam ? r.slam + ' (Grand Slam)' : r.slam === false ? 'not a Slam' : 'Slam not confirmed',
-      mark: past ? (+r.fair_at_flag > p ? 'past -250, our fair price beats it' : 'past -250') : '', why: pass ? 'not a bet: ' + (pass === 'PASS, no price' ? 'no price to check' : 'worse than -250 and our fair price does not beat it') : lane && !bet ? (act ? act.reasonWords(a, r) : a.why) : ''});
+      mark: past ? (+r.fair_at_flag > p ? 'past -250, our fair price beats it' : 'past -250') : '', why: bet0 && !bet ? 'not a bet at your books: ' + q.block : pass ? 'not a bet: ' + (pass === 'PASS, no price' ? 'no price to check' : 'worse than -250 and our fair price does not beat it') : lane && !bet ? (act ? act.reasonWords(a, r) : a.why) : ''});
   }
   const k = {LIVE: 0, 'NO BET': 1, PASS: 1, PAPER: 2};
   out.rows.sort((x, y) => k[x.state] - k[y.state] || Date.parse(x.start) - Date.parse(y.start));
@@ -716,9 +740,9 @@ function tennisBoard(F) {
   const chip = s => ({LIVE: '<span class="tb-c tb-live">&#9650; LIVE</span>', 'NO BET': '<span class="tb-c tb-no">&#9632; LIVE SYSTEM, NO BET</span>', PASS: '<span class="tb-c tb-no">&#9632; PASS</span>', PAPER: '<span class="tb-c tb-paper">&#9675; PAPER</span>'})[s];
   const sys = TB_SYS.map(([, n, txt, lane]) => { const on = live.includes(lane);
     return `<div class="tb-sys">${chip(on ? 'LIVE' : 'PAPER')} <b>${n}</b>${on && lane === 'tennis_hot_fav_slam' ? ' <span class="small">(Grand Slams only, paper elsewhere)</span>' : ''} <span class="small">past return ${txt}</span></div>`; }).join('');
-  const row = x => `<tr class="erow tb-row" data-ev="${esc(x.r.event_id || '')}" data-side="${esc(x.r.side || '')}" data-sized="${x.size ? 1 : 0}" data-id="${esc(x.id)}" data-state="${x.state}"><td class="tb-s">${x.pass ? chip('PASS').replace('PASS', x.pass) : chip(x.state)}${x.size ? `<div>${unitText(UNIT * x.size, +x.r.price)}</div>` : ''}</td>
+  const row = x => `<tr class="erow tb-row" data-ev="${esc(x.r.event_id || '')}" data-side="${esc(x.r.side || '')}" data-sized="${x.size ? 1 : 0}" data-id="${esc(x.id)}" data-state="${x.state}"><td class="tb-s">${x.books_off ? chip('NO BET').replace('LIVE SYSTEM, NO BET', 'NOT AT YOUR BOOKS') : x.pass ? chip('PASS').replace('PASS', x.pass) : chip(x.state)}${x.size ? `<div>${unitText(UNIT * x.size, x.p)}</div>` : ''}</td>
     <td class="tb-b"><b>${esc(x.r.bet)}</b> <span class="small">${x.system}</span><div class="small">${esc(x.r.game)}</div><div class="small dim">${DAYT(x.start)}${x.started ? ' · in progress' : ''} · ${esc(x.tour)} · ${esc(x.slam)}</div>${x.why ? `<div class="small">${esc(x.why)}</div>` : ''}</td>
-    <td class="tb-p"><b>${toAm(+x.r.price)}</b> <span class="small">${VS(x.r.venue || '')}</span>${x.mark ? `<div class="tb-mark">&#9670; ${x.mark}</div>` : ''}</td></tr>`;
+    <td class="tb-p">${x.off ? `<span class="bf-off">${x.off}</span><div class="small dim">flagged ${toAm(+x.r.price)} ${VS(x.r.venue || '')}</div>` : `<b>${toAm(x.p)}</b> <span class="small">${VS(x.venue || '')}</span>${x.venue !== x.r.venue ? `<div class="small dim">flagged ${toAm(+x.r.price)} ${VS(x.r.venue || '')}</div>` : ''}`}${x.mark ? `<div class="tb-mark">&#9670; ${x.mark}</div>` : ''}</td></tr>`;
   const n = s => F.rows.filter(x => x.state === s).length;
   return `<section class="an-sec tb-sec" aria-label="Tennis"><div class="an-h"><h2>Tennis</h2><span class="meta">every flag, ATP and WTA main draw · ${n('LIVE')} live, ${n('PAPER')} paper${n('NO BET') + n('PASS') ? `, ${n('NO BET') + n('PASS')} in a live system but not a bet` : ''} · price at the flag</span></div>
     ${F.rows.length ? `<table class="an-t tb-t"><tbody>${F.rows.map(row).join('')}</tbody></table>` : '<div class="small">No tennis flag right now.</div>'}
@@ -806,7 +830,7 @@ const byTier = (x, y) => { const T = r => ({A: 0, B: 1, C: 2})[(/data-tier="([A-
 const sTable = (rows, cmp0 = byAction) => { const cmp = xaCmp(cmp0); const up = rows.filter(r => !r.startsWith('<tr class="erow') || !/^<tr[^>]*data-live="1"/.test(r)).sort(cmp), live = rows.filter(r => /^<tr[^>]*data-live="1"/.test(r)).sort(cmp);
   return `<div class="sec"><table class="slipt">${SHEAD}<tbody>${up.join('')}${live.length ? `<tr><td colspan="4" class="small dim" style="padding:8px 6px 2px;border-top:1px solid var(--line)">In progress (${live.length})</td></tr>` : ''}${live.join('')}</tbody></table></div>`; };
 function priceOf(f, g) {
-  const fl = `<b>${am(f.price)}</b> <span class="small dim">${VS(f.venue)}</span>`;
+  const fl = `<b>${am(f.price)}</b> <span class="small dim">${VS(f.venue)}</span>` + (bfOn() && !(window._bf || []).includes(BookFilter.canon(f.venue)) ? ' <span class="bf-off">not one of your books</span>' : '');
   const atL = (L, p, v) => `${esc(betText({...f, line: L}, g || {}))} ${am(p)} ${VS(v)}`;
   let st = '';
   if (f.now === null) st = '<span class="neg">no price now</span>';
@@ -953,8 +977,8 @@ function anAgainst(x) {
 function anActRow(x) {
   const p = x.fam === 'experts' ? null : x.price, cap = x.cap;
   const price = x.fam === 'experts'
-    ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">good to <b>${toAm(cap)}</b></div>`
-    : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">good to <b>${toAm(cap)}</b>${x.fam === 'props' ? ' <span class="dim">(exchange, fee in)</span>' : ''}</div>`;
+    ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">placer limit <b>${toAm(cap)}</b></div>`
+    : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">bet to <b>${toAm(cap)}</b></div>${x.flag_venue && (x.flag_venue !== x.venue || Math.abs(x.flag_price - p) > 5e-5) ? `<div class="small dim">flagged at ${toAm(x.flag_price)} ${VS(x.flag_venue)}</div>` : ''}${x.fam === 'props' && x.placer_cap && window.TRACKER_PRIVATE ? `<div class="small dim">placer limit ${toAm(x.placer_cap)} (exchange, fee in)</div>` : ''}${window.TRACKER_PRIVATE ? `<div class="small dim">your Max ${toAm(Math.max(x.flag_price || p, Math.min((x.flag_price || p) + 0.06, 0.714)))} (same as the pings)</div>` : ''}`;
   const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
   return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
@@ -968,13 +992,14 @@ function anNotRow(x, unskip) {
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
     <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x), {compact: true}) : ''}<b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')}</div><div class="small">${esc(x.reason || '')}</div>${x.edge ? `<div class="small dim">${esc(x.edge)}</div>` : ''}</td>
     <td class="an-s">${x.size ? `<span class="dim">${x.size}u</span>` : ''}</td>
-    <td class="an-p">${x.price ? `${toAm(x.price)} <span class="small dim">${VS(x.venue || '')}</span>` : ''}</td>
+    <td class="an-p">${x.books_off || x.no_book ? `<span class="bf-off">no price at your books</span>${x.price ? `<div class="small dim">flagged ${toAm(x.flag_price || x.price)} ${VS(x.flag_venue || x.venue || '')}</div>` : ''}` : x.price ? `${toAm(x.price)} <span class="small dim">${VS(x.venue || '')}</span>` : ''}</td>
     <td class="an-x">${unskip ? `<button class="an-skip" data-id="${esc(x.id)}" onclick="anSkip(this.dataset.id,'',false)">Undo skip</button>` : ''}</td></tr>`;
 }
 function anLaneFlag(g) {
   const w = Object.keys(g.why).join(' ');
   if (/placed/.test(w)) return RF('bet', 'PLACED', 'Already placed');
   if (/Kalshi|system or lean|cancelled|conflicting|other side|held|dropped|passed|scratched|not fillable|skipped|under 10 minutes/.test(w)) return `<span class="rf rf-no">${RF_SVG.no}<span class="rf-t">NO</span></span>`;
+  if (/your books|switched on/.test(w) && !/tracked|paper/.test(w)) return `<span class="rf rf-no">${RF_SVG.no}<span class="rf-t">NOT AT YOUR BOOKS</span></span>`;
   if (/tracked/.test(w)) return RF('paper', 'TRACKED');
   if (/watching/.test(w)) return RF('paper', 'WATCH');
   return RF('paper', 'PAPER');
@@ -1025,7 +1050,7 @@ function xaTop() {
 function actBoard() {
   if (!window.ActNow) return '<div class="banner">The action board script did not load; open the Detailed view.</div>';
   const sk = anSkipped();
-  let M; try { M = ActNow.build({BL, PL: window._PL, CV: window._CV, PC: window._PC, EX: window._EX || [], now: Date.now(), skipped: new Set(Object.keys(sk)), tennisPaused: true, rules: SY && SY.rules}); }
+  let M; try { M = ActNow.build({BL, PL: window._PL, CV: window._CV, PC: window._PC, EX: window._EX || [], now: Date.now(), skipped: new Set(Object.keys(sk)), tennisPaused: true, rules: SY && SY.rules, books: bfOn() ? window._bf : null}); }
   catch (e) { return `<div class="banner red">The action board could not read today's files (${esc(String(e))}); open the Detailed view.</div>`; }
   window._actNow = M.act;
   const TBF = tbFlags(), inTb = new Set(TBF.rows.map(x => x.id));      // 12/29: these rows show in the tennis block, so not again under Not betting
@@ -1059,8 +1084,11 @@ function actBoard() {
   const heldHtml = M.held.length ? `<details class="an-lane" data-notbet="1" ${window._an_held ? 'open' : ''} ontoggle="window._an_held=this.open"><summary>${RF('bet', 'PLACED')} <b>Already placed</b> <span class="small">${M.held.length}</span> <span class="an-why">games not started yet; results on the Bet tracker</span></summary><table class="an-t"><tbody>${M.held.map(x => anNotRow(x)).join('')}</tbody></table></details>` : '';
   const skHtml = M.skipped.length ? `<details class="an-lane" data-notbet="1" ${window._an_sk ? 'open' : ''} ontoggle="window._an_sk=this.open"><summary><span class="rf rf-no">${RF_SVG.no}<span class="rf-t">SKIPPED</span></span> <b>Skipped by you (this device)</b> <span class="small">${M.skipped.length}</span></summary><table class="an-t"><tbody>${M.skipped.map(x => anNotRow(x, true)).join('')}</tbody></table></details>` : '';
   const err = M.errors.length ? `<div class="banner red">${esc(M.errors.join('; '))}</div>` : '';
+  // 12/29 (Sean): picks the reader's books cannot price (or only past the bet-to) are counted here and listed under Not betting
+  const nOff = bfOn() ? Object.values(M.notbet).reduce((s, o) => s + Object.values(o).reduce((a, g) => a + g.rows.filter(x => x.books_off).length, 0), 0) + TBF.rows.filter(x => x.books_off).length : 0;
+  const offHtml = nOff ? `<div class="bf-note" role="status" style="margin:0 0 8px"><b>${nOff} pick${nOff === 1 ? '' : 's'} on the board ${nOff === 1 ? 'has' : 'have'} no playable price at your books${(window._bf || []).length ? '' : ' (none is switched on)'}.</b> ${nOff === 1 ? 'It is' : 'They are'} listed under Not betting${TBF.rows.some(x => x.books_off) ? ' or in the Tennis block' : ''}, marked NOT AT YOUR BOOKS, with the price and book each was flagged at.</div>` : '';
   return `${err}${whenHtml}<div class="an-sum" role="status"><span><span class="an-k">ACT NOW</span> ${M.n}</span><span><span class="an-k">COMING UP</span> ${M.coming.length} game${M.coming.length === 1 ? '' : 's'}</span><span><span class="an-k">NOT BETTING</span> ${nNot}</span><span><span class="an-k">PLACED</span> ${M.held.length}</span></div>
-    <section class="an-sec an-now" aria-label="Act now"><div class="an-h"><h2>Act now</h2><span class="meta">real-money bets to make right now: live lane, nothing that blocks it, not started${window.TRACKER_PRIVATE ? ', not placed yet' : ''} · same rule as the alerts (rec_filter)</span>${window.TRACKER_PRIVATE ? '' : '<div class="small"><b>This page does not know what is already bet.</b> Check the Bets chat before placing a row.</div>'}</div>${actHtml}</section>
+    ${offHtml}<section class="an-sec an-now" aria-label="Act now"><div class="an-h"><h2>Act now</h2><span class="meta">real-money bets to make right now: live lane, nothing that blocks it, not started${window.TRACKER_PRIVATE ? ', not placed yet' : ''} · same rule as the alerts (rec_filter)</span>${window.TRACKER_PRIVATE ? '' : '<div class="small"><b>This page does not know what is already bet.</b> Check the Bets chat before placing a row.</div>'}</div>${actHtml}</section>
     ${tennisBoard(TBF)}
     <section class="an-sec" aria-label="Coming up"><div class="an-h"><h2>Coming up: props</h2><span class="meta">back-to-back spots all day; every NBA game from 105 minutes out · pre-check about 90 minutes before (price vs fair, which books list it), confirm at the 60-minute flag</span></div>${anComing(M)}</section>
     <section class="an-sec" aria-label="Not betting"><div class="an-h"><h2>Not betting</h2><span class="meta">${nNot} flag${nNot === 1 ? '' : 's'} today, one line per lane with the reason · tap a lane to see its rows · started games drop off</span></div>
@@ -2040,7 +2068,7 @@ function blConflict(b) {
   return s;
 }
 // a live tennis row the -250 rule stops (or without a price): labelled in the bet tracker too, never with a stake
-const blPass = b => b.sport === 'tennis' && b.lane_tier === 'live' ? tennisPass(b) : '';
+const blPass = b => b.sport === 'tennis' && b.lane_tier === 'live' ? tennisPass(b.bf ? Object.assign({}, b, {price: b.bf.price}) : b) : '';      // b.bf = the flag's own price while a book is off
 function blRow(b) {
   const st = blState(b);
   return `<tr${b.counted === false ? ' class="notcounted" title="Not counted: opposite side of an earlier bet on this game"' : ''}><td class="small"><b>${DAYT(b.start)}</b></td><td class="small"><span class="badge b-sport">${esc((SPORT_LABEL[b.sport] || b.sport || '?').toString())}</span> ${esc(b.game || '')}</td>
@@ -2062,7 +2090,13 @@ const BLG = {all: 'All bets', systems: 'Systems', sharp: 'Sharp', paper: 'Paper 
 // to paper or retired, a re-promoted lane's earlier stretch, a paper sharp flag) moves to Paper / retired (not counted).
 const blGroup = b => { const g = blGroup0(b); if (b.in_record == null) return g;
   if (b.in_record) return b.src === 'sharp' ? 'sharp' : 'systems';
+  if (b.src === 'watch' && b.lane_tier === 'paper' && b.rec_lane) return 'paper';     // 12/29 (Sean): a market signal moved to paper as a lane of its own (college basketball bet back)
   return g === 'watch' || b.cat === 'sharp watch' ? 'watch' : 'paper'; };
+// 12/29 (Sean: "NHL Sharp we havent been betting but want to see it with all mains on tracker"): tracked lanes shown beside the main
+// (bet) lanes: their own row under By rule and their own card under Results by lane, labelled TRACKED, never in the Bets totals.
+// The list comes from bet_log record_lanes.main_tracked (sharp/lane_tiers.MAIN_TRACKED); the fallback covers an older build.
+const mainTracked = () => (BL && BL.record_lanes && Array.isArray(BL.record_lanes.main_tracked)) ? BL.record_lanes.main_tracked : ['sharp A nhl'];
+const laneLabel = l => { const m = /^sharp ([ABC]) (\w+)$/.exec(l || ''); return m ? `${SPORT_LABEL[m[2]] || m[2].toUpperCase()} sharp ${m[1]}` : ruleName(l); };
 const blGroup0 = b => b.sport === 'tennis' ? (b.rule === 'tennis_serve_dog' && b.cat !== 'paper P' && b.cat !== 'paper' ? 'systems' : 'paper')   /* 11/24: serve-dog matches before the 11/17 policy stay paper */ : b.cat === 'paper P' ? 'paper' : /^sharp/.test(b.cat) ? 'sharp' : ['system A', 'system B', 'lean C', 'tennis'].includes(b.cat) ? 'systems' : 'watch';
 const blRule = b => b.rule ? String(b.rule).split(' | ')[0] : (b.cat === 'tennis' ? 'tennis_hot_fav' : null);
 // 12/18 (Sean, tracker info audit): 177 of 285 sharp total rows had no side (the Polymarket flag never matched a game on our schedule), so the
@@ -2070,6 +2104,7 @@ const blRule = b => b.rule ? String(b.rule).split(' | ')[0] : (b.cat === 'tennis
 const blSideOf = b => b.side || (/total/.test(b.market || '') ? (/^\s*under\b/i.test(b.bet || '') ? 'under' : /^\s*over\b/i.test(b.bet || '') ? 'over' : null) : null);
 // 11/14 (Sean): short, consistent rule names: sport first, then the bet in a few words. The long rule text stays on the Systems page.
 const RULE_NAME = {
+  'bet back cbb': 'CBB bet back (market signal, paper)',
   wind1014: 'NFL wind under (10-14 mph)', wind1014_1h: 'NFL wind 1H under', wind1014_cold: 'NFL cold wind under', cfb_wind14: 'CFB wind under (14+ mph)',
   vrest8_1h: 'NFL rested visitor 1H under', mnf_1h: 'NFL Monday night 1H under', awfuldog: 'NFL bad-team dog', awfuldog_deep: 'NFL very bad-team dog',
   bounce15_1h: 'NFL bounce-back 1H dog', nfl_home_dog_7510: 'NFL home dog +7.5 to +10', nfl_road_dog_7510: 'NFL road dog +7.5 to +10', nfl_fade_fav_bye: 'NFL fade favorite off a bye',
@@ -2131,6 +2166,23 @@ const recWhyShort = b => b.in_record !== false || !b.record_why || /^watch/.test
 window._lg = window._lg || 'bets'; window._ls = window._ls || 'all'; window._lsub = window._lsub || 'all'; window._lm = window._lm || 'all';
 window._lr = window._lr || 'all'; window._lh = window._lh || 'play'; window._lsig = window._lsig || 'all'; window._lq = window._lq || ''; window._ldet = window._ldet || false;
 window.setTF = (k, v) => { window[k] = v; if (k === '_lg' || k === '_ls') window._lsub = 'all'; draw(); };
+// 12/29 (Sean): ONE book / exchange selector for the upcoming board and the bet history (portal/book_filter.js; rule: docs/PRICE_RULES.md).
+// BL.all keeps every row as built; BL.rows is what every record and board view reads. Every book on (the default) = BL.all itself.
+function bfOn() { return !!(window.BookFilter && !BookFilter.isAll(window._bf || BookFilter.get())); }
+function bfApply() { if (!window.BookFilter) return; window._bf = BookFilter.get(); if (!BL || !Array.isArray(BL.rows)) return; if (!BL.all) BL.all = BL.rows; BL.rows = BookFilter.view(BL.all, window._bf); }
+window.bfToggle = v => { const c = BookFilter.get(); BookFilter.set(c.includes(v) ? c.filter(x => x !== v) : c.concat([v])); bfApply(); draw(); };
+window.bfPreset = i => { BookFilter.set(BookFilter.PRESETS[i][1]); bfApply(); draw(); };
+const BF_DAY = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
+function bfBar() {
+  if (!window.BookFilter || !BL) return '';
+  const c = window._bf || BookFilter.get(), on = bfOn();
+  if (!BL._bfStarts) BL._bfStarts = BookFilter.starts(BL.all || BL.rows);
+  const st = BookFilter.ALL.map(v => `${BookFilter.LABEL[v]} ${BL._bfStarts[v] ? BF_DAY(BL._bfStarts[v]) : 'none yet'}`).join(' · ');
+  return `<div class="bf-wrap">${BookFilter.controlHtml(c, 'bfToggle', 'bfPreset')}
+    <div class="bf-info">Switching a book off changes the prices you can bet, not which picks are flagged: the reference books still make the flags. Saved on this device for the board and the bet history. Recorded prices start: ${st}.</div>
+    ${!on ? '' : !c.length ? '<div class="bf-note" role="status"><b>No book or exchange is switched on.</b> Nothing can be priced, so the board shows no bet and the records are empty. Switch one on, or choose All books.</div>'
+      : `<div class="bf-note" role="status"><b>Showing ${esc(BookFilter.words(c))} only.</b> Each pick is priced at the best of your books, using only a price read in the 20 minutes up to the flag. Older or later is "no price". A pick with no price, or only one past the bet-to, is left out and counted, never filled in from another book. These prices can be a few minutes older than the flag, so this record is not a like-for-like match with the full one.</div>`}</div>`;
+}
 window.clearTF = () => { Object.assign(window, {_lh: 'play', _ls: 'all', _lsub: 'all', _lw: 'all', _lm: 'all', _lr: 'all', _lsig: 'all', _lq: ''}); draw(); };
 const tierLetter = b => b.sport === 'tennis' ? (b.cat === 'paper P' ? 'P' : b.rule === 'tennis_serve_dog' ? 'B' : 'C') : (/^(system|lean|paper|sharp) ([ABCP])$/.exec(b.cat || '') || [])[2] || (b.cat === 'tennis' ? 'B' : '');
 // Filtered tracker performance, not an exchange-account P/L statement.
@@ -2189,7 +2241,7 @@ function renderBetLog() {
   const sOk = b => _lsig === 'all' || (_lsig === 'clean' && !tg(b).includes('any signal against') && !b.opp) || (_lsig === 'against' && (tg(b).includes('any signal against') || !!b.opp)) ||
     (_lsig === 'agree' && (tg(b).some(t => (/ with$/.test(t) && !NOT_CONFIRM.includes(t)) || / also$/.test(t)) || !!(b.also && b.also.length))) || ((_lsig === 'conflict' || (_lsig === 'conflict1h' && b.pair_gap_h != null && b.pair_gap_h <= 1)) && (b.counted === false || !!b.cancelled_later || !!b.middle || !!b.both_sides));
   const q = (_lq || '').trim().toLowerCase(), qOk = b => !q || [b.game, b.bet, ruleName(blRule(b) || ''), b.venue].join(' ').toLowerCase().includes(q);
-  const ruleKey = b => _lg === 'sharp' ? ({'sharp A': 'Grade A', 'sharp B': 'Grade B', 'sharp C': 'Grade C'})[b.cat] || b.cat : (b.src === 'sharp' ? (b.rec_lane || `${b.cat} ${b.sport}`) : blRule(b) || '?');   // 12/19: paper sharp flags group by grade x sport
+  const ruleKey = b => _lg === 'sharp' ? ({'sharp A': 'Grade A', 'sharp B': 'Grade B', 'sharp C': 'Grade C'})[b.cat] || b.cat : (b.src === 'sharp' ? (b.rec_lane || `${b.cat} ${b.sport}`) : b.src === 'watch' && b.rec_lane ? b.rec_lane : blRule(b) || '?');   // 12/19: paper sharp flags group by grade x sport; 12/29: a paper market signal by its lane
   const ruleLbl = k => _lg === 'sharp' ? k : ruleName(k);
   // 11/14 (Sean): bets are graded at 1 unit flat, whatever the stake: favorites bet to win 1u, plus money risks 1u
   const flat1 = b => { const p = b.price, u = b.counted === false || b.won == null || !(p > 0 && p < 1) ? null : b.won === 0.5 ? 0 : p > 0.5 ? (b.won ? 1 : -p / (1 - p)) : (b.won ? (1 - p) / p : -1);
@@ -2201,6 +2253,10 @@ function renderBetLog() {
   const inSport = base.filter(b => _ls === 'all' || b.sport === _ls);
   const rows = inSport.filter(b => (_lsub === 'all' || ruleKey(b) === _lsub) && rOk(b)).sort((a, b) => a.start < b.start ? 1 : -1);
   const cnt = L => _lg === 'paper' ? L : blCounted(L);
+  // 12/29 (Sean): graded picks of this view the reader's books cannot price: left out of the record above and counted here
+  const bfL = bfOn() ? (BL.all || []).filter(b => b.won != null && GRP[_lg][1](b) && BLW[_lw][1](b) && mOk(b) && sOk(b) && qOk(b) && hOk(b) && (_ls === 'all' || b.sport === _ls) && (_lsub === 'all' || ruleKey(b) === _lsub) && rOk(b))
+    .map(b => BookFilter.counted(b, window._bf).status).filter(st => st !== 'ok') : [];
+  const bfN = bfL.length ? `<div class="bf-note" role="status" style="margin:0 0 6px"><b>${bfL.length.toLocaleString()} pick${bfL.length === 1 ? '' : 's'} had no playable price at your books</b> and ${bfL.length === 1 ? 'is' : 'are'} left out of this record${(window._bf || []).length ? `: ${bfL.filter(x => x === 'no_line').length.toLocaleString()} where none of your books had the line, ${bfL.filter(x => x === 'unknown').length.toLocaleString()} where no price was recorded at your books, ${bfL.filter(x => x === 'past').length.toLocaleString()} where the price was already past the bet-to.` : ': no book or exchange is switched on.'}</div>` : '';
   // ---- filter bar
   const seg = (k, opts, cur) => `<span class="seg">${Object.entries(opts).map(([v, l]) => `<button class="${cur === v ? 'on' : ''}" onclick="setTF('${k}','${v}')">${l}</button>`).join('')}</span>`;
   const sel = (k, opts, cur) => `<select aria-label="${({_ls:'Sport',_lw:'Dates',_lsub:'Rule',_lm:'Bet type',_lsig:'Signals'})[k] || k}" onchange="setTF('${k}',this.value)">${opts.map(([v, l]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
@@ -2234,7 +2290,7 @@ function renderBetLog() {
   const flatR = L => { const n = L.filter(b => b.won === 1 || b.won === 0).length; return n ? 100 * flatU(L) / n : null; };
   // 12/19 (Sean): the paper tab says plainly that nothing in it counts
   const pNote = _lg === 'paper' && hasRec() ? `<div class="small" style="margin:2px 0 4px"><b>Not counted in any record.</b> Every row of a lane that is paper or retired now, even rows that were real money when graded. A lane that is live now counts its whole history (paper stretches included) on the Bets and Sharp tabs; if a lane here is promoted, its whole history moves there.</div>` : '';
-  const rec = `<div class="tsum"><div class="tsum-what">${esc(what)}</div>${pNote}
+  const rec = `<div class="tsum"><div class="tsum-what">${esc(what)}${bfOn() ? ' · priced at ' + esc(BookFilter.words(window._bf)) : ''}</div>${pNote}${bfN}
       <div class="tsum-big">${S.graded ? `${blRec(S)}` : 'No graded bets'}${S.graded ? (units ? ` <span class="sep">·</span> ${money(S.units, `${S.units > 0 ? '+' : ''}${S.units.toFixed(2)}u`)} <span class="sep">·</span> ${money(roi, roi == null ? '—' : `${roi > 0 ? '+' : ''}${roi.toFixed(1)}% ROI`)}`
         : ` <span class="sep">·</span> ${money(flatR(cnt(rows)), `${flatR(cnt(rows)) > 0 ? '+' : ''}${(flatR(cnt(rows)) || 0).toFixed(1)}% flat`)}`) : ''}</div>
       <div class="small dim">${S.n} bet${S.n === 1 ? '' : 's'}, ${S.graded} graded${units && S.risked ? `, ${S.risked.toFixed(2)}u risked` : ''}${S.clv_nv != null ? `, no-vig CLV ${blPts(S.clv_nv)}` : ''}${units ? ' · 1 unit a bet: favorites to win 1u, plus money risking 1u' : ' · paper and sharp flags carry no units: flat ROI is 1 unit a bet at the logged price'}</div></div>`;
@@ -2244,10 +2300,13 @@ function renderBetLog() {
       : `<td class="num">${money(f, f == null ? '—' : `${f > 0 ? '+' : ''}${f.toFixed(1)}%`)}</td>`) + `<td class="num">${blPts(s.clv_nv)}</td>`; };
   const head = first => `<thead><tr><th>${first}</th><th class="num">Bets</th><th class="num">W-L</th>${units ? '<th class="num">Units</th><th class="num">ROI</th>' : '<th class="num">Flat ROI</th>'}<th class="num">CLV</th></tr></thead>`;
   const score = L => units ? blSumm(L).units : flatU(L);
+  const trkRows = _lg === 'bets' && _lsub === 'all' && hasRec() ? mainTracked().map(lane => { const m = /^sharp ([ABC]) (\w+)$/.exec(lane);
+    const L = blCounted(BL.rows.filter(b => b.rec_lane === lane && b.in_record && BLW[_lw][1](b) && mOk(b) && sOk(b) && qOk(b) && (_ls === 'all' || b.sport === _ls) && rOk(b)).map(flat1));
+    return L.length ? `<tr class="click" title="${esc(SHARP_TRACKED_TITLE)}" ${m ? `onclick="window._lg='sharp';window._ls='${m[2]}';window._lsub='Grade ${m[1]}';draw()"` : ''}><td>${RF('paper', 'TRACKED')} ${esc(laneLabel(lane))}</td>${line(L)}</tr>` : ''; }).join('') : '';
   const byRule = _lsub === 'all' ? (() => { const G = {}; for (const b of cnt(inSport.filter(rOk))) (G[ruleKey(b)] = G[ruleKey(b)] || []).push(b);
     const K = Object.keys(G).sort((a, b) => score(G[b]) - score(G[a]));
     return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">${_lg === 'sharp' ? 'By grade' : 'By rule'}</span><span class="meta">best first · click to filter</span></div><table class="rtab">${head(_lg === 'sharp' ? 'Grade' : 'Rule')}<tbody>${K.map(k => { const t = _lg === 'sharp' ? '' : tierLetter(G[k][0]);
-      return `<tr class="click" onclick="setTF('_lsub','${esc(k)}')"><td>${esc(ruleLbl(k))}${t && t !== 'P' ? ` <span class="tierl">${t}</span>` : ''}</td>${line(G[k])}</tr>`; }).join('')}</tbody></table></div>` : ''; })() : '';
+      return `<tr class="click" onclick="setTF('_lsub','${esc(k)}')"><td>${esc(ruleLbl(k))}${t && t !== 'P' ? ` <span class="tierl">${t}</span>` : ''}</td>${line(G[k])}</tr>`; }).join('')}${trkRows ? `<tr class="trk-sep"><td colspan="6">Tracked, not bet · shown beside the bets, not in the totals above</td></tr>${trkRows}` : ''}</tbody></table></div>` : ''; })() : '';
   const bySport = _ls === 'all' ? (() => { const G = {}; for (const b of cnt(base.filter(b => (_lsub === 'all' || ruleKey(b) === _lsub) && rOk(b)))) (G[b.sport] = G[b.sport] || []).push(b);
     const K = Object.keys(G).sort((a, b) => score(G[b]) - score(G[a]));
     return K.length > 1 ? `<div class="sec"><div class="sec-h"><span class="name">By sport</span><span class="meta">click to filter</span></div><table class="rtab">${head('Sport')}<tbody>${K.map(k => `<tr class="click" onclick="setTF('_ls','${esc(k)}')"><td>${esc((SPORT_LABEL[k] || k).toString())}</td>${line(G[k])}</tr>`).join('')}</tbody></table></div>` : ''; })() : '';
@@ -2270,11 +2329,12 @@ function renderBetLog() {
   // 12/10 (Sean): filters + graph on top, then results by rule, then results by lane (portal/skin.js mounts it after #bl-rules), then the
   // recorded bets and the full list (#bl-list). Your fills sits with the recorded bets.
   return `${bar}${rec}${blProfitChart(cnt(rows), units, what)}<div class="rgrid" id="bl-rules">${byRule}${bySport}</div>${plH}<div id="bl-list">${list}</div>${tagT}
-    ${BL.rest ? (() => { const R = BL.rest, f = x => !x || !x.n ? '—' : `${x.w}-${x.l}, ${x.roi > 0 ? '+' : ''}${x.roi}% (${x.n})`;
+    ${bfOn() ? '<div class="small dim" style="margin:8px 0">Two digging tables (rest or take; sharps on the other side) are built from every book and are hidden while a book filter is on.</div>' : ''}
+    ${BL.rest && !bfOn() ? (() => { const R = BL.rest, f = x => !x || !x.n ? '—' : `${x.w}-${x.l}, ${x.roi > 0 ? '+' : ''}${x.roi}% (${x.n})`;
       const row = (k, x) => `<tr><td>${esc(k)}</td><td class="num">${f(x.filled_at_rest)}</td><td class="num">${f(x.filled_at_flag)}</td><td class="num">${f(x.never_at_flag)}</td><td class="num">${f(x.all_at_flag)}</td></tr>`;
       const tbl = X => `<table class="small"><thead><tr><th>Group</th><th class="num">Came back, at the rest price</th><th class="num">Same bets at the flag price</th><th class="num">Never came back, at the flag price</th><th class="num">All, at the flag price</th></tr></thead><tbody>${['bets', 'systems and leans', 'sharp flags', 'paper rules', 'watch signals', 'everything'].filter(k => X[k]).map(k => row(k, X[k])).join('')}</tbody></table>`;
       return `<details class="how"><summary>Rest or take: bets whose price came back to 1c under fair, against the ones that never did</summary><div class="small dim" style="margin:4px 0">Flat 1 unit per bet. "Came back" = the best price on a bettable venue later reached 1c under Pinnacle's fair price at the flag. Forward test from 11/10, read at 150 filled.</div><div class="small"><b>Since 11/10</b></div>${tbl(R.since || {})}<div class="small" style="margin-top:6px"><b>Whole log</b> (how the idea was found, not a test)</div>${tbl(R)}</details>`; })() : ''}
-    ${BL.opposed ? `<details class="how"><summary>Sharps on the other side: how those bets have done</summary><div class="small">No sharps against ${recPill(BL.opposed.none)} · sharps against at the flag ${recPill(BL.opposed.at_flag)} · sharps came in later ${recPill(BL.opposed.after)}</div></details>` : ''}
+    ${BL.opposed && !bfOn() ? `<details class="how"><summary>Sharps on the other side: how those bets have done</summary><div class="small">No sharps against ${recPill(BL.opposed.none)} · sharps against at the flag ${recPill(BL.opposed.at_flag)} · sharps came in later ${recPill(BL.opposed.after)}</div></details>` : ''}
     ${D && D.ledger ? `<details class="how"><summary>Manually logged fills (old ledger)</summary>${renderLedgerOld()}</details>` : ''}`;
 }
 function renderLedger() { return renderBetLog(); }
@@ -2321,7 +2381,7 @@ function draw() {
   const PUB = n => /^(fresh: |sharp feed: |outside data feeds$)/.test(n);   // 12/26: visitors see only 'is this data current'; bookkeeping checks (ungraded or missing bets) go to Kirk
   const bad = AU ? (AU.checks || []).filter(c => !c.ok && PUB(c.name)) : [];
   const audit = bad.length ? `<div class="banner ${bad.some(c => c.level === 'error') ? 'red' : ''}"><b>Board check (${ET(AU.built)} ET):</b> ${bad.map(c => `${esc(c.name)}: ${esc(c.detail)}`).join(' · ')}</div>` : '';
-  $('#view').innerHTML = audit + (['today', 'tracker', 'systems'].includes(tab) ? RF_LEGEND() : '') + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
+  $('#view').innerHTML = audit + (['today', 'tracker', 'systems'].includes(tab) ? RF_LEGEND() : '') + (['today', 'tracker'].includes(tab) ? bfBar() : '') + {today: renderToday, tracker: renderBetLog, games: renderGames, systems: renderSystems, betlabs: renderBetLabs, moves: renderMoves, more: renderMore, research: () => R2[rtab]()}[tab]();
 }
 // Offers to rest (sharp/offers_live.py, 11/10): paper. Kalshi and Novig sides where the best bid is 3c+ under Pinnacle's no-vig fair;
 // the offer is a resting bid 2c under fair. Not bets: nothing here is sized or placed. docs/maker_2026-11-10.md.
@@ -2386,6 +2446,7 @@ async function load() {
     if (!d0) throw new Error('no data');
     D = d0;
     [E, MV, SY, FL, TW, window._MS, window._KF, window._SL, window._PL, window._CV, window._PP, window._TH, SN, SA, BL, AU, window._OF, window._OFR, window._BLP, window._PC, window._XA, window._NBB, window._NBC] = side;
+    bfApply();                                                                    // 12/29: the reader's book filter (every book on = the rows as built)
     window._XAI = window.ExpertAgree ? ExpertAgree.index(window._XA) : null;     // 12/22: EXPERT AGREES badge (display only)
     // 12/26: expert picks for ACT NOW exist only on the private copy of this page (window.TRACKER_PRIVATE)
     if (!window.TRACKER_PRIVATE) window._EX = [];
