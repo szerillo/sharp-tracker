@@ -2,7 +2,7 @@
 """Move tape: who moved first, who followed, who is stuck, and what following was worth. Built from the 5-minute fast tape
 (data/<sport>/ticks5: Pinnacle, Novig, Kalshi) plus the 20-minute soft-book tape (data/<sport>/ticks: DK, FD, Caesars, BetRivers,
 Fanatics, theScore), Kalshi trades (data/kalshi/trades5), the Novig public trade tape when it is on disk (data/novig/tape, fetched by
-novig_tape.py the day after) and graded closes (data/state/closes.jsonl.gz). Scope: docs/sharp_framework_v2_scope.md; tests and
+novig_tape.py the day after) and graded closes (data/state/closes/, sharp/closes_store.py). Scope: docs/sharp_framework_v2_scope.md; tests and
 gates: docs/move_tape_prereg_2026-10-30.md.
 
 A move is a change of MOVE (2 cents of devigged probability) or more on the main line of a full-game ML, spread or total at a fast
@@ -21,6 +21,7 @@ import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..')); sys.path.insert(0, ROOT)
 from sharp import sports as SP
 from sharp import constants as C
+from sharp.closes_store import Store
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'moves.json'); FULL = os.path.join(SD, 'moves.jsonl.gz'); NCACHE = os.path.join(SD, 'moves_novig_flow.json')
 FAST = ['Pinnacle', 'Novig', 'Kalshi']; SOFT = ['DK', 'FD', 'Caesars', 'BetRivers', 'Fanatics', 'theScore']
 BIG_USD = 1000.0   # a Kalshi fill counts as flow only at $1,000+ at risk (10/30: top 1% of fills on our markets, 44% of dollars; median fill $9)
@@ -92,10 +93,8 @@ def load_sport(sport):
 
 
 def load_closes():
-    p = os.path.join(SD, 'closes.jsonl.gz')
-    if not os.path.exists(p): return {}
     out = {}
-    for r in read_jl([p]):
+    for r in Store(SD).rows():      # missing or damaged = an error, not "no results yet"
         if r.get('outcome') is None or r['market'] not in MARKETS: continue
         out[(r['event_id'], r['market'], float(r['line'] or 0), r['side'])] = (r['outcome'], r.get('push'))
     return out

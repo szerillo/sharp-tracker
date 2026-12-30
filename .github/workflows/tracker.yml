@@ -49,7 +49,8 @@ jobs:
       - name: final scores (ESPN; NHL API / Odds API backup when ESPN has none after 6 hours, 12/3)
         env: {ODDS_API_KEY: '${{ secrets.ODDS_API_KEY }}'}
         run: python3 sharp/results.py
-      - run: python3 sharp/grade.py
+      - name: "grade settled games (12/28: closing prices are saved per game day in data/state/closes/; a missing or damaged one stops the job here, before anything is committed)"
+        run: python3 sharp/grade.py
       - name: season logs (ESPN scores + DK close) for the systems engine
         run: python3 -m sharp.season nfl nhl nba cfb cbb || true
       - name: systems engine (pre-registered rules -> paper fills)
@@ -88,7 +89,7 @@ jobs:
         env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
         run: python3 sharp/audit.py || true
       - name: commit
-        timeout-minutes: 15   # 12/10: normally under 1 min; a hung fetch must not eat the job. 12/20: 12 push retries (run 50590525583 lost all 5: each push uploads the 54 MB closes.jsonl.gz for ~20-30 s and other bot jobs move main meanwhile)
+        timeout-minutes: 15   # 12/10: normally under 1 min; a hung fetch must not eat the job. 12/20: 12 push retries (run 50590525583 lost all 5: each push uploaded the 54 MB closes.jsonl.gz for ~20-30 s and other bot jobs moved main meanwhile; since 12/28 only the days that changed go up, about 1 MB)
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
           timeout 240 git fetch -q --filter=blob:none origin main && python3 sharp/merge_state.py origin/main || true     # 11/7: keep every fill / fire the signals job logged meanwhile

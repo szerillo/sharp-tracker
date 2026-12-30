@@ -130,6 +130,12 @@ def check(O, A, B, res, fields=None):
 
 def main(argv):
     o_path, a_path, b_path = argv[1:4]; path = (argv[4] if len(argv) > 4 else '').replace('\\', '/')
+    if path.startswith('data/state/closes/'):      # 12/28: graded closing prices, one file per day plus an index: their own rules (sharp/closes_store.py)
+        import closes_store
+        try: out = closes_store.merge_file(path, *(open(p, 'rb').read() for p in (o_path, a_path, b_path)))
+        except closes_store.StoreError as e:
+            print(f'[append_merge] {path}: {e}; leaving the conflict', file=sys.stderr); return 1
+        open(a_path, 'wb').write(out); print(f'[append_merge] {path}: rows of both sides kept', file=sys.stderr); return 0
     O, _ = read(o_path); A, gza = read(a_path); B, gzb = read(b_path)
     fields = KEYS.get(path)
     res = merge(O, A, B, fields)

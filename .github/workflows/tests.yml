@@ -42,6 +42,7 @@ jobs:
             !/data/mma/oddsapi_live.jsonl
             !/data/polymarket/_markets.json
             !/data/state/closes.jsonl.gz
+            !/data/state/closes/
             !/data/state/offers_paper.jsonl
             !/data/state/parlays_paper.jsonl
           sparse-checkout-cone-mode: false

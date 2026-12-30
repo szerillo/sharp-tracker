@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Raw-tick roll-off: the repo keeps a rolling KEEP_DAYS window of per-sport tick files (data/<sport>/ticks/*.jsonl.gz) and the Novig
 daily summaries; older files are uploaded to the GitHub release `raw-archive` (one asset per file) and removed from the tree.
-Grading is incremental (closes.jsonl.gz persists), so nothing downstream needs the old raw ticks. Dry run with --dry.
+Grading is incremental (data/state/closes/ persists; no pattern below reaches it), so nothing downstream needs the old raw ticks. Dry run with --dry.
 Needs `gh` and GITHUB_TOKEN (Actions provides both); without them it only reports."""
 import os, sys, glob, subprocess, datetime as dt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))

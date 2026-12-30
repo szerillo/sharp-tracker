@@ -11,7 +11,7 @@ Order of work is strict: **log → test → weight → bet**. Nothing here produ
 |---|---|---|
 | fold the append-only logs into `events` + `ticks` | `sharp/build_db.py` | `data/state/sharp.sqlite` (derived, gitignored), `schedule_cache.json`, `kalshi_markets.json` |
 | results + box scores from statsapi | `sharp/results.py` | `data/state/results.jsonl` |
-| closing-line table (open, close, T-24h/6h/1h, outcome) | `sharp/grade.py` | table `closes`, `data/state/closes.jsonl` (gitignored) |
+| closing-line table (open, close, T-24h/6h/1h, outcome) | `sharp/grade.py` | table `closes`, `data/state/closes/<et_date>.jsonl.gz` + `index.jsonl` (`sharp/closes_store.py`) |
 | bet ledger | `sharp/fills.py` | `data/state/fills.jsonl` |
 | Tests A–D, opener (gated) | `sharp/tests.py` | nothing; read by export |
 | ruler weights (gated ridge fit) | `sharp/weights_fit.py` | `data/state/weights_fitted.json` |
