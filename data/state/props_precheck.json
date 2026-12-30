@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T06:00:50Z",
+ "built": "2026-12-30T07:01:35Z",
  "info_only": true,
  "lines": {
   "t": "2026-12-30T03:18:30Z",
@@ -83,26 +83,6 @@
  },
  "queue": [
   {
-   "event_id": "401910219",
-   "game": "Houston Rockets @ Los Angeles Lakers",
-   "home": "Los Angeles Lakers",
-   "away": "Houston Rockets",
-   "start": "2026-12-30T03:30:00Z",
-   "b2b": {
-    "home": false,
-    "away": false
-   },
-   "favorite": "away",
-   "dog": "home",
-   "spot": "",
-   "lanes": [
-    "nba_reb_under_star_home_or_dog",
-    "nba_threes_under_gap"
-   ],
-   "precheck_at": "2026-12-30T02:00:00Z",
-   "confirm_at": "2026-12-30T02:30:00Z"
-  },
-  {
    "event_id": "401910220",
    "game": "New Orleans Pelicans @ Detroit Pistons",
    "home": "Detroit Pistons",
@@ -121,447 +101,49 @@
    ],
    "precheck_at": "2026-12-30T22:30:00Z",
    "confirm_at": "2026-12-30T23:00:00Z"
+  },
+  {
+   "event_id": "401910221",
+   "game": "Washington Wizards @ Toronto Raptors",
+   "home": "Toronto Raptors",
+   "away": "Washington Wizards",
+   "start": "2026-12-31T00:30:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-30T23:00:00Z",
+   "confirm_at": "2026-12-30T23:30:00Z"
+  },
+  {
+   "event_id": "401910222",
+   "game": "Boston Celtics @ Chicago Bulls",
+   "home": "Chicago Bulls",
+   "away": "Boston Celtics",
+   "start": "2026-12-31T01:00:00Z",
+   "b2b": {
+    "home": true,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-30T23:30:00Z",
+   "confirm_at": "2026-12-31T00:00:00Z"
   }
  ],
  "checks": {
-  "401910217": {
-   "start": "2026-12-30T03:00:00Z",
-   "game": "Brooklyn Nets @ Portland Trail Blazers",
-   "odds_id": "aac71b496263ce2637259cbac589d7bd",
-   "at": "2026-12-30T01:15:27Z",
-   "minutes_before": 114.5,
-   "rows": [
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Trey Murphy III",
-     "team": "away",
-     "market": "player_rebounds",
-     "line": 3.5,
-     "side": "under",
-     "fair": 0.4278,
-     "pin_under": 2.18,
-     "pin_over": 1.63,
-     "pin_age_min": -0.0,
-     "best_book": "FD",
-     "best_price": 2.3,
-     "ev": -1.6,
-     "books": {
-      "FD": 2.3,
-      "DK": 2.14,
-      "Caesars": 2.18
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Day'Ron Sharpe",
-     "team": "away",
-     "market": "player_rebounds",
-     "line": 8.5,
-     "side": "under",
-     "fair": 0.5307,
-     "pin_under": 1.76,
-     "pin_over": 1.99,
-     "pin_age_min": -0.0,
-     "best_book": "FD",
-     "best_price": 1.8,
-     "ev": -4.5,
-     "books": {
-      "FD": 1.8,
-      "Caesars": 1.76
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Deni Avdija",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 7.5,
-     "side": "under",
-     "fair": 0.5529,
-     "pin_under": 1.69,
-     "pin_over": 2.09,
-     "pin_age_min": -0.0,
-     "best_book": "Caesars",
-     "best_price": 1.71,
-     "ev": -5.5,
-     "books": {
-      "Caesars": 1.71
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "fav",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Julius Randle",
-     "team": "away",
-     "market": "player_rebounds",
-     "line": 6.5,
-     "side": "under",
-     "fair": 0.4747,
-     "pin_under": 1.97,
-     "pin_over": 1.78,
-     "pin_age_min": -0.0,
-     "best_book": "DK",
-     "best_price": 1.97,
-     "ev": -6.5,
-     "books": {
-      "FD": 1.94,
-      "DK": 1.97,
-      "Caesars": 1.96
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Danny Wolf",
-     "team": "away",
-     "market": "player_rebounds",
-     "line": 5.5,
-     "side": "under",
-     "fair": 0.5426,
-     "pin_under": 1.72,
-     "pin_over": 2.04,
-     "pin_age_min": -0.0,
-     "best_book": "FD",
-     "best_price": 1.72,
-     "ev": -6.7,
-     "books": {
-      "FD": 1.72,
-      "DK": 1.69,
-      "Caesars": 1.71
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Mikel Brown Jr.",
-     "team": "away",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5,
-     "pin_under": 1.87,
-     "pin_over": 1.87,
-     "pin_age_min": -0.0,
-     "best_book": "DK",
-     "best_price": 1.99,
-     "ev": -0.5,
-     "books": {
-      "FD": 1.87,
-      "DK": 1.99,
-      "Caesars": 1.89
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Danny Wolf",
-     "team": "away",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.5464,
-     "pin_under": 1.71,
-     "pin_over": 2.06,
-     "pin_age_min": -0.0,
-     "best_book": "Caesars",
-     "best_price": 1.81,
-     "ev": -1.1,
-     "books": {
-      "FD": 1.78,
-      "DK": 1.78,
-      "Caesars": 1.81
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Julius Randle",
-     "team": "away",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.5027,
-     "pin_under": 1.86,
-     "pin_over": 1.88,
-     "pin_age_min": -0.0,
-     "best_book": "DK",
-     "best_price": 1.9,
-     "ev": -4.5,
-     "books": {
-      "FD": 1.82,
-      "DK": 1.9,
-      "Caesars": 1.82
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Trey Murphy III",
-     "team": "away",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5385,
-     "pin_under": 1.74,
-     "pin_over": 2.03,
-     "pin_age_min": -0.0,
-     "best_book": "FD",
-     "best_price": 1.76,
-     "ev": -5.2,
-     "books": {
-      "FD": 1.76,
-      "DK": 1.76,
-      "Caesars": 1.76
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Egor Demin",
-     "team": "away",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.4278,
-     "pin_under": 2.18,
-     "pin_over": 1.63,
-     "pin_age_min": -0.0,
-     "best_book": "Caesars",
-     "best_price": 2.15,
-     "ev": -8.0,
-     "books": {
-      "FD": 2.12,
-      "DK": 2.11,
-      "Caesars": 2.15
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    }
-   ],
-   "note": ""
-  },
-  "401910218": {
-   "start": "2026-12-30T03:00:00Z",
-   "game": "Philadelphia 76ers @ Sacramento Kings",
-   "odds_id": "c8bd3a929fd86a39fe412323fdc811af",
-   "at": "2026-12-30T01:15:27Z",
-   "minutes_before": 114.5,
-   "rows": [
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Precious Achiuwa",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 7.5,
-     "side": "under",
-     "fair": 0.5833,
-     "pin_under": 1.6,
-     "pin_over": 2.24,
-     "pin_age_min": 1.2,
-     "best_book": "FD",
-     "best_price": 1.67,
-     "ev": -2.6,
-     "books": {
-      "FD": 1.67
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Domantas Sabonis",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 12.5,
-     "side": "under",
-     "fair": 0.5491,
-     "pin_under": 1.7,
-     "pin_over": 2.07,
-     "pin_age_min": 1.2,
-     "best_book": "DK",
-     "best_price": 1.77,
-     "ev": -2.8,
-     "books": {
-      "DK": 1.77,
-      "Caesars": 1.72
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "De'Andre Hunter",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.528,
-     "pin_under": 1.77,
-     "pin_over": 1.98,
-     "pin_age_min": 1.2,
-     "best_book": "DK",
-     "best_price": 1.81,
-     "ev": -4.4,
-     "books": {
-      "DK": 1.81,
-      "Caesars": 1.81,
-      "FD": 1.8
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Darius Acuff Jr.",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 3.5,
-     "side": "under",
-     "fair": 0.5722,
-     "pin_under": 1.63,
-     "pin_over": 2.18,
-     "pin_age_min": 1.2,
-     "best_book": "Caesars",
-     "best_price": 1.54,
-     "ev": -11.9,
-     "books": {
-      "Caesars": 1.54,
-      "FD": 1.54
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Zach LaVine",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5319,
-     "pin_under": 1.76,
-     "pin_over": 2.0,
-     "pin_age_min": 1.2,
-     "best_book": "FD",
-     "best_price": 1.78,
-     "ev": -5.3,
-     "books": {
-      "DK": 1.75,
-      "Caesars": 1.77,
-      "FD": 1.78
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "De'Andre Hunter",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.472,
-     "pin_under": 1.98,
-     "pin_over": 1.77,
-     "pin_age_min": 1.2,
-     "best_book": "FD",
-     "best_price": 1.98,
-     "ev": -6.5,
-     "books": {
-      "DK": 1.95,
-      "Caesars": 1.97,
-      "FD": 1.98
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Darius Acuff Jr.",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.4734,
-     "pin_under": 1.98,
-     "pin_over": 1.78,
-     "pin_age_min": 1.2,
-     "best_book": "DK",
-     "best_price": 1.93,
-     "ev": -8.6,
-     "books": {
-      "DK": 1.93,
-      "Caesars": 1.93,
-      "FD": 1.9
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "star",
-     "favdog": "dog",
-     "rest": "rested"
-    }
-   ],
-   "note": ""
-  },
   "401910219": {
    "start": "2026-12-30T03:30:00Z",
    "game": "Houston Rockets @ Los Angeles Lakers",
