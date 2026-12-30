@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:54:09Z",
+ "built": "2026-12-30T02:58:09Z",
  "record": {
   "n": 234,
   "won": 109,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 118,
+   "n": 120,
    "avg": -0.11,
    "positive": 0
   },
   "clv": {
-   "n": 177,
-   "avg": 1.45,
-   "beat": 162,
+   "n": 179,
+   "avg": 1.47,
+   "beat": 164,
    "by_rule": {
     "anytime td": {
      "n": 65,
@@ -72,16 +72,16 @@
      "moved_ok": false
     },
     "threes under": {
-     "n": 48,
-     "avg": 1.75,
-     "beat": 41,
+     "n": 50,
+     "avg": 1.79,
+     "beat": 43,
      "moved_n": 19,
      "moved_avg": 0.31,
      "moved_ok": true
     }
    },
    "moved_n": 45,
-   "flat_n": 132,
+   "flat_n": 134,
    "moved_avg": 0.51,
    "moved_ok": true
   }
@@ -589,9 +589,9 @@
    "book_ts": "2026-12-30T02:28:02Z",
    "flagged": "2026-12-30T02:28:09Z",
    "recheck": {
-    "t": "2026-12-30T02:54:09Z",
-    "at": "9:54",
-    "mb": 15.8,
+    "t": "2026-12-30T02:58:09Z",
+    "at": "9:58",
+    "mb": 11.8,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -658,13 +658,103 @@
      "price": 1.99,
      "ev": 3.2,
      "ev_strict": 3.2
+    },
+    {
+     "t": "2026-12-30T02:58:09Z",
+     "at": "9:58",
+     "mb": 11.8,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "strict-fair EV 3.2% below 4% (threes)",
+     "fair": 0.5187,
+     "book": "DK",
+     "price": 1.99,
+     "ev": 3.2,
+     "ev_strict": 3.2
     }
    ],
-   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:50 / 9:54: gone / gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
+   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:50 / 9:58: gone / gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
+   "close_ts": "2026-12-30T02:58:09Z",
+   "close_line": 1.5,
+   "close_fair": 0.5187,
+   "clv": 2.37,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
    "size_u": 0.5,
+   "start_odds": "2026-12-30T03:10:00Z",
+   "start_espn": "2026-12-30T03:00:00Z"
+  },
+  {
+   "key": "c8bd3a929fd86a39fe412323fdc811af|player_threes|LeBron James|1.5",
+   "sport": "nba",
+   "odds_id": "c8bd3a929fd86a39fe412323fdc811af",
+   "espn": "401910218",
+   "game": "Philadelphia 76ers @ Sacramento Kings",
+   "favdog": "fav",
+   "start": "2026-12-30T03:00:00Z",
+   "market": "player_threes",
+   "player": "LeBron James",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.29,
+   "fair": 0.4681,
+   "ev": 7.2,
+   "pin_under": 2.0,
+   "pin_over": 1.76,
+   "book_over": 1.58,
+   "fair_power": 0.4647,
+   "book_fair": 0.4083,
+   "fair_gap": 6.0,
+   "ev_strict": 6.4,
+   "pin_ts": "2026-12-30T02:57:59Z",
+   "book_ts": "2026-12-30T02:58:04Z",
+   "flagged": "2026-12-30T02:58:09Z",
+   "recheck": {
+    "t": "2026-12-30T02:58:09Z",
+    "at": "9:58",
+    "mb": 11.8,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4681,
+    "book": "DK",
+    "price": 2.29,
+    "ev": 7.2,
+    "ev_strict": 6.4
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-30T02:58:09Z",
+     "at": "9:58",
+     "mb": 11.8,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4681,
+     "book": "DK",
+     "price": 2.29,
+     "ev": 7.2,
+     "ev_strict": 6.4
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "close_ts": "2026-12-30T02:58:09Z",
+   "close_line": 1.5,
+   "close_fair": 0.4681,
+   "clv": 3.14,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
+   "lane": "nba_threes_under_gap_fav_paper",
+   "tier": "paper",
+   "live": false,
+   "paper_only": true,
    "start_odds": "2026-12-30T03:10:00Z",
    "start_espn": "2026-12-30T03:00:00Z"
   },
@@ -939,24 +1029,32 @@
      "fair": 0.4681,
      "price": 2.17,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-30T02:58:09Z",
+     "mb": 41.8,
+     "fair": 0.4681,
+     "price": 2.17,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 28 of 100 (lane +1.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-30T02:54:09Z",
-    "at": "9:54",
-    "mb": 45.8,
+    "t": "2026-12-30T02:58:09Z",
+    "at": "9:58",
+    "mb": 41.8,
     "kind": "recheck",
-    "state": "gone",
+    "state": "stale",
     "ok": false,
-    "why": "EV 1.6% below 2%",
+    "why": "Pinnacle quote 11.7 min old (needs <= 10)",
     "fair": 0.4681,
     "book": "DK",
     "price": 2.17,
     "ev": 1.6,
-    "pin_age_min": 7.7
+    "pin_age_min": 11.7,
+    "kept": "kept edge gone from 9:54"
    },
    "rechecks": [
     {
@@ -985,12 +1083,27 @@
      "price": 2.05,
      "ev": -4.0,
      "pin_age_min": 3.7
+    },
+    {
+     "t": "2026-12-30T02:58:09Z",
+     "at": "9:58",
+     "mb": 41.8,
+     "kind": "recheck",
+     "state": "stale",
+     "ok": false,
+     "why": "Pinnacle quote 11.7 min old (needs <= 10)",
+     "fair": 0.4681,
+     "book": "DK",
+     "price": 2.17,
+     "ev": 1.6,
+     "pin_age_min": 11.7,
+     "kept": "kept edge gone from 9:54"
     }
    ],
-   "recheck_text": "Edge rechecked 9:50 / 9:54: gone / gone (EV 1.6% below 2%)",
+   "recheck_text": "Edge rechecked 9:50 / 9:58: gone / Pinnacle quote stale (kept gone) (Pinnacle quote 11.7 min old (needs <= 10))",
    "espn": "401910219",
    "close_fair": 0.4681,
-   "close_mb": 45.8,
+   "close_mb": 41.8,
    "clv": 1.15,
    "beat_fair": 0.0,
    "start_odds": "2026-12-30T03:40:00Z",
