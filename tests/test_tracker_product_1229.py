@@ -1,6 +1,6 @@
 """12/29 (Sean, four calls on the tracker):
   C. "The public bet [to] I would put +3 instead of +6": the board's BET TO = the flag price + 3 points, never past -250. Advice text
-     only; the placer's order limits mirrored in portal/act_now.js (PROP_SLACK, DK_SLACK, EXPERT_SLACK) are not changed.
+     only; the placer's order limits mirrored in portal/act_now.js (PROP_SLACK, EXPERT_SLACK) are not changed by it (PROP_SLACK went 5 to 3 cents later on 12/29, Sean).
   D. "NHL Sharp we havent been betting but want to see it with all mains on tracker": NHL sharp A stays TRACKED (size 0, never bet,
      alerts off) and is listed in MAIN_TRACKED so the page shows it beside the bet lanes with its own record.
   E. "bet back fine moving to paper yeah": college basketball bet back is a PAPER lane; its whole history is out of the record.
@@ -81,7 +81,7 @@ class BetTo(unittest.TestCase):
         self.assertIn('const BET_TO_PTS = 0.03;', a); self.assertIn('const BET_TO_PTS = 0.03, BET_TO_CEIL = 0.714;', b); self.assertEqual(BF.BET_TO_PTS, 0.03)
 
     def test_the_placers_order_limits_are_not_touched(self):
-        self.assertIn('const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.05, DK_SLACK = 0.06;', read('portal', 'act_now.js'))
+        self.assertIn('const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.03;', read('portal', 'act_now.js'))
 
     def test_the_page_says_bet_to(self):
         s = read('index.html'); self.assertIn('bet to <b>${toAm(cap)}</b>', s); self.assertNotIn('good to <b>', s)

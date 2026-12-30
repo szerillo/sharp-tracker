@@ -91,7 +91,7 @@ class Board(unittest.TestCase):
         r = dict(id='s:x', src='system', cat='system A', rule=TAG, sport='nhl', event_id='1', game='NJ @ UTA', start='2026-12-30T02:00:00Z', market='spread', side='home', line=-1.5,
                  price=.296, venue='Novig', size=.25, board_status='bet', either=dict(ml=dict(price=.555), note='N'))
         o = subprocess.run(['node', '-e', js, os.path.join(ROOT, 'portal', 'act_now.js'), json.dumps(r)], capture_output=True, text=True); self.assertEqual(o.returncode, 0, o.stderr)
-        self.assertEqual(json.loads(o.stdout), [['UTA moneyline or UTA -1.5 (pick one)', 'N', .296]])
+        self.assertEqual(json.loads(o.stdout), [['UTA moneyline or UTA -1.5 (pick one)', 'N', .326]])   # public bet-to = the flag price + 3 points (Sean 12/29)
 
 
     def test_after_we_bet_it_is_no_longer_a_choice(self):      # Sean's private page: tools/betting/tracker_private.py settled the row

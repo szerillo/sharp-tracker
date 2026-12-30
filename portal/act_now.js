@@ -34,7 +34,7 @@
   const EXPERT_NAME = ((typeof globalThis !== 'undefined' ? globalThis : root).TRACKER_PRIVATE || {}).experts || {};     // 12/26: handle -> name, set only by the private copy of this page on Sean's Mac
   const TAILED = new Set(Object.keys(EXPERT_NAME));
   const EXPERT_FRESH_MIN = 30;       // the expert job tails a pick within minutes; after this it has placed it or reported NOT PLACED
-  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.05, DK_SLACK = 0.06;   // tools/betting/fill_rules.py (the placer's ORDER limits; not changed 12/29)
+  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.03;   // tools/betting/fill_rules.py + prop_price_limits.json (12/29, Sean: 3 cents on every prop lane, DK too; a lane that gets its own number there needs it here)
   // 12/29 (Sean: "The public bet [to] I would put +3 instead of +6"): the BET TO shown on every public row = the flag price + 3 points of
   // price, never past -250; a flag already past -250 shows itself. Advice text only: it gates no order. Same numbers as
   // portal/book_filter.js and, once installed, bet_pings.good_to (the ping's Max) and action_api_log.BETTO_PTS (the Action note).
@@ -228,7 +228,7 @@
   const amOf = p => { if (p == null || !(p > 0 && p < 1)) return '—'; const a = p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p); return (a > 0 ? '+' : '') + a; };
   const probOfAm = a => { a = +a; return a < 0 ? -a / (-a + 100) : 100 / (a + 100); };
   const DK_NAMES = ['dk', 'draftkings', 'draft kings', 'dk ny'], r4 = x => Math.round(x * 1e4) / 1e4;
-  const propCap = (dec, book, league) => Math.min(r4(r4(1 / dec) + ((DK_NAMES.includes(String(book || '').trim().toLowerCase()) && ['nhl', 'nfl'].includes(String(league).toLowerCase())) ? DK_SLACK : PROP_SLACK)), HARD_CEILING);
+  const propCap = dec => Math.min(r4(r4(1 / dec) + PROP_SLACK), HARD_CEILING);
   const expertCap = posted => Math.round(Math.min(HARD_CEILING, probOfAm(posted) + EXPERT_SLACK) * 1e4) / 1e4;
   // 12/23 (Sean): the tracker re-checks each open prop row's edge bar on every scan in its final hour (sharp/props_recheck.py). The
   // auto-placer refuses a row whose latest verdict is 'edge gone' or unreadable (tools/betting/autobet_scope.py), so the board does too.

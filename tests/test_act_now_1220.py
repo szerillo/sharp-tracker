@@ -48,7 +48,7 @@ const M = AN.build(I); const C = AN.context(I.PL, null, true);
 const v = {}; for (const r of I.BL.rows) v[r.id] = AN.verdict(r, C, I.now);
 const nb = {}; for (const [f, o] of Object.entries(M.notbet)) for (const g of Object.values(o)) for (const x of g.rows) nb[x.id] = x.reason;
 console.log(JSON.stringify({act: Object.fromEntries(Object.entries(M.act).map(([k, L]) => [k, L.map(x => ({id: x.id, cap: x.cap, soft: x.soft}))])),
-  held: M.held.map(x => x.id), skipped: M.skipped.map(x => x.id), notbet: nb, v, n: M.n, cap: AN.expertCap(-110), pcap: AN.propCap(2.15, 'DK', 'nba')}));
+  held: M.held.map(x => x.id), skipped: M.skipped.map(x => x.id), notbet: nb, v, n: M.n, cap: AN.expertCap(-110), pcap: AN.propCap(2.15, 'DK', 'nhl')}));
 """
 
 
@@ -95,7 +95,7 @@ class ActNow(unittest.TestCase):
     def test_caps_follow_fill_rules(self):
         o = self.run_js()
         self.assertAlmostEqual(o['cap'], round(110 / 210 + 0.03, 4))                 # expert: posted + 3 cents
-        self.assertAlmostEqual(o['pcap'], round(1 / 2.15 + 0.05, 4))                 # prop: book + 5 points (PROP_SLACK)
+        self.assertAlmostEqual(o['pcap'], round(1 / 2.15 + 0.03, 4))                 # prop: book + 3 points (PROP_SLACK; Sean 12/29)
         self.assertEqual(o['act']['systems'][0]['cap'], 0.5325)                      # 12/29 (Sean): game rows: bet to = the flag price + 3 points (was the flag price itself)
 
     def test_placed_bet_hides_only_its_own_row(self):
