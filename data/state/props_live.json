@@ -1,5 +1,5 @@
 {
- "built": "2026-12-30T02:46:09Z",
+ "built": "2026-12-30T02:50:09Z",
  "record": {
   "n": 234,
   "won": 109,
@@ -589,9 +589,9 @@
    "book_ts": "2026-12-30T02:28:02Z",
    "flagged": "2026-12-30T02:28:09Z",
    "recheck": {
-    "t": "2026-12-30T02:46:09Z",
-    "at": "9:46",
-    "mb": 23.8,
+    "t": "2026-12-30T02:50:09Z",
+    "at": "9:50",
+    "mb": 19.8,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -644,9 +644,23 @@
      "price": 1.99,
      "ev": 3.2,
      "ev_strict": 3.2
+    },
+    {
+     "t": "2026-12-30T02:50:09Z",
+     "at": "9:50",
+     "mb": 19.8,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "strict-fair EV 3.2% below 4% (threes)",
+     "fair": 0.5187,
+     "book": "DK",
+     "price": 1.99,
+     "ev": 3.2,
+     "ev_strict": 3.2
     }
    ],
-   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:46: gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
+   "recheck_text": "Edge rechecked 9:32 / 9:40 / 9:50: gone / gone / gone (strict-fair EV 3.2% below 4% (threes))",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
@@ -911,23 +925,31 @@
      "fair": 0.4681,
      "price": 2.19,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-30T02:50:09Z",
+     "mb": 49.8,
+     "fair": 0.4681,
+     "price": 2.05,
+     "book": "Caesars"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 28 of 100 (lane +1.59u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-30T02:46:09Z",
-    "at": "9:46",
-    "mb": 53.8,
-    "kind": "flag",
-    "state": "pass",
-    "ok": true,
-    "why": null,
+    "t": "2026-12-30T02:50:09Z",
+    "at": "9:50",
+    "mb": 49.8,
+    "kind": "recheck",
+    "state": "gone",
+    "ok": false,
+    "why": "EV -4.0% below 2%",
     "fair": 0.4681,
-    "book": "DK",
-    "price": 2.19,
-    "ev": 2.5
+    "book": "Caesars",
+    "price": 2.05,
+    "ev": -4.0,
+    "pin_age_min": 3.7
    },
    "rechecks": [
     {
@@ -942,10 +964,28 @@
      "book": "DK",
      "price": 2.19,
      "ev": 2.5
+    },
+    {
+     "t": "2026-12-30T02:50:09Z",
+     "at": "9:50",
+     "mb": 49.8,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -4.0% below 2%",
+     "fair": 0.4681,
+     "book": "Caesars",
+     "price": 2.05,
+     "ev": -4.0,
+     "pin_age_min": 3.7
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 9:50: gone (EV -4.0% below 2%)",
    "espn": "401910219",
+   "close_fair": 0.4681,
+   "close_mb": 49.8,
+   "clv": 1.15,
+   "beat_fair": 0.0,
    "start_odds": "2026-12-30T03:40:00Z",
    "start_espn": "2026-12-30T03:30:00Z"
   }
