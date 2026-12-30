@@ -1,17 +1,16 @@
 {
  "job": "prices-nfl",
- "built": "2026-12-30T20:30:18Z",
+ "built": "2026-12-30T20:38:07Z",
  "sources": {
   "ESPN": {
-   "requests": 11,
-   "failed": 1,
-   "share": 0.091,
+   "requests": 10,
+   "failed": 0,
+   "share": 0.0,
    "failing": false,
    "outcomes": {
-    "ok": 10,
-    "error": 1
+    "ok": 10
    },
-   "last_ok": "2026-12-30T20:30:18Z",
+   "last_ok": "2026-12-30T20:38:07Z",
    "stale_since": null
   },
   "Pinnacle": {
@@ -22,7 +21,7 @@
    "outcomes": {
     "ok": 2
    },
-   "last_ok": "2026-12-30T20:30:18Z",
+   "last_ok": "2026-12-30T20:38:07Z",
    "stale_since": null
   },
   "Action Network": {
@@ -33,7 +32,7 @@
    "outcomes": {
     "ok": 9
    },
-   "last_ok": "2026-12-30T20:30:18Z",
+   "last_ok": "2026-12-30T20:38:07Z",
    "stale_since": null
   }
  },
