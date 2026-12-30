@@ -1,44 +1,6 @@
 {
- "built": "2026-12-30T07:18:23Z",
+ "built": "2026-12-30T07:33:18Z",
  "rows": [
-  {
-   "cond": "0x01c46aa1d9ee4a0642678d31baa5d50b14000000000000000000000000000000",
-   "slug": "nba-hou-lal-2026-12-29",
-   "title": "Rockets vs. Lakers",
-   "mtype": "total",
-   "start": "2026-12-30T03:30:00Z",
-   "bet": "Under 223.5",
-   "side": "Under",
-   "flagged": "2026-12-29T07:13:10Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 110,
-   "paid": 0.42,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-hou-lal-2026-12-29",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910219",
-   "sport": "nba",
-   "league": null,
-   "away": "HOU",
-   "home": "LAL",
-   "away_name": "Houston Rockets",
-   "home_name": "Los Angeles Lakers",
-   "game_start": "2026-12-30T03:30Z",
-   "side_std": "under",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0x0202ee56adf7baf86b8d767f54bc141302000300000000000000000000000200",
    "slug": "epl-ful-ars-2026-12-30",
@@ -84,7 +46,7 @@
      "Kalshi": 0.6659,
      "FD": 0.6774
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -171,7 +133,7 @@
      "FD": 0.4762,
      "Kalshi": 0.4774
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -219,7 +181,7 @@
      "FD": 0.431,
      "DK": 0.4348
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -268,7 +230,7 @@
      "DK": 0.6296,
      "Caesars": 0.6296
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -392,7 +354,7 @@
      "Novig": 0.6171,
      "Kalshi": 0.6267
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -441,7 +403,7 @@
      "DK": 0.5238,
      "Novig": 0.5275
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
   },
@@ -491,53 +453,9 @@
      "Novig": 0.7507,
      "Kalshi": 0.7535
     },
-    "age_min": 225.9,
+    "age_min": 240.8,
     "stale": true
    }
-  },
-  {
-   "cond": "0x018f78f3eec9570048b4717d27c892f023000000000000000000000000000000",
-   "slug": "nba-hou-lal-2026-12-29",
-   "title": "Rockets vs. Lakers",
-   "mtype": "ml",
-   "start": "2026-12-30T03:30:00Z",
-   "bet": "Rockets ML",
-   "side": "Rockets",
-   "flagged": "2026-12-28T07:19:08Z",
-   "why": "3 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 3,
-   "best_rank": 93,
-   "usd": 660,
-   "paid": 0.52,
-   "ask": null,
-   "status": "other side",
-   "link": "https://polymarket.us/event/nba-hou-lal-2026-12-29",
-   "other": {
-    "n_accounts": 2,
-    "best_rank": 42,
-    "usd": 45307,
-    "first": "2026-12-29T18:29:55Z"
-   },
-   "exit_bid": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910219",
-   "sport": "nba",
-   "league": null,
-   "away": "HOU",
-   "home": "LAL",
-   "away_name": "Houston Rockets",
-   "home_name": "Los Angeles Lakers",
-   "game_start": "2026-12-30T03:30Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": 0.5205,
-   "inside_fair": null,
-   "books": null
   },
   {
    "cond": "0x026fb7ea998a34a45515bcf98b22ce5669000300000000000000000000000000",
@@ -760,11 +678,25 @@
     "usd": 131
    }
   },
+  "401911563|total": {
+   "over": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 102
+   }
+  },
   "401917391|ml": {
    "home": {
     "n": 1,
     "best_rank": 104,
     "usd": 128
+   }
+  },
+  "401905605|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 162
    }
   },
   "401879188|total": {
