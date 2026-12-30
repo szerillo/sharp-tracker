@@ -126,7 +126,7 @@ class Lane(unittest.TestCase):
         page = open(os.path.join(ROOT, 'index.html')).read(); act = open(os.path.join(ROOT, 'portal', 'act_now.js')).read()
         for f in (page, act):
             for t in CH.TAGS: self.assertIn(f"{t}: 'NFL cold: home team vs a visitor not used to it", f)
-        self.assertIn('portal/act_now.js?v=1230', page)
+        self.assertRegex(page, r'portal/act_now\.js\?v=[0-9a-f]{8}"')
 
 
 class Logger(unittest.TestCase):
