@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.di
 from sharp import norm as N, fair as F, constants as C, season as SEA, fills as FI
 from sharp import roofs as RF   # 12/16: stadium roof table for the wind rules (Duet 12.3)
 from sharp import wind_verdict as WV   # 12/17: Bet Labs verdicts for played wind games (records)
+from sharp import either_bet as EB     # 12/29 (Sean): one row, moneyline or puck line
 
 ROOT = os.path.abspath(os.path.join(HERE, '..')); SD = os.path.join(ROOT, 'data', 'state'); DB = os.path.join(SD, 'sharp.sqlite')
 FIRED = os.path.join(SD, 'system_fired.json'); VIEW = os.path.join(SD, 'system_fires.json'); WX = os.path.join(ROOT, 'data', 'nfl', 'weather', 'weather.jsonl')
@@ -187,7 +188,7 @@ DESC = {'wind1014': 'NFL outdoor: the game is on Sean\'s Bet Labs screen "NFL Wi
         'cfb_homefav_7510_under': 'CFB home favourite of 7.5 to 10: under (mined 11/5)',
         'mlb_road_over_under': 'MLB road team whose games have gone over 60%+ this season (15+ games): under (mined 11/5; fires in season)',
         'xch_homedog_fade': 'Novig home side two-sided at 20-35c inside T-90m: take the road side on Novig', 'nba_momentum': 'NBA exchange mid moved 3c+ since T-6h: continuation at that exchange',
-        'nhl_pl_fav_gap': "NHL favorite -1.5 when the OPPONENT's win% is 22+ points higher than the favorite's (market rates the favorite above its record)", 'nhl_pl_fav_strong_opp': 'NHL favorite -1.5 when the opponent wins 66%+',
+        'nhl_pl_fav_gap': "NHL favorite -1.5 when the OPPONENT's win% is 22+ points higher than the favorite's (market rates the favorite above its record)", 'nhl_pl_fav_strong_opp': 'NHL favorite when the opponent wins 66%+: moneyline or -1.5, one bet',
         'nhl_pl_dog_bigml': 'NHL dog +1.5 when the dog ML is +181 to +196', 'nba_1h_under_hot_over': 'NBA 1H under when the visitor has gone over 71%+ of the time',
         'nhl_early_home_fav_qual': 'NHL home favorite, game 24 or earlier, vs an opponent winning 51%+: moneyline', 'nba_under_good_home_over': 'NBA under: home team over 58%+, home 1-2 days off, visitor 1-3, total down 1.5+ from open (11/6: was 0.5+)', 'nba_under_good_home_over_small': 'Same NBA under spot with the total down only 0.5-1.0 from open: tier A from 11/25, as on Sean\'s screen (which starts at a 0.5 drop); paper 11/6 to 11/25',
         'cfb_road_dog_low_total': 'CFB conference game, road dog of 7+ with a total of 48 or less: road spread',
@@ -1410,6 +1411,16 @@ def late_rules(conn, fired, fires_now, view_games):
                     break
 
 
+def either_now(eq, f, team, g):
+    """12/29 (Sean): the same team's moneyline next to the puck line. The first readable price is kept on the ledger fill. Never stops the board."""
+    try:
+        q = EB.quote(eq, f['side'], team, NOW_S, F.best_price)
+        f['either'] = EB.view(f, q, g.get('home_name' if f['side'] == 'home' else 'away_name') or team)
+        rows = FI.load()
+        if any(r.get('fill_id') == f['fill_id'] and EB.on_fill(r, q) for r in rows): FI.save(rows)
+    except Exception as e: print(f"::warning::moneyline choice not read for {f.get('fill_id')}: {type(e).__name__}: {e} (the puck-line row is unchanged)")
+
+
 def refresh_fills(conn, g):
     """Current best price, ladder and bet-to number for each live fill on a game (board columns Price / Bet to)."""
     g['fills'] = [f for f in g.get('fills', []) if not f.get('void')]
@@ -1421,6 +1432,7 @@ def refresh_fills(conn, g):
             try: best = F.best_price(eq, f['market'], f['line'], f['side'], NOW_S, part)
             except Exception: best = []
             f['now'] = dict(venue=best[0]['venue'], price=N.prob_to_american(best[0]['cost'])) if best else None
+            if f.get('tag') in EB.RULES and f['market'] == 'spread' and N.parse_ts(g['start_utc']) > NOW: either_now(eq, f, part, g)
             if f['market'] != 'ml' and not f['market'].endswith('_ml') and f.get('line') is not None and not (g.get('sport') in ('nhl', 'mlb') and f['market'].endswith('spread')):   # puck / run lines: a different number is a different bet
                 f['ladder'], f['bet_to'] = alt_lines(eq, f, part)
                 try: f['key_best'] = key_pick(f, f['ladder'], g.get('sport'),      # 12/20 [key numbers]: NFL only, else None

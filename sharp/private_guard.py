@@ -8,7 +8,7 @@ Messages name the field or the file, never a value (job logs are public)."""
 import json, os, re, sys
 
 FILES = ('data/state/placed.jsonl', 'data/state/placer_outcomes.jsonl', 'data/state/expert_agree.json', 'data/experts', 'data/state/exchange_fills.jsonl', 'sharp/exchange_fills.py', 'tests/fixtures/placed_1208_held.jsonl')
-ROW_KEYS = ('holding', 'order', 'contracts', 'cost', 'requested_cost', 'to_win', 'placed', 'fill', 'topup', 'leg_orders')
+ROW_KEYS = ('holding', 'bet_on', 'order', 'contracts', 'cost', 'requested_cost', 'to_win', 'placed', 'fill', 'topup', 'leg_orders')
 WORDS = 'we hold this'
 
 

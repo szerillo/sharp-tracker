@@ -23,6 +23,7 @@ from sharp import roofs as RF        # 12/16: stadium roof table (wind fills on 
 from sharp import wind_verdict as WV  # 12/17: Bet Labs verdicts for played wind games
 from sharp import kalshi_flow as KFL   # 12/24: a logged row's side in today's schedule (as_scheduled)
 from sharp import kalshi_fade as KF    # 12/19: Kalshi fade PAPER lane (bets the side a Kalshi move against took)
+from sharp import either_bet as EB     # 12/29 (Sean): one row, moneyline or puck line
 from sharp import probe_lanes as PB    # 12/29 (Sean): small NBA test lanes: fade the momentum rule; follow Kalshi moves (paper)
 SD = os.path.join(ROOT, 'data', 'state'); OUT = os.path.join(SD, 'bet_log.json')
 SPORTS = ('nfl', 'nba', 'nhl', 'cfb', 'cbb', 'soccer', 'mlb', 'wnba', 'mma', 'tennis')
@@ -492,10 +493,11 @@ def main():
     lp_path = os.path.join(SD, 'lapsed_fills.json')
     try: LAPSED = json.load(open(lp_path))
     except Exception: LAPSED = {}
-    lap_now, live_now = set(), set()
+    lap_now, live_now = set(), set(); EITHER = {}
     for g_ in SF_.get('games', []):
         for f_ in g_.get('fills', []):
             if f_.get('fill_id'): (lap_now if f_.get('lapsed') else live_now).add(f_['fill_id'])
+            if f_.get('fill_id') and f_.get('either'): EITHER[f_['fill_id']] = f_['either']
     bets = []
     # ---- systems
     for l in open(os.path.join(SD, 'fills.jsonl')):
@@ -514,6 +516,7 @@ def main():
             elif r['fill_id'] in live_now: LAPSED.pop(r['fill_id'], None)
         bets.append(dict(id='s:' + r['fill_id'], src='system', cat=cat, rule=tag, sport=e.get('sport'), event_id=r['event_id'], game=gname(e),
                          start=r['start_utc'], market=r['market'], side=r['side'], line=r.get('line'), flagged=r['ts_utc'], venue=r['venue'], price=r['implied'], won=won, fair_at_flag=r.get('fair_at_fill')))
+        if tag in EB.RULES and r['market'] == 'spread': bets[-1]['either'] = EB.for_row(r, EITHER.get(r['fill_id']))      # 12/29: the moneyline, on the same row
     # ---- Polymarket sharp-account flags
     import sharp.sharp_live as SL
     # 12/18 (Sean OK, research/process/SHARP_BACKFILL_2026-12-18.md): titles from the MERGED cache (archive parts + hot file). Reading only the
@@ -943,6 +946,7 @@ def main():
             if b.get(k) is None and o.get(k) is not None: b[k] = o[k]
         if b.get('ctx') is None and b['event_id'] and b['side'] and 0 <= (NOW - ts(b['flagged'])).total_seconds() <= 3600: b['ctx'] = ctx(b)
         if is_prop_market(b.get('market')): b['ctx'] = prop_ctx(b.get('ctx'))   # 12/19: also cleans ctx carried from older builds
+        if b.get('either') and b['either'].get('read_at') is None and isinstance(o.get('either'), dict): b['either'] = EB.for_row({'ml_alt': b['either']['ml'] if b['either']['ml'].get('price') is not None else o['either'].get('ml')}, None, o['either'])      # off the board now: keep the last prices and note
     # 12/19 (Sean): Kalshi fade PAPER lane: a row whose ctx just read 'Kalshi move against' (within its first hour, the same snap as above)
     # adds a paper row on the side Kalshi moved toward at the Kalshi ask from flow_live.json. One per game + Kalshi market + side.
     try:
@@ -1121,6 +1125,8 @@ def main():
     # units_1u is None wherever units is None (excluded / lapsed / conflict rows stay out of every record).
     for b in out.get('rows') or []:
         b['units_1u'] = units(b.get('price'), b.get('won'), 1.0) if b.get('units') is not None else None
+        EB.grade(b, units)      # 12/29: moneyline and puck line, both results
+    out['either_records'] = EB.records(out.get('rows') or [])
     out['probe_lanes'] = PB.summary(out.get('rows') or [], units)      # 12/29: each test lane's record from its first flag under this rule
     PV.check_board(out)        # 12/26: stops the build, and so the commit, if a private field ever comes back
     json.dump(out, open(OUT, 'w'), separators=(',', ':'), default=str)

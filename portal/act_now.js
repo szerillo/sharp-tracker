@@ -179,7 +179,12 @@
   const SIDEW = {home: 'home', away: 'away', over: 'Over', under: 'Under'};
   const PER = {'1h': '1H ', '1q': '1Q ', '1p': '1st period ', '2h': '2H ', '3p': '3rd period '};
   function teamOf(r, side) { const g = String(r.game || ''); const [a, h] = g.split(' @ '); return side === 'home' ? (h || 'home') : side === 'away' ? (a || 'away') : side; }
+  // 12/29 (Sean): one row that offers a choice (sharp/either_bet.py): the same team's moneyline OR its puck line, never both
+  const eitherOf = r => r && !r.bet_on && !r.holding && r.either && typeof r.either === 'object' && r.either.ml ? r.either : null;
   function betWords(r) {
+    if (r.bet_on === 'ml') return `${teamOf(r, r.side)} moneyline`;
+    if (r.either && r.holding && !r.bet_on) return `${teamOf(r, r.side)} moneyline or ${r.line} (we hold one of the two; record not finished)`;
+    if (eitherOf(r)) return `${teamOf(r, r.side)} moneyline or ${teamOf(r, r.side)} ${r.line} (pick one)`;
     if (r.bet) { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(r.bet); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : String(r.bet); }
     const mk = String(r.market || ''), pm = /^(1h|1q|1p|2h|3p)_(.*)$/.exec(mk), per = pm ? PER[pm[1]] : '', base = pm ? pm[2] : mk;
     const ln = r.line == null ? '' : ` ${+r.line > 0 && base === 'spread' ? '+' : ''}${r.line}`;
@@ -242,7 +247,7 @@
       if (String(r.id || '').startsWith('pr:')) seenProp.add(String(r.id).slice(3));
       const isPlaced = a.verdict === 'HELD' || placedMatch.has(id) || (id.startsWith('pr:') && placedMatch.has(id.slice(3))) || (pkey(r) && placedPos.has(pkey(r)));
       const item = {id, r, a, fam, start: r.start, sport: r.sport, game: r.game, ev: r.event_id, side: r.side, bet: betWords(r), size: +r.size || 0,
-                    price: r.price, venue: r.venue, soft: a.soft, hard: a.hard};
+                    price: r.price, venue: r.venue, soft: a.soft, hard: a.hard, either: eitherOf(r)};
       if (isPlaced) { held.push(Object.assign(item, {reason: 'already placed'})); continue; }
       if (a.verdict === 'BET') {
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
@@ -331,6 +336,6 @@
     return best;
   }
 
-  const api = {watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
+  const api = {eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
 })(typeof window !== 'undefined' ? window : this);

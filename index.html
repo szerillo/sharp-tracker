@@ -470,10 +470,22 @@ const STEAM_TAG = {fresh: '<span class="badge b-prior">Fresh steam</span><br><sp
 const isNotable = m => m.origin === 'Pinnacle' || !!(m.kalshi && m.kalshi.big_n && m.kalshi.big_net > 0);
 const until = iso => { const m = Math.round((new Date(iso) - Date.now()) / 60000); if (m <= 0) return `<span class="stat stat-lapsed" style="margin:0">In progress</span>`; const h = Math.floor(m / 60); return h ? `in ${h}h ${m % 60}m` : `in ${m}m`; };
 const prob = a => a == null ? null : (a > 0 ? 100 / (a + 100) : -a / (-a + 100));
+// 12/29 (Sean): a moneyline-or-puck-line fill as the ONE bet we hold (private page only): its market, our price, its price now. Not held = unchanged.
+function heldFill(f) {
+  if (!f || !f.either || !f.fill_id || !BL || !Array.isArray(BL.rows)) return f;
+  const b = BL.rows.find(x => x.id === `s:${f.fill_id}`), h = b && b.holding; if (!h) return f;
+  const A = p => p > 0 && p < 1 ? (p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p)) : null;
+  if (!b.bet_on) return {...f, either: null, held_unread: true};
+  const e = f.either.ml || {}, ml = b.bet_on === 'ml';
+  return {...f, either: null, market: ml ? 'ml' : f.market, line: ml ? null : f.line, price: A(h.price) ?? f.price, venue: h.venue || f.venue, now: ml ? (e.now ? {price: A(e.now), venue: e.now_venue} : null) : f.now};
+}
 function betText(f, g) {
+  f = heldFill(f);
   const per = /^(1h|1q|1p)_/.exec(f.market); const pre = per ? ({'1h': '1st half ', '1q': '1st quarter ', '1p': '1st period '}[per[1]]) : '';
   const base = f.market.replace(/^(1h|1q|1p)_/, ''); const team = f.side === 'home' ? (g.home_name || g.home) : (f.side === 'away' ? (g.away_name || g.away) : '');
   if (base === 'total') return `${pre}${f.side === 'over' ? 'Over' : 'Under'} ${f.line}`;
+  if (base === 'spread' && f.held_unread) return `${team} moneyline or ${f.line} (we hold one of the two; record not finished)`;
+  if (base === 'spread' && f.either) return `${team} moneyline or ${f.line} (pick one)`;
   if (base === 'spread') return f.line === 0 ? `${pre}${team} draw no bet / pick'em` : `${pre}${team} ${f.line > 0 ? '+' : ''}${f.line}`;
   if (base === 'ml') return `${pre}${team} moneyline`;
   return `${pre}${MKT[f.market] || f.market} ${f.side} ${f.line ?? ''}`;
@@ -495,6 +507,15 @@ function betLink(venue, ev, market, label) {
   const via = ['Kalshi', 'Polymarket', 'Novig'].includes(venue) ? '' : ' title="Opens the Action Network game page (every book\'s bet button is there)"';
   return `<a class="betbtn"${via} target="_blank" rel="noopener" href="${esc(u)}" onclick="event.stopPropagation()">${label || 'Bet at ' + esc(venue)} &rsaquo;</a>`;
 }
+// 12/29 (Sean): one row, moneyline or puck line (sharp/either_bet.py). f = a board fill or a bet-log row with 'either'
+const eitherNote = e => e && e.note ? `<div class="small"><b>${esc(e.note)}</b></div>` : '';
+const eitherMl = e => e && e.ml ? `<div class="small dim">(puck line)</div><div class="small">or moneyline <b>${toAm(e.ml.now || e.ml.price)}</b> ${VS(e.ml.now_venue || e.ml.venue || '')}</div>` : '';
+const eitherRes = b => { const w = b.either && b.either.won, u = (b.either || {}).units_1u || {}; if (!w) return '';
+  const one = (k, n) => `${n} ${w[k] === 1 ? 'won' : w[k] === 0 ? 'lost' : 'push'}${u[k] == null ? ' (no price saved)' : ` ${u[k] > 0 ? '+' : ''}${u[k].toFixed(2)}u`}`;
+  return `<div class="small dim">${one('ml', 'Moneyline')} · ${one('spread', 'puck line')}</div>`; };
+const eitherRec = tag => { const R = BL && BL.either_records && BL.either_records[tag]; if (!R) return '';
+  const one = (k, n) => `${n} ${R[k].w}-${R[k].l}${R[k].priced ? ` (${R[k].units_1u > 0 ? '+' : ''}${R[k].units_1u.toFixed(2)}u on ${R[k].priced} with a saved price)` : ''}`;
+  return `${one('ml', 'Moneyline')} · ${one('spread', 'Puck line')}`; };
 function priceChip(f) {
   if (f.now === undefined) return '';
   if (!f.now) return '<span class="gone-chip">no bettable price right now</span>';
@@ -796,7 +817,8 @@ function priceOf(f, g) {
   // 12/20 [key numbers]: NFL only: the better number when it is worth its price (3 / 7 / 1H 20 ...), from sharp/nfl_keys.py
   const kb = f.key_best && f.key_best.moved && f.key_best.line != null ? `<div class="small"><b>${f.key_best.worth_cents > 0 ? 'Better number' : 'Cheaper number'}:</b> ${atL(f.key_best.line, f.key_best.price, f.key_best.venue)} <span class="dim">(${f.key_best.worth_cents > 0 ? 'key number worth' : 'gives up'} ${Math.abs(f.key_best.worth_cents)}c; same as ${am(f.key_best.equiv_price)} at the flagged number)</span></div>`
     : (f.key_best && f.key_best.line == null ? `<div class="small"><b>Key numbers:</b> ${esc(f.key_best.note)}</div>` : '');
-  return `${fl}<div class="small">${st}</div>${bt}${kb}`;
+  const em = f.either && f.either.ml, ml = em && em.now ? `<div class="small">or moneyline <b>${toAm(em.now)}</b> ${VS(em.now_venue || '')}</div>` : '';
+  return `${fl}<div class="small">${st}</div>${ml}${bt}${kb}`;
 }
 // Polymarket sharp accounts on the other side of a bet, same game, any market in the same family (team side: moneyline / spread, any
 // period; or the total). Sean, 11/2: nothing on the board disagrees with the Polymarket sharps for now, so any system bet they oppose is held.
@@ -820,6 +842,8 @@ function sysRow({g, f, tag}) {
   // 12/13 (Sean: one call per row): the bet log's board_status (sharp/bet_log.py, same signals the pre-bet gate reads) decides held vs bet;
   // a fill we hold always shows as a bet even if its trigger lapsed later.
   const blr = (window._BLR || {})[`s:${f.fill_id}`], bHeld = !!(blr && blr.board_status === 'held'), bHold = !!(blr && blr.holding);
+  if (bHold) f = heldFill(f);      // 12/29: we hold one of the two (private page): no choice any more
+  const noPx = f.now === null && !(f.either && f.either.ml && f.either.ml.now);      // the puck line may have no price while the moneyline does
   const mk = (window._BLT[`s:${f.fill_id}`] || []).filter(x => /^(big money|Kalshi move|bet back|sharp move|sharp flag|system) /.test(x));
   // 11/7 (Sean: "we want systems & leans without a signal against it. And sharp action without signals against it"): any market signal
   // against (big money, Kalshi move, bet back, sharp move) holds the bet too, like sharp accounts against already did. Shown, graded, no size.
@@ -829,7 +853,7 @@ function sysRow({g, f, tag}) {
   const kAg0 = mkAgainst.includes('Kalshi move'), kAg = kAg0 && kBlocks(g.start_utc), kWarn = kAg0 && !kAg;   // 11/24: a warning for games from KALSHI_WARN_FROM
   const untr = f._untr || f._conf;      // 11/18 (Sean): two rules on opposite sides of a game: both untracked, no bet, not graded
   const held = !bHold && (!!untr || kAg || bHeld);
-  const per = /^(1h|1q|1p)_/.test(f.market) ? '1st half' : 'Full game', gone = !bHold && (f.lapsed || f.now === null || held);     // 11/5 (Sean): held bets stay on the board, greyed, with the Held note
+  const per = /^(1h|1q|1p)_/.test(f.market) ? '1st half' : 'Full game', gone = !bHold && (f.lapsed || noPx || held);     // 11/5 (Sean): held bets stay on the board, greyed, with the Held note
   // 11/5 (Sean): a system bet that a graded sharp signal also landed on is annotated here (and the sharp row says "with your system bet")
   const sm = (window._strongMap || {})[`${g.event_id}|${(f.market || '').replace(/^(1h|1q|1p)_/, '')}|${f.side}`];
   const bla = /wind/.test(tag) ? blAgree(tag, g) : null;
@@ -846,15 +870,16 @@ function sysRow({g, f, tag}) {
       : untr ? ['held', `Untracked: systems conflict (${esc(untr)})`]
       : kAg ? ['held', 'Held: Kalshi moved the other way']
       : bHeld ? ['held', 'Held: ' + esc(blr.board_why || 'Kalshi moved the other way')]
-      : f.lapsed ? ['lapsed', 'Trigger no longer met'] : windWait(tag, g.start_utc) ? ['wait', WIND_WAIT] : f.now === null ? ['gone', 'Price gone: no bettable price'] : e.tier === 'P' ? ['gone', `Paper: ${e.paper_why || 'thin or untested forward'}`] : null,
+      : f.lapsed ? ['lapsed', 'Trigger no longer met'] : windWait(tag, g.start_utc) ? ['wait', WIND_WAIT] : noPx ? ['gone', 'Price gone: no bettable price'] : e.tier === 'P' ? ['gone', `Paper: ${e.paper_why || 'thin or untested forward'}`] : null,
     size: !bHold && (held || e.tier === 'P' || f.lapsed) ? '' : unitText(SLIP.small, amProb(f.now ? f.now.price : f.price)),
     price: priceOf(f, g), link: gone || e.tier === 'P' || windWait(tag, g.start_utc) ? '' : betLink((f.now && f.now.venue) || f.venue, g.event_id, f.market),
-    why: `${esc(r.desc || tag)}${sp ? `<div>${sp}</div>` : ''}`,
+    why: `${esc(r.desc || tag)}${eitherNote(f.either)}${sp ? `<div>${sp}</div>` : ''}`,
     rec: ruleRec(tag), gone,
     detail: facts([['Rule', esc(r.desc || tag)], ['This game', esc((g.triggers || {})[tag] || f.why || '')],
       ['Backtest', e.train ? `${esc(e.train)} <span class="dim">(${e.src && e.src.includes('betlabs') ? 'Bet Labs' : 'our audit'})</span>` : 'see the Systems tab'],
       ['Since 2021', esc(e.hold || '')], ['Seasons positive', esc(e.seasons || '')],
       [x && x.paper ? NOT_COUNTED : 'Tracker', `${trk}${x && x.clv_avg != null ? ` · CLV ${x.clv_avg >= 0 ? '+' : ''}${x.clv_avg}% (diagnostic only for a system)` : ''}`],
+      ['Both bets', eitherRec(tag)],
       ['Polymarket sharps', sp],
       ['Other numbers', (f.ladder || []).length ? (f.ladder || []).map(x => `${esc(betText({...f, line: x.line}, g))}: ${am(x.price)} ${VS(x.venue)}${x.loss != null ? ` <span class="${x.loss <= 0.02 ? 'ok-chip' : 'dim'}">(${x.loss <= 0 ? '+' : '-'}${Math.abs(100 * x.loss).toFixed(1)}% vs the flagged number)</span>` : ''}`).join('<br>') : ''], ['Flagged', f.ts ? `${DAYT(f.ts)} at ${VS(f.venue)} ${am(f.price)}` : `${VS(f.venue)} ${am(f.price)}`],
       ['Status', untr ? `Untracked, not a bet: ${esc(untr)} take opposite sides of this game, so both sides are untracked (Sean, 11/18). No fill is graded and neither side counts in any record, until a backtest shows a stronger tier should override.` : kAg ? 'Held, not a bet: Kalshi moved the other way. Since 11/14 that is the only market signal that holds a bet (29-67 against it across systems and paper); the fill stays in the ledger and is graded' : windWait(tag, g.start_utc) ? `Wait to bet: wind does not lock until ${WIND_LOCK_H} hours before kickoff, because the forecast can still move. Flagged and logged now; bet it once inside ${WIND_LOCK_H} hours if the trigger still holds.` : f.lapsed ? 'The trigger is no longer met on the latest data (for wind: the forecast moved out of the band). Stays in the ledger and is graded either way; not a new bet.' : (f.now === null ? 'No bettable price right now. Still counted at the flagged price.' : '')],
@@ -933,9 +958,9 @@ function anActRow(x) {
   const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
   return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
-    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div>${x.edge ? `<div class="small">${esc(x.edge)}</div>` : ''}</td>
+    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${eitherNote(x.either)}${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div>${x.edge ? `<div class="small">${esc(x.edge)}</div>` : ''}</td>
     <td class="an-s">${x.fam === 'experts' ? '<span class="small">sized by the expert job<br>(expert_stake)</span>' : unitText(UNIT * (x.size || 0), p)}</td>
-    <td class="an-p">${price}</td>
+    <td class="an-p">${price}${eitherMl(x.either)}</td>
     <td class="an-x"><button class="an-skip" data-id="${esc(x.id)}" data-start="${esc(x.start)}" title="${x.auto ? 'Hides it from ACT NOW on this device only. The auto-placer still places it.' : 'Hide from ACT NOW on this device (you decided not to bet it). Nothing else changes.'}" onclick="anSkip(this.dataset.id,this.dataset.start,true)">${x.auto ? 'Hide' : 'Skip'}</button></td></tr>`;
 }
 function anNotRow(x, unskip) {
@@ -1894,7 +1919,7 @@ function renderSystems() {
   for (const g of SY.games || []) { if (new Date(g.start_utc) <= now) continue;
     for (const [tag, why] of Object.entries(g.triggers || {})) {
       const f = (g.fills || []).find(x => x.tag === tag), h = (new Date(g.start_utc) - now) / 3.6e6;
-      if (f && f.fill_id && !f.stacked) (cur[tag] = cur[tag] || []).push({g, f, why});
+      if (f && f.fill_id && !f.stacked) (cur[tag] = cur[tag] || []).push({g, f: heldFill(f), why});
       else if (h > ((rules[tag] || {}).max_h || W[1])) (later[tag] = later[tag] || []).push({g, why, h});
       else (nobet[tag] = nobet[tag] || []).push({g, why, f, late: (g.late || []).includes(tag), skip: (g.no_fill || {})[tag]}); } }      // 11/27: skip = why it did not fill (system_fires no_fill)
   const past = {}; if (BL) for (const b of BL.rows) if (b.src === 'system' && b.rule && new Date(b.start) <= now) (past[b.rule] = past[b.rule] || []).push(b);
@@ -1942,7 +1967,7 @@ window._lc = window._lc || 'all'; window._ls = window._ls || 'all';
 const BT = {ml: 'Moneyline', spread: 'Spread', total: 'Total', '1h_ml': '1H moneyline', '1h_spread': '1H spread', '1h_total': '1H total', set1_ml: 'Set 1 winner'};
 const mins = m => m == null ? '—' : m >= 60 ? `${Math.floor(m / 60)}h ${m % 60}m` : `${m}m`;
 const ynB = s => { const m = /^Will (.+?) win on [\d-]+\??: (Yes|No)$/.exec(s || ''); return m ? (m[2] === 'Yes' ? `${m[1]} to win` : `${m[1]} not to win (draw or loss)`) : s; };
-const blSide = b => (b.bet && ynB(b.bet)) || `${b.side === 'home' || b.side === 'away' ? esc((b.game || '').split(' @ ')[b.side === 'home' ? 1 : 0] || b.side) : b.side === 'over' ? 'Over' : b.side === 'under' ? 'Under' : esc(b.side || '')}${b.line != null && b.market !== 'ml' ? ' ' + (b.line > 0 && !/total/.test(b.market) ? '+' : '') + b.line : ''}`;
+const blSide = b => b.either ? (t => b.bet_on ? `${t} ${b.bet_on === 'ml' ? 'ML' : b.line} (the one we bet)` : b.either.won ? `${t} ${b.line} (moneyline ${b.either.won.ml === 1 ? 'won' : b.either.won.ml === 0 ? 'lost' : 'push'})` : `${t} ${b.line} or ML`)((b.game || '').split(' @ ')[b.side === 'home' ? 1 : 0] || b.side) : (b.bet && ynB(b.bet)) || `${b.side === 'home' || b.side === 'away' ? esc((b.game || '').split(' @ ')[b.side === 'home' ? 1 : 0] || b.side) : b.side === 'over' ? 'Over' : b.side === 'under' ? 'Under' : esc(b.side || '')}${b.line != null && b.market !== 'ml' ? ' ' + (b.line > 0 && !/total/.test(b.market) ? '+' : '') + b.line : ''}`;
 const blU = x => x == null ? '—' : `<span class="${x >= 0 ? 'pos' : 'neg'}">${x > 0 ? '+' : ''}${x.toFixed(2)}u</span>`;
 const blPts = x => x == null ? '—' : `${x > 0 ? '+' : ''}${x.toFixed(2)}`;
 const blState = b => b.won != null ? 'graded' : new Date(b.start) > Date.now() ? 'upcoming' : (Date.now() - new Date(b.start) < (b.sport === 'tennis' ? 3 : 4) * 36e5 ? 'live' : 'awaiting');
@@ -2023,7 +2048,7 @@ function blRow(b) {
     <td class="small"><b>${toAm(b.price)}</b> ${esc(b.venue)}<div class="dim">${ET(b.flagged)} · ${b.lead_h}h out</div>${blFlagExtra(b)}</td>
     <td class="small">${b.best != null ? `<b>${toAm(b.best)}</b> ${esc(b.best_venue)}<div class="dim">${b.best_after_min ? mins(b.best_after_min) + ' after the flag' : 'at the flag'} · ${mins(b.best_before_start_min)} before start</div>` : '<span class="dim">no tape</span>'}</td>
     <td class="small">${blClose(b)}</td>
-    <td class="num">${b.won == null ? (st === 'live' ? '<span class="stat stat-lapsed" style="margin:0;white-space:nowrap">In progress</span>' : st === 'awaiting' ? '<span class="stat stat-gone" style="margin:0;white-space:nowrap">Awaiting result</span>' : '<span class="dim">upcoming</span>') : b.won === 1 ? '<b class="pos">W</b>' : b.won === 0 ? '<b class="neg">L</b>' : 'P'}<div class="small">${b.cat === 'watch' ? 'watch' : b.counted === false ? 'not counted' : blPass(b) || b.size + 'u'}</div>${blMargin(b)}</td><td class="num">${blPass(b) ? '<span class="dim">—</span>' : `${blU(b.units)}<div class="small dim">risk ${blRisk(b).toFixed(2)}u</div>`}</td></tr>`;
+    <td class="num">${b.won == null ? (st === 'live' ? '<span class="stat stat-lapsed" style="margin:0;white-space:nowrap">In progress</span>' : st === 'awaiting' ? '<span class="stat stat-gone" style="margin:0;white-space:nowrap">Awaiting result</span>' : '<span class="dim">upcoming</span>') : b.won === 1 ? '<b class="pos">W</b>' : b.won === 0 ? '<b class="neg">L</b>' : 'P'}<div class="small">${b.cat === 'watch' ? 'watch' : b.counted === false ? 'not counted' : blPass(b) || b.size + 'u'}</div>${blMargin(b)}${eitherRes(b)}</td><td class="num">${blPass(b) ? '<span class="dim">—</span>' : `${blU(b.units)}<div class="small dim">risk ${blRisk(b).toFixed(2)}u</div>`}</td></tr>`;
 }
 const BLHEAD = `<thead><tr><th>Start</th><th>Game</th><th>Bet</th><th>Flagged</th><th>Best price before the start</th><th>Close and CLV</th><th class="num">Result</th><th class="num">Units</th></tr></thead>`;
 // windows (Sean, 11/2): in progress (started, not graded), past 24 hours (started), yesterday (ET day), upcoming, all
@@ -2055,7 +2080,7 @@ const RULE_NAME = {
   nba_under_good_home_over: 'NBA under, total dropped', nba_under_good_home_over_small: 'NBA under, small drop', nba_1h_under_hot_over: 'NBA 1H under vs over teams',
   nba_momentum: 'NBA exchange momentum', nba_threes_under_gap: 'NBA threes under (price gap)', nba_threes_under_dog_b2b_trim: '3 PT B2B Under Trim', nba_reb_under_star_home_or_dog_thin_paper: 'NBA rebounds under, thin line (paper)', nhl_assists_gap_cut_paper: 'NHL assists, D-man or back-to-back (paper)', nba_ast_under_playoffs: 'NBA assists under, playoffs (paper)', nba_pts_under_ot_last: 'NBA points under after overtime (paper)', nba_prop_under_gap: 'NBA prop under (price gap)',
   nhl_early_home_fav_qual: 'NHL early-season home favorite', nhl_skid_fade_road: 'NHL road team vs a skid', nhl_bounce_home_ml: 'NHL home bounce-back',
-  nhl_loss_streak_over: 'NHL home skid over', nhl_pl_fav_gap: 'NHL puck-line favorite, record gap', nhl_pl_fav_strong_opp: 'NHL puck-line favorite vs a good team',
+  nhl_loss_streak_over: 'NHL home skid over', nhl_pl_fav_gap: 'NHL puck-line favorite, record gap', nhl_pl_fav_strong_opp: 'NHL favorite vs a good team (moneyline or puck line)',
   nhl_pl_dog_bigml: 'NHL puck-line big dog', nhl_prop_under_gap: 'NHL prop under (price gap)', nhl_p3_under_curve: 'NHL 3rd-period under', nhl_p1_spread_curve: 'NHL 1st-period spread',
   kalshi_nhl_flow: 'NHL late Kalshi flow',
   kalshi_fade: 'Kalshi fade (paper: the side Kalshi moved to when it went against a tracked row; backtest +2.3% after fees, no proven edge)',
@@ -2194,7 +2219,7 @@ function renderBetLog() {
       ${seg('_lr', RES, _lr)}
       <input type="search" placeholder="Team, player or rule" value="${esc(_lq)}" onchange="setTF('_lq',this.value)" aria-label="Search bets">
       ${dirty ? '<button class="tf-clear" onclick="clearTF()">Clear filters</button>' : ''}
-    </div>`;
+    </div>${_lsub !== 'all' && eitherRec(_lsub) ? `<div class="small"><b>Both bets, all graded games:</b> ${eitherRec(_lsub)}. The record below is the puck line${BL.placed ? ', or the one we bet' : ''}.</div>` : ''}`;
   // ---- 11/21 (Sean): his actual fills (private copy of the page only), at his own price and line; separate from the rule records below
   const PL = BL.placed, plH = PL && PL.rows && PL.rows.length ? (() => { const s = PL.summary, f = x => `${x > 0 ? '+' : ''}${x.toFixed(2)}u`;
     const res = x => RFres(x.won) || '<span class="dim">open</span>';
