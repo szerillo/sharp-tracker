@@ -317,7 +317,8 @@
       const ag = agreeOf(r, a, byId); if (ag) agree.push({id, r, start: r.start, sport: r.sport, game: r.game, bet: item.bet, price: r.price, venue: r.venue, words: (ls && ls.words) || laneWords(a.lane, I.rules), signals: ag, call: a.verdict === 'BET' ? 'A bet: see Act now' : 'Not a bet: ' + reasonWords(a, r)});
       if (a.verdict === 'BET') {
         const from = ls && ls.bet_from, own = typeof from === 'number' && from !== 125;      // 125 = the first ping of a lane without its own time
-        if (own && st - now > from * 60000) { put(fam, a.lane || '—', Object.assign(item, {reason: `waiting: can be bet from ${from % 60 ? from + ' minutes' : from / 60 + (from === 60 ? ' hour' : ' hours')} before the start`})); continue; }
+        // 12/30 (Sean: "why did we lose the soccer unders from the board?"): a bet that can't be bet yet is still a bet. It stays in Act now and says from when.
+        const early = own && st - now > from * 60000 ? `${new Date(st - from * 60000).toLocaleTimeString('en-US', {timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit'})} ET (${from % 60 ? from + ' minutes' : from / 60 + (from === 60 ? ' hour' : ' hours')} before the start)` : null;
         if (skipped.has(id)) { skippedRows.push(Object.assign(item, {reason: 'you skipped it on this device'})); continue; }
         let pl = null; if (fam === 'props') pl = C.props && C.props[id.slice(3)];
         const eg = fam === 'props' ? edgeOf(pl) : null;
@@ -334,6 +335,7 @@
         }
         item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : 'auto-placer (props job) at the flag') : ourCodeBets(r, ls, C.laneSet) ? AUTO_HOW : 'place it now';
         item.auto = fam === 'props' || ourCodeBets(r, ls, C.laneSet);
+        if (early) item.how = item.auto ? `our code bets this one automatically from ${early}: do not place it now` : `a bet, but not yet: place it from ${early}`;
         act[fam === 'watch' ? 'systems' : fam].push(item); continue;
       }
       if (a.verdict === 'WATCHING' && String(a.why || '').startsWith(TRACK_WORDS)) { const tw = trackWords(C.props && C.props[id.slice(3)]); put(fam, a.lane || '—', Object.assign(item, tw)); continue; }

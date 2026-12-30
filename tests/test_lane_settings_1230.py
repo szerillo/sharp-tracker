@@ -36,7 +36,9 @@ class Build(unittest.TestCase):
         self.assertNotRegex(json.dumps(S), r'\$|usd|Sean|ref')
 
     def test_todays_file_changes_no_call(self):
-        rows = [row(i, rule=l.split('@')[0].split('#')[0]) for i, l in enumerate(S['lanes'])]; self.assertEqual(LSET.apply(rows, S, LT.lane_of, NOW), 0); self.assertEqual({r['board_status'] for r in rows}, {'bet'})
+        shut = {k for k, x in S['lanes'].items() if x['mode'] in ('paper', 'off')}; names = [l for l in S['lanes'] if '@' not in l and '#' not in l]
+        rows = [row(i, rule=l) for i, l in enumerate(names)]; LSET.apply(rows, S, LT.lane_of, NOW)
+        for l, x in zip(names, rows): self.assertEqual(x['board_status'], 'paper' if l in shut else 'bet', l)
 
     def test_paper_and_off_are_never_a_bet_from_the_day_they_count(self):
         j = settings(**{'xch_homedog_fade@nhl': dict(mode='off'), 'vrest8_1h': dict(mode='paper')}); j['effective_from'] = '2026-12-20T18:30:00Z'
@@ -65,7 +67,7 @@ class Build(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_every_side_and_total_the_board_calls_a_bet_is_in_act_now(self):
         R = [row(1), row(2, rule='cbb_1h_total_curve', market='1h_total', side='over', sport='cbb'), row(3, rule='nhl_p1_spread_curve', market='1p_spread'), row(4, price=.76), row(5, rule='nfl_home_dog_7510', sport='nfl'), row(6, tags=['system against']), row(7, board_status='held')]
-        M = page(R); self.assertEqual({x['id'] for x in M['act']}, {'s:1', 's:2', 's:3'}); self.assertIn('worse than -250', M['nb']['s:4']); self.assertIn('not recommended', M['nb']['s:5']); self.assertIn('+1.5', next(x for x in M['act'] if x['id'] == 's:1')['words'])
+        M = page(R, settings(nfl_home_dog_7510=dict(mode='hand', quiet=True))); self.assertEqual({x['id'] for x in M['act']}, {'s:1', 's:2', 's:3'}); self.assertIn('worse than -250', M['nb']['s:4']); self.assertIn('not recommended', M['nb']['s:5']); self.assertIn('+1.5', next(x for x in M['act'] if x['id'] == 's:1')['words'])
         self.assertEqual({x['id'] for x in page(R, None)['act']}, set())      # an older bet log: the old call
 
     def test_a_part_of_the_game_is_named_in_the_bet(self):
@@ -78,9 +80,10 @@ class Page(unittest.TestCase):
         o = subprocess.run([NODE, '-e', "const A=require(process.argv[1]);console.log(JSON.stringify(JSON.parse(process.argv[2]).map(A.betWords)))", os.path.join(ROOT, 'portal', 'act_now.js'), json.dumps([r for r, _ in T])], capture_output=True, text=True, timeout=30)
         self.assertEqual(o.returncode, 0, o.stderr); self.assertEqual(json.loads(o.stdout), [w for _, w in T])
 
-    def test_a_soccer_under_waits_for_seventy_minutes_and_then_is_in_act_now(self):
+    def test_a_soccer_under_is_in_act_now_all_day_and_says_from_when(self):
         R = [row(i, id=f'p:{i}', src='sharp', cat='sharp B', rule='2 top-200 accounts', sport='soccer', market='total', side='under', line=2.5, price=.5, start=f'2026-12-20T{t}:00Z') for i, t in enumerate(('19:40', '19:11', '19:10', '18:40'))]
-        M = page(R); self.assertEqual({x['id'] for x in M['act']}, {'p:2', 'p:3'}); self.assertIn('from 70 minutes before', M['nb']['p:0']); self.assertIn('from 70 minutes before', M['nb']['p:1'])
+        M = page(R); H = {x['id']: x['how'] for x in M['act']}; self.assertEqual(set(H), {'p:0', 'p:1', 'p:2', 'p:3'}); self.assertEqual(M['nb'], {})      # Sean, Dec 30: a bet never leaves Act now because it is early
+        self.assertEqual({k for k, h in H.items() if '70 minutes before the start' in h}, {'p:0', 'p:1'})
 
     def test_a_row_our_code_bets_never_says_place_it_now(self):
         so = dict(src='sharp', cat='sharp B', rule='2 top-200 accounts', sport='soccer', market='total', side='under', line=2.5, price=.5); w = dict(cat='system A', sport='nfl', market='total', side='under', line=42.5, price=.5)
@@ -97,8 +100,14 @@ class Page(unittest.TestCase):
         j = settings(**{'xch_homedog_fade@nhl': dict(mode='off'), 'vrest8_1h': dict(u=.1, bet_from=180), 'wind1014': dict(mode='auto', bet_from=180), 'cbb_1h_total_curve': dict(mode='alerts')})
         w = dict(cat='system A', sport='nfl', market='total', side='under', price=.5)
         M = page([row(1), row(2, rule='vrest8_1h', cat='system B', sport='nfl', market='1h_total', side='under', price=.5), row(3, rule='wind1014', **w), row(4, rule='wind1014', start='2026-12-20T22:00:00Z', **w), row(5, rule='cbb_1h_total_curve', market='1h_total', sport='cbb')], j)
-        A = {x['id']: x for x in M['act']}; self.assertEqual(set(A), {'s:2', 's:3'}); self.assertEqual(A['s:2']['size'], .1); self.assertIn('our code bets this one automatically', A['s:3']['how'])
-        self.assertIn('off the board', M['nb']['s:1']); self.assertEqual(M['nb']['s:4'], 'waiting: can be bet from 3 hours before the start'); self.assertIn('alert only', M['nb']['s:5'])
+        A = {x['id']: x for x in M['act']}; self.assertEqual(set(A), {'s:2', 's:3', 's:4'}); self.assertEqual(A['s:2']['size'], .1); self.assertIn('our code bets this one automatically', A['s:3']['how'])
+        self.assertIn('off the board', M['nb']['s:1']); self.assertEqual(A['s:4']['how'], 'our code bets this one automatically from 2:00 PM ET (3 hours before the start): do not place it now'); self.assertIn('alert only', M['nb']['s:5'])
+
+    def test_a_bet_that_waits_for_its_time_stays_in_act_now(self):
+        """Dec 30: the soccer unders sat under Not betting with a NO until 70 minutes before the start."""
+        w = dict(src='sharp', cat='sharp A', rule='sharp A', sport='soccer', market='total', side='under', line=2.5, price=.44, start='2026-12-20T19:30:00Z')
+        M = page([row(1, **dict(w, id='p:a')), row(2, start='2026-12-20T22:00:00Z')], settings(**{'xch_homedog_fade@nhl': dict(bet_from=180)}))
+        H = {x['id']: x['how'] for x in M['act']}; self.assertEqual(M['nb'], {}); self.assertEqual(H['p:a'], 'our code bets this one automatically from 1:20 PM ET (70 minutes before the start): do not place it now'); self.assertEqual(H['s:2'], 'a bet, but not yet: place it from 2:00 PM ET (3 hours before the start)')
 
     def test_agree(self):
         sharp = row(9, id='p:0xa', src='sharp', cat='sharp B', rule='2 top-200 accounts', sport='nba', market='ml')
