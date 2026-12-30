@@ -109,6 +109,11 @@ class Page(unittest.TestCase):
         M = page([row(1, **dict(w, id='p:a')), row(2, start='2026-12-20T22:00:00Z')], settings(**{'xch_homedog_fade@nhl': dict(bet_from=180)}))
         H = {x['id']: x['how'] for x in M['act']}; self.assertEqual(M['nb'], {}); self.assertEqual(H['p:a'], 'our code bets this one automatically from 1:20 PM ET (70 minutes before the start): do not place it now'); self.assertEqual(H['s:2'], 'a bet, but not yet: place it from 2:00 PM ET (3 hours before the start)')
 
+    def test_the_page_asks_for_this_version_of_the_script(self):
+        """Dec 30: a fix was live but browsers kept their saved copy, because ?v= had not changed. It is the first 8 characters of the file's sha256."""
+        import hashlib
+        self.assertIn('portal/act_now.js?v=' + hashlib.sha256(open(os.path.join(ROOT, 'portal', 'act_now.js'), 'rb').read()).hexdigest()[:8], open(os.path.join(ROOT, 'index.html')).read(), 'act_now.js changed: put its new hash in index.html')
+
     def test_agree(self):
         sharp = row(9, id='p:0xa', src='sharp', cat='sharp B', rule='2 top-200 accounts', sport='nba', market='ml')
         M = page([sharp, row(1, corr_same=['p:0xa']), row(2, ctx={'kalshi_move': 'with'}), row(3, corr_same=['w:e3|spread|kmove', 'p:0xzz'], ctx={'sharps_with': 2}), row(4, corr_same=['w:e4|spread|big', 's:1']), row(5, cat='paper P', corr_same=['p:0xa']), row(6, corr_same=['p:0xa'], tags=['system against']),
