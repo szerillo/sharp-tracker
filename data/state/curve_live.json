@@ -1,11 +1,11 @@
 {
- "built": "2026-12-31T22:32:04Z",
+ "built": "2026-12-31T22:49:22Z",
  "record": {
   "cbb_1h_total_curve": {
-   "n": 31,
-   "won": 16,
+   "n": 32,
+   "won": 17,
    "lost": 14,
-   "units": 0.03,
+   "units": 0.26,
    "clv": {
     "n": 9,
     "avg": -3.4,
@@ -53,10 +53,10 @@
    }
   },
   "nhl_p3_under_curve": {
-   "n": 107,
+   "n": 108,
    "won": 40,
-   "lost": 43,
-   "units": -2.85,
+   "lost": 44,
+   "units": -3.1,
    "clv": {
     "n": 72,
     "avg": -2.03,
@@ -88,31 +88,6 @@
   }
  },
  "rows": [
-  {
-   "key": "nhl_p3_under_curve|9a7c53c18b811a8aff90aaea0aff9b3f||under",
-   "rule": "nhl_p3_under_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "nhl",
-   "odds_id": "9a7c53c18b811a8aff90aaea0aff9b3f",
-   "espn": "401893036",
-   "game": "Carolina Hurricanes @ Detroit Red Wings",
-   "start": "2026-12-31T19:10:00Z",
-   "market": "totals_p3",
-   "team": null,
-   "team_name": null,
-   "side": "under",
-   "line": 2.0,
-   "curve": 0.547,
-   "pin_fair": 0.463,
-   "gap": 8.5,
-   "full_total": 6.5,
-   "full_spread": 1.5,
-   "pin_price": 2.08,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-31T16:22:22Z"
-  },
   {
    "key": "cfb_tt_under_curve|6fb5560b2b032d7240a494cbc5000df2|away|under",
    "rule": "cfb_tt_under_curve",
@@ -147,31 +122,6 @@
    "close_fair": 0.4373,
    "clv": -5.05,
    "beat_fair": -2.57
-  },
-  {
-   "key": "cbb_1h_total_curve|ab943bdba95965878267b133c795cdf4||over",
-   "rule": "cbb_1h_total_curve",
-   "tier": "P",
-   "stake": 0.0,
-   "sport": "cbb",
-   "odds_id": "ab943bdba95965878267b133c795cdf4",
-   "espn": "401911958",
-   "game": "Louisiana Tech Bulldogs @ Coastal Carolina Chanticleers",
-   "start": "2026-12-31T20:00:00Z",
-   "market": "totals_h1",
-   "team": null,
-   "team_name": null,
-   "side": "over",
-   "line": 63.0,
-   "curve": 0.567,
-   "pin_fair": 0.497,
-   "gap": 7.0,
-   "full_total": 137.5,
-   "full_spread": 1.5,
-   "pin_price": 1.92,
-   "book": null,
-   "price": null,
-   "flagged": "2026-12-31T18:52:24Z"
   },
   {
    "key": "nhl_p3_under_curve|91d9b5450820012394d4b3a0bd87590e||under",
