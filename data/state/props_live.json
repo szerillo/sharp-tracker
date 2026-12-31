@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:40:36Z",
+ "built": "2026-12-31T19:44:36Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -357,24 +357,31 @@
      "fair": 0.504,
      "price": 2.07,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T19:44:36Z",
+     "mb": 25.4,
+     "fair": 0.504,
+     "price": 2.08,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 29 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:40:36Z",
-    "at": "2:40",
-    "mb": 29.4,
+    "t": "2026-12-31T19:44:36Z",
+    "at": "2:44",
+    "mb": 25.4,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.504,
     "book": "DK",
-    "price": 2.07,
-    "ev": 4.3,
-    "pin_age_min": 0.5
+    "price": 2.08,
+    "ev": 4.8,
+    "pin_age_min": 0.3
    },
    "rechecks": [
     {
@@ -462,14 +469,103 @@
      "pin_age_min": 0.5
     }
    ],
-   "recheck_text": "Edge rechecked 2:14 / 2:20 / 2:28 / 2:40: Pinnacle quote stale (kept pass) / still 4.3% / 4.3% / 4.3%",
+   "recheck_text": "Edge rechecked 2:20 / 2:28 / 2:40 / 2:44: still 4.3% / 4.3% / 4.3% / 4.8%",
    "espn": "401910228",
    "close_fair": 0.504,
-   "close_mb": 29.4,
+   "close_mb": 25.4,
    "clv": 2.09,
    "beat_fair": 0.0,
    "not_fillable": true,
    "not_fillable_why": "not fillable: limited market",
+   "start_odds": "2026-12-31T20:10:00Z",
+   "start_espn": "2026-12-31T20:00:00Z"
+  },
+  {
+   "key": "p17:nba_reb_under_star_home_or_dog:66abf40b523ff6a4121e1f6b3576635e|player_rebounds|Brandon Ingram|under",
+   "lane": "nba_reb_under_star_home_or_dog",
+   "lane_n": 3,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "66abf40b523ff6a4121e1f6b3576635e",
+   "game": "Los Angeles Clippers @ Cleveland Cavaliers",
+   "start": "2026-12-31T20:00:00Z",
+   "market": "player_rebounds",
+   "player": "Brandon Ingram",
+   "line": 4.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.08,
+   "fair": 0.4973,
+   "ev": 3.4,
+   "pin_over": 1.86,
+   "pin_under": 1.88,
+   "pin_ts": "2026-12-31T19:44:17Z",
+   "pin_age_min": 0.3,
+   "book_ts": "2026-12-31T19:44:36Z",
+   "minutes_before": 25.4,
+   "flagged": "2026-12-31T19:44:36Z",
+   "tags": {
+    "homeaway": "away",
+    "total": 231.0,
+    "total_tier": "high",
+    "postseason": false,
+    "rest": "rested",
+    "favdog": "dog",
+    "points_line": 18.5,
+    "tier": "starter",
+    "line": 4.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 2.04,
+    "DK": 2.08,
+    "Caesars": 1.91
+   },
+   "looks": [
+    {
+     "t": "2026-12-31T19:44:36Z",
+     "mb": 25.4,
+     "fair": 0.4973,
+     "price": 2.08,
+     "book": "DK"
+    }
+   ],
+   "pilot_live": true,
+   "pilot_why": "live pilot row 30 of 100 (lane +1.78u at 1u flat so far)",
+   "size_u": 0.25,
+   "recheck": {
+    "t": "2026-12-31T19:44:36Z",
+    "at": "2:44",
+    "mb": 25.4,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4973,
+    "book": "DK",
+    "price": 2.08,
+    "ev": 3.4
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-31T19:44:36Z",
+     "at": "2:44",
+     "mb": 25.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4973,
+     "book": "DK",
+     "price": 2.08,
+     "ev": 3.4
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401910228",
    "start_odds": "2026-12-31T20:10:00Z",
    "start_espn": "2026-12-31T20:00:00Z"
   }
