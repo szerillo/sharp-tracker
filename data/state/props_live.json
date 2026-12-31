@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:24:16Z",
+ "built": "2026-12-31T19:28:16Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -322,15 +322,22 @@
      "fair": 0.504,
      "price": 2.07,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T19:28:16Z",
+     "mb": 41.7,
+     "fair": 0.504,
+     "price": 2.07,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 29 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:24:16Z",
-    "at": "2:24",
-    "mb": 45.7,
+    "t": "2026-12-31T19:28:16Z",
+    "at": "2:28",
+    "mb": 41.7,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -339,7 +346,7 @@
     "book": "DK",
     "price": 2.07,
     "ev": 4.3,
-    "pin_age_min": 0.9
+    "pin_age_min": 0.8
    },
    "rechecks": [
     {
@@ -397,12 +404,26 @@
      "price": 2.07,
      "ev": 4.3,
      "pin_age_min": -0.0
+    },
+    {
+     "t": "2026-12-31T19:28:16Z",
+     "at": "2:28",
+     "mb": 41.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "DK",
+     "price": 2.07,
+     "ev": 4.3,
+     "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 2:12 / 2:14 / 2:20 / 2:24: still 4.3% / Pinnacle quote stale (kept pass) / still 4.3% / 4.3%",
+   "recheck_text": "Edge rechecked 2:12 / 2:14 / 2:20 / 2:28: still 4.3% / Pinnacle quote stale (kept pass) / still 4.3% / 4.3%",
    "espn": "401910228",
    "close_fair": 0.504,
-   "close_mb": 45.7,
+   "close_mb": 41.7,
    "clv": 2.09,
    "beat_fair": 0.0,
    "not_fillable": true,
