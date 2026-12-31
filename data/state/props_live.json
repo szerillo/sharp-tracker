@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T02:24:44Z",
+ "built": "2026-12-31T02:28:44Z",
  "record": {
   "n": 240,
   "won": 110,
@@ -238,10 +238,10 @@
    "book_ts": "2026-12-31T02:24:14Z",
    "flagged": "2026-12-31T02:24:44Z",
    "recheck": {
-    "t": "2026-12-31T02:24:44Z",
-    "at": "9:24",
-    "mb": 45.3,
-    "kind": "flag",
+    "t": "2026-12-31T02:28:44Z",
+    "at": "9:28",
+    "mb": 41.3,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
@@ -265,9 +265,23 @@
      "price": 2.18,
      "ev": 9.0,
      "ev_strict": 9.0
+    },
+    {
+     "t": "2026-12-31T02:28:44Z",
+     "at": "9:28",
+     "mb": 41.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5,
+     "book": "Caesars",
+     "price": 2.18,
+     "ev": 9.0,
+     "ev_strict": 9.0
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 9:28: still 9.0%",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
