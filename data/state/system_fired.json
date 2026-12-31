@@ -19928,5 +19928,44 @@
 "loss": -0.0111
 },
 "key_best": null
+},
+"401910228:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "18554fd6cb5b",
+"ts": "2026-12-31T19:53:54Z",
+"market": "spread",
+"side": "away",
+"line": 11.5,
+"venue": "Novig",
+"price": -126,
+"fair": 0.5313,
+"edge_pts": -2.61,
+"why": "Novig spread mid 0.497 at T-6h -> 0.455 now (-4.3c); continuation (audit section 3, NBA only)"
+},
+"401910228:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "67435e5107dd",
+"ts": "2026-12-31T19:53:54Z",
+"market": "total",
+"side": "over",
+"line": 229.5,
+"venue": "Novig",
+"price": -121,
+"fair": 0.52423,
+"edge_pts": -2.32,
+"why": "Novig total mid 0.487 at T-6h -> 0.535 now (+4.8c); continuation (audit section 3, NBA only)"
+},
+"401910227:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "4c1ad1a9f976",
+"ts": "2026-12-31T19:53:54Z",
+"market": "spread",
+"side": "home",
+"line": -10.5,
+"venue": "Novig",
+"price": -123,
+"fair": 0.52737,
+"edge_pts": -2.51,
+"why": "Novig spread mid 0.505 at T-6h -> 0.540 now (+3.5c); continuation (audit section 3, NBA only)"
 }
 }
