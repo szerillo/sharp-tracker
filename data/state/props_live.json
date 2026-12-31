@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T17:59:58Z",
+ "built": "2026-12-31T18:11:58Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -86,7 +86,67 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "302ea8c3354a7e856039f838aeeeaaf9|player_shots_on_goal|Zack Bolduc|1.5",
+   "sport": "nhl",
+   "odds_id": "302ea8c3354a7e856039f838aeeeaaf9",
+   "espn": "401893037",
+   "game": "Montr\u00e9al Canadiens @ Tampa Bay Lightning",
+   "start": "2026-12-31T19:00:00Z",
+   "market": "player_shots_on_goal",
+   "player": "Zack Bolduc",
+   "line": 1.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.1,
+   "fair": 0.4893,
+   "ev": 2.8,
+   "pin_under": 1.91,
+   "pin_over": 1.83,
+   "book_over": 1.67,
+   "fair_power": 0.4881,
+   "book_fair": 0.443,
+   "fair_gap": 4.6,
+   "ev_strict": 2.5,
+   "pin_ts": "2026-12-31T18:11:19Z",
+   "book_ts": "2026-12-31T18:11:44Z",
+   "flagged": "2026-12-31T18:11:58Z",
+   "recheck": {
+    "t": "2026-12-31T18:11:58Z",
+    "at": "1:11",
+    "mb": 58.0,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4893,
+    "book": "DK",
+    "price": 2.1,
+    "ev": 2.8,
+    "ev_strict": 2.5
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-31T18:11:58Z",
+     "at": "1:11",
+     "mb": 58.0,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4893,
+     "book": "DK",
+     "price": 2.1,
+     "ev": 2.8,
+     "ev_strict": 2.5
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "start_odds": "2026-12-31T19:10:00Z",
+   "start_espn": "2026-12-31T19:00:00Z"
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
