@@ -1,6 +1,55 @@
 {
- "built": "2026-12-31T14:36:42Z",
+ "built": "2026-12-31T14:51:28Z",
  "rows": [
+  {
+   "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
+   "slug": "nba-orl-ind-2026-12-31",
+   "title": "Magic vs. Pacers",
+   "mtype": "ml",
+   "start": "2026-12-31T20:00:00Z",
+   "bet": "Magic ML",
+   "side": "Magic",
+   "flagged": "2026-12-30T08:59:16Z",
+   "why": "2 top-200 accounts",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 2,
+   "best_rank": 104,
+   "usd": 589,
+   "paid": 0.436,
+   "ask": 0.46,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910229",
+   "sport": "nba",
+   "league": null,
+   "away": "ORL",
+   "home": "IND",
+   "away_name": "Orlando Magic",
+   "home_name": "Indiana Pacers",
+   "game_start": "2026-12-31T20:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": true,
+   "grade": "A",
+   "fair_board": 0.4343,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-31T13:23:47Z",
+    "fair": 0.4343,
+    "q": {
+     "FD": 0.4464,
+     "Novig": 0.4474,
+     "Caesars": 0.4484,
+     "DK": 0.4566
+    },
+    "age_min": 87.7,
+    "stale": true
+   }
+  },
   {
    "cond": "0x016863f5743830802a9c12c12a89304571000000000000000000000000000000",
    "slug": "nba-orl-ind-2026-12-31",
@@ -55,7 +104,7 @@
    "best_rank": 104,
    "usd": 358,
    "paid": 0.504,
-   "ask": 0.52,
+   "ask": 0.51,
    "status": "live",
    "link": "https://polymarket.us/event/cbb-nfl-abchr-2026-12-31",
    "other": null,
@@ -84,7 +133,7 @@
      "DK": 0.5169,
      "Caesars": 0.5238
     },
-    "age_min": 72.9,
+    "age_min": 87.7,
     "stale": true
    }
   },
@@ -133,7 +182,7 @@
      "Caesars": 0.5122,
      "DK": 0.5122
     },
-    "age_min": 72.9,
+    "age_min": 87.7,
     "stale": true
    }
   },
@@ -153,7 +202,7 @@
    "best_rank": 69,
    "usd": 715,
    "paid": 0.447,
-   "ask": 0.45,
+   "ask": 0.46,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-bos-chi-2027-01-01",
    "other": null,
@@ -180,7 +229,7 @@
      "Kalshi": 0.4572,
      "Novig": 0.4574
     },
-    "age_min": 72.7,
+    "age_min": 87.4,
     "stale": true
    }
   },
@@ -221,64 +270,6 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
-  },
-  {
-   "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
-   "slug": "nba-orl-ind-2026-12-31",
-   "title": "Magic vs. Pacers",
-   "mtype": "ml",
-   "start": "2026-12-31T20:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-12-30T08:59:16Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 104,
-   "usd": 589,
-   "paid": 0.436,
-   "ask": 0.46,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
-   "other": null,
-   "kalshi_against": {
-    "move": 4.5,
-    "now": 56.0,
-    "state": "reversed"
-   },
-   "logged": true,
-   "event_id": "401910229",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "IND",
-   "away_name": "Orlando Magic",
-   "home_name": "Indiana Pacers",
-   "game_start": "2026-12-31T20:00Z",
-   "side_std": "away",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": true,
-   "grade": "A",
-   "fair_board": 0.4343,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-31T13:23:47Z",
-    "fair": 0.4343,
-    "q": {
-     "FD": 0.4464,
-     "Novig": 0.4474,
-     "Caesars": 0.4484,
-     "DK": 0.4566
-    },
-    "age_min": 72.9,
-    "stale": true
-   }
   }
  ],
  "record": {
@@ -359,6 +350,13 @@
     "usd": 490
    }
   },
+  "401910226|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 134
+   }
+  },
   "401910229|ml": {
    "away": {
     "n": 2,
@@ -392,6 +390,13 @@
     "n": 1,
     "best_rank": 132,
     "usd": 130
+   }
+  },
+  "401891812|ml": {
+   "away": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 17526
    }
   },
   "401893043|ml": {
