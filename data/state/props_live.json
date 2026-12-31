@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:52:36Z",
+ "built": "2026-12-31T19:56:36Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -237,6 +237,65 @@
    "start_espn": "2026-12-31T19:00:00Z"
   },
   {
+   "key": "7f574a0b266a333e413928b1db45dea6|player_shots_on_goal|William Karlsson|2.5",
+   "sport": "nhl",
+   "odds_id": "7f574a0b266a333e413928b1db45dea6",
+   "espn": "401893039",
+   "game": "St Louis Blues @ Vegas Golden Knights",
+   "start": "2026-12-31T20:00:00Z",
+   "market": "player_shots_on_goal",
+   "player": "William Karlsson",
+   "line": 2.5,
+   "side": "under",
+   "book": "DK",
+   "price": 1.61,
+   "fair": 0.6437,
+   "ev": 3.6,
+   "pin_under": 1.45,
+   "pin_over": 2.62,
+   "book_over": 2.25,
+   "fair_power": 0.6598,
+   "book_fair": 0.5829,
+   "fair_gap": 6.1,
+   "ev_strict": 3.6,
+   "pin_ts": "2026-12-31T19:55:53Z",
+   "book_ts": "2026-12-31T19:56:19Z",
+   "flagged": "2026-12-31T19:56:36Z",
+   "recheck": {
+    "t": "2026-12-31T19:56:36Z",
+    "at": "2:56",
+    "mb": 13.4,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.6437,
+    "book": "DK",
+    "price": 1.61,
+    "ev": 3.6,
+    "ev_strict": 3.6
+   },
+   "rechecks": [
+    {
+     "t": "2026-12-31T19:56:36Z",
+     "at": "2:56",
+     "mb": 13.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.6437,
+     "book": "DK",
+     "price": 1.61,
+     "ev": 3.6,
+     "ev_strict": 3.6
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "start_odds": "2026-12-31T20:10:00Z",
+   "start_espn": "2026-12-31T20:00:00Z"
+  },
+  {
    "key": "p17:nba_reb_under_star_home_or_dog:66abf40b523ff6a4121e1f6b3576635e|player_rebounds|Aaron Gordon|under",
    "lane": "nba_reb_under_star_home_or_dog",
    "lane_n": 3,
@@ -378,15 +437,22 @@
      "fair": 0.4786,
      "price": 1.96,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-31T19:56:36Z",
+     "mb": 13.4,
+     "fair": 0.4786,
+     "price": 1.96,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 29 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:52:36Z",
-    "at": "2:52",
-    "mb": 17.4,
+    "t": "2026-12-31T19:56:36Z",
+    "at": "2:56",
+    "mb": 13.4,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -395,7 +461,7 @@
     "book": "FD",
     "price": 1.96,
     "ev": -6.2,
-    "pin_age_min": 0.9
+    "pin_age_min": 0.8
    },
    "rechecks": [
     {
@@ -495,12 +561,26 @@
      "price": 2.08,
      "ev": -0.4,
      "pin_age_min": 0.1
+    },
+    {
+     "t": "2026-12-31T19:56:36Z",
+     "at": "2:56",
+     "mb": 13.4,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -6.2% below 2%",
+     "fair": 0.4786,
+     "book": "FD",
+     "price": 1.96,
+     "ev": -6.2,
+     "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 2:28 / 2:40 / 2:48 / 2:52: still 4.3% / 4.3% / gone / gone (EV -6.2% below 2%)",
+   "recheck_text": "Edge rechecked 2:28 / 2:40 / 2:48 / 2:56: still 4.3% / 4.3% / gone / gone (EV -6.2% below 2%)",
    "espn": "401910228",
    "close_fair": 0.4786,
-   "close_mb": 17.4,
+   "close_mb": 13.4,
    "clv": -0.45,
    "beat_fair": -2.54,
    "not_fillable": true,
@@ -573,24 +653,31 @@
      "fair": 0.4574,
      "price": 2.2,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T19:56:36Z",
+     "mb": 13.4,
+     "fair": 0.4574,
+     "price": 2.06,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 30 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:52:36Z",
-    "at": "2:52",
-    "mb": 17.4,
+    "t": "2026-12-31T19:56:36Z",
+    "at": "2:56",
+    "mb": 13.4,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV 0.6% below 2%",
+    "why": "EV -5.8% below 2%",
     "fair": 0.4574,
-    "book": "DK",
-    "price": 2.2,
-    "ev": 0.6,
-    "pin_age_min": 0.9
+    "book": "FD",
+    "price": 2.06,
+    "ev": -5.8,
+    "pin_age_min": 0.8
    },
    "rechecks": [
     {
@@ -633,16 +720,28 @@
      "price": 2.2,
      "ev": 0.6,
      "pin_age_min": 0.9
+    },
+    {
+     "t": "2026-12-31T19:56:36Z",
+     "at": "2:56",
+     "mb": 13.4,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -5.8% below 2%",
+     "fair": 0.4574,
+     "book": "FD",
+     "price": 2.06,
+     "ev": -5.8,
+     "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 2:48 / 2:52: gone / gone (EV 0.6% below 2%)",
+   "recheck_text": "Edge rechecked 2:48 / 2:52 / 2:56: gone / gone / gone (EV -5.8% below 2%)",
    "espn": "401910228",
    "close_fair": 0.4574,
-   "close_mb": 17.4,
+   "close_mb": 13.4,
    "clv": -2.34,
    "beat_fair": -3.99,
-   "not_fillable": true,
-   "not_fillable_why": "not fillable: limited market",
    "start_odds": "2026-12-31T20:10:00Z",
    "start_espn": "2026-12-31T20:00:00Z"
   }
