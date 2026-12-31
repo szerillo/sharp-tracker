@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the live Polymarket sharp-account list (data/state/poly_sharps_list.json) on all settled history to date, with the method
+"""Rebuild the Polymarket sharp-account list for comparison (12/30: saved as poly_sharps_list.rescore.json, never over the list in use) on all settled history to date, with the method
 that held out of sample (docs/flow_volume_2026-11-02.md): per account, $100+ (risk-equivalent) pregame fills on settled game markets,
 mean CLV vs Polymarket's two-sided close, 30+ fills on 15+ games; rank by CLV, keep the top 200. Needs the local history pull
 (loggers/polymarket_history.py catalog + trades), so it is run by hand (monthly), not in CI.
@@ -30,7 +30,7 @@ def main():
                scored=len(sc), method='mean CLV vs Polymarket close of $100+ pregame fills, 30+ fills on 15+ games, top 200',
                accounts=[dict(w=w, rank=i + 1, clv=round(sc[w][0] / sc[w][1], 2), roi=round(100 * sc[w][3] / sc[w][1], 1), fills=sc[w][1], games=len(sc[w][2]))
                          for i, w in enumerate(ranked[:200])])
-    json.dump(out, open(os.path.join(ROOT, 'data', 'state', 'poly_sharps_list.json'), 'w'), indent=0)
+    json.dump(out, open(os.path.join(ROOT, 'data', 'state', 'poly_sharps_list.rescore.json'), 'w'), indent=0)      # 12/30: never the list in use
     print(f"[poly_rescore] {len(sc)} accounts scored through {out['history_through']}; top 200 written (CLV floor {out['accounts'][-1]['clv']})")
 
 

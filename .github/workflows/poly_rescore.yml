@@ -1,12 +1,15 @@
-name: polymarket sharp list (monthly rescore)
-# Adds the month's settled Polymarket game markets to the running per-account record (data/research/poly_agg.json.gz) and rebuilds the
-# top-200 sharp list the 5-minute job follows (data/state/poly_sharps_list.json). sharp/poly_agg.py --update.
+name: polymarket sharp list (monthly PROPOSAL)
+# 12/30: propose only. Builds the next sharp account list from the month's settled Polymarket games and saves it with a report BESIDE the
+# list in use (data/state/poly_sharps_list.json), which this job never writes. Switching and undoing: sharp/poly_switch.py.
 on:
   schedule:
     - cron: '23 9 1 * *'     # 1st of each month, 4:23 AM ET (EST) / 5:23 AM ET (EDT)
   workflow_dispatch: {}
 permissions:
   contents: write
+concurrency:
+  group: poly-rescore
+  cancel-in-progress: false
 jobs:
   rescore:
     runs-on: ubuntu-latest
@@ -15,15 +18,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
-      - name: add the new settled markets and rebuild the list
-        run: python3 sharp/poly_agg.py --update
-      - name: commit
+      - run: pip install -q numpy pandas      # sharp/flow_volume.py imports them; without this the job crashed before its first request
+      - name: build the proposal (the list in use is not touched)
+        run: python3 sharp/poly_agg.py --propose
+      - name: the list in use and its record must be unchanged
+        run: git diff --exit-code --stat -- data/state/poly_sharps_list.json data/research/poly_agg.json.gz
+      - name: commit the proposal and its report
         run: |
           git config user.name "tracker-bot"; git config user.email "actions@users.noreply.github.com"; git config merge.rowlog.driver "python3 sharp/append_merge.py %O %A %B %P"
-          git add data/research/poly_agg.json.gz data/state/poly_sharps_list.json && git commit -m "poly sharp list $(date -u +%Y-%m-%d)" || exit 0
+          git add data/research/poly_agg.proposed.json.gz data/state/poly_sharps_list.proposed.json data/state/poly_sharps_list.report.md && git commit -m "poly sharp list PROPOSAL $(date -u +%Y-%m-%d) (not in use)" || exit 0
           for i in 1 2 3 4 5; do
             if git pull --rebase -X theirs --no-tags origin main && bash tools/size_guard.sh --pushing && git push; then exit 0; fi
             git rebase --abort 2>/dev/null || true
             sleep $((RANDOM % 15 + 5))
           done
           exit 1
+      - name: phone alert when there is no proposal (works once the NTFY_TOPIC secret is set; Telegram comes from the Mac's tracker_ci_watch.py)
+        if: failure() || cancelled()      # a run that hits the time limit is cancelled, not failed
+        env: {NTFY_TOPIC: '${{ secrets.NTFY_TOPIC }}'}
+        run: |
+          [ -n "$NTFY_TOPIC" ] && curl -s -H "Title: No sharp account list proposal" -H "Priority: default" -d "This month's proposal failed. The list in use is unchanged. Reason: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" "https://ntfy.sh/$NTFY_TOPIC" || true
