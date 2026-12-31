@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T20:39:04Z",
+ "built": "2026-12-31T20:46:35Z",
  "rows": [
   {
    "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "FD": 0.4808,
      "DK": 0.4878
     },
-    "age_min": 78.0,
+    "age_min": 85.5,
     "stale": true
    }
   },
@@ -104,7 +104,7 @@
    "best_rank": 58,
    "usd": 310,
    "paid": 0.69,
-   "ask": 0.72,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/cfb-usc-miss-2026-12-31",
    "other": null,
@@ -133,7 +133,7 @@
      "Kalshi": 0.7341,
      "Caesars": 0.7368
     },
-    "age_min": 78.0,
+    "age_min": 85.5,
     "stale": true
    }
   },
@@ -182,7 +182,7 @@
      "Caesars": 0.5238,
      "FD": 0.5238
     },
-    "age_min": 77.6,
+    "age_min": 85.1,
     "stale": true
    }
   },
@@ -231,56 +231,7 @@
      "Caesars": 0.5146,
      "Kalshi": 0.5175
     },
-    "age_min": 78.0,
-    "stale": true
-   }
-  },
-  {
-   "cond": "0x01a19d2265ff1ace97a2479c7fa9c172e5000000000000000000000000000000",
-   "slug": "nba-nyk-phx-2026-12-31",
-   "title": "Knicks vs. Suns",
-   "mtype": "ml",
-   "start": "2027-01-01T02:00:00Z",
-   "bet": "Knicks ML",
-   "side": "Knicks",
-   "flagged": "2026-12-31T20:01:37Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 42,
-   "usd": 2090,
-   "paid": 0.485,
-   "ask": 0.45,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-phx-2026-12-31",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910234",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "PHX",
-   "away_name": "New York Knicks",
-   "home_name": "Phoenix Suns",
-   "game_start": "2027-01-01T02:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": 0.5557,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-31T19:21:05Z",
-    "fair": 0.5557,
-    "q": {
-     "Caesars": 0.5652,
-     "Novig": 0.5674,
-     "DK": 0.5745,
-     "FD": 0.5763
-    },
-    "age_min": 78.0,
+    "age_min": 85.5,
     "stale": true
    }
   },
@@ -329,7 +280,7 @@
      "Novig": 0.4374,
      "FD": 0.4386
     },
-    "age_min": 78.0,
+    "age_min": 85.5,
     "stale": true
    }
   },
@@ -376,7 +327,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 77.9,
+    "age_min": 85.4,
     "stale": true
    }
   },
@@ -425,7 +376,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 77.9,
+    "age_min": 85.4,
     "stale": true
    }
   },
@@ -510,6 +461,65 @@
    "fair_board": 0.8332,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01a19d2265ff1ace97a2479c7fa9c172e5000000000000000000000000000000",
+   "slug": "nba-nyk-phx-2026-12-31",
+   "title": "Knicks vs. Suns",
+   "mtype": "ml",
+   "start": "2027-01-01T02:00:00Z",
+   "bet": "Knicks ML",
+   "side": "Knicks",
+   "flagged": "2026-12-31T20:01:37Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 2090,
+   "paid": 0.485,
+   "ask": 0.45,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-phx-2026-12-31",
+   "other": null,
+   "kalshi_against": {
+    "move": 8.5,
+    "now": 53.5,
+    "state": "fresh"
+   },
+   "logged": true,
+   "event_id": "401910234",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "PHX",
+   "away_name": "New York Knicks",
+   "home_name": "Phoenix Suns",
+   "game_start": "2027-01-01T02:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi move",
+    "big money"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.5557,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-31T19:21:05Z",
+    "fair": 0.5557,
+    "q": {
+     "Caesars": 0.5652,
+     "Novig": 0.5674,
+     "DK": 0.5745,
+     "FD": 0.5763
+    },
+    "age_min": 85.5,
+    "stale": true
+   }
   }
  ],
  "record": {
@@ -679,13 +689,6 @@
     "n": 1,
     "best_rank": 104,
     "usd": 103
-   }
-  },
-  "401874430|ml": {
-   "home": {
-    "n": 1,
-    "best_rank": 58,
-    "usd": 310
    }
   },
   "401917975|total": {
