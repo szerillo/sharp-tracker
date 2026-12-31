@@ -1,8 +1,8 @@
 {
- "built": "2026-12-31T14:04:39Z",
+ "built": "2026-12-31T16:01:12Z",
  "info_only": true,
  "lines": {
-  "t": "2026-12-31T02:48:44Z",
+  "t": "2026-12-31T16:01:12Z",
   "favs": {
    "brooklynnets|washingtonwizards": "home",
    "torontoraptors|houstonrockets": "away",
@@ -90,7 +90,10 @@
    "clevelandcavaliers|laclippers": "home",
    "indianapacers|orlandomagic": "home",
    "minnesotatimberwolves|denvernuggets": "away",
-   "oklahomacitythunder|miamiheat": "home"
+   "oklahomacitythunder|miamiheat": "home",
+   "sacramentokings|brooklynnets": "away",
+   "neworleanspelicans|losangeleslakers": "away",
+   "phoenixsuns|newyorkknicks": "away"
   }
  },
  "queue": [
@@ -204,8 +207,8 @@
     "home": false,
     "away": false
    },
-   "favorite": null,
-   "dog": null,
+   "favorite": "away",
+   "dog": "home",
    "spot": "",
    "lanes": [
     "nba_reb_under_star_home_or_dog",
@@ -224,10 +227,11 @@
     "home": true,
     "away": false
    },
-   "favorite": null,
-   "dog": null,
-   "spot": "B2B",
+   "favorite": "away",
+   "dog": "home",
+   "spot": "B2B underdog",
    "lanes": [
+    "nba_threes_under_dog_b2b",
     "nba_reb_under_star_home_or_dog",
     "nba_threes_under_gap"
    ],
@@ -264,10 +268,11 @@
     "home": true,
     "away": true
    },
-   "favorite": null,
-   "dog": null,
-   "spot": "B2B",
+   "favorite": "away",
+   "dog": "home",
+   "spot": "B2B underdog",
    "lanes": [
+    "nba_threes_under_dog_b2b",
     "nba_reb_under_star_home_or_dog",
     "nba_threes_under_gap"
    ],
