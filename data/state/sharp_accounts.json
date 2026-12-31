@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T14:05:53Z",
+ "built": "2026-12-31T14:21:13Z",
  "rows": [
   {
    "cond": "0x016863f5743830802a9c12c12a89304571000000000000000000000000000000",
@@ -38,6 +38,53 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01a761f8167403d5e782ad58f658a93162000000000000000000000000000000",
+   "slug": "cbb-nfl-abchr-2026-12-31",
+   "title": "North Florida Ospreys vs. Abilene Christian Wildcats",
+   "mtype": "total",
+   "start": "2026-12-31T21:00:00Z",
+   "bet": "Under 162.5",
+   "side": "Under",
+   "flagged": "2026-12-31T14:13:31Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 104,
+   "usd": 358,
+   "paid": 0.504,
+   "ask": 0.53,
+   "status": "live",
+   "link": "https://polymarket.us/event/cbb-nfl-abchr-2026-12-31",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401917975",
+   "sport": "cbb",
+   "league": null,
+   "away": "UNF",
+   "home": "ACU",
+   "away_name": "North Florida Ospreys",
+   "home_name": "Abilene Christian Wildcats",
+   "game_start": "2026-12-31T21:00Z",
+   "side_std": "under",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-31T13:02:44Z",
+    "fair": null,
+    "q": {
+     "FD": 0.5122,
+     "Novig": 0.5125
+    },
+    "age_min": 78.5,
+    "stale": true
+   }
   },
   {
    "cond": "0x012d88db504a2c65a00f3de63a52fa2f57000000000000000000000000000000",
@@ -84,7 +131,7 @@
      "Caesars": 0.5122,
      "DK": 0.5122
     },
-    "age_min": 63.2,
+    "age_min": 78.5,
     "stale": true
    }
   },
@@ -131,7 +178,7 @@
      "Kalshi": 0.4572,
      "Novig": 0.4574
     },
-    "age_min": 63.2,
+    "age_min": 78.5,
     "stale": true
    }
   },
@@ -151,7 +198,7 @@
    "best_rank": 104,
    "usd": 103,
    "paid": 0.26,
-   "ask": 0.28,
+   "ask": 0.27,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-chi-dal-2027-01-02",
    "other": null,
@@ -189,7 +236,7 @@
    "best_rank": 104,
    "usd": 589,
    "paid": 0.436,
-   "ask": 0.46,
+   "ask": 0.47,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
    "other": null,
@@ -227,7 +274,7 @@
      "Caesars": 0.4484,
      "DK": 0.4566
     },
-    "age_min": 63.2,
+    "age_min": 78.5,
     "stale": true
    }
   }
@@ -389,9 +436,9 @@
   },
   "401917975|total": {
    "under": {
-    "n": 1,
+    "n": 2,
     "best_rank": 104,
-    "usd": 140
+    "usd": 358
    }
   },
   "401917391|ml": {
