@@ -19967,5 +19967,88 @@
 "fair": 0.52737,
 "edge_pts": -2.51,
 "why": "Novig spread mid 0.505 at T-6h -> 0.540 now (+3.5c); continuation (audit section 3, NBA only)"
+},
+"401910231:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "5afe29cf8432",
+"ts": "2026-12-31T21:33:11Z",
+"market": "total",
+"side": "under",
+"line": 224.5,
+"venue": "Novig",
+"price": -112,
+"fair": 0.51296,
+"edge_pts": -1.45,
+"why": "Novig total mid 0.515 at T-6h -> 0.482 now (-3.3c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "Novig",
+"price": -112
+},
+"ladder": [
+{
+"line": 226.5,
+"steps": -4,
+"venue": "Novig",
+"price": -134,
+"cost": 0.5724,
+"fair": 0.5585,
+"loss": -0.0015
+},
+{
+"line": 225.5,
+"steps": -2,
+"venue": "Novig",
+"price": -123,
+"cost": 0.5524,
+"fair": 0.535,
+"loss": 0.0021
+},
+{
+"line": 225.0,
+"steps": -1,
+"venue": "Caesars",
+"price": -112,
+"cost": 0.5283,
+"fair": null,
+"loss": null
+},
+{
+"line": 224.5,
+"steps": 0,
+"venue": "Novig",
+"price": -112,
+"cost": 0.5275,
+"fair": 0.513,
+"loss": -0.0008
+},
+{
+"line": 223.5,
+"steps": 2,
+"venue": "Novig",
+"price": -101,
+"cost": 0.5025,
+"fair": 0.4834,
+"loss": 0.0038
+},
+{
+"line": 222.5,
+"steps": 4,
+"venue": "Novig",
+"price": 109,
+"cost": 0.4775,
+"fair": 0.46,
+"loss": 0.0021
+}
+],
+"bet_to": {
+"line": 222.5,
+"steps": 4,
+"venue": "Novig",
+"price": 109,
+"cost": 0.4775,
+"fair": 0.46,
+"loss": 0.0021
+},
+"key_best": null
 }
 }
