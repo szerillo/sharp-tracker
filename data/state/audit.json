@@ -1,36 +1,36 @@
 {
- "built": "2026-12-31T03:19:54Z",
+ "built": "2026-12-31T03:35:49Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 13 min ago (allowed 20)"
+   "detail": "last built 17 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
+   "detail": "last built 12 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
+   "detail": "last built 12 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 3 min ago (allowed 60)"
+   "detail": "last built 2 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 137 min ago (allowed 300)"
+   "detail": "last built 41 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -42,7 +42,7 @@
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "22 open, 0 missing"
+   "detail": "24 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -54,13 +54,13 @@
    "name": "open tennis picks on the tennis watch",
    "ok": true,
    "level": "warn",
-   "detail": "0 open, 0 not on the watch"
+   "detail": "1 open, 0 not on the watch"
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": false,
+   "ok": true,
    "level": "warn",
-   "detail": "2044 in the records, 2 missing from the tracker"
+   "detail": "2044 in the records, 0 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
@@ -97,7 +97,7 @@
    "name": "tennis level store",
    "ok": true,
    "level": "error",
-   "detail": "459 matches kept"
+   "detail": "460 matches kept"
   },
   {
    "name": "outside data feeds",
