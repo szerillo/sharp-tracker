@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T02:40:44Z",
+ "built": "2026-12-31T02:44:44Z",
  "record": {
   "n": 240,
   "won": 110,
@@ -238,18 +238,18 @@
    "book_ts": "2026-12-31T02:24:14Z",
    "flagged": "2026-12-31T02:24:44Z",
    "recheck": {
-    "t": "2026-12-31T02:40:44Z",
-    "at": "9:40",
-    "mb": 29.3,
+    "t": "2026-12-31T02:44:44Z",
+    "at": "9:44",
+    "mb": 25.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
-    "why": "EV -0.5% below 2%",
-    "fair": 0.4145,
+    "why": "EV -0.3% below 2%",
+    "fair": 0.4156,
     "book": "Caesars",
     "price": 2.4,
-    "ev": -0.5,
-    "ev_strict": -2.7
+    "ev": -0.3,
+    "ev_strict": -2.4
    },
    "rechecks": [
     {
@@ -309,7 +309,7 @@
      "ev_strict": -2.7
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:32 / 9:40: still 9.0% / gone / gone (EV -0.5% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:32 / 9:40 / 9:44: still 9.0% / gone / gone / gone (EV -0.3% below 2%)",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -344,18 +344,18 @@
    "book_ts": "2026-12-31T02:36:23Z",
    "flagged": "2026-12-31T02:36:44Z",
    "recheck": {
-    "t": "2026-12-31T02:40:44Z",
-    "at": "9:40",
-    "mb": 29.3,
+    "t": "2026-12-31T02:44:44Z",
+    "at": "9:44",
+    "mb": 25.3,
     "kind": "recheck",
-    "state": "pass",
-    "ok": true,
-    "why": null,
-    "fair": 0.5214,
+    "state": "gone",
+    "ok": false,
+    "why": "EV -0.4% below 2%",
+    "fair": 0.488,
     "book": "DK",
     "price": 2.04,
-    "ev": 6.4,
-    "ev_strict": 6.4
+    "ev": -0.4,
+    "ev_strict": -0.7
    },
    "rechecks": [
     {
@@ -385,13 +385,29 @@
      "price": 2.04,
      "ev": 6.4,
      "ev_strict": 6.4
+    },
+    {
+     "t": "2026-12-31T02:44:44Z",
+     "at": "9:44",
+     "mb": 25.3,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -0.4% below 2%",
+     "fair": 0.488,
+     "book": "DK",
+     "price": 2.04,
+     "ev": -0.4,
+     "ev_strict": -0.7
     }
    ],
-   "recheck_text": "Edge rechecked 9:40: still 6.4%",
+   "recheck_text": "Edge rechecked 9:40 / 9:44: still 6.4% / gone (EV -0.4% below 2%)",
    "lane": "nba_threes_under_gap",
-   "tier": "live",
-   "live": true,
+   "tier": "paper",
+   "live": false,
    "size_u": 0.5,
+   "scratched": true,
+   "scratch_why": "scratched: Kalshi moved against this player's own line before the bet",
    "start_odds": "2026-12-31T03:10:00Z",
    "start_espn": "2026-12-31T03:00:00Z"
   },
