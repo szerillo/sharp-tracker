@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T02:36:44Z",
+ "built": "2026-12-31T02:40:44Z",
  "record": {
   "n": 240,
   "won": 110,
@@ -238,9 +238,9 @@
    "book_ts": "2026-12-31T02:24:14Z",
    "flagged": "2026-12-31T02:24:44Z",
    "recheck": {
-    "t": "2026-12-31T02:36:44Z",
-    "at": "9:36",
-    "mb": 33.3,
+    "t": "2026-12-31T02:40:44Z",
+    "at": "9:40",
+    "mb": 29.3,
     "kind": "recheck",
     "state": "gone",
     "ok": false,
@@ -293,9 +293,23 @@
      "price": 2.13,
      "ev": -11.7,
      "ev_strict": -13.6
+    },
+    {
+     "t": "2026-12-31T02:40:44Z",
+     "at": "9:40",
+     "mb": 29.3,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -0.5% below 2%",
+     "fair": 0.4145,
+     "book": "Caesars",
+     "price": 2.4,
+     "ev": -0.5,
+     "ev_strict": -2.7
     }
    ],
-   "recheck_text": "Edge rechecked 9:28 / 9:32 / 9:36: still 9.0% / gone / gone (EV -0.5% below 2%)",
+   "recheck_text": "Edge rechecked 9:28 / 9:32 / 9:40: still 9.0% / gone / gone (EV -0.5% below 2%)",
    "lane": "nba_threes_under_gap_fav_paper",
    "tier": "paper",
    "live": false,
@@ -330,18 +344,18 @@
    "book_ts": "2026-12-31T02:36:23Z",
    "flagged": "2026-12-31T02:36:44Z",
    "recheck": {
-    "t": "2026-12-31T02:36:44Z",
-    "at": "9:36",
-    "mb": 33.3,
-    "kind": "flag",
+    "t": "2026-12-31T02:40:44Z",
+    "at": "9:40",
+    "mb": 29.3,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.5214,
     "book": "DK",
-    "price": 2.01,
-    "ev": 4.8,
-    "ev_strict": 4.8
+    "price": 2.04,
+    "ev": 6.4,
+    "ev_strict": 6.4
    },
    "rechecks": [
     {
@@ -357,9 +371,23 @@
      "price": 2.01,
      "ev": 4.8,
      "ev_strict": 4.8
+    },
+    {
+     "t": "2026-12-31T02:40:44Z",
+     "at": "9:40",
+     "mb": 29.3,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5214,
+     "book": "DK",
+     "price": 2.04,
+     "ev": 6.4,
+     "ev_strict": 6.4
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 9:40: still 6.4%",
    "lane": "nba_threes_under_gap",
    "tier": "live",
    "live": true,
