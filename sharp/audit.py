@@ -132,6 +132,9 @@ def main():
     if ACTIVE and fills:
         hrs = (NOW.timestamp() - last) / 3600
         check('sharp feed: Polymarket fills arriving', hrs <= 6, f"newest sharp fill {hrs:.1f} h ago", level='warn' if hrs <= 12 else 'error')
+    # 12/30: requests refused or failing (loggers/poly_sharps.py health()): open after 3 bad runs in a row until an hour without a bad run
+    h = (load('data/polymarket/_sharp_state.json') or {}).get('_health')
+    if h: check('sharp accounts readable', not h.get('open'), h.get('what') or '' if h.get('open') else 'the last run read them')
     # ---- open system bets on the board
     view = load('data/state/system_fires.json') or {}
     shown = {f.get('fill_id') for g in view.get('games') or [] for f in g.get('fills') or []}
