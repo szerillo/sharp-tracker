@@ -58,6 +58,8 @@ FEE_FIX_FROM = '2026-12-08T23:00:00Z'
 PM_TAKER_FEE = dict(value=0.0695, status="rule", source="Polymarket US API taker fee 0.0695 x contracts x p x (1-p), gross at the fill (checked against exchange statements, 12/8)")
 PM_REBATE = dict(value=0.70, status="rule", source="Polymarket US pays back 70% of taker fees weekly through 2026-12-31 (checked against a statement, 12/7)")
 PM_REBATE_UNTIL = '2027-01-01T05:00:00Z'     # end of 12/31 ET
+PM_PRICES_LIVE = dict(value=False, status="rule", source="12/30: Polymarket prices are LOG ONLY until Jan 13, 2027 (live lanes frozen). False = "
+                      "loggers/pm_log.py keeps them in folders nothing reads. True = back on the board, with the fee, wide and one-sided quotes left out")
 PM_REBATE_IN_ROUTING = True                  # Sean 12/8 (D3): rank + cap PM-US at its net cost until 12/31
 # 12/24 (Kirk, research/process/SAVES_FEE_REVIEW_1224.md): ProphetX moved from 2% of winnings at settlement to a fee at the fill, win
 # or lose, 0.025 x payout x p x (1-p). Real fills switched on 12/9 (PROPHETX_FEE_FROM). The board uses it for quotes from PROPHETX_BOARD_FROM on;

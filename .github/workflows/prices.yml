@@ -28,7 +28,7 @@ jobs:
             echo 'pat<<EOF_PAT'
             printf '%s\n' '/*' '!/*/' '/.github/' '/sharp/' '/loggers/' '/tools/' '/data/state/fetch_health_*' \
               '/data/mlb/game_lines/' '/data/mlb/pinnacle_props/' '/data/mlb/novig_log/_last_trade.json' \
-              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' \
+              '/data/novig/catalog/' '/data/polymarket/_last_trade.json' '/data/polymarket/_markets.json' '/data/polymarket/log/_*.json' \
               '/data/tennis/events.json' '/data/tennis/schedule.json' '/data/kalshi/fast_meta_tennis.json' \
               '/data/nfl/schedule.json' '/data/nfl/weather/' '/data/cfb/schedule.json' '/data/cfb/weather/'
             for o in -1 0 1; do

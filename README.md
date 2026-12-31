@@ -52,6 +52,8 @@ which needs a (free) Novig API key.
 
 ## Polymarket (`loggers/polymarket.py`)
 
+**Log only since 12/30, and missing from 2026-11-12 to that day** (`docs/polymarket_price_gap_2026-11-12.md`). The switch is `PM_PRICES_LIVE` in `sharp/constants.py`.
+
 Gamma catalog + CLOB order books + public trade tape, no key. Every sport tag, markets starting inside 36 h: best bid/ask, resting dollars within
 3¢ on each side, last trade, and taker trades since the last run. MLB lists moneyline and NRFI only; NFL/NBA carry spreads, totals and player
 props. Folded into the ruler as an exchange (`Polymarket`), prior weight 1.0 on game lines per the thread; Downs' 10/16 update ranks it second

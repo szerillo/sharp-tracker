@@ -204,6 +204,10 @@ def main():
         try: n_ = len(LT_.read_level_store(ROOT)); check('tennis level store', True, f'{n_} matches kept')
         except LT_.LevelStoreError as e: check('tennis level store', False, f'damaged, not used and not overwritten: {str(e)[-160:]}')
     except Exception as e: print(f"[audit] tennis level store check failed: {e}")
+    pm = max((x for x in (load('data/polymarket/log/_status.json'), load('data/polymarket/_status.json')) if x), key=lambda x: x.get('at') or '', default=None)      # 12/30: loggers/polymarket.py; it was refused for seven weeks and nothing said so
+    if pm and ACTIVE:
+        a_ = (NOW - ts(pm['ok_at'])).total_seconds() / 3600 if pm.get('ok_at') else None
+        check('Polymarket price log', a_ is not None and a_ <= 3, f"last full read {f'{a_:.1f} h ago' if a_ is not None else 'never'}; {pm.get('refused') or ''}")
     try:                                              # 12/3: ESPN / Pinnacle / Action Network blocked or failing (sharp/fetch_health.py)
         import fetch_health as FH
         bad = FH.audit_lines(SD)

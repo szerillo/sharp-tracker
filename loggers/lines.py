@@ -12,6 +12,7 @@ Read-only. Places nothing."""
 import urllib.parse, sys, os, json, time, re, datetime as dt, urllib.request, collections, concurrent.futures as cf
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..'))
 from sharp import sports as S, pin_age as PA
+sys.path.insert(0, HERE); import pm_log as PM
 from sharp.norm import player_key, et_date, iso, parse_ts
 
 ARGS = sys.argv[1:]; SPORT = ARGS[ARGS.index('--sport') + 1] if '--sport' in ARGS else 'nfl'; CFG = S.SPORTS[SPORT]
@@ -139,7 +140,7 @@ class Matcher:
 
 
 # ----------------------------------------------------------------- ticks ----
-ROWS = []; LIVE = []; UNMATCHED = collections.Counter(); STARTS = {}; AN_LINKS = {}   # AN_LINKS: event_id -> Action Network game page (every book's bet button)   # event_id -> kickoff (UTC); filled by Matcher from the schedule
+ROWS = []; LIVE = []; PMLOG = []; UNMATCHED = collections.Counter(); STARTS = {}; AN_LINKS = {}   # AN_LINKS: event_id -> Action Network game page (every book's bet button)   # event_id -> kickoff (UTC); filled by Matcher from the schedule
 
 
 def tick(event_id, market, side, venue, feed, line=None, participant=None, player=None, american=None, bid=None, ask=None, last=None, vol=None,
@@ -153,6 +154,7 @@ def tick(event_id, market, side, venue, feed, line=None, participant=None, playe
                  ('vol', vol), ('limit', limit), ('flags', flags), ('extra', extra)):
         if v is not None and v != [] and v != {}: r[k] = v
     if feed == 'pinnacle_guest' and PIN_AGE.get('now') is not None: r['age_s'] = PIN_AGE['now']      # 12/29: absent = age unknown
+    if venue == 'Polymarket' and not PM.live(): PMLOG.append(r); return      # 12/30: log only, kept apart from every row the board reads
     if live: LIVE.append(r); STATS['live_kept'] += 1; return     # 11/6 (Sean: "pregame or live"): in-game quotes go to data/<sport>/live/, never the pregame tape
     ROWS.append(r)
 
@@ -495,19 +497,13 @@ POLY_TYPES = {'moneyline': ('', 'ml'), 'spreads': ('', 'spread'), 'totals': ('',
 
 def polymarket(M):
     """Polymarket game lines (Sean 11/6: line shopping across Novig, Kalshi, Polymarket and the books). Gamma events for the sport's tag
-    ordered by end date, the CLOB books in batches of 100; bid/ask per outcome. No fee on Polymarket sports markets."""
+    ordered by end date, the CLOB books in batches of 100; bid/ask per outcome. 12/30: log only for now, fee and cost on every row (pm_log.py)."""
     tag = POLY_TAG.get(SPORT)
     if not tag or FAST: return 0          # the 20-minute job only (the 5-minute tape has a 50s budget)
-    G = "https://gamma-api.polymarket.com"; CL = "https://clob.polymarket.com"
+    CL = "https://clob.polymarket.com"
     emin = (NOW - dt.timedelta(hours=4)).strftime('%Y-%m-%dT%H:%M:%SZ'); emax = NOW + dt.timedelta(days=CFG['horizon_days'] + 1)
-    evs = []
-    for off in range(0, 1500, 100):
-        if over_budget(): break
-        page = g(f"{G}/events?tag_slug={tag}&active=true&closed=false&limit=100&offset={off}&order=endDate&ascending=true&end_date_min={emin}") or []
-        evs += page
-        try: le = parse_ts(page[-1]['endDate']) if page else None
-        except Exception: le = None
-        if len(page) < 100 or (le and le > emax): break
+    t0 = time.time(); late = lambda: time.time() - t0 > 40       # its own 40 seconds: it runs last, and NFL and college runs have used the whole job budget by then (needs 2 to 12)
+    evs = PM.open_events(tag, emin, emax, stop=late)          # 12/30: raises when refused, so main() prints it as this venue's error
     todo = []
     for e in evs:
         t = (e.get('title') or '').replace(' vs ', ' vs. ')
@@ -529,7 +525,7 @@ def polymarket(M):
     books = {}
     allt = [t for _, _, toks, _ in todo for t in toks]
     for i in range(0, len(allt), 100):
-        if over_budget(): break
+        if late(): break
         try:
             req = urllib.request.Request(f"{CL}/books", data=json.dumps([{'token_id': x} for x in allt[i:i + 100]]).encode(), headers={'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0'})
             for b in json.load(urllib.request.urlopen(req, timeout=30)): books[b.get('asset_id')] = b
@@ -552,11 +548,12 @@ def polymarket(M):
     for ev, m, toks, outs in todo:
         e = M.sched.get(ev) or {}; aw, hm = e.get('away'), e.get('home')
         per, mk = POLY_TYPES[m['sportsMarketType']]
-        q = {}
+        q = {}; deep = {}
         for tok, nm in zip(toks, outs):
             b = books.get(tok) or {}
             bids = [float(x['price']) for x in b.get('bids') or []]; asks = [float(x['price']) for x in b.get('asks') or []]
             q[nm] = (max(bids) if bids else None, min(asks) if asks else None)
+            deep[nm] = dict(depth3=PM.near(b['bids'], max(bids), True) if bids else None, ask_depth3=PM.near(b['asks'], min(asks), False) if asks else None)
         line = m.get('line')
         for nm, (bid, ask) in q.items():
             if ask is None or not 0.02 <= ask <= 0.98: continue
@@ -564,7 +561,7 @@ def polymarket(M):
             if mk == 'total':
                 side = nm.lower()
                 if side not in ('over', 'under') or line is None: continue
-                tick(ev, per + 'total', side, 'Polymarket', 'polymarket_api', line=float(line), bid=bid, ask=ask, flags=flags, extra=dict(cond=m.get('conditionId')))
+                tick(ev, per + 'total', side, 'Polymarket', 'polymarket_api', line=float(line), bid=bid, ask=ask, flags=flags, extra=dict(cond=m.get('conditionId'), **deep[nm], **PM.fee(ask, TS)))
             else:
                 t = M.teams.code(nm); side = 'home' if t == hm else 'away' if t == aw else None
                 if not side: continue
@@ -574,7 +571,7 @@ def polymarket(M):
                     q1 = re.search(r'Spread:\s*(.*?)\s*\(', m.get('question') or '')           # the line belongs to the team named in the question
                     t1 = M.teams.code(q1.group(1)) if q1 else M.teams.code(outs[0])
                     ln = float(line) if t == t1 else -float(line)
-                tick(ev, per + mk, side, 'Polymarket', 'polymarket_api', line=ln, participant=t, bid=bid, ask=ask, flags=flags, extra=dict(cond=m.get('conditionId')))
+                tick(ev, per + mk, side, 'Polymarket', 'polymarket_api', line=ln, participant=t, bid=bid, ask=ask, flags=flags, extra=dict(cond=m.get('conditionId'), **deep[nm], **PM.fee(ask, TS)))
             n += 1
     return n
 
@@ -657,6 +654,13 @@ def main():
         LD = os.path.join(TD, '..', 'live'); os.makedirs(LD, exist_ok=True)
         with gzip.open(os.path.join(LD, f"{et_date(NOW).isoformat()}.jsonl.gz"), 'at') as f:
             for r in LIVE: f.write(json.dumps(r, separators=(',', ':')) + '\n')
+    if PMLOG:                         # Polymarket, log only: data/<sport>/ticks_pm/, read by nothing (12/30)
+        pm = trim(PMLOG)
+        with gzip.open(PM.run_file(os.path.join(TD, '..', 'ticks_pm'), et_date(NOW).isoformat(), NOW), 'wt') as f:
+            for r in pm: f.write(json.dumps(r, separators=(',', ':')) + '\n')
+        print(f"[lines {SPORT}] Polymarket log: {len(pm)} rows on {len({r['event_id'] for r in pm})} events")
+    for k_, v_ in errs.items():
+        if k_.startswith('polymarket'): print(f"::error::Polymarket listing for {SPORT} not read: {v_}")
     byv = collections.Counter(r['venue'] for r in rows); nev = len({r['event_id'] for r in rows})
     print(f"[lines {SPORT}] {len(rows)} ticks ({len(ROWS)} raw) on {nev} events in {round(time.time() - T0)}s; {dict(byv)}; sources {counts}; http {dict(STATS)}"
           + (f"; unmatched {dict(M.unmatched.most_common(5))}" if M.unmatched else ''))
