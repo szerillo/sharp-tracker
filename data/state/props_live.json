@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T01:34:25Z",
+ "built": "2026-12-31T01:36:25Z",
  "record": {
   "n": 240,
   "won": 110,
@@ -114,18 +114,18 @@
    "book_ts": "2026-12-31T01:34:11Z",
    "flagged": "2026-12-31T01:34:25Z",
    "recheck": {
-    "t": "2026-12-31T01:34:25Z",
-    "at": "8:34",
-    "mb": 35.6,
-    "kind": "flag",
-    "state": "pass",
-    "ok": true,
-    "why": null,
+    "t": "2026-12-31T01:36:25Z",
+    "at": "8:36",
+    "mb": 33.6,
+    "kind": "recheck",
+    "state": "gone",
+    "ok": false,
+    "why": "EV -2.3% below 2%",
     "fair": 0.496,
     "book": "DK",
-    "price": 2.11,
-    "ev": 4.7,
-    "ev_strict": 4.6
+    "price": 1.97,
+    "ev": -2.3,
+    "ev_strict": -2.4
    },
    "rechecks": [
     {
@@ -141,9 +141,23 @@
      "price": 2.11,
      "ev": 4.7,
      "ev_strict": 4.6
+    },
+    {
+     "t": "2026-12-31T01:36:25Z",
+     "at": "8:36",
+     "mb": 33.6,
+     "kind": "recheck",
+     "state": "gone",
+     "ok": false,
+     "why": "EV -2.3% below 2%",
+     "fair": 0.496,
+     "book": "DK",
+     "price": 1.97,
+     "ev": -2.3,
+     "ev_strict": -2.4
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 8:36: gone (EV -2.3% below 2%)",
    "lane": "nba_threes_under_gap",
    "yielded_to_pilot": true,
    "start_odds": "2026-12-31T02:10:00Z",
@@ -1183,6 +1197,13 @@
      "fair": 0.4103,
      "price": 2.3,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-31T01:36:25Z",
+     "mb": 33.6,
+     "fair": 0.4103,
+     "price": 2.3,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -1218,9 +1239,9 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2026-12-31T01:34:25Z",
-    "at": "8:34",
-    "mb": 35.6,
+    "t": "2026-12-31T01:36:25Z",
+    "at": "8:36",
+    "mb": 33.6,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -1288,10 +1309,10 @@
      "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:34: still -4.8% / still -5.6% / still -5.6% / still -5.6%",
+   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:36: still -4.8% / still -5.6% / still -5.6% / still -5.6%",
    "espn": "401910223",
    "close_fair": 0.4103,
-   "close_mb": 35.6,
+   "close_mb": 33.6,
    "clv": -2.07,
    "beat_fair": 0.0,
    "start_odds": "2026-12-31T02:10:00Z",
@@ -1407,6 +1428,13 @@
      "fair": 0.488,
      "price": 2.0,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T01:36:25Z",
+     "mb": 33.6,
+     "fair": 0.488,
+     "price": 2.0,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1442,9 +1470,9 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2026-12-31T01:34:25Z",
-    "at": "8:34",
-    "mb": 35.6,
+    "t": "2026-12-31T01:36:25Z",
+    "at": "8:36",
+    "mb": 33.6,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
@@ -1512,10 +1540,10 @@
      "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:34: still -6.3% / still -6.3% / still -6.3% / still -2.4%",
+   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:36: still -6.3% / still -6.3% / still -6.3% / still -2.4%",
    "espn": "401910223",
    "close_fair": 0.488,
-   "close_mb": 35.6,
+   "close_mb": 33.6,
    "clv": -3.28,
    "beat_fair": 0.0,
    "start_odds": "2026-12-31T02:10:00Z",
@@ -1631,6 +1659,13 @@
      "fair": 0.496,
      "price": 2.11,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T01:36:25Z",
+     "mb": 33.6,
+     "fair": 0.496,
+     "price": 1.97,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1666,17 +1701,17 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2026-12-31T01:34:25Z",
-    "at": "8:34",
-    "mb": 35.6,
+    "t": "2026-12-31T01:36:25Z",
+    "at": "8:36",
+    "mb": 33.6,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.496,
     "book": "DK",
-    "price": 2.11,
-    "ev": 4.7,
+    "price": 1.97,
+    "ev": -2.3,
     "pin_age_min": 0.5
    },
    "rechecks": [
@@ -1736,10 +1771,10 @@
      "pin_age_min": 0.8
     }
    ],
-   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:34: still -0.3% / still -0.3% / still -0.3% / 4.7%",
+   "recheck_text": "Edge rechecked 8:12 / 8:24 / 8:28 / 8:36: still -0.3% / still -0.3% / still -0.3% / still -2.3%",
    "espn": "401910223",
    "close_fair": 0.496,
-   "close_mb": 35.6,
+   "close_mb": 33.6,
    "clv": -0.15,
    "beat_fair": 0.0,
    "start_odds": "2026-12-31T02:10:00Z",
