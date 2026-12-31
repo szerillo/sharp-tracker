@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:10:16Z",
+ "built": "2026-12-31T19:12:16Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -287,23 +287,31 @@
      "fair": 0.504,
      "price": 2.07,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T19:12:16Z",
+     "mb": 57.7,
+     "fair": 0.504,
+     "price": 2.07,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 29 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:10:16Z",
-    "at": "2:10",
-    "mb": 59.7,
-    "kind": "flag",
+    "t": "2026-12-31T19:12:16Z",
+    "at": "2:12",
+    "mb": 57.7,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.504,
     "book": "DK",
     "price": 2.07,
-    "ev": 4.3
+    "ev": 4.3,
+    "pin_age_min": 9.9
    },
    "rechecks": [
     {
@@ -318,10 +326,28 @@
      "book": "DK",
      "price": 2.07,
      "ev": 4.3
+    },
+    {
+     "t": "2026-12-31T19:12:16Z",
+     "at": "2:12",
+     "mb": 57.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.504,
+     "book": "DK",
+     "price": 2.07,
+     "ev": 4.3,
+     "pin_age_min": 9.9
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 2:12: still 4.3%",
    "espn": "401910228",
+   "close_fair": 0.504,
+   "close_mb": 57.7,
+   "clv": 2.09,
+   "beat_fair": 0.0,
    "start_odds": "2026-12-31T20:10:00Z",
    "start_espn": "2026-12-31T20:00:00Z"
   }
