@@ -19837,5 +19837,96 @@
 "fair": 0.72399,
 "edge_pts": -0.7,
 "why": "Novig home side mid 0.278 inside T-1.1h; audit band 20-35c"
+},
+"401910229:nba_momentum:ml": {
+"tag": "nba_momentum",
+"fill_id": "713fa1397f5d",
+"ts": "2026-12-31T18:32:14Z",
+"market": "ml",
+"side": "away",
+"line": null,
+"venue": "Novig",
+"price": 107,
+"fair": 0.46852,
+"edge_pts": -1.4,
+"why": "Novig ml mid 0.560 at T-6h -> 0.528 now (-3.2c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "DK",
+"price": 109
+}
+},
+"401910229:nba_momentum:spread": {
+"tag": "nba_momentum",
+"fill_id": "56d68fa8db02",
+"ts": "2026-12-31T18:32:14Z",
+"market": "spread",
+"side": "away",
+"line": 2.5,
+"venue": "Kalshi",
+"price": -121,
+"fair": 0.52196,
+"edge_pts": -2.55,
+"why": "Kalshi spread mid 0.505 at T-6h -> 0.475 now (-3.0c); continuation (audit section 3, NBA only)",
+"now": {
+"venue": "Novig",
+"price": -114
+},
+"ladder": [
+{
+"line": 4.5,
+"steps": -4,
+"venue": "Novig",
+"price": -158,
+"cost": 0.6122,
+"fair": 0.598,
+"loss": -0.0114
+},
+{
+"line": 3.5,
+"steps": -2,
+"venue": "Novig",
+"price": -137,
+"cost": 0.5774,
+"fair": 0.565,
+"loss": -0.0132
+},
+{
+"line": 2.5,
+"steps": 0,
+"venue": "Novig",
+"price": -114,
+"cost": 0.5325,
+"fair": 0.522,
+"loss": -0.015
+},
+{
+"line": 2.0,
+"steps": 1,
+"venue": "Caesars",
+"price": -115,
+"cost": 0.5349,
+"fair": 0.5104,
+"loss": -0.001
+},
+{
+"line": 1.5,
+"steps": 2,
+"venue": "Novig",
+"price": -101,
+"cost": 0.5025,
+"fair": 0.488,
+"loss": -0.0111
+}
+],
+"bet_to": {
+"line": 1.5,
+"steps": 2,
+"venue": "Novig",
+"price": -101,
+"cost": 0.5025,
+"fair": 0.488,
+"loss": -0.0111
+},
+"key_best": null
 }
 }
