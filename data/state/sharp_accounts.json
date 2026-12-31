@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:59:21Z",
+ "built": "2026-12-31T20:05:51Z",
  "rows": [
   {
    "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
@@ -17,7 +17,7 @@
    "best_rank": 104,
    "usd": 589,
    "paid": 0.436,
-   "ask": 0.49,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
    "other": null,
@@ -46,7 +46,7 @@
      "DK": 0.4785,
      "FD": 0.4808
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -66,7 +66,7 @@
    "best_rank": 104,
    "usd": 407,
    "paid": 0.53,
-   "ask": 0.54,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
    "other": null,
@@ -133,7 +133,7 @@
      "FD": 0.7015,
      "Kalshi": 0.705
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -180,7 +180,7 @@
      "Novig": 0.5075,
      "Caesars": 0.5238
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -200,7 +200,7 @@
    "best_rank": 104,
    "usd": 147,
    "paid": 0.49,
-   "ask": 0.49,
+   "ask": 0.5,
    "status": "live",
    "link": "https://polymarket.us/event/nba-bkn-sac-2026-12-31",
    "other": null,
@@ -229,7 +229,56 @@
      "DK": 0.5122,
      "FD": 0.5146
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
+    "stale": true
+   }
+  },
+  {
+   "cond": "0x01a19d2265ff1ace97a2479c7fa9c172e5000000000000000000000000000000",
+   "slug": "nba-nyk-phx-2026-12-31",
+   "title": "Knicks vs. Suns",
+   "mtype": "ml",
+   "start": "2027-01-01T02:00:00Z",
+   "bet": "Knicks ML",
+   "side": "Knicks",
+   "flagged": "2026-12-31T20:01:37Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 42,
+   "usd": 2090,
+   "paid": 0.485,
+   "ask": 0.47,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-nyk-phx-2026-12-31",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910234",
+   "sport": "nba",
+   "league": null,
+   "away": "NY",
+   "home": "PHX",
+   "away_name": "New York Knicks",
+   "home_name": "Phoenix Suns",
+   "game_start": "2027-01-01T02:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "B",
+   "fair_board": 0.557,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.557,
+    "q": {
+     "Caesars": 0.5652,
+     "Novig": 0.5674,
+     "DK": 0.5745,
+     "FD": 0.5763
+    },
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -278,7 +327,7 @@
      "Novig": 0.4424,
      "Kalshi": 0.4572
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -325,7 +374,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 114.0,
+    "age_min": 120.5,
     "stale": true
    }
   },
@@ -481,14 +530,6 @@
     "usd": 147
    },
    "against": null
-  },
-  "401910229:nba_momentum:ml": {
-   "with": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 589
-   },
-   "against": null
   }
  },
  "by_event": {
@@ -504,27 +545,6 @@
     "n": 1,
     "best_rank": 58,
     "usd": 490
-   }
-  },
-  "401910227|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 4551
-   }
-  },
-  "401910229|ml": {
-   "away": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 589
-   }
-  },
-  "401910229|total": {
-   "under": {
-    "n": 1,
-    "best_rank": 104,
-    "usd": 407
    }
   },
   "401910231|total": {
@@ -548,9 +568,16 @@
   },
   "401910234|ml": {
    "away": {
+    "n": 2,
+    "best_rank": 42,
+    "usd": 2090
+   }
+  },
+  "401910234|spread": {
+   "home": {
     "n": 1,
-    "best_rank": 132,
-    "usd": 170
+    "best_rank": 112,
+    "usd": 458
    }
   },
   "401891812|total": {
@@ -593,13 +620,6 @@
     "n": 1,
     "best_rank": 58,
     "usd": 310
-   }
-  },
-  "401920885|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 114
    }
   },
   "401917975|total": {
