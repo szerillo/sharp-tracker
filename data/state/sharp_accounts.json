@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:04:43Z",
+ "built": "2026-12-31T19:11:33Z",
  "rows": [
   {
    "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "DK": 0.4785,
      "FD": 0.4808
     },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -133,7 +133,7 @@
      "FD": 0.7015,
      "Kalshi": 0.705
     },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -180,7 +180,7 @@
      "Novig": 0.5075,
      "Caesars": 0.5238
     },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -229,56 +229,7 @@
      "DK": 0.5122,
      "FD": 0.5146
     },
-    "age_min": 59.4,
-    "stale": true
-   }
-  },
-  {
-   "cond": "0x01520cde823f6b0d168e019900a0674992000000000000000000000000000000",
-   "slug": "nba-lal-nop-2026-12-31",
-   "title": "Lakers vs. Pelicans",
-   "mtype": "ml",
-   "start": "2027-01-01T01:00:00Z",
-   "bet": "Lakers ML",
-   "side": "Lakers",
-   "flagged": "2026-12-31T19:00:06Z",
-   "why": "a top-50 account",
-   "proven": false,
-   "trigger": "top50",
-   "n_accounts": 1,
-   "best_rank": 42,
-   "usd": 446,
-   "paid": 0.85,
-   "ask": 0.85,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-lal-nop-2026-12-31",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910232",
-   "sport": "nba",
-   "league": null,
-   "away": "LAL",
-   "home": "NO",
-   "away_name": "Los Angeles Lakers",
-   "home_name": "New Orleans Pelicans",
-   "game_start": "2027-01-01T01:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": 0.8299,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-31T18:05:22Z",
-    "fair": 0.8299,
-    "q": {
-     "Novig": 0.8293,
-     "Kalshi": 0.8399,
-     "DK": 0.843,
-     "FD": 0.8462
-    },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -327,7 +278,7 @@
      "Novig": 0.4424,
      "Kalshi": 0.4572
     },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -374,7 +325,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 59.4,
+    "age_min": 66.2,
     "stale": true
    }
   },
@@ -413,6 +364,50 @@
    "money_with": false,
    "grade": "A",
    "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x01520cde823f6b0d168e019900a0674992000000000000000000000000000000",
+   "slug": "nba-lal-nop-2026-12-31",
+   "title": "Lakers vs. Pelicans",
+   "mtype": "ml",
+   "start": "2027-01-01T01:00:00Z",
+   "bet": "Lakers ML",
+   "side": "Lakers",
+   "flagged": "2026-12-31T19:00:06Z",
+   "why": "a top-50 account",
+   "proven": false,
+   "trigger": "top50",
+   "n_accounts": 1,
+   "best_rank": 42,
+   "usd": 446,
+   "paid": 0.85,
+   "ask": 0.84,
+   "status": "other side",
+   "link": "https://polymarket.us/event/nba-lal-nop-2026-12-31",
+   "other": {
+    "n_accounts": 1,
+    "best_rank": 42,
+    "usd": 401,
+    "first": "2026-12-31T19:05:57Z"
+   },
+   "exit_bid": 0.83,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910232",
+   "sport": "nba",
+   "league": null,
+   "away": "LAL",
+   "home": "NO",
+   "away_name": "Los Angeles Lakers",
+   "home_name": "New Orleans Pelicans",
+   "game_start": "2027-01-01T01:00Z",
+   "side_std": "away",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
+   "fair_board": 0.8299,
    "inside_fair": null,
    "books": null
   }
@@ -537,6 +532,11 @@
     "n": 1,
     "best_rank": 42,
     "usd": 446
+   },
+   "home": {
+    "n": 1,
+    "best_rank": 42,
+    "usd": 401
    }
   },
   "401910234|ml": {
