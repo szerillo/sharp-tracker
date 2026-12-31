@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T06:03:01Z",
+ "built": "2026-12-31T07:03:39Z",
  "info_only": true,
  "lines": {
   "t": "2026-12-31T02:48:44Z",
@@ -213,195 +213,49 @@
    ],
    "precheck_at": "2026-12-31T21:30:00Z",
    "confirm_at": "2026-12-31T22:00:00Z"
+  },
+  {
+   "event_id": "401910232",
+   "game": "Los Angeles Lakers @ New Orleans Pelicans",
+   "home": "New Orleans Pelicans",
+   "away": "Los Angeles Lakers",
+   "start": "2027-01-01T01:00:00Z",
+   "b2b": {
+    "home": true,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-31T23:30:00Z",
+   "confirm_at": "2027-01-01T00:00:00Z"
+  },
+  {
+   "event_id": "401910233",
+   "game": "Miami Heat @ Oklahoma City Thunder",
+   "home": "Oklahoma City Thunder",
+   "away": "Miami Heat",
+   "start": "2027-01-01T01:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": "home",
+   "dog": "away",
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2026-12-31T23:30:00Z",
+   "confirm_at": "2027-01-01T00:00:00Z"
   }
  ],
- "checks": {
-  "401910225": {
-   "start": "2026-12-31T03:00:00Z",
-   "game": "Houston Rockets @ Golden State Warriors",
-   "odds_id": "9391e1cfef8d16e9f36568a37301f825",
-   "at": "2026-12-31T01:16:25Z",
-   "minutes_before": 113.6,
-   "rows": [
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Gui Santos",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.5372,
-     "pin_under": 1.74,
-     "pin_over": 2.02,
-     "pin_age_min": 0.4,
-     "best_book": "FD",
-     "best_price": 1.78,
-     "ev": -4.4,
-     "books": {
-      "FD": 1.78,
-      "DK": 1.7,
-      "Caesars": 1.78
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Charles Bassey",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 8.5,
-     "side": "under",
-     "fair": 0.484,
-     "pin_under": 1.93,
-     "pin_over": 1.81,
-     "pin_age_min": 0.4,
-     "best_book": "Caesars",
-     "best_price": 1.97,
-     "ev": -4.7,
-     "books": {
-      "FD": 1.9,
-      "DK": 1.84,
-      "Caesars": 1.97
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Yaxel Lendeborg",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 6.5,
-     "side": "under",
-     "fair": 0.492,
-     "pin_under": 1.9,
-     "pin_over": 1.84,
-     "pin_age_min": 0.4,
-     "best_book": "Caesars",
-     "best_price": 1.93,
-     "ev": -5.0,
-     "books": {
-      "FD": 1.88,
-      "DK": 1.85,
-      "Caesars": 1.93
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Brandin Podziemski",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.5147,
-     "pin_under": 1.82,
-     "pin_over": 1.93,
-     "pin_age_min": 0.4,
-     "best_book": "FD",
-     "best_price": 1.83,
-     "ev": -5.8,
-     "books": {
-      "FD": 1.83,
-      "DK": 1.81,
-      "Caesars": 1.83
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Brandin Podziemski",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5214,
-     "pin_under": 1.79,
-     "pin_over": 1.95,
-     "pin_age_min": 0.4,
-     "best_book": "DK",
-     "best_price": 1.89,
-     "ev": -1.5,
-     "books": {
-      "FD": 1.82,
-      "DK": 1.89,
-      "Caesars": 1.83
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Gui Santos",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.6187,
-     "pin_under": 1.51,
-     "pin_over": 2.45,
-     "pin_age_min": 0.4,
-     "best_book": "DK",
-     "best_price": 1.56,
-     "ev": -3.5,
-     "books": {
-      "FD": 1.47,
-      "DK": 1.56,
-      "Caesars": 1.49
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Yaxel Lendeborg",
-     "team": "home",
-     "market": "player_threes",
-     "line": 1.5,
-     "side": "under",
-     "fair": 0.5053,
-     "pin_under": 1.85,
-     "pin_over": 1.89,
-     "pin_age_min": 0.4,
-     "best_book": "DK",
-     "best_price": 1.88,
-     "ev": -5.0,
-     "books": {
-      "FD": 1.85,
-      "DK": 1.88,
-      "Caesars": 1.88
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    }
-   ],
-   "note": ""
-  }
- },
+ "checks": {},
  "errors": [],
  "rule": "T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag."
 }
