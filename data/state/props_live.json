@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:56:36Z",
+ "built": "2026-12-31T20:08:36Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -38,14 +38,14 @@
    }
   },
   "line_value": {
-   "n": 124,
+   "n": 125,
    "avg": -0.1,
    "positive": 0
   },
   "clv": {
-   "n": 183,
-   "avg": 1.42,
-   "beat": 166,
+   "n": 184,
+   "avg": 1.43,
+   "beat": 167,
    "by_rule": {
     "anytime td": {
      "n": 65,
@@ -56,9 +56,9 @@
      "moved_ok": true
     },
     "nhl under": {
-     "n": 64,
-     "avg": 1.55,
-     "beat": 60,
+     "n": 65,
+     "avg": 1.56,
+     "beat": 61,
      "moved_n": 11,
      "moved_avg": 0.74,
      "moved_ok": false
@@ -81,7 +81,7 @@
     }
    },
    "moved_n": 48,
-   "flat_n": 135,
+   "flat_n": 136,
    "moved_avg": 0.39,
    "moved_ok": true
   }
@@ -292,6 +292,12 @@
     }
    ],
    "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "close_ts": "2026-12-31T20:00:36Z",
+   "close_line": 2.5,
+   "close_fair": 0.6437,
+   "clv": 2.26,
+   "beat_fair": 0.0,
+   "line_value": 0.0,
    "start_odds": "2026-12-31T20:10:00Z",
    "start_espn": "2026-12-31T20:00:00Z"
   },
@@ -444,6 +450,13 @@
      "fair": 0.4786,
      "price": 1.96,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-31T20:00:36Z",
+     "mb": 9.4,
+     "fair": 0.4786,
+     "price": 2.0,
+     "book": "FD"
     }
    ],
    "pilot_live": true,
@@ -580,7 +593,7 @@
    "recheck_text": "Edge rechecked 2:28 / 2:40 / 2:48 / 2:56: still 4.3% / 4.3% / gone / gone (EV -6.2% below 2%)",
    "espn": "401910228",
    "close_fair": 0.4786,
-   "close_mb": 13.4,
+   "close_mb": 9.4,
    "clv": -0.45,
    "beat_fair": -2.54,
    "not_fillable": true,
@@ -660,6 +673,13 @@
      "fair": 0.4574,
      "price": 2.06,
      "book": "FD"
+    },
+    {
+     "t": "2026-12-31T20:00:36Z",
+     "mb": 9.4,
+     "fair": 0.4574,
+     "price": 2.21,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
@@ -739,7 +759,7 @@
    "recheck_text": "Edge rechecked 2:48 / 2:52 / 2:56: gone / gone / gone (EV -5.8% below 2%)",
    "espn": "401910228",
    "close_fair": 0.4574,
-   "close_mb": 13.4,
+   "close_mb": 9.4,
    "clv": -2.34,
    "beat_fair": -3.99,
    "start_odds": "2026-12-31T20:10:00Z",
