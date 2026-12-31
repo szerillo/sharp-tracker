@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T19:12:16Z",
+ "built": "2026-12-31T19:14:16Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -294,24 +294,32 @@
      "fair": 0.504,
      "price": 2.07,
      "book": "DK"
+    },
+    {
+     "t": "2026-12-31T19:14:16Z",
+     "mb": 55.7,
+     "fair": 0.504,
+     "price": 2.07,
+     "book": "DK"
     }
    ],
    "pilot_live": true,
    "pilot_why": "live pilot row 29 of 100 (lane +1.78u at 1u flat so far)",
    "size_u": 0.25,
    "recheck": {
-    "t": "2026-12-31T19:12:16Z",
-    "at": "2:12",
-    "mb": 57.7,
+    "t": "2026-12-31T19:14:16Z",
+    "at": "2:14",
+    "mb": 55.7,
     "kind": "recheck",
-    "state": "pass",
+    "state": "stale",
     "ok": true,
-    "why": null,
+    "why": "Pinnacle quote 11.9 min old (needs <= 10)",
     "fair": 0.504,
     "book": "DK",
     "price": 2.07,
     "ev": 4.3,
-    "pin_age_min": 9.9
+    "pin_age_min": 11.9,
+    "kept": "kept pass from 2:12"
    },
    "rechecks": [
     {
@@ -340,14 +348,31 @@
      "price": 2.07,
      "ev": 4.3,
      "pin_age_min": 9.9
+    },
+    {
+     "t": "2026-12-31T19:14:16Z",
+     "at": "2:14",
+     "mb": 55.7,
+     "kind": "recheck",
+     "state": "stale",
+     "ok": true,
+     "why": "Pinnacle quote 11.9 min old (needs <= 10)",
+     "fair": 0.504,
+     "book": "DK",
+     "price": 2.07,
+     "ev": 4.3,
+     "pin_age_min": 11.9,
+     "kept": "kept pass from 2:12"
     }
    ],
-   "recheck_text": "Edge rechecked 2:12: still 4.3%",
+   "recheck_text": "Edge rechecked 2:12 / 2:14: still 4.3% / Pinnacle quote stale (kept pass) (Pinnacle quote 11.9 min old (needs <= 10))",
    "espn": "401910228",
    "close_fair": 0.504,
-   "close_mb": 57.7,
+   "close_mb": 55.7,
    "clv": 2.09,
    "beat_fair": 0.0,
+   "not_fillable": true,
+   "not_fillable_why": "not fillable: limited market",
    "start_odds": "2026-12-31T20:10:00Z",
    "start_espn": "2026-12-31T20:00:00Z"
   }
