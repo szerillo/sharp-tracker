@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T02:26:25Z",
+ "built": "2026-12-31T02:33:11Z",
  "rows": [
   {
    "cond": "0x0171c24270afcf13036622f02f93c47c95000000000000000000000000000000",
@@ -186,7 +186,7 @@
    "game_start": "2026-12-31T02:00Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": true,
+   "money_with": false,
    "grade": "A",
    "fair_board": 0.5983,
    "inside_fair": null,
@@ -199,7 +199,7 @@
      "FD": 0.6183,
      "Caesars": 0.6226
     },
-    "age_min": 123.3,
+    "age_min": 130.1,
     "stale": true
    }
   },
@@ -257,7 +257,7 @@
    "best_rank": 79,
    "usd": 2552,
    "paid": 0.51,
-   "ask": 0.53,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-sea-van-2026-12-30",
    "other": null,
@@ -289,7 +289,7 @@
      "DK": 0.5413,
      "Novig": 0.5425
     },
-    "age_min": 123.3,
+    "age_min": 130.1,
     "stale": true
    }
   },
@@ -309,7 +309,7 @@
    "best_rank": 79,
    "usd": 7359,
    "paid": 0.5,
-   "ask": 0.48,
+   "ask": null,
    "status": "live",
    "link": "https://polymarket.us/event/nhl-sea-van-2026-12-30",
    "other": null,
@@ -324,6 +324,9 @@
    "home_name": "Vancouver Canucks",
    "game_start": "2026-12-31T02:30Z",
    "side_std": "over",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -338,9 +341,53 @@
      "DK": 0.5349,
      "FD": 0.5349
     },
-    "age_min": 123.3,
+    "age_min": 130.1,
     "stale": true
    }
+  },
+  {
+   "cond": "0x01a2be8f7b1714fb3de1627ba331f0c29a000000000000000000000000000000",
+   "slug": "nba-hou-gsw-2026-12-30",
+   "title": "Rockets vs. Warriors",
+   "mtype": "spread",
+   "start": "2026-12-31T03:00:00Z",
+   "bet": "Rockets -7.5",
+   "side": "Rockets",
+   "flagged": "2026-12-31T02:30:04Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 112,
+   "usd": 1566,
+   "paid": 0.42,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-hou-gsw-2026-12-30",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910225",
+   "sport": "nba",
+   "league": null,
+   "away": "HOU",
+   "home": "GS",
+   "away_name": "Houston Rockets",
+   "home_name": "Golden State Warriors",
+   "game_start": "2026-12-31T03:00Z",
+   "side_std": "away",
+   "conflict": [
+    "Kalshi bet back",
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x016863f5743830802a9c12c12a89304571000000000000000000000000000000",
@@ -384,7 +431,7 @@
     "q": {
      "Novig": 0.9903
     },
-    "age_min": 123.3,
+    "age_min": 130.1,
     "stale": true
    }
   },
@@ -486,7 +533,7 @@
    "best_rank": 40,
    "usd": 8481,
    "paid": 0.646,
-   "ask": 0.64,
+   "ask": 0.67,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-hou-gsw-2026-12-30",
    "other": {
@@ -495,7 +542,7 @@
     "usd": 8090,
     "first": "2026-12-30T21:15:04Z"
    },
-   "exit_bid": 0.63,
+   "exit_bid": 0.66,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910225",
@@ -569,7 +616,7 @@
      "Novig": 0.4474,
      "Kalshi": 0.4572
     },
-    "age_min": 123.3,
+    "age_min": 130.1,
     "stale": true
    }
   }
@@ -647,9 +694,9 @@
     "usd": 456
    },
    "against": {
-    "n": 2,
-    "best_rank": 132,
-    "usd": 425
+    "n": 3,
+    "best_rank": 112,
+    "usd": 1741
    }
   },
   "401910225:nba_momentum:total": {
@@ -699,9 +746,9 @@
     "usd": 456
    },
    "away": {
-    "n": 2,
-    "best_rank": 132,
-    "usd": 425
+    "n": 3,
+    "best_rank": 112,
+    "usd": 1741
    }
   },
   "401910225|total": {
@@ -737,32 +784,11 @@
     "usd": 147
    }
   },
-  "401893033|ml": {
-   "away": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 2552
-   }
-  },
-  "401893033|total": {
-   "over": {
-    "n": 1,
-    "best_rank": 79,
-    "usd": 7359
-   }
-  },
   "401891812|total": {
    "under": {
     "n": 1,
     "best_rank": 132,
     "usd": 130
-   }
-  },
-  "401927749|spread": {
-   "home": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 110
    }
   },
   "401917391|ml": {
