@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T18:09:10Z",
+ "built": "2026-12-31T18:16:49Z",
  "rows": [
   {
    "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
@@ -35,19 +35,19 @@
    "cancel": null,
    "money_with": true,
    "grade": "A",
-   "fair_board": 0.4524,
-   "inside_fair": null,
+   "fair_board": 0.4653,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-31T16:21:37Z",
-    "fair": 0.4524,
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.4653,
     "q": {
-     "Novig": 0.4624,
-     "Caesars": 0.4673,
-     "FD": 0.4717,
-     "Kalshi": 0.4774
+     "Caesars": 0.4762,
+     "Novig": 0.4775,
+     "DK": 0.4785,
+     "FD": 0.4808
     },
-    "age_min": 107.6,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -125,16 +125,16 @@
    "inside_fair": false,
    "fair_board": 0.6264,
    "books": {
-    "at": "2026-12-31T16:21:37Z",
-    "fair": 0.6693,
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.6892,
     "q": {
-     "Novig": 0.6766,
-     "Kalshi": 0.6855,
-     "Caesars": 0.6923,
-     "DK": 0.6923
+     "Novig": 0.7014,
+     "Caesars": 0.7015,
+     "FD": 0.7015,
+     "Kalshi": 0.705
     },
-    "age_min": 107.6,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -174,15 +174,14 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-31T16:21:37Z",
+    "at": "2026-12-31T18:05:22Z",
     "fair": null,
     "q": {
-     "FD": 0.5122,
-     "DK": 0.5122,
-     "Novig": 0.5275
+     "Novig": 0.5075,
+     "Caesars": 0.5238
     },
-    "age_min": 107.6,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -219,19 +218,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.4884,
-   "inside_fair": null,
+   "fair_board": 0.4854,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-31T16:21:37Z",
-    "fair": 0.4884,
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.4854,
     "q": {
-     "Novig": 0.4975,
+     "Novig": 0.4925,
      "Caesars": 0.5122,
      "DK": 0.5122,
      "FD": 0.5146
     },
-    "age_min": 107.6,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -268,19 +267,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.4225,
-   "inside_fair": null,
+   "fair_board": 0.4283,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-31T16:21:38Z",
-    "fair": 0.4225,
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.4283,
     "q": {
      "Caesars": 0.4348,
      "DK": 0.4348,
-     "Novig": 0.4474,
+     "Novig": 0.4424,
      "Kalshi": 0.4572
     },
-    "age_min": 107.5,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -320,14 +319,14 @@
    "inside_fair": false,
    "fair_board": 0.5313,
    "books": {
-    "at": "2026-12-31T16:21:36Z",
-    "fair": 0.5327,
+    "at": "2026-12-31T18:05:22Z",
+    "fair": 0.5337,
     "q": {
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 107.6,
-    "stale": true
+    "age_min": 11.5,
+    "stale": false
    }
   },
   {
@@ -423,6 +422,14 @@
    },
    "against": null
   },
+  "401893041:nhl_bounce_home_ml": {
+   "with": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 21948
+   },
+   "against": null
+  },
   "401910231:nba_badteams_under": {
    "with": {
     "n": 1,
@@ -487,6 +494,13 @@
     "n": 1,
     "best_rank": 115,
     "usd": 17526
+   }
+  },
+  "401893041|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 115,
+    "usd": 21948
    }
   },
   "401893043|ml": {
