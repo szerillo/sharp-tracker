@@ -1,5 +1,5 @@
 {
- "built": "2026-12-31T18:11:58Z",
+ "built": "2026-12-31T18:13:58Z",
  "record": {
   "n": 243,
   "won": 111,
@@ -113,10 +113,10 @@
    "book_ts": "2026-12-31T18:11:44Z",
    "flagged": "2026-12-31T18:11:58Z",
    "recheck": {
-    "t": "2026-12-31T18:11:58Z",
-    "at": "1:11",
-    "mb": 58.0,
-    "kind": "flag",
+    "t": "2026-12-31T18:13:58Z",
+    "at": "1:13",
+    "mb": 56.0,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
@@ -140,9 +140,23 @@
      "price": 2.1,
      "ev": 2.8,
      "ev_strict": 2.5
+    },
+    {
+     "t": "2026-12-31T18:13:58Z",
+     "at": "1:13",
+     "mb": 56.0,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4893,
+     "book": "DK",
+     "price": 2.1,
+     "ev": 2.8,
+     "ev_strict": 2.5
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 1:13: still 2.8%",
    "start_odds": "2026-12-31T19:10:00Z",
    "start_espn": "2026-12-31T19:00:00Z"
   }
