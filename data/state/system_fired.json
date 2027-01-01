@@ -20295,5 +20295,31 @@
 "void": true,
 "void_why": "trigger no longer holds on current season records (2027-01-01T22:40:10Z)",
 "void_at": "2027-01-01T22:40:10Z"
+},
+"401893056:nhl_loss_streak_over": {
+"tag": "nhl_loss_streak_over",
+"fill_id": "3d424e81fee3",
+"ts": "2027-01-01T23:18:43Z",
+"market": "total",
+"side": "over",
+"line": 5.5,
+"venue": "FD",
+"price": -114,
+"fair": 0.52218,
+"edge_pts": -1.05,
+"why": "home DAL has lost 3 straight, season over rate 51%: over (mined angle)"
+},
+"401893056:nhl_skid_fade_road": {
+"tag": "nhl_skid_fade_road",
+"fill_id": "6defac28a328",
+"ts": "2027-01-01T23:18:43Z",
+"market": "spread",
+"side": "away",
+"line": 1.5,
+"venue": "DK",
+"price": 105,
+"fair": 0.48095,
+"edge_pts": -0.69,
+"why": "CHI off a win, home DAL has lost 3 straight: road puck line (mined angle)"
 }
 }
