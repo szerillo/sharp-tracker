@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T18:47:38Z",
+ "built": "2027-01-01T18:51:38Z",
  "record": {
   "n": 247,
   "won": 113,
@@ -115,19 +115,19 @@
    "fresh": true,
    "stale_why": null,
    "recheck": {
-    "t": "2027-01-01T18:47:38Z",
-    "at": "1:47",
-    "mb": 22.4,
+    "t": "2027-01-01T18:51:38Z",
+    "at": "1:51",
+    "mb": 18.4,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.3596,
     "book": "DK",
-    "price": 3.0,
-    "ev": 7.9,
-    "ev_strict": 3.3,
-    "ev_shin": 5.0
+    "price": 3.05,
+    "ev": 9.7,
+    "ev_strict": 5.0,
+    "ev_shin": 6.7
    },
    "rechecks": [
     {
@@ -158,9 +158,24 @@
      "ev": 7.9,
      "ev_strict": 3.3,
      "ev_shin": 5.0
+    },
+    {
+     "t": "2027-01-01T18:51:38Z",
+     "at": "1:51",
+     "mb": 18.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.3596,
+     "book": "DK",
+     "price": 3.05,
+     "ev": 9.7,
+     "ev_strict": 5.0,
+     "ev_shin": 6.7
     }
    ],
-   "recheck_text": "Edge rechecked 1:47: still 7.9%",
+   "recheck_text": "Edge rechecked 1:47 / 1:51: still 7.9% / 9.7%",
    "espn": "401893042",
    "nhl_ctx": {
     "pos": "F",
