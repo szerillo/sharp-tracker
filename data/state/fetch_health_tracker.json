@@ -1,16 +1,17 @@
 {
  "job": "tracker",
- "built": "2027-01-01T20:21:55Z",
+ "built": "2027-01-01T21:23:10Z",
  "sources": {
   "ESPN": {
-   "requests": 509,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 516,
+   "failed": 2,
+   "share": 0.004,
    "failing": false,
    "outcomes": {
-    "ok": 509
+    "ok": 514,
+    "error": 2
    },
-   "last_ok": "2027-01-01T20:21:55Z",
+   "last_ok": "2027-01-01T21:23:10Z",
    "stale_since": null
   }
  },
