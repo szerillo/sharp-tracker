@@ -89,11 +89,29 @@ PULLS.update({
     13: ('exchprops', 'event', _ev(EXP), None, None, EX10),                      # exchange props
     14: ('colprops', 'event', _ev(COLP), None, None, EV_BOOKS),                  # college props
 })
-NEW = range(7, 15)
-ORDER = [12, 13, 8, 9, 10, 7, 11, 14, 2, 3, 4, 5, 6, 1]     # the rest (pull 1 full grid, tennis, soccer periods) is decided on the balance left
+# Jan 1 2027, 3 PM: pulls 15-20, what no pull had yet, sized for the ~360k credits left above the floor. Their game list is its own file
+# (_schedule_extra.json.gz, `extra-schedule`): WNBA, and tennis per tournament (the API has one sport key per tournament).
+XSCHED = os.path.join(ARC, '_schedule_extra.json.gz')
+TEN10 = 'pinnacle,betfair_ex_eu,draftkings,fanduel,betmgm,betonlineag,betrivers,novig,kalshi,polymarket'
+SOCH = 'alternate_totals,team_totals,totals_h1,spreads_h1,h2h_h1'
+WPER = 'totals_h1,spreads_h1,team_totals,totals_q1'
+WPROPS = 'player_points,player_rebounds,player_assists,player_threes,player_points_rebounds_assists'
+PULLS.update({
+    15: ('soccerhalves', 'event', SOCCER, None, None, EV_BOOKS),                  # 2026-27 only: first half, team and alternate totals, T-180 / T-60
+    16: ('wnbalines', 'board', {'wnba': 'basketball_wnba'}, 'h2h,spreads,totals', None, US10.replace('espnbet', 'pinnacle')),   # 2026: no lines at all so far
+    17: ('wnbaevents', 'event', {'wnba': 'basketball_wnba'}, None, None, EV_BOOKS),          # 2026: halves / team totals T-180 + T-60, props T-180
+    18: ('tennis', 'board', {'tennis': None}, 'h2h', None, TEN10),                # match price at T-180 / T-60 / close (we had 12:00Z and 22:00Z)
+    19: ('tennisset1', 'event', {'tennis': None}, None, None, EV_BOOKS),          # first-set winner at T-60 (the API has it from 2025)
+    20: ('socceralts', 'event', SOCCER, None, None, EV_BOOKS),                    # older seasons at T-60: alternate + team totals, newest first
+})
+NEW = range(7, 21)
+ORDER = [12, 13, 8, 9, 10, 7, 11, 14, 2, 3, 4, 5, 6, 1, 16, 15, 17, 19, 18, 20]
+MARGIN = 5000       # pulls 15+ stop this far above the floor: ten shards run at once and each only sees the balance of its own last call
+GKEY = {}           # tennis game id -> tournament key, filled by games()
 _d = lambda y, m, d: dt.datetime(y, m, d, tzinfo=UTC)
-SINCE = {3: _d(2023, 5, 3), 6: _d(2023, 5, 3), 8: _d(2023, 5, 3), 9: _d(2023, 5, 3), 10: _d(2026, 1, 1), 11: _d(2023, 5, 3), 12: _d(2024, 8, 1), 13: _d(2024, 8, 1), 14: _d(2023, 5, 3)}
-UNTIL = {6: dt.datetime(2026, 1, 1, tzinfo=UTC)}
+SINCE = {3: _d(2023, 5, 3), 6: _d(2023, 5, 3), 8: _d(2023, 5, 3), 9: _d(2023, 5, 3), 10: _d(2026, 1, 1), 11: _d(2023, 5, 3), 12: _d(2024, 8, 1), 13: _d(2024, 8, 1), 14: _d(2023, 5, 3),
+         15: _d(2026, 7, 1), 16: _d(2026, 1, 1), 17: _d(2026, 1, 1), 18: _d(2021, 1, 1), 19: _d(2025, 1, 1), 20: _d(2023, 5, 3)}
+UNTIL = {6: dt.datetime(2026, 1, 1, tzinfo=UTC), 20: _d(2026, 7, 1)}
 # pull 1 grid levels (the trim ladder: older seasons step down first)
 #   0 full: every hour T-24..T-1, every 10 min T-60..T-10, close T-5
 #   1: every 2 hours T-24..T-7, every hour T-6..T-1, 10-min last hour, close
@@ -110,17 +128,23 @@ def arg(n, d=None): return sys.argv[sys.argv.index(n) + 1] if n in sys.argv else
 
 
 def season(sport, t):
-    if sport in ('mlb', 'mma'): return str(t.year)
+    if sport in ('mlb', 'mma', 'wnba', 'tennis'): return str(t.year)
     return str(t.year if t.month >= 7 else t.year - 1)       # 2024 = the 2024-25 season
 
 
 def load_sched():
     S = json.load(gzip.open(SCHED, 'rt')) if os.path.exists(SCHED) else {}
+    if os.path.exists(XSCHED): S.update(json.load(gzip.open(XSCHED, 'rt')))      # wnba + tennis_* (never written back to SCHED: cmd_schedule reads its own file)
     return S        # {sport: {game_id: [start, home, away]}}
 
 
 def games(S, sport, now, since=START, until=None):
     out = []
+    if sport == 'tennis':
+        for k in S:
+            if k.startswith('tennis_'):
+                for g in games(S, k, now, since, until): GKEY[g[0]] = k; out.append(g)
+        return sorted(out, key=lambda g: g[1])
     for gid, (s, h, a) in S.get(sport, {}).items():
         t = pt(s)
         if since <= t < now and (until is None or t < until): out.append((gid, t, h, a))
@@ -163,11 +187,26 @@ def board_times(pull, sport, G, level=0):
             for h in ((24,) if pull == 7 and sport in OPEN else ()) + (12, 6, 3, 2): T.add(hr(t - h * H))
             for m in (30, 15) if pull == 7 else (60, 30, 15, 1): T.add(g10(t - m * M))
         if pull == 7: T -= board_times(2, sport, G, 1)          # pull 2 has those already
+    elif pull == 16:
+        for _, t, _, _ in G:
+            for h in (24, 6, 3): T.add(hr(t - h * H))
+            for m in (60, 30, 1): T.add(g10(t - m * M))
+    elif pull == 18:
+        for _, t, _, _ in G:
+            for m in (180, 60, 1): T.add(g10(t - m * M))
     elif pull == 5:
         T |= {dt.datetime.combine(d, dt.time(16, 0), UTC) for d in daterange(START.date(), dt.datetime.now(UTC).date() - dt.timedelta(days=1))}
         for _, t, _, _ in G:
             T.add(g10(t - 60 * M)); T.add(g10(t - M))
     return T
+
+
+def board_asks(pull, sp, G, level=0):
+    """[(done key, asked time, API sport key)]. Tennis asks one board per tournament; every other sport has one key for all its games."""
+    if sp != 'tennis': return [(iso(w), w, PULLS[pull][2][sp]) for w in sorted(board_times(pull, sp, G, level))]
+    by = {}
+    for g in G: by.setdefault(GKEY[g[0]], []).append(g)
+    return sorted(((f'{k}|{iso(w)}', w, k) for k, v in by.items() for w in board_times(pull, sp, v, level)), key=lambda x: (x[1], x[2]))
 
 
 def event_snaps(pull, sport, level=0):
@@ -180,6 +219,10 @@ def event_snaps(pull, sport, level=0):
     if pull == 11: return [('t60', 60, ALT)]
     if pull == 13: return [('t180', 180, EXP[sport]), ('t60', 60, EXP[sport]), ('t15', 15, EXP[sport])]
     if pull == 14: return [('t60', 60, COLP[sport])]
+    if pull == 15: return [('t60', 60, SOCH), ('t180', 180, SOCH)]
+    if pull == 17: return [('t180', 180, WPER + ',' + WPROPS), ('t60', 60, WPER)]
+    if pull == 19: return [('t60', 60, 'h2h_s1')]
+    if pull == 20: return [('t60', 60, 'alternate_totals,team_totals')]
     if pull == 3:
         core, extra = PROPS[sport]; both = core + ',' + extra
         S = [('open', 24 * 60, both), ('t180', 180, both), ('t60', 60, both), ('close', 5, extra)]
@@ -198,7 +241,7 @@ def ncost(markets, regions, books):
 
 def window(pull, sport):
     """keep games starting in (asked, asked + window] from a board snapshot (the board also lists games days out)."""
-    if pull in (1, 7, 12): return 25 * H
+    if pull in (1, 7, 12, 16, 18): return 25 * H
     if pull == 2: return (OPEN.get(sport, 24) + 1) * H
     if pull == 4: return 73 * H
     return 30 * 24 * H
@@ -229,7 +272,7 @@ def plan_shard(pull, sh, S, now, levels=None):
     name, kind, sports, mk, rg, bk = PULLS[pull]; sp, G = shard_games(pull, sh, S, now)
     lv = (levels or {}).get(f'p{pull}:{sh}', 0)
     if kind == 'board':
-        T = [w for w in board_times(pull, sp, G, lv) if w < now]
+        T = [w for _, w, _ in board_asks(pull, sp, G, lv) if w < now]
         if pull == 5: T = [w for w in T if season(sp, w) == sh.rsplit('_', 1)[1]]
         return len(T), len(T) * ncost(mk, rg, bk)
     calls = cr = 0
@@ -268,7 +311,7 @@ def credits():
 def cmd_schedule():
     """Seed from the existing archives (compact board files + derivs/_games.json.gz), then fill each sport's gaps up to now from the
     historical events list (1 credit a call, one call a day at 12:00Z)."""
-    S = load_sched(); now = dt.datetime.now(UTC)
+    S = json.load(gzip.open(SCHED, 'rt')) if os.path.exists(SCHED) else {}; now = dt.datetime.now(UTC)
     inv = {v: k for k, v in KEYS.items()}
     for src in [a for a in sys.argv[2:] if a.endswith('.gz')]:          # seed files given on the command line (local build)
         if src.endswith('_games.json.gz'):
@@ -310,6 +353,45 @@ def cmd_schedule():
     os.makedirs(ARC, exist_ok=True)
     tmp = SCHED + '.tmp'; json.dump(S, gzip.open(tmp, 'wt')); os.replace(tmp, SCHED)
     for sp in KEYS: print(f'[schedule] {sp}: {len(S.get(sp, {}))} games, last {max((v[0] for v in S.get(sp, {}).values()), default="-")}')
+
+
+def cmd_extra_schedule():
+    """WNBA + tennis game list: seed files (.gz args), then the events list at 12:00Z (1 credit a call). Known tournaments: every day of their
+    2026 window +- 10 days, 2021-2026. Tournaments the API lists that we have no window for: one look every 4 days since 2025."""
+    from concurrent.futures import ThreadPoolExecutor
+    from oddsapi_tennis import TENNIS
+    now = dt.datetime.now(UTC); X = json.load(gzip.open(XSCHED, 'rt')) if os.path.exists(XSCHED) else {}
+    want = lambda k: 'wnba' if k == 'basketball_wnba' else k if (k or '').startswith('tennis_') else None
+    for src in [a for a in sys.argv[2:] if a.endswith('.gz')]:
+        try:
+            if src.endswith('_games.json.gz'): R = [(g['key'], g['game_id'], g['start'], g['home'], g['away']) for g in json.load(gzip.open(src, 'rt'))]
+            else: R = [(r.get('key'), r['id'], r['start'], r['home'], r['away']) for r in map(json.loads, gzip.open(src, 'rt'))]
+        except Exception as e: raise SystemExit(f'[extra] seed {src} unreadable: {e}')
+        for k, i, s, h, a in R:
+            if want(k): X.setdefault(want(k), {})[i] = [s, h, a]
+    print('[extra] seeded', {('wnba' if k == 'wnba' else 'tennis'): sum(len(v) for q, v in X.items() if (q == 'wnba') == (k == 'wnba')) for k in X}, flush=True)
+    floor = int(arg('--floor', '1500000')) + MARGIN; left = credits(); print(f'[extra] {left:,} credits left', flush=True)
+    if left is None or left < floor + 15000: raise SystemExit(3)
+    js, _, _, st = get(f'{API}/sports/?apiKey={KEY}&all=true')                   # free
+    listed = sorted(s['key'] for s in (js or []) if s['key'].startswith('tennis_') and not s.get('has_outrights'))
+    jobs = []; D1 = dt.timedelta(days=1)
+    for y in range(2021, 2027):
+        jobs += [('basketball_wnba', d) for d in daterange(dt.date(y, 5, 1), dt.date(y, 11, 5))]
+        for k, (a, b) in TENNIS.items():
+            a, b = (dt.date.fromisoformat(z).replace(year=y) for z in (a, b)); jobs += [(k, d) for d in daterange(a - 10 * D1, b + 10 * D1)]
+    new = [k for k in listed if k not in TENNIS]; print(f'[extra] {len(listed)} tennis keys listed, no window for: {new}', flush=True)
+    for k in new: jobs += [(k, d) for d in list(daterange(dt.date(2025, 1, 1), now.date()))[::4]]
+    jobs = [j for j in jobs if j[1] <= now.date()]; print(f'[extra] {len(jobs)} events calls (1 credit each at most)', flush=True)
+    def one(j): return j[0], get(f'{API}/historical/sports/{j[0]}/events?apiKey={KEY}&date={j[1]}T12:00:00Z')
+    spent = fails = 0
+    with ThreadPoolExecutor(12) as ex:
+        for k, (js, c, _, st) in ex.map(one, jobs):
+            spent += c; fails += st == 'fail'
+            for e in ((js or {}).get('data') or []):
+                if e['commence_time'] < iso(now): X.setdefault(want(k), {})[e['id']] = [e['commence_time'], e['home_team'], e['away_team']]
+    tmp = XSCHED + '.tmp'; json.dump(X, gzip.open(tmp, 'wt')); os.replace(tmp, XSCHED)
+    print(f'[extra] done: {spent} credits, {fails} failed calls', flush=True)
+    for y in range(2021, 2027): print(f'[extra] {y}: wnba', sum(v[0][:4] == str(y) for v in X.get('wnba', {}).values()), 'tennis', sum(v[0][:4] == str(y) for k in X if k != 'wnba' for v in X[k].values()))
 
 
 # ---------------------------------------------------------------- estimate
@@ -354,7 +436,8 @@ def cmd_run():
     # other pull keeps the brief's 1,500,000 hard rule.
     if floor < (1300000 if pull == 6 else 1500000): raise SystemExit('[pulls] --floor too low: 1,500,000 minimum (pull 6 only: 1,300,000)')
     name, kind, sports, mk, rg, bk = PULLS[pull]; S = load_sched(); now = dt.datetime.now(UTC)
-    sp, G = shard_games(pull, sh, S, now); key = sports[sp]
+    if pull >= 15: floor += MARGIN
+    sp, G = shard_games(pull, sh, S, now); key = sports[sp]; akey = {}
     lv = 0 if '--upgrade' in sys.argv else trim_levels().get(f'p{pull}:{sh}', 0)
     for d in ('_done', '_status', sp): os.makedirs(os.path.join(ARC, d), exist_ok=True)
     donef = os.path.join(ARC, '_done', f'p{pull}_{sh}.txt'); statf = os.path.join(ARC, '_status', f'p{pull}_{sh}.json')
@@ -362,9 +445,9 @@ def cmd_run():
     done = set(open(donef).read().split()) if os.path.exists(donef) else set()
     st = json.load(open(statf)) if os.path.exists(statf) else dict(pull=pull, shard=sh, spent=0, calls=0, rows=0)
     if kind == 'board':
-        T = sorted(w for w in board_times(pull, sp, G, lv) if w < now)
-        if pull == 5 and not sh.endswith('_all'): T = [w for w in T if season(sp, w) == sh.rsplit('_', 1)[1]]
-        todo = [(iso(w), w, None, mk) for w in T if iso(w) not in done]
+        A = [x for x in board_asks(pull, sp, G, lv) if x[1] < now]
+        if pull == 5 and not sh.endswith('_all'): A = [x for x in A if season(sp, x[1]) == sh.rsplit('_', 1)[1]]
+        akey = {x[0]: x[2] for x in A}; todo = [(k, w, None, mk) for k, w, _ in A if k not in done]
     else:
         todo = []
         for gid, t, h, a in G:
@@ -388,16 +471,17 @@ def cmd_run():
                 if left is not None and left >= 0 and left - cost1 < floor:
                     state = 'floor'; print(f'[pulls] stopping at the {floor:,} floor ({left:,} left)', flush=True); break
                 if kind == 'board':
-                    q = f'regions={rg}' if rg else f'bookmakers={bk}'
+                    key = akey[k]; q = f'regions={rg}' if rg else f'bookmakers={bk}'
                     d, c, l2, s = get(f'{API}/historical/sports/{key}/odds/?apiKey={KEY}&{q}&markets={m}&oddsFormat=decimal&date={iso(w)}')
                     if s == 'fail': continue
                     win = window(pull, sp); nr = 0
                     for r in (compact(sp, key, d) if d else []):
                         st0 = pt(r['start'])
                         if pull == 5 or w < st0 <= w + win:
-                            r['asked'] = k; out.write(json.dumps(r, separators=(',', ':')) + '\n'); nr += 1
+                            r['asked'] = iso(w); out.write(json.dumps(r, separators=(',', ':')) + '\n'); nr += 1
                 else:
                     gid, t, h, a, lab = ev
+                    if sp == 'tennis': key = GKEY[gid]
                     d, c, l2, s = get(f'{API}/historical/sports/{key}/events/{gid}/odds?apiKey={KEY}&bookmakers={bk}&markets={m}&oddsFormat=decimal&date={iso(w)}')
                     if s == 'fail': continue
                     e = (d or {}).get('data') or {}
@@ -436,6 +520,7 @@ def cmd_next():
 if __name__ == '__main__':
     c = sys.argv[1]
     if c == 'schedule': cmd_schedule()
+    elif c == 'extra-schedule': cmd_extra_schedule()
     elif c == 'estimate': cmd_estimate()
     elif c == 'shards':
         S = load_sched(); print(json.dumps(shards(int(arg('--pull')), S, dt.datetime.now(UTC))))
