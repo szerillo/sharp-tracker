@@ -307,7 +307,7 @@ tr.trk-sep td{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-tra
   <div id="view"></div>
 </div>
 <script src="portal/book_filter.js?v=0101"></script>
-<script src="portal/act_now.js?v=86d61339"></script>
+<script src="portal/act_now.js?v=8300d221"></script>
 <script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -991,7 +991,7 @@ function anActRow(x) {
   const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(x.words || ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
   return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>
-    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}</div>${eitherNote(x.either)}${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div>${x.edge ? `<div class="small">${esc(x.edge)}</div>` : ''}</td>
+    <td class="an-bet">${xaOn() ? ExpertAgree.badge(xaItem(x)) : ''}${RF('bet', 'BET')} <b>${esc(x.bet)}</b><div class="small dim">${esc(x.game || '')} · ${lane}${x.one ? '; also flagged by: ' + x.one.words.map(esc).join('; ') : ''}</div>${x.one ? `<div class="small"><b>One bet, not ${x.one.n}</b>${x.one.which ? ': ' + esc(x.one.which) : ''}</div>` : ''}${(x.notes || []).map(n => `<div class="small">Note: ${esc(n)}.</div>`).join('')}${eitherNote(x.either)}${anAgainst(x)}<div class="small dim">${esc(x.how || '')}</div>${x.edge ? `<div class="small">${esc(x.edge)}</div>` : ''}</td>
     <td class="an-s">${x.fam === 'experts' ? '<span class="small">sized by the expert job<br>(expert_stake)</span>' : unitText(UNIT * (x.size || 0), p)}</td>
     <td class="an-p">${price}${eitherMl(x.either)}</td>
     <td class="an-x"><button class="an-skip" data-id="${esc(x.id)}" data-start="${esc(x.start)}" title="${x.auto ? 'Hides it from ACT NOW on this device only. The auto-placer still places it.' : 'Hide from ACT NOW on this device (you decided not to bet it). Nothing else changes.'}" onclick="anSkip(this.dataset.id,this.dataset.start,true)">${x.auto ? 'Hide' : 'Skip'}</button></td></tr>`;

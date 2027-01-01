@@ -314,6 +314,75 @@
 
   // ---------------------------------------------------------------- model
   // inputs: {BL, PL, CV, PC, EX (array of expert picks), now, skipped (Set of ids), tennisPaused, rules}
+  // Jan 1: two flags (two systems, or a system and a sharp flag) on the same side of the same market of a game = ONE bet: one row, one stake. The line is not in the key. Same rule as tools/betting/bet_pings.py
+  // one_per_bet. Another flag takes the bet off Act now only when it is on the board and blocked now (Kalshi against, a system on the other side) or the bet is placed. Anything else about it (expired, unreadable,
+  // conflict) is a note on the row. Props have their own one-per-player rule.
+  const NO_BET = new Set(['watch', 'paper P', 'sharp watch', 'sharp C', '', undefined, null]), STOPS = ['Kalshi moved the other way', 'a system or lean is on the other side of this game'];
+  function betKeys(r) {
+    if (!r || String(r.id || '').startsWith('pr:') || !r.side || r.side === '?' || !(r.event_id || (r.game && r.start))) return [];
+    const k = m => [r.sport, r.event_id || r.game + '|' + r.start, String(m || '').toLowerCase().replace(/^(game|fg|full)_/, ''), r.side].join('|').toLowerCase();
+    return eitherOf(r) ? [k(r.market), k('ml')] : [k(r.market)];
+  }
+  // NFL: what a half point is worth, in cents from -110: tools/betting/nfl_keys.py key_cents / move_prob (tests/test_one_bet_0101.py holds the two together)
+  const NFLK = {
+    cents(m, k, g) { k = Math.abs(k); const d = (o, e) => k in o ? o[k] : e;
+      if (m === 'spread') return d({3: 20, 7: 15, 6: 10, 10: 10, 14: 10, 0: 0}, 5);
+      if (m === 'total') return d({51: 10, 38: 0}, 5);
+      if (m === '1h_spread') return d({0: 15, 3: 10, 7: 10}, 5);
+      if (k === 20) return 20; if ([18, 22, 25, 29].includes(k)) return 0;
+      if ((k === 17 && g <= 41.5) || ((k === 23 || k === 24) && g >= 43 && g <= 50.5) || (k === 27 && g >= 49)) return 15;
+      if (k === 19 && g > 42.5) return 8;
+      return d({16: 10, 19: 10, 21: 6, 26: 5, 28: 8, 30: 10}, 5); },
+    // the price of a bet at `line`, restated at ref (ref = the lower number): price minus what the move is worth; null = not ours to price
+    at(price, m, side, line, ref) {
+      if (!['spread', 'total', '1h_spread', '1h_total'].includes(m) || line * 2 % 1 || ref * 2 % 1) return null;
+      const g = Math.round(ref / 0.495 * 10) / 10; let c = 0; for (let x = ref; x < line - 1e-9; x += .5) c += this.cents(m, x % 1 ? x + .5 : x, g);
+      const pr = a => a > 0 ? 100 / (a + 100) : -a / (100 - a), worth = c ? pr(-110 - c) - pr(-110) : 0;
+      return m.endsWith('total') && side === 'over' ? price + worth : price - worth; }};      // the higher number is the better one, for an over the worse one
+  const numOf = x => x.r.line == null ? 0 : (x.side === 'over' ? -1 : 1) * +x.r.line, lateOf = x => /^a bet, but not yet/.test(x.how || '') ? 1 : 0;
+  function best(L) {      // the one to bet: open now, both prices of a moneyline-or-puck-line row, then the better number, then the better price; NFL numbers up to 3 points apart by NFLK (within .0025 the better number)
+    const s = [...L].sort((a, b) => lateOf(a) - lateOf(b) || (b.either ? 1 : 0) - (a.either ? 1 : 0) || numOf(b) - numOf(a) || (a.r.price || 1) - (b.r.price || 1)), a = s[0];
+    const T = s.filter(x => lateOf(x) === lateOf(a) && !x.either === !a.either), n = T.map(x => +x.r.line), m = String(a.r.market).toLowerCase(), ref = Math.min(...n);
+    if (T.length > 1 && a.r.sport === 'nfl' && !a.either && Math.max(...n) > ref && Math.max(...n) - ref <= 3 && T.every(x => x.price > 0 && x.r.line != null)) {
+      const q = T.map(x => NFLK.at(+x.price, m, x.side, +x.r.line, ref)); if (q.every(v => v != null)) { const b = T[q.findIndex(v => v <= Math.min(...q) + .0025)]; return {x: b, keys: b !== a}; } }
+    return {x: a, keys: false};
+  }
+  function oneBet(act, held, rows, now, put, C, rules) {
+    const all = [...act.systems, ...act.sharp], at = new Map(), groups = [], who = r => { const s = laneSetting(r, C.laneSet); return (s && s.words) || laneWords(lane(r), rules); };
+    for (const x of all) {
+      const ks = betKeys(x.r); if (!ks.length) continue;
+      let g = null; for (const k of ks) { const h = at.get(k); if (!h || h === g) continue; if (!g) g = h; else { g.items.push(...h.items); for (const q of h.keys) { g.keys.add(q); at.set(q, g); } h.items = []; } }
+      if (!g) { g = {items: [], keys: new Set(), notes: [], hold: [], stop: null}; groups.push(g); }
+      g.items.push(x); for (const k of ks) { g.keys.add(k); at.set(k, g); }
+    }
+    const drop = new Set(), ids = new Set(all.map(x => x.id)), groupsOf = r => new Set(betKeys(r).map(k => at.get(k)).filter(Boolean));
+    for (const x of held) for (const g of groupsOf(x.r)) g.stop = `this bet is already placed (flagged by ${who(x.r)})`;
+    for (const r of rows) {
+      if (!r || r.won != null || ids.has(String(r.id)) || NO_BET.has(r.cat) || !['bet', 'held', 'dropped'].includes(r.board_status) || !(startMs(r) > now)) continue;
+      const G = groupsOf(r); if (!G.size || held.some(x => x.r === r)) continue;
+      let h = [], v = {}, bad = false; try { h = hardFlags(r); v = verdict(r, C, now); } catch (e) { bad = true; }
+      const real = h.filter(w => STOPS.includes(w)), also = `Also flagged by ${who(r)}${r.line == null ? '' : ' at ' + (/spread$/.test(r.market) && +r.line > 0 ? '+' : '') + +r.line}; `;
+      for (const g of G) {
+        if (r.board_status === 'dropped') g.notes.push(also + 'that flag has expired');
+        else if (real.length) g.stop = g.stop || `another flag on this same bet is blocked: ${who(r)}: ${real.join('; ')}`;
+        else if (h.length) g.notes.push(also + 'there: ' + h.join('; '));
+        else if (r.board_status === 'held') g.hold.push(`${who(r)}, on the same bet, is on hold (${r.board_why || 'no reason given'})`);
+        else if (bad || v.verdict === 'BLOCKED') g.notes.push(also + 'that flag could not be checked' + (v.why ? ` (${v.why})` : ''));
+      }
+    }
+    for (const g of groups) {
+      if (!g.items.length) continue;
+      if (g.stop) { for (const x of g.items) { drop.add(x); put(x.fam === 'watch' ? 'systems' : x.fam, (x.a && x.a.lane) || '—', Object.assign(x, {reason: g.stop})); } continue; }
+      const {x, keys} = best(g.items), rest = g.items.filter(y => y !== x), auto = [x, ...rest].find(y => y.auto), nums = [...new Set([x, ...rest].map(y => y.bet))];
+      x.soft = [...new Set([x, ...rest].flatMap(y => y.soft || []).concat(g.hold))]; if (g.notes.length) x.notes = [...new Set(g.notes)];
+      if (!rest.length) continue;
+      x.one = {n: rest.length + 1, ids: rest.map(y => y.id), words: [...new Set(rest.map(y => y.words || who(y.r)))], which: nums.length > 1 ? `flagged at ${nums.join(' and at ')}: bet ${x.bet}${keys ? ' (the better deal by the NFL key numbers)' : ''}` : null};
+      x.size = Math.max(...[x, ...rest].map(y => +y.size || 0)); if (auto && !x.auto) { x.auto = true; x.how = auto.how; }      // our code bets one of them: nobody places the other by hand
+      for (const y of rest) drop.add(y);
+    }
+    for (const k of ['systems', 'sharp']) act[k] = act[k].filter(x => !drop.has(x));
+  }
+
   function build(I) {
     const now = I.now || Date.now(), C = context(I.PL, I.CV, I.tennisPaused, I.BL && I.BL.lane_settings), skipped = I.skipped || new Set();
     const rows = (I.BL && Array.isArray(I.BL.rows)) ? I.BL.rows : [];
@@ -374,6 +443,7 @@
       if (a.verdict === 'WATCHING' && String(a.why || '').startsWith(TRACK_WORDS)) { const tw = trackWords(C.props && C.props[id.slice(3)]); put(fam, a.lane || '—', Object.assign(item, tw)); continue; }
       put(fam, a.lane || '—', Object.assign(item, {reason: reasonWords(a, r)}));
     }
+    oneBet(act, held, rows, now, put, C, I.rules);
     // live prop rows the bet log has not picked up yet (the placer reads props_live directly)
     for (const p of (I.PL && I.PL.rows) || []) {
       const key = String(p.key); if (seenProp.has(key)) continue;
@@ -461,6 +531,6 @@
     return best;
   }
 
-  const api = {laneSetting, isGameLine, agreeOf, eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, laneCap, betTo, past250, heavySkip, expertCap, amOf, amIn, reasonWords};
+  const api = {NFLK, laneSetting, isGameLine, agreeOf, eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, laneCap, betTo, past250, heavySkip, expertCap, amOf, amIn, reasonWords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
 })(typeof window !== 'undefined' ? window : this);
