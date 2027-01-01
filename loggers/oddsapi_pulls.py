@@ -63,7 +63,36 @@ PULLS = {
     5: ('mma', 'board', MMA, 'h2h', 'us,us2,uk,eu,au', None),
     6: ('mlbprops', 'event', {'mlb': LINES['mlb']}, MLB_PROPS, None, EV_BOOKS),
 }
-SINCE = {3: dt.datetime(2023, 5, 3, tzinfo=UTC), 6: dt.datetime(2023, 5, 3, tzinfo=UTC)}
+# Jan 1 2027 (Sean: "fill in any and all gaps" before the plan drops to 5M): pulls 7-14, on branch odds-pulls-0101 only. Same rules: never
+# below the 1.5M floor, resumable. Event pulls bill only the markets that come back.
+EX10 = 'novig,prophetx,kalshi,polymarket,polymarket_us,betopenly'                                                    # us_ex: what we could really bet
+PER = {'nba': 'totals_h1,spreads_h1,h2h_h1,team_totals,totals_q1,spreads_q1', 'nhl': 'totals_p1,spreads_p1,h2h_p1,team_totals',
+       'nfl': 'totals_h1,spreads_h1,h2h_h1,team_totals,totals_q1,spreads_q1', 'cfb': 'totals_h1,spreads_h1,h2h_h1,team_totals,totals_q1',
+       'cbb': 'totals_h1,spreads_h1,h2h_h1', 'mlb': 'totals_1st_5_innings,spreads_1st_5_innings,h2h_1st_5_innings,totals_1st_1_innings,team_totals'}
+NEWP = {'nba': 'player_first_basket,player_first_team_basket,player_points_rebounds,player_points_assists,player_rebounds_assists,player_steals,player_blocks,player_triple_double,player_frees_made,player_field_goals',
+        'nfl': 'player_1st_td,player_last_td,player_kicking_points,player_field_goals,player_pats,player_reception_longest,player_rush_longest,player_pass_longest_completion,player_rush_reception_yds,player_pass_rush_yds,player_solo_tackles',
+        'nhl': 'player_power_play_points,player_blocked_shots,player_goal_scorer_first'}
+LIVEP = {'nba': 'player_threes,player_rebounds', 'nhl': 'player_total_saves'}                                         # the prop markets we bet: more looks
+EXP = {'nba': 'player_points,player_rebounds,player_assists,player_threes', 'nhl': 'player_total_saves,player_shots_on_goal,player_assists,player_points',
+       'nfl': 'player_pass_yds,player_rush_yds,player_rush_attempts,player_receptions,player_reception_yds,player_anytime_td'}
+COLP = {'cfb': 'player_pass_yds,player_pass_tds,player_rush_yds,player_receptions,player_reception_yds,player_anytime_td', 'cbb': 'player_points,player_rebounds,player_assists,player_threes'}
+ALT = 'alternate_spreads,alternate_totals'
+MLB26 = MLB_PROPS + ',pitcher_hits_allowed,pitcher_walks,pitcher_earned_runs,batter_strikeouts'
+_ev = lambda D: {k: LINES[k] for k in D}
+PULLS.update({
+    7: ('pinsteps', 'board', LINES, 'h2h,spreads,totals', None, EU10),           # Pinnacle + EU between the open and the last hour
+    8: ('periods', 'event', _ev(PER), None, None, EV_BOOKS),                     # halves, quarters, periods, first 5, team totals at T-180 / T-60
+    9: ('newprops', 'event', _ev(NEWP), None, None, EV_BOOKS),                   # prop markets never pulled + more looks at the ones we bet
+    10: ('mlb26props', 'event', {'mlb': LINES['mlb']}, None, None, EV_BOOKS),    # MLB props for 2026
+    11: ('alts', 'event', {k: LINES[k] for k in ('nfl', 'nba', 'cfb', 'nhl', 'mlb')}, None, None, EV_BOOKS),
+    12: ('exch', 'board', LINES, 'h2h,spreads,totals', None, EX10),              # exchange game lines
+    13: ('exchprops', 'event', _ev(EXP), None, None, EX10),                      # exchange props
+    14: ('colprops', 'event', _ev(COLP), None, None, EV_BOOKS),                  # college props
+})
+NEW = range(7, 15)
+ORDER = [12, 13, 8, 9, 10, 7, 11, 14, 2, 3, 4, 5, 6, 1]     # the rest (pull 1 full grid, tennis, soccer periods) is decided on the balance left
+_d = lambda y, m, d: dt.datetime(y, m, d, tzinfo=UTC)
+SINCE = {3: _d(2023, 5, 3), 6: _d(2023, 5, 3), 8: _d(2023, 5, 3), 9: _d(2023, 5, 3), 10: _d(2026, 1, 1), 11: _d(2023, 5, 3), 12: _d(2024, 8, 1), 13: _d(2024, 8, 1), 14: _d(2023, 5, 3)}
 UNTIL = {6: dt.datetime(2026, 1, 1, tzinfo=UTC)}
 # pull 1 grid levels (the trim ladder: older seasons step down first)
 #   0 full: every hour T-24..T-1, every 10 min T-60..T-10, close T-5
@@ -129,6 +158,11 @@ def board_times(pull, sport, G, level=0):
         for _, t, _, _ in G:
             T.add(hr(t - op * H)); T.add(g10(t - 60 * M)); T.add(g10(t - M))
             if level == 0: T.add(g10(t - 15 * M))          # trim level 1 drops T-15 (older seasons first)
+    elif pull in (7, 12):
+        for _, t, _, _ in G:
+            for h in ((24,) if pull == 7 and sport in OPEN else ()) + (12, 6, 3, 2): T.add(hr(t - h * H))
+            for m in (30, 15) if pull == 7 else (60, 30, 15, 1): T.add(g10(t - m * M))
+        if pull == 7: T -= board_times(2, sport, G, 1)          # pull 2 has those already
     elif pull == 5:
         T |= {dt.datetime.combine(d, dt.time(16, 0), UTC) for d in daterange(START.date(), dt.datetime.now(UTC).date() - dt.timedelta(days=1))}
         for _, t, _, _ in G:
@@ -139,6 +173,13 @@ def board_times(pull, sport, G, level=0):
 def event_snaps(pull, sport, level=0):
     """[(label, minutes before start, markets)] per game for event pulls. Trim level 1 drops the T-24h 'open' (props mostly post
     the morning of the game, so the T-180 snapshot is the practical open)."""
+    if pull == 8:
+        return [('t360', 360, PER[sport]), ('t60', 60, PER[sport])] if sport == 'cbb' else [('t180', 180, PER[sport]), ('t60', 60, PER[sport])]
+    if pull == 9: return [('t60', 60, NEWP[sport]), ('close', 5, NEWP[sport])] + [(f't{o}', o, LIVEP[sport]) for o in (360, 120, 30) if sport in LIVEP]
+    if pull == 10: return [('t180', 180, MLB26), ('t60', 60, MLB26), ('close', 5, MLB26)]
+    if pull == 11: return [('t60', 60, ALT)]
+    if pull == 13: return [('t180', 180, EXP[sport]), ('t60', 60, EXP[sport]), ('t15', 15, EXP[sport])]
+    if pull == 14: return [('t60', 60, COLP[sport])]
     if pull == 3:
         core, extra = PROPS[sport]; both = core + ',' + extra
         S = [('open', 24 * 60, both), ('t180', 180, both), ('t60', 60, both), ('close', 5, extra)]
@@ -157,7 +198,7 @@ def ncost(markets, regions, books):
 
 def window(pull, sport):
     """keep games starting in (asked, asked + window] from a board snapshot (the board also lists games days out)."""
-    if pull == 1: return 25 * H
+    if pull in (1, 7, 12): return 25 * H
     if pull == 2: return (OPEN.get(sport, 24) + 1) * H
     if pull == 4: return 73 * H
     return 30 * 24 * H
@@ -169,6 +210,7 @@ def shards(pull, S, now):
         G = games(S, sp, now, SINCE.get(pull, START), UNTIL.get(pull))
         for se in sorted({season(sp, g[1]) for g in G}): out.append(f'{sp}_{se}')
         if pull == 5 and not G: out.append(f'{sp}_all')
+    if pull in NEW: out.sort(key=lambda s: s.rsplit('_', 1)[1], reverse=True)      # newest seasons first
     return out
 
 
@@ -205,7 +247,10 @@ def get(url):
             with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'sharp-tracker'}), timeout=90) as r:
                 return json.load(r), int(r.headers.get('x-requests-last') or 0), int(r.headers.get('x-requests-remaining') or -1), 'ok'
         except urllib.error.HTTPError as e:
-            if e.code in (404, 422): return None, 0, None, 'none'
+            if e.code in (404, 422):
+                body = e.read().decode('utf-8', 'replace')[:300]
+                if 'INVALID_MARKET' in body or 'INVALID_BOOKMAKERS' in body: raise SystemExit(f'[pulls] the request itself is wrong: {body}')
+                return None, 0, None, 'none'
             if e.code == 401: raise SystemExit('[pulls] 401: key rejected or out of credits')
             time.sleep(min(60, 2 ** i) if e.code == 429 else 3 * (i + 1))
         except Exception:
@@ -246,13 +291,14 @@ def cmd_schedule():
             G = S.setdefault(sp, {}); have = sorted(v[0] for v in G.values() if v[0] < iso(now))
             first = pt(have[0]) if have else now; last = pt(have[-1]) if have else START
             spans = ([(START.date(), first.date())] if (first - START).days > 20 else []) + [((last - dt.timedelta(days=2)).date(), now.date())]
+            if '--all' in sys.argv: spans = [(START.date(), now.date())]           # Jan 1: every day again, finds games missing in the middle
             jobs += [(sp, key, d) for a_, b_ in spans for d in daterange(a_, b_)]
         print(f'[schedule] filling with {len(jobs)} events calls (1 credit each)', flush=True)
         def one(j):
             sp, key, d = j
             return sp, get(f'{API}/historical/sports/{key}/events?apiKey={KEY}&date={d}T12:00:00Z')
         spent = 0; added = {}
-        with ThreadPoolExecutor(6) as ex:
+        with ThreadPoolExecutor(12) as ex:
             for i, (sp, (js, c, l2, st)) in enumerate(ex.map(one, jobs)):
                 spent += c
                 for e in ((js or {}).get('data') or []):
@@ -397,4 +443,12 @@ if __name__ == '__main__':
     elif c == 'next': cmd_next()
     elif c == 'done-count':
         p = int(arg('--pull')); print(sum(json.load(open(os.path.join(ARC, '_status', f))).get('done', 0) for f in os.listdir(os.path.join(ARC, '_status')) if f.startswith(f'p{p}_')) if os.path.isdir(os.path.join(ARC, '_status')) else 0)
+    elif c == 'after':
+        p = int(arg('--pull')); i = ORDER.index(p); print(ORDER[i + 1] if i + 1 < len(ORDER) else 'stop')
+    elif c == 'plan':           # dry run, no API: credits per pull at its stored trim
+        S = load_sched(); now = dt.datetime.now(UTC); L = trim_levels(); tot = 0
+        for p in ORDER:
+            r = [plan_shard(p, sh, S, now, L) for sh in shards(p, S, now)]; c = sum(x[1] for x in r); tot += c if p in NEW else 0
+            print(f'pull {p:>2} {PULLS[p][0]:10s} {len(r):>3} shards {sum(x[0] for x in r):>8,} calls {c:>11,} credits ceiling')
+        up = sum(plan_shard(1, sh, S, now, {f'p1:{sh}': int(arg('--level', '0'))})[1] for sh in shards(1, S, now)); print(f'new pulls ceiling {tot:,}; pull 1 full grid {up:,} in all')
     elif c == 'credits': print(credits())
