@@ -1,12 +1,12 @@
 {
- "built": "2027-01-01T06:20:22Z",
+ "built": "2027-01-01T06:50:08Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 14 min ago (allowed 20)"
+   "detail": "last built 13 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
@@ -30,13 +30,13 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 165 min ago (allowed 300)"
+   "detail": "last built 194 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.6 h ago"
+   "detail": "newest sharp fill 0.5 h ago"
   },
   {
    "name": "sharp accounts readable",
@@ -66,7 +66,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "2068 in the records, 0 missing from the tracker"
+   "detail": "2069 in the records, 0 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
@@ -109,7 +109,7 @@
    "name": "Polymarket price log",
    "ok": true,
    "level": "error",
-   "detail": "last full read 0.6 h ago; "
+   "detail": "last full read 0.4 h ago; "
   },
   {
    "name": "outside data feeds",
