@@ -1,6 +1,55 @@
 {
- "built": "2027-01-01T16:30:20Z",
+ "built": "2027-01-01T16:37:09Z",
  "rows": [
+  {
+   "cond": "0x01cf993eea8fa67a52643dbef4e2329562000000000000000000000000000000",
+   "slug": "nhl-fla-nsh-2027-01-01",
+   "title": "Florida Panthers vs. Nashville Predators",
+   "mtype": "ml",
+   "start": "2027-01-01T19:00:00Z",
+   "bet": "Nashville Predators ML",
+   "side": "Nashville Predators",
+   "flagged": "2027-01-01T16:34:22Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 69,
+   "usd": 946,
+   "paid": 0.43,
+   "ask": 0.44,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-fla-nsh-2027-01-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401893042",
+   "sport": "nhl",
+   "league": null,
+   "away": "FLA",
+   "home": "NSH",
+   "away_name": "Florida Panthers",
+   "home_name": "Nashville Predators",
+   "game_start": "2027-01-01T19:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4529,
+   "inside_fair": true,
+   "books": {
+    "at": "2027-01-01T16:04:20Z",
+    "fair": 0.4529,
+    "q": {
+     "Novig": 0.4574,
+     "Kalshi": 0.4774,
+     "Caesars": 0.4831,
+     "DK": 0.4878
+    },
+    "age_min": 32.8,
+    "stale": false
+   }
+  },
   {
    "cond": "0x01f398b6b90d9561b76d2f045c063bb980000000000000000000000000000000",
    "slug": "nhl-bos-chi-2027-01-01",
@@ -46,7 +95,7 @@
      "FD": 0.4444,
      "Novig": 0.4474
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -66,7 +115,7 @@
    "best_rank": 104,
    "usd": 473,
    "paid": 0.56,
-   "ask": 0.67,
+   "ask": 0.66,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-mil-2027-01-01",
    "other": null,
@@ -143,7 +192,7 @@
    "best_rank": 104,
    "usd": 121,
    "paid": 0.13,
-   "ask": 0.18,
+   "ask": 0.17,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-mil-2027-01-01",
    "other": null,
@@ -236,9 +285,6 @@
    "home_name": "Wake Forest Demon Deacons",
    "game_start": "2027-01-02T01:00Z",
    "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -289,7 +335,7 @@
      "Novig": 0.5425,
      "Kalshi": 0.5574
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -338,7 +384,7 @@
      "DK": 0.2532,
      "FD": 0.2564
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -425,7 +471,7 @@
      "Kalshi": 0.4572,
      "DK": 0.4651
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -472,7 +518,7 @@
      "Novig": 0.5375,
      "Kalshi": 0.5474
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -519,7 +565,7 @@
      "Novig": 0.281,
      "Kalshi": 0.2838
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -566,7 +612,7 @@
      "Novig": 0.5524,
      "Kalshi": 0.5673
     },
-    "age_min": 26.0,
+    "age_min": 32.8,
     "stale": false
    }
   },
@@ -852,6 +898,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 340
+   }
+  },
+  "401893042|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 69,
+    "usd": 946
    }
   },
   "401893043|ml": {
