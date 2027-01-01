@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T12:45:22Z",
+ "built": "2027-01-01T13:05:16Z",
  "ok": true,
  "checks": [
   {
@@ -28,9 +28,9 @@
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": true,
+   "ok": false,
    "level": "warn",
-   "detail": "2073 in the records, 0 missing from the tracker"
+   "detail": "2074 in the records, 1 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
