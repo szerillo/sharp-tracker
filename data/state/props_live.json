@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T18:43:38Z",
+ "built": "2027-01-01T18:47:38Z",
  "record": {
   "n": 247,
   "won": 113,
@@ -115,18 +115,19 @@
    "fresh": true,
    "stale_why": null,
    "recheck": {
-    "t": "2027-01-01T18:43:38Z",
-    "at": "1:43",
-    "mb": 26.4,
-    "kind": "flag",
+    "t": "2027-01-01T18:47:38Z",
+    "at": "1:47",
+    "mb": 22.4,
+    "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.3596,
     "book": "DK",
-    "price": 3.2,
-    "ev": 15.1,
-    "ev_strict": 10.2
+    "price": 3.0,
+    "ev": 7.9,
+    "ev_strict": 3.3,
+    "ev_shin": 5.0
    },
    "rechecks": [
     {
@@ -142,9 +143,24 @@
      "price": 3.2,
      "ev": 15.1,
      "ev_strict": 10.2
+    },
+    {
+     "t": "2027-01-01T18:47:38Z",
+     "at": "1:47",
+     "mb": 22.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.3596,
+     "book": "DK",
+     "price": 3.0,
+     "ev": 7.9,
+     "ev_strict": 3.3,
+     "ev_shin": 5.0
     }
    ],
-   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "recheck_text": "Edge rechecked 1:47: still 7.9%",
    "espn": "401893042",
    "nhl_ctx": {
     "pos": "F",
