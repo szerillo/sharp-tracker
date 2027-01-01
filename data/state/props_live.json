@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T01:28:19Z",
+ "built": "2027-01-01T01:32:19Z",
  "record": {
   "n": 245,
   "won": 113,
@@ -1214,6 +1214,12 @@
      "fair": 0.5253,
      "price": 1.93,
      "book": "DK"
+    },
+    {
+     "t": "2027-01-01T01:32:19Z",
+     "mb": 38.7,
+     "price": 1.93,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1238,7 +1244,7 @@
      "Caesars": 1.83
     },
     "teammates": 2,
-    "teammates_both": 4
+    "teammates_both": 6
    },
    "pilot_live": true,
    "pilot_why": "live pilot row 93 of 100 (lane -2.49u at 1u flat so far)",
@@ -1249,18 +1255,14 @@
     "why": "only live row on this team in this game so far: 0.5u"
    },
    "recheck": {
-    "t": "2027-01-01T01:28:19Z",
-    "at": "8:28",
-    "mb": 42.7,
+    "t": "2027-01-01T01:32:19Z",
+    "at": "8:32",
+    "mb": 38.7,
     "kind": "recheck",
-    "state": "pass",
+    "state": "pin_off",
     "ok": true,
-    "why": null,
-    "fair": 0.5253,
-    "book": "DK",
-    "price": 1.93,
-    "ev": 1.4,
-    "pin_age_min": 0.9
+    "why": "Pinnacle no longer lists Devin Booker under 2.5",
+    "kept": "kept pass from 8:28"
    },
    "rechecks": [
     {
@@ -1317,9 +1319,19 @@
      "price": 1.93,
      "ev": 1.4,
      "pin_age_min": 0.9
+    },
+    {
+     "t": "2027-01-01T01:32:19Z",
+     "at": "8:32",
+     "mb": 38.7,
+     "kind": "recheck",
+     "state": "pin_off",
+     "ok": true,
+     "why": "Pinnacle no longer lists Devin Booker under 2.5",
+     "kept": "kept pass from 8:28"
     }
    ],
-   "recheck_text": "Edge rechecked 8:14 / 8:24 / 8:28: still -3.9% / still -3.9% / 1.4%",
+   "recheck_text": "Edge rechecked 8:14 / 8:24 / 8:28 / 8:32: still -3.9% / still -3.9% / 1.4% / Pinnacle pulled the line (kept pass) (Pinnacle no longer lists Devin Booker under 2.5)",
    "espn": "401910234",
    "close_fair": 0.5253,
    "close_mb": 42.7,
