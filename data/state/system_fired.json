@@ -20092,7 +20092,11 @@
 "price": -110,
 "fair": 0.50371,
 "edge_pts": -2.01,
-"why": "HOU is 89% on the moneyline: over (mined angle)"
+"why": "HOU is 89% on the moneyline: over (mined angle)",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_bigfav_over vs nba_under_good_home_over_small)",
+"void_at": "2027-01-01T01:18:42Z",
+"untracked": "nba_bigfav_over vs nba_under_good_home_over_small"
 },
 "401910239:nba_under_good_home_over_small": {
 "tag": "nba_under_good_home_over_small",
@@ -20105,7 +20109,11 @@
 "price": -106,
 "fair": 0.49629,
 "edge_pts": -1.83,
-"why": "home HOU over rate 60%, days since last game: home 2, visitor 3; total 223.5 -> 222.5"
+"why": "home HOU over rate 60%, days since last game: home 2, visitor 3; total 223.5 -> 222.5",
+"void": true,
+"void_why": "Untracked: systems conflict (nba_under_good_home_over_small vs nba_bigfav_over)",
+"void_at": "2027-01-01T01:18:42Z",
+"untracked": "nba_under_good_home_over_small vs nba_bigfav_over"
 },
 "401910234:nba_momentum:ml": {
 "tag": "nba_momentum",
@@ -20144,6 +20152,23 @@
 "price": -209,
 "fair": 0.66834,
 "edge_pts": -0.83,
-"why": "Novig home side mid 0.335 inside T-1.0h; audit band 20-35c"
+"why": "Novig home side mid 0.335 inside T-1.0h; audit band 20-35c",
+"void": true,
+"void_why": "Untracked: systems conflict (xch_homedog_fade vs nhl_bounce_home_ml)",
+"void_at": "2027-01-01T01:18:42Z",
+"untracked": "xch_homedog_fade vs nhl_bounce_home_ml"
+},
+"401910234:nba_momentum:total": {
+"tag": "nba_momentum",
+"fill_id": "6e4745725f7e",
+"ts": "2027-01-01T01:14:28Z",
+"market": "total",
+"side": "over",
+"line": 214.5,
+"venue": "Kalshi",
+"price": -112,
+"fair": 0.50268,
+"edge_pts": -2.48,
+"why": "Kalshi total mid 0.475 at T-6h -> 0.505 now (+3.0c); continuation (audit section 3, NBA only)"
 }
 }
