@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T18:39:38Z",
+ "built": "2027-01-01T18:43:38Z",
  "record": {
   "n": 247,
   "won": 113,
@@ -86,7 +86,79 @@
    "moved_ok": true
   }
  },
- "rows": [],
+ "rows": [
+  {
+   "key": "pl:f40f7bd395573df6789eb2a286f9ea4f|player_assists|Jonathan Marchessault|0.5|over",
+   "lane": "nhl_assists_gap",
+   "tier": "live",
+   "live": true,
+   "sport": "nhl",
+   "odds_id": "f40f7bd395573df6789eb2a286f9ea4f",
+   "game": "Florida Panthers @ Nashville Predators",
+   "start": "2027-01-01T19:00:00Z",
+   "market": "player_assists",
+   "player": "Jonathan Marchessault",
+   "line": 0.5,
+   "side": "over",
+   "book": "DK",
+   "price": 3.2,
+   "fair": 0.3596,
+   "ev": 15.1,
+   "pin_over": 2.6,
+   "pin_under": 1.46,
+   "pin_ts": "2027-01-01T18:43:19Z",
+   "book_ts": "2027-01-01T18:43:35Z",
+   "flagged": "2027-01-01T18:43:38Z",
+   "ev_shin": 11.9,
+   "fair_power": 0.3444,
+   "ev_strict": 10.2,
+   "fresh": true,
+   "stale_why": null,
+   "recheck": {
+    "t": "2027-01-01T18:43:38Z",
+    "at": "1:43",
+    "mb": 26.4,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.3596,
+    "book": "DK",
+    "price": 3.2,
+    "ev": 15.1,
+    "ev_strict": 10.2
+   },
+   "rechecks": [
+    {
+     "t": "2027-01-01T18:43:38Z",
+     "at": "1:43",
+     "mb": 26.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.3596,
+     "book": "DK",
+     "price": 3.2,
+     "ev": 15.1,
+     "ev_strict": 10.2
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401893042",
+   "nhl_ctx": {
+    "pos": "F",
+    "side": "home",
+    "team": "NSH",
+    "b2b": false,
+    "src": "espn roster + data/nhl/schedule.json",
+    "t": "2027-01-01T18:43:38Z"
+   },
+   "size_u": 0.25,
+   "start_odds": "2027-01-01T19:10:00Z",
+   "start_espn": "2027-01-01T19:00:00Z"
+  }
+ ],
  "lanes": {
   "live": [
    "awfuldog",
