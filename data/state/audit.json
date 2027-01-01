@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T13:17:13Z",
+ "built": "2027-01-01T13:46:03Z",
  "ok": true,
  "checks": [
   {
@@ -24,11 +24,11 @@
    "name": "open tennis picks on the tennis watch",
    "ok": true,
    "level": "warn",
-   "detail": "0 open, 0 not on the watch"
+   "detail": "1 open, 0 not on the watch"
   },
   {
    "name": "bet tracker has every flagged bet",
-   "ok": false,
+   "ok": true,
    "level": "warn",
    "detail": "2074 in the records, 0 missing from the tracker"
   },
@@ -67,7 +67,7 @@
    "name": "tennis level store",
    "ok": true,
    "level": "error",
-   "detail": "472 matches kept"
+   "detail": "473 matches kept"
   },
   {
    "name": "outside data feeds",
