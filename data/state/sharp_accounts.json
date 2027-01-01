@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T00:04:59Z",
+ "built": "2027-01-01T00:19:45Z",
  "rows": [
   {
    "cond": "0x0104e2f819c606e49535499a0817a18e87000000000000000000000000000000",
@@ -122,7 +122,7 @@
      "DK": 0.5192,
      "Caesars": 0.5283
     },
-    "age_min": 83.9,
+    "age_min": 98.7,
     "stale": true
    }
   },
@@ -171,7 +171,7 @@
      "Novig": 0.4374,
      "FD": 0.4386
     },
-    "age_min": 57.0,
+    "age_min": 71.8,
     "stale": true
    }
   },
@@ -191,7 +191,7 @@
    "best_rank": 40,
    "usd": 920,
    "paid": 0.86,
-   "ask": 0.89,
+   "ask": 0.88,
    "status": "live",
    "link": "https://polymarket.us/event/nba-sas-was-2027-01-01",
    "other": null,
@@ -218,7 +218,7 @@
      "Novig": 0.8929,
      "Kalshi": 0.8969
     },
-    "age_min": 57.0,
+    "age_min": 71.8,
     "stale": true
    }
   },
@@ -265,7 +265,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 104.4,
+    "age_min": 119.1,
     "stale": true
    }
   },
@@ -314,7 +314,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 104.4,
+    "age_min": 119.1,
     "stale": true
    }
   },
@@ -372,7 +372,7 @@
    "best_rank": 42,
    "usd": 446,
    "paid": 0.85,
-   "ask": 0.82,
+   "ask": 0.84,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-lal-nop-2026-12-31",
    "other": {
@@ -381,7 +381,7 @@
     "usd": 671,
     "first": "2026-12-31T19:05:57Z"
    },
-   "exit_bid": 0.81,
+   "exit_bid": 0.83,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910232",
@@ -416,13 +416,13 @@
    "best_rank": 40,
    "usd": 2534,
    "paid": 0.48,
-   "ask": 0.52,
+   "ask": 0.53,
    "status": "live",
    "link": "https://polymarket.us/event/nba-nyk-phx-2026-12-31",
    "other": null,
    "kalshi_against": {
-    "move": 10.5,
-    "now": 55.5,
+    "move": 5.5,
+    "now": 50.5,
     "state": "held"
    },
    "logged": true,
@@ -436,8 +436,7 @@
    "game_start": "2027-01-01T02:00Z",
    "side_std": "away",
    "conflict": [
-    "Kalshi move",
-    "big money"
+    "Kalshi move"
    ],
    "cancel": [
     "Kalshi move"
@@ -455,63 +454,7 @@
      "FD": 0.4762,
      "Kalshi": 0.4774
     },
-    "age_min": 57.0,
-    "stale": true
-   }
-  },
-  {
-   "cond": "0x0153cbde063c378f292d3b0c40594b8762000000000000000000000000000000",
-   "slug": "nba-bos-uta-2027-01-01",
-   "title": "Celtics vs. Jazz",
-   "mtype": "ml",
-   "start": "2027-01-02T02:30:00Z",
-   "bet": "Jazz ML",
-   "side": "Jazz",
-   "flagged": "2027-01-01T00:03:04Z",
-   "why": "2 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 2,
-   "best_rank": 40,
-   "usd": 632,
-   "paid": 0.203,
-   "ask": 0.24,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-bos-uta-2027-01-01",
-   "other": null,
-   "kalshi_against": {
-    "move": 6.0,
-    "now": 81.5,
-    "state": "drift"
-   },
-   "logged": true,
-   "event_id": "401910240",
-   "sport": "nba",
-   "league": null,
-   "away": "BOS",
-   "home": "UTAH",
-   "away_name": "Boston Celtics",
-   "home_name": "Utah Jazz",
-   "game_start": "2027-01-02T02:30Z",
-   "side_std": "home",
-   "conflict": [
-    "Kalshi move"
-   ],
-   "cancel": [
-    "Kalshi move"
-   ],
-   "money_with": false,
-   "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": {
-    "at": "2026-12-31T23:07:58Z",
-    "fair": null,
-    "q": {
-     "Novig": 0.1997,
-     "Kalshi": 0.2008
-    },
-    "age_min": 57.0,
+    "age_min": 71.8,
     "stale": true
    }
   },
