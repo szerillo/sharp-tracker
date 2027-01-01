@@ -42,7 +42,7 @@ class Build(unittest.TestCase):
 
     def test_paper_and_off_are_never_a_bet_from_the_day_they_count(self):
         j = settings(**{'xch_homedog_fade@nhl': dict(mode='off'), 'vrest8_1h': dict(mode='paper')}); j['effective_from'] = '2026-12-20T18:30:00Z'
-        rows = [row(1), row(2, sport='cfb'), row(3, rule='vrest8_1h', cat='system B'), row(4, start='2026-12-20T17:00:00Z'), row(5, start='2026-12-20T18:20:00Z'), row(6, board_status='held'), row(7, holding=dict(venue='Novig'))]
+        rows = [row(1), row(2, sport='nfl'), row(3, rule='vrest8_1h', cat='system B'), row(4, start='2026-12-20T17:00:00Z'), row(5, start='2026-12-20T18:20:00Z'), row(6, board_status='held'), row(7, holding=dict(venue='Novig'))]
         self.assertEqual(LSET.apply(rows, j, LT.lane_of, NOW), 2); self.assertEqual([r['board_status'] for r in rows], ['paper', 'bet', 'paper', 'bet', 'bet', 'held', 'bet']); self.assertIn('off the board', rows[0]['board_why'])
 
     def test_a_damaged_file_changes_nothing(self):

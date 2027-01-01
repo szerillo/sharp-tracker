@@ -1,6 +1,6 @@
 {
  "name": "today (Dec 30, before the final list)",
- "id": "a7ea02b8b2e1",
+ "id": "306d7513dbc1",
  "effective_from": null,
  "lanes": {
   "awfuldog": {
@@ -34,7 +34,7 @@
    "bet_from": 125
   },
   "cfb_homefav_7510_under": {
-   "mode": "hand",
+   "mode": "paper",
    "words": "College football home favorite of 7.5 to 10, full-game under",
    "u": 0.25,
    "bet_from": 125
@@ -46,7 +46,7 @@
    "bet_from": 125
   },
   "cfb_road_streak_dog": {
-   "mode": "hand",
+   "mode": "paper",
    "words": "College football road underdog on a road trip",
    "u": 0.25,
    "bet_from": 125
@@ -200,7 +200,7 @@
    "mode": "hand",
    "words": "NFL wind 10 to 14 mph, full-game under",
    "u": 0.25,
-   "bet_from": 125
+   "bet_from": 180
   },
   "wind1014_1h": {
    "mode": "paper",
@@ -209,13 +209,19 @@
    "bet_from": 125
   },
   "wind1014_cold": {
-   "mode": "hand",
+   "mode": "paper",
    "words": "NFL wind 10 to 14 mph at 35F or colder, full-game under",
    "u": 0.25,
    "bet_from": 125
   },
   "xch_homedog_fade": {
    "mode": "hand",
+   "words": "Late exchange price: road team when Novig has the home side at 20 to 35 cents",
+   "u": 0.25,
+   "bet_from": 125
+  },
+  "xch_homedog_fade@cfb": {
+   "mode": "paper",
    "words": "Late exchange price: road team when Novig has the home side at 20 to 35 cents",
    "u": 0.25,
    "bet_from": 125
