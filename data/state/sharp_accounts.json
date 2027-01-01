@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T01:08:40Z",
+ "built": "2027-01-01T01:16:55Z",
  "rows": [
   {
    "cond": "0x012d88db504a2c65a00f3de63a52fa2f57000000000000000000000000000000",
@@ -76,19 +76,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "B",
-   "fair_board": 0.45,
-   "inside_fair": null,
+   "fair_board": 0.5162,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-31T23:22:21Z",
-    "fair": 0.45,
+    "at": "2027-01-01T01:05:51Z",
+    "fair": 0.5162,
     "q": {
-     "Novig": 0.4574,
-     "DK": 0.4762,
-     "FD": 0.4762,
-     "Kalshi": 0.4774
+     "Novig": 0.5225,
+     "Caesars": 0.5349,
+     "DK": 0.5392,
+     "Kalshi": 0.5474
     },
-    "age_min": 106.3,
-    "stale": true
+    "age_min": 11.1,
+    "stale": false
    }
   },
   {
@@ -125,19 +125,19 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
-   "fair_board": 0.421,
-   "inside_fair": null,
+   "fair_board": 0.4224,
+   "inside_fair": false,
    "books": {
-    "at": "2026-12-31T23:22:02Z",
-    "fair": 0.421,
+    "at": "2027-01-01T01:05:51Z",
+    "fair": 0.4224,
     "q": {
      "Caesars": 0.4348,
      "DK": 0.4348,
-     "Novig": 0.4374,
-     "FD": 0.4386
+     "FD": 0.4348,
+     "Novig": 0.4374
     },
-    "age_min": 106.6,
-    "stale": true
+    "age_min": 11.1,
+    "stale": false
    }
   },
   {
@@ -180,14 +180,14 @@
    "fair_board": null,
    "inside_fair": null,
    "books": {
-    "at": "2026-12-31T23:22:21Z",
+    "at": "2027-01-01T01:05:51Z",
     "fair": null,
     "q": {
-     "Novig": 0.8929,
-     "Kalshi": 0.8969
+     "Novig": 0.8783,
+     "Kalshi": 0.8874
     },
-    "age_min": 106.3,
-    "stale": true
+    "age_min": 11.1,
+    "stale": false
    }
   },
   {
@@ -227,14 +227,14 @@
    "inside_fair": false,
    "fair_board": 0.5313,
    "books": {
-    "at": "2026-12-31T23:22:02Z",
-    "fair": 0.5326,
+    "at": "2027-01-01T01:05:51Z",
+    "fair": 0.5338,
     "q": {
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 106.6,
-    "stale": true
+    "age_min": 11.1,
+    "stale": false
    }
   },
   {
@@ -272,9 +272,9 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.2356,
-   "inside_fair": null,
+   "inside_fair": true,
    "books": {
-    "at": "2026-12-31T23:22:02Z",
+    "at": "2027-01-01T01:05:51Z",
     "fair": 0.2356,
     "q": {
      "Novig": 0.2455,
@@ -282,8 +282,8 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 106.6,
-    "stale": true
+    "age_min": 11.1,
+    "stale": false
    }
   },
   {
@@ -364,7 +364,7 @@
    "cancel": null,
    "money_with": false,
    "grade": "watch",
-   "fair_board": 0.8188,
+   "fair_board": 0.8302,
    "inside_fair": null,
    "books": null
   },
@@ -384,7 +384,7 @@
    "best_rank": 40,
    "usd": 632,
    "paid": 0.203,
-   "ask": 0.27,
+   "ask": 0.28,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-uta-2027-01-01",
    "other": {
@@ -393,7 +393,7 @@
     "usd": 851,
     "first": "2027-01-01T00:09:33Z"
    },
-   "exit_bid": 0.26,
+   "exit_bid": 0.27,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910240",
@@ -428,8 +428,8 @@
     "clv": -0.03
    }
   },
-  "n": 1017,
-  "won": 496,
+  "n": 1018,
+  "won": 497,
   "units": -16.67,
   "by_grade": {
    "A": {
@@ -439,8 +439,8 @@
     "clv": 0.03
    },
    "B": {
-    "n": 217,
-    "won": 123,
+    "n": 218,
+    "won": 124,
     "units": 1.15,
     "clv": -0.83
    },
@@ -451,7 +451,7 @@
     "clv": -0.18
    }
   },
-  "units_1u": -39.31,
+  "units_1u": -38.42,
   "clv": -0.18,
   "n_venue": 534,
   "units_venue": -6.51,
@@ -459,14 +459,6 @@
   "clv_poly_same": -0.36
  },
  "sys_tags": {
-  "401873156:nfl_road_dog_7510": {
-   "with": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 3524
-   },
-   "against": null
-  },
   "401873169:nfl_fade_fav_bye": {
    "with": {
     "n": 1,
@@ -493,13 +485,6 @@
   }
  },
  "by_event": {
-  "401873156|spread": {
-   "away": {
-    "n": 1,
-    "best_rank": 115,
-    "usd": 3524
-   }
-  },
   "401873164|spread": {
    "away": {
     "n": 1,
