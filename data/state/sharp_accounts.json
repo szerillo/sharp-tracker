@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T19:43:30Z",
+ "built": "2027-01-01T19:50:35Z",
  "rows": [
   {
    "cond": "0x01cf993eea8fa67a52643dbef4e2329562000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "FD": 0.4505,
      "DK": 0.4545
     },
-    "age_min": 78.7,
+    "age_min": 85.8,
     "stale": true
    }
   },
@@ -95,7 +95,7 @@
      "FD": 0.6063,
      "DK": 0.6078
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -115,7 +115,7 @@
    "best_rank": 42,
    "usd": 506,
    "paid": 0.78,
-   "ask": 0.79,
+   "ask": 0.78,
    "status": "live",
    "link": "https://polymarket.us/event/nba-lac-tor-2027-01-01",
    "other": null,
@@ -134,7 +134,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.787,
-   "inside_fair": false,
+   "inside_fair": true,
    "books": {
     "at": "2027-01-01T19:09:23Z",
     "fair": 0.787,
@@ -144,7 +144,7 @@
      "Kalshi": 0.8016,
      "Caesars": 0.8077
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -373,7 +373,7 @@
      "Novig": 0.5524,
      "Kalshi": 0.5673
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -422,7 +422,7 @@
      "DK": 0.25,
      "Kalshi": 0.2528
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -509,7 +509,7 @@
      "FD": 0.463,
      "DK": 0.4762
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -558,7 +558,7 @@
      "Kalshi": 0.6365,
      "FD": 0.6479
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -607,7 +607,7 @@
      "Caesars": 0.5633,
      "DK": 0.5652
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -656,7 +656,7 @@
      "DK": 0.2857,
      "Caesars": 0.2857
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -705,7 +705,7 @@
      "Caesars": 0.5726,
      "DK": 0.5745
     },
-    "age_min": 34.1,
+    "age_min": 41.2,
     "stale": false
    }
   },
@@ -784,9 +784,6 @@
    "home_name": "Chicago Blackhawks",
    "game_start": "2027-01-01T20:00Z",
    "side_std": "home",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "A",
@@ -880,7 +877,7 @@
    "game_start": "2027-01-02T02:30Z",
    "side_std": "home",
    "cancel": null,
-   "money_with": false,
+   "money_with": true,
    "grade": "B",
    "fair_board": 0.2285,
    "inside_fair": false,
@@ -947,18 +944,6 @@
     "n": 1,
     "best_rank": 115,
     "usd": 584
-   }
-  },
-  "401910238:nba_bigfav_over": {
-   "with": {
-    "n": 2,
-    "best_rank": 104,
-    "usd": 1037
-   },
-   "against": {
-    "n": 1,
-    "best_rank": 132,
-    "usd": 326
    }
   }
  },
