@@ -1,82 +1,6 @@
 {
- "built": "2026-12-31T23:58:06Z",
+ "built": "2027-01-01T00:04:59Z",
  "rows": [
-  {
-   "cond": "0x01b4e7ff154e60c1bd5d78b7364b16acc1000000000000000000000000000000",
-   "slug": "nba-orl-ind-2026-12-31",
-   "title": "Magic vs. Pacers",
-   "mtype": "ml",
-   "start": "2026-12-31T20:00:00Z",
-   "bet": "Magic ML",
-   "side": "Magic",
-   "flagged": "2026-12-30T08:59:16Z",
-   "why": "2 top-200 accounts",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 2,
-   "best_rank": 104,
-   "usd": 589,
-   "paid": 0.436,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910229",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "IND",
-   "away_name": "Orlando Magic",
-   "home_name": "Indiana Pacers",
-   "game_start": "2026-12-31T20:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "A",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
-  {
-   "cond": "0x016863f5743830802a9c12c12a89304571000000000000000000000000000000",
-   "slug": "nba-orl-ind-2026-12-31",
-   "title": "Magic vs. Pacers",
-   "mtype": "total",
-   "start": "2026-12-31T20:00:00Z",
-   "bet": "Under 218.5",
-   "side": "Under",
-   "flagged": "2026-12-31T00:41:07Z",
-   "why": "a top-200 account also in this sport's top 50",
-   "proven": true,
-   "trigger": "proven",
-   "n_accounts": 1,
-   "best_rank": 104,
-   "usd": 407,
-   "paid": 0.53,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-orl-ind-2026-12-31",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910229",
-   "sport": "nba",
-   "league": null,
-   "away": "ORL",
-   "home": "IND",
-   "away_name": "Orlando Magic",
-   "home_name": "Indiana Pacers",
-   "game_start": "2026-12-31T20:00Z",
-   "side_std": "under",
-   "cancel": null,
-   "money_with": false,
-   "grade": "watch",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0x0104e2f819c606e49535499a0817a18e87000000000000000000000000000000",
    "slug": "cfb-usc-miss-2026-12-31",
@@ -198,7 +122,7 @@
      "DK": 0.5192,
      "Caesars": 0.5283
     },
-    "age_min": 77.0,
+    "age_min": 83.9,
     "stale": true
    }
   },
@@ -247,7 +171,7 @@
      "Novig": 0.4374,
      "FD": 0.4386
     },
-    "age_min": 50.1,
+    "age_min": 57.0,
     "stale": true
    }
   },
@@ -294,7 +218,7 @@
      "Novig": 0.8929,
      "Kalshi": 0.8969
     },
-    "age_min": 50.1,
+    "age_min": 57.0,
     "stale": true
    }
   },
@@ -341,7 +265,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 97.5,
+    "age_min": 104.4,
     "stale": true
    }
   },
@@ -390,7 +314,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 97.5,
+    "age_min": 104.4,
     "stale": true
    }
   },
@@ -469,9 +393,6 @@
    "home_name": "New Orleans Pelicans",
    "game_start": "2027-01-01T01:00Z",
    "side_std": "away",
-   "conflict": [
-    "big money"
-   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -534,7 +455,63 @@
      "FD": 0.4762,
      "Kalshi": 0.4774
     },
-    "age_min": 50.1,
+    "age_min": 57.0,
+    "stale": true
+   }
+  },
+  {
+   "cond": "0x0153cbde063c378f292d3b0c40594b8762000000000000000000000000000000",
+   "slug": "nba-bos-uta-2027-01-01",
+   "title": "Celtics vs. Jazz",
+   "mtype": "ml",
+   "start": "2027-01-02T02:30:00Z",
+   "bet": "Jazz ML",
+   "side": "Jazz",
+   "flagged": "2027-01-01T00:03:04Z",
+   "why": "2 top-200 accounts",
+   "proven": false,
+   "trigger": "two",
+   "n_accounts": 2,
+   "best_rank": 40,
+   "usd": 632,
+   "paid": 0.203,
+   "ask": 0.24,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-bos-uta-2027-01-01",
+   "other": null,
+   "kalshi_against": {
+    "move": 6.0,
+    "now": 81.5,
+    "state": "drift"
+   },
+   "logged": true,
+   "event_id": "401910240",
+   "sport": "nba",
+   "league": null,
+   "away": "BOS",
+   "home": "UTAH",
+   "away_name": "Boston Celtics",
+   "home_name": "Utah Jazz",
+   "game_start": "2027-01-02T02:30Z",
+   "side_std": "home",
+   "conflict": [
+    "Kalshi move"
+   ],
+   "cancel": [
+    "Kalshi move"
+   ],
+   "money_with": false,
+   "grade": "B",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": {
+    "at": "2026-12-31T23:07:58Z",
+    "fair": null,
+    "q": {
+     "Novig": 0.1997,
+     "Kalshi": 0.2008
+    },
+    "age_min": 57.0,
     "stale": true
    }
   }
@@ -670,6 +647,13 @@
     "n": 1,
     "best_rank": 40,
     "usd": 920
+   }
+  },
+  "401910240|ml": {
+   "home": {
+    "n": 2,
+    "best_rank": 40,
+    "usd": 632
    }
   },
   "401893041|ml": {
