@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T00:48:38Z",
+ "built": "2027-01-01T00:55:14Z",
  "rows": [
   {
    "cond": "0x01a761f8167403d5e782ad58f658a93162000000000000000000000000000000",
@@ -108,6 +108,9 @@
    "home_name": "Phoenix Suns",
    "game_start": "2027-01-01T02:00Z",
    "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "B",
@@ -122,7 +125,7 @@
      "FD": 0.4762,
      "Kalshi": 0.4774
     },
-    "age_min": 86.3,
+    "age_min": 92.9,
     "stale": true
    }
   },
@@ -171,7 +174,7 @@
      "Novig": 0.4374,
      "FD": 0.4386
     },
-    "age_min": 86.6,
+    "age_min": 93.2,
     "stale": true
    }
   },
@@ -206,6 +209,9 @@
    "home_name": "Washington Wizards",
    "game_start": "2027-01-01T22:00Z",
    "side_std": "away",
+   "conflict": [
+    "Kalshi bet back"
+   ],
    "cancel": null,
    "money_with": false,
    "grade": "watch",
@@ -218,7 +224,7 @@
      "Novig": 0.8929,
      "Kalshi": 0.8969
     },
-    "age_min": 86.3,
+    "age_min": 92.9,
     "stale": true
    }
   },
@@ -265,7 +271,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 86.6,
+    "age_min": 93.2,
     "stale": true
    }
   },
@@ -314,7 +320,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 86.6,
+    "age_min": 93.2,
     "stale": true
    }
   },
@@ -416,16 +422,16 @@
    "best_rank": 40,
    "usd": 632,
    "paid": 0.203,
-   "ask": 0.3,
+   "ask": 0.28,
    "status": "other side",
    "link": "https://polymarket.us/event/nba-bos-uta-2027-01-01",
    "other": {
     "n_accounts": 1,
     "best_rank": 42,
-    "usd": 104,
+    "usd": 684,
     "first": "2027-01-01T00:09:33Z"
    },
-   "exit_bid": 0.28,
+   "exit_bid": 0.27,
    "kalshi_against": null,
    "logged": true,
    "event_id": "401910240",
@@ -507,11 +513,19 @@
    },
    "against": null
   },
-  "401893041:nhl_bounce_home_ml": {
+  "401910234:nba_momentum:ml": {
+   "with": null,
+   "against": {
+    "n": 4,
+    "best_rank": 40,
+    "usd": 2534
+   }
+  },
+  "401910234:nba_momentum:spread": {
    "with": {
     "n": 1,
-    "best_rank": 115,
-    "usd": 21948
+    "best_rank": 112,
+    "usd": 458
    },
    "against": null
   }
