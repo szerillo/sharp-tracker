@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T10:33:00Z",
+ "built": "2027-01-01T10:49:34Z",
  "rows": [
   {
    "cond": "0x01f398b6b90d9561b76d2f045c063bb980000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "FD": 0.4348,
      "Novig": 0.4374
     },
-    "age_min": 406.5,
+    "age_min": 423.0,
     "stale": true
    }
   },
@@ -96,7 +96,7 @@
      "Novig": 0.8636,
      "Kalshi": 0.8684
     },
-    "age_min": 406.5,
+    "age_min": 423.0,
     "stale": true
    }
   },
@@ -339,7 +339,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 406.5,
+    "age_min": 423.0,
     "stale": true
    }
   },
@@ -388,9 +388,47 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 406.5,
+    "age_min": 423.0,
     "stale": true
    }
+  },
+  {
+   "cond": "0x01f58012a9203d6421bd34e101b6c852dc000000000000000000000000000000",
+   "slug": "nhl-buf-tb-2027-01-02",
+   "title": "Buffalo Sabres vs. Tampa Bay Lightning",
+   "mtype": "ml",
+   "start": "2027-01-03T00:00:00Z",
+   "bet": "Tampa Bay Lightning ML",
+   "side": "Tampa Bay Lightning",
+   "flagged": "2027-01-01T10:45:16Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 197,
+   "usd": 110,
+   "paid": 0.53,
+   "ask": 0.54,
+   "status": "live",
+   "link": "https://polymarket.us/event/nhl-buf-tb-2027-01-02",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401893049",
+   "sport": "nhl",
+   "league": null,
+   "away": "BUF",
+   "home": "TB",
+   "away_name": "Buffalo Sabres",
+   "home_name": "Tampa Bay Lightning",
+   "game_start": "2027-01-03T00:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
   },
   {
    "cond": "0x01b45442c1f4bb0e736920e18acb7d35e8000000000000000000000000000000",
@@ -628,6 +666,13 @@
     "n": 1,
     "best_rank": 69,
     "usd": 715
+   }
+  },
+  "401893049|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 197,
+    "usd": 110
    }
   },
   "401893056|ml": {
