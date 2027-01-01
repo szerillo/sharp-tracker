@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T13:35:21Z",
+ "built": "2027-01-01T13:50:40Z",
  "rows": [
   {
    "cond": "0x01f398b6b90d9561b76d2f045c063bb980000000000000000000000000000000",
@@ -36,7 +36,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.4205,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2027-01-01T12:58:02Z",
     "fair": 0.4205,
@@ -46,8 +46,8 @@
      "DK": 0.4348,
      "FD": 0.4348
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -88,7 +88,7 @@
    "money_with": false,
    "grade": "watch",
    "fair_board": 0.8692,
-   "inside_fair": true,
+   "inside_fair": null,
    "books": {
     "at": "2027-01-01T12:58:02Z",
     "fair": 0.8692,
@@ -98,8 +98,8 @@
      "DK": 0.881,
      "Caesars": 0.8889
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -341,8 +341,8 @@
      "Novig": 0.5425,
      "Kalshi": 0.5574
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -380,7 +380,7 @@
    "money_with": false,
    "grade": "A",
    "fair_board": 0.2374,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": {
     "at": "2027-01-01T12:58:02Z",
     "fair": 0.2374,
@@ -390,8 +390,8 @@
      "DK": 0.2532,
      "FD": 0.2564
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -431,6 +431,55 @@
    "fair_board": null,
    "inside_fair": null,
    "books": null
+  },
+  {
+   "cond": "0x01be799caac045778dd1aed19712a7b66e000000000000000000000000000000",
+   "slug": "epl-ars-ips-2027-01-02-more-markets",
+   "title": "Arsenal FC vs. Ipswich Town FC - More Markets",
+   "mtype": "spread",
+   "start": "2027-01-02T15:00:00Z",
+   "bet": "Arsenal FC -2.5",
+   "side": "Arsenal FC",
+   "flagged": "2027-01-01T13:47:17Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 132,
+   "usd": 551,
+   "paid": 0.42,
+   "ask": 0.43,
+   "status": "live",
+   "link": "https://polymarket.us/event/epl-ars-ips-2027-01-02-more-markets",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401879185",
+   "sport": "soccer",
+   "league": "epl",
+   "away": "IPS",
+   "home": "ARS",
+   "away_name": "Ipswich Town",
+   "home_name": "Arsenal",
+   "game_start": "2027-01-02T15:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.4109,
+   "inside_fair": null,
+   "books": {
+    "at": "2027-01-01T12:58:02Z",
+    "fair": 0.4109,
+    "q": {
+     "Novig": 0.4223,
+     "Kalshi": 0.4371,
+     "FD": 0.4464,
+     "DK": 0.4545
+    },
+    "age_min": 52.6,
+    "stale": true
+   }
   },
   {
    "cond": "0x01f58012a9203d6421bd34e101b6c852dc000000000000000000000000000000",
@@ -475,8 +524,8 @@
      "Novig": 0.5425,
      "Kalshi": 0.5474
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -522,8 +571,8 @@
      "Novig": 0.281,
      "Kalshi": 0.2838
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -569,8 +618,8 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 37.3,
-    "stale": false
+    "age_min": 52.6,
+    "stale": true
    }
   },
   {
@@ -652,7 +701,7 @@
    "money_with": false,
    "grade": "B",
    "fair_board": 0.2336,
-   "inside_fair": false,
+   "inside_fair": null,
    "books": null
   }
  ],
@@ -844,6 +893,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 247
+   }
+  },
+  "401879185|spread": {
+   "home": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 551
    }
   }
  },
