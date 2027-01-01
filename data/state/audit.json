@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T21:53:25Z",
+ "built": "2027-01-01T22:08:40Z",
  "ok": true,
  "checks": [
   {
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 52 min ago (allowed 300)"
+   "detail": "last built 67 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -60,13 +60,13 @@
    "name": "open tennis picks on the tennis watch",
    "ok": true,
    "level": "warn",
-   "detail": "1 open, 0 not on the watch"
+   "detail": "0 open, 0 not on the watch"
   },
   {
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "2081 in the records, 0 missing from the tracker"
+   "detail": "2082 in the records, 0 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
@@ -109,7 +109,7 @@
    "name": "Polymarket price log",
    "ok": true,
    "level": "error",
-   "detail": "last full read 0.5 h ago; "
+   "detail": "last full read 0.4 h ago; "
   },
   {
    "name": "outside data feeds",
