@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T13:05:16Z",
+ "built": "2027-01-01T13:17:13Z",
  "ok": true,
  "checks": [
   {
@@ -30,7 +30,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": false,
    "level": "warn",
-   "detail": "2074 in the records, 1 missing from the tracker"
+   "detail": "2074 in the records, 0 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
@@ -67,7 +67,7 @@
    "name": "tennis level store",
    "ok": true,
    "level": "error",
-   "detail": "471 matches kept"
+   "detail": "472 matches kept"
   },
   {
    "name": "outside data feeds",
