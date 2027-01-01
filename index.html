@@ -306,8 +306,8 @@ tr.trk-sep td{font:600 11px 'Mona Sans',sans-serif;letter-spacing:.05em;text-tra
   </div>
   <div id="view"></div>
 </div>
-<script src="portal/book_filter.js?v=1231"></script>
-<script src="portal/act_now.js?v=2291ef48"></script>
+<script src="portal/book_filter.js?v=0101"></script>
+<script src="portal/act_now.js?v=86d61339"></script>
 <script src="portal/expert_agree.js?v=1222"></script>
 <script>
 const $ = s => document.querySelector(s);
@@ -845,7 +845,8 @@ function priceOf(f, g) {
   else if (f.now && f.now.alt) st = `<span class="moved-chip">now ${atL(f.now.line, f.now.price, f.now.venue)}</span>`;
   else if (f.now) st = prob(f.now.price) <= prob(f.price) + 0.002 ? '<span class="ok-chip">still there</span>' : `<span class="moved-chip">now ${am(f.now.price)} ${VS(f.now.venue)}</span>`;
   // Sean, 11/2: how far the bet can be chased (alternate lines within 2% of the flagged value)
-  const bt = f.bet_to && f.bet_to.steps > 0 ? `<div class="small"><b>Bet to:</b> ${atL(f.bet_to.line, f.bet_to.price, f.bet_to.venue)}</div>` : '';
+  const bt = f.bet_to && f.bet_to.steps > 0 && ![f.price, f.bet_to.price].some(a => a == null || ActNow.past250(prob(a))) ?      // Jan 1: past -250 (the flag, or the line it can be chased to) no Bet to; exactly -250 is not past it
+    `<div class="small"><b>Bet to:</b> ${atL(f.bet_to.line, f.bet_to.price, f.bet_to.venue)}</div>` : '';
   // 12/20 [key numbers]: NFL only: the better number when it is worth its price (3 / 7 / 1H 20 ...), from sharp/nfl_keys.py
   const kb = f.key_best && f.key_best.moved && f.key_best.line != null ? `<div class="small"><b>${f.key_best.worth_cents > 0 ? 'Better number' : 'Cheaper number'}:</b> ${atL(f.key_best.line, f.key_best.price, f.key_best.venue)} <span class="dim">(${f.key_best.worth_cents > 0 ? 'key number worth' : 'gives up'} ${Math.abs(f.key_best.worth_cents)}c; same as ${am(f.key_best.equiv_price)} at the flagged number)</span></div>`
     : (f.key_best && f.key_best.line == null ? `<div class="small"><b>Key numbers:</b> ${esc(f.key_best.note)}</div>` : '');
@@ -978,15 +979,15 @@ const AN_FAM = {systems: 'Systems', sharp: 'Sharp', props: 'Props', experts: 'Ex
 function anMin(iso) { const m = Math.round((Date.parse(iso) - Date.now()) / 60000); if (m <= 0) return 'started'; const h = Math.floor(m / 60); return h >= 24 ? `in ${Math.floor(h / 24)}d ${h % 24}h` : h ? `in ${h}h ${m % 60}m` : `in ${m} min`; }
 function anSport(s) { return `<span class="badge b-sport">${esc(SPORT_LABEL[s] || (s || '').toUpperCase())}</span>`; }
 function anAgainst(x) {
-  if (x.fam === 'experts') return '<div class="an-ag dim">Expert tail: posted + 3 cents, never worse than -250 (half stake past that, to the half cap)</div>';
+  if (x.fam === 'experts') return '<div class="an-ag dim">Expert tail: 6% worse than his price at most, never worse than -250; the stake slides from full at his price to zero there</div>';
   const s = (x.soft || []).filter(t => !/^heads-up: Kalshi moved on the whole game/.test(t)), kw = (x.soft || []).find(t => /^heads-up: Kalshi moved on the whole game/.test(t));
   return `<div class="an-ag">${s.length ? `<span class="tag-against">Against (shown, does not block): ${esc(s.join('; '))}</span>` : '<span class="an-ok">Nothing against</span>'}${kw ? `<div class="dim">${esc(kw)}</div>` : ''}${x.fam === 'props' ? '<div class="dim">The placer checks this player\'s own Kalshi line before the order.</div>' : ''}</div>`;
 }
 function anActRow(x) {
   const p = x.fam === 'experts' ? null : x.price, cap = x.cap;
   const price = x.fam === 'experts'
-    ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">placer limit <b>${toAm(cap)}</b></div>`
-    : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span><div class="small">bet to <b>${toAm(cap)}</b></div>${x.flag_venue && (x.flag_venue !== x.venue || Math.abs(x.flag_price - p) > 5e-5) ? `<div class="small dim">flagged at ${toAm(x.flag_price)} ${VS(x.flag_venue)}</div>` : ''}${x.fam === 'props' && x.placer_cap && window.TRACKER_PRIVATE ? `<div class="small dim">placer limit ${toAm(x.placer_cap)} (exchange, fee in)</div>` : ''}${window.TRACKER_PRIVATE ? `<div class="small dim">your Max ${toAm(Math.max(x.flag_price || p, Math.min((x.flag_price || p) + 0.06, 0.714)))} (same as the pings)</div>` : ''}`;
+    ? `<b>${x.posted != null ? (x.posted > 0 ? '+' : '') + x.posted : '—'}</b> <span class="small dim">posted</span><div class="small">placer limit <b>${ActNow.amIn(cap)}</b></div>`
+    : `<b>${toAm(p)}</b> <span class="small dim">${VS(x.venue || '')}</span>${cap == null ? '' : `<div class="small">bet to <b>${ActNow.amIn(cap)}</b></div>`}${x.flag_venue && (x.flag_venue !== x.venue || Math.abs(x.flag_price - p) > 5e-5) ? `<div class="small dim">flagged at ${toAm(x.flag_price)} ${VS(x.flag_venue)}</div>` : ''}${x.placer_cap && window.TRACKER_PRIVATE ? `<div class="small dim">your Max ${ActNow.amIn(x.placer_cap)} after fees (the same in the pings and for our code)</div>` : ''}`;
   const lane = x.fam === 'experts' ? esc(x.expert || '') : esc(x.words || ActNow.laneWords(x.a ? x.a.lane : (x.r && x.r.lane), SY && SY.rules));
   return `<tr class="erow${xaItem(x) ? ' xa-row' : ''}" data-ev="${esc(x.ev || '')}" data-side="${esc(x.side || '')}" data-sized="1" data-rank="0" data-act="1" data-id="${esc(x.id)}">
     <td class="an-w"><b>${TM(x.start)}</b> ${anSport(x.sport)}<div class="small">${anMin(x.start)}</div></td>

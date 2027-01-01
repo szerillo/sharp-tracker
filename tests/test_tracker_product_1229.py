@@ -23,7 +23,7 @@ def sysrow(i, **k):
 
 
 ROWS = [sysrow(1),                                                                              # flagged at Novig 0.5025: bet to 0.5325
-        sysrow(2, price=0.70), sysrow(3, price=0.75),                                           # never past -250; already past it shows itself
+        sysrow(2, price=0.70), sysrow(3, price=0.75),                                           # never past -250; already past it: no bet-to (1/1)
         sysrow(4, px=dict(flag=dict(by={'Novig': 0.5025, 'FD': 0.5238, 'DK': 0.5455}, read=['Novig', 'Kalshi', 'FD', 'Caesars', 'DK'])))]
 JS = r"""
 const BFJ = require(process.argv[3]); globalThis.BookFilter = BFJ;
@@ -51,7 +51,7 @@ class Board(unittest.TestCase):
 
     def test_bet_to_is_flag_plus_3_points(self):
         a = {x[0]: x for x in self.o['published']['act']}
-        self.assertEqual([a[f's:{i}'][3] for i in (1, 2, 3, 4)], [0.5325, 0.714, 0.75, 0.5325])
+        self.assertEqual([a[f's:{i}'][3] for i in (1, 2, 3, 4)], [0.5325, 0.714, None, 0.5325])      # 1/1: past -250 no bet-to is shown
         self.assertEqual([a[f's:{i}'][1:3] for i in (1, 4)], [[0.5025, 'Novig'], [0.5025, 'Novig']])
 
     def test_every_book_on_is_the_published_board(self):
@@ -64,11 +64,20 @@ class Board(unittest.TestCase):
 
     def test_a_price_past_the_bet_to_is_not_a_bet(self):
         o = self.o['dk']       # DraftKings had 0.5455 on s:4: past 0.5325
-        self.assertEqual(o['act'], []); self.assertEqual(o['notbet']['s:4'], ['past the bet-to at your books (DraftKings -120, bet to -114)', True])
+        self.assertEqual(o['act'], []); self.assertEqual(o['notbet']['s:4'], ['past the bet-to at your books (DraftKings -120, bet to -113)', True])      # 1/1: .5325 = -113.9, and a limit is never shown past itself (-114 = .5327)
 
     def test_exchanges_only(self):
-        o = self.o['exch']     # every row was flagged at Novig: all four stay, at the flag price
-        self.assertEqual([x[:4] for x in o['act']], [x[:4] for x in self.o['published']['act']])
+        o = self.o['exch']     # every row was flagged at Novig: they stay, at the flag price; 1/1: but s:3 is past -250 and no fair price beats it
+        self.assertEqual([x[:4] for x in o['act']], [x[:4] for x in self.o['published']['act'] if x[0] != 's:3']); self.assertEqual(o['notbet'], {'s:3': ['past -250: skipped', False]})
+
+    def test_past_250_is_no_bet_in_any_view_with_the_real_settings(self):
+        """The rows above run without lane settings (the page's old lists), where the published board still has s:3. With the settings the page really loads it is no bet in either view."""
+        S = json.load(open(os.path.join(ROOT, 'sharp', 'lane_settings.json'))); js = JS.replace('placed: {rows: []}}', 'placed: {rows: []}, lane_settings: I.S}'); self.assertNotEqual(js, JS)
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, 'run.js'); open(f, 'w').write(js); R = [dict(r, rule='wind1014', sport='nfl', start='2026-12-29T19:30:00Z') for r in ROWS] + [sysrow(5, rule='wind1014', sport='nfl', start='2026-12-29T19:30:00Z', price=.75, fair_at_flag=.77)]
+            p = subprocess.run([NODE, f, os.path.join(ROOT, 'portal', 'act_now.js'), os.path.join(ROOT, 'portal', 'book_filter.js')], input=json.dumps(dict(rows=R, S=S, PL=dict(rows=[], lanes=dict(LANES, live=['wind1014'])), now=NOW, cases={'published': None, 'exch': list(BF.EXCHANGES)})), capture_output=True, text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr[-1500:]); o = json.loads(p.stdout)
+        for v in ('published', 'exch'): self.assertEqual([x[0] for x in o[v]['act']], ['s:1', 's:2', 's:4', 's:5'], v); self.assertEqual(list(o[v]['notbet']), ['s:3'], v)
 
     def test_nothing_selected(self):
         o = self.o['none']; self.assertEqual((o['act'], o['n']), ([], 0))
@@ -81,10 +90,10 @@ class BetTo(unittest.TestCase):
         self.assertIn('const BET_TO_PTS = 0.03;', a); self.assertIn('const BET_TO_PTS = 0.03, BET_TO_CEIL = 0.714;', b); self.assertEqual(BF.BET_TO_PTS, 0.03)
 
     def test_the_placers_order_limits_are_not_touched(self):
-        self.assertIn('const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.03;', read('portal', 'act_now.js'))
+        self.assertIn('const HARD_CEILING = 0.714;', read('portal', 'act_now.js')); self.assertIn('const LIMITS = {max_worse_pct: 6, props: {default: 3, lanes: {}}};', read('portal', 'act_now.js'))      # 1/1 (Sean: 6%); equal to the Mac's: test_price_limit_0101
 
     def test_the_page_says_bet_to(self):
-        s = read('index.html'); self.assertIn('bet to <b>${toAm(cap)}</b>', s); self.assertNotIn('good to <b>', s)
+        s = read('index.html'); self.assertIn('bet to <b>${ActNow.amIn(cap)}</b>', s); self.assertNotIn('good to <b>', s)
 
 
 class NhlSharpWithTheMains(unittest.TestCase):

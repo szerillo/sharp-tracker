@@ -94,8 +94,8 @@ class ActNow(unittest.TestCase):
 
     def test_caps_follow_fill_rules(self):
         o = self.run_js()
-        self.assertAlmostEqual(o['cap'], round(110 / 210 + 0.03, 4))                 # expert: posted + 3 cents
-        self.assertAlmostEqual(o['pcap'], round(1 / 2.15 + 0.03, 4))                 # prop: book + 3 points (PROP_SLACK; Sean 12/29)
+        self.assertAlmostEqual(o['cap'], round(110 / 210 * 1.06, 4))                 # expert: 6% worse than his price (tail_rule.py)
+        self.assertAlmostEqual(o['pcap'], int(round(1 / 2.15, 4) * 1.06 * 1e4) / 1e4)      # prop: book + 3 cents, 6% worse at most (Sean, Jan 1)
         self.assertEqual(o['act']['systems'][0]['cap'], 0.5325)                      # 12/29 (Sean): game rows: bet to = the flag price + 3 points (was the flag price itself)
 
     def test_placed_bet_hides_only_its_own_row(self):

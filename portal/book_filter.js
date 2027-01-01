@@ -26,7 +26,10 @@
   // 12/29 (Sean: "The public bet [to] I would put +3 instead of +6"): the public bet-to = the flag price + 3 points of price, never
   // past -250 (0.714); a flag already past -250 shows itself. Same numbers as portal/act_now.js BET_TO_PTS / HARD_CEILING.
   const BET_TO_PTS = 0.03, BET_TO_CEIL = 0.714;
+  // Jan 1 (Sean: 6% across the board): and never more than 6% worse than the flag price. A record counts a flag by the rule of its day (sharp/book_filter.py has the same two).
+  const WORSE = 0.06, WORSE_FROM = '2027-01-02T05:00:00Z';
   const am = p => { if (!(p > 0 && p < 1)) return '—'; const a = p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p); return (a > 0 ? '+' : '') + a; };
+  const amIn = p => Math.abs(p - BET_TO_CEIL) < 1e-9 ? '-250' : p > 0.5 ? String(-Math.floor(100 * p / (1 - p) + 1e-6)) : '+' + Math.ceil(100 * (1 - p) / p - 1e-6);      // a limit, never shown past itself
   const canon = v => CANON[String(v == null ? '' : v).trim().toLowerCase()] || null;
   const okP = p => typeof p === 'number' && p > 0 && p < 1;
   const r4 = x => Math.round(x * 1e4) / 1e4;
@@ -52,7 +55,7 @@
   // A row in a filtered RECORD: as priceFor, but a chosen price past the bet-to is 'past': the board refused it at these books, so the record
   // leaves it out too (Kirk 12/29). The row's own venue is always inside its own bet-to.
   function counted(row, chosen, moment) {
-    const x = priceFor(row, chosen, moment), bt = betTo(row && row.price);
+    const x = priceFor(row, chosen, moment), bt = betTo(row && row.price, row && row.flagged);
     return x.status === 'ok' && bt != null && x.price > bt + 1e-9 ? {status: 'past', price: null, venue: null} : x;
   }
 
@@ -79,7 +82,7 @@
   }
 
   const isAll = chosen => ALL.every(v => (chosen || []).includes(v));
-  const betTo = p => okP(p) ? (p >= BET_TO_CEIL ? r4(p) : r4(Math.min(p + BET_TO_PTS, BET_TO_CEIL))) : null;
+  const betTo = (p, flagged) => { if (!okP(p)) return null; if (p >= BET_TO_CEIL) return r4(p); const b = r4(Math.min(p + BET_TO_PTS, BET_TO_CEIL)); return typeof flagged === 'string' && flagged && flagged < WORSE_FROM ? b : Math.min(b, Math.floor(p * (1 + WORSE) * 1e4 + 1e-6) / 1e4); };
 
   // An OPEN row for this reader: {status, price, venue, betTo, inside, block}. block = null when a chosen book is inside the bet-to.
   function quote(row, chosen) {
@@ -88,7 +91,7 @@
     if (x.status !== 'ok') return {status: x.status, price: null, venue: null, betTo: bt, inside: false,
       block: x.status === 'no_line' ? 'none of your books had this line at the flag' : 'no price recorded at your books'};
     const inside = bt == null || x.price <= bt + 1e-9;
-    return {status: 'ok', price: x.price, venue: x.venue, betTo: bt, inside, block: inside ? null : `past the bet-to at your books (${LABEL[x.venue]} ${am(x.price)}, bet to ${am(bt)})`};
+    return {status: 'ok', price: x.price, venue: x.venue, betTo: bt, inside, block: inside ? null : `past the bet-to at your books (${LABEL[x.venue]} ${am(x.price)}, ${row.price > 250 / 350 + 5e-5 ? 'flagged at ' : 'bet to '}${amIn(bt)})`};
   }
 
   // The rows the page should use. An open row is copied with bfq = quote() (its own price and venue stay the flag's); a graded row the

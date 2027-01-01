@@ -67,7 +67,7 @@ class Build(unittest.TestCase):
 class Page(unittest.TestCase):
     def test_every_side_and_total_the_board_calls_a_bet_is_in_act_now(self):
         R = [row(1), row(2, rule='cbb_1h_total_curve', market='1h_total', side='over', sport='cbb'), row(3, rule='nhl_p1_spread_curve', market='1p_spread'), row(4, price=.76), row(5, rule='nfl_home_dog_7510', sport='nfl'), row(6, tags=['system against']), row(7, board_status='held')]
-        M = page(R, settings(nfl_home_dog_7510=dict(mode='hand', quiet=True))); self.assertEqual({x['id'] for x in M['act']}, {'s:1', 's:2', 's:3'}); self.assertIn('worse than -250', M['nb']['s:4']); self.assertIn('not recommended', M['nb']['s:5']); self.assertIn('+1.5', next(x for x in M['act'] if x['id'] == 's:1')['words'])
+        M = page(R, settings(nfl_home_dog_7510=dict(mode='hand', quiet=True))); self.assertEqual({x['id'] for x in M['act']}, {'s:1', 's:2', 's:3'}); self.assertEqual(M['nb']['s:4'], 'past -250: skipped'); self.assertIn('not recommended', M['nb']['s:5']); self.assertIn('+1.5', next(x for x in M['act'] if x['id'] == 's:1')['words'])
         self.assertEqual({x['id'] for x in page(R, None)['act']}, set())      # an older bet log: the old call
 
     def test_a_part_of_the_game_is_named_in_the_bet(self):
@@ -105,7 +105,7 @@ class Page(unittest.TestCase):
             o = subprocess.run([NODE, '-e', js, os.path.join(ROOT, 'portal', 'act_now.js'), json.dumps(dict(now=NOW, BL=dict(rows=BL, lane_settings=s), PL=PL))], capture_output=True, text=True, timeout=30); self.assertEqual(o.returncode, 0, o.stderr); return json.loads(o.stdout)
         for BL in (R, []):      # on the board, and only in the live feed
             o = go(settings(**auto), BL); self.assertEqual(len(o), 8)
-            for x in o.values(): self.assertEqual((x[0], x[3]), (True, .53)); self.assertIn('our code bets this one automatically', x[1])
+            for x in o.values(): self.assertEqual((x[0], x[3] in {round(.5 + c / 100, 4) for c in S["price_limits"]["props"]["lanes"].values()}), (True, True)); self.assertIn('our code bets this one automatically', x[1])
         self.assertEqual({x[2] for x in go(settings(**auto)).values()}, {.25})      # $125 lanes: 0.25u and 3 cents, as before
         o = go(settings(**dict(auto, nba_threes_under_gap=dict(mode='alerts'), nhl_saves_under_gap=dict(mode='paper'), nba_threes_under_dog_b2b=dict(mode='hand')))); self.assertEqual(o['pr:0'][:2], [False, 'place it now']); self.assertIn('alert only', o['pr:4']); self.assertIn('paper lane', o['pr:6'])
 

@@ -3,7 +3,7 @@ Three rows worked by hand, then the same rows through the Python module and thro
 
   Row 1  prop, won.  Flag prices (decimal): DK 2.10, FD 1.95, Caesars 1.90.
          all books   -> DK, cost 1/2.10 = 0.4762, plus money: risk 1u, win 0.5238/0.4762 = +1.100u
-         bet-to      -> 0.4762 + 0.03 = 0.5062
+         bet-to      -> 0.4762 x 1.06 = 0.5047 (6% worse at most, Jan 1; + 0.03 = 0.5062)
          no DK       -> FD, cost 1/1.95 = 0.5128: past the bet-to, the board refused it, so it is left out
          Caesars     -> cost 1/1.90 = 0.5263: past the bet-to, left out
   Row 2  prop, lost. DK 1.80, FD 1.74; Caesars was read and had no line.
@@ -67,8 +67,8 @@ class Math(unittest.TestCase):
         self.assertEqual((BF.BET_TO_PTS, BF.BET_TO_CEIL), (0.03, 0.714))
 
     def test_an_open_pick_for_a_reader(self):
-        # Row 1 was flagged at DK 0.4762, so its bet-to is 0.5062 (+3 points). FanDuel had 0.5128: a price, but past the bet-to.
-        q = BF.quote(R1, ['FD']); self.assertEqual((q['status'], q['price'], q['venue'], q['bet_to'], q['inside']), ('ok', 0.5128, 'FD', 0.5062, False)); self.assertIn('past the bet-to', q['block'])
+        # Row 1 was flagged at DK 0.4762, so its bet-to is 0.5047 (6% worse; +3 points is 0.5062). FanDuel had 0.5128: a price, but past the bet-to.
+        q = BF.quote(R1, ['FD']); self.assertEqual((q['status'], q['price'], q['venue'], q['bet_to'], q['inside']), ('ok', 0.5128, 'FD', 0.5047, False)); self.assertIn('past the bet-to', q['block'])
         q = BF.quote(R1, ['DK', 'FD']); self.assertEqual((q['price'], q['venue'], q['inside'], q['block']), (0.4762, 'DK', True, None))
         # Row 2 was flagged at DK 0.5556 (bet to 0.5856); FanDuel 0.5747 is inside it
         q = BF.quote(R2, ['FD']); self.assertEqual((q['price'], q['bet_to'], q['inside'], q['block']), (0.5747, 0.5856, True, None))
@@ -174,7 +174,7 @@ class Page(Math):
         for got, w in zip(o['_quote'], want):
             self.assertEqual(got[:5], [w['status'], w['price'], w['venue'], w['bet_to'], w['inside']])
             self.assertEqual(bool(got[5]), bool(w['block']))
-        self.assertEqual(o['_quote'][0][5], 'past the bet-to at your books (FanDuel -105, bet to -103)')
+        self.assertEqual(o['_quote'][0][5], 'past the bet-to at your books (FanDuel -105, bet to -101)')
 
     def test_bet_to_is_flag_plus_3_points_never_past_250(self):
         o = self.run_js(); self.assertEqual(o['_betTo'], [0.5538, 0.714, 0.714, 0.75, None]); self.assertEqual(o['_pts'], [BF.BET_TO_PTS, BF.BET_TO_CEIL])

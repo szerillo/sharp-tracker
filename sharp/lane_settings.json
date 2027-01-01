@@ -238,5 +238,18 @@
    "u": 0.25,
    "bet_from": 125
   }
+ },
+ "price_limits": {
+  "max_worse_pct": 6.0,
+  "props": {
+   "default": 3,
+   "lanes": {
+    "nba_threes_under_dog_b2b": 2,
+    "nba_threes_under_gap": 2,
+    "nba_reb_under_star_home_or_dog": 2,
+    "nhl_saves_under_gap": 3,
+    "nhl_assists_gap": 3
+   }
+  }
  }
 }

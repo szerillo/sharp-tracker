@@ -53,12 +53,38 @@
   const EXPERT_NAME = ((typeof globalThis !== 'undefined' ? globalThis : root).TRACKER_PRIVATE || {}).experts || {};     // 12/26: handle -> name, set only by the private copy of this page on Sean's Mac
   const TAILED = new Set(Object.keys(EXPERT_NAME));
   const EXPERT_FRESH_MIN = 30;       // the expert job tails a pick within minutes; after this it has placed it or reported NOT PLACED
-  const HARD_CEILING = 0.714, EXPERT_SLACK = 0.03, PROP_SLACK = 0.03;   // tools/betting/fill_rules.py + prop_price_limits.json (12/29, Sean: 3 cents on every prop lane, DK too; a lane that gets its own number there needs it here)
+  const HARD_CEILING = 0.714;
+  // Jan 1 (Sean: 6% across the board): a price after fees is never more than 6% worse than the win chance in the flag price, and a prop lane keeps its own cents when
+  // that is tighter. The numbers come with the lane settings (sharp/lane_settings.json price_limits, from tools/betting/price_limit.py on Sean's Mac): the pings and
+  // the placers read the same ones. LIMITS is used only when that file has none.
+  const LIMITS = {max_worse_pct: 6, props: {default: 3, lanes: {}}};
+  const num = (v, hi) => typeof v === 'number' && v >= 0 && v <= hi;
+  const limitsOf = S => S && S.price_limits && typeof S.price_limits === 'object' ? S.price_limits : LIMITS;
+  const worsePct = S => num(limitsOf(S).max_worse_pct, 6) ? limitsOf(S).max_worse_pct : 6;
+  const six = (p, S) => Math.floor(p * (1 + worsePct(S) / 100) * 1e4 + 1e-6) / 1e4;
+  const propCents = (ln, S) => { const t = limitsOf(S).props || {}, L = t.lanes || {}, v = ln != null && Object.prototype.hasOwnProperty.call(L, ln) ? L[ln] : t.default; return num(v, 5) ? v : 3; };
   // 12/29 (Sean: "The public bet [to] I would put +3 instead of +6"): the BET TO shown on every public row = the flag price + 3 points of
   // price, never past -250; a flag already past -250 shows itself. Advice text only: it gates no order. Same numbers as
   // portal/book_filter.js and, once installed, bet_pings.good_to (the ping's Max) and action_api_log.BETTO_PTS (the Action note).
+  // Jan 1: and never past `own`, the limit of its lane (laneCap): a 2-cent lane never shows 3.
   const BET_TO_PTS = 0.03;
-  const betTo = p => { p = +p; return p > 0 && p < 1 ? (p >= HARD_CEILING ? Math.round(p * 1e4) / 1e4 : Math.round(Math.min(p + BET_TO_PTS, HARD_CEILING) * 1e4) / 1e4) : null; };
+  const betTo = (p, own) => { p = +p; if (!(p > 0 && p < 1) || past250(p)) return null; const b = p >= HARD_CEILING ? p : Math.min(p + BET_TO_PTS, HARD_CEILING, own == null ? six(p) : own); return Math.round(b * 1e4) / 1e4; };
+  const okP = p => typeof p === 'number' && p > 0 && p < 1;
+  // Jan 1: past -250 (exactly -250 is not) nothing shows a bet-to, and our own bet is skipped unless our fair price beats the price: the placer's rule, tools/betting/heavy_fav.py
+  const past250 = p => +p > 250 / 350 + 5e-5;
+  const fairOf = r => r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : r.fair != null ? r.fair : r.fair_at_flag;
+  const heavySkip = (p, f) => past250(p) && !(okP(f) && f > p), HEAVY = 'past -250: skipped';
+  // the limit of one row, the same number its placer and its ping use (tools/betting/price_limit.py row_cap; tests/test_price_limit_0101.py holds the two together)
+  function laneCap(r, price, ln, S) {
+    const p = +price; if (!(p > 0 && p < 1)) return null;
+    const top = Math.min(six(p, S), HARD_CEILING);
+    if (isProp(r)) return Math.min(r4(p + propCents(ln, S) / 100), top);
+    if (r.sport === 'soccer' && /^sharp [AB]/.test(String(r.cat || ''))) {      // soccer sharp: never past the tracker's fair price; none known = the flag price itself
+      const lf = r.limit_fair && typeof r.limit_fair === 'object' ? r.limit_fair.p : okP(r.fair) ? r.fair : r.fair_at_flag;
+      return okP(lf) ? Math.min(r4(lf), r4(p + 0.05), top) : Math.min(r4(p), top);
+    }
+    return top;
+  }
   // 12/29 (Sean): the reader's book filter (portal/book_filter.js). build() gets I.books (the chosen list) only when a filter is on; an
   // open bet-log row then carries row.bfq (BookFilter.view). A row whose chosen books have no price, or only a price past the bet-to, is
   // NOT BETTING with that reason; nothing else about the verdict changes (reference books still make the flag).
@@ -69,6 +95,7 @@
     const b = BF(); return b ? b.quote(row, I.books) : null;
   }
 
+  const r4 = x => Math.round(x * 1e4) / 1e4;
   const arr = v => typeof v === 'string' ? [v] : Array.isArray(v) ? v.map(String) : [];
   const ctxOf = r => (r && r.ctx && typeof r.ctx === 'object' && !Array.isArray(r.ctx)) ? r.ctx : {};
   const isProp = r => !!r && (String(r.id || '').startsWith('pr:') || /^(prop_|player_)/.test(String(r.market || '')));
@@ -261,9 +288,10 @@
   }
   const amOf = p => { if (p == null || !(p > 0 && p < 1)) return '—'; const a = p >= 0.5 ? -Math.round(100 * p / (1 - p)) : Math.round(100 * (1 - p) / p); return (a > 0 ? '+' : '') + a; };
   const probOfAm = a => { a = +a; return a < 0 ? -a / (-a + 100) : 100 / (a + 100); };
-  const DK_NAMES = ['dk', 'draftkings', 'draft kings', 'dk ny'], r4 = x => Math.round(x * 1e4) / 1e4;
-  const propCap = dec => Math.min(r4(r4(1 / dec) + PROP_SLACK), HARD_CEILING);
-  const expertCap = posted => Math.round(Math.min(HARD_CEILING, probOfAm(posted) + EXPERT_SLACK) * 1e4) / 1e4;
+  const propCap = (dec, ln, S) => laneCap({id: 'pr:'}, r4(1 / dec), ln, S);
+  const expertCap = posted => Math.round(Math.min(HARD_CEILING, probOfAm(posted) * 1.06) * 1e4) / 1e4;      // his own rule (tail_rule.py): 6% worse than his price, the stake sliding to zero there
+  // a limit as American odds, rounded so that the number shown is never past it (53% = -112, not -113)
+  const amIn = p => { if (!(p > 0 && p < 1)) return '—'; if (Math.abs(p - HARD_CEILING) < 1e-9) return '-250'; const a = p > 0.5 ? -Math.floor(100 * p / (1 - p) + 1e-6) : Math.ceil(100 * (1 - p) / p - 1e-6); return (a > 0 ? '+' : '') + a; };
   // 12/23 (Sean): the tracker re-checks each open prop row's edge bar on every scan in its final hour (sharp/props_recheck.py). The
   // auto-placer refuses a row whose latest verdict is 'edge gone' or unreadable (tools/betting/autobet_scope.py), so the board does too.
   function edgeOf(pl) {
@@ -327,14 +355,16 @@
         const eg = fam === 'props' ? edgeOf(pl) : null;
         if (eg && !eg.ok) { put(fam, a.lane || '—', Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
         if (eg && eg.text) item.edge = eg.text;
-        // 12/29: cap = the public bet-to (flag + 3 points). The props placer's own limit (book + 5, DraftKings NHL / NFL + 6) is unchanged
-        // and kept apart as placer_cap (shown on the private copy only).
-        item.cap = betTo(r.price);
-        if (fam === 'props') item.placer_cap = pl ? propCap(pl.price, pl.book, pl.sport) : (r.price ? Math.round(Math.min(+r.price + PROP_SLACK, HARD_CEILING) * 1e4) / 1e4 : null);
+        // placer_cap = the limit of the lane: what our code may pay and what the ping calls Max (private copy). cap = the public bet-to: flag + 3 points, never past it.
+        item.placer_cap = laneCap(r, r.price, r.rec_lane || lane(r), C.laneSet); item.cap = betTo(r.price, item.placer_cap);
+        const hf = fam === 'props' ? (pl && okP(pl.fair) ? pl.fair : fairOf(r)) : fairOf(r);      // the placer is given the live row's fair price
+        if (fam === 'props' && heavySkip(r.price, hf)) { put(fam, a.lane || '—', Object.assign(item, {reason: HEAVY})); continue; }
         const q = readerQuote(I, r);
         if (q) {
           if (q.block) { put(fam, a.lane || '—', Object.assign(item, {reason: q.block, books_off: true})); continue; }
-          item.price = q.price; item.venue = q.venue; item.cap = q.betTo; item.flag_price = r.price; item.flag_venue = r.venue;
+          if (item.cap != null && q.price > item.cap + 1e-9 && r.price < HARD_CEILING) { put(fam, a.lane || '—', Object.assign(item, {reason: 'past the bet-to at your books', books_off: true})); continue; }
+          item.price = q.price; item.venue = q.venue; item.flag_price = r.price; item.flag_venue = r.venue;
+          if (item.cap == null && heavySkip(q.price, hf)) { put(fam, a.lane || '—', Object.assign(item, {reason: HEAVY})); continue; }
         }
         item.how = fam === 'props' ? (pl && pl.not_fillable === true ? `auto-placer could not fill it so far${pl.not_fillable_why ? ' (' + pl.not_fillable_why + ')' : ''}; a later fill still counts` : ls && ls.mode === 'hand' ? 'place it now' : AUTO_HOW) : ourCodeBets(r, ls, C.laneSet) ? AUTO_HOW : 'place it now';
         item.auto = (fam === 'props' && !(ls && ls.mode === 'hand')) || ourCodeBets(r, ls, C.laneSet);
@@ -361,11 +391,14 @@
         const eg = edgeOf(p);
         if (!eg.ok) { put('props', ln, Object.assign(item, {reason: eg.reason, edge: eg.text})); continue; }
         if (eg.text) item.edge = eg.text;
-        item.cap = betTo(item.price); item.placer_cap = propCap(p.price, p.book, p.sport); item.auto = true;
+        item.placer_cap = propCap(p.price, p.lane, C.laneSet); item.cap = betTo(item.price, item.placer_cap); item.auto = true;
+        if (heavySkip(item.price, p.fair)) { put('props', ln, Object.assign(item, {reason: HEAVY})); continue; }
         const q = readerQuote(I, item.qr);
         if (q) {
           if (q.block) { put('props', ln, Object.assign(item, {reason: q.block, books_off: true})); continue; }
-          item.flag_price = item.price; item.flag_venue = item.venue; item.price = q.price; item.venue = q.venue; item.cap = q.betTo;
+          if (item.cap != null && q.price > item.cap + 1e-9) { put('props', ln, Object.assign(item, {reason: 'past the bet-to at your books', books_off: true})); continue; }
+          item.flag_price = item.price; item.flag_venue = item.venue; item.price = q.price; item.venue = q.venue;
+          if (item.cap == null && heavySkip(q.price, p.fair)) { put('props', ln, Object.assign(item, {reason: HEAVY})); continue; }
         }
         item.how = p.not_fillable === true ? `auto-placer could not fill it so far${p.not_fillable_why ? ' (' + p.not_fillable_why + ')' : ''}; a later fill still counts` : AUTO_HOW;
         act.props.push(item); continue;
@@ -409,6 +442,7 @@
     if (v === 'BLOCKED') return (a.hard && a.hard.length ? a.hard : [why]).map(h => h.replace(/^board says (held|dropped|pass|wait|paper)(: )?/, (m0, s) => ({held: 'held by the board', dropped: 'dropped by the board', pass: 'passed by the board', wait: 'waiting (not a bet yet)', paper: 'paper'})[s] + (m0.endsWith(': ') ? ': ' : ''))).join('; ');
     if (v === 'WATCHING' && why.startsWith(TRACK_WORDS)) return TRACK_WORDS + ' (NHL assists)';
     if (v === 'WATCHING' && /^(alert only|on the board, not rec)/.test(why)) return why;
+    if (v === 'WATCHING' && why.startsWith('heavy favorite: ')) return HEAVY;
     if (v === 'WATCHING') return 'watching only (live lane, not a bet tier)' + (/TENNIS_PAUSED/.test(why) ? ': tennis paused' : /^heavy favorite/.test(why) ? ': ' + why : '');
     if (v === 'PAPER') {
       if (r.lane_tier === 'tracked') return 'tracked only (counted in the record, never bet)';
@@ -427,6 +461,6 @@
     return best;
   }
 
-  const api = {laneSetting, isGameLine, agreeOf, eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, expertCap, amOf, reasonWords};
+  const api = {laneSetting, isGameLine, agreeOf, eitherOf, watchOnly, TRACK_WORDS, verdict, hardFlags, softFlags, classify, laneGate, lane, context, build, betWords, laneWords, propCap, laneCap, betTo, past250, heavySkip, expertCap, amOf, amIn, reasonWords};
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.ActNow = api;
 })(typeof window !== 'undefined' ? window : this);

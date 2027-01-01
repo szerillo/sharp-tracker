@@ -19,7 +19,7 @@ THE BOOK FILTER. For a chosen set of books / exchanges:
   unknown   a chosen venue was never read on this row: not countable (never shown as a win or a loss)
 Records stay 1 unit flat: a favourite is bet to win 1u, even or plus money risks 1u (the page's flat1).
 The page does the same sums in portal/book_filter.js; tests/test_book_filter_1229.py pins both against rows worked by hand."""
-import bisect, datetime as dt
+import bisect, datetime as dt, math
 
 BOOKS = ('DK', 'FD', 'Caesars')
 EXCHANGES = ('Novig', 'Kalshi', 'Polymarket', 'ProphetX')
@@ -30,6 +30,8 @@ MAX_AGE = 20 * 60          # one cycle of the 20-minute tape. A flag price is a 
 # 12/29 (Sean: "The public bet [to] I would put +3 instead of +6"): the public bet-to = the flag price + 3 points of price, never past
 # -250 (0.714); a flag already past -250 shows itself. The page: portal/book_filter.js and portal/act_now.js carry the same two numbers.
 BET_TO_PTS, BET_TO_CEIL = 0.03, 0.714
+# Jan 1 (Sean: 6% across the board): and never more than 6% worse than the flag price (+150 = 42.4%, not 43%). A record counts a flag by the rule of its day.
+WORSE, WORSE_FROM = 0.06, '2027-01-02T05:00:00Z'
 WINDOW = 20 * 60           # 'N minutes after' = the first read from N to N + 20 minutes after the flag
 _CANON = {'dk': 'DK', 'draftkings': 'DK', 'draft kings': 'DK', 'fd': 'FD', 'fanduel': 'FD', 'caesars': 'Caesars', 'williamhill_us': 'Caesars', 'czr': 'Caesars',
           'novig': 'Novig', 'kalshi': 'Kalshi', 'polymarket': 'Polymarket', 'pm': 'Polymarket', 'prophetx': 'ProphetX'}
@@ -64,15 +66,18 @@ def price_for(row, chosen, moment='flag'):
     return 'unknown', None, None
 
 
-def bet_to(price):
-    """The worst price still worth taking for a flag at `price` (cost): + BET_TO_PTS, never past BET_TO_CEIL; past it already -> itself."""
+def bet_to(price, flagged=None):
+    """The worst price still worth taking for a flag at `price` (cost): + BET_TO_PTS, never past WORSE or BET_TO_CEIL; past
+    BET_TO_CEIL already -> itself. flagged = for a record: a flag from before WORSE_FROM keeps + BET_TO_PTS alone."""
     if not isinstance(price, (int, float)) or isinstance(price, bool) or not 0 < price < 1: return None
-    return round(price, 4) if price >= BET_TO_CEIL else round(min(price + BET_TO_PTS, BET_TO_CEIL), 4)
+    if price >= BET_TO_CEIL: return round(price, 4)
+    b = round(min(price + BET_TO_PTS, BET_TO_CEIL), 4)
+    return b if flagged and str(flagged) < WORSE_FROM else min(b, math.floor(price * (1 + WORSE) * 1e4 + 1e-6) / 1e4)
 
 
 def counted(row, chosen, moment='flag'):
     """price_for() for a filtered RECORD: a chosen price past the bet-to is ('past', None, None). The board refused it at these books."""
-    st, c, v = price_for(row, chosen, moment); bt = bet_to(row.get('price'))
+    st, c, v = price_for(row, chosen, moment); bt = bet_to(row.get('price'), row.get('flagged'))
     return ('past', None, None) if st == 'ok' and bt is not None and c > bt + 1e-9 else (st, c, v)
 
 
