@@ -1,44 +1,6 @@
 {
- "built": "2027-01-01T05:50:51Z",
+ "built": "2027-01-01T06:06:17Z",
  "rows": [
-  {
-   "cond": "0x01a19d2265ff1ace97a2479c7fa9c172e5000000000000000000000000000000",
-   "slug": "nba-nyk-phx-2026-12-31",
-   "title": "Knicks vs. Suns",
-   "mtype": "ml",
-   "start": "2027-01-01T02:00:00Z",
-   "bet": "Knicks ML",
-   "side": "Knicks",
-   "flagged": "2026-12-31T20:01:37Z",
-   "why": "4 top-200 accounts",
-   "proven": false,
-   "trigger": "two",
-   "n_accounts": 4,
-   "best_rank": 40,
-   "usd": 2534,
-   "paid": 0.48,
-   "ask": null,
-   "status": "live",
-   "link": "https://polymarket.us/event/nba-nyk-phx-2026-12-31",
-   "other": null,
-   "kalshi_against": null,
-   "logged": true,
-   "event_id": "401910234",
-   "sport": "nba",
-   "league": null,
-   "away": "NY",
-   "home": "PHX",
-   "away_name": "New York Knicks",
-   "home_name": "Phoenix Suns",
-   "game_start": "2027-01-01T02:00Z",
-   "side_std": "away",
-   "cancel": null,
-   "money_with": false,
-   "grade": "B",
-   "fair_board": null,
-   "inside_fair": null,
-   "books": null
-  },
   {
    "cond": "0x01f398b6b90d9561b76d2f045c063bb980000000000000000000000000000000",
    "slug": "nhl-bos-chi-2027-01-01",
@@ -84,7 +46,7 @@
      "FD": 0.4348,
      "Novig": 0.4374
     },
-    "age_min": 124.3,
+    "age_min": 139.8,
     "stale": true
    }
   },
@@ -134,7 +96,7 @@
      "Novig": 0.8636,
      "Kalshi": 0.8684
     },
-    "age_min": 124.3,
+    "age_min": 139.8,
     "stale": true
    }
   },
@@ -192,7 +154,7 @@
    "best_rank": 104,
    "usd": 167,
    "paid": 0.4,
-   "ask": 0.42,
+   "ask": 0.4,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-mil-2027-01-01",
    "other": null,
@@ -231,7 +193,7 @@
    "best_rank": 104,
    "usd": 121,
    "paid": 0.13,
-   "ask": 0.14,
+   "ask": 0.13,
    "status": "live",
    "link": "https://polymarket.us/event/nba-phi-mil-2027-01-01",
    "other": null,
@@ -294,6 +256,47 @@
    "books": null
   },
   {
+   "cond": "0x0192d3e4d4c48c3a877410fe1ebb4ae5b4000000000000000000000000000000",
+   "slug": "cfb-tx-wake-2027-01-01",
+   "title": "Texas vs. Wake Forest",
+   "mtype": "spread",
+   "start": "2027-01-02T01:00:00Z",
+   "bet": "Texas -4.5",
+   "side": "Texas",
+   "flagged": "2027-01-01T05:56:31Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 58,
+   "usd": 470,
+   "paid": 0.47,
+   "ask": 0.48,
+   "status": "live",
+   "link": "https://polymarket.us/event/cfb-tx-wake-2027-01-01",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401874321",
+   "sport": "cfb",
+   "league": null,
+   "away": "TEX",
+   "home": "WAKE",
+   "away_name": "Texas Longhorns",
+   "home_name": "Wake Forest Demon Deacons",
+   "game_start": "2027-01-02T01:00Z",
+   "side_std": "away",
+   "conflict": [
+    "big money"
+   ],
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
    "cond": "0x02614ab948f1d89d143199ba44bc4c4209000300000000000000000000000000",
    "slug": "epl-bri-mun-2027-01-02",
    "title": "Brighton & Hove Albion FC vs. Manchester United FC",
@@ -336,7 +339,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 124.3,
+    "age_min": 139.8,
     "stale": true
    }
   },
@@ -385,7 +388,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 124.3,
+    "age_min": 139.8,
     "stale": true
    }
   },
@@ -580,6 +583,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 103
+   }
+  },
+  "401874321|spread": {
+   "away": {
+    "n": 1,
+    "best_rank": 58,
+    "usd": 470
    }
   },
   "401924865|total": {
