@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T01:10:19Z",
+ "built": "2027-01-01T01:12:19Z",
  "record": {
   "n": 245,
   "won": 113,
@@ -1124,6 +1124,127 @@
    "not_fillable_why": "not fillable: limited market",
    "start_odds": "2027-01-01T01:10:00Z",
    "start_espn": "2027-01-01T01:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:3d321437ea99e86cb237f71333fad8fc|player_threes|Devin Booker|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "3d321437ea99e86cb237f71333fad8fc",
+   "game": "New York Knicks @ Phoenix Suns",
+   "start": "2027-01-01T02:00:00Z",
+   "market": "player_threes",
+   "player": "Devin Booker",
+   "line": 2.5,
+   "side": "under",
+   "book": "FD",
+   "price": 1.85,
+   "fair": 0.5253,
+   "ev": -2.8,
+   "pin_over": 1.97,
+   "pin_under": 1.78,
+   "pin_ts": "2027-01-01T01:12:05Z",
+   "pin_age_min": 0.2,
+   "book_ts": "2027-01-01T01:12:06Z",
+   "minutes_before": 58.7,
+   "flagged": "2027-01-01T01:12:19Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 214.0,
+    "total_tier": "low",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 0,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 28.5,
+    "tier": "star",
+    "line": 2.5,
+    "price_bucket": "1.67-1.99"
+   },
+   "book_prices": {
+    "FD": 1.85,
+    "DK": 1.84,
+    "Caesars": 1.83
+   },
+   "looks": [
+    {
+     "t": "2027-01-01T01:12:19Z",
+     "mb": 58.7,
+     "fair": 0.5253,
+     "price": 1.85,
+     "book": "FD"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.5253,
+    "pin_fair_price": 1.904,
+    "line": 2.5,
+    "best_book": "FD",
+    "best_price": 1.85,
+    "gap_pct": -2.81,
+    "dom_fair": 0.5098,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 1.55,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.85,
+     "DK": 1.84,
+     "Caesars": 1.83
+    },
+    "teammates": 2,
+    "teammates_both": 3
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 93 of 100 (lane -2.49u at 1u flat so far)",
+   "size_u": 0.5,
+   "stack": {
+    "teammates_live": 1,
+    "size_u": 0.5,
+    "why": "only live row on this team in this game so far: 0.5u"
+   },
+   "recheck": {
+    "t": "2027-01-01T01:12:19Z",
+    "at": "8:12",
+    "mb": 58.7,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.5253,
+    "book": "FD",
+    "price": 1.85,
+    "ev": -2.8
+   },
+   "rechecks": [
+    {
+     "t": "2027-01-01T01:12:19Z",
+     "at": "8:12",
+     "mb": 58.7,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5253,
+     "book": "FD",
+     "price": 1.85,
+     "ev": -2.8
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401910234",
+   "start_odds": "2027-01-01T02:11:00Z",
+   "start_espn": "2027-01-01T02:00:00Z"
   }
  ],
  "lanes": {
