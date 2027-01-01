@@ -58,6 +58,11 @@ class Extra(unittest.TestCase):
         self.assertTrue(all(r['asked'] < r['start'] for r in R))
         n = len(api.urls); self.run_pull(18, 'tennis_2026', api); self.assertEqual(len(api.urls), n + 1)     # resumed: only the free balance call
 
+    def test_tennis_keeps_the_last_listing_only(self):
+        S = P.load_sched(); S[ATP]['a1_placeholder'] = ['2026-08-31T00:00:00Z', 'Ben Shelton', 'Jannik Sinner']
+        G = P.games(S, 'tennis', dt.datetime(2027, 1, 1, tzinfo=P.UTC)); self.assertEqual({g[0] for g in G}, {'a1', 'a0', 'b1'})
+        self.assertEqual(len(P.board_asks(18, 'tennis', [g for g in G if g[0] == 'a0'])), 2)       # before 2026: T-60 and close
+
     def test_first_set_uses_the_right_tournament_key(self):
         rc, R, st = self.run_pull(19, 'tennis_2026', Api(2000000))
         self.assertEqual((rc, st['calls'], st['spent']), (0, 2, 20)); self.assertEqual({r['game_id'] for r in R}, {'a1', 'b1'})
@@ -73,6 +78,7 @@ class Extra(unittest.TestCase):
         self.assertEqual((st['calls'], st['spent'], {r['id'] for r in R}), (6, 180, {'w1'}))
 
     def test_never_below_the_floor(self):
+        api = Api(1505025); _, R, _ = self.run_pull(18, 'tennis_2026', api); self.assertEqual({r['asked'] for r in R}, {'2026-09-01T16:00:00Z'})      # newest first
         for left in (1500000, 1504999, 1505020, 1505035):
             shutil.rmtree(self.d + '/_done', True); api = Api(left); rc, _, st = self.run_pull(18, 'tennis_2026', api)
             self.assertEqual((rc, st['state']), (3, 'floor')); self.assertGreaterEqual(api.left, min(left, 1505000))
@@ -98,7 +104,7 @@ class Extra(unittest.TestCase):
         self.assertLess(len(seen), 12000)
 
     def test_order(self):
-        self.assertEqual(P.ORDER[P.ORDER.index(1) + 1:], [16, 15, 17, 19, 18, 20]); self.assertEqual(sorted(P.ORDER), sorted(P.PULLS))
+        self.assertEqual(P.ORDER[P.ORDER.index(1) + 1:], [16, 15, 17, 18, 19, 20]); self.assertEqual(sorted(P.ORDER), sorted(P.PULLS))
 
 
 if __name__ == '__main__': unittest.main()

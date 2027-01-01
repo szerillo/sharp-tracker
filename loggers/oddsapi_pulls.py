@@ -100,12 +100,12 @@ PULLS.update({
     15: ('soccerhalves', 'event', SOCCER, None, None, EV_BOOKS),                  # 2026-27 only: first half, team and alternate totals, T-180 / T-60
     16: ('wnbalines', 'board', {'wnba': 'basketball_wnba'}, 'h2h,spreads,totals', None, US10.replace('espnbet', 'pinnacle')),   # 2026: no lines at all so far
     17: ('wnbaevents', 'event', {'wnba': 'basketball_wnba'}, None, None, EV_BOOKS),          # 2026: halves / team totals T-180 + T-60, props T-180
-    18: ('tennis', 'board', {'tennis': None}, 'h2h', None, TEN10),                # match price at T-180 / T-60 / close (we had 12:00Z and 22:00Z)
+    18: ('tennis', 'board', {'tennis': None}, 'h2h', None, TEN10),                # match price at T-60 / close, 2026 also T-180 (we had 12:00Z and 22:00Z)
     19: ('tennisset1', 'event', {'tennis': None}, None, None, EV_BOOKS),          # first-set winner at T-60 (the API has it from 2025)
     20: ('socceralts', 'event', SOCCER, None, None, EV_BOOKS),                    # older seasons at T-60: alternate + team totals, newest first
 })
 NEW = range(7, 21)
-ORDER = [12, 13, 8, 9, 10, 7, 11, 14, 2, 3, 4, 5, 6, 1, 16, 15, 17, 19, 18, 20]
+ORDER = [12, 13, 8, 9, 10, 7, 11, 14, 2, 3, 4, 5, 6, 1, 16, 15, 17, 18, 19, 20]
 MARGIN = 5000       # pulls 15+ stop this far above the floor: ten shards run at once and each only sees the balance of its own last call
 GKEY = {}           # tennis game id -> tournament key, filled by games()
 _d = lambda y, m, d: dt.datetime(y, m, d, tzinfo=UTC)
@@ -143,7 +143,9 @@ def games(S, sport, now, since=START, until=None):
     if sport == 'tennis':
         for k in S:
             if k.startswith('tennis_'):
-                for g in games(S, k, now, since, until): GKEY[g[0]] = k; out.append(g)
+                last = {}       # the API re-lists a match under a new id once the real start is set; the placeholder (often midnight) goes
+                for g in games(S, k, now, since, until): last[(g[1].year, frozenset(g[2:]))] = g
+                for g in last.values(): GKEY[g[0]] = k; out.append(g)
         return sorted(out, key=lambda g: g[1])
     for gid, (s, h, a) in S.get(sport, {}).items():
         t = pt(s)
@@ -193,7 +195,7 @@ def board_times(pull, sport, G, level=0):
             for m in (60, 30, 1): T.add(g10(t - m * M))
     elif pull == 18:
         for _, t, _, _ in G:
-            for m in (180, 60, 1): T.add(g10(t - m * M))
+            for m in (180, 60, 1) if t.year >= 2026 else (60, 1): T.add(g10(t - m * M))      # T-180 for 2026 only: the older years have to fit
     elif pull == 5:
         T |= {dt.datetime.combine(d, dt.time(16, 0), UTC) for d in daterange(START.date(), dt.datetime.now(UTC).date() - dt.timedelta(days=1))}
         for _, t, _, _ in G:
@@ -454,6 +456,7 @@ def cmd_run():
             for lab, o, m in event_snaps(pull, sp, lv):
                 k = f'{gid}|{lab}'
                 if k not in done: todo.append((k, t - o * M, (gid, t, h, a, lab), m))
+    if pull >= 15: todo.reverse()          # newest first: what the floor cuts is the oldest
     total = len(todo) + len(done)
     print(f'[pulls] p{pull} {name} {sh}: {total} asks, {len(done)} done, {len(todo)} to pull', flush=True)
     left = credits(); st['left_at_start'] = left
