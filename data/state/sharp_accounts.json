@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T07:06:37Z",
+ "built": "2027-01-01T07:16:53Z",
  "rows": [
   {
    "cond": "0x01f398b6b90d9561b76d2f045c063bb980000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "FD": 0.4348,
      "Novig": 0.4374
     },
-    "age_min": 200.1,
+    "age_min": 210.4,
     "stale": true
    }
   },
@@ -96,7 +96,7 @@
      "Novig": 0.8636,
      "Kalshi": 0.8684
     },
-    "age_min": 200.1,
+    "age_min": 210.4,
     "stale": true
    }
   },
@@ -339,7 +339,7 @@
      "Novig": 0.5475,
      "Kalshi": 0.5574
     },
-    "age_min": 200.1,
+    "age_min": 210.4,
     "stale": true
    }
   },
@@ -388,7 +388,7 @@
      "Kalshi": 0.2528,
      "DK": 0.2532
     },
-    "age_min": 200.1,
+    "age_min": 210.4,
     "stale": true
    }
   },
@@ -426,6 +426,44 @@
    "cancel": null,
    "money_with": false,
    "grade": "A",
+   "fair_board": null,
+   "inside_fair": null,
+   "books": null
+  },
+  {
+   "cond": "0x010a15bb99deac22e72b362e8e17217e19000000000000000000000000000000",
+   "slug": "nba-cha-mil-2027-01-03",
+   "title": "Hornets vs. Bucks",
+   "mtype": "ml",
+   "start": "2027-01-03T22:30:00Z",
+   "bet": "Bucks ML",
+   "side": "Bucks",
+   "flagged": "2027-01-01T07:14:08Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 104,
+   "usd": 340,
+   "paid": 0.34,
+   "ask": 0.35,
+   "status": "live",
+   "link": "https://polymarket.us/event/nba-cha-mil-2027-01-03",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401910252",
+   "sport": "nba",
+   "league": null,
+   "away": "CHA",
+   "home": "MIL",
+   "away_name": "Charlotte Hornets",
+   "home_name": "Milwaukee Bucks",
+   "game_start": "2027-01-03T22:30Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "watch",
    "fair_board": null,
    "inside_fair": null,
    "books": null
@@ -578,6 +616,13 @@
     "usd": 104
    }
   },
+  "401910252|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 340
+   }
+  },
   "401893043|ml": {
    "home": {
     "n": 1,
@@ -604,6 +649,11 @@
     "n": 2,
     "best_rank": 104,
     "usd": 526
+   },
+   "over": {
+    "n": 1,
+    "best_rank": 132,
+    "usd": 106
    }
   },
   "401924034|ml": {
