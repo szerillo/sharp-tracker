@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T01:24:19Z",
+ "built": "2027-01-01T01:28:19Z",
  "record": {
   "n": 245,
   "won": 113,
@@ -1207,6 +1207,13 @@
      "fair": 0.5253,
      "price": 1.83,
      "book": "Caesars"
+    },
+    {
+     "t": "2027-01-01T01:28:19Z",
+     "mb": 42.7,
+     "fair": 0.5253,
+     "price": 1.93,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1242,18 +1249,18 @@
     "why": "only live row on this team in this game so far: 0.5u"
    },
    "recheck": {
-    "t": "2027-01-01T01:24:19Z",
-    "at": "8:24",
-    "mb": 46.7,
+    "t": "2027-01-01T01:28:19Z",
+    "at": "8:28",
+    "mb": 42.7,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.5253,
-    "book": "Caesars",
-    "price": 1.83,
-    "ev": -3.9,
-    "pin_age_min": 0.0
+    "book": "DK",
+    "price": 1.93,
+    "ev": 1.4,
+    "pin_age_min": 0.9
    },
    "rechecks": [
     {
@@ -1296,12 +1303,26 @@
      "price": 1.83,
      "ev": -3.9,
      "pin_age_min": 0.0
+    },
+    {
+     "t": "2027-01-01T01:28:19Z",
+     "at": "8:28",
+     "mb": 42.7,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.5253,
+     "book": "DK",
+     "price": 1.93,
+     "ev": 1.4,
+     "pin_age_min": 0.9
     }
    ],
-   "recheck_text": "Edge rechecked 8:14 / 8:24: still -3.9% / still -3.9%",
+   "recheck_text": "Edge rechecked 8:14 / 8:24 / 8:28: still -3.9% / still -3.9% / 1.4%",
    "espn": "401910234",
    "close_fair": 0.5253,
-   "close_mb": 46.7,
+   "close_mb": 42.7,
    "clv": -1.52,
    "beat_fair": 0.0,
    "scratched": true,
