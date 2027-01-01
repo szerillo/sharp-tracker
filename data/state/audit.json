@@ -1,24 +1,24 @@
 {
- "built": "2027-01-01T01:46:35Z",
+ "built": "2027-01-01T02:05:39Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 8 min ago (allowed 20)"
+   "detail": "last built 14 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 49 min ago (allowed 300)"
+   "detail": "last built 68 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -48,7 +48,7 @@
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "24 open, 0 missing"
+   "detail": "21 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -103,13 +103,13 @@
    "name": "tennis level store",
    "ok": true,
    "level": "error",
-   "detail": "463 matches kept"
+   "detail": "465 matches kept"
   },
   {
    "name": "Polymarket price log",
    "ok": true,
    "level": "error",
-   "detail": "last full read 0.7 h ago; "
+   "detail": "last full read 0.6 h ago; "
   },
   {
    "name": "outside data feeds",
