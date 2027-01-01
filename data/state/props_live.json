@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T01:44:36Z",
+ "built": "2027-01-01T01:48:36Z",
  "record": {
   "n": 245,
   "won": 113,
@@ -1244,6 +1244,13 @@
      "mb": 26.4,
      "price": 1.96,
      "book": "DK"
+    },
+    {
+     "t": "2027-01-01T01:48:36Z",
+     "mb": 22.4,
+     "fair": 0.516,
+     "price": 1.96,
+     "book": "DK"
     }
    ],
    "pgap": {
@@ -1267,8 +1274,8 @@
      "DK": 1.84,
      "Caesars": 1.83
     },
-    "teammates": 2,
-    "teammates_both": 6
+    "teammates": 3,
+    "teammates_both": 7
    },
    "pilot_live": true,
    "pilot_why": "live pilot row 93 of 100 (lane -2.49u at 1u flat so far)",
@@ -1279,14 +1286,18 @@
     "why": "only live row on this team in this game so far: 0.5u"
    },
    "recheck": {
-    "t": "2027-01-01T01:44:36Z",
-    "at": "8:44",
-    "mb": 26.4,
+    "t": "2027-01-01T01:48:36Z",
+    "at": "8:48",
+    "mb": 22.4,
     "kind": "recheck",
-    "state": "pin_off",
+    "state": "pass",
     "ok": true,
-    "why": "Pinnacle no longer lists Devin Booker under 2.5",
-    "kept": "kept pass from 8:44"
+    "why": null,
+    "fair": 0.516,
+    "book": "DK",
+    "price": 1.96,
+    "ev": 1.1,
+    "pin_age_min": 0.6
    },
    "rechecks": [
     {
@@ -1363,16 +1374,151 @@
      "ok": true,
      "why": "Pinnacle no longer lists Devin Booker under 2.5",
      "kept": "kept pass from 8:40"
+    },
+    {
+     "t": "2027-01-01T01:48:36Z",
+     "at": "8:48",
+     "mb": 22.4,
+     "kind": "recheck",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.516,
+     "book": "DK",
+     "price": 1.96,
+     "ev": 1.1,
+     "pin_age_min": 0.6
     }
    ],
-   "recheck_text": "Edge rechecked 8:28 / 8:32 / 8:44 / 8:44: still 1.4% / Pinnacle pulled the line (kept pass) / Pinnacle pulled the line (kept pass) / Pinnacle pulled the line (kept pass) (Pinnacle no longer lists Devin Booker under 2.5)",
+   "recheck_text": "Edge rechecked 8:28 / 8:32 / 8:44 / 8:48: still 1.4% / Pinnacle pulled the line (kept pass) / Pinnacle pulled the line (kept pass) / still 1.1%",
    "espn": "401910234",
-   "close_fair": 0.5253,
-   "close_mb": 42.7,
-   "clv": -1.52,
-   "beat_fair": 0.0,
+   "close_fair": 0.516,
+   "close_mb": 22.4,
+   "clv": -2.45,
+   "beat_fair": -0.93,
    "scratched": true,
    "scratch_why": "scratched: Kalshi moved against this player's own line before the bet",
+   "start_odds": "2027-01-01T02:11:00Z",
+   "start_espn": "2027-01-01T02:00:00Z"
+  },
+  {
+   "key": "p17:nba_threes_under_dog_b2b:3d321437ea99e86cb237f71333fad8fc|player_threes|Collin Gillespie|under",
+   "lane": "nba_threes_under_dog_b2b",
+   "lane_n": 9,
+   "tier": "live",
+   "live": true,
+   "paper_only": false,
+   "reference_only": false,
+   "sport": "nba",
+   "odds_id": "3d321437ea99e86cb237f71333fad8fc",
+   "game": "New York Knicks @ Phoenix Suns",
+   "start": "2027-01-01T02:00:00Z",
+   "market": "player_threes",
+   "player": "Collin Gillespie",
+   "line": 2.5,
+   "side": "under",
+   "book": "DK",
+   "price": 2.23,
+   "fair": 0.4562,
+   "ev": 1.7,
+   "pin_over": 1.72,
+   "pin_under": 2.05,
+   "pin_ts": "2027-01-01T01:47:58Z",
+   "pin_age_min": 0.6,
+   "book_ts": "2027-01-01T01:48:10Z",
+   "minutes_before": 22.4,
+   "flagged": "2027-01-01T01:48:36Z",
+   "tags": {
+    "homeaway": "home",
+    "total": 215.0,
+    "total_tier": "low",
+    "postseason": false,
+    "rest": "b2b",
+    "ot_last": false,
+    "b2b_miles": 0,
+    "travel_1000": false,
+    "favdog": "dog",
+    "points_line": 12.5,
+    "tier": "starter",
+    "line": 2.5,
+    "price_bucket": "2.00-2.49"
+   },
+   "book_prices": {
+    "FD": 1.94,
+    "DK": 2.23,
+    "Caesars": 2.08
+   },
+   "looks": [
+    {
+     "t": "2027-01-01T01:48:36Z",
+     "mb": 22.4,
+     "fair": 0.4562,
+     "price": 2.23,
+     "book": "DK"
+    }
+   ],
+   "pgap": {
+    "v": 1,
+    "fair_src": "pinnacle",
+    "pin_has_line": true,
+    "pin_line": 2.5,
+    "pin_fair": 0.4562,
+    "pin_fair_price": 2.192,
+    "line": 2.5,
+    "best_book": "DK",
+    "best_price": 2.23,
+    "gap_pct": 1.74,
+    "dom_fair": 0.4515,
+    "dom_fair_n": 3,
+    "pin_minus_dom": 0.47,
+    "dom_main_line": 2.5,
+    "lines_differ": false,
+    "dom_prices": {
+     "FD": 1.94,
+     "DK": 2.23,
+     "Caesars": 2.08
+    },
+    "teammates": 3,
+    "teammates_both": 7
+   },
+   "pilot_live": true,
+   "pilot_why": "live pilot row 94 of 100 (lane -2.49u at 1u flat so far)",
+   "size_u": 0.25,
+   "stack": {
+    "teammates_live": 2,
+    "size_u": 0.25,
+    "why": "2 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
+   },
+   "recheck": {
+    "t": "2027-01-01T01:48:36Z",
+    "at": "8:48",
+    "mb": 22.4,
+    "kind": "flag",
+    "state": "pass",
+    "ok": true,
+    "why": null,
+    "fair": 0.4562,
+    "book": "DK",
+    "price": 2.23,
+    "ev": 1.7
+   },
+   "rechecks": [
+    {
+     "t": "2027-01-01T01:48:36Z",
+     "at": "8:48",
+     "mb": 22.4,
+     "kind": "flag",
+     "state": "pass",
+     "ok": true,
+     "why": null,
+     "fair": 0.4562,
+     "book": "DK",
+     "price": 2.23,
+     "ev": 1.7
+    }
+   ],
+   "recheck_text": "Edge not rechecked yet (flag-time check only)",
+   "espn": "401910234",
    "start_odds": "2027-01-01T02:11:00Z",
    "start_espn": "2027-01-01T02:00:00Z"
   }
