@@ -1,5 +1,5 @@
 {
- "built": "2027-01-01T00:45:59Z",
+ "built": "2027-01-01T00:49:59Z",
  "record": {
   "n": 245,
   "won": 113,
@@ -280,6 +280,13 @@
      "fair": 0.423,
      "price": 2.38,
      "book": "FD"
+    },
+    {
+     "t": "2027-01-01T00:49:59Z",
+     "mb": 20.0,
+     "fair": 0.423,
+     "price": 2.3,
+     "book": "Caesars"
     }
    ],
    "pgap": {
@@ -315,18 +322,18 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2027-01-01T00:45:59Z",
-    "at": "7:45",
-    "mb": 24.0,
+    "t": "2027-01-01T00:49:59Z",
+    "at": "7:49",
+    "mb": 20.0,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.423,
-    "book": "FD",
-    "price": 2.38,
-    "ev": 0.7,
-    "pin_age_min": 0.9
+    "book": "Caesars",
+    "price": 2.3,
+    "ev": -2.7,
+    "pin_age_min": 0.7
    },
    "rechecks": [
     {
@@ -413,10 +420,10 @@
      "pin_age_min": 0.9
     }
    ],
-   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:45: still 1.5% / 1.5% / 2.4% / 0.7%",
+   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:49: still 1.5% / 1.5% / 2.4% / still -2.7%",
    "espn": "401910232",
    "close_fair": 0.423,
-   "close_mb": 24.0,
+   "close_mb": 20.0,
    "clv": -3.57,
    "beat_fair": 0.0,
    "start_odds": "2027-01-01T01:10:00Z",
@@ -567,6 +574,13 @@
      "fair": 0.6343,
      "price": 1.61,
      "book": "FD"
+    },
+    {
+     "t": "2027-01-01T00:49:59Z",
+     "mb": 20.0,
+     "fair": 0.6343,
+     "price": 1.59,
+     "book": "FD"
     }
    ],
    "pgap": {
@@ -602,18 +616,18 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2027-01-01T00:45:59Z",
-    "at": "7:45",
-    "mb": 24.0,
+    "t": "2027-01-01T00:49:59Z",
+    "at": "7:49",
+    "mb": 20.0,
     "kind": "recheck",
     "state": "pass",
     "ok": true,
     "why": null,
     "fair": 0.6343,
     "book": "FD",
-    "price": 1.61,
-    "ev": 2.1,
-    "pin_age_min": 0.9
+    "price": 1.59,
+    "ev": 0.9,
+    "pin_age_min": 0.7
    },
    "rechecks": [
     {
@@ -700,10 +714,10 @@
      "pin_age_min": 0.9
     }
    ],
-   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:45: still -1.0% / still -1.0% / 0.9% / 2.1%",
+   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:49: still -1.0% / still -1.0% / 0.9% / 0.9%",
    "espn": "401910232",
    "close_fair": 0.6343,
-   "close_mb": 24.0,
+   "close_mb": 20.0,
    "clv": -4.14,
    "beat_fair": -0.94,
    "start_odds": "2027-01-01T01:10:00Z",
@@ -832,6 +846,11 @@
      "t": "2027-01-01T00:45:59Z",
      "mb": 24.0,
      "fair": 0.4827
+    },
+    {
+     "t": "2027-01-01T00:49:59Z",
+     "mb": 20.0,
+     "fair": 0.4827
     }
    ],
    "pgap": {
@@ -867,15 +886,15 @@
     "why": "3 live rows on this team in this game: 0.25u each from this row on (earlier rows keep their size)"
    },
    "recheck": {
-    "t": "2027-01-01T00:45:59Z",
-    "at": "7:45",
-    "mb": 24.0,
+    "t": "2027-01-01T00:49:59Z",
+    "at": "7:49",
+    "mb": 20.0,
     "kind": "recheck",
     "state": "no_price",
     "ok": true,
     "why": "no FD / Caesars / DK under 2.5",
     "fair": 0.4827,
-    "kept": "kept pass from 7:41"
+    "kept": "kept pass from 7:45"
    },
    "rechecks": [
     {
@@ -950,10 +969,10 @@
      "kept": "kept pass from 7:37"
     }
    ],
-   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:45: no US book price (kept pass) / no US book price (kept pass) / no US book price (kept pass) / no US book price (kept pass) (no FD / Caesars / DK under 2.5)",
+   "recheck_text": "Edge rechecked 7:25 / 7:37 / 7:41 / 7:49: no US book price (kept pass) / no US book price (kept pass) / no US book price (kept pass) / no US book price (kept pass) (no FD / Caesars / DK under 2.5)",
    "espn": "401910232",
    "close_fair": 0.4827,
-   "close_mb": 24.0,
+   "close_mb": 20.0,
    "clv": -2.49,
    "beat_fair": 0.0,
    "not_fillable": true,
