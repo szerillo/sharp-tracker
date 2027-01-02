@@ -1,5 +1,5 @@
 {
- "built": "2027-01-02T07:14:13Z",
+ "built": "2027-01-02T07:34:48Z",
  "ok": false,
  "checks": [
   {
@@ -73,9 +73,9 @@
   },
   {
    "name": "outside data feeds",
-   "ok": false,
+   "ok": true,
    "level": "error",
-   "detail": "Pinnacle data stale since 2027-01-02 06:47 UTC (6 of 11 requests failed in the prices-snap job: blocked 6); fair prices and the sharp/stale signals stop"
+   "detail": "ESPN, Pinnacle and Action Network answered"
   }
  ]
 }
