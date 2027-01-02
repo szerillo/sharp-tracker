@@ -1,43 +1,7 @@
 {
- "built": "2027-01-02T06:50:09Z",
+ "built": "2027-01-02T07:14:13Z",
  "ok": false,
  "checks": [
-  {
-   "name": "fresh: sharp signals (5-minute job)",
-   "ok": true,
-   "level": "error",
-   "detail": "last built 15 min ago (allowed 20)"
-  },
-  {
-   "name": "fresh: big money / Kalshi moves (20-minute job)",
-   "ok": true,
-   "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
-  },
-  {
-   "name": "fresh: tennis watch (20-minute job)",
-   "ok": true,
-   "level": "error",
-   "detail": "last built 15 min ago (allowed 60)"
-  },
-  {
-   "name": "fresh: bet tracker (20-minute job)",
-   "ok": true,
-   "level": "error",
-   "detail": "last built 2 min ago (allowed 60)"
-  },
-  {
-   "name": "fresh: system bets (3 runs a day)",
-   "ok": true,
-   "level": "error",
-   "detail": "last built 200 min ago (allowed 300)"
-  },
-  {
-   "name": "sharp feed: Polymarket fills arriving",
-   "ok": true,
-   "level": "warn",
-   "detail": "newest sharp fill 0.6 h ago"
-  },
   {
    "name": "sharp accounts readable",
    "ok": true,
@@ -108,16 +72,10 @@
    "detail": "487 matches kept"
   },
   {
-   "name": "Polymarket price log",
-   "ok": true,
-   "level": "error",
-   "detail": "last full read 0.5 h ago; "
-  },
-  {
    "name": "outside data feeds",
-   "ok": true,
+   "ok": false,
    "level": "error",
-   "detail": "ESPN, Pinnacle and Action Network answered"
+   "detail": "Pinnacle data stale since 2027-01-02 06:47 UTC (6 of 11 requests failed in the prices-snap job: blocked 6); fair prices and the sharp/stale signals stop"
   }
  ]
 }
