@@ -1,5 +1,5 @@
 {
- "built": "2027-01-02T06:00:48Z",
+ "built": "2027-01-02T07:01:01Z",
  "info_only": true,
  "lines": {
   "t": "2027-01-02T02:21:50Z",
@@ -188,194 +188,69 @@
    ],
    "precheck_at": "2027-01-02T22:30:00Z",
    "confirm_at": "2027-01-02T23:00:00Z"
+  },
+  {
+   "event_id": "401910245",
+   "game": "Dallas Mavericks @ Atlanta Hawks",
+   "home": "Atlanta Hawks",
+   "away": "Dallas Mavericks",
+   "start": "2027-01-03T00:30:00Z",
+   "b2b": {
+    "home": false,
+    "away": true
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2027-01-02T23:00:00Z",
+   "confirm_at": "2027-01-02T23:30:00Z"
+  },
+  {
+   "event_id": "401910246",
+   "game": "Los Angeles Lakers @ Chicago Bulls",
+   "home": "Chicago Bulls",
+   "away": "Los Angeles Lakers",
+   "start": "2027-01-03T01:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": "away",
+   "dog": "home",
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2027-01-02T23:30:00Z",
+   "confirm_at": "2027-01-03T00:00:00Z"
+  },
+  {
+   "event_id": "401910247",
+   "game": "Utah Jazz @ Oklahoma City Thunder",
+   "home": "Oklahoma City Thunder",
+   "away": "Utah Jazz",
+   "start": "2027-01-03T01:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": true
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "B2B",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2027-01-02T23:30:00Z",
+   "confirm_at": "2027-01-03T00:00:00Z"
   }
  ],
- "checks": {
-  "401910240": {
-   "start": "2027-01-02T02:30:00Z",
-   "game": "Boston Celtics @ Utah Jazz",
-   "odds_id": "1ab2241c43e97bc22420e000a1521e9e",
-   "at": "2027-01-02T00:45:23Z",
-   "minutes_before": 114.6,
-   "rows": [
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Jaren Jackson Jr",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 4.5,
-     "side": "under",
-     "fair": 0.5491,
-     "pin_under": 1.7,
-     "pin_over": 2.07,
-     "pin_age_min": 0.5,
-     "best_book": "FD",
-     "best_price": 1.7,
-     "ev": -6.7,
-     "books": {
-      "FD": 1.7,
-      "DK": 1.68,
-      "Caesars": 1.69
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Keyonte George",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 3.5,
-     "side": "under",
-     "fair": 0.4947,
-     "pin_under": 1.89,
-     "pin_over": 1.85,
-     "pin_age_min": 0.5,
-     "best_book": "Caesars",
-     "best_price": 1.88,
-     "ev": -7.0,
-     "books": {
-      "FD": 1.87,
-      "DK": 1.86,
-      "Caesars": 1.88
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_reb_under_star_home_or_dog",
-     "player": "Lauri Markkanen",
-     "team": "home",
-     "market": "player_rebounds",
-     "line": 6.5,
-     "side": "under",
-     "fair": 0.4893,
-     "pin_under": 1.91,
-     "pin_over": 1.83,
-     "pin_age_min": 0.5,
-     "best_book": "FD",
-     "best_price": 1.88,
-     "ev": -8.0,
-     "books": {
-      "FD": 1.88,
-      "DK": 1.81,
-      "Caesars": 1.87
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Lauri Markkanen",
-     "team": "home",
-     "market": "player_threes",
-     "line": 3.5,
-     "side": "under",
-     "fair": 0.5503,
-     "pin_under": 1.7,
-     "pin_over": 2.08,
-     "pin_age_min": 0.5,
-     "best_book": "FD",
-     "best_price": 1.77,
-     "ev": -2.6,
-     "books": {
-      "FD": 1.77,
-      "DK": 1.75,
-      "Caesars": 1.76
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Brice Sensabaugh",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.6036,
-     "pin_under": 1.55,
-     "pin_over": 2.36,
-     "pin_age_min": 0.5,
-     "best_book": "Caesars",
-     "best_price": 1.58,
-     "ev": -4.6,
-     "books": {
-      "FD": 1.57,
-      "DK": 1.54,
-      "Caesars": 1.58
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Svi Mykhailiuk",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.6206,
-     "pin_under": 1.51,
-     "pin_over": 2.47,
-     "pin_age_min": 0.5,
-     "best_book": "DK",
-     "best_price": 1.52,
-     "ev": -5.7,
-     "books": {
-      "FD": 1.5,
-      "DK": 1.52
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "bench",
-     "favdog": "dog",
-     "rest": "rested"
-    },
-    {
-     "lane": "nba_threes_under_gap",
-     "player": "Keyonte George",
-     "team": "home",
-     "market": "player_threes",
-     "line": 2.5,
-     "side": "under",
-     "fair": 0.5917,
-     "pin_under": 1.58,
-     "pin_over": 2.29,
-     "pin_age_min": 0.5,
-     "best_book": "FD",
-     "best_price": 1.56,
-     "ev": -7.7,
-     "books": {
-      "FD": 1.56,
-      "DK": 1.54,
-      "Caesars": 1.56
-     },
-     "qualifies_now": false,
-     "why": "edge under 2%",
-     "tier": "starter",
-     "favdog": "dog",
-     "rest": "rested"
-    }
-   ],
-   "note": ""
-  }
- },
+ "checks": {},
  "errors": [],
  "rule": "T-90 pre-check is information only; the bet is decided at the T-60 flag (props_live) and placed at the flag."
 }
