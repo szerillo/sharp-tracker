@@ -1,42 +1,42 @@
 {
- "built": "2027-01-02T01:17:38Z",
+ "built": "2027-01-02T01:25:59Z",
  "ok": true,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 6 min ago (allowed 20)"
+   "detail": "last built 11 min ago (allowed 20)"
   },
   {
    "name": "fresh: big money / Kalshi moves (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 23 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: tennis watch (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 23 min ago (allowed 60)"
+   "detail": "last built 14 min ago (allowed 60)"
   },
   {
    "name": "fresh: bet tracker (20-minute job)",
    "ok": true,
    "level": "error",
-   "detail": "last built 1 min ago (allowed 60)"
+   "detail": "last built 2 min ago (allowed 60)"
   },
   {
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 18 min ago (allowed 300)"
+   "detail": "last built 83 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
    "ok": true,
    "level": "warn",
-   "detail": "newest sharp fill 0.7 h ago"
+   "detail": "newest sharp fill 0.5 h ago"
   },
   {
    "name": "sharp accounts readable",
@@ -48,7 +48,7 @@
    "name": "open system bets all on the board",
    "ok": true,
    "level": "error",
-   "detail": "22 open, 0 missing"
+   "detail": "24 open, 0 missing"
   },
   {
    "name": "no duplicate bets in the records",
@@ -66,7 +66,7 @@
    "name": "bet tracker has every flagged bet",
    "ok": true,
    "level": "warn",
-   "detail": "2088 in the records, 0 missing from the tracker"
+   "detail": "2090 in the records, 0 missing from the tracker"
   },
   {
    "name": "every finished bet is graded",
@@ -109,7 +109,7 @@
    "name": "Polymarket price log",
    "ok": true,
    "level": "error",
-   "detail": "last full read 0.9 h ago; "
+   "detail": "last full read 0.7 h ago; "
   },
   {
    "name": "outside data feeds",
