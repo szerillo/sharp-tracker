@@ -1,5 +1,5 @@
 {
- "built": "2027-01-02T00:36:59Z",
+ "built": "2027-01-02T00:44:21Z",
  "rows": [
   {
    "cond": "0x0166e2917801148cd7ca8e4e3453ed073b000000000000000000000000000000",
@@ -46,7 +46,7 @@
      "Caesars": 0.7959,
      "DK": 0.7967
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -275,7 +275,7 @@
      "Novig": 0.5574,
      "Kalshi": 0.5673
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -324,7 +324,7 @@
      "FD": 0.2326,
      "DK": 0.2381
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -411,7 +411,7 @@
      "FD": 0.463,
      "DK": 0.4651
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -460,7 +460,7 @@
      "Kalshi": 0.6365,
      "FD": 0.6528
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -507,7 +507,7 @@
      "Novig": 0.4725,
      "Kalshi": 0.4874
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -554,7 +554,7 @@
      "Novig": 0.637,
      "Kalshi": 0.6463
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -603,7 +603,7 @@
      "Kalshi": 0.5474,
      "DK": 0.5556
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -652,7 +652,56 @@
      "Kalshi": 0.2838,
      "DK": 0.2857
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
+    "stale": true
+   }
+  },
+  {
+   "cond": "0x01ef30ea2a57fe8d8bca668c86daa6c70f000000000000000000000000000000",
+   "slug": "nfl-kc-lac-2027-01-03",
+   "title": "Chiefs vs. Chargers",
+   "mtype": "ml",
+   "start": "2027-01-03T01:00:00Z",
+   "bet": "Chargers ML",
+   "side": "Chargers",
+   "flagged": "2027-01-02T00:41:38Z",
+   "why": "a top-200 account also in this sport's top 50",
+   "proven": true,
+   "trigger": "proven",
+   "n_accounts": 1,
+   "best_rank": 143,
+   "usd": 3376,
+   "paid": 0.22,
+   "ask": 0.23,
+   "status": "live",
+   "link": "https://polymarket.us/event/nfl-kc-lac-2027-01-03",
+   "other": null,
+   "kalshi_against": null,
+   "logged": true,
+   "event_id": "401873158",
+   "sport": "nfl",
+   "league": null,
+   "away": "KC",
+   "home": "LAC",
+   "away_name": "Kansas City Chiefs",
+   "home_name": "Los Angeles Chargers",
+   "game_start": "2027-01-03T01:00Z",
+   "side_std": "home",
+   "cancel": null,
+   "money_with": false,
+   "grade": "A",
+   "fair_board": 0.2219,
+   "inside_fair": null,
+   "books": {
+    "at": "2027-01-01T23:21:54Z",
+    "fair": 0.2219,
+    "q": {
+     "Novig": 0.2302,
+     "FD": 0.2381,
+     "Kalshi": 0.2424,
+     "DK": 0.2433
+    },
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -701,7 +750,7 @@
      "Caesars": 0.5726,
      "DK": 0.5745
     },
-    "age_min": 75.1,
+    "age_min": 82.5,
     "stale": true
    }
   },
@@ -888,6 +937,13 @@
   }
  },
  "by_event": {
+  "401873158|ml": {
+   "home": {
+    "n": 1,
+    "best_rank": 143,
+    "usd": 3376
+   }
+  },
   "401873164|spread": {
    "away": {
     "n": 1,
@@ -1020,6 +1076,13 @@
     "n": 1,
     "best_rank": 104,
     "usd": 134
+   }
+  },
+  "401918106|total": {
+   "under": {
+    "n": 1,
+    "best_rank": 104,
+    "usd": 146
    }
   },
   "401905608|ml": {
