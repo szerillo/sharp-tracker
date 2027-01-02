@@ -1,5 +1,5 @@
 {
- "built": "2027-01-02T07:05:07Z",
+ "built": "2027-01-02T08:00:44Z",
  "info_only": true,
  "lines": {
   "t": "2027-01-02T02:21:50Z",
@@ -248,6 +248,46 @@
    ],
    "precheck_at": "2027-01-02T23:30:00Z",
    "confirm_at": "2027-01-03T00:00:00Z"
+  },
+  {
+   "event_id": "401910248",
+   "game": "Brooklyn Nets @ Golden State Warriors",
+   "home": "Golden State Warriors",
+   "away": "Brooklyn Nets",
+   "start": "2027-01-03T01:30:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": null,
+   "dog": null,
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2027-01-03T00:00:00Z",
+   "confirm_at": "2027-01-03T00:30:00Z"
+  },
+  {
+   "event_id": "401910249",
+   "game": "Sacramento Kings @ Phoenix Suns",
+   "home": "Phoenix Suns",
+   "away": "Sacramento Kings",
+   "start": "2027-01-03T02:00:00Z",
+   "b2b": {
+    "home": false,
+    "away": false
+   },
+   "favorite": "home",
+   "dog": "away",
+   "spot": "",
+   "lanes": [
+    "nba_reb_under_star_home_or_dog",
+    "nba_threes_under_gap"
+   ],
+   "precheck_at": "2027-01-03T00:30:00Z",
+   "confirm_at": "2027-01-03T01:00:00Z"
   }
  ],
  "checks": {},
