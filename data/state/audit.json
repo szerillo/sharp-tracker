@@ -1,6 +1,6 @@
 {
- "built": "2027-01-02T04:50:34Z",
- "ok": true,
+ "built": "2027-01-02T05:22:06Z",
+ "ok": false,
  "checks": [
   {
    "name": "fresh: sharp signals (5-minute job)",
@@ -30,7 +30,7 @@
    "name": "fresh: system bets (3 runs a day)",
    "ok": true,
    "level": "error",
-   "detail": "last built 81 min ago (allowed 300)"
+   "detail": "last built 112 min ago (allowed 300)"
   },
   {
    "name": "sharp feed: Polymarket fills arriving",
@@ -70,10 +70,12 @@
   },
   {
    "name": "every finished bet is graded",
-   "ok": true,
-   "level": "warn",
-   "detail": "0 with no result 24 hours after the game",
-   "ids": []
+   "ok": false,
+   "level": "error",
+   "detail": "1 with no result 24 hours after the game",
+   "ids": [
+    "b:071b8fc685fea941"
+   ]
   },
   {
    "name": "bet log rows readable",
@@ -109,7 +111,7 @@
    "name": "Polymarket price log",
    "ok": true,
    "level": "error",
-   "detail": "last full read 0.4 h ago; "
+   "detail": "last full read 0.6 h ago; "
   },
   {
    "name": "outside data feeds",
