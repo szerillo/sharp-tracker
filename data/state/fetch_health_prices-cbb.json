@@ -1,16 +1,17 @@
 {
  "job": "prices-cbb",
- "built": "2027-01-02T04:51:37Z",
+ "built": "2027-01-02T05:12:16Z",
  "sources": {
   "ESPN": {
-   "requests": 4,
-   "failed": 0,
-   "share": 0.0,
+   "requests": 5,
+   "failed": 1,
+   "share": 0.2,
    "failing": false,
    "outcomes": {
-    "ok": 4
+    "ok": 4,
+    "error": 1
    },
-   "last_ok": "2027-01-02T04:51:37Z",
+   "last_ok": "2027-01-02T05:12:16Z",
    "stale_since": null
   },
   "Pinnacle": {
@@ -21,7 +22,7 @@
    "outcomes": {
     "ok": 2
    },
-   "last_ok": "2027-01-02T04:51:37Z",
+   "last_ok": "2027-01-02T05:12:16Z",
    "stale_since": null
   },
   "Action Network": {
@@ -32,7 +33,7 @@
    "outcomes": {
     "ok": 3
    },
-   "last_ok": "2027-01-02T04:51:37Z",
+   "last_ok": "2027-01-02T05:12:16Z",
    "stale_since": null
   }
  },
